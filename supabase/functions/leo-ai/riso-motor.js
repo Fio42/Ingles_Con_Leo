@@ -490,7 +490,8 @@
     var estado = {
       visual: [],     // lo que ve el alumno (puede incluir mensajes bloqueados, solo en su pantalla)
       enviable: [],   // lo único que puede ir al modelo: sin mensajes bloqueados ni datos personales
-      tiempos: [], usadasHoy: opts.usadasHoy || 0, reservadas: 0, enCurso: false,
+      tiempos: opts.tiempos || [], usadasHoy: opts.usadasHoy || 0,   // tiempos: compartidos entre conversaciones (límite de frecuencia de la página)
+      reservadas: 0, enCurso: false,
       dedupe: {}, cache: {}, cacheOrden: [],
       // educativaSinIA: preguntas de inglés resueltas sin IA (herramientas, glosario, FAQ). filtro: consultas rechazadas o
       // derivadas (datos personales, temas sensibles, manipulación, insultos, fuera de alcance, Soporte). conversacion:
@@ -499,7 +500,7 @@
     };
     function limiteFrecuencia() {
       var t = ahora();
-      estado.tiempos = estado.tiempos.filter(function (x) { return t - x < CONFIG.rafaga.ventanaMs; });
+      for (var i = estado.tiempos.length - 1; i >= 0; i--) if (t - estado.tiempos[i] >= CONFIG.rafaga.ventanaMs) estado.tiempos.splice(i, 1);   // en el mismo arreglo (compartido)
       var ult = estado.tiempos[estado.tiempos.length - 1];
       if (ult && t - ult < CONFIG.rateMs) return 'Espera un momento antes de enviar otra pregunta.';
       if (estado.tiempos.length >= CONFIG.rafaga.n) return 'Has enviado muchas preguntas seguidas. Espera un minuto y seguimos.';
@@ -562,6 +563,17 @@
       var claveD = hash(n + '|' + JSON.stringify(c) + '|' + JSON.stringify(prev));
       if (estado.dedupe[claveD]) { estado.metricas.cache++; var rd = Object.assign({}, estado.dedupe[claveD], { repetida: true }); return Promise.resolve(rd); }
       var cuota = CONFIG.cuotaDiaria[plan] || 0;
+      if (estado.usadasHoy + estado.reservadas >= cuota && typeof opts.revisarCupo === 'function' && !estado.reservadas &&
+          ahora() - (estado.cupoRevisado || 0) > 60e3) {
+        // El cupo guardado en el navegador puede estar viejo (otro día UTC, cambio de membresía o de configuración). Antes de
+        // decir «límite», se pregunta UNA vez al servidor (sin IA). El servidor decide siempre: aunque esto se altere, la
+        // reserva del servidor aplica el límite real.
+        estado.cupoRevisado = ahora();
+        return Promise.resolve().then(function () { return opts.revisarCupo(); }).catch(function () { return null; }).then(function (st) {
+          if (st && typeof st.cupo === 'number' && typeof st.usadas === 'number') { CONFIG.cuotaDiaria[plan] = st.cupo; estado.usadasHoy = st.usadas; }
+          return preguntar0(q, ctx);
+        });
+      }
       if (estado.usadasHoy + estado.reservadas >= cuota) {
         estado.metricas.limite++;
         var txt = plan === 'visitante' ? 'Para preguntarme cosas nuevas necesitas una cuenta gratis. Mientras, puedo responder números, horas, fechas, verbos y palabras del glosario.'
@@ -611,6 +623,8 @@
     return {
       preguntar: preguntar,
       metricas: function () { return Object.assign({}, estado.metricas, { usadasHoy: estado.usadasHoy }); },
+      // Al volver a una conversación guardada, el uso del día es el más reciente (se comparte entre conversaciones).
+      sincronizarUso: function (n) { if (typeof n === 'number' && n > estado.usadasHoy) estado.usadasHoy = n; },
       historial: function () { return estado.visual.slice(); },
       historialEnviable: function () { return estado.enviable.slice(); },
       // Una respuesta que llegó por otro camino (p. ej. «¿Por qué?» de un ejercicio con la explicación de Leo AI) entra al

@@ -26,18 +26,21 @@
 
   // ---------- 1. ¿Riso está habilitado para esta cuenta? (lo decide el servidor) ----------
   function leerCache(uid) {
-    try { var j = JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); if (j && j.uid === uid && Date.now() - j.t < (j.st && j.st.enabled ? VIDA_ON : VIDA_OFF)) return j.st; } catch (e) {}
+    // Solo de la MISMA cuenta, del MISMO día UTC (los cupos se renuevan a las 00:00 UTC) y reciente. Si no, se pregunta al servidor.
+    try { var j = JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); if (j && j.uid === uid && diaUTC(j.t) === diaUTC(Date.now()) && Date.now() - j.t < (j.st && j.st.enabled ? VIDA_ON : VIDA_OFF)) return j.st; } catch (e) {}
     return null;
   }
+  function diaUTC(ms) { return new Date(ms).toISOString().slice(0, 10); }
   function guardarCache(uid, st) { try { sessionStorage.setItem(CLAVE, JSON.stringify({ uid: uid, t: Date.now(), st: st })); } catch (e) {} }
-  function consultarEstado() {
+  function consultarEstado(fresco) {
     if (typeof LeoBackend === 'undefined' || typeof LeoBackend.getSession !== 'function' || typeof SUPABASE_URL === 'undefined') return Promise.resolve(null);
     return Promise.resolve().then(function () { return LeoBackend.getSession(); }).then(function (s) {
       if (!s || !s.access_token) return null;
-      var uid = (s.user && s.user.id) || 'x', c = leerCache(uid);
+      var uid = (s.user && s.user.id) || 'x', c = fresco ? null : leerCache(uid);
       if (c) return c;
+      if (ESTADO && ESTADO.__uid && ESTADO.__uid !== uid) return null;   // cambió la cuenta en esta pestaña: nada de la anterior
       return fetch(SUPABASE_URL + '/functions/v1/leo-ai', { method: 'POST', headers: { 'Authorization': 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'chat_status' }) })
-        .then(function (r) { return r.json(); }).then(function (j) { var st = j && j.riso ? j.riso : { enabled: false }; guardarCache(uid, st); return st; });
+        .then(function (r) { return r.json(); }).then(function (j) { var st = j && j.riso ? j.riso : { enabled: false }; st.__uid = uid; guardarCache(uid, st); return st; });
     }).catch(function () { return null; });
   }
 
@@ -51,7 +54,8 @@
       if (!ESTADO || !host || !ctx || typeof root.buildLeoAiPayload !== 'function') return null;
       var payload = root.buildLeoAiPayload(ctx); if (!payload) return null;
       var c = contextoDe(ctx, payload); c.respuestaServidor = registrarIntento(c);
-      ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: host };
+      ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: host, n: ++NCORR };
+      if (P && !P.raiz.hidden && P.ejercicio) seguirEjercicioActual();
       // Lo que «Explícame más» añade a la petición de Leo AI para que el servidor compruebe el ejercicio contra su índice.
       if (c.itemId && c.respuestaServidor) return { item: c.itemId, respuesta: String(c.respuestaServidor).slice(0, 400) };
     } catch (e) {}
@@ -135,8 +139,11 @@
       if (!ESTADO || !box || !box.isConnected || box.querySelector('.rsa-sigue')) return;
       if (res && !res.ok && res.final) return;   // límite del día u otro motivo definitivo: no se ofrece nada más
       var c = ULTIMO && ULTIMO.ctx === ctx ? ULTIMO.ejercicio : null;
-      if (!c) { c = contextoDe(ctx, payload); c.respuestaServidor = registrarIntento(c); ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: box.parentNode }; }
+      if (!c) { c = contextoDe(ctx, payload); c.respuestaServidor = registrarIntento(c); ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: box.parentNode, n: ++NCORR }; }
       var a = res && res.ok ? res.answer : null, explicacion = a ? { texto: textoDeRespuesta(payload, a), ej: a.example_en ? [[a.example_en, a.example_es || '']] : [] } : null;
+      if (ULTIMO && ULTIMO.ejercicio === c) ULTIMO.explicacion = explicacion;
+      // Con el chat abierto en ESTE ejercicio (llegó con el panel abierto), la explicación entra a la conversación.
+      if (P && !P.raiz.hidden && P.ejercicio === c && P.tutor) sembrar(c, explicacion);
       var s = el('div', 'rsa-sigue'); s.appendChild(el('span', 'rsa-sigue__t', '¿Todavía tienes dudas?'));
       var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso' : 'Preguntarle a Riso'); b.type = 'button';
       b.addEventListener('click', function () { abrir({ ejercicio: c, payload: payload, ctx: ctx, explicacion: explicacion }); });
@@ -145,7 +152,8 @@
   }
 
   // ---------- 3. La conversación (un solo panel para toda la academia) ----------
-  var ULTIMO = null; // última corrección mostrada { ejercicio, payload, ctx, host }
+  var ULTIMO = null; // última corrección mostrada { ejercicio, payload, ctx, host, n, explicacion }
+  var NCORR = 0;     // número de corrección: el chat solo sigue a una corrección NUEVA, no a una que el alumno dejó atrás
   var P = null; // { raiz, msgs, chips, q, ctxTxt, tutor, ejercicio, payload, explicado, ocupado, lote }
   function cargar(src) { return new Promise(function (ok, mal) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; d.body.appendChild(s); }); }
   function motorListo() {
@@ -199,10 +207,10 @@
     d.body.appendChild(raiz);
     raiz.querySelector('.rsa__cab-av').appendChild(avatar('rsa__av', 'neutro'));
     P = { raiz: raiz, msgs: raiz.querySelector('.rsa__msgs'), chips: raiz.querySelector('.rsa__chips'), q: raiz.querySelector('textarea'), env: raiz.querySelector('.rsa__enviar'),
-      ctx: raiz.querySelector('.rsa__ctx'), ctxTxt: raiz.querySelector('.rsa__ctx-t'), tutor: null, ejercicio: null, payload: null, ctxApp: null, explicados: {}, pasosVistos: {}, sembrado: {}, conv: 0, ocupado: false, lote: [], ultimo: null };
+      ctx: raiz.querySelector('.rsa__ctx'), ctxTxt: raiz.querySelector('.rsa__ctx-t'), tutor: null, ejercicio: null, payload: null, ctxApp: null, explicados: {}, pasosVistos: {}, sembrado: {}, convs: {}, clave: '', conv: 0, ocupado: false, lote: [], ultimo: null };
     raiz.addEventListener('click', function (e) { if (e.target && e.target.hasAttribute('data-cerrar')) cerrar(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !raiz.hidden) cerrar(); });
-    raiz.querySelector('.rsa__ctx-q').addEventListener('click', function () { nuevoTutor(); ponerEjercicio(null, null); ULTIMO = null; });
+    raiz.querySelector('.rsa__ctx-q').addEventListener('click', function () { ULTIMO = null; cambiarConversacion(null, null); });
     raiz.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); enviar(P.q.value); });
     P.q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(P.q.value); } });
     P.q.addEventListener('input', ajustar);
@@ -324,6 +332,7 @@
 
   function enviar(t, reintento) {
     t = String(t || '').trim(); if (!t || P.ocupado) return;
+    seguirEjercicioActual();
     P.ultimo = t; P.ocupado = true; ajustar();
     if (!reintento) msgAlumno(t);
     P.q.value = ''; ajustar();
@@ -354,6 +363,74 @@
       .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
   }
 
+  // Una conversación por ejercicio e intento (o la conversación libre): su historial para el modelo y sus mensajes en
+  // pantalla. Al abrir el chat desde otro ejercicio se guarda la actual y se recupera la de ese ejercicio si ya existía;
+  // si no, empieza una limpia. Nunca viaja el contexto de otro ejercicio. Sin preguntar al alumno.
+  var MAX_CONVS = 8;
+  function claveConv(c) { return c ? String(c.itemId || c.enunciado || '') + '|' + String(c.respuestaAlumno || '') : 'general'; }
+  function cambiarConversacion(c, payload, ctxApp) {
+    var k = claveConv(c);
+    if (P.tutor && P.clave === k) { ponerEjercicio(c, payload, ctxApp); return false; }
+    if (P.tutor) {
+      var nodos = Array.prototype.slice.call(P.msgs.childNodes);
+      nodos.forEach(function (n) { n.remove(); });
+      P.convs[P.clave] = { tutor: P.tutor, nodos: nodos, porqueDado: P.porqueDado, usado: Date.now() };
+      var ks = Object.keys(P.convs);
+      if (ks.length > MAX_CONVS) { ks.sort(function (a, b) { return P.convs[a].usado - P.convs[b].usado; }); delete P.convs[ks[0]]; }
+    }
+    var g = P.convs[k]; delete P.convs[k];
+    P.clave = k;
+    if (g) {
+      var usadas = P.tutor ? P.tutor.metricas().usadasHoy : 0;
+      P.conv++; P.ocupado = false; P.insistir = false;   // una respuesta pendiente de otra conversación ya no se mostrará
+      P.tutor = g.tutor; P.porqueDado = g.porqueDado || {};
+      if (P.tutor.sincronizarUso) P.tutor.sincronizarUso(usadas);
+      g.nodos.forEach(function (n) { P.msgs.appendChild(n); });
+    } else nuevoTutor();
+    ponerEjercicio(c, payload, ctxApp);
+    bajar();
+    return !g;
+  }
+  // Si con el panel abierto aparece la corrección de OTRO ejercicio (por ejemplo, con el teclado detrás del panel), la
+  // conversación pasa a ese ejercicio antes de enviar nada: nunca se pregunta con el ejercicio anterior.
+  function seguirEjercicioActual() {
+    if (!P || !P.ejercicio || !ULTIMO || !ULTIMO.host || !ULTIMO.host.isConnected || ULTIMO.ejercicio === P.ejercicio) return;
+    if ((ULTIMO.n || 0) <= (P.vistoN || 0) || claveConv(ULTIMO.ejercicio) === P.clave) return;   // no es una corrección nueva
+    entrarEjercicio({ ejercicio: ULTIMO.ejercicio, payload: ULTIMO.payload, ctx: ULTIMO.ctx, explicacion: ULTIMO.explicacion }, true);
+  }
+  // La explicación que el alumno YA recibió debajo de la corrección entra a la conversación de ese ejercicio tal cual: no se
+  // vuelve a generar (sin llamada nueva) y Riso la tiene en cuenta en lo que sigue. Una sola vez por ejercicio e intento.
+  function sembrar(c, explicacion) {
+    var k = c.itemId + '|' + c.respuestaAlumno;
+    if (!explicacion || !explicacion.texto || P.sembrado[k]) return false;
+    P.sembrado[k] = 1; P.explicados[k] = 1; P.porqueDado[k] = 1;
+    msgRiso({ capa: 1, texto: explicacion.texto, ej: explicacion.ej, aviso: 'Es la explicación que te di debajo del ejercicio.' });
+    if (P.tutor.anotar) P.tutor.anotar('Explícame más', explicacion.texto + (explicacion.ej[0] ? ' Ejemplo mostrado: ' + explicacion.ej[0][0] : ''));
+    return true;
+  }
+  // Entrar a la conversación de un ejercicio: la suya (o una nueva) y, si Riso ya lo explicó debajo de la corrección, esa
+  // explicación entra tal cual (sin pedirla otra vez). aviso: el cambio fue automático (se dice en una línea).
+  function entrarEjercicio(opts, aviso) {
+    P.vistoN = ULTIMO ? (ULTIMO.n || 0) : 0;
+    var nuevo = cambiarConversacion(opts.ejercicio, opts.payload, opts.ctx);
+    var k = opts.ejercicio.itemId + '|' + opts.ejercicio.respuestaAlumno;
+    if (aviso && nuevo) msgRiso({ capa: 1, texto: 'Ahora hablamos del ejercicio «' + opts.ejercicio.enunciado.slice(0, 90) + '».' });
+    if (sembrar(opts.ejercicio, opts.explicacion)) {
+      if (!aviso) msgRiso({ capa: 1, texto: '¿Qué parte no te quedó clara? Puedo explicártelo de otra forma, darte más ejemplos o resolver otra duda.' });
+    } else if (nuevo && !aviso) msgRiso({ capa: 1, texto: opts.ejercicio.acerto ? '¡Bien hecho! Si quieres, te doy otro ejemplo, un truco para recordarlo o resolvemos otra duda.' : '¿Qué parte no te quedó clara? Puedo explicarte por qué, darte otro ejemplo o ayudarte con la pronunciación.' });
+  }
+  // Cupo real del servidor (modo chat_status: sin IA, 0 neuronas). Una sola petición aunque la pidan varias conversaciones a
+  // la vez. Lo usa el motor solo cuando el cupo guardado dice «límite».
+  var REVISANDO = null;
+  function revisarCupo() {
+    if (REVISANDO) return REVISANDO;
+    REVISANDO = consultarEstado(true).then(function (st) {
+      if (!st || st.enabled !== true) return null;
+      ESTADO = st;
+      return { cupo: st.cupo || 0, usadas: st.usadas || 0 };
+    }).catch(function () { return null; }).then(function (r) { REVISANDO = null; return r; });
+    return REVISANDO;
+  }
   // Un motor por conversación: el historial que viaja al modelo y las respuestas ya dadas pertenecen a UN ejercicio (o a la
   // conversación libre). El uso del día se conserva.
   function nuevoTutor() {
@@ -361,7 +438,8 @@
     root.RisoTutor.CONFIG.cuotaDiaria[plan] = ESTADO.cupo || 0;
     P.porqueDado = {};
     P.conv++; P.ocupado = false; P.insistir = false;   // una respuesta pendiente de la conversación anterior ya no se mostrará
-    P.tutor = root.RisoTutor.crear({ plan: plan, usadasHoy: usadas, generar: generar,
+    P.tiempos = P.tiempos || [];
+    P.tutor = root.RisoTutor.crear({ plan: plan, usadasHoy: usadas, generar: generar, revisarCupo: revisarCupo, tiempos: P.tiempos,
       medir: function (m) { P.lote.push(m); if (P.lote.length >= 20) enviarLote(); } });
   }
   var foco = null;
@@ -373,26 +451,17 @@
     P.raiz.hidden = false; d.documentElement.classList.add('rsa-abierto');
     return motorListo().then(function () {
       // El saludo solo abre una conversación general; en la de un ejercicio, Riso va directo al grano.
-      if (!P.tutor) { nuevoTutor(); if (!opts.ejercicio && !(ULTIMO && ULTIMO.host && ULTIMO.host.isConnected)) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo }); }
+      if (!P.tutor) { nuevoTutor(); P.clave = 'general'; if (!opts.ejercicio && !(ULTIMO && ULTIMO.host && ULTIMO.host.isConnected)) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo }); }
       // Desde la barra superior o Inicio: si en pantalla sigue la corrección de un ejercicio, la conversación es sobre ese
       // ejercicio; si no (pasó al siguiente, o no hay ejercicio), es una conversación libre. Nunca la del ejercicio anterior.
-      if (!opts.ejercicio && ULTIMO && ULTIMO.host && ULTIMO.host.isConnected) opts = { ejercicio: ULTIMO.ejercicio, payload: ULTIMO.payload, ctx: ULTIMO.ctx };
+      if (!opts.ejercicio && ULTIMO && ULTIMO.host && ULTIMO.host.isConnected) opts = { ejercicio: ULTIMO.ejercicio, payload: ULTIMO.payload, ctx: ULTIMO.ctx, explicacion: ULTIMO.explicacion };
       if (opts.ejercicio) {
-        var nuevo = !P.ejercicio || P.ejercicio !== opts.ejercicio;
-        if (nuevo) nuevoTutor();   // otro ejercicio: conversación nueva para el modelo (la pantalla conserva lo anterior)
-        ponerEjercicio(opts.ejercicio, opts.payload, opts.ctx);
-        var k = opts.ejercicio.itemId + '|' + opts.ejercicio.respuestaAlumno;
-        if (opts.explicacion && opts.explicacion.texto && !P.sembrado[k]) {
-          // La explicación que el alumno YA recibió debajo de la corrección entra a la conversación tal cual: no se vuelve
-          // a generar (sin llamada nueva) y Riso la tiene en cuenta en lo que sigue.
-          P.sembrado[k] = 1; P.explicados[k] = 1; P.porqueDado[k] = 1;
-          msgRiso({ capa: 1, texto: opts.explicacion.texto, ej: opts.explicacion.ej, aviso: 'Es la explicación que te di debajo del ejercicio.' });
-          if (P.tutor.anotar) P.tutor.anotar('Explícame más', opts.explicacion.texto + (opts.explicacion.ej[0] ? ' Ejemplo mostrado: ' + opts.explicacion.ej[0][0] : ''));
-          msgRiso({ capa: 1, texto: '¿Qué parte no te quedó clara? Puedo explicártelo de otra forma, darte más ejemplos o resolver otra duda.' });
-        } else if (nuevo) msgRiso({ capa: 1, texto: opts.ejercicio.acerto ? '¡Bien hecho! Si quieres, te doy otro ejemplo, un truco para recordarlo o resolvemos otra duda.' : '¿Qué parte no te quedó clara? Puedo explicarte por qué, darte otro ejemplo o ayudarte con la pronunciación.' });
+        // Otro ejercicio (o intento): su propia conversación, la que ya tenía o una nueva. Nada del ejercicio anterior.
+        entrarEjercicio(opts, false);
       } else if (P.ejercicio || !P.chips.childNodes.length) {
-        if (P.ejercicio) nuevoTutor();
-        ponerEjercicio(null, null);
+        P.vistoN = ULTIMO ? (ULTIMO.n || 0) : 0;
+        // conversación libre: la general (sin el contexto de ningún ejercicio); si empieza ahora, Riso saluda
+        if (cambiarConversacion(null, null) && !P.msgs.childNodes.length) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo });
       }
       setTimeout(function () { try { P.q.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso. Revisa tu conexión e inténtalo de nuevo.' }); });
