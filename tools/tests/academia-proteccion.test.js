@@ -164,7 +164,9 @@ const contentFile = path.join(FU.privDir, 'contenido', 'articulos.json'), audioF
     const hits = [];
     // Frases genericas de la interfaz o textos que YA eran publicos en main (blog, temas) no cuentan: solo lo nuevo del curso.
     const inMain = (f, str) => { try{ return execFileSync('git', ['show', 'main:' + f], { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString().indexOf(str) !== -1; }catch(e){ return false; } };
-    strings.forEach(s => { pub.forEach(([f, t]) => { if(t.indexOf(s) !== -1 && !inMain(f, s)) hits.push(f + ' :: ' + s.slice(0, 60)); }); });
+    // Los nombres de los temas (temas.js) son publicos desde siempre: si la frase ya estaba ahi en main, no es contenido nuevo
+    // del curso aunque ahora aparezca en otro archivo (p. ej. «A o an: depende del sonido, no de la letra» en app.js).
+    strings.forEach(s => { pub.forEach(([f, t]) => { if(t.indexOf(s) !== -1 && !inMain(f, s) && !inMain('temas.js', s)) hits.push(f + ' :: ' + s.slice(0, 60)); }); });
     assert.deepStrictEqual(hits.slice(0, 5), [], 'contenido premium en archivos publicos (' + hits.length + ')');
     // el manifiesto de audio publico no lista el audio del Curso 3
     const man = fs.readFileSync(path.join(root, 'academia-audio.js'), 'utf8'); assert.ok(!/articulos/.test(man));

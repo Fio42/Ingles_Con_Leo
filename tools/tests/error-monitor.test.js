@@ -363,7 +363,10 @@ test('todas las páginas cargan error-monitor.js UNA vez, en el <head> y como el
     assert.strictEqual((h.match(/error-monitor\.js/g) || []).length, 1, p);
     // El JSON-LD no ejecuta nada. academia-lanzamiento.js (interruptor de ~1 KB, sin red, con try/catch) se carga antes a proposito
     // para fijar window.ACADEMIA_LIVE sin parpadeo: no cuenta como "primer script".
-    const scripts = [...h.matchAll(/<script\b[^>]*>/g)].filter(m => !/ld\+json/.test(m[0]) && !/academia-lanzamiento\.js/.test(m[0]));
+    // tema.js (selector Claro/Oscuro, sin red) tambien va antes a proposito: debe fijar el tema ANTES de pintar para que no
+    // haya destello. Limite conocido: un error dentro de tema.js no lo veria el monitor (no hace peticiones ni toca datos).
+    const antesDelMonitor = m => /academia-lanzamiento\.js/.test(m[0]) || /<script src="tema\.js\?v=[^"]*"><\/script>/.test(m[0] + '</script>');
+    const scripts = [...h.matchAll(/<script\b[^>]*>/g)].filter(m => !/ld\+json/.test(m[0]) && !antesDelMonitor(m));
     assert(scripts.length > 0, p);
     assert(/error-monitor\.js\?v=/.test(scripts[0][0]), p + ': el primer script ejecutable debe ser error-monitor.js, no ' + scripts[0][0].slice(0, 80));
     assert(scripts[0].index < h.indexOf('</head>'), p + ': debe estar dentro de <head>');
