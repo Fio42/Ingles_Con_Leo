@@ -130,6 +130,8 @@ async function partC(PGlite){
       applyMistakeResults: async items => { const r = await client.rpc('apply_mistake_results', { p_items: items }); return { ok: !r.error }; },
       pushSession: async s => { pushed.push(s); }
     }, extra || {});
+    // cada "dispositivo" es una pagina nueva: empieza con su propio estado de red (en el navegador vive por pagina)
+    if(Nube.red) Nube.red._reiniciar();
     return { n: Nube.create(env), pushed, net: net || {}, client };
   }
   const q = async (db, sql, p) => (await db.query(sql, p)).rows;
@@ -199,7 +201,7 @@ async function partC(PGlite){
     const r = await d.n.save(() => st);
     assert.deepStrictEqual([r.ok, r.reason, d.n.dirty, d.n.online], [false, 'net', true, false]);
     assert.strictEqual((await q(db, 'select count(*)::int n from public.academia_progress'))[0].n, 0);
-    net.down = false;
+    net.down = false; if(Nube.red) Nube.red.reintentarAhora();   // vuelve la red: la pagina reintenta (evento 'online')
     const r2 = await d.n.save(() => st);
     assert.strictEqual(r2.ok, true); assert.strictEqual(d.n.online, true);
     assert((await q(db, 'select state from public.academia_progress'))[0].state.lessons['am-is-are']);
@@ -225,7 +227,7 @@ async function partC(PGlite){
     const net = {}; const d = await device(db, H.U.a, net); await d.n.boot({});
     d.n.recordAnswer('l1-a1', false); net.down = true;
     assert.strictEqual((await d.n.flushMistakes()).ok, false); assert.strictEqual(d.n.pendingMistakes, 1);
-    net.down = false;
+    net.down = false; if(Nube.red) Nube.red.reintentarAhora();   // vuelve la red: la pagina reintenta (evento 'online')
     assert.strictEqual((await d.n.flushMistakes()).ok, true); assert.strictEqual(d.n.pendingMistakes, 0);
     assert.strictEqual((await q(db, "select fail_count from public.mistake_stats where item_id = 'ac:to-be:l1-a1'"))[0].fail_count, 1);
   });

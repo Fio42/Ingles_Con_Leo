@@ -104,6 +104,72 @@
   /* Registro de los cursos de la pagina: cada curso tiene su propia instancia (progreso, conexion y acceso propios). */
   var SHELL = { apps: {}, primary: null, route: function(){} };
 
+  /* ---------- Sincronizacion de la pagina: una sola cola para todos los cursos ----------
+     Un solo temporizador sube lo pendiente curso por curso (uno a la vez) y se detiene en cuanto el servidor falla o la
+     sesion deja de valer (AcademiaNube.red). Nunca se reintenta sin espera ni para siempre. */
+  var SYNC = { timer: null, corriendo: false, otra: false };
+  function syncProgramar(){
+    if(typeof AcademiaNube === 'undefined' || !AcademiaNube.red) return;
+    var e = AcademiaNube.red.estado();
+    if(e.sesion === 'perdida' || e.detenido) return;     // se reanuda con un evento: sesion recuperada, red, volver a la pestana
+    clearTimeout(SYNC.timer);
+    SYNC.timer = setTimeout(syncPendientes, Math.max(1000, e.pausaHasta - Date.now()));
+  }
+  function syncPendientes(){
+    if(typeof AcademiaNube === 'undefined' || !AcademiaNube.red) return Promise.resolve();
+    if(SYNC.corriendo){ SYNC.otra = true; return Promise.resolve(); }
+    SYNC.corriendo = true; clearTimeout(SYNC.timer);
+    var ids = Object.keys(SHELL.apps), i = 0;
+    function sig(){
+      if(i >= ids.length) return Promise.resolve();
+      if(AcademiaNube.red.bloqueo()){ syncProgramar(); return Promise.resolve(); }
+      var app = SHELL.apps[ids[i++]];
+      return Promise.resolve(app && app.sync ? app.sync() : null).then(sig, sig);
+    }
+    function fin(){ SYNC.corriendo = false; if(SYNC.otra){ SYNC.otra = false; syncProgramar(); } }
+    return sig().then(fin, fin);
+  }
+  /* La sesion volvio? Solo se reanuda si es la MISMA cuenta de este espacio local; si es otra, la pagina se recarga en el
+     espacio de la nueva cuenta (nada pendiente de una cuenta se envia nunca a otra). */
+  function comprobarSesion(){
+    if(typeof AcademiaNube === 'undefined' || !AcademiaNube.red || typeof LeoBackend === 'undefined') return;
+    if(AC_SFX === '@@g') return;                          // visitante: no hay sesion que vigilar
+    var perdida = AcademiaNube.red.estado().sesion === 'perdida';
+    Promise.resolve().then(function(){ return LeoBackend.getSession(); }).then(function(s){
+      if(!s || !s.user){ if(!perdida) AcademiaNube.red.sesionPerdida(); return; }   // se cerro: se avisa sin hacer peticiones
+      if(!perdida && '@@u:' + s.user.id === AC_SFX) return;
+      if('@@u:' + s.user.id !== AC_SFX){ acReloadOnce(); return; }
+      AcademiaNube.red.sesionRecuperada();
+      syncPendientes();
+    }).catch(function(){});
+  }
+  /* Aviso unico y discreto: no bloquea la practica (el avance sigue guardandose en el dispositivo). */
+  function avisoSesion(e){
+    var box = document.getElementById('acSesionAviso');
+    if(!e || e.sesion !== 'perdida'){ if(box) box.hidden = true; return; }
+    if(!box){
+      box = document.createElement('div'); box.id = 'acSesionAviso'; box.className = 'ac-sesion-aviso'; box.setAttribute('role', 'status');
+      var p = document.createElement('p'); p.className = 'ac-sesion-aviso__t';
+      p.appendChild(document.createTextNode('Tu sesión se cerró. Tu avance sigue guardado en este dispositivo. '));
+      var a = document.createElement('a'); a.href = 'miembros.html?volver=academia.html'; a.textContent = 'Inicia sesión';
+      p.appendChild(a); p.appendChild(document.createTextNode(' para sincronizarlo con tu cuenta.'));
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'ac-sesion-aviso__x'; x.setAttribute('aria-label', 'Cerrar aviso'); x.textContent = '×';
+      x.addEventListener('click', function(){ box.hidden = true; box.dataset.cerrado = '1'; });
+      box.appendChild(p); box.appendChild(x);
+      (document.body || document.documentElement).appendChild(box);
+    }
+    if(box.dataset.cerrado !== '1') box.hidden = false;
+  }
+  try{
+    if(typeof AcademiaNube !== 'undefined' && AcademiaNube.red){
+      AcademiaNube.red.alCambiar(function(e){ avisoSesion(e); if(e.sesion === 'ok' && !e.detenido && e.pausaHasta) syncProgramar(); });
+      window.addEventListener('storage', function(e){ if(!e || !e.key || AC_AUTH.test(e.key)) comprobarSesion(); });
+      window.addEventListener('focus', comprobarSesion);
+      document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ comprobarSesion(); if(AcademiaNube.red.estado().detenido){ AcademiaNube.red.reintentarAhora(); syncPendientes(); } } });
+      window.addEventListener('online', function(){ AcademiaNube.red.reintentarAhora(); comprobarSesion(); syncPendientes(); });
+    }
+  }catch(e){}
+
   /* Espacio local de la cuenta: el avance, el borrador del examen y la caché de membresía llevan el id de la cuenta que tenía
      la sesión al cargar (@@u:<id>; sin sesión @@g). Así el avance de una cuenta nunca se fusiona con la nube de otra.
      Las claves anteriores (sin sufijo) quedan intactas como respaldo; se recuperan con confirmación desde Mi progreso. */
@@ -172,16 +238,25 @@
   }
   function cloudPush(){
     clearTimeout(cloudTimer);
-    if(!NUBE || !NUBE.ready || mode !== 'member') return Promise.resolve();
+    if(!NUBE || !NUBE.ready || mode !== 'member') return Promise.resolve({ ok: true });
     return NUBE.save(function(){ return memState; }, function(merged){ applyMerged(merged); }).then(function(r){
-      if(!r.ok && NUBE.dirty) cloudTimer = setTimeout(cloudPush, 15000);   // sin red: se reintenta solo
+      // Sin sesion valida: no se reintenta (el aviso lo da la pagina y se reanuda al volver la sesion). Otro fallo: UN solo
+      // reintento para toda la pagina, con espera creciente (antes, cada uno de los 11 cursos reintentaba cada 15 s).
+      if(!r.ok && NUBE.dirty && r.reason !== 'sesion') syncProgramar();
+      return r;
     });
   }
   function applyMerged(merged){
     memState = Object.assign(blankState(), memState || {}, merged);
     try{ localStorage.setItem(KEY, JSON.stringify(memState)); }catch(e){}
   }
-  function cloudFlush(){ if(NUBE && NUBE.ready && mode === 'member'){ NUBE.flushAll(); cloudPush(); } }
+  function cloudFlush(){ if(NUBE && NUBE.ready && mode === 'member' && NUBE.pending(loadState)) syncCurso(); }
+  /* Sube lo pendiente de este curso, en orden: primero el avance (lo mas importante) y, solo si el servidor respondio
+     bien, los errores y sesiones en cola. Asi un fallo cuesta una peticion, no varias a la vez. */
+  function syncCurso(){
+    if(!NUBE.pendingProgress(loadState)) return NUBE.flushAll();
+    return cloudPush().then(function(r){ return r && r.ok ? NUBE.flushAll() : r; });
+  }
   /* Estado de la conexion con la cuenta: pending (conectando) | ready | anon (sin sesion) | failed (sin red o error) | off */
   var bootState = NUBE ? 'pending' : 'off';
   /* Quien es el alumno para la academia: member (todo) | free (presentacion + una demostracion) | anon (sin cuenta)
@@ -210,8 +285,12 @@
         refreshAccess().then(function(){ afterReady(r); });
         return;
       }
-      bootState = (r && r.reason === 'anon') ? 'anon' : ((r && r.reason === 'off') ? 'off' : 'failed');
+      // Pagina de una cuenta (su espacio local) sin sesion valida: la sesion se cerro o vencio. No es un visitante: el avance
+      // sigue en el espacio de esa cuenta y se sincroniza cuando ella vuelva a iniciar sesion.
+      if(r && r.reason === 'anon' && AC_SFX !== '@@g' && typeof AcademiaNube !== 'undefined' && AcademiaNube.red){ r = { ok: false, reason: 'sesion' }; AcademiaNube.red.sesionPerdida(); }
+      bootState = (r && r.reason === 'anon') ? 'anon' : ((r && r.reason === 'off') ? 'off' : ((r && r.reason === 'sesion') ? 'sesion' : 'failed'));
       if(bootState === 'anon'){ mode = 'anon'; cacheMember(false); }
+      else if(bootState === 'sesion') mode = cachedMember() ? 'member' : 'unknown';   // se reconecta solo cuando vuelva la sesion
       else if(bootState === 'failed') mode = cachedMember() ? 'member' : 'unknown';
       else mode = 'off';
       var w2 = bootWaiters; bootWaiters = []; w2.forEach(function(f){ f(); });
@@ -230,7 +309,7 @@
         if(w.length) w.forEach(function(f){ f(); }); else if(!busy || mode !== 'member') route();
       }
   }
-  window.addEventListener('online', function(){ if(!NUBE) return; if(bootState === 'failed'){ bootTries = 0; bootCloud(); } else if(bootState === 'ready' && mode === 'member'){ NUBE.flushAll(); cloudPush(); } });
+  window.addEventListener('online', function(){ if(NUBE && bootState === 'failed'){ bootTries = 0; bootCloud(); } });   // lo pendiente lo sube syncPendientes (uno a la vez)
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') cloudFlush(); });
   window.addEventListener('pagehide', cloudFlush);
 
@@ -1635,7 +1714,8 @@
     }
     apps.forEach(function(a){ a.logrosBlock(many).forEach(function(n){ root.appendChild(n); }); });
     if(NUBE && NUBE.ready){
-      root.appendChild(el('p', { class: 'ac-hero-meta ac-sync', id: 'acSync', text: NUBE.online ? 'Tu avance se guarda en tu cuenta y lo ves en cualquier dispositivo.' : 'Sin conexión: tu avance se guardará en tu cuenta al volver.' }));
+      var sinSesion = typeof AcademiaNube !== 'undefined' && AcademiaNube.red && AcademiaNube.red.estado().sesion === 'perdida';
+      root.appendChild(el('p', { class: 'ac-hero-meta ac-sync', id: 'acSync', text: sinSesion ? 'Inicia sesión para sincronizar tu avance; mientras tanto se guarda en este dispositivo.' : (NUBE.online ? 'Tu avance se guarda en tu cuenta y lo ves en cualquier dispositivo.' : 'Sin conexión: tu avance se guardará en tu cuenta al volver.') }));
     }
     var reset = el('div', { class: 'ac-reset' });
     function drawReset(confirm){
@@ -1881,6 +1961,13 @@
   var api = {
     id: courseId, primary: PRIMARY, dispatch: dispatch, stopAudio: stopAudio, visible: visible,
     mode: function(){ return mode; }, boot: function(){ if(NUBE) bootCloud(); },
+    /* Sube lo pendiente de este curso (progreso, errores y sesiones). Si el arranque quedo detenido por la sesion, rearranca. */
+    sync: function(){
+      if(!NUBE) return Promise.resolve({ ok: true });
+      if(bootState === 'sesion'){ bootState = 'pending'; bootCloud(); return Promise.resolve({ ok: true }); }
+      if(!NUBE.ready || mode !== 'member' || !NUBE.pending(loadState)) return Promise.resolve({ ok: true });
+      return syncCurso();
+    },
     heroSection: heroSection, badgeInfo: badgeInfo, reviewSection: reviewSection, practiceCard: practiceCard, logrosBlock: logrosBlock, presentCard: presentCard,
     title: COURSE.title, cb: CB, doneCount: doneCount,
     /* Solo LECTURA para la interfaz 2.0 (v2/v2-academia.js): no cambia estado, progreso ni reglas. */

@@ -19,6 +19,54 @@
 var AcademiaNube = (function(){
   'use strict';
 
+  /* ---------------- Estado de la conexion con la cuenta (compartido por TODOS los cursos de la pagina) ----------------
+     Cada curso tiene su propia sincronizacion, pero la sesion y el servidor son los mismos: si uno descubre que la
+     sesion ya no vale o que el servidor falla, los demas se enteran y no lo repiten (antes, 11 cursos reintentaban
+     cada uno cada 15 s: una solicitud cada 1,4 s sin fin).
+     - sesion 'perdida' (401, token vencido o revocado): no se manda nada que requiera la cuenta hasta que vuelva una
+       sesion valida de la MISMA cuenta (sesionRecuperada). El avance sigue guardandose en el dispositivo.
+     - fallos temporales (sin red, 429, 5xx) o permiso negado con sesion valida (403): espera creciente compartida
+       (15 s, 30 s, 1 min... hasta 10 min) y, tras 8 seguidos, se detiene hasta que algo cambie (red, volver a la
+       pestana, una accion del alumno: reintentarAhora). */
+  var RED = { sesion: 'ok', pausaHasta: 0, fallos: 0, oyentes: [] };
+  var MAX_FALLOS = 8;
+  function redEstado(){ return { sesion: RED.sesion, pausaHasta: RED.pausaHasta, fallos: RED.fallos, detenido: RED.fallos >= MAX_FALLOS }; }
+  function redAvisar(){ var e = redEstado(); RED.oyentes.slice().forEach(function(f){ try{ f(e); }catch(x){} }); }
+  /* Tipo de respuesta de Supabase: ok | sesion | permiso | temporal */
+  function clasificar(r, excepcion){
+    if(excepcion || !r) return 'temporal';
+    if(!r.error) return 'ok';
+    var st = Number(r.status) || 0, code = String(r.error.code || ''), msg = String(r.error.message || '');
+    if(st === 401 || /^PGRST30\d$/.test(code) || /jwt (expired|malformed)|invalid jwt|refresh token/i.test(msg)) return 'sesion';
+    if(st === 403) return 'permiso';
+    return 'temporal';                           // sin red (0), 429, 5xx, o algo inesperado: espera creciente
+  }
+  function registrar(tipo){
+    if(tipo === 'ok'){ if(RED.fallos || RED.pausaHasta){ RED.fallos = 0; RED.pausaHasta = 0; redAvisar(); } return; }
+    if(tipo === 'sesion'){ if(RED.sesion !== 'perdida'){ RED.sesion = 'perdida'; redAvisar(); } return; }
+    RED.fallos++;
+    RED.pausaHasta = Date.now() + Math.min(15000 * Math.pow(2, Math.min(RED.fallos - 1, 6)), 600000);
+    redAvisar();
+  }
+  /* '' si se puede llamar ahora; si no, el motivo: sesion | detenido | espera */
+  function bloqueo(){
+    if(RED.sesion === 'perdida') return 'sesion';
+    if(RED.fallos >= MAX_FALLOS) return 'detenido';
+    if(Date.now() < RED.pausaHasta) return 'espera';
+    return '';
+  }
+  var red = {
+    estado: redEstado,
+    bloqueo: bloqueo,
+    alCambiar: function(fn){ RED.oyentes.push(fn); return function(){ RED.oyentes = RED.oyentes.filter(function(x){ return x !== fn; }); }; },
+    sesionRecuperada: function(){ var c = RED.sesion !== 'ok' || RED.fallos || RED.pausaHasta; RED.sesion = 'ok'; RED.fallos = 0; RED.pausaHasta = 0; if(c) redAvisar(); },
+    /* La pagina comprobo que ya no hay sesion (p. ej. se cerro en otro dispositivo): se detiene sin gastar ninguna peticion. */
+    sesionPerdida: function(){ registrar('sesion'); },
+    reintentarAhora: function(){ if(RED.fallos || RED.pausaHasta){ RED.fallos = 0; RED.pausaHasta = 0; redAvisar(); } },
+    _reiniciar: function(){ RED.sesion = 'ok'; RED.fallos = 0; RED.pausaHasta = 0; RED.oyentes = []; },
+    clasificar: clasificar
+  };
+
   var BADGE_CACHE = {};   // insignias ya consultadas: { 'cuenta|curso': { client, p } } (compartido por todos los cursos de la pagina)
   var CLEAN_KEYS = ['v', 'lessons', 'resume', 'last', 'missed', 'cleared', 'exam', 'goal', 'goalAt', 'days', 'completions', 'snooze', 'returnTo'];
 
@@ -102,6 +150,13 @@ var AcademiaNube = (function(){
     return out;
   }
   function sameState(a, b){ return JSON.stringify(cleanState(a)) === JSON.stringify(cleanState(b)); }
+  /* Un curso que el alumno nunca abrio: no hace falta crear su fila en la nube (antes, cada visita guardaba los 11). */
+  function emptyState(st){
+    st = cleanState(st || {});
+    var n = function(o){ return isObj(o) ? Object.keys(o).length : 0; }, l = function(a){ return Array.isArray(a) ? a.length : 0; };
+    return !n(st.lessons) && !n(st.resume) && !n(st.missed) && !n(st.cleared) && !l(st.days) && !l(st.completions) && !st.last && !st.goal &&
+      !(st.exam && (l(st.exam.attempts) || st.exam.best));
+  }
 
   /* ---------------- Cliente ---------------- */
   /* env: { enabled, getClient(), getSession(), applyMistakeResults(items), pushSession(session), now() }
@@ -116,6 +171,7 @@ var AcademiaNube = (function(){
 
     async function boot(localState){
       if(!enabled()) return { ok: false, reason: 'off' };
+      if(bloqueo() === 'sesion') return { ok: false, reason: 'sesion' };
       var sess = null;
       try{ sess = await env.getSession(); }catch(e){}
       if(!sess || !sess.user){ return { ok: false, reason: 'anon' }; }
@@ -124,14 +180,14 @@ var AcademiaNube = (function(){
       var row = null;
       try{
         var r = await client().from('academia_progress').select('state,version').eq('course_id', courseId).maybeSingle();
-        if(r.error){ return { ok: false, reason: 'db' }; }
+        if(r.error){ var tb = clasificar(r); registrar(tb); return { ok: false, reason: tb === 'sesion' ? 'sesion' : 'db' }; }
         row = r.data;
       }catch(e){ return { ok: false, reason: 'net' }; }
       S.version = row ? row.version : 0;
       S.remote = row ? row.state : null;
       S.ready = true;
       var merged = mergeStates(row ? row.state : {}, localState || {});
-      var changed = !row || !sameState(merged, row.state);
+      var changed = row ? !sameState(merged, row.state) : !emptyState(merged);
       if(changed){ S.dirty = true; }
       return { ok: true, state: merged, changed: changed, hadRemote: !!row };
     }
@@ -139,12 +195,14 @@ var AcademiaNube = (function(){
     /* Guarda con versión. Ante un conflicto (otro dispositivo guardó antes) fusiona y reintenta. */
     async function save(getState, onMerged){
       if(!S.ready || S.saving) { S.dirty = true; return { ok: false, reason: S.ready ? 'busy' : 'notready' }; }
+      var bl = bloqueo(); if(bl){ S.dirty = true; return { ok: false, reason: bl }; }   // nada se pierde: queda pendiente
       S.saving = true; S.dirty = false;
       try{
         for(var i = 0; i < 4; i++){
           var st = cleanState(getState());
           var r = await client().rpc('academia_save_progress', { p_course: courseId, p_state: st, p_base_version: S.version });
-          if(r.error || !r.data){ S.online = false; S.dirty = true; return { ok: false, reason: 'net' }; }
+          if(r.error || !r.data){ var t = r.error ? clasificar(r) : 'temporal'; registrar(t); if(t !== 'sesion') S.online = false; S.dirty = true; return { ok: false, reason: t === 'sesion' ? 'sesion' : 'net' }; }
+          registrar('ok');
           var d = r.data;
           if(d.ok){ S.version = d.version; S.remote = st; S.online = true; return { ok: true, version: d.version }; }
           if(d.conflict){
@@ -156,7 +214,7 @@ var AcademiaNube = (function(){
           S.dirty = false; return { ok: false, reason: d.error || 'rejected' };
         }
         S.dirty = true; return { ok: false, reason: 'conflict' };
-      } catch(e){ S.online = false; S.dirty = true; return { ok: false, reason: 'net' }; }
+      } catch(e){ registrar('temporal'); S.online = false; S.dirty = true; return { ok: false, reason: 'net' }; }
       finally { S.saving = false; }
     }
 
@@ -221,6 +279,7 @@ var AcademiaNube = (function(){
     }
     async function doFlushMistakes(){
       if(!S.ready || !S.user) return { ok: true, n: 0, pending: S.user ? qCount(qRead()) : 0 };
+      if(bloqueo()) return { ok: false, n: 0, pending: qCount(qRead()) };   // quedan en la cola del dispositivo
       seal();
       var sent = 0, failed = false;
       var batches = qRead().batches.slice();
@@ -228,8 +287,9 @@ var AcademiaNube = (function(){
         var b = batches[i], res = null;
         try{
           var r = await client().rpc('academia_apply_mistakes', { p_batch: b.id, p_items: b.items });
+          registrar(clasificar(r));
           res = r && !r.error ? r.data : null;
-        }catch(e){ res = null; }
+        }catch(e){ registrar('temporal'); res = null; }
         if(res && res.ok){ sent += b.items.length; qMutate(function(q){ q.batches = q.batches.filter(function(x){ return x.id !== b.id; }); }); continue; }
         if(res && (res.error === 'bad' || res.error === 'members' || res.error === 'limit')){ S.dropped += b.items.length; qMutate(function(q){ q.batches = q.batches.filter(function(x){ return x.id !== b.id; }); }); continue; }   // el servidor lo rechaza para siempre
         if(res && res.error === 'engine'){ S.queuedServer++; qMutate(function(q){ q.batches = q.batches.filter(function(x){ return x.id !== b.id; }); }); continue; }  // el servidor lo guardó pendiente y lo reintenta
@@ -262,13 +322,15 @@ var AcademiaNube = (function(){
     function flushSessions(){ sessChain = sessChain.then(doFlushSessions, doFlushSessions); return sessChain; }
     async function doFlushSessions(){
       if(!S.ready || !S.user) return { ok: false };
+      if(bloqueo()) return { ok: false };
       var list = qRead().sessions.slice(), failed = false;
       for(var i = 0; i < list.length; i++){
         var ss = list[i], res = null;
         try{
           var r = await client().rpc('academia_record_session', { p_course: courseId, p_session: ss });
+          registrar(clasificar(r));
           res = r && !r.error ? r.data : null;
-        }catch(e){ res = null; }
+        }catch(e){ registrar('temporal'); res = null; }
         var done = res && (res.ok || res.error === 'bad' || res.error === 'members' || res.error === 'limit');
         if(done){
           qMutate(function(q){ q.sessions = q.sessions.filter(function(x){ return x.startedAt !== ss.startedAt; }); });
@@ -282,9 +344,10 @@ var AcademiaNube = (function(){
     /* Todo lo pendiente de la cuenta: errores, sesiones y envíos que el servidor dejó en espera. */
     async function flushAll(){
       if(!S.ready) return { ok: false };
+      if(bloqueo()) return { ok: false, reason: bloqueo() };
       var a = await flushMistakes();
       var b = await flushSessions();
-      try{ await client().rpc('academia_retry_pending'); }catch(e){}
+      if(!bloqueo()){ try{ registrar(clasificar(await client().rpc('academia_retry_pending'))); }catch(e){ registrar('temporal'); } }
       return { ok: a.ok && b.ok };
     }
 
@@ -308,8 +371,10 @@ var AcademiaNube = (function(){
     /* ---- examen oficial ---- */
     function rpcCall(name, args){ return rpc(name, args); }
     async function rpc(name, args){
+      if(bloqueo() === 'sesion') return { ok: false, error: 'net' };
       try{
         var r = await client().rpc(name, args);
+        if(r.error && clasificar(r) === 'sesion') registrar('sesion');   // las demas fallas aqui las maneja la pantalla
         if(r.error || !r.data) return { ok: false, error: 'net' };
         return r.data;
       }catch(e){ return { ok: false, error: 'net' }; }
@@ -357,11 +422,14 @@ var AcademiaNube = (function(){
 
     return { boot: boot, save: save, recordAnswer: recordAnswer, flushMistakes: flushMistakes, recordLesson: recordLesson, flushAll: flushAll, flushSessions: flushSessions, access: access, demoStart: demoStart, demoFinish: demoFinish,
       content: content, signAudio: signAudio, examStatus: examStatus, examStart: examStart, examSubmit: examSubmit, badge: badge,
+      /* hay algo que subir: estado distinto del ultimo guardado, o errores / sesiones en la cola */
+      pendingProgress: function(getState){ return !!S.ready && (S.dirty || (S.remote ? !sameState(getState(), S.remote) : !emptyState(getState()))); },
+      pending: function(getState){ var st = getState(); return !!S.ready && (S.dirty || (S.remote ? !sameState(st, S.remote) : !emptyState(st)) || (S.user ? qCount(qRead()) + qRead().sessions.length : 0) > 0); },
       get ready(){ return S.ready; }, get dirty(){ return S.dirty; }, get online(){ return S.online; }, get version(){ return S.version; },
       get pendingMistakes(){ return S.user ? qCount(qRead()) : pre.length; }, get pendingSessions(){ return S.user ? qRead().sessions.length : 0; },
       get dropped(){ return S.dropped; }, get queuedInServer(){ return S.queuedServer; }, enabled: enabled };
   }
 
-  return { create: create, mergeStates: mergeStates, cleanState: cleanState, sameState: sameState, KEYS: CLEAN_KEYS.slice() };
+  return { create: create, mergeStates: mergeStates, cleanState: cleanState, sameState: sameState, emptyState: emptyState, red: red, KEYS: CLEAN_KEYS.slice() };
 })();
 if(typeof module !== 'undefined' && module.exports) module.exports = AcademiaNube;

@@ -50,6 +50,11 @@ const BANK = [];
       storage: opt.storage || MEM(),
       localDailyCount: () => opt.local || 0, setLocalDailyCount: n => { opt.local = n; }
     };
+    // cada "dispositivo" es una pagina nueva: empieza con su propio estado de red (en el navegador vive por pagina)
+    if(!opt.mismaPagina && Nube.red) Nube.red._reiniciar();
+    // tras un fallo la pagina ya no reintenta al instante: espera, o reintenta cuando vuelve la red ('online'), al volver
+    // a la pestana o con una accion del alumno. volvio() hace lo que hace la pagina en ese momento (red.reintentarAhora).
+    net.volvio = () => { net.down = false; net.loseReply = null; if(Nube.red) Nube.red.reintentarAhora(); };
     return { n: Nube.create(env), storage: env.storage, net };
   }
   const stat = async (db, uid, id) => (await q(db, 'select fail_count, correct_streak, status from public.mistake_stats where user_id = $1 and item_id = $2', [uid, id]))[0];
@@ -235,7 +240,7 @@ const BANK = [];
     assert.strictEqual(b.ok, false);                          // no hay red: la academia sigue local
     d.n.recordAnswer('l2-a1', false);
     assert.strictEqual(d.n.pendingMistakes, 1);
-    d.net.down = false;
+    d.net.volvio();
     assert.strictEqual((await d.n.boot({})).ok, true);       // la pagina reintenta al volver la red
     assert.strictEqual((await d.n.flushAll()).ok, true);
     assert.strictEqual((await stat(db, A, 'ac:to-be:l2-a1')).fail_count, 1);
@@ -249,7 +254,7 @@ const BANK = [];
     const f = await d.n.flushMistakes();
     assert.strictEqual(f.ok, false); assert.strictEqual(d.n.pendingMistakes, 1, 'el cliente no sabe si llego: lo conserva');
     assert.strictEqual((await stat(db, A, 'ac:to-be:l1-a1')).fail_count, 1, 'la base ya lo habia aplicado');
-    d.net.loseReply = null;
+    d.net.volvio();
     assert.strictEqual((await d.n.flushMistakes()).ok, true);
     assert.strictEqual(d.n.pendingMistakes, 0);
     assert.strictEqual((await stat(db, A, 'ac:to-be:l1-a1')).fail_count, 1, 'sigue en 1');
@@ -311,7 +316,7 @@ const BANK = [];
     await d.n.recordLesson({ n: 1 }, lessonRes, t0);
     assert.strictEqual(d.n.pendingSessions, 1);
     assert.strictEqual((await q(db, 'select count(*)::int n from public.progress_sessions'))[0].n, 1);
-    d.net.loseReply = null;
+    d.net.volvio();
     await d.n.recordLesson({ n: 1 }, lessonRes, t0);          // misma pantalla final, mismo inicio
     await d.n.flushSessions(); await d.n.flushAll();
     assert.strictEqual(d.n.pendingSessions, 0);
