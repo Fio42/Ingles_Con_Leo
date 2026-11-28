@@ -49,3 +49,25 @@ html.rsa-abierto{overflow:hidden}
 .rsa__enviar:disabled{opacity:.5;cursor:default}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .rsa-m--ri.is-error{background:#3A2422}}
 html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
+.rsa-pasos__intro{margin-top:10px;font-weight:700}
+.rsa-paso{display:block;margin-top:6px}
+
+/* Riso presenta las recomendaciones automáticas (mismos textos y enlaces de siempre) */
+.rsa-rec{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--v2-text-3,var(--k-text-3,#6B7287))}
+.rsa-rec b{font-weight:900}
+.rsa-rec span{font-weight:700;text-transform:none;letter-spacing:0;font-size:.85rem}
+.rsa-rec span::before{content:"· ";}
+.rsa-rec .rsa-rec__av{width:26px;height:31px;object-fit:contain;flex:none}
+.rsa-why{display:flex;align-items:flex-start;gap:8px}
+.rsa-why .rsa-why__av{width:22px;height:26px;object-fit:contain;flex:none;margin-top:-2px}
+
+/* Flujo bajo la corrección de Profe Leo: Riso se presenta, «Explícame más», y luego «¿Todavía tienes dudas?» */
+.rsa-intro{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.rsa-intro .rsa-intro__av{width:28px;height:34px;object-fit:contain;flex:none}
+.rsa-intro__t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.rsa-intro__t b{font-size:.9rem}
+.rsa-intro__t span{font-size:.78rem;color:var(--v2-text-3,var(--k-text-3,#6B7287))}
+.rsa-flujo .leo-ai-answer .leo-ai-head.is-riso{display:none}   /* Riso ya se presentó justo arriba: una sola presentación */
+.rsa-sigue{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.rsa-sigue__t{font-size:.88rem;color:var(--v2-text-2,var(--k-text-2,#5A6178))}
+/* el botón usa el mismo estilo que «Explícame más» (.leo-ai-btn), ya probado en modo claro y oscuro */

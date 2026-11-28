@@ -1304,19 +1304,49 @@ function microPracticeHref(m, start){
   const tema = (typeof TEMA_BY_ID !== 'undefined' && TEMA_BY_ID[m.tema]) || {};
   return planFocusHref(tema.family, !!start, m.tema) + '&micro=' + encodeURIComponent(m.id);
 }
+// Nombre limpio de un tema para frases y botones. Algunos temas traen una descripción en el nombre («A lot of: sirve para
+// los dos»); en una frase o un botón va solo el nombre. No basta con cortar en los dos puntos: en «Presente simple: don't
+// y doesn't» lo importante va después. Un tema que no está aquí se muestra con su nombre completo (como siempre).
+// Los números pequeños van en palabras (ejercicio y error son masculinos: «un error», «dos ejercicios»).
+const TEMA_NOMBRE_CORTO = {
+  'Condicional 1: algo probable': 'Condicional 1',
+  'Condicional 2: algo imaginario': 'Condicional 2',
+  'Condicional 3: el pasado que ya no se puede cambiar': 'Condicional 3',
+  'Matices: formal, natural y -ed vs -ing': 'Formal, natural y -ed vs -ing',
+  'Pasado continuo: was o were + verbo con -ing': 'Pasado continuo',
+  'Much y many: contable o incontable': 'Much y many',
+  'A lot of: sirve para los dos': 'A lot of',
+  'Some y any: frases afirmativas y negativas': 'Some y any en afirmativas y negativas',
+  'Some y any: preguntas y ofrecimientos': 'Some y any en preguntas y ofrecimientos',
+  'A o an: depende del sonido, no de la letra': 'A o an',
+  'Will: decisiones en el momento': 'Will para decisiones en el momento',
+  'Going to: planes ya decididos': 'Going to para planes decididos',
+  'Going to: lo que se ve venir': 'Going to para lo que se ve venir',
+  'Presente perfecto: experiencias sin fecha (ever, never, yet, already)': 'Presente perfecto para experiencias',
+  'Pasado simple: cuando dices cuándo pasó (yesterday, last year, ago)': 'Pasado simple con fecha',
+  'Since o for: punto en el tiempo o duración': 'Since o for',
+  'Presente simple: la -s de he / she / it': 'La -s de he, she, it',
+  "Presente simple: don't y doesn't": "Don't y doesn't",
+  'Adverbios de frecuencia: significado y lugar': 'Adverbios de frecuencia',
+  'Pronombres objeto: me, him, her, us, them': 'Pronombres objeto',
+  'To be: am, is o are según quién': 'Am, is o are',
+  "Can y can't: el verbo que sigue queda igual": "Can y can't"
+};
+function temaEnFrase(label){ const t = String(label || ''); return TEMA_NOMBRE_CORTO[t] || t; }
+function cuentaEs(n, uno, varios){ const w = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][n]; return (w || String(n)) + ' ' + (n === 1 ? uno : varios); }
 // Acción lista para "Hoy te conviene" y el fin de sesión; nombra el concepto exacto, no la familia.
 function microAction(m, s, state){
   const nWrong = s && s.wi ? Object.keys(s.wi).length : 0;
   const lesson = microLessonHref(m) || microQuickHref(m);
   const base = { micro: m.id, tema: m.tema, microState: state, evidence: nWrong, article: lesson, articleLabel: lesson ? microExplainLabel(m) : undefined };
   if(state === 'listo-comprobar'){
-    return Object.assign(base, { title: `Comprobar: ${m.label}`, reason: `Ya practicaste esto. Son ${MICRO_FLOW.CHECK_SIZE} ejercicios nuevos para ver si ya lo dominas.`,
+    return Object.assign(base, { title: `Comprobar: ${temaEnFrase(m.label)}`, reason: `Ya practicaste esto. Son ${MICRO_FLOW.CHECK_SIZE} ejercicios nuevos para ver si ya lo dominas.`,
       href: 'plan-estudio.html?comprobar=' + encodeURIComponent(m.id), cta: 'Comprobar', voice: 'casi-dominas' });
   }
   const checked = microCheckedSinceWeak(s);
   const more = checkAvailable(m.id) ? ' Cuando aciertes la mayoría seguidos sin errores, te ofreceremos otra comprobación.' : '';
   const waiting = (s && s.pr >= MICRO_FLOW.CHECK_AFTER_PRACTICE && !checked) ? ' Todavía no aciertas lo suficiente para comprobar: repasa la clase y sigue practicando.' : '';
-  return Object.assign(base, { title: `Reforzar ${m.label}`,
+  return Object.assign(base, { title: `Reforzar ${temaEnFrase(m.label)}`,
     reason: checked ? `En la comprobación acertaste ${s.lc.ok} de ${s.lc.n}. Repasa la explicación y sigue practicando este punto.` + more
       : (nWrong >= 3 ? `Fallaste ${nWrong} ejercicios distintos de este punto.` : 'Fallaste ejercicios distintos de este punto en días diferentes.') + waiting,
     href: microPracticeHref(m, false), cta: 'Reforzar ahora', voice: 'sigue-tema' });
@@ -2505,9 +2535,9 @@ function errorResourceForItem(item){
     const m = found.item && found.item.micro ? MICRO_BY_ID[found.item.micro] : null;
     if(m){
       const lesson = microLessonHref(m);
-      if(lesson) return { href: lesson, label: 'Ver la clase', title: tema.label };
+      if(lesson) return { href: lesson, label: 'Ver la clase', title: temaEnFrase(tema.label) };
       const quick = microQuickHref(m);
-      if(quick) return { href: quick, label: 'Ver explicación rápida', title: tema.label };
+      if(quick) return { href: quick, label: 'Ver explicación rápida', title: temaEnFrase(tema.label) };
     }
     // etiquetas que mezclan reglas o que la clase del tema no explica: sin microtema propio, mejor ningún enlace
     if(tema.noClassTopics && tema.noClassTopics.indexOf(found.topic) !== -1) return null;
@@ -3198,12 +3228,14 @@ function leoAiAttach(host, ctx){
     if(!isLeoAiEnabled()) return leoAiAttachFree(host, ctx);
     const payload = buildLeoAiPayload(ctx);
     if(!payload) return null;
-    if(risoActivo() && typeof RisoAcademia.decorar === 'function') RisoAcademia.decorar(host, ctx);   // Riso presenta la corrección (la misma de siempre)
-    // Con Riso activo, en los ejercicios hay UN solo botón: «Pregúntale a Riso». Abre la conversación con el contexto del
-    // ejercicio; «¿Por qué?» usa la misma explicación de Leo AI de siempre y lo demás lo responde Riso.
-    if(risoActivo() && payload.mode === 'explain' && typeof RisoAcademia.botonEjercicio === 'function'){
-      const rb = RisoAcademia.botonEjercicio(host, ctx, payload);
-      if(rb) return rb;
+    // Con Riso activo: la corrección sigue siendo la de Profe Leo (Riso no la toca). Debajo, el MISMO botón de Leo AI se
+    // presenta como Riso («Explícame más»); su explicación aparece aquí mismo y, después, Riso ofrece seguir conversando.
+    // Sin Riso, todo exactamente igual que siempre.
+    const conRiso = risoActivo() && (payload.mode === 'explain' || payload.mode === 'writing');
+    if(conRiso && typeof RisoAcademia.decorar === 'function'){
+      // Recuerda el ejercicio para el chat (sin cambios visuales) y marca la petición para que el servidor la compruebe.
+      const marca = RisoAcademia.decorar(host, ctx);
+      if(marca) payload.riso = marca;
     }
     const box = document.createElement('div');
     box.className = 'leo-ai';
@@ -3211,7 +3243,8 @@ function leoAiAttach(host, ctx){
     btn.type = 'button';
     btn.className = 'leo-ai-btn';
     btn.innerHTML = LEO_AI_ICON + '<span></span>';
-    btn.querySelector('span').textContent = ctx.label || leoAiDefaultLabel(ctx);
+    btn.querySelector('span').textContent = (conRiso && payload.mode === 'explain') ? 'Explícame más' : (ctx.label || leoAiDefaultLabel(ctx));
+    if(conRiso && typeof RisoAcademia.presentar === 'function') RisoAcademia.presentar(box);
     box.appendChild(btn);
     host.appendChild(box);
     const key = JSON.stringify(payload);
@@ -3241,12 +3274,17 @@ function leoAiAttach(host, ctx){
       box.appendChild(out);
       const request = _leoAiCache.has(key)
         ? Promise.resolve(_leoAiCache.get(key))
-        : Promise.resolve().then(()=> LeoBackend.askLeoAI(payload)).catch(()=> ({ ok:false, reason:'network' }));
+        : Promise.resolve(payload.riso && typeof RisoAcademia.registro === 'function' ? RisoAcademia.registro(payload.riso) : true)
+            // Si la respuesta no se pudo registrar, la explicación se pide como la de cualquier miembro (sin la marca de
+            // Riso): el alumno nunca se queda sin ella por un problema de red.
+            .then(ok => LeoBackend.askLeoAI(ok === false ? Object.assign({}, payload, { riso: undefined }) : payload))
+            .catch(()=> ({ ok:false, reason:'network' }));
       request.then(res=>{
         if(!box.isConnected) return; // el alumno ya pasó a otro ejercicio
         if(res && res.ok){ _leoAiCache.set(key, res); if(isInsight) leoAiInsightCacheSet(key, res); }
         btn.remove();
         renderLeoAiAnswer(out, payload, res, ctx);
+        if(conRiso && risoActivo() && typeof RisoAcademia.trasExplicar === 'function') RisoAcademia.trasExplicar(box, payload, res, ctx);
       });
     });
     return box;
@@ -3520,8 +3558,8 @@ function leoAiFocusLink(payload, a){
     const c = offered ? contentForTema(id) : null;
     if(!c) return null;
     if((payload.shown || []).indexOf(c.label) !== -1) return null;
-    if(a.focus_action === 'lesson' && c.article) return { href: c.article, text: `${c.articleLabel}: ${c.label}` };
-    return { href: c.practiceHref, text: `Practicar ${c.label}` };
+    if(a.focus_action === 'lesson' && c.article) return { href: c.article, text: `${c.articleLabel}: ${temaEnFrase(c.label)}` };
+    return { href: c.practiceHref, text: `Practicar ${temaEnFrase(c.label)}` };
   }catch(e){ return null; }
 }
 
@@ -3546,7 +3584,7 @@ function leoAiRepeatPractice(ctx){
     if(!(total >= LEO_AI_REPEAT_MIN || (failedBefore && total >= 2))) return null;
     const c = contentForTema(temaId);
     if(!c || !/^plan-estudio\.html/.test(c.practiceHref)) return null;
-    return { href: c.practiceHref, text: 'Varios errores en ' + c.label + ': practícalo en tu Plan' };
+    return { href: c.practiceHref, text: 'Varios errores en ' + temaEnFrase(c.label) + ': practícalo en tu Plan' };
   }catch(e){ return null; }
 }
 
@@ -3595,17 +3633,17 @@ function leoAiNextSteps(ctx){
     const row = sessionReinforceRows([{ itemId: ctx.item.id, isCorrect: false }], { actions: [] }, null)[0];
     const label = (TEMA_BY_ID[mem.temaId] && TEMA_BY_ID[mem.temaId].label) || '';
     const links = [];
-    if(row && row.lesson) links.push({ key: 'lesson', href: row.lesson.href, text: row.lesson.label + ': ' + row.label });
+    if(row && row.lesson) links.push({ key: 'lesson', href: row.lesson.href, text: row.lesson.label + ': ' + temaEnFrase(row.label) });
     let note = '';
     if(mem.member){
-      if(row && /^plan-estudio\.html/.test(row.practiceHref)) links.push({ key: 'practice', href: row.practiceHref, text: 'Practicar ejercicios distintos de ' + row.label });
+      if(row && /^plan-estudio\.html/.test(row.practiceHref)) links.push({ key: 'practice', href: row.practiceHref, text: 'Practicar ejercicios distintos de ' + temaEnFrase(row.label) });
     } else {
       const lvl = (typeof getUserLevel === 'function') ? getUserLevel() : 'facil';
       if(freeMemoryHasNew({ kind: mem.kind, temaId: mem.temaId, ids: mem.ids }, lvl)) note = 'En tu próxima sesión de práctica incluiremos ejercicios distintos de este tema.';
     }
     if(row && row.course) links.push({ key: 'course', href: row.course.href, text: 'Curso: ' + row.course.title + (mem.member ? '' : (row.course.demo ? ' (demo gratis)' : '')) });
     if(!links.length && !note) return null;
-    return { intro: label ? `${label} te ha costado varias veces. Para reforzarlo:` : 'Este tema te ha costado varias veces. Para reforzarlo:', links: links.slice(0, 3), note, tema: mem.temaId };
+    return { intro: label ? `Has fallado varias veces en ${temaEnFrase(label)}. Para reforzarlo:` : 'Has fallado varias veces en este tema. Para reforzarlo:', links: links.slice(0, 3), note, tema: mem.temaId };
   }catch(e){ return null; }
 }
 
@@ -4760,7 +4798,7 @@ function freeMemoryBoost(skill, level, pool){
     const use = picked.slice(0, removed).map(i => { const c = Object.assign({}, i); delete c.__tema; return c; });
     if(!use.length) return none;
     const label = TEMA_BY_ID[picked[0].__tema].label;       // la nota nombra el tema del primer ejercicio nuevo (nunca otro)
-    return { pool: use.concat(out), boosted: use.map(i => i.id), note: 'Recordamos que te costó ' + label + '. Empezamos con ejercicios nuevos sobre eso.' };
+    return { pool: use.concat(out), boosted: use.map(i => i.id), note: 'Recordamos que fallaste en ' + temaEnFrase(label) + '. Empezamos con ejercicios nuevos sobre eso.' };
   }catch(e){ return none; }
 }
 function freeMemoryNoteHtml(mem, idx){
@@ -5784,8 +5822,8 @@ function renderMicroCheckSummary(m, res){
   if(res.outcome === 'recuperado'){
     links.push({ title:'Volver a mi plan', href:'plan-estudio.html', main:true });
   } else {
-    if(lesson) links.push({ title:`${microExplainLabel(m)}: ${m.label}`, href:lesson, main: res.outcome === 'sigue-debil' });
-    links.push({ title:`Seguir practicando ${m.label}`, href:microPracticeHref(m, true), main: res.outcome === 'mejorando' || !lesson });
+    if(lesson) links.push({ title:`${microExplainLabel(m)}: ${temaEnFrase(m.label)}`, href:lesson, main: res.outcome === 'sigue-debil' });
+    links.push({ title:`Seguir practicando ${temaEnFrase(m.label)}`, href:microPracticeHref(m, true), main: res.outcome === 'mejorando' || !lesson });
   }
   return `
     <div class="session-summary">
@@ -5800,8 +5838,8 @@ function renderMicroCheckSummary(m, res){
 function renderMicroCheckUnavailable(container, m, reason){
   const lesson = m ? (microLessonHref(m) || microQuickHref(m)) : null;
   const links = [];
-  if(m && lesson) links.push({ title:`${microExplainLabel(m)}: ${m.label}`, href:lesson });
-  links.push({ title: m ? `Seguir practicando ${m.label}` : 'Ir a mi plan', href: m && microIsActive(m.id) ? microPracticeHref(m, true) : 'plan-estudio.html', main:true });
+  if(m && lesson) links.push({ title:`${microExplainLabel(m)}: ${temaEnFrase(m.label)}`, href:lesson });
+  links.push({ title: m ? `Seguir practicando ${temaEnFrase(m.label)}` : 'Ir a mi plan', href: m && microIsActive(m.id) ? microPracticeHref(m, true) : 'plan-estudio.html', main:true });
   container.innerHTML = `
     <div class="session-shell">
       <div class="session-summary">
@@ -6241,7 +6279,7 @@ function contentForTema(id, onlySkill){
   const fam = t.family && typeof DIAG_FAMILY_BY_ID !== 'undefined' ? DIAG_FAMILY_BY_ID[t.family] : null;
   const practiceLabel = practiceKind === 'familia' ? `Practicar ${fam ? fam.label : 'gramática'} (sin ejercicios solo de este tema)`
     : practiceKind === 'general' ? (asWriting ? 'Practicar Writing en general' : skillKey ? `Practicar ${(SKILL_LABELS[skillKey] || skillKey)} en general` : 'Practicar gramática en general')
-    : `Practicar ${t.label}`;
+    : `Practicar ${temaEnFrase(t.label)}`;
   // ?tema=&via=rec: la clase o el glosario saben que el sistema lo recomendó (y para qué tema).
   const via = '?tema=' + encodeURIComponent(t.id) + '&via=rec';
   const lesson = t.article ? { href: t.article + via, title: ARTICLE_TITLE_BY_HREF[t.article] || t.label } : null;
@@ -7671,16 +7709,16 @@ function computeDiagnosis(p, statsMap){
   diag.improving
     .filter(u => !(u.type === 'skill' && u.id === 'gramatica' && improvingFamilies.length))
     .slice(0, 2).forEach(u=>{
-    diag.insights.push({ tone:'up', text:`Mejoraste en ${u.label}: de ${u.prevAcc}% a ${u.recentAcc}% de aciertos.` });
+    diag.insights.push({ tone:'up', text:`Mejoraste en ${temaEnFrase(u.label)}: de ${u.prevAcc}% a ${u.recentAcc}% de aciertos.` });
   });
   if(diag.repeated.length){
     const r = diag.repeated[0];
     diag.insights.push({ tone:'warn', text: r.count === 1
-      ? `Sigues fallando un ejercicio de ${r.label} que ya fallaste más de una vez.`
-      : `Sigues fallando con ${r.label}: ${r.count} ejercicios que ya fallaste más de una vez.` });
+      ? `Sigues fallando un ejercicio de ${temaEnFrase(r.label)} que ya fallaste más de una vez.`
+      : `Sigues fallando con ${temaEnFrase(r.label)}: ${cuentaEs(r.count, 'ejercicio', 'ejercicios')} que ya fallaste más de una vez.` });
   }
   diag.declining.slice(0, 1).forEach(u=>{
-    diag.insights.push({ tone:'down', text:`Bajaste en ${u.label}: de ${u.prevAcc}% a ${u.recentAcc}%. Conviene repasarlo.` });
+    diag.insights.push({ tone:'down', text:`Bajaste en ${temaEnFrase(u.label)}: de ${u.prevAcc}% a ${u.recentAcc}%. Conviene repasarlo.` });
   });
   if(diag.recoveredWeek > 0){
     diag.insights.push({ tone:'up', text: diag.recoveredWeek === 1 ? 'Recuperaste 1 error esta semana.' : `Recuperaste ${diag.recoveredWeek} errores esta semana.` });
@@ -7699,7 +7737,7 @@ function computeDiagnosis(p, statsMap){
     .sort((a,b)=> b.acc - a.acc);
   if(diag.nearMastery.length){
     const u = diag.nearMastery[0];
-    diag.insights.push({ tone:'good', text:`Estás cerca de dominar ${u.label}: vas en ${u.acc}%.` });
+    diag.insights.push({ tone:'good', text:`Estás cerca de dominar ${temaEnFrase(u.label)}: vas en ${u.acc}%.` });
   }
 
   // Qué practicar hoy (máximo 3 acciones, sin repetir destino). El orden
@@ -7744,7 +7782,7 @@ function computeDiagnosis(p, statsMap){
         if(gs && !gs.dominated && (gs.current < DIAG.WEAK_BELOW || gs.activeMistakes >= 1)) cross = ' También lo fallas en Gramática.';
       }
       push({
-        title: wr ? `Reforzar ${tc.label} en Writing` : `Reforzar ${tc.label}`,
+        title: wr ? `Reforzar ${temaEnFrase(tc.label)} en Writing` : `Reforzar ${temaEnFrase(tc.label)}`,
         reason: (ft.activeMistakes
           ? `Vas en ${ft.current}% y tienes ${ft.activeMistakes} ${ft.activeMistakes === 1 ? 'error pendiente' : 'errores pendientes'} en este tema.`
           : `Es el tema donde más fallas dentro de ${diag.weak.label}: ${ft.current}% de aciertos.`) + cross,
@@ -8491,15 +8529,16 @@ function computeSessionInsight(results, startedAt, sessionSkill, opts){
   if(ins.improved){
     const u = ins.improved;
     ins.lines.push({ tone:'up', text: u.key.indexOf('skill:') === 0
-      ? `Tu ${u.label} mejoró respecto a tus sesiones anteriores: ${u.acc}% hoy, ${u.prevAcc}% antes.`
-      : `Hoy mejoraste en ${u.label}: ${u.acc}% de aciertos, antes ibas en ${u.prevAcc}%.` });
+      ? `Mejoraste en ${u.label} respecto a tus sesiones anteriores: ${u.acc}% hoy, ${u.prevAcc}% antes.`
+      : `Hoy mejoraste en ${temaEnFrase(u.label)}: ${u.acc}% de aciertos, antes ibas en ${u.prevAcc}%.` });
   }
   if(ins.struggle){
     const u = ins.struggle;
     let text;
-    if(dropped) text = `Hoy te costó más ${u.label} que de costumbre: ${u.acc}% hoy, ${u.prevAcc}% antes.`;
-    else if(u.repeatedWrong || u.key === weakKey) text = `Sigues fallando con ${u.label}: ${u.wrong} ${u.wrong === 1 ? 'error' : 'errores'} hoy.`;
-    else text = `Hoy te costó ${u.label}: fallaste ${u.wrong} de ${u.n}.`;
+    const nombre = temaEnFrase(u.label);
+    if(dropped) text = `Hoy fallaste más que de costumbre en ${nombre}: ${u.acc}% de aciertos hoy, ${u.prevAcc}% antes.`;
+    else if(u.repeatedWrong || u.key === weakKey) text = `Sigues fallando con ${nombre}: hoy cometiste ${cuentaEs(u.wrong, 'error', 'errores')}.`;
+    else text = `Hoy fallaste ${u.wrong} de ${u.n} en ${nombre}.`;
     ins.lines.push({ tone: dropped ? 'down' : 'warn', text });
   }
   if(ins.recovered){
@@ -8521,8 +8560,8 @@ function computeSessionInsight(results, startedAt, sessionSkill, opts){
   if(ins.tema){
     const tp = ins.tema;
     ins.lines.unshift({ tone: tp.needsMore ? 'warn' : 'good', text: tp.needsMore
-      ? `En ${tp.label} acertaste ${tp.ok} de ${tp.n}. Todavía conviene reforzarlo.`
-      : `En ${tp.label} acertaste ${tp.ok} de ${tp.n}. Ya vas bien en este tema.` });
+      ? `En ${temaEnFrase(tp.label)} acertaste ${tp.ok} de ${tp.n}. Todavía conviene reforzarlo.`
+      : `En ${temaEnFrase(tp.label)} acertaste ${tp.ok} de ${tp.n}. Ya vas bien en este tema.` });
   }
   // Microtemas ACTIVOS tocados en esta sesión con refuerzo o comprobación pendiente (la señal ya se guardó en recordSession).
   let microActs = [];
@@ -8534,8 +8573,9 @@ function computeSessionInsight(results, startedAt, sessionSkill, opts){
   if(microActs.length){
     const ma = microActs[0], mm = MICRO_BY_ID[ma.micro];
     ins.lines.unshift({ tone: ma.microState === 'listo-comprobar' ? 'good' : 'warn', text: ma.microState === 'listo-comprobar'
-      ? `Ya practicaste ${mm.label}. Puedes comprobar si ya lo dominas.`
-      : `En ${mm.label} fallaste ejercicios distintos: es un punto concreto para reforzar.` });
+      ? `Ya practicaste ${temaEnFrase(mm.label)}. Puedes comprobar si ya lo dominas.`
+      : (ma.evidence >= 2 ? `Fallaste ${cuentaEs(ma.evidence, 'ejercicio', 'ejercicios')} distintos sobre ${temaEnFrase(mm.label)}: es un punto concreto para reforzar.`
+        : `Fallaste ejercicios de ${temaEnFrase(mm.label)} en días diferentes: es un punto concreto para reforzar.`) });
   }
   ins.lines = ins.lines.slice(0, 3);
   ins.voice = sessionVoiceId(ins, diag, new Set(list.map(u => u.key)));
@@ -8550,21 +8590,21 @@ function computeSessionInsight(results, startedAt, sessionSkill, opts){
   if(microActs.length){
     const ma = microActs[0];
     push(ma.title, ma.href, true);
-    if(ma.article) push(`${ma.articleLabel}: ${MICRO_BY_ID[ma.micro].label}`, ma.article);
+    if(ma.article) push(`${ma.articleLabel}: ${temaEnFrase(MICRO_BY_ID[ma.micro].label)}`, ma.article);
   }
   if(microTemaCovered && ((ins.tema && ins.tema.id === microTemaCovered) || ins.struggleTema === microTemaCovered)){
     // el tema ya está cubierto por la recomendación del microtema: no se repite en genérico
   } else if(ins.tema && ins.tema.needsMore){
     // Sigue débil: continuar con el tema y, si existe, su clase o explicación rápida.
-    push(`Seguir practicando ${ins.tema.label}`, ins.tema.content.practiceHref, true);
-    if(ins.tema.content.article) push(`${ins.tema.content.articleLabel}: ${ins.tema.label}`, ins.tema.content.article);
+    push(`Seguir practicando ${temaEnFrase(ins.tema.label)}`, ins.tema.content.practiceHref, true);
+    if(ins.tema.content.article) push(`${ins.tema.content.articleLabel}: ${temaEnFrase(ins.tema.label)}`, ins.tema.content.article);
   } else if(ins.struggle){
     const [type, id] = ins.struggle.key.split(':');
     const tc = ins.struggleTema ? contentForTema(ins.struggleTema, ins.struggle.key === 'skill:writing' ? 'writing' : undefined) : null;
     const c = tc || contentForUnit(type, id);
     if(c){
       push(c.practiceLabel, c.practiceHref, true);
-      if(tc){ if(tc.article) push(`${tc.articleLabel}: ${tc.label}`, tc.article); }
+      if(tc){ if(tc.article) push(`${tc.articleLabel}: ${temaEnFrase(tc.label)}`, tc.article); }
       else if(c.article) push(`Leer la explicación de ${c.articleTitle}`, c.article);
     }
   }
@@ -8717,7 +8757,7 @@ function sessionInsightAiCtx(ins){
   const main = mainTema ? [mainTema] : [];
   return { kind:'insight', scope:'session', facts, examples: leoAiExamples(ids, 3),
     shown: ins.tema ? [ins.tema.label] : (ins.struggle ? [ins.struggleTema ? temaLabelOf(ins.struggleTema) : ins.struggle.label] : []),
-    candidates: leoAiTemaPool(main, main), label:'Analizar mi sesión con Leo AI' };
+    candidates: leoAiTemaPool(main, main), label:'Analizar mi sesión con ' + leoAiNombre() };
 }
 
 /* "Para reforzar" en el resumen de sesión de miembros: hasta 2 temas con errores de ESTA sesión,
@@ -8868,7 +8908,7 @@ function mistakePatternsAiCtx(pat){
   const shownIds = pat.groups.map(g => g.temaContent ? g.temaContent.id : null).filter(Boolean);
   return { kind:'insight', scope:'mistakes', facts, examples: leoAiExamples(ids, 3),
     shown: pat.groups.map(g => g.temaContent ? g.temaContent.label : g.label),
-    candidates: leoAiTemaPool(shownIds.slice(0, 1), shownIds), label:'Analizar mis errores con Leo AI' };
+    candidates: leoAiTemaPool(shownIds.slice(0, 1), shownIds), label:'Analizar mis errores con ' + leoAiNombre() };
 }
 
 /* Tarjeta "Tus patrones de error" en errores.html (arriba del repaso). */

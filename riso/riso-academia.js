@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261128h';
+  var d = document, V = '20261128k';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -43,9 +43,20 @@
 
   // ---------- 2. La corrección principal es de Profe Leo ----------
   // Inglés con Leo enseña, Riso acompaña: la corrección (acierto o error, respuesta correcta, explicación, ejemplos y firma
-  // de Profe Leo) queda exactamente como la muestra la academia. Riso no la toca. La función se conserva vacía porque
-  // app.js la llama; así no hace falta cambiar app.js.
-  function decorar() {}
+  // de Profe Leo) queda exactamente como la muestra la academia. Riso no la toca.
+  function decorar(host, ctx) {
+    // Sin cambios visuales: recuerda el ejercicio cuya corrección está en pantalla (y registra el intento en el servidor),
+    // para que Riso sepa de qué se habla si el alumno abre la conversación. Devuelve { item, respuesta } o null.
+    try {
+      if (!ESTADO || !host || !ctx || typeof root.buildLeoAiPayload !== 'function') return null;
+      var payload = root.buildLeoAiPayload(ctx); if (!payload) return null;
+      var c = contextoDe(ctx, payload); c.respuestaServidor = registrarIntento(c);
+      ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: host };
+      // Lo que «Explícame más» añade a la petición de Leo AI para que el servidor compruebe el ejercicio contra su índice.
+      if (c.itemId && c.respuestaServidor) return { item: c.itemId, respuesta: String(c.respuestaServidor).slice(0, 400) };
+    } catch (e) {}
+    return null;
+  }
 
   // Lo que la conversación necesita saber del ejercicio: el MISMO resumen con el que Leo AI explica (buildLeoAiPayload en
   // app.js: pregunta, opciones, respuesta, correcta, explicación que ya vio, tema). No se recalcula nada.
@@ -54,35 +65,87 @@
     var error = ctx.kind === 'grammar' && it.type === 'error';
     return {
       itemId: it.id || '', tipo: ctx.kind, tipoItem: it.type || '', tema: texto(pl.topic || '').replace(/^Palabra: /, '').slice(0, 120),
-      enunciado: texto(pl.question).slice(0, 200), respuestaAlumno: texto(error ? ctx.userAnswer : pl.studentAnswer).slice(0, 120),
+      enunciado: texto(pl.question).slice(0, 200), respuestaAlumno: texto(error ? ctx.userAnswer : pl.studentAnswer).slice(0, ctx.kind === 'writing' ? 400 : 120),
       respuestaCorrecta: texto(error ? (it.wrongWord ? 'la palabra incorrecta es «' + it.wrongWord + '»; frase correcta: ' + (it.right || '') : pl.correctAnswer) : pl.correctAnswer).slice(0, 200),
-      acerto: ctx.isCorrect === true, explicacion: texto(pl.baseExplanation).slice(0, 400), palabraIdx: typeof ctx.pickedIdx === 'number' ? ctx.pickedIdx : null
+      acerto: ctx.isCorrect === true, explicacion: texto(pl.baseExplanation).slice(0, 400), palabraIdx: typeof ctx.pickedIdx === 'number' ? ctx.pickedIdx : null,
+      clave: ctx.kind === 'vocab' && it.word ? texto(it.word) : ctx.kind === 'writing' ? '' : claveDe(error, it, texto(pl.correctAnswer), texto(error ? ctx.userAnswer : pl.studentAnswer))
     };
+  }
+  // Lo que el alumno querrá pronunciar: la palabra correcta del ejercicio (en «encuentra el error», la corregida; si la
+  // opción correcta es una frase, las palabras que la distinguen de la que eligió). Sale de los datos, no se inventa.
+  function claveDe(error, it, correcta, elegida) {
+    var limpia = function (t) { return String(t || '').replace(/[.,!?;:"“”«»()]/g, ' ').replace(/\s+/g, ' ').trim(); };
+    if (error) return limpia(it.rightWord || '');
+    var c = limpia(correcta), e = limpia(elegida);
+    if (!c) return '';
+    if (c.split(' ').length <= 3) return c;
+    var ee = e.toLowerCase().split(' '), dif = c.split(' ').filter(function (w) { return ee.indexOf(w.toLowerCase()) < 0; });
+    return dif.length && dif.length <= 3 ? dif.join(' ') : '';
   }
 
   // Intento del alumno, para que el servidor acepte el contexto (solo práctica de gramática, la que está en su índice).
+  // Todos los ejercicios de práctica (gramática, vocabulario, listening, lectura y Writing) están en el índice del servidor.
+  // Devuelve lo que viaja como respuesta del alumno: el índice de la palabra tocada, la opción elegida o, en Writing, la
+  // frase completa (se registra solo su huella, porque la frase entera no cabe en el registro).
+  var CON_INDICE = { grammar: 1, vocab: 1, listening: 1, reading: 1, writing: 1 };
+  // Registro de cada respuesta (por ejercicio y respuesta). «Explícame más» espera a que termine antes de pedir la
+  // explicación, para que el servidor lo encuentre: true si quedó registrado, false si no se pudo.
+  var REGISTROS = {};
+  function registro(marca) { var r = marca && REGISTROS[marca.item + '|' + marca.respuesta]; return r || Promise.resolve(false); }
   function registrarIntento(c) {
-    if (c.tipo !== 'grammar' || !c.itemId) return null;
-    var resp = c.tipoItem === 'error' ? (c.palabraIdx == null ? null : String(c.palabraIdx)) : c.respuestaAlumno;
+    if (!CON_INDICE[c.tipo] || !c.itemId) return null;
+    var resp = c.tipoItem === 'error' ? (c.palabraIdx == null ? null : String(c.palabraIdx)) : c.respuestaAlumno, registro = resp;
     if (!resp) return null;
-    try { LeoBackend.getClient().rpc('riso_registrar_intento', { p_item: c.itemId, p_respuesta: resp }).then(function () {}, function () {}); } catch (e) {}
+    if (c.tipo === 'writing') registro = claveEscritura(resp);
+    try {
+      var llamar = function () {
+        return Promise.resolve(LeoBackend.getClient().rpc('riso_registrar_intento', { p_item: c.itemId, p_respuesta: registro }))
+          .then(function (r) { return !(r && r.error); }, function () { return false; });
+      };
+      // Un reintento si falla; como máximo 8 s en total (después, «Explícame más» sigue sin esperar más).
+      var pr = llamar().then(function (ok) { return ok || llamar(); });
+      REGISTROS[c.itemId + '|' + String(resp).slice(0, 400)] = Promise.race([pr, new Promise(function (ok) { setTimeout(function () { ok(false); }, 8000); })]);
+    } catch (e) {}
     return resp;
   }
+  // Misma función que el servidor (claveEscritura en riso-chat.mjs).
+  function claveEscritura(frase) {
+    var n = String(frase || '').toLowerCase().replace(/\s+/g, ' ').trim(), h = 2166136261;
+    for (var i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return 'w:' + h.toString(36);
+  }
 
-  function botonEjercicio(host, ctx, payload) {
-    if (!ESTADO || !host) return null;
-    decorar(host, ctx);
-    var c = contextoDe(ctx, payload);
-    c.respuestaServidor = registrarIntento(c);
-    var box = el('div', 'leo-ai rsa-preg');
-    var b = el('button', 'leo-ai-btn rsa-preg__btn'); b.type = 'button';
-    b.appendChild(avatar('rsa-preg__av', 'neutro')); b.appendChild(el('span', null, 'Pregúntale a Riso'));
-    b.addEventListener('click', function () { abrir({ ejercicio: c, payload: payload }); });
-    box.appendChild(b); host.appendChild(box);
-    return box;
+  // ---------- Flujo: corrección de Profe Leo → «Explícame más» → «Seguir conversando con Riso» ----------
+  // app.js (leoAiAttach) pone debajo de la corrección el MISMO botón de Leo AI de siempre, con el texto «Explícame más»;
+  // aquí solo se presenta a Riso encima del botón y, cuando llega la explicación, se ofrece seguir conversando.
+  // La explicación es la de Leo AI (sus instrucciones, controles de calidad, reintentos acotados, cuota e idempotencia).
+  function presentar(box) {
+    if (!ESTADO || !box || box.querySelector('.rsa-intro')) return;
+    var p = el('div', 'rsa-intro'); p.appendChild(avatar('rsa-intro__av', 'neutro'));
+    var t = el('span', 'rsa-intro__t'); t.appendChild(el('b', null, 'Riso')); t.appendChild(el('span', null, 'El asistente de Inglés con Leo'));
+    p.appendChild(t); box.classList.add('rsa-flujo'); box.insertBefore(p, box.firstChild);
+  }
+  function textoDeRespuesta(payload, a) {
+    if (!a) return '';
+    if (payload.mode === 'writing') return [a.corrected ? 'Frase corregida: ' + String(a.corrected).replace(/[.!?\s]+$/, '') + '.' : '', a.explanation || ''].concat(a.tips || []).filter(Boolean).join(' ');
+    return a.explanation || '';
+  }
+  function trasExplicar(box, payload, res, ctx) {
+    try {
+      if (!ESTADO || !box || !box.isConnected || box.querySelector('.rsa-sigue')) return;
+      if (res && !res.ok && res.final) return;   // límite del día u otro motivo definitivo: no se ofrece nada más
+      var c = ULTIMO && ULTIMO.ctx === ctx ? ULTIMO.ejercicio : null;
+      if (!c) { c = contextoDe(ctx, payload); c.respuestaServidor = registrarIntento(c); ULTIMO = { ejercicio: c, payload: payload, ctx: ctx, host: box.parentNode }; }
+      var a = res && res.ok ? res.answer : null, explicacion = a ? { texto: textoDeRespuesta(payload, a), ej: a.example_en ? [[a.example_en, a.example_es || '']] : [] } : null;
+      var s = el('div', 'rsa-sigue'); s.appendChild(el('span', 'rsa-sigue__t', '¿Todavía tienes dudas?'));
+      var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso' : 'Preguntarle a Riso'); b.type = 'button';
+      b.addEventListener('click', function () { abrir({ ejercicio: c, payload: payload, ctx: ctx, explicacion: explicacion }); });
+      s.appendChild(b); box.appendChild(s);
+    } catch (e) {}
   }
 
   // ---------- 3. La conversación (un solo panel para toda la academia) ----------
+  var ULTIMO = null; // última corrección mostrada { ejercicio, payload, ctx, host }
   var P = null; // { raiz, msgs, chips, q, ctxTxt, tutor, ejercicio, payload, explicado, ocupado, lote }
   function cargar(src) { return new Promise(function (ok, mal) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; d.body.appendChild(s); }); }
   function motorListo() {
@@ -99,8 +162,12 @@
   function generar(p) {
     // Solo si el motor mandó la pregunta CON el ejercicio (p.contexto); las que se entienden solas van sin él.
     var c = p.contexto && P ? P.ejercicio : null, conCtx = c && c.respuestaServidor ? { itemId: c.itemId, respuestaAlumno: c.respuestaServidor } : null;
+    var insistir = !!(P && P.insistir);
+    if (P) P.ultimoBreve = false;
     function pedir(pregunta, contexto) {
-      return LeoBackend.askLeoAI({ mode: 'chat', pregunta: pregunta, historial: p.historial, contexto: contexto });
+      var b = { mode: 'chat', pregunta: pregunta, historial: p.historial, contexto: contexto };
+      if (insistir) b.insistencia = true;
+      return LeoBackend.askLeoAI(b);
     }
     var primero = conCtx ? pedir(p.pregunta, conCtx) : pedir(((c ? prefijo(c) : '') + p.pregunta).slice(0, 400), null);
     return primero.then(function (r) {
@@ -109,6 +176,7 @@
     }).then(function (r) {
       if (!r || !r.ok || !r.answer || typeof r.answer.texto !== 'string') throw new Error((r && r.reason) || 'error');
       var a = r.answer;
+      if (P) P.ultimoBreve = a.breve === true;
       return { texto: a.texto, ej: a.ejemplo_en ? [[a.ejemplo_en, a.ejemplo_es || '']] : [], metrica: a.metrica || null };
     });
   }
@@ -122,7 +190,7 @@
   function crearPanel() {
     var raiz = el('div', 'rsa k-scope'); raiz.hidden = true; raiz.setAttribute('role', 'dialog'); raiz.setAttribute('aria-modal', 'true'); raiz.setAttribute('aria-labelledby', 'rsaT');
     raiz.innerHTML = '<div class="rsa__fondo" data-cerrar></div><div class="rsa__panel">' +
-      '<div class="rsa__cab"><span class="rsa__cab-av"></span><div class="rsa__cab-t"><div class="rsa__titulo" id="rsaT">Riso</div><div class="rsa__sub">El asistente inteligente de Inglés con Leo</div></div>' +
+      '<div class="rsa__cab"><span class="rsa__cab-av"></span><div class="rsa__cab-t"><div class="rsa__titulo" id="rsaT">Riso</div><div class="rsa__sub">El asistente de Inglés con Leo</div></div>' +
       '<button type="button" class="rsa__cerrar" data-cerrar aria-label="Cerrar">×</button></div>' +
       '<div class="rsa__ctx" hidden><span class="rsa__ctx-t"></span><button type="button" class="rsa__ctx-q">Quitar</button></div>' +
       '<div class="rsa__msgs" aria-live="polite"></div><div class="rsa__chips"></div>' +
@@ -131,10 +199,10 @@
     d.body.appendChild(raiz);
     raiz.querySelector('.rsa__cab-av').appendChild(avatar('rsa__av', 'neutro'));
     P = { raiz: raiz, msgs: raiz.querySelector('.rsa__msgs'), chips: raiz.querySelector('.rsa__chips'), q: raiz.querySelector('textarea'), env: raiz.querySelector('.rsa__enviar'),
-      ctx: raiz.querySelector('.rsa__ctx'), ctxTxt: raiz.querySelector('.rsa__ctx-t'), tutor: null, ejercicio: null, payload: null, explicados: {}, ocupado: false, lote: [], ultimo: null };
+      ctx: raiz.querySelector('.rsa__ctx'), ctxTxt: raiz.querySelector('.rsa__ctx-t'), tutor: null, ejercicio: null, payload: null, ctxApp: null, explicados: {}, pasosVistos: {}, sembrado: {}, conv: 0, ocupado: false, lote: [], ultimo: null };
     raiz.addEventListener('click', function (e) { if (e.target && e.target.hasAttribute('data-cerrar')) cerrar(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !raiz.hidden) cerrar(); });
-    raiz.querySelector('.rsa__ctx-q').addEventListener('click', function () { ponerEjercicio(null, null); });
+    raiz.querySelector('.rsa__ctx-q').addEventListener('click', function () { nuevoTutor(); ponerEjercicio(null, null); ULTIMO = null; });
     raiz.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); enviar(P.q.value); });
     P.q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(P.q.value); } });
     P.q.addEventListener('input', ajustar);
@@ -151,6 +219,13 @@
     if (r.ref) { var a = el('a', 'rsa-ref', 'Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : '')); a.href = r.ref; m.appendChild(a); }
     if (r.enlace) { var s = el('a', 'rsa-ref', 'Ir a Soporte'); s.href = r.enlace; m.appendChild(s); }
     if (r.aviso) m.appendChild(el('div', 'rsa-aviso', r.aviso));
+    if (r.pasos) {
+      // Los pasos siguientes de siempre (leoAiNextSteps en app.js): mismos textos y destinos; Riso solo los presenta.
+      if (r.pasos.intro) m.appendChild(el('div', 'rsa-pasos__intro', r.pasos.intro));
+      r.pasos.links.forEach(function (l) { var a = el('a', 'rsa-ref rsa-paso', l.text); a.href = l.href; if (l.key) a.setAttribute('data-ai-next', l.key); m.appendChild(a); });
+      if (r.pasos.note) m.appendChild(el('div', 'rsa-aviso', r.pasos.note));
+      m.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('[data-ai-next]'); if (a) { try { trackLeoEvent('leo_ai_next_clicked', { tipo: a.getAttribute('data-ai-next') }); } catch (e) {} } });
+    }
     var mt = r.metrica;
     if (mt && /^(codigo|biblioteca|faq|cache|ia)$/.test(mt.c)) {
       var v = el('button', 'rsa-voto', 'No me ayudó'); v.type = 'button';
@@ -167,8 +242,8 @@
     P.chips.innerHTML = '';
     lista.forEach(function (t) { var b = el('button', 'rsa-chip', t); b.type = 'button'; b.onclick = function () { enviar(t); }; P.chips.appendChild(b); });
   }
-  function ponerEjercicio(c, payload) {
-    P.ejercicio = c; P.payload = payload;
+  function ponerEjercicio(c, payload, ctxApp) {
+    P.ejercicio = c; P.payload = payload; P.ctxApp = ctxApp || null;
     P.ctx.hidden = !c;
     if (c) P.ctxTxt.textContent = 'Hablando del ejercicio: «' + c.enunciado + '»' + (c.respuestaAlumno ? ' · tu respuesta: «' + c.respuestaAlumno + '»' : '');
     chips();
@@ -178,21 +253,69 @@
   var PORQUE = /^\s*¿?\s*(y\s+)?por\s*qu[eé](?![a-záéíóúñ]).{0,40}$/i; // sin \b: en JavaScript la «é» no cuenta como letra
   function explicarPorQue(q) {
     var c = P.ejercicio, clave = c && (c.itemId + '|' + c.respuestaAlumno);
-    if (!c || !P.payload || P.explicados[clave] || !PORQUE.test(q)) return null;
+    // La primera vez, la explicación complementaria de Leo AI (la de siempre: recibe la explicación y los ejemplos de Profe
+    // Leo, no los repite, y tiene sus controles de calidad y su segundo intento). Writing no tiene «explain»: va a Riso.
+    if (!c || !P.payload || P.payload.mode !== 'explain' || P.explicados[clave] || !PORQUE.test(q)) return null;
     P.explicados[clave] = 1;
     return Promise.resolve().then(function () { return LeoBackend.askLeoAI(P.payload); }).catch(function () { return { ok: false }; }).then(function (res) {
       var a = res && res.ok && res.answer;
-      if (!a || typeof a.explanation !== 'string') { delete P.explicados[clave]; return { capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos. La explicación del ejercicio sigue siendo válida.' }; }
+      if (!a || typeof a.explanation !== 'string') {
+        // Fallo pasajero: Riso responde con el mismo contexto (verificado por el servidor). Fallo definitivo (por ejemplo
+        // el límite del día): se avisa, sin insistir.
+        // Sin reintentos encadenados: Leo AI ya reintentó por su cuenta (con un tope de 2 llamadas reales). El alumno decide.
+        delete P.explicados[clave];
+        if (res && res.final) return { capa: 0, tipo: 'error', texto: (typeof leoAiFailText === 'function' ? leoAiFailText(res.reason) : 'No pude responder ahora.') };
+        return { capa: 0, tipo: 'error', reintentar: true, texto: 'No pude preparar la explicación ahora. Toca «Reintentar» en unos segundos, o pregúntame de otra forma.' };
+      }
       return { capa: 5, tipo: 'explicacion', texto: a.explanation, ej: a.example_en ? [[a.example_en, a.example_es || '']] : [], aviso: 'Generada con IA. Puede tener errores.', metrica: { c: 'ia', i: 'ejercicio', t: 'explicar' } };
     });
   }
-  // «¿Cómo se pronuncia?» en un ejercicio: de la respuesta correcta (si es una palabra o expresión corta).
+  // La clase del tema del ejercicio: el MISMO enlace «Ver la clase» que muestra la corrección (sin IA, sin otro motor).
+  function pasosClase() {
+    try {
+      var a = ULTIMO && ULTIMO.host && ULTIMO.ejercicio === P.ejercicio ? ULTIMO.host.querySelector('a[href*="via=rec"], a[href*="articulo-"], a[href*="/glosario/"]') : null;
+      return a ? { intro: '', links: [{ href: a.getAttribute('href'), text: a.textContent.replace(/\s*↗\s*$/, '').trim() }], note: '' } : null;
+    } catch (e) { return null; }
+  }
+  function pasosSiguientes() {
+    var c = P.ejercicio, k = c && (c.itemId + '|' + c.respuestaAlumno);
+    if (!c || !P.ctxApp || P.pasosVistos[k]) return null;
+    try {
+      var ns = typeof root.leoAiNextSteps === 'function' ? root.leoAiNextSteps(P.ctxApp) : null;
+      if (ns && ns.links && ns.links.length) {
+        P.pasosVistos[k] = 1;
+        try { trackLeoEvent('leo_ai_next_shown', { tier: root.__leoMemberVerified === true ? 'member' : 'free', links: ns.links.length }); } catch (e) {}
+        return { intro: ns.intro, links: ns.links, note: ns.note || '' };
+      }
+      var rp = typeof root.leoAiRepeatPractice === 'function' ? root.leoAiRepeatPractice(P.ctxApp) : null;
+      if (rp) { P.pasosVistos[k] = 1; return { intro: '', links: [{ href: rp.href, text: rp.text }], note: '' }; }
+    } catch (e) {}
+    return null;
+  }
+
+  // «¿Cómo se pronuncia?» en un ejercicio: la palabra clave del ejercicio. Primero la pronunciación verificada del glosario
+  // (con su ficha y su audio); si la expresión no está, prueba sus palabras; si ninguna está, Riso la explica sin inventar audios.
+  function verificada(w) {
+    var R = root.RisoTutor && root.RisoTutor._int, K = root.RISO_CONOCIMIENTO;
+    if (!R || !K || !w) return false;
+    try { return !!R.herramientaGlosario({ tipo: 'pronunciacion', objeto: w }, R.norm(w), K); } catch (e) { return false; }
+  }
+  function palabraParaPronunciar(c) {
+    var w = c && c.clave;
+    if (!w) return '';
+    if (verificada(w)) return w;
+    var partes = w.split(' ').filter(function (x) { return x.length > 1; }).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < partes.length; i++) if (verificada(partes[i])) return partes[i];
+    return w;
+  }
+  var MAS_FACIL = /^¿?\s*expl[ií]camelo m[aá]s f[aá]cil\s*\??$/i;
   function concretar(q) {
     var c = P.ejercicio;
     if (c && /^¿?\s*c[oó]mo se pronuncia\s*\??$/i.test(q.trim())) {
-      var w = (c.tipoItem === 'error' ? '' : c.respuestaCorrecta).replace(/[.!?]+$/, '');
-      if (w && w.split(' ').length <= 3) return { texto: '¿Cómo se pronuncia «' + w + '»?', sinContexto: true };
+      var w = palabraParaPronunciar(c);
+      if (w) return { texto: '¿Cómo se pronuncia «' + w + '»?', sinContexto: true };
     }
+    if (c && MAS_FACIL.test(q.trim())) return { texto: 'Explícamelo más fácil, con palabras sencillas pero sin perder exactitud.', sinContexto: false };
     // Traducir, conjugar, significado o pronunciación no dependen del ejercicio: primero las capas sin IA (herramientas,
     // glosario, fichas aprobadas). Solo si ninguna responde va a Gemma, y sin contexto, porque la pregunta se entiende sola.
     var R = root.RisoTutor && root.RisoTutor._int, tipo = R ? R.intencion(R.norm(q), false).tipo : '';
@@ -205,17 +328,42 @@
     if (!reintento) msgAlumno(t);
     P.q.value = ''; ajustar();
     var pensando = el('div', 'rsa-pensando', 'Riso está pensando…'), timer = setTimeout(function () { P.msgs.appendChild(pensando); bajar(); }, 250);
-    var conc = concretar(t);
-    var porque = explicarPorQue(t);
-    var tarea = porque || P.tutor.preguntar(conc.texto, conc.sinContexto || !P.ejercicio ? null : { itemId: P.ejercicio.itemId, fuente: 'academia', tema: P.ejercicio.tema, enunciado: P.ejercicio.enunciado, respuestaAlumno: P.ejercicio.respuestaAlumno, respuestaCorrecta: P.ejercicio.respuestaCorrecta });
+    // «¿Por qué?» otra vez sobre el mismo ejercicio: el alumno insiste porque todavía no lo entiende. No se supone que la
+    // explicación anterior bastó: Riso lo explica desde otra perspectiva (insistencia), con el contexto del ejercicio.
+    var kq = P.ejercicio && PORQUE.test(t) ? P.ejercicio.itemId + '|' + P.ejercicio.respuestaAlumno : null;
+    P.insistir = !!(kq && P.porqueDado && P.porqueDado[kq]);
+    // Al insistir, la pregunta que viaja dice que la anterior no sirvió (y no puede tomarse por la misma pregunta repetida).
+    var conc = P.insistir ? { texto: '¿Por qué? Explícamelo de otra forma.', sinContexto: false } : concretar(t);
+    function conRiso(texto, sinCtx) {
+      return P.tutor.preguntar(texto, sinCtx || !P.ejercicio ? null : { itemId: P.ejercicio.itemId, fuente: 'academia', tema: P.ejercicio.tema, enunciado: P.ejercicio.enunciado, respuestaAlumno: P.ejercicio.respuestaAlumno, respuestaCorrecta: P.ejercicio.respuestaCorrecta });
+    }
+    var porque = P.insistir ? null : explicarPorQue(t);
+    // Si la explicación de Leo AI falló por algo pasajero, la misma pregunta la responde Riso (recuperación).
+    var tarea = porque || conRiso(conc.texto, conc.sinContexto);
+    var conv = P.conv;
     return Promise.resolve(tarea).then(function (r) {
       clearTimeout(timer); pensando.remove();
+      if (conv !== P.conv) return;   // llegó tarde: el alumno ya está en otro ejercicio u otra conversación
       if (porque && r.capa === 5 && P.tutor.anotar) P.tutor.anotar(t, r.texto + (r.ej && r.ej[0] ? ' Ejemplo mostrado: ' + r.ej[0][0] : ''));
+      if (kq && r.capa === 5) { P.porqueDado = P.porqueDado || {}; P.porqueDado[kq] = 1; }
+      // Respuesta breve de respaldo (no había nada nuevo sin repetir): se ofrece la clase del tema, el mismo enlace de la corrección.
+      if (kq && r.capa === 5 && !porque && P.ultimoBreve) { var cl = pasosClase(); if (cl) r = Object.assign({}, r, { pasos: cl }); }
+      if (P.ejercicio && PORQUE.test(t) && r.capa === 5 && !r.pasos) { var ps = pasosSiguientes(); if (ps) r = Object.assign({}, r, { pasos: ps }); }
       msgRiso(r);
-    }).catch(function () { clearTimeout(timer); pensando.remove(); msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
-      .then(function () { P.ocupado = false; ajustar(); });
+    }).catch(function () { clearTimeout(timer); pensando.remove(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
+      .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
   }
 
+  // Un motor por conversación: el historial que viaja al modelo y las respuestas ya dadas pertenecen a UN ejercicio (o a la
+  // conversación libre). El uso del día se conserva.
+  function nuevoTutor() {
+    var plan = ESTADO.member ? 'miembro' : 'gratis', usadas = P.tutor ? P.tutor.metricas().usadasHoy : (ESTADO.usadas || 0);
+    root.RisoTutor.CONFIG.cuotaDiaria[plan] = ESTADO.cupo || 0;
+    P.porqueDado = {};
+    P.conv++; P.ocupado = false; P.insistir = false;   // una respuesta pendiente de la conversación anterior ya no se mostrará
+    P.tutor = root.RisoTutor.crear({ plan: plan, usadasHoy: usadas, generar: generar,
+      medir: function (m) { P.lote.push(m); if (P.lote.length >= 20) enviarLote(); } });
+  }
   var foco = null;
   function abrir(opts) {
     opts = opts || {};
@@ -224,18 +372,28 @@
     foco = d.activeElement;
     P.raiz.hidden = false; d.documentElement.classList.add('rsa-abierto');
     return motorListo().then(function () {
-      if (!P.tutor) {
-        var plan = ESTADO.member ? 'miembro' : 'gratis';
-        root.RisoTutor.CONFIG.cuotaDiaria[plan] = ESTADO.cupo || 0;
-        P.tutor = root.RisoTutor.crear({ plan: plan, usadasHoy: ESTADO.usadas || 0, generar: generar,
-          medir: function (m) { P.lote.push(m); if (P.lote.length >= 20) enviarLote(); } });
-        msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo });
-      }
+      // El saludo solo abre una conversación general; en la de un ejercicio, Riso va directo al grano.
+      if (!P.tutor) { nuevoTutor(); if (!opts.ejercicio && !(ULTIMO && ULTIMO.host && ULTIMO.host.isConnected)) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo }); }
+      // Desde la barra superior o Inicio: si en pantalla sigue la corrección de un ejercicio, la conversación es sobre ese
+      // ejercicio; si no (pasó al siguiente, o no hay ejercicio), es una conversación libre. Nunca la del ejercicio anterior.
+      if (!opts.ejercicio && ULTIMO && ULTIMO.host && ULTIMO.host.isConnected) opts = { ejercicio: ULTIMO.ejercicio, payload: ULTIMO.payload, ctx: ULTIMO.ctx };
       if (opts.ejercicio) {
-        var nuevo = !P.ejercicio || P.ejercicio.itemId !== opts.ejercicio.itemId || P.ejercicio.respuestaAlumno !== opts.ejercicio.respuestaAlumno;
-        ponerEjercicio(opts.ejercicio, opts.payload);
-        if (nuevo) msgRiso({ capa: 1, texto: opts.ejercicio.acerto ? '¡Bien hecho! Ya viste la explicación del ejercicio. Si quieres, te doy otro ejemplo, un truco para recordarlo o lo que necesites.' : 'Ya viste la corrección. ¿Qué parte no te quedó clara? Puedo explicarte por qué, darte otro ejemplo o ayudarte con la pronunciación.' });
-      } else if (!P.chips.childNodes.length) ponerEjercicio(null, null);
+        var nuevo = !P.ejercicio || P.ejercicio !== opts.ejercicio;
+        if (nuevo) nuevoTutor();   // otro ejercicio: conversación nueva para el modelo (la pantalla conserva lo anterior)
+        ponerEjercicio(opts.ejercicio, opts.payload, opts.ctx);
+        var k = opts.ejercicio.itemId + '|' + opts.ejercicio.respuestaAlumno;
+        if (opts.explicacion && opts.explicacion.texto && !P.sembrado[k]) {
+          // La explicación que el alumno YA recibió debajo de la corrección entra a la conversación tal cual: no se vuelve
+          // a generar (sin llamada nueva) y Riso la tiene en cuenta en lo que sigue.
+          P.sembrado[k] = 1; P.explicados[k] = 1; P.porqueDado[k] = 1;
+          msgRiso({ capa: 1, texto: opts.explicacion.texto, ej: opts.explicacion.ej, aviso: 'Es la explicación que te di debajo del ejercicio.' });
+          if (P.tutor.anotar) P.tutor.anotar('Explícame más', opts.explicacion.texto + (opts.explicacion.ej[0] ? ' Ejemplo mostrado: ' + opts.explicacion.ej[0][0] : ''));
+          msgRiso({ capa: 1, texto: '¿Qué parte no te quedó clara? Puedo explicártelo de otra forma, darte más ejemplos o resolver otra duda.' });
+        } else if (nuevo) msgRiso({ capa: 1, texto: opts.ejercicio.acerto ? '¡Bien hecho! Si quieres, te doy otro ejemplo, un truco para recordarlo o resolvemos otra duda.' : '¿Qué parte no te quedó clara? Puedo explicarte por qué, darte otro ejemplo o ayudarte con la pronunciación.' });
+      } else if (P.ejercicio || !P.chips.childNodes.length) {
+        if (P.ejercicio) nuevoTutor();
+        ponerEjercicio(null, null);
+      }
       setTimeout(function () { try { P.q.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso. Revisa tu conexión e inténtalo de nuevo.' }); });
   }
@@ -260,11 +418,45 @@
     var meta = d.getElementById('v2Goal');
     if (meta && meta.parentNode === cont) cont.insertBefore(a, meta); else cont.appendChild(a);
   }
+  // ---------- 5. Riso presenta las recomendaciones automáticas de la plataforma ----------
+  // No hay otro motor ni IA: los diagnósticos, textos, enlaces y destinos son los que ya calcula app.js con los resultados
+  // reales del alumno (sessionInsight, «Para reforzar», «Hoy te conviene», patrones de error, el porqué de la sesión
+  // recomendada). Riso solo firma el bloque, una vez. Cero llamadas a Gemma, cero neuronas.
+  var RECOMENDACIONES = [
+    ['.session-summary .sess-insight', 'Lo que noté en tu sesión'],
+    ['.diag-today-card', 'Según tus resultados'],
+    ['.mistake-patterns', 'Lo que noté en tus errores']
+  ];
+  function firma(caption) {
+    var f = el('div', 'rsa-rec'); f.appendChild(avatar('rsa-rec__av', 'neutro')); f.appendChild(el('b', null, 'Riso'));
+    if (caption) f.appendChild(el('span', null, caption));
+    return f;
+  }
+  function firmarRecomendaciones() {
+    RECOMENDACIONES.forEach(function (r) {
+      d.querySelectorAll(r[0]).forEach(function (b) {
+        if (b.closest('.rsa') || b.querySelector(':scope > .rsa-rec') || b.parentElement.closest('.rsa-firmado')) return;
+        b.classList.add('rsa-firmado'); b.insertBefore(firma(r[1]), b.firstChild);
+      });
+    });
+    // «Lo que vemos en tus respuestas» (diagnóstico del progreso): la tarjeta que contiene la lista de hallazgos.
+    d.querySelectorAll('.diag-card > .diag-insights').forEach(function (l) {
+      var b = l.parentElement; if (b.closest('.rsa-firmado') || b.querySelector(':scope > .rsa-rec')) return;
+      b.classList.add('rsa-firmado'); b.insertBefore(firma('Lo que noté en tus respuestas'), b.firstChild);
+    });
+    // Botones de análisis creados antes de que Riso se activara («Analizar mi sesión con Leo AI»): mismo botón, con su nombre.
+    d.querySelectorAll('.leo-ai-btn span').forEach(function (t) { if (/ con Leo AI$/.test(t.textContent)) t.textContent = t.textContent.replace(/ con Leo AI$/, ' con Riso'); });
+    // El porqué de la recomendación principal (Inicio y Practicar): la misma línea, con Riso al lado.
+    d.querySelectorAll('.v2-next__why').forEach(function (w) {
+      if (w.querySelector('.rsa-why__av')) return;
+      w.classList.add('rsa-why'); w.insertBefore(avatar('rsa-why__av', 'neutro'), w.firstChild);
+    });
+  }
   function vigilar() {
     var pendiente = false;
-    new MutationObserver(function () { if (pendiente) return; pendiente = true; requestAnimationFrame(function () { pendiente = false; botonBarra(); tarjetaInicio(); }); })
+    new MutationObserver(function () { if (pendiente) return; pendiente = true; requestAnimationFrame(function () { pendiente = false; botonBarra(); tarjetaInicio(); firmarRecomendaciones(); }); })
       .observe(d.body, { childList: true, subtree: true });
-    botonBarra(); tarjetaInicio();
+    botonBarra(); tarjetaInicio(); firmarRecomendaciones();
   }
 
   function activar(st) {
@@ -275,6 +467,6 @@
     if (/[?&#]riso=1\b/.test(location.search + location.hash)) abrir();
   }
 
-  root.RisoAcademia = { botonEjercicio: botonEjercicio, decorar: decorar, abrir: abrir, cerrar: cerrar, _int: { contextoDe: contextoDe, prefijo: prefijo, PORQUE: PORQUE } };
+  root.RisoAcademia = { registro: registro, presentar: presentar, trasExplicar: trasExplicar, decorar: decorar, abrir: abrir, cerrar: cerrar, _int: { contextoDe: contextoDe, prefijo: prefijo, PORQUE: PORQUE, claveDe: claveDe, firmarRecomendaciones: firmarRecomendaciones } };
   consultarEstado().then(function (st) { if (st && st.enabled === true) activar(st); });
 })(typeof window !== 'undefined' ? window : this);
