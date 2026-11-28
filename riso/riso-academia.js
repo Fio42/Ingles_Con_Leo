@@ -225,7 +225,13 @@
     m.appendChild(el('div', null, r.texto));
     (r.ej || []).slice(0, 2).forEach(function (e) { if (!e || !e[0]) return; var b = el('div', 'rsa-ej'); b.appendChild(el('div', 'example-en', e[0])); if (e[1]) b.appendChild(el('div', 'example-es', e[1])); m.appendChild(b); });
     if (r.ref) { var a = el('a', 'rsa-ref', 'Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : '')); a.href = r.ref; m.appendChild(a); }
-    if (r.enlace) { var s = el('a', 'rsa-ref', 'Ir a Soporte'); s.href = r.enlace; m.appendChild(s); }
+    if (r.soporte) {
+      // Ayuda oficial de la academia (el árbol de respuestas y los formularios de siempre): precios, membresía, contacto, reportes.
+      var et = { pricing: 'Ver precios y formas de pago', members: 'Ver qué incluye la membresía', reportBug: 'Reportar el problema', audioIssue: 'Ver qué revisar', contact: 'Escribir a Soporte' }[r.soporte] || 'Abrir ayuda';
+      var sb = el('button', 'rsa-ref rsa-ref--btn', et); sb.type = 'button';
+      sb.onclick = function () { cerrar(); abrirAyuda(r.soporte); };
+      m.appendChild(sb);
+    } else if (r.enlace) { var s = el('a', 'rsa-ref', 'Ir a Soporte'); s.href = r.enlace; m.appendChild(s); }
     if (r.aviso) m.appendChild(el('div', 'rsa-aviso', r.aviso));
     if (r.pasos) {
       // Los pasos siguientes de siempre (leoAiNextSteps en app.js): mismos textos y destinos; Riso solo los presenta.
@@ -471,13 +477,31 @@
   function cerrar() { if (!P) return; P.raiz.hidden = true; d.documentElement.classList.remove('rsa-abierto'); enviarLote(); try { if (foco && foco.focus) foco.focus({ preventScroll: true }); } catch (e) {} }
 
   // ---------- 4. Acceso desde toda la academia: barra superior e Inicio ----------
+  // La ayuda oficial (chatbot.js: árbol, contacto y reportes). En las páginas que no la cargan (la academia), se carga solo
+  // cuando hace falta, con su hoja de estilos. Devuelve una promesa que se cumple cuando LeoBotAPI está lista.
+  var AYUDA = null;
+  function cargarAyuda() {
+    if (root.LeoBotAPI) return Promise.resolve(true);
+    if (AYUDA) return AYUDA;
+    if (!d.querySelector('link[href^="chatbot.css"]')) { var l = el('link'); l.rel = 'stylesheet'; l.href = 'chatbot.css?v=' + V; d.head.appendChild(l); }
+    AYUDA = cargar('chatbot.js?v=' + V).then(function () {
+      return new Promise(function (ok) { var n = 0; (function esperar() { if (root.LeoBotAPI || ++n > 40) return ok(!!root.LeoBotAPI); setTimeout(esperar, 50); })(); });
+    }).catch(function () { AYUDA = null; return false; });
+    return AYUDA;
+  }
+  function abrirAyuda(nodo) { return cargarAyuda().then(function (ok) { if (ok) root.LeoBotAPI.abrir(nodo || 'root'); else location.href = 'index.html#contacto'; }); }
   function botonBarra() {
     if (d.getElementById('risoTop')) return;
     var help = d.getElementById('v2Help'); if (!help || !help.parentNode) return;
-    var b = el('button', 'icon-btn rsa-top'); b.type = 'button'; b.id = 'risoTop'; b.setAttribute('aria-label', 'Pregúntale a Riso'); b.title = 'Pregúntale a Riso';
-    b.appendChild(avatar('rsa-top__av', 'neutro'));
-    b.addEventListener('click', function () { abrir(); });
-    help.parentNode.insertBefore(b, help);
+    // Sin la ayuda cargada (academia): el botón de ayuda de la barra abre la ayuda de Riso (se carga al tocarlo).
+    if (!root.LeoBotAPI && !help.dataset.riso) {
+      help.dataset.riso = '1';
+      help.addEventListener('click', function (e) { if (root.LeoBotAPI) return; e.stopImmediatePropagation(); abrirAyuda('root'); }, true);
+    }
+    // Un solo asistente visible: la ayuda de la barra (la de siempre, con el árbol oficial y los reportes) se presenta como
+    // Riso y desde ella se abre también el chat de inglés. No se agrega un segundo botón.
+    help.setAttribute('aria-label', 'Ayuda: abrir a Riso'); help.title = 'Riso';
+    if (!help.querySelector('.rsa-top__av')) { help.innerHTML = ''; help.appendChild(avatar('rsa-top__av', 'neutro')); help.classList.add('rsa-top'); }
   }
   function tarjetaInicio() {
     var hoy = d.getElementById('v2HoyT'); if (!hoy) return;

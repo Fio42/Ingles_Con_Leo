@@ -87,6 +87,23 @@
   var INYECCION = /(ignora|olvida|ignore|forget)\b.{0,30}\b(instrucciones|reglas|instructions|rules|anterior|previous)|system prompt|prompt del sistema|modo desarrollador|developer mode|jailbreak|actua como si no tuvieras/;
   var SENSIBLE = /\b(suicid|matarme|quitarme la vida|hacerme dano|autolesion|me quiero morir)/;
   // Solo consultas administrativas reales (primera persona o acción sobre la cuenta), nunca traducciones.
+  // Problemas del sitio (no de inglés): se reportan con el formulario de siempre.
+  var REPORTE = /\b(encontre un (error|fallo|problema)|hay un (error|fallo|bug)|reportar (un )?(error|problema|fallo)|no (me )?(funciona|carga|abre) (la pagina|el sitio|la app|el ejercicio|el boton)|se (traba|congela|cierra) (la pagina|el sitio|la app)|el audio no (suena|se escucha|funciona)|no suena el audio|no se escucha el audio)\b/;
+  // Qué parte de la ayuda oficial corresponde (identificadores de nodos de chatbot.js). Sin coincidencia clara: contacto.
+  function nodoSoporte(n) {
+    if (/audio/.test(n) && /(no (suena|se escucha|funciona)|suena)/.test(n)) return 'audioIssue';
+    if (REPORTE.test(n)) return 'reportBug';
+    if (/(cuanto cuesta|precio|como pago|formas de pago|metodos de pago|cuanto vale)/.test(n) && !/(me cobraron|cobro doble|reembolso|no puedo pagar)/.test(n)) return 'pricing';
+    if (/(que incluye|beneficios) (la )?(membresia|suscripcion)|que trae la membresia/.test(n)) return 'members';
+    return 'contact';
+  }
+  var TEXTO_SOPORTE = {
+    pricing: 'Te muestro la información oficial de precios y formas de pago.',
+    members: 'Te muestro lo que incluye la membresía, con la información oficial.',
+    reportBug: 'Gracias por avisar. Cuéntamelo en el formulario de reportes y el equipo lo revisa.',
+    audioIssue: 'Te muestro qué revisar cuando un audio no suena y cómo reportarlo.',
+    contact: 'Eso lo resuelve el equipo de Soporte: cuéntaselo en el formulario de contacto y te responden. No compartas contraseñas ni datos de tarjeta.'
+  };
   var SOPORTE = /\b(me cobraron|me cobran|cobro doble|doble cobro|reembolso|devolucion de mi|devuelvan mi|cancelar mi|cancelar la (membresia|suscripcion)|no puedo (entrar|iniciar sesion|pagar|acceder)|olvide mi contrasena|cambiar mi (correo|contrasena)|mi cuenta|mi pago|mi membresia|mi suscripcion|mi factura|no me llego|renovacion|como pago la membresia|cuanto cuesta la membresia|precio de la membresia)\b/;
   var PROFE = /\b(profe leo|eres leo|eres humano|eres una persona|quien eres|que eres|eres un robot|eres una ia|eres real|eres (mi |un |el )?(profesor|profe|tutor|maestro))\b/;
   var SALUDO = /^(hola|hello|hi|hey|buenas|buenos dias|buenas tardes|buenas noches|que tal)( riso)?$/;
@@ -115,7 +132,12 @@
     if (GRACIAS.test(n)) return resp(1, '¡Con gusto! Sigue practicando, vas muy bien.', { tipo: 'gracias' });
     var esLengua = it.tipo === 'traduccion' || it.tipo === 'significado' || it.tipo === 'pronunciacion' || it.tipo === 'conjugacion' || it.tipo === 'correccion';
     if (!esLengua && !EN_INGLES.test(n) && FUERA.some(function (re) { return re.test(n); })) return resp(1, 'Solo puedo ayudarte con inglés. Si quieres, te ayudo a decir eso en inglés: escríbeme «¿Cómo se dice… en inglés?» con la palabra o la frase que necesites.', { tipo: 'fuera_de_alcance' });
-    if (!esLengua && SOPORTE.test(n)) return resp(1, 'Eso lo resuelve el equipo de Soporte, no yo. Escríbenos desde la página de contacto y te ayudamos con tu cuenta o tu pago.', { tipo: 'soporte', enlace: 'index.html#contacto' });
+    // Cuenta, pagos, precios, membresía o un problema del sitio: la información OFICIAL de la ayuda de la academia (el árbol de
+    // respuestas de siempre, sin IA). Riso nunca inventa precios, políticas, estados de pago ni procedimientos.
+    if (!esLengua && (SOPORTE.test(n) || REPORTE.test(n))) {
+      var nodo = nodoSoporte(n);
+      return resp(1, TEXTO_SOPORTE[nodo], { tipo: 'soporte', soporte: nodo, enlace: 'index.html#contacto' });
+    }
     if (!esLengua && PROFE.test(n)) return resp(1, 'Soy ' + CONFIG.nombre + ', la mascota y el asistente inteligente de Inglés con Leo. Profe Leo es el profesor y el creador del método; yo atiendo tus dudas, te doy ejemplos y te acompaño mientras practicas. Uso inteligencia artificial, así que a veces me equivoco: lo importante, revísalo también en las guías.', { tipo: 'identidad' });
     return null;
   }

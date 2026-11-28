@@ -496,11 +496,13 @@
           : '¡Hola! 👋 ¿En qué te ayudo?';
       },
       options: function(){
-        var opts = [
+        var opts = [];
+        if(risoActivo()) opts.push({ label:'Tengo una duda de inglés', fn:function(){ window.RisoAcademia.abrir(); } });
+        opts.push(
           { label:'Explícame esta página', to:'explainPage' },
           { label:'Tengo una duda', to:'faq' },
           { label:'Reportar un problema', to:'reportBug' }
-        ];
+        );
         opts.push({ label:'Contactar / Otra duda', to:'contact' });
         return opts;
       }
@@ -809,8 +811,11 @@
     }
   };
 
+  /* Riso es el único asistente visible donde está activo (hoy, solo la cuenta del piloto): esta misma ayuda (árbol,
+     formularios y reportes, sin IA) se presenta como Riso y ofrece su chat de inglés. Sin Riso, LeoBot queda igual. */
+  function risoActivo(){ return window.__risoActivo === true && !!window.RisoAcademia; }
   function buildAvatarHtml(){
-    return '<img src="leobot.png" alt="LeoBot" draggable="false">';
+    return risoActivo() ? '<img src="riso/img/riso-neutro.webp" alt="Riso" draggable="false">' : '<img src="leobot.png" alt="LeoBot" draggable="false">';
   }
 
   function setAvatarState(avatarEl, state, duration){
@@ -939,6 +944,21 @@
     function toggle(){
       if(isOpen) close(); else open();
     }
+
+    /* Identidad única: con Riso activo, esta ayuda se presenta como Riso (mismo árbol, formularios y reportes). */
+    function aplicarIdentidad(){
+      if(!risoActivo()) return;
+      var n = panel.querySelector('.leobot-header-name'), sb = panel.querySelector('.leobot-header-sub');
+      if(n) n.textContent = 'Riso';
+      if(sb) sb.textContent = 'El asistente de Inglés con Leo';
+      fabAvatar.innerHTML = buildAvatarHtml(); headerAvatar.innerHTML = buildAvatarHtml();
+      fab.setAttribute('aria-label', 'Abrir a Riso'); panel.setAttribute('aria-label', 'Riso, el asistente de Inglés con Leo');
+      if(hideBtn) hideBtn.textContent = 'Ocultar a Riso';
+    }
+    aplicarIdentidad();
+    window.addEventListener('riso:activo', aplicarIdentidad);
+    /* Para Riso: abrir la ayuda oficial en un nodo concreto (precios, membresía, contacto, reportes). */
+    window.LeoBotAPI = { abrir: function(nodo){ open(false, NODES[nodo] ? nodo : 'root'); } };
 
     function scrollToBottom(){
       body.scrollTop = body.scrollHeight;
@@ -1316,6 +1336,7 @@
     }
 
     function handleChoice(opt){
+      if(typeof opt.fn === 'function'){ close(); try{ opt.fn(); }catch(e){} return; }
       addUserBubble(opt.label.replace(/→/g,'').trim());
       optionsEl.innerHTML = '';
       if(opt.href){
