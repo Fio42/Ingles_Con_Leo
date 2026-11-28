@@ -86,7 +86,7 @@
 // ============================================================
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { procesarChat, estadoChat, cargarIndice as risoIndice, llamarCloudflare as risoLlamarCloudflare } from './riso-chat.mjs'
+import { procesarChat, estadoChat, verificarExplicacion as risoVerificarExplicacion, cargarIndice as risoIndice, llamarCloudflare as risoLlamarCloudflare } from './riso-chat.mjs'
 
 const env = (k: string) => Deno.env.get(k) || ''
 const SUPABASE_URL = env('SUPABASE_URL')
@@ -743,12 +743,21 @@ Deno.serve(async (req: Request) => {
     if (body && body.mode === 'chat') {
       const r = await procesarChat(user.id, body, {
         rpc: (fn: string, args: Record<string, unknown>) => supabase.rpc(fn, args),
-        llamarModelo: (mensajes: unknown) => risoLlamarCloudflare(mensajes, { fetchImpl: fetch, env }),
+        llamarModelo: (mensajes: unknown, o?: { temperatura?: number, timeoutMs?: number }) => risoLlamarCloudflare(mensajes, { fetchImpl: fetch, env, temperatura: o && o.temperatura, timeoutMs: o && o.timeoutMs }),
         obtenerIndice: () => risoIndice(env('RISO_EJERCICIOS_URL') || 'https://inglesconleo.com/supabase/functions/leo-ai/riso-ejercicios.json', fetch), ahora: () => Date.now(), log: (o: unknown) => console.log(JSON.stringify(o)),
       })
       return json(r, r && !r.ok && ['bad_input', 'too_long', 'bad_context'].includes(r.reason) ? 400 : 200)
     }
     const mode = body && MODES.includes(body.mode) ? body.mode : null
+    // Flujo de Riso («Explícame más»): si el navegador manda el ejercicio (riso), se comprueba contra el índice del
+    // servidor ANTES de reservar nada y de llamar al modelo. Sin ese campo, Leo AI funciona exactamente igual que siempre.
+    if (mode && body && body.riso !== undefined) {
+      const v: { ok: boolean, reason?: string } = await risoVerificarExplicacion(user.id, body, {
+        rpc: (fn: string, args: Record<string, unknown>) => supabase.rpc(fn, args),
+        obtenerIndice: () => risoIndice(env('RISO_EJERCICIOS_URL') || 'https://inglesconleo.com/supabase/functions/leo-ai/riso-ejercicios.json', fetch),
+      })
+      if (!v.ok) { console.log(JSON.stringify({ ev: 'riso_explicar', fallo: v.reason })); return json({ ok: false, reason: v.reason, final: true }, v.reason === 'busy' ? 200 : 400) }
+    }
     // Writing: sin al menos 2 palabras reales no se revisa nada. Se rechaza ANTES de
     // reservar cupo y de llamar al modelo (0 tokens), aunque alguien se salte la página.
     if (mode === 'writing' && realWords(body.studentAnswer) < 2) return json({ ok: false, reason: 'insufficient_text' }, 400)

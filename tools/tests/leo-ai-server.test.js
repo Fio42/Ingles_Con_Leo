@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..', '..');
 // LEO_AI_SRC=supabase/functions/leo-ai/index.ts prueba la versión con Riso (modo chat simulado: los modos de Leo AI no deben cambiar).
 const src = fs.readFileSync(path.join(root, process.env.LEO_AI_SRC || path.join('supabase_functions', 'leo-ai.ts')), 'utf8')
   .replace("import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'", '')
-  .replace("import { procesarChat, estadoChat, cargarIndice as risoIndice, llamarCloudflare as risoLlamarCloudflare } from './riso-chat.mjs'", "const risoIndice = async () => null; const estadoChat = async () => ({ ok: true, riso: { enabled: false } }); const procesarChat = async (u: any, b: any) => (b && typeof b.pregunta === 'string' ? { ok: false, reason: 'disabled' } : { ok: false, reason: 'bad_input' }); const risoLlamarCloudflare = () => null;")
+  .replace("import { procesarChat, estadoChat, verificarExplicacion as risoVerificarExplicacion, cargarIndice as risoIndice, llamarCloudflare as risoLlamarCloudflare } from './riso-chat.mjs'", "const risoVerificarExplicacion = async () => ({ ok: true }); const risoIndice = async () => null; const estadoChat = async () => ({ ok: true, riso: { enabled: false } }); const procesarChat = async (u: any, b: any) => (b && typeof b.pregunta === 'string' ? { ok: false, reason: 'disabled' } : { ok: false, reason: 'bad_input' }); const risoLlamarCloudflare = () => null;")
 ;
 const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
 
