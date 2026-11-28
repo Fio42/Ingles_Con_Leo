@@ -70,7 +70,7 @@ html.v2 .ac-fb.is-bad .ac-fb-h,html.v2 .feedback.bad .fb-head{color:var(--v2-bad
 html.v2 .ac-fb-p strong{color:var(--v2-text)}
 html.v2 .ac-fb-note{font-weight:800;color:var(--v2-text-2)}
 .v2-leo-tip{display:flex;align-items:center;gap:8px;margin:-2px 0 6px;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--v2-text-3)}
-.v2-leo-tip img{width:30px;height:30px;border-radius:50%;background:var(--v2-xp-tint,#FFF3D1);object-fit:contain;padding:2px}
+.v2-leo-tip img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 40%;box-shadow:0 0 0 2px var(--v2-xp-tint,#FFF3D1);background:#E9E6E0}
 html.v2 .v2-fx-ok{animation:v2-glow .7s ease-out}
 html.v2 .v2-fx-bad .is-wrong,html.v2 .v2-fx-bad .incorrect{animation:v2-shake .4s ease-out}
 

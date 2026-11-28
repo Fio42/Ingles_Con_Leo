@@ -62,7 +62,8 @@
   function leo(fb){
     if(fb.querySelector('.v2-leo-tip')) return;
     var t = d.createElement('div'); t.className = 'v2-leo-tip';
-    t.innerHTML = '<img src="v2/leo/leo-face.png" alt=""><span>Profe Leo</span>';
+    // Foto real del Profe Leo (la ilustración anterior, v2/leo/leo-face.png, se conserva para volver atrás).
+    t.innerHTML = '<img src="v2/leo/leo-profe.webp" alt="" width="30" height="30" decoding="async"><span>Profe Leo</span>';
     fb.insertBefore(t, fb.firstChild);
   }
 
