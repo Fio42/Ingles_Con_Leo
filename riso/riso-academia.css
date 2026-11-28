@@ -37,6 +37,7 @@ html.rsa-abierto{overflow:hidden}
 .rsa-ej{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--k-surface,#fff)}
 .rsa-ej .example-es{color:var(--k-text-2,#5A6178);font-size:.88rem}
 .rsa-ref{display:inline-block;margin-top:8px;font-weight:700;color:var(--k-brand,#2E4BB8)}
+.rsa-ref--btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--k-brand,#2E4BB8);text-decoration:underline;cursor:pointer;text-align:left}
 .rsa-aviso{margin-top:6px;font-size:.75rem;color:var(--k-text-2,#5A6178)}
 .rsa-voto{display:block;min-height:44px;margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:.8rem;color:var(--k-text-2,#5A6178);text-decoration:underline;cursor:pointer}
 .rsa-pensando{align-self:flex-start;font-size:.88rem;color:var(--k-text-2,#5A6178)}
