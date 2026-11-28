@@ -288,6 +288,8 @@
   function pasosSiguientes() {
     var c = P.ejercicio, k = c && (c.itemId + '|' + c.respuestaAlumno);
     if (!c || !P.ctxApp || P.pasosVistos[k]) return null;
+    // Si esos mismos pasos ya están a la vista debajo de la corrección, no se repiten dentro del chat.
+    try { if (ULTIMO && ULTIMO.ejercicio === c && ULTIMO.host && ULTIMO.host.querySelector('[data-ai-next]')) { P.pasosVistos[k] = 1; return null; } } catch (e) {}
     try {
       var ns = typeof root.leoAiNextSteps === 'function' ? root.leoAiNextSteps(P.ctxApp) : null;
       if (ns && ns.links && ns.links.length) {

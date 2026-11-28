@@ -1,0 +1,50 @@
+// Calidad educativa de Riso (fase 4, tras la batería v35): reglas del chat y de «Explícame más», y el control
+// determinista de los mini ejercicios. Sin IA.
+import fs from 'fs'; import path from 'path'; import assert from 'assert'; import { fileURLToPath } from 'url'
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+const m = await import(path.join(R, 'supabase/functions/leo-ai/riso-chat.mjs'))
+const idx = fs.readFileSync(path.join(R, 'supabase/functions/leo-ai/index.ts'), 'utf8')
+let ok = 0, fail = 0
+const t = (n, fn) => { try { fn(); ok++; console.log('  ok   ' + n) } catch (e) { fail++; console.log('  FAIL ' + n + '\n       ' + e.message) } }
+const BASE = idx.slice(idx.indexOf('const BASE_RULES'), idx.indexOf('const EXPLAIN_RULES')), EXP = idx.slice(idx.indexOf('const EXPLAIN_RULES'), idx.indexOf('const WRITING_RULES'))
+t('español neutro de Latinoamérica en el chat y en todas las explicaciones (también Writing)', () => {
+  assert.ok(/español neutro de Latinoamérica/.test(m.RISO_REGLAS) && /lavar la ropa/.test(m.RISO_REGLAS))
+  assert.ok(/español neutro de Latinoamérica/i.test(BASE), 'BASE_RULES lo comparten explain, writing, diagnosis e insight')
+})
+t('exactitud: sin convertir tendencias en reglas, con el contexto exacto (it + is con to be en presente)', () => {
+  for (const s of [m.RISO_REGLAS, BASE]) assert.ok(/tendencia en regla/.test(s) && /to be en presente/.test(s))
+})
+t('auxiliares, presente perfecto, a/an y make/do con datos exactos (sin «make the table»)', () => {
+  for (const s of [m.RISO_REGLAS, EXP]) {
+    assert.ok(/verbo base/.test(s) && /have\/has \+ participio/.test(s) && /los modales no siguen las reglas de do/.test(s), 'auxiliares')
+    assert.ok(/sonido inicial/i.test(s) && /set the table/.test(s) && /make the bed/.test(s), 'a/an y make/do')
+  }
+  assert.ok(!/Sin términos gramaticales difíciles/.test(EXP), 'ya no empuja a descripciones vagas («cambia al final de la frase»)')
+  assert.ok(/participio/.test(EXP))
+})
+t('pronunciación: letra vs. sonido, aproximación marcada, IPA solo si es fiable, americano/británico', () => {
+  assert.ok(/Distingue letra de sonido/.test(m.RISO_REGLAS) && /aproximada/.test(m.RISO_REGLAS) && /americano y británico/.test(m.RISO_REGLAS) && /estás seguro/.test(m.RISO_REGLAS))
+})
+t('seguimientos: se refieren a lo ÚLTIMO explicado; el ejercicio es contexto, no tema obligatorio', () => {
+  assert.ok(/lo ÚLTIMO que explicaste/.test(m.RISO_REGLAS) && /no tema obligatorio/.test(m.RISO_REGLAS) && /¿y en negativo\?/.test(m.RISO_REGLAS))
+})
+t('personalidad: cercano y natural, sin felicitaciones constantes ni ánimo en lugar de explicación', () => {
+  assert.ok(/cercano, inteligente, paciente y natural/.test(m.RISO_REGLAS) && /nada de felicitar por cualquier cosa/.test(m.RISO_REGLAS))
+  assert.ok(!/broma/.test(m.RISO_REGLAS) && !/animado/.test(m.RISO_REGLAS))
+})
+t('lectura, listening y vocabulario: la pista del texto, las palabras de la transcripción, qué significa la opción elegida', () => {
+  assert.ok(/Lectura: señala la frase del texto/.test(EXP) && /Listening: las palabras de la transcripción/.test(EXP) && /Vocabulario: qué significa la opción que eligió/.test(EXP))
+})
+t('mini ejercicio: si Riso propone completar o traducir, la respuesta NO llega en el ejemplo (determinista)', () => {
+  const s = m.validarSalida(JSON.stringify({ texto: '¿Te animas a intentar completar esta frase?: "She wants to ___ a delicious cake."', ejemplo_en: 'She wants to make a delicious cake.', ejemplo_es: 'Ella quiere hacer un pastel delicioso.' }))
+  assert.deepStrictEqual([s.ejemplo_en, s.ejemplo_es], ['', ''])
+  const p = m.validarSalida(JSON.stringify({ texto: 'Para practicar, ¿cómo dirías en inglés "¿Ellos comen pizza?" usando do?', ejemplo_en: 'Do they eat pizza?', ejemplo_es: '¿Comen pizza?' }))
+  assert.strictEqual(p.ejemplo_en, '')
+  const e = m.validarSalida(JSON.stringify({ texto: 'Con you usamos do: do es el auxiliar para I, you, we y they.', ejemplo_en: 'Do you like tea?', ejemplo_es: '¿Te gusta el té?' }))
+  assert.strictEqual(e.ejemplo_en, 'Do you like tea?', 'un ejemplo resuelto para enseñar se conserva')
+})
+t('las reglas siguen siendo cortas (costo por llamada)', () => {
+  assert.ok(m.RISO_REGLAS.length < 4700, 'reglas del chat: ' + m.RISO_REGLAS.length)
+  assert.ok(EXP.length < 6200, 'reglas de explicación: ' + EXP.length)
+})
+console.log('\n' + ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0)
