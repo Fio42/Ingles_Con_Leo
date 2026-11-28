@@ -1,0 +1,129 @@
+[
+ {
+  "mode": "explain",
+  "level": "facil",
+  "isCorrect": false,
+  "studentAnswer": "Seven",
+  "skill": "grammar",
+  "topic": "Los números (1-10)",
+  "baseExplanation": "“Three” es el número 3.",
+  "shownExamples": [
+   "I have three brothers.",
+   "She has three cats."
+  ],
+  "exerciseType": "Elegir la opción correcta",
+  "question": "How do you say \"3\" in English?",
+  "options": [
+   "Three",
+   "Seven",
+   "Nine"
+  ],
+  "correctAnswer": "Three",
+  "riso": {
+   "item": "g-principiante-num-1",
+   "respuesta": "Seven"
+  }
+ },
+ {
+  "mode": "explain",
+  "level": "facil",
+  "isCorrect": false,
+  "studentAnswer": "Tocó la palabra \"three\"",
+  "skill": "grammar",
+  "topic": "Los números (1-10)",
+  "baseExplanation": "Cuando hay más de uno, la palabra lleva “-s” al final.",
+  "shownExamples": [
+   "I have three cats.",
+   "She has two dogs."
+  ],
+  "exerciseType": "Encontrar la palabra incorrecta en la frase",
+  "question": "I have three cat.",
+  "correctAnswer": "La palabra incorrecta es \"cat\". Frase correcta: I have three cats.",
+  "riso": {
+   "item": "g-principiante-num-4",
+   "respuesta": "2"
+  }
+ },
+ {
+  "mode": "explain",
+  "level": "facil",
+  "isCorrect": false,
+  "studentAnswer": "Precio",
+  "skill": "vocab",
+  "topic": "Palabra: Size",
+  "exerciseType": "Significado de una palabra",
+  "question": "¿Qué significa \"size\"?",
+  "options": [
+   "Color",
+   "Talla o tamaño",
+   "Precio"
+  ],
+  "correctAnswer": "Talla o tamaño",
+  "baseExplanation": "Size = Size · talla o tamaño. “Size” significa talla o tamaño.",
+  "shownExamples": [
+   "What size do you wear?",
+   "This shirt is the wrong size."
+  ],
+  "riso": {
+   "item": "v-facil4-6",
+   "respuesta": "Precio"
+  }
+ },
+ {
+  "mode": "explain",
+  "level": "facil",
+  "isCorrect": false,
+  "studentAnswer": "Monday",
+  "skill": "listening",
+  "exerciseType": "Comprensión auditiva",
+  "question": "What day is the meeting now?",
+  "options": [
+   "Wednesday",
+   "Monday",
+   "Friday"
+  ],
+  "correctAnswer": "Wednesday",
+  "baseExplanation": "El texto dice que se movió “to Wednesday”: a miércoles.",
+  "context": "The meeting was moved from Monday to Wednesday.",
+  "riso": {
+   "item": "l-facil-m200-5",
+   "respuesta": "Monday"
+  }
+ },
+ {
+  "mode": "explain",
+  "level": "facil",
+  "isCorrect": false,
+  "studentAnswer": "The cook",
+  "skill": "reading",
+  "exerciseType": "Comprensión de lectura",
+  "question": "Who brought the menu?",
+  "options": [
+   "The customer",
+   "The waiter",
+   "The cook"
+  ],
+  "correctAnswer": "The waiter",
+  "baseExplanation": "El texto dice 'The waiter brought them the menu'.",
+  "context": "Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the invoice and paid with cash. They enjoyed the free delivery on their next order too.",
+  "riso": {
+   "item": "r-facil-m300-1",
+   "respuesta": "The cook"
+  }
+ },
+ {
+  "mode": "writing",
+  "skill": "writing",
+  "level": "facil",
+  "question": "Escribe una frase usando \"see\" o \"watch\" correctamente.",
+  "target": "...",
+  "example": "We watched a movie at home.",
+  "studentAnswer": "It are very cold today",
+  "pageOk": false,
+  "topic": "Palabras que se confunden",
+  "riso": {
+   "item": "w-facil9-4",
+   "respuesta": "It are very cold today"
+  }
+ }
+]

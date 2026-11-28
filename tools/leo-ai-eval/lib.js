@@ -20,7 +20,9 @@ function loadApp(){
 }
 /* Carga un leo-ai.ts (el vigente o el baseline) y devuelve sus funciones exportadas. */
 function loadServer(file){
-  const src = fs.readFileSync(file, 'utf8').replace("import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'", '');
+  const src = fs.readFileSync(file, 'utf8').replace("import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'", '')
+    // El modo chat de Riso vive en otro módulo (riso-chat.mjs); estas pruebas son de Leo AI: se sustituye como en leo-ai-server.test.js.
+    .replace(/^import \{[^}]*\} from '\.\/riso-chat\.mjs'.*$/m, "const risoIndice = async () => null; const estadoChat = async () => ({ ok: true, riso: { enabled: false } }); const procesarChat = async () => ({ ok: false, reason: 'disabled' }); const risoLlamarCloudflare = () => null; const risoVerificarExplicacion = async () => ({ ok: false, reason: 'bad_context' });");
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const ctx = { console, JSON, Date, Math, Promise, setTimeout, clearTimeout, AbortController, Response, Array, String, Object, Number, parseInt, exports:{}, require,
     Deno:{ env:{ get:()=>'' }, serve:()=>{} }, createClient:()=>({ rpc: async()=>({}) }), fetch: async()=>{ throw new Error('sin red'); } };

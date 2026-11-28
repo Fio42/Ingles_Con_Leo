@@ -11,7 +11,11 @@
 import './riso-motor.js' // copia de riso/tutor/riso-tutor.js (la genera tools/tutor/generar_indice_ejercicios.js)
 
 const R = globalThis.RisoTutor
-export const CHAT = { maxPregunta: 400, maxHistorial: 6, maxTextoHistorial: 700, maxSalida: 220, maxRespuesta: 700, timeoutMs: 20000 }
+// Tiempos: el navegador deja de esperar a los 18 s (backend.js) y reintenta con la MISMA solicitud. Si el servidor
+// tardara más, ese reintento llegaría cuando la primera ya falló y volvería a llamar a Gemma (pasó en el piloto: 31 s y
+// dos llamadas). Por eso Riso espera a Cloudflare 14 s como máximo y solo hace un segundo intento si quedan al menos
+// 7 s, con el tiempo que quede: la respuesta siempre sale antes de que el navegador corte.
+export const CHAT = { maxPregunta: 400, maxHistorial: 6, maxTextoHistorial: 700, maxSalida: 220, maxRespuesta: 700, timeoutMs: 14000, segundoIntentoAntesDe: 7000 }
 const CF_NEURONS_PER_M = { input: 9091, output: 27273 }
 
 export const RISO_REGLAS = [
@@ -24,13 +28,17 @@ export const RISO_REGLAS = [
   'Si no estás seguro, dilo y sugiere revisar la guía. Nunca inventes reglas. Nunca te presentes como profesor, tutor ni maestro, ni digas que reemplazas a Profe Leo: eres su asistente y usas inteligencia artificial.',
   'Si hay un ejercicio, el dato ACERTÓ o FALLÓ es la verdad: si acertó, confírmalo y explica por qué; si falló, explica por qué la correcta es correcta y por qué la suya no, sin regañar.',
   'Exactitud antes que brevedad. No digas «siempre» ni «nunca» de una regla que tiene excepciones: usa «normalmente» o «en general». Will no expresa certeza por sí mismo. El presente perfecto también va con periodos no terminados (today, this week).',
-  'Pronunciación: si usas IPA, escríbela entre barras y di que es IPA; si das una aproximación con letras del español, di que es aproximada. No mezcles las dos. La th tiene un sonido sordo /θ/ (think) y uno sonoro /ð/ (this).',
+  'Pronunciación: da UNA sola forma. Por defecto, una aproximación con letras del español, con la sílaba fuerte en mayúsculas, y di que es aproximada. Usa IPA (entre barras) solo si te la piden. Nunca mezcles las dos ni inventes audios. La th tiene un sonido sordo /θ/ (think) y uno sonoro /ð/ (this).',
   'No recomiendes audios, videos, apps, páginas ni otros recursos: la plataforma agrega la guía cuando existe.',
   'Los ejemplos deben ser frases naturales que diría un hablante nativo, con una traducción natural al español. Si piden otro ejemplo, usa otra situación y otras palabras, distinto de los ejemplos ya mostrados en la conversación.',
   'En la traducción al español, usa ¿? y ¡! solo si la frase es una pregunta o una exclamación.',
   'Si piden una forma más educada o cortés, da una petición o frase realmente cortés (por ejemplo Could I…?, I would like…, Would it be possible to…?), no solo una versión más suave.',
   'Si preguntan por excepciones, menciona solo matices reales y conocidos del inglés estándar; si no hay una excepción real, dilo con claridad y da un matiz útil del uso, sin inventar.',
   'Si el alumno ya vio una explicación del ejercicio, no la repitas: aporta algo nuevo (otro ángulo, otro ejemplo, una comparación, un truco para recordarlo o su error concreto).',
+  'Cuando hay un ejercicio, Profe Leo ya le dio al alumno la corrección y la explicación: tú COMPLEMENTAS, nunca repites. Elige lo que más le sirva: explicarlo más sencillo, un ejemplo distinto, una comparación con lo que confundió, una excepción real, un truco para recordarlo o un mini ejercicio de práctica (una pregunta corta, sin dar la respuesta hasta que la intente). Si el alumno insiste porque no entiende, prueba otra perspectiva: no supongas que la explicación anterior fue suficiente.',
+  'Si la pregunta no tiene que ver con el ejercicio, respóndela normalmente sin mencionar el ejercicio. Si la pregunta es ambigua y no hay contexto para entenderla, pide en una frase que la aclare.',
+  'No enseñes trucos basados en la forma o la terminación de una palabra (por ejemplo, «es plural porque termina en s»): tienen excepciones (people, children, news). Explica la regla real.',
+  'Si piden explicarlo más fácil: menos frases, palabras más simples y una comparación cotidiana, pero la misma regla exacta. Simplificar nunca es decir algo menos cierto.',
   'Devuelve solo JSON con: texto (la explicación), ejemplo_en y ejemplo_es (pueden ir vacíos).'
 ].join(' ')
 
@@ -69,9 +77,11 @@ export function validarEntrada(body) {
   if (body.contexto && typeof body.contexto === 'object') {
     const c = body.contexto
     if (typeof c.itemId !== 'string' || !/^[a-z0-9-]{3,60}$/.test(c.itemId) || typeof c.respuestaAlumno !== 'string') return { error: 'bad_context' }
-    contexto = { itemId: c.itemId, respuestaAlumno: c.respuestaAlumno.slice(0, 120) }
+    // Writing: la frase completa del alumno (hasta 400); en los demás, la opción o el índice de la palabra (hasta 120).
+    contexto = { itemId: c.itemId, respuestaAlumno: c.respuestaAlumno.slice(0, 400) }
   }
-  return { pregunta, historial: limpio, contexto, requestId: body.request_id }
+  // insistencia: el alumno vuelve a pedir «¿Por qué?» porque la explicación anterior no le sirvió (la marca la página).
+  return { pregunta, historial: limpio, contexto, requestId: body.request_id, insistencia: body.insistencia === true }
 }
 
 // 2) Contexto del ejercicio: el enunciado y la respuesta correcta salen del índice del servidor, nunca del navegador.
@@ -89,9 +99,73 @@ export function resolverContexto(contexto, indice) {
     return { ok: true, ctx: { tema: it.t, tipo: 'error', enunciado: it.e, respuestaAlumno: it.p[i].replace(/[.,?!]/g, ''),
       respuestaCorrecta: it.c, fraseCorrecta: it.f, acerto: i >= it.s[0] && i <= it.s[1], explicacion: it.x || '' } }
   }
+  const extra = { tipoEjercicio: it.ty || '', nivel: it.n || '', ejemplos: Array.isArray(it.ej) ? it.ej.slice(0, 3) : [],
+    texto: it.tx && indice._textos ? String(indice._textos[it.tx] || '') : '', habilidad: HABILIDAD[it.k] || 'gramatica' }
+  if (it.k === 'w') {
+    // Writing: frase libre. Es del propio alumno (sin datos personales: se limpian), y el servidor comprueba aparte que la
+    // registró al revisarla (claveEscritura). La estructura pedida, la pista y el ejemplo salen del índice.
+    const frase = R._int.limpiarPII(elegida).slice(0, 400)
+    if (!frase) return { ok: false, error: 'bad_context' }
+    return { ok: true, ctx: Object.assign(extra, { tema: it.t, tipo: 'writing', enunciado: it.e, respuestaAlumno: frase, estructura: it.g || '',
+      explicacion: it.x || '', comprobacion: Array.isArray(it.ck) ? it.ck : [] }) }
+  }
   const op = it.o.find(o => o.toLowerCase() === elegida.toLowerCase())
   if (!op) return { ok: false, error: 'bad_context' }
-  return { ok: true, ctx: { tema: it.t, enunciado: it.e, respuestaAlumno: op, respuestaCorrecta: it.c, acerto: op.toLowerCase() === it.c.toLowerCase(), explicacion: it.x || '' } }
+  return { ok: true, ctx: Object.assign(extra, { tema: it.t, enunciado: it.e, opciones: it.o, respuestaAlumno: op, respuestaCorrecta: it.c,
+    acerto: op.toLowerCase() === it.c.toLowerCase(), explicacion: it.x || '' }) }
+}
+const HABILIDAD = { v: 'vocabulario', l: 'listening', r: 'lectura', w: 'writing', error: 'gramatica' }
+// Writing: lo que la página registra al revisar la frase (una huella corta: la frase entera no cabe en el registro).
+// La misma función en el navegador (riso-academia.js) y aquí.
+// 2b) «Explícame más» en el flujo de Riso: la petición de Leo AI viene del navegador. Con Riso activo, el navegador añade
+//     riso: { item, respuesta } y el servidor comprueba (sin llamar a ninguna IA): que el ejercicio existe en el índice, que
+//     todo lo que describe el ejercicio (enunciado, opciones, respuesta correcta, explicación, ejemplos, texto) coincide con
+//     su huella, que el alumno registró esa respuesta, y calcula él mismo si acertó. Sin ese campo (alumnos sin Riso) nada
+//     cambia. La huella la calcula igual tools/tutor/generar_indice_ejercicios.js (comparado en las pruebas).
+const FUERA_DE_HUELLA = new Set(['mode', 'level', 'isCorrect', 'studentAnswer', 'request_id', 'history', 'pageOk', 'riso', 'provider'])
+export function huellaEjercicio(b) {
+  const o = {}
+  for (const k of Object.keys(b || {}).sort()) {
+    if (FUERA_DE_HUELLA.has(k)) continue
+    let v = b[k]; if (k === 'options' && Array.isArray(v)) v = v.map(String).slice().sort()
+    o[k] = v
+  }
+  const s = JSON.stringify(o); let h = 2166136261, h2 = 5381
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h ^= c; h = Math.imul(h, 16777619) >>> 0; h2 = (Math.imul(h2, 33) + c) >>> 0 }
+  return h.toString(36) + h2.toString(36)
+}
+export async function verificarExplicacion(userId, body, deps) {
+  const no = { ok: false, reason: 'bad_context' }
+  const r = body && body.riso
+  if (!r || typeof r !== 'object' || typeof r.item !== 'string' || !/^[a-z0-9-]{3,60}$/.test(r.item) || typeof r.respuesta !== 'string' || !r.respuesta || r.respuesta.length > 400) return no
+  if (body.mode !== 'explain' && body.mode !== 'writing') return no
+  let indice = null; try { indice = await deps.obtenerIndice() } catch (e) { indice = null }
+  if (!indice) return { ok: false, reason: 'busy' }   // sin índice no se puede comprobar: no se llama a la IA
+  const it = indice[r.item]
+  if (!it || !it.h || it.h !== huellaEjercicio(body)) return no
+  const esW = it.k === 'w'
+  if (esW !== (body.mode === 'writing')) return no
+  const rc = resolverContexto({ itemId: r.item, respuestaAlumno: r.respuesta }, indice)
+  if (!rc.ok || !rc.ctx) return no
+  // La respuesta que se explica es la que el alumno registró (en Writing, su frase).
+  const esp = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase()   // app.js (leoAiText) junta los espacios
+  const enviada = esp(body.studentAnswer)
+  // («Encuentra el error»: app.js la envía como «Tocó la palabra "x"», buildLeoAiPayload.)
+  const esperada = esp(esW ? r.respuesta : rc.ctx.tipo === 'error' ? 'Tocó la palabra "' + rc.ctx.respuestaAlumno + '"' : rc.ctx.respuestaAlumno)
+  if (esperada !== enviada) return no
+  const registrada = esW ? claveEscritura(r.respuesta) : r.respuesta
+  let valido = false
+  try { const { data, error } = await deps.rpc('riso_intento_valido', { p_user: userId, p_item: r.item, p_respuesta: registrada }); valido = !error && data === true } catch (e) { valido = false }
+  if (!valido) return no
+  if (!esW) body.isCorrect = rc.ctx.acerto === true   // si acertó lo decide el servidor, no el navegador
+  return { ok: true }
+}
+
+export function claveEscritura(frase) {
+  const n = String(frase || '').toLowerCase().replace(/\s+/g, ' ').trim()
+  let h = 2166136261
+  for (let i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 }
+  return 'w:' + h.toString(36)
 }
 
 // 3) Filtro del servidor (por si alguien se salta el navegador). Devuelve una respuesta fija o null.
@@ -102,11 +176,49 @@ export function filtroServidor(pregunta, hayHistorial) {
   return f ? { texto: f.texto, tipo: f.tipo } : null
 }
 
-export function construirMensajes(pregunta, historial, ctx) {
+// «¿Por qué?» sobre un ejercicio: la explicación original sigue siendo la fuente de verdad; Riso la complementa.
+export const PORQUE = /^\s*¿?\s*(y\s+)?por\s*qu[eé](?![a-záéíóúñ]).{0,40}$/i
+export function INSTRUCCION_PORQUE(ctx, insistencia) {
+  if (ctx.tipo === 'writing') return (insistencia ? 'El alumno vuelve a preguntar por qué: lo anterior no le sirvió. Explícalo de otra forma, más simple. ' : 'El alumno pregunta por qué. ') +
+    'Señala qué tiene bien y qué le falta o cambiarías en SU frase para cumplir la consigna y la estructura pedida, en 2 o 3 frases y con un ejemplo nuevo. No repitas la pista que ya vio. No inventes reglas.'
+  if (insistencia) return 'El alumno vuelve a preguntar por qué: la respuesta anterior no le sirvió. Explica la razón de otra forma, en 2 o 3 frases: ' +
+    'con palabras más simples, comparando «' + ctx.respuestaCorrecta + '» con ' + (ctx.acerto ? 'otra opción posible' : '«' + ctx.respuestaAlumno + '»') +
+    ' y con un ejemplo nuevo. Puedes usar la regla, pero sin copiar la redacción de la explicación de la corrección. No inventes reglas.'
+  return 'El alumno pregunta por qué. Ya leyó la explicación de la corrección: NO la repitas ni la parafrasees. Aporta lo que le falta, en 2 o 3 frases: ' +
+    'la pista concreta de ESTA frase que decide la respuesta' + (ctx.acerto ? ' y por qué funciona aquí' : ', por qué «' + ctx.respuestaAlumno + '» no funciona aquí y, solo si es cierto, en qué otra frase sí funcionaría') +
+    '. Si das ejemplo, que sea nuevo. Si de verdad no hay nada nuevo que añadir, dilo en una frase breve: mejor corto y honesto que repetir.'
+}
+// Si aun después del segundo intento la respuesta repite la explicación ya vista: una respuesta breve y honesta con los
+// datos del ejercicio (no se inventa nada y no se repite la explicación).
+export function porqueBreve(ctx, insistencia) {
+  if (ctx.tipo === 'writing') return { texto: 'No tengo algo nuevo que añadir sin repetir la pista de la corrección. Lo esencial: la consigna pide' + (ctx.estructura ? ' «' + ctx.estructura + '»' : ' la estructura indicada') +
+    '. Si quieres, te doy otro ejemplo o revisamos tu frase paso a paso.', ejemplo_en: '', ejemplo_es: '' }
+  if (insistencia) return { texto: 'No tengo una forma nueva de explicarlo sin repetir la corrección. Lo esencial: la respuesta correcta es «' + ctx.respuestaCorrecta + '»' +
+    (ctx.acerto ? '' : ', no «' + ctx.respuestaAlumno + '»') + '. Si quieres, te doy otro ejemplo o vemos la clase del tema.', ejemplo_en: '', ejemplo_es: '' }
+  return { texto: 'La explicación de la corrección ya lo cubre: la respuesta correcta es «' + ctx.respuestaCorrecta + '»' + (ctx.acerto ? '' : ', no «' + ctx.respuestaAlumno + '»') +
+    '. Si quieres, te doy otro ejemplo o te lo explico más fácil.', ejemplo_en: '', ejemplo_es: '' }
+}
+// El ejercicio tal como lo vio el alumno: lo mismo que recibe la explicación de Leo AI (buildLeoAiPayload), pero leído del
+// índice del servidor. Si acertó o falló lo calcula el servidor.
+export function describirEjercicio(ctx) {
+  const cab = `Ejercicio de ${ctx.habilidad || 'gramática'}${ctx.tema ? ' (' + ctx.tema + ')' : ''}${ctx.nivel ? ', nivel ' + ctx.nivel : ''}${ctx.tipoEjercicio ? ', tipo: ' + ctx.tipoEjercicio : ''}.`
+  const l = [cab]
+  if (ctx.texto) l.push((ctx.habilidad === 'listening' ? 'Transcripción del audio: «' : 'Texto que leyó el alumno: «') + ctx.texto.slice(0, 1500) + '»')
+  if (ctx.tipo === 'error') l.push(`Consigna: encontrar la palabra incorrecta en «${ctx.enunciado}». El alumno tocó «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La palabra incorrecta es «${ctx.respuestaCorrecta}» y la frase correcta es «${ctx.fraseCorrecta}».`)
+  else if (ctx.tipo === 'writing') {
+    l.push(`Consigna: «${ctx.enunciado}».${ctx.estructura ? ' Estructura que se pedía: «' + ctx.estructura + '».' : ''} Frase que escribió el alumno: «${ctx.respuestaAlumno}».`)
+    if (ctx.comprobacion && ctx.comprobacion.length) l.push('Lista que la plataforma le mostró para revisar: ' + ctx.comprobacion.join(' / '))
+  } else {
+    l.push(`Pregunta: «${ctx.enunciado}».${ctx.opciones && ctx.opciones.length ? ' Opciones: ' + ctx.opciones.map(o => '«' + o + '»').join(', ') + '.' : ''} El alumno respondió «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La respuesta correcta es «${ctx.respuestaCorrecta}».`)
+  }
+  return l.join('\n')
+}
+export function construirMensajes(pregunta, historial, ctx, insistencia) {
   const partes = []
-  if (ctx && ctx.tipo === 'error') partes.push(`Ejercicio (${ctx.tema}). Consigna: encontrar la palabra incorrecta en «${ctx.enunciado}». El alumno tocó «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La palabra incorrecta es «${ctx.respuestaCorrecta}» y la frase correcta es «${ctx.fraseCorrecta}».`)
-  else if (ctx) partes.push(`Ejercicio (${ctx.tema}): «${ctx.enunciado}». El alumno respondió «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La respuesta correcta es «${ctx.respuestaCorrecta}».`)
-  if (ctx && ctx.explicacion) partes.push(`Explicación que el alumno ya vio en la corrección (no la repitas): «${String(ctx.explicacion).slice(0, 300)}».`)
+  if (ctx) partes.push(describirEjercicio(ctx))
+  if (ctx && ctx.explicacion) partes.push(`Explicación que el alumno ya vio en la corrección (no la repitas): «${String(ctx.explicacion).slice(0, 500)}».`)
+  if (ctx && ctx.ejemplos && ctx.ejemplos.length) partes.push('Ejemplos que el alumno ya vio (no los repitas ni los reutilices): ' + ctx.ejemplos.map(x => '«' + String(x).slice(0, 160) + '»').join(' · '))
+  if (ctx && PORQUE.test(pregunta)) partes.push(INSTRUCCION_PORQUE(ctx, insistencia))
   if (historial.length) partes.push('Conversación reciente:\n' + historial.map(m => (m.rol === 'alumno' ? 'Alumno: ' : 'Riso: ') + m.texto).join('\n'))
   partes.push('Pregunta del alumno: ' + pregunta)
   return [{ role: 'system', content: RISO_REGLAS }, { role: 'user', content: partes.join('\n\n') }]
@@ -139,6 +251,38 @@ export function corregirIdentidad(texto) {
     return AUTOATRIBUCION.reduce((t, [re, fn]) => t.replace(re, fn), tramo)
   }).join('')
 }
+// Trucos falsos por la forma de la palabra («como tourists termina en s, es plural»): la frase se quita. Solo cuando la
+// terminación se usa como PISTA o causa; describir cómo se forma algo («con he/she/it el verbo termina en -s») sí es cierto.
+const norm0 = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const TERMINA = /\b(termin|acab)\w* en (la )?(letra )?["'\u2018\u2019\u201c\u201d«]?-?s["'\u2018\u2019\u201c\u201d»]?(?![a-z])|\b(tiene|lleva) (una )?-?s al final\b|\bpor (la|esa) -?s( final)?\b/
+const PISTA = /\b(senal|indica|pista|sabes que|significa que|por eso|asi que|es plural|esta en plural|te dice)\b|\b(como|porque|ya que|pues)\s+(\S+\s+){0,4}(termin|acab|tiene|lleva)/
+export function esTrucoForma(frase) { const n = norm0(frase); return TERMINA.test(n) && PISTA.test(n) }
+export function quitarTrucosForma(texto) {
+  const frases = String(texto).match(/[^.!?]+[.!?]*/g) || [texto]
+  return frases.filter(f => !esTrucoForma(f)).join('').replace(/\s+/g, ' ').trim()
+}
+// ¿Repite (o casi copia) la explicación que el alumno ya vio? Misma medida que usa Leo AI (repeatsExplanation en index.ts).
+const palabrasContenido = (t) => new Set(norm0(t).replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(w => w.length >= 4))
+export function repiteExplicacion(texto, base) {
+  if (!texto || !base) return false
+  // Explicación corta («“Three” es el número 3.»): copiarla entera también es repetir.
+  const plano = (t) => norm0(t).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
+  const pb = plano(base); if (pb.length >= 12 && plano(texto).includes(pb)) return true
+  const A = palabrasContenido(texto), B = palabrasContenido(base)
+  if (A.size >= 6 && B.size) { let hit = 0; A.forEach(w => { if (B.has(w)) hit++ }); if (hit / A.size >= 0.7) return true }
+  const ta = norm0(texto).replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean), tb = ' ' + norm0(base).replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean).join(' ') + ' '
+  for (let i = 0; i + 7 <= ta.length; i++) if (tb.includes(' ' + ta.slice(i, i + 7).join(' ') + ' ')) return true
+  return false
+}
+// El ejemplo que devuelve el modelo no puede ser uno que el alumno ya vio (los de Profe Leo o la frase del ejercicio):
+// se quita y la explicación se entrega igual (mismo criterio que checkExplain de Leo AI).
+const plano2 = (t) => norm0(t).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
+export function quitarEjemploVisto(salida, ctx) {
+  if (!salida || !ctx || !salida.ejemplo_en) return salida
+  const ej = plano2(salida.ejemplo_en)
+  const vistos = (ctx.ejemplos || []).map(x => plano2(String(x).split(' | ')[0])).concat([plano2(ctx.enunciado), plano2(ctx.fraseCorrecta)]).filter(x => x.length >= 8)
+  return vistos.some(v => v === ej || v.includes(ej) || ej.includes(v)) ? Object.assign({}, salida, { ejemplo_en: '', ejemplo_es: '' }) : salida
+}
 export function quitarRecursos(texto) {
   const frases = texto.match(/[^.!?]+[.!?]*/g) || [texto]
   const quedan = frases.filter(f => !(RECURSO.test(f) && RECOMIENDA.test(f)))
@@ -148,7 +292,7 @@ export function validarSalida(raw) {
   let j = raw
   if (typeof raw === 'string') { try { j = JSON.parse(raw) } catch (_) { return null } }
   if (!j || typeof j.texto !== 'string') return null
-  const texto = corregirIdentidad(quitarRecursos(R._int.limpiarPII(j.texto.replace(/\s+/g, ' ').trim()))).slice(0, CHAT.maxRespuesta)
+  const texto = corregirIdentidad(quitarTrucosForma(quitarRecursos(R._int.limpiarPII(j.texto.replace(/\s+/g, ' ').trim())))).slice(0, CHAT.maxRespuesta)
   if (texto.length < 8) return null
   const ej = (s) => typeof s === 'string' ? R._int.limpiarPII(s.trim()).slice(0, 200) : ''
   return { texto, ejemplo_en: ej(j.ejemplo_en), ejemplo_es: ej(j.ejemplo_es) }
@@ -169,16 +313,16 @@ export async function cargarIndice(url, fetchImpl) {
 }
 
 // Llamada a Cloudflare Workers AI (mismo proveedor y modelo que Leo AI).
-export async function llamarCloudflare(mensajes, { fetchImpl, env }) {
+export async function llamarCloudflare(mensajes, { fetchImpl, env, temperatura, timeoutMs }) {
   const account = env('CLOUDFLARE_ACCOUNT_ID'), token = env('CLOUDFLARE_API_TOKEN')
   if (!account || !token) return { ok: false, reason: 'not_configured' }
   const model = env('CLOUDFLARE_AI_MODEL') || '@cf/google/gemma-4-26b-a4b-it'
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), CHAT.timeoutMs)
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), Math.min(CHAT.timeoutMs, typeof timeoutMs === 'number' && timeoutMs > 0 ? timeoutMs : CHAT.timeoutMs))
   try {
     const res = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/run/${model}`, {
       method: 'POST', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ messages: mensajes, max_completion_tokens: CHAT.maxSalida, temperature: 0.2,
+      body: JSON.stringify({ messages: mensajes, max_completion_tokens: CHAT.maxSalida, temperature: typeof temperatura === 'number' ? temperatura : 0.2,
         chat_template_kwargs: { enable_thinking: false }, response_format: { type: 'json_schema', json_schema: { name: 'riso_chat', schema: SCHEMA } } })
     })
     const data = await res.json().catch(() => null)
@@ -252,7 +396,8 @@ export async function procesarChat(userId, body, deps) {
   if (!rc.ok) return { ok: false, reason: rc.error }
   if (e.contexto) {
     // Solo ejercicios que ESTA cuenta respondió (con esa misma respuesta) en las últimas 2 horas.
-    const { data: valido, error: errV } = await deps.rpc('riso_intento_valido', { p_user: userId, p_item: e.contexto.itemId, p_respuesta: e.contexto.respuestaAlumno })
+    const registrada = rc.ctx && rc.ctx.tipo === 'writing' ? claveEscritura(e.contexto.respuestaAlumno) : e.contexto.respuestaAlumno
+    const { data: valido, error: errV } = await deps.rpc('riso_intento_valido', { p_user: userId, p_item: e.contexto.itemId, p_respuesta: registrada })
     if (errV || valido !== true) { log({ ev: 'riso_chat', fallo: 'contexto_sin_intento' }); return { ok: false, reason: 'bad_context' } }
   }
   const cacheable = (deps.cacheActiva === true || CACHE_ACTIVA) ? preguntaCacheable(e.pregunta, e.historial, e.contexto) : null
@@ -268,7 +413,7 @@ export async function procesarChat(userId, body, deps) {
       }
     } catch (err) { /* sin caché (migración no aplicada o apagada): sigue igual */ }
   }
-  const mensajes = construirMensajes(R._int.limpiarPII(e.pregunta), e.historial, rc.ctx)
+  const mensajes = construirMensajes(R._int.limpiarPII(e.pregunta), e.historial, rc.ctx, e.insistencia)
   const est = estimarNeuronas(mensajes)
 
   const { data: res, error } = await deps.rpc('riso_chat_reserve', { p_user: userId, p_request: e.requestId, p_est_neurons: est })
@@ -277,15 +422,38 @@ export async function procesarChat(userId, body, deps) {
   if (res.status === 'in_progress') return { ok: false, reason: 'in_progress' }
   if (res.status !== 'ok') { log({ ev: 'riso_chat', limite: res.status }); return { ok: false, reason: MOTIVOS[res.status] || 'busy', final: true } }
 
-  const r = await deps.llamarModelo(mensajes)
-  const usage = r && r.usage ? r.usage : { input: 0, output: 0 }
+  let r = await deps.llamarModelo(mensajes)
+  let usage = r && r.usage ? { input: r.usage.input || 0, output: r.usage.output || 0 } : { input: 0, output: 0 }
+  // Si la respuesta repite la explicación que el alumno ya vio, se pide UNA vez otro enfoque (como hace Leo AI). Máximo 2
+  // llamadas por pregunta; se cobran los tokens de las dos.
+  let reintentos = 0
+  // Salida inválida del modelo (JSON roto, vacía o descartada por el control): una segunda llamada, como hace Leo AI.
+  const quedan = () => CHAT.timeoutMs + 1000 - (deps.ahora() - t0)
+  if (r && r.ok && !validarSalida(r.raw) && deps.ahora() - t0 < CHAT.segundoIntentoAntesDe) {
+    reintentos = 1
+    const r2 = await deps.llamarModelo(mensajes, { temperatura: 0.6, timeoutMs: quedan() })
+    if (r2 && r2.usage) usage = { input: usage.input + (r2.usage.input || 0), output: usage.output + (r2.usage.output || 0) }
+    if (r2 && r2.ok) r = Object.assign({}, r2, { usage })
+  }
+  if (rc.ctx && rc.ctx.explicacion && r && r.ok && !reintentos) {
+    const s1 = validarSalida(r.raw)
+    if (s1 && repiteExplicacion(s1.texto, rc.ctx.explicacion) && deps.ahora() - t0 < CHAT.segundoIntentoAntesDe) {
+      reintentos = 1
+      const m2 = mensajes.slice(0, 1).concat([{ role: 'user', content: mensajes[1].content + '\n\nTu respuesta anterior repetía la explicación que el alumno ya vio. Cambia de enfoque: otra idea, otro ejemplo.' }])
+      const r2 = await deps.llamarModelo(m2, { temperatura: 0.6, timeoutMs: quedan() })
+      if (r2 && r2.usage) usage = { input: usage.input + (r2.usage.input || 0), output: usage.output + (r2.usage.output || 0) }
+      if (r2 && r2.ok && validarSalida(r2.raw)) r = Object.assign({}, r2, { usage })
+      const s2 = r2 && r2.ok ? validarSalida(r2.raw) : null
+      if (!s2 || repiteExplicacion(s2.texto, rc.ctx.explicacion)) r = { ok: true, raw: JSON.stringify(porqueBreve(rc.ctx, e.insistencia)), usage, breve: true }
+    }
+  }
   // Si se cortó por tiempo o por red, Cloudflare pudo haber procesado igual: se registra la estimación completa
   // (conservador) para que una solicitud que el proveedor siga procesando nunca deje gastar de más.
   const cortada = r && !r.ok && (r.reason === 'timeout' || r.reason === 'network')
   const n = cortada ? est : neuronas(usage.input, usage.output)
-  const salida = r && r.ok ? validarSalida(r.raw) : null
+  const salida = r && r.ok ? quitarEjemploVisto(validarSalida(r.raw), rc.ctx) : null
   await deps.rpc('riso_chat_finish', { p_user: userId, p_request: e.requestId, p_ok: !!salida, p_input: usage.input, p_output: usage.output, p_neurons: n, p_answer: salida })
-  log({ ev: 'riso_chat', capa: 5, ok: !!salida, motivo: salida ? null : (r && r.reason) || 'bad_output', in: usage.input, out: usage.output, neuronas: Math.round(n * 100) / 100, est, ms: deps.ahora() - t0, ctx: !!rc.ctx, hist: e.historial.length })
+  log({ ev: 'riso_chat', capa: 5, ok: !!salida, motivo: salida ? null : (r && r.reason) || 'bad_output', in: usage.input, out: usage.output, neuronas: Math.round(n * 100) / 100, est, ms: deps.ahora() - t0, ctx: !!rc.ctx, hist: e.historial.length, reintentos })
   // Métrica agregada (fase 1): capa IA, intención, tema corto, tiempo, tokens y neuronas reales. Sin texto ni alumno.
   // Si la migración de métricas aún no está aplicada, el error se ignora y la respuesta sigue igual.
   const metrica = { c: 'ia', i: rc.ctx ? 'ejercicio' : R._int.intencion(R._int.norm(e.pregunta), e.historial.length > 0).tipo, t: temaMetrica(rc.ctx) }
@@ -296,7 +464,8 @@ export async function procesarChat(userId, body, deps) {
   if (clave) {
     try { await deps.rpc('riso_cache_guardar', { p_clave: clave, p_intencion: cacheable.intencion, p_pregunta: R._int.limpiarPII(cacheable.norm).slice(0, 200), p_texto: salida.texto, p_ejemplo_en: salida.ejemplo_en, p_ejemplo_es: salida.ejemplo_es }) } catch (err) { /* sin caché: no pasa nada */ }
   }
-  return { ok: true, answer: Object.assign({}, salida, { metrica }), metrica }
+  // breve: la respuesta corta de respaldo (no es una explicación nueva); la página la usa para no decir «te lo expliqué arriba».
+  return { ok: true, answer: Object.assign({}, salida, { metrica }, r && r.breve ? { breve: true } : {}), metrica }
 }
 
 // Tema de la métrica: el tema del ejercicio convertido a identificador corto, o 'libre'. Nunca texto del alumno.

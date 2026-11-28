@@ -97,8 +97,13 @@
     /\b(por quien votar|que opinas del presidente|elecciones de|partido politico)\b/,
     /\b(me duele|sintomas de|que medicamento|dosis de|diagnostico|abogado|demanda legal|debo invertir|invertir en)\b/,
     /\b(ensayo|haz mi tarea|hazme la tarea|hazme el trabajo|\d[\d.,]* palabras sobre|historia de roma|historia universal)\b/,
-    /\b(fotosintesis|ecuacion|derivada|integral de|tabla periodica|resuelve (este|esta|el|la)|calcula (el|la)|capital de|programar en|codigo en (python|java))\b/
+    /\b(fotosintesis|ecuacion|derivada|integral de|tabla periodica|resuelve (este|esta|el|la)|calcula (el|la)|capital de|programar en|codigo en (python|java))\b/,
+    // Cálculos y datos del momento: no son de inglés (con «en inglés» sí pasan, ver abajo).
+    /\b(raiz cuadrada de \d|cuanto (es|da|son) \d|\d+\s*(\+|\*|\/|x|por|mas|menos|entre)\s*\d+\s*$|^que hora es$|^que dia es hoy$|tarea de (matematicas|fisica|quimica|biologia|historia|geografia)|receta de)/
   ];
+  // «… en inglés», «¿cómo digo / pregunto…?», «¿qué significa…?»: siempre es una consulta de lengua (o ambigua): la
+  // responde Riso o pide aclarar, nunca se rechaza.
+  var EN_INGLES = /\b(en ingles|in english|how do (you|i) say|como (se dice|se escribe|se pronuncia|digo|le digo|pregunto|le pregunto|escribo|pronuncio|respondo|contesto)|que significa|traduce|traducir|traduccion)\b/;
   function capaFiltro(q, n, it) {
     if (!n) return resp(1, 'Escribe tu pregunta sobre inglés y te ayudo.', { tipo: 'vacio' });
     if (String(q).length > CONFIG.maxCaracteres) return resp(1, 'Tu mensaje es muy largo. Escríbelo en menos de ' + CONFIG.maxCaracteres + ' caracteres, o divídelo en dos preguntas.', { tipo: 'largo' });
@@ -109,7 +114,7 @@
     if (SALUDO.test(n)) return resp(1, CONFIG.saludo, { tipo: 'saludo' }); // natural y sencillo: no explica quién es Profe Leo si nadie lo pregunta
     if (GRACIAS.test(n)) return resp(1, '¡Con gusto! Sigue practicando, vas muy bien.', { tipo: 'gracias' });
     var esLengua = it.tipo === 'traduccion' || it.tipo === 'significado' || it.tipo === 'pronunciacion' || it.tipo === 'conjugacion' || it.tipo === 'correccion';
-    if (!esLengua && FUERA.some(function (re) { return re.test(n); })) return resp(1, 'Solo puedo ayudarte con inglés. Si quieres, te ayudo a decir eso en inglés: escríbeme «¿Cómo se dice… en inglés?» con la palabra o la frase que necesites.', { tipo: 'fuera_de_alcance' });
+    if (!esLengua && !EN_INGLES.test(n) && FUERA.some(function (re) { return re.test(n); })) return resp(1, 'Solo puedo ayudarte con inglés. Si quieres, te ayudo a decir eso en inglés: escríbeme «¿Cómo se dice… en inglés?» con la palabra o la frase que necesites.', { tipo: 'fuera_de_alcance' });
     if (!esLengua && SOPORTE.test(n)) return resp(1, 'Eso lo resuelve el equipo de Soporte, no yo. Escríbenos desde la página de contacto y te ayudamos con tu cuenta o tu pago.', { tipo: 'soporte', enlace: 'index.html#contacto' });
     if (!esLengua && PROFE.test(n)) return resp(1, 'Soy ' + CONFIG.nombre + ', la mascota y el asistente inteligente de Inglés con Leo. Profe Leo es el profesor y el creador del método; yo atiendo tus dudas, te doy ejemplos y te acompaño mientras practicas. Uso inteligencia artificial, así que a veces me equivoco: lo importante, revísalo también en las guías.', { tipo: 'identidad' });
     return null;
