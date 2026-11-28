@@ -112,21 +112,21 @@
      predecibles" que el resto del árbol de nodos.
      ============================================================ */
   var PAGE_CONTEXT = {
-    'index.html': { explain:'Esta es la página de inicio. Desde aquí puedes practicar gratis sin registrarte, hacer el test de nivel, leer las guías de Aprende inglés o conocer la membresía, que incluye Leo AI, tu profesor de apoyo con IA.', cta:{ label:'Practicar gratis →', href:'practica.html' } },
+    'index.html': { explain:'Esta es la página de inicio. Desde aquí puedes practicar gratis sin registrarte, hacer el test de nivel, leer las guías de Aprende inglés o conocer la membresía, que incluye a Riso, el asistente de Inglés con Leo.', cta:{ label:'Practicar gratis →', href:'practica.html' } },
     'articulos.html': { explain:'Aquí están todas las guías y videos para aprender inglés, organizados por tema. Puedes filtrar por categoría o usar el buscador de arriba para encontrar un tema en particular (por ejemplo "preposiciones" o "pasado").', cta:null },
     'practica.html': { explain:'Esta es la práctica gratis: eliges tu nivel y una habilidad, y haces una sesión corta sin necesidad de cuenta. Si creas una cuenta gratis, tu progreso y tu racha quedan guardados.', cta:{ label:'¿Qué practicar?', to:'practice' } },
     'practica-miembros.html': { explain:'Desde aquí eliges tu nivel y qué habilidad practicar dentro de tu cuenta: Gramática, Vocabulario, Listening, Writing, Speaking, Lectura o Mixto. Cada sesión trae ejercicios que todavía no has hecho, y si sales a la mitad, puedes continuar donde te quedaste.', cta:null },
     'miembros.html': { explain:'Este es tu panel. Arriba está lo que te conviene hacer hoy (tu Plan de estudio o la práctica que te recomienda tu diagnóstico) y la tarjeta para continuar donde te quedaste. Más abajo: Tu diagnóstico, tu Repaso personal (tus errores frecuentes), el Reto diario, tu racha y tus accesos a cada habilidad, clases y exámenes.', cta:null },
-    'progreso.html': { explain:'Aquí ves tu progreso en orden: un resumen, lo que hoy te conviene practicar, tu diagnóstico (en qué vas bien y qué reforzar), tus habilidades, los temas a reforzar y tu resumen de la semana. Con el botón "Explícame mi progreso", Leo AI te lo explica en palabras simples.', cta:{ label:'¿Qué es Tu diagnóstico?', to:'diagnosis' } },
+    'progreso.html': { explain:'Aquí ves tu progreso en orden: un resumen, lo que hoy te conviene practicar, tu diagnóstico (en qué vas bien y qué reforzar), tus habilidades, los temas a reforzar y tu resumen de la semana. Con el botón "Explícame mi progreso", Riso te lo explica en palabras simples.', cta:{ label:'¿Qué es Tu diagnóstico?', to:'diagnosis' } },
     'plan-estudio.html': { explain:'Tu Plan de estudio arma una práctica corta por ti, combinando tu nivel, tu progreso, tus errores recientes y tu punto débil del diagnóstico. Tú solo eliges cuánto tiempo tienes (5 a 25 min).', cta:null },
-    'gramatica.html': { explain:'Estás en Gramática: eliges o completas la respuesta correcta y siempre te explico por qué, con ejemplos reales. Si eres miembro, después de responder puedes tocar "Explícame por qué" para que Leo AI te lo explique a tu medida.', cta:null },
-    'vocabulario.html': { explain:'Estás en Vocabulario: cada palabra viene con su traducción y ejemplos reales de uso, no solo la definición. Si eres miembro, Leo AI te puede explicar cualquier respuesta.', cta:null },
-    'listening.html': { explain:'Estás en Listening: escuchas un audio corto y respondes sobre lo que entendiste. Después puedes ver la transcripción y, si eres miembro, pedirle a Leo AI que te explique la respuesta.', cta:null },
-    'writing.html': { explain:'Estás en Writing: escribes una frase en inglés y la revisas con la guía que te doy. Si eres miembro, también puedes tocar "Revisar mi frase con Leo AI" para recibir una revisión con IA y un consejo para mejorarla.', cta:null },
+    'gramatica.html': { explain:'Estás en Gramática: eliges o completas la respuesta correcta y siempre te explico por qué, con ejemplos reales. Si eres miembro, después de responder puedes tocar "Explícame por qué" para que Riso te lo explique a tu medida.', cta:null },
+    'vocabulario.html': { explain:'Estás en Vocabulario: cada palabra viene con su traducción y ejemplos reales de uso, no solo la definición. Si eres miembro, Riso te puede explicar cualquier respuesta.', cta:null },
+    'listening.html': { explain:'Estás en Listening: escuchas un audio corto y respondes sobre lo que entendiste. Después puedes ver la transcripción y, si eres miembro, pedirle a Riso que te explique la respuesta.', cta:null },
+    'writing.html': { explain:'Estás en Writing: escribes una frase en inglés y la revisas con la guía que te doy. Si eres miembro, también puedes tocar "Revisar mi frase con Riso" para recibir una revisión con IA y un consejo para mejorarla.', cta:null },
     'speaking.html': { explain:'Estás en Speaking: escuchas la pronunciación correcta, te grabas diciendo lo mismo y comparas ambos audios tú mismo.', cta:null },
-    'lectura.html': { explain:'Estás en Lectura: lees un texto corto y respondes preguntas sobre lo que entendiste. Si eres miembro, Leo AI te puede explicar por qué una respuesta es la correcta.', cta:null },
+    'lectura.html': { explain:'Estás en Lectura: lees un texto corto y respondes preguntas sobre lo que entendiste. Si eres miembro, Riso te puede explicar por qué una respuesta es la correcta.', cta:null },
     'mixto.html': { explain:'Mixto combina varias habilidades en una sola sesión, para practicar de forma más parecida a usar inglés de verdad.', cta:null },
-    'errores.html': { explain:'Esta es la página Mis errores: arriba ves tus patrones de error y debajo una sesión de repaso con los ejercicios que más te han costado, lista para empezar. "Analizar mis errores con Leo AI" te explica qué patrón se repite y qué hacer.', cta:null },
+    'errores.html': { explain:'Esta es la página Mis errores: arriba ves tus patrones de error y debajo una sesión de repaso con los ejercicios que más te han costado, lista para empezar. "Analizar mis errores con Riso" te explica qué patrón se repite y qué hacer.', cta:null },
     'juego.html': { explain:'English Rush es un juego rápido para practicar inglés jugando, sin necesidad de cuenta.', cta:null },
     'clases.html': { explain:'Las clases interactivas son lecciones guiadas paso a paso sobre situaciones reales (entrevistas, viajes, trabajo, etc.), no solo ejercicios sueltos.', cta:null },
     'clases-particulares.html': { explain:'Aquí puedes pedir una clase particular online con Leo (individual, 50 minutos). Se consulta la disponibilidad por WhatsApp o correo.', cta:null },
@@ -383,7 +383,7 @@
      ============================================================ */
   var BASE_ROOT_OPTIONS = [
     { label:'¿Por dónde empiezo?', to:'start' },
-    { label:'¿Qué es Leo AI?', to:'leoAi' },
+    { label:'¿Quién es Riso?', to:'leoAi' },
     { label:'¿Qué nivel elijo?', to:'level' },
     { label:'¿Qué incluye Miembros?', to:'members' },
     { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' },
@@ -396,11 +396,11 @@
   /* Leo AI aparece después de responder en estas habilidades (ver
      leoAiDefaultLabel en app.js), así que en esas páginas la duda
      "¿Cómo uso Leo AI aquí?" va entre las primeras. */
-  var LEO_AI_EXERCISE_OPT = { label:'¿Cómo uso Leo AI aquí?', to:'leoAi' };
+  var LEO_AI_EXERCISE_OPT = { label:'¿Cómo uso a Riso aquí?', to:'leoAi' };
 
   var PAGE_EXTRA_ROOT = {
     'index.html': [
-      { label:'¿Qué es Leo AI?', to:'leoAi' },
+      { label:'¿Quién es Riso?', to:'leoAi' },
       { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }
     ],
     'speaking.html': [
@@ -438,7 +438,7 @@
     ],
     'miembros.html': [
       { label:'¿Qué hago hoy?', to:'todayPick' },
-      { label:'¿Qué es Leo AI?', to:'leoAi' },
+      { label:'¿Quién es Riso?', to:'leoAi' },
       { label:'¿Cómo continúo mi sesión?', to:'continueSession' },
       { label:'¿Cómo cambio de nivel?', to:'changeLevel' }
     ],
@@ -447,7 +447,7 @@
     ],
     'errores.html': [
       { label:'¿Cómo funciona el Repaso personal?', to:'mistakesInfo' },
-      { label:'¿Qué es Leo AI?', to:'leoAi' }
+      { label:'¿Quién es Riso?', to:'leoAi' }
     ],
     'articulos.html': [
       { label:'¿Cómo busco un tema?', to:'searchArticles' },
@@ -457,7 +457,7 @@
     'practica.html': [
       { label:'¿Qué nivel elijo?', to:'level' },
       { label:'¿Qué es el Reto diario?', to:'dailyChallenge' },
-      { label:'¿Qué es Leo AI?', to:'leoAi' }
+      { label:'¿Quién es Riso?', to:'leoAi' }
     ]
   };
 
@@ -483,8 +483,8 @@
      después de responder (solo miembros verificados, ver app.js). */
   function leoAiExerciseNote(){
     return isMember()
-      ? '<br><br>Como miembro, después de responder puedes tocar "Explícame por qué" y Leo AI te lo explica a tu medida.'
-      : '<br><br>Los miembros además pueden pedirle a Leo AI que les explique cada respuesta.';
+      ? '<br><br>Como miembro, después de responder puedes tocar "Explícame por qué" y Riso te lo explica a tu medida.'
+      : '<br><br>Los miembros además pueden pedirle a Riso que les explique cada respuesta.';
   }
 
   var NODES = {
@@ -607,8 +607,8 @@
     practice_writing: {
       text: function(){
         return isMember()
-          ? 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Además, como miembro tienes "Revisar mi frase con Leo AI": una revisión con IA de tu frase y un consejo concreto para mejorarla.'
-          : 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Los miembros también pueden pedirle a Leo AI una revisión con IA de su frase.';
+          ? 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Además, como miembro tienes "Revisar mi frase con Riso": una revisión con IA de tu frase y un consejo concreto para mejorarla.'
+          : 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Los miembros también pueden pedirle a Riso una revisión con IA de su frase.';
       },
       options:[
         { label:'Practicar Writing →', href:'writing.html' }
@@ -634,13 +634,13 @@
     leoAi: {
       text: function(){
         return isMember()
-          ? 'Leo AI es tu profesor de apoyo con IA, ya incluido en tu membresía. Lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Leo AI".<br>• Al terminar una sesión: "Analizar mi sesión con Leo AI".<br>• En Mis errores: "Analizar mis errores con Leo AI".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Leo AI nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
-          : 'Leo AI es el profesor de apoyo con IA de Inglés con Leo, incluido en la membresía. Te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. En la práctica gratis no está disponible.';
+          ? 'Riso, el asistente de Inglés con Leo, ya está incluido en tu membresía. Usa inteligencia artificial y lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso".<br>• Al terminar una sesión: "Analizar mi sesión con Riso".<br>• En Mis errores: "Analizar mis errores con Riso".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
+          : 'Riso es el asistente de Inglés con Leo, incluido en la membresía. Usa inteligencia artificial: Te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. En la práctica gratis no está disponible.';
       },
       options: function(){
         return isMember()
           ? [{ label:'Ir a practicar →', href:'practica-miembros.html' }, { label:'Ver mi progreso →', href:'progreso.html' }]
-          : [{ label:'Conocer Leo AI →', href:'miembros.html#leo-ai' }, { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }];
+          : [{ label:'Conocer a Riso →', href:'miembros.html#leo-ai' }, { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }];
       }
     },
 
@@ -648,7 +648,7 @@
       text: function(){
         return isMember()
           ? 'Tu progreso se guarda en tu cuenta y lo ves desde cualquier dispositivo. En Mi progreso tienes un resumen, "Hoy te conviene" (lo que más te sirve practicar hoy), Tu diagnóstico (en qué vas bien y qué reforzar), tus habilidades, los temas a reforzar y tu resumen de la semana.'
-          : 'Si practicas sin cuenta, tu progreso se guarda en este navegador. Con una cuenta gratis se guardan tu progreso y tu racha. Los miembros además tienen Tu diagnóstico, que les dice en qué van bien y qué reforzar, y Leo AI para explicarles su progreso.';
+          : 'Si practicas sin cuenta, tu progreso se guarda en este navegador. Con una cuenta gratis se guardan tu progreso y tu racha. Los miembros además tienen Tu diagnóstico, que les dice en qué van bien y qué reforzar, y Riso para explicarles su progreso.';
       },
       options: function(){
         var opts = [{ label:'Ver mi progreso →', href:'progreso.html' }, { label:'¿Qué es Tu diagnóstico?', to:'diagnosis' }];
@@ -658,7 +658,7 @@
     },
 
     diagnosis: {
-      text:'Tu diagnóstico mira tus respuestas reales y te dice tu fortaleza, tu punto a reforzar y cómo va cada habilidad y tema (Dominado, Mejorando, Vas bien, En práctica o Necesita refuerzo). Necesita unas cuantas respuestas para empezar: antes de eso verás "Todavía estamos conociendo tu progreso". Con "Explícame mi progreso", Leo AI te lo explica en palabras simples.',
+      text:'Tu diagnóstico mira tus respuestas reales y te dice tu fortaleza, tu punto a reforzar y cómo va cada habilidad y tema (Dominado, Mejorando, Vas bien, En práctica o Necesita refuerzo). Necesita unas cuantas respuestas para empezar: antes de eso verás "Todavía estamos conociendo tu progreso". Con "Explícame mi progreso", Riso te lo explica en palabras simples.',
       options: function(){
         return isMember()
           ? [{ label:'Ver mi diagnóstico →', href:'progreso.html#diagnostico' }, { label:'¿Qué es "Hoy te conviene"?', to:'todayPick' }]
@@ -688,7 +688,7 @@
     },
 
     mistakesInfo: {
-      text:'Mis errores junta los ejercicios que fallaste y los ordena por prioridad. Con 2 aciertos seguidos un error pasa a "recuperado" y con 4 a "dominado"; si vuelves a fallarlo, empieza de nuevo. En esa página tienes una sesión de repaso lista para empezar, y Leo AI puede analizar qué patrón se repite en tus errores.',
+      text:'Mis errores junta los ejercicios que fallaste y los ordena por prioridad. Con 2 aciertos seguidos un error pasa a "recuperado" y con 4 a "dominado"; si vuelves a fallarlo, empieza de nuevo. En esa página tienes una sesión de repaso lista para empezar, y Riso puede analizar qué patrón se repite en tus errores.',
       options:[
         { label:'Hacer un repaso rápido →', href:'errores.html?modo=rapido' },
         { label:'Ver mis errores →', href:'errores.html' }
@@ -711,8 +711,8 @@
     members: {
       text: function(){
         return isMember()
-          ? 'Ya eres miembro. Tienes Leo AI (explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube.'
-          : 'La membresía incluye Leo AI (te explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube. Cuesta $2 USD al mes o $20 USD al año, y cancelas cuando quieras.';
+          ? 'Ya eres miembro. Tienes a Riso, el asistente de Inglés con Leo (explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube.'
+          : 'La membresía incluye a Riso, el asistente de Inglés con Leo (te explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube. Cuesta $2 USD al mes o $20 USD al año, y cancelas cuando quieras.';
       },
       options: function(){
         var opts = [membersCta()];
@@ -815,7 +815,7 @@
      formularios y reportes, sin IA) se presenta como Riso y ofrece su chat de inglés. Sin Riso, LeoBot queda igual. */
   function risoActivo(){ return window.__risoActivo === true && !!window.RisoAcademia; }
   function buildAvatarHtml(){
-    return risoActivo() ? '<img src="riso/img/riso-neutro.webp" alt="Riso" draggable="false">' : '<img src="leobot.png" alt="LeoBot" draggable="false">';
+    return '<img src="riso/img/riso-neutro.webp" alt="Riso" draggable="false">';   // identidad definitiva (leobot.png se conserva para revertir)
   }
 
   function setAvatarState(avatarEl, state, duration){
@@ -852,17 +852,17 @@
         '</button>' +
         '<span id="leobotGreetText">¿Necesitas ayuda? 👋</span>' +
       '</div>' +
-      '<button type="button" class="leobot-fab" id="leobotFab" aria-label="Abrir asistente LeoBot" aria-haspopup="dialog" aria-expanded="false">' +
+      '<button type="button" class="leobot-fab" id="leobotFab" aria-label="Abrir a Riso" aria-haspopup="dialog" aria-expanded="false">' +
         '<div class="leobot-avatar" id="leobotFabAvatar"></div>' +
         '<span class="leobot-fab-dot" id="leobotFabDot" hidden></span>' +
       '</button>' +
-      '<div class="leobot-panel" id="leobotPanel" role="dialog" aria-modal="false" aria-label="Asistente LeoBot">' +
+      '<div class="leobot-panel" id="leobotPanel" role="dialog" aria-modal="false" aria-label="Riso, el asistente de Inglés con Leo">' +
         '<div class="leobot-sheet-handle" aria-hidden="true"></div>' +
         '<div class="leobot-header">' +
           '<div class="leobot-avatar" id="leobotHeaderAvatar"></div>' +
           '<div class="leobot-header-text">' +
-            '<div class="leobot-header-name">LeoBot</div>' +
-            '<div class="leobot-header-sub">Ayuda de Inglés con Leo</div>' +
+            '<div class="leobot-header-name">Riso</div>' +
+            '<div class="leobot-header-sub">El asistente de Inglés con Leo</div>' +
           '</div>' +
           '<div class="leobot-header-actions">' +
             '<button type="button" class="leobot-icon-btn" id="leobotRestartBtn" aria-label="Reiniciar conversación" title="Reiniciar conversación">' +
@@ -1448,7 +1448,7 @@
       'miembros.html': '¿Necesitas ayuda con tu panel? 👋',
       'plan-estudio.html': 'Puedo explicarte tu plan. 👋',
       'errores.html': '¿Te explico cómo repasar tus errores? 👋',
-      'writing.html': '¿Sabías que Leo AI puede revisar tu frase? 👋'
+      'writing.html': '¿Sabías que Riso puede revisar tu frase? 👋'
     };
     function defaultGreetText(){
       return CONTEXTUAL_GREETS[currentPage()] || '¿Necesitas ayuda? 👋';
@@ -1515,7 +1515,7 @@
     pill.id = 'leobotReopen';
     pill.className = 'leobot-reopen';
     pill.innerHTML = '<svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M4 5h16v11H9l-4 4v-4H4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Asistente</span>';
-    pill.setAttribute('aria-label', 'Reactivar asistente LeoBot');
+    pill.setAttribute('aria-label', 'Reactivar a Riso');
     pill.addEventListener('click', function(){
       localStorage.removeItem(HIDDEN_KEY);
       pill.remove();

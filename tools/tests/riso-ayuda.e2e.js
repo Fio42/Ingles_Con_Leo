@@ -95,11 +95,11 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
     assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso');
     await ctx.close();
   });
-  await test('sin Riso (todas las demás cuentas): la ayuda queda igual que siempre (LeoBot, sin opción de chat)', async () => {
+  await test('cuentas sin el chat de Riso: la misma ayuda de siempre, con la identidad Riso y sin la opción de chat', async () => {
     const { page, ctx } = await abrirPagina('/con.html', false);
-    assert.strictEqual(await page.getAttribute('#v2Help', 'aria-label'), 'Ayuda: abrir LeoBot');
     await page.click('#v2Help'); await page.waitForTimeout(600);
-    assert.strictEqual(await page.textContent('.leobot-header-name'), 'LeoBot');
+    assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso');
+    assert.ok(/Explícame esta página/.test(await page.textContent('#leobotOptions')), 'el árbol de siempre');
     assert.strictEqual(await page.$('text=Tengo una duda de inglés'), null);
     await ctx.close();
   });

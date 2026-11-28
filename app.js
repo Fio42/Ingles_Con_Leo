@@ -3169,7 +3169,8 @@ function buildLeoAiPayload(ctx){
    funciones de Leo AI (explicar, Writing, análisis): solo cambian el nombre y la forma de pedir más ayuda.
    Sin Riso activo, todo se ve y funciona exactamente igual que antes. */
 function risoActivo(){ return window.__risoActivo === true && typeof window.RisoAcademia === 'object' && window.RisoAcademia !== null; }
-function leoAiNombre(){ return risoActivo() ? 'Riso' : 'Leo AI'; }
+// Identidad visible definitiva: Riso, el asistente de Inglés con Leo (el nombre técnico Leo AI sigue en el código y el servidor).
+function leoAiNombre(){ return 'Riso'; }
 function leoAiDefaultLabel(ctx){
   if(ctx.kind === 'writing') return 'Revisar mi frase con ' + leoAiNombre();
   if(ctx.kind === 'diagnosis') return '¿Por qué es mi punto débil?';
@@ -3181,12 +3182,12 @@ function leoAiDefaultLabel(ctx){
 const LEO_AI_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" fill="currentColor"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor"/></svg>';
 const LEO_AI_WRITING_VERDICT = { correct:'Tu frase está bien escrita', minor:'Casi perfecta: un detalle por pulir', incorrect:'Hay algo que corregir' };
 const LEO_AI_FAIL_TEXT = {
-  daily_limit: 'Ya usaste tus explicaciones de Leo AI de hoy. Mañana tendrás más.',
-  trial_pool: 'Leo AI de bienvenida está muy solicitado ahora mismo. Inténtalo de nuevo en un rato: esta explicación no se te descontó.',
-  trial_busy: 'Leo AI sigue con tu pedido anterior. Espera un momento y vuelve a tocar el botón.',
-  trial_noverify: 'Confirma tu correo para usar Leo AI. Revisa tu bandeja de entrada.',
-  members_only: 'Esta ayuda de Leo AI es solo para miembros.',
-  default: 'Leo AI no pudo responder ahora. Revisa tu conexión e inténtalo de nuevo en un momento. La explicación de arriba sigue siendo válida.'
+  daily_limit: 'Ya usaste tus explicaciones de Riso de hoy. Mañana tendrás más.',
+  trial_pool: 'Riso está muy solicitado ahora mismo. Inténtalo de nuevo en un rato: esta explicación no se te descontó.',
+  trial_busy: 'Riso sigue con tu pedido anterior. Espera un momento y vuelve a tocar el botón.',
+  trial_noverify: 'Confirma tu correo para usar a Riso. Revisa tu bandeja de entrada.',
+  members_only: 'Esta ayuda de Riso es solo para miembros.',
+  default: 'Riso no pudo responder ahora. Revisa tu conexión e inténtalo de nuevo en un momento. La explicación de arriba sigue siendo válida.'
 };
 function leoAiFailText(reason){ var t = LEO_AI_FAIL_TEXT[reason] || LEO_AI_FAIL_TEXT.default; return risoActivo() ? t.replace(/Leo AI/g, 'Riso') : t; }
 const _leoAiCache = new Map();
@@ -3373,13 +3374,13 @@ function leoAiTrialUpsell(parent, variant, remaining){
   a.href = leoAiMembershipHref();
   if(variant === 'done'){
     add('p', 'leo-ai-upsell-title', '¡Que tus errores sigan enseñándote!');
-    add('p', 'leo-ai-upsell-text', 'Ya probaste Leo AI. Hazte miembro y sigue recibiendo ayuda con tus errores, además de Writing con IA y otras herramientas para miembros.');
+    add('p', 'leo-ai-upsell-text', 'Ya conociste a Riso. Hazte miembro y sigue recibiendo ayuda con tus errores, además de Writing con IA y otras herramientas para miembros.');
     add('p', 'leo-ai-price', '$2 USD / mes');
     a.className = 'btn btn-primary leo-ai-upsell-cta';
-    a.textContent = 'Quiero seguir aprendiendo con Leo AI';
+    a.textContent = 'Quiero seguir aprendiendo con Riso';
   } else {
-    add('p', 'leo-ai-upsell-title', '¿Te está ayudando Leo AI?');
-    add('p', 'leo-ai-upsell-text', 'Tu prueba está por terminar. Sigue aprendiendo de tus errores con Leo AI, incluido en la membresía de $2 USD al mes.');
+    add('p', 'leo-ai-upsell-title', '¿Te está ayudando Riso?');
+    add('p', 'leo-ai-upsell-text', 'Tu prueba está por terminar. Sigue aprendiendo de tus errores con Riso, incluido en la membresía de $2 USD al mes.');
     a.className = 'leo-ai-upsell-link';
     a.textContent = 'Conocer la membresía';
   }
@@ -3410,13 +3411,13 @@ function leoAiAttachTrial(host, ctx){
     if(!_leoPitchShown){
       _leoPitchShown = true;
       const pt = document.createElement('p'); pt.className = 'leo-ai-pitch-title'; pt.textContent = '¿Por qué te equivocaste?'; box.appendChild(pt);
-      const px = document.createElement('p'); px.className = 'leo-ai-pitch-text'; px.textContent = 'No te quedes solo con la respuesta correcta. Leo AI te ayuda a entender tu error para que aprendas de él.'; box.appendChild(px);
+      const px = document.createElement('p'); px.className = 'leo-ai-pitch-text'; px.textContent = 'No te quedes solo con la respuesta correcta. Riso te ayuda a entender tu error para que aprendas de él.'; box.appendChild(px);
     }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'leo-ai-btn leo-ai-btn-trial';
     btn.innerHTML = LEO_AI_ICON + '<span></span>';
-    btn.querySelector('span').textContent = 'Explícame mi error con Leo AI';
+    btn.querySelector('span').textContent = 'Explícame mi error con Riso';
     const credits = document.createElement('p');
     credits.className = 'leo-ai-credits';
     credits.setAttribute('data-leo-credits', '1');
@@ -3431,7 +3432,7 @@ function leoAiAttachTrial(host, ctx){
       const out = document.createElement('div');
       out.className = 'leo-ai-answer';
       out.setAttribute('aria-live', 'polite');
-      out.innerHTML = '<p class="leo-ai-loading">Leo AI está pensando…</p>';
+      out.innerHTML = '<p class="leo-ai-loading">Riso está pensando…</p>';
       box.appendChild(out);
       const cached = _leoAiCache.has(key);                     // el mismo error en la misma página no gasta otra explicación
       const request = cached ? Promise.resolve(_leoAiCache.get(key))
@@ -3454,7 +3455,7 @@ function leoAiAttachTrial(host, ctx){
             if(left > 2){                                      // mensaje comercial discreto (con 1 o 2 quedan el aviso de fin de prueba)
               const soft = document.createElement('p');
               soft.className = 'leo-ai-soft';
-              soft.textContent = 'Aprende de cada error con Leo AI. Incluido en tu membresía por solo $2 USD al mes.';
+              soft.textContent = 'Aprende de cada error con Riso. Incluido en tu membresía por solo $2 USD al mes.';
               box.appendChild(soft);
             }
             const left_p = document.createElement('p');
@@ -3534,7 +3535,7 @@ function leoAiAttachGuestTeaser(host){
   box.className = 'leo-ai is-teaser';
   const add = (tag, cls, text)=>{ const el = document.createElement(tag); el.className = cls; el.textContent = text; box.appendChild(el); return el; };
   add('p', 'leo-ai-teaser-title', '¿Por qué te equivocaste?');
-  add('p', 'leo-ai-teaser-text', `Leo AI te ayuda a entender tus errores. Crea tu cuenta gratis y prueba ${LEO_AI_TRIAL_CREDITS_COPY} explicaciones.`);
+  add('p', 'leo-ai-teaser-text', `¿Quieres entender mejor tus errores? Crea tu cuenta gratis y recibe ${LEO_AI_TRIAL_CREDITS_COPY} explicaciones personalizadas con Riso.`);
   const a = document.createElement('a');
   a.className = 'btn btn-primary leo-ai-upsell-cta';
   a.href = 'miembros.html?modo=registro&volver=' + encodeURIComponent(volver);
@@ -4899,7 +4900,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
     const mineLine = mine.length ? '<p class="upgrade-mine">En tu cuenta ya tienes ' + (mine.length > 1 ? mine.slice(0, -1).join(', ') + ' y ' + mine[mine.length - 1] : mine[0]) + '. Todo queda guardado.</p>' : '';
     const top3 = [
       me.errors > 0 ? '<strong>Método Leo</strong>: repasa ' + (me.errors === 1 ? 'tu error guardado' : 'tus ' + me.errors + ' errores guardados') + ' hasta que los domines' : '<strong>Método Leo</strong>: recuerda tus errores y te dice qué practicar después',
-      '<strong>Leo AI</strong>: te explica por qué una respuesta está bien o mal cuando necesitas ayuda',
+      '<strong>Riso, el asistente de Inglés con Leo</strong>: te explica por qué una respuesta está bien o mal cuando necesitas ayuda',
       'Práctica sin límite, también hoy',
       window.ACADEMIA_LIVE ? '<strong>Academia Inglés con Leo</strong>: cursos cortos con evaluación e insignia' : ''
     ].filter(Boolean);
@@ -9687,9 +9688,9 @@ function nextLeoAiPitchVariant(wrong){
   return variant;
 }
 const LEO_AI_PITCH_COPY = {
-  errors: { h:'¿No sabes por qué sigues fallando esto?', p:'Como miembro, el sistema guarda tus errores y Leo AI te explica cada uno cuando necesitas ayuda extra, dentro del método del Profe Leo.', cta:'Ver qué incluye' },
+  errors: { h:'¿No sabes por qué sigues fallando esto?', p:'Como miembro, el sistema guarda tus errores y Riso te explica cada uno cuando necesitas ayuda extra, dentro del método del Profe Leo.', cta:'Ver qué incluye' },
   progress: { h:'Esto es una muestra del sistema.', p:'Como miembro, el sistema recuerda más de tu progreso, conecta tus errores y te dice qué estudiar después, con el método del Profe Leo.', cta:'Descubrir el sistema completo' },
-  writing: { h:'¿Quieres que la IA revise tu respuesta?', p:'Los miembros pueden pedirle a Leo AI que revise su frase: te dice qué corregir y por qué, en español sencillo.', cta:'Ver qué incluye' }
+  writing: { h:'¿Quieres que la IA revise tu respuesta?', p:'Los miembros pueden pedirle a Riso que revise su frase: te dice qué corregir y por qué, en español sencillo.', cta:'Ver qué incluye' }
 };
 function leoAiPitchHtml(variant){
   const c = LEO_AI_PITCH_COPY[variant];
@@ -9697,7 +9698,7 @@ function leoAiPitchHtml(variant){
   if(typeof trackLeoEvent === 'function') trackLeoEvent('leo_ai_pitch_shown', { variant });
   return `
     <div class="ai-pitch is-compact" style="margin-top:22px;">
-      <span class="ai-pitch-badge">${LEO_AI_ICON}Leo AI · Apoyo para miembros</span>
+      <span class="ai-pitch-badge">${LEO_AI_ICON}Riso · Apoyo para miembros</span>
       <h3>${c.h}</h3>
       <p>${c.p}</p>
       <a href="miembros.html#leo-ai" class="btn btn-primary" onclick="if(typeof trackLeoEvent==='function')trackLeoEvent('leo_ai_pitch_clicked',{variant:'${variant}'})">${c.cta} →</a>
