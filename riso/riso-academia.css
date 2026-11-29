@@ -85,3 +85,14 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa-form .leobot-check input{width:20px;height:20px;flex:none}
 .rsa-form .leobot-attach{width:100%}
 .rsa-form__cancelar{opacity:.8}
+
+/* Rediseño 2026-11: Riso vivo (riso.js). Una aparición importante por pantalla. */
+.rsa__cab-av .riso{margin:-4px 0 -2px}
+.rsa-hola{display:flex;justify-content:center;padding:10px 0 2px;min-height:130px}
+.rsa-tarea{min-height:96px!important;overflow:visible;background:radial-gradient(120% 120% at 0% 100%,rgba(255,138,51,.16),transparent 55%),var(--k-surface,#fff)!important}
+.rsa-tarea .rsa-tarea__ic{width:64px!important;height:80px!important;background:none!important;box-shadow:none!important;margin:-14px 2px -4px -4px;align-items:flex-end}
+.rsa-tarea b{font-size:17px}
+/* Biblioteca de botones dentro del panel: «Enviar» con relieve y estado de carga; atajos como chips */
+.rsa .rsa__enviar.k-btn{min-height:46px;margin-bottom:3px;padding:0 18px;border-radius:14px}
+.rsa .rsa__enviar.k-btn:disabled{opacity:1}
+.rsa .rsa-chip.k-btn{white-space:nowrap;margin-bottom:2px}
