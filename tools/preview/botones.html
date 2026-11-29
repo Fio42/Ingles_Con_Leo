@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es" class="v2">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de botones · Inglés con Leo (vista previa local)</title>
+<link rel="stylesheet" href="../../v2/v2-tokens.css"><link rel="stylesheet" href="../../v2/v3-ui.css"><link rel="stylesheet" href="../../v2/v4-ui.css"><link rel="stylesheet" href="../../v2/v2-botones.css">
+<style>
+body{margin:0} .k-scope{background:var(--k-bg);color:var(--k-text);font-family:var(--k-font-body);min-height:100vh;padding:24px}
+h1{font-family:var(--k-font-display);font-size:28px;margin:0 0 4px} h2{font-family:var(--k-font-display);font-size:19px;margin:26px 0 4px}
+p.n{color:var(--k-text-2);font-weight:700;margin:0 0 12px;font-size:14px}
+.fila{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.col small{color:var(--k-text-3);font-weight:800;font-size:12px}
+.hero{background:linear-gradient(140deg,#4A66FF,#2D4BF0 45%,#2440D8);border-radius:24px;padding:20px;color:#fff;max-width:420px}
+.hero b{font-family:var(--k-font-display);font-size:22px;display:block;margin-bottom:12px}
+.ancho{width:100%;max-width:420px}
+.chat{display:flex;gap:8px;flex-wrap:wrap;max-width:440px}
+</style>
+</head>
+<body>
+<div class="k-scope">
+<h1>Botones de Inglés con Leo</h1>
+<p class="n">Una acción principal por pantalla, acciones secundarias y complementarias. Toca o pulsa para sentir la respuesta.</p>
+
+<h2>1 · Acción principal</h2><p class="n">Grande, con relieve, degradado sutil y una flecha que invita a avanzar.</p>
+<div class="fila"><div class="col ancho"><button class="k-btn k-btn--lg k-btn--block">Empezar mi práctica <span class="k-btn__go">→</span></button><small>Empezar mi práctica · Continuar lección · Siguiente</small></div></div>
+<div class="fila" style="margin-top:14px"><div class="hero"><b>Artículos y plurales</b><button class="k-btn k-btn--lg k-btn--block k-btn--claro">Continuar lección <span class="k-btn__go">→</span></button></div></div>
+
+<h2>2 · Acciones por función</h2><p class="n">El color dice de qué se trata: errores, reto, logros, completar.</p>
+<div class="fila">
+  <div class="col"><button class="k-btn k-btn--mend">Repasar mis errores</button><small>Método Leo</small></div>
+  <div class="col"><button class="k-btn k-btn--xp">Empezar reto diario</button><small>Reto</small></div>
+  <div class="col"><button class="k-btn k-btn--award">Hacer la evaluación</button><small>Insignia</small></div>
+  <div class="col"><button class="k-btn k-btn--ok">Completar curso</button><small>Aprobar</small></div>
+</div>
+
+<h2>3 · Secundaria y complementaria</h2>
+<div class="fila">
+  <div class="col"><button class="k-btn k-btn--secondary">Practicar por habilidad</button><small>Secundaria</small></div>
+  <div class="col"><button class="k-btn k-btn--ghost">Cambiar duración o dificultad</button><small>Complementaria</small></div>
+  <div class="col"><button class="k-btn k-btn--sm">Ver la clase</button><small>Pequeña</small></div>
+  <div class="col"><button class="k-btn k-btn--icono k-btn--secondary" aria-label="Cerrar">✕</button><small>Icono</small></div>
+</div>
+
+<h2>4 · Chat de Riso</h2>
+<div class="chat"><button class="k-btn k-btn--chip">Dame otro ejemplo</button><button class="k-btn k-btn--chip">Explícamelo más fácil</button><button class="k-btn k-btn--chip">¿Cómo se pronuncia?</button><button class="k-btn k-btn--sm">Enviar</button></div>
+
+<h2>5 · Estados</h2><p class="n">Cargando, hecho, error y deshabilitado. Toca «Probar» para ver la secuencia real.</p>
+<div class="fila">
+  <div class="col"><button class="k-btn" aria-busy="true">Enviar</button><small>Cargando</small></div>
+  <div class="col"><button class="k-btn k-is-ok">Guardado</button><small>Hecho</small></div>
+  <div class="col"><button class="k-btn k-is-error">Reintentar</button><small>Error</small></div>
+  <div class="col"><button class="k-btn" disabled>Siguiente</button><small>Deshabilitado</small></div>
+  <div class="col"><button class="k-btn k-is-pressed">Siguiente</button><small>Presionado</small></div>
+  <div class="col"><button class="k-btn k-btn--secondary" id="probar">Probar secuencia</button><small>Cargando → hecho</small></div>
+</div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search); document.documentElement.setAttribute('data-theme', q.get('tema') === 'oscuro' ? 'dark' : 'light');
+  var b = document.getElementById('probar');
+  b.onclick = function(){ b.setAttribute('aria-busy', 'true'); setTimeout(function(){ b.removeAttribute('aria-busy'); b.classList.add('k-is-ok'); b.textContent = 'Hecho'; setTimeout(function(){ b.classList.remove('k-is-ok'); b.textContent = 'Probar secuencia'; }, 1400); }, 900); };
+})();
+</script>
+</body>
+</html>

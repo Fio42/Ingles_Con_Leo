@@ -1,0 +1,84 @@
+/* =========================================================
+   Inglés con Leo · Biblioteca de botones (evoluciona .k-btn de v3-ui.css; no es un sistema aparte)
+   Jerarquía: una acción principal por pantalla (relieve, color y degradado sutil), acciones secundarias
+   (superficie con borde y relieve suave) y complementarias (texto o chip). Respuesta táctil inmediata:
+   al tocar se hunde lo que mide su relieve; en escritorio, al pasar el ratón sube 1 px.
+   Estados: cargando (aria-busy), hecho (.k-is-ok), error (.k-is-error), deshabilitado.
+   Solo transform, box-shadow, filter y opacity. Con «reducir movimiento» no hay desplazamientos ni sacudidas.
+   ========================================================= */
+.k-scope .k-btn{
+  --k-b-hi:rgba(255,255,255,.22);                 /* brillo superior del degradado */
+  --k-b-glow:color-mix(in srgb,var(--k-b-bg) 38%,transparent);
+  text-transform:none;letter-spacing:0;font-size:1.0625rem;border-radius:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,#fff 12%,var(--k-b-bg)) 0%,var(--k-b-bg) 62%);
+  box-shadow:0 var(--k-lip) 0 var(--k-b-lip),0 10px 22px -12px var(--k-b-glow),inset 0 1px 0 var(--k-b-hi);
+  transition:transform 90ms var(--k-ease-out),box-shadow 90ms var(--k-ease-out),filter 140ms,background-color 240ms,color 240ms;
+  -webkit-tap-highlight-color:transparent;
+}
+.k-scope .k-btn .k-ico{width:22px;height:22px;flex:none}
+/* flecha final opcional: invita a avanzar y se adelanta un poco al pasar el ratón */
+.k-scope .k-btn__go{display:inline-block;transition:transform 160ms var(--k-ease-out)}
+@media (hover:hover){
+  .k-scope .k-btn:hover{filter:brightness(1.05) saturate(1.04);transform:translateY(-1px);box-shadow:0 calc(var(--k-lip) + 1px) 0 var(--k-b-lip),0 14px 26px -12px var(--k-b-glow),inset 0 1px 0 var(--k-b-hi)}
+  .k-scope .k-btn:hover .k-btn__go{transform:translateX(3px)}
+}
+.k-scope .k-btn:active,.k-scope .k-btn.k-is-pressed{
+  transform:translateY(var(--k-lip)) scale(.985);filter:brightness(.97);
+  box-shadow:0 0 0 var(--k-b-lip),0 4px 10px -8px var(--k-b-glow),inset 0 1px 0 var(--k-b-hi);transition-duration:50ms}
+
+/* Tamaños: lg = la acción principal de la pantalla (Empezar, Continuar lección, Siguiente) */
+.k-scope .k-btn--lg{min-height:58px;font-size:1.1875rem;border-radius:18px;padding:0 28px}
+.k-scope .k-btn--sm{min-height:42px;font-size:.9375rem;border-radius:12px;--k-lip:3px}
+
+/* Variantes por función (mismo color que su área en toda la academia) */
+.k-scope .k-btn--ok{--k-b-bg:var(--k-ok);--k-b-lip:var(--k-ok-lip)}
+.k-scope .k-btn--mend{--k-b-bg:var(--k-mend);--k-b-lip:var(--k-mend-lip)}
+.k-scope .k-btn--xp{--k-b-bg:var(--k-xp);--k-b-lip:var(--k-xp-lip);--k-b-fg:#3A2600;--k-b-hi:rgba(255,255,255,.45)}
+.k-scope .k-btn--award{--k-b-bg:var(--k-award);--k-b-lip:var(--k-award-lip)}
+.k-scope .k-btn--bad{--k-b-bg:var(--k-bad);--k-b-lip:var(--k-bad-lip)}
+/* Secundaria: superficie, borde y relieve suave; el color va en el texto */
+.k-scope .k-btn--secondary{--k-b-bg:var(--k-surface);--k-b-lip:var(--k-line-strong);--k-b-fg:var(--k-brand-text);--k-b-border:var(--k-line-strong);--k-b-glow:transparent;--k-b-hi:transparent;background:var(--k-surface)}
+/* Sobre el azul del bloque principal: botón blanco con texto de marca */
+.k-scope .k-btn--claro{--k-b-bg:#FFFFFF;--k-b-lip:rgba(10,20,70,.28);--k-b-fg:#1A2C9E;--k-b-glow:rgba(10,20,70,.35);--k-b-hi:transparent;background:#FFFFFF}
+/* Complementaria: solo texto, con área táctil completa */
+.k-scope .k-btn--ghost{--k-b-bg:transparent;--k-b-lip:transparent;--k-b-fg:var(--k-brand-text);--k-b-glow:transparent;--k-b-hi:transparent;background:transparent;box-shadow:none;margin-bottom:0;min-height:44px}
+.k-scope .k-btn--ghost:hover{transform:none;box-shadow:none;background:color-mix(in srgb,var(--k-brand) 8%,transparent)}
+.k-scope .k-btn--ghost:active{transform:scale(.97);box-shadow:none}
+/* Chip: acción rápida (chat de Riso, filtros). Relieve mínimo */
+.k-scope .k-btn--chip{--k-lip:2px;--k-b-bg:var(--k-surface);--k-b-lip:var(--k-line-strong);--k-b-fg:var(--k-text);--k-b-border:var(--k-line-strong);--k-b-glow:transparent;--k-b-hi:transparent;
+  background:var(--k-surface);min-height:44px;padding:0 16px;border-radius:999px;font-size:.9375rem;font-weight:800}
+/* Icono redondo (cerrar, sonido, enviar) */
+.k-scope .k-btn--icono{min-height:48px;width:48px;padding:0;border-radius:50%}
+
+/* ---------- Estados ---------- */
+/* Cargando: conserva el ancho, oculta el texto y muestra un anillo que gira. No se puede volver a pulsar. */
+.k-scope .k-btn[aria-busy="true"]{color:transparent!important;pointer-events:none}
+.k-scope .k-btn[aria-busy="true"]::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  border:3px solid color-mix(in srgb,var(--k-b-fg) 30%,transparent);border-top-color:var(--k-b-fg);animation:k-gira .7s linear infinite}
+.k-scope .k-btn[aria-busy="true"] .k-ico{opacity:0}
+@keyframes k-gira{to{transform:rotate(360deg)}}
+/* Hecho: verde con una marca que aparece con un pequeño rebote */
+.k-scope .k-btn.k-is-ok{--k-b-bg:var(--k-ok);--k-b-lip:var(--k-ok-lip);--k-b-fg:#fff;animation:k-ok-pop .38s var(--k-ease-spring)}
+.k-scope .k-btn.k-is-ok::after{content:"✓";font-weight:900;margin-left:2px;animation:k-ok-pop .38s var(--k-ease-spring)}
+@keyframes k-ok-pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+/* Error: rojo y una sacudida corta (no se repite) */
+.k-scope .k-btn.k-is-error{--k-b-bg:var(--k-bad);--k-b-lip:var(--k-bad-lip);--k-b-fg:#fff;animation:k-sacude .32s var(--k-ease-out)}
+@keyframes k-sacude{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:none}}
+/* Deshabilitado: plano y sin relieve, con contraste suficiente para leerse */
+.k-scope .k-btn:disabled,.k-scope .k-btn[aria-disabled="true"]{
+  --k-b-bg:var(--k-disabled-bg);--k-b-lip:var(--k-disabled-lip);--k-b-fg:var(--k-disabled-text);--k-b-glow:transparent;--k-b-hi:transparent;
+  background:var(--k-disabled-bg);opacity:1;filter:none;transform:none;cursor:not-allowed;box-shadow:0 var(--k-lip) 0 var(--k-b-lip)}
+.k-scope .k-btn:focus-visible{outline:3px solid var(--k-focus,#2D4BF0);outline-offset:3px}
+
+/* Botón «Siguiente» y acciones de los ejercicios (páginas de práctica, .btn heredado): mismo relieve y respuesta */
+html.v2 .session-card .next-row .btn,html.v2 .session-card .btn-primary{border-radius:16px;min-height:54px;font-weight:900;
+  background:linear-gradient(180deg,color-mix(in srgb,#fff 12%,var(--k-brand,#2D4BF0)) 0%,var(--k-brand,#2D4BF0) 62%);
+  box-shadow:0 4px 0 var(--k-brand-lip,#172B9E),0 10px 22px -12px rgba(45,75,240,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+html.v2 .session-card .next-row .btn:active,html.v2 .session-card .btn-primary:active{transform:translateY(4px) scale(.985);box-shadow:0 0 0 var(--k-brand-lip,#172B9E),inset 0 1px 0 rgba(255,255,255,.22)}
+
+@media (prefers-reduced-motion:reduce){
+  .k-scope .k-btn{transition:box-shadow 60ms,filter 60ms}
+  .k-scope .k-btn:hover,.k-scope .k-btn:active{transform:none}
+  .k-scope .k-btn.k-is-ok,.k-scope .k-btn.k-is-error,.k-scope .k-btn.k-is-ok::after{animation:none}
+  .k-scope .k-btn[aria-busy="true"]::before{animation-duration:1.6s}
+}
