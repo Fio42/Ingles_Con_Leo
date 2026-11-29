@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="academia-lanzamiento.js?v=20261026b"></script>
-<link rel="stylesheet" href="style.css?v=20261206h6">
+<link rel="stylesheet" href="style.css?v=20261206t6">
 <link rel="stylesheet" href="video-guia.css?v=20261121a">
 <link rel="preload" as="style" href="chatbot.css?v=20261124b">
 <link rel="stylesheet" href="chatbot.css?v=20261124b" media="print" onload="this.media='all'">
@@ -185,11 +185,11 @@
     <div class="article-toc"><div class="article-toc-title">Respuesta rápida</div><ul><li>Usa <em>am</em> solo con <em>I</em>.</li><li>Usa <em>is</em> con <em>he, she, it</em> y con un sujeto singular.</li><li>Usa <em>are</em> con <em>you, we, they</em> y con sujetos plurales.</li><li>Para negar, agrega <em>not</em>: <em>is not / isn't</em>.</li><li>Para preguntar, el verbo va antes del sujeto: <em>Are you ready?</em></li></ul></div>
     <div class="ap-callout ac-pre"><p>¿Prefieres verlo y escucharlo? Aprende To be en 3 minutos con una microlección gratis (con tu cuenta gratis).</p><a href="aprender.html?leccion=to-be">Probar la microlección →</a></div>
     <div class="ap-callout ap-course ac-live-only">
-      <p class="ap-course-t">Aprende el verbo TO BE con el Método Leo</p>
-      <p>Paso a paso, en el curso TO BE de la Academia:</p>
+      <p class="ap-course-t">Aprende el verbo TO BE gratis</p>
+      <p>Aprende paso a paso con el Método Leo.</p>
       <ul><li>5 lecciones interactivas.</li><li>18 explicaciones del Profe Leo.</li><li>Ejercicios para practicar lo aprendido.</li><li>Evaluación final e insignia.</li></ul>
-      <p class="ap-course-note">Crea tu cuenta gratis y prueba el curso.</p>
-      <a href="academia.html?curso=to-be&amp;desde=articulo-verbo-to-be" class="btn btn-primary ap-course-btn">Empezar el curso TO BE</a>
+      <p class="ap-course-note">Gratis con tu cuenta: si todavía no tienes una, la creas en un minuto y vuelves directo al curso.</p>
+      <a href="academia.html?curso=to-be&amp;desde=articulo-verbo-to-be" class="btn btn-primary ap-course-btn">Empezar curso gratis</a>
     </div>
 
     <div class="article-toc" id="indice">
@@ -492,7 +492,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script src="temas.js?v=20261121d"></script>
-<script src="app.js?v=20261206h6"></script>
+<script src="app.js?v=20261206t6"></script>
 <script src="article-quiz.js?v=20261205f5"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -507,13 +507,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261206h2';
+    s.src = 'chatbot.js?v=20261206t2';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261206h2&r=1';
+        r.src = 'chatbot.js?v=20261206t2&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

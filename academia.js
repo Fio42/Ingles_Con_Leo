@@ -1854,12 +1854,12 @@
     if(!DEMO && (mode === 'anon' || mode === 'free')){
       /* Curso solo para miembros y sin prueba gratis: se ve el temario, pero para estudiarlo hace falta la membresia. */
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Este curso es para miembros' }));
-      box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. Este curso no tiene prueba gratis: la prueba gratis de la academia es la del curso TO BE.' }));
+      box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. El curso gratis de la academia es TO BE: puedes hacerlo completo con tu cuenta.' }));
       box.appendChild(link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-primary ac-btn-wide'));
-      box.appendChild(link('#/', 'Ver la prueba gratis de TO BE', 'ac-btn ac-btn-outline ac-btn-wide'));
+      box.appendChild(link('#/curso/to-be', 'Hacer el curso TO BE gratis', 'ac-btn ac-btn-outline ac-btn-wide'));
     } else if(mode === 'anon'){
-      box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Prueba el curso gratis' }));
-      box.appendChild(el('p', { class: 'ac-text', text: 'Crea tu cuenta gratis y haz una prueba corta de TO BE: una explicación y tres ejercicios.' }));
+      box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Haz el curso TO BE gratis' }));
+      box.appendChild(el('p', { class: 'ac-text', text: 'Crea tu cuenta gratis y haz el curso completo: 5 lecciones cortas, la evaluación y tu primera insignia.' }));
       box.appendChild(el('a', { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Crear mi cuenta gratis' }));
     } else if(mode === 'free'){
       var d = ACC && ACC.demo ? ACC.demo : null, left = ACC && ACC.daily ? ACC.daily.remaining : null;
@@ -2043,7 +2043,7 @@
       st.appendChild(el('div', { class: 'ac-route-sth' }, [el('span', { class: 'ac-route-n', text: String(si + 1) }), el('span', null, [el('strong', { text: sg.t }), sg.goal ? el('small', { text: 'Al terminar: ' + sg.goal.charAt(0).toLowerCase() + sg.goal.slice(1) + '.' }) : null])]));
       var ul = el('ul', { class: 'ac-route-list' });
       items.forEach(function(c){ ul.appendChild(el('li', null, [el('a', { href: '#/curso/' + c.id, class: 'ac-route-c', onclick: function(){ track('ruta_publica_curso', { curso: c.id }); } }, [
-        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Prueba gratis' : nPal(c.n, 'lección', 'lecciones') })])])); });
+        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Gratis con tu cuenta' : nPal(c.n, 'lección', 'lecciones') })])])); });
       st.appendChild(ul); sec.appendChild(st);
     });
     sec.appendChild(el('div', { class: 'ac-route-cta' }, [

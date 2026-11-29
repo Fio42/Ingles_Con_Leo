@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="academia-lanzamiento.js?v=20261026b"></script>
-<link rel="stylesheet" href="style.css?v=20261206h6">
+<link rel="stylesheet" href="style.css?v=20261206t6">
 <link rel="preload" as="style" href="chatbot.css?v=20261124b">
 <link rel="stylesheet" href="chatbot.css?v=20261124b" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="chatbot.css?v=20261124b"></noscript>
@@ -266,7 +266,7 @@
         <p class="gate-hint pay-policy-link" style="margin-top:2px;">Para cancelar, escríbenos por correo. <a href="terminos.html#cancelacion-y-reembolsos" class="inline-link">Consulta la política de cancelación y reembolsos</a></p>
         <!-- Salida clara a la practica gratis (antes era un enlace gris al final de una pantalla muy larga que
              llevaba a otra pantalla de pago). El boton principal sigue siendo Activar membresia. -->
-        <a href="academia.html" class="btn btn-ghost btn-block ac-live-only" id="welcomeAcademiaBtn" style="margin-top:12px;">Probar el curso TO BE gratis</a>
+        <a href="academia.html" class="btn btn-ghost btn-block ac-live-only" id="welcomeAcademiaBtn" style="margin-top:12px;">Hacer el curso TO BE gratis</a>
         <a href="practica.html?cuenta=nueva" class="btn btn-ghost btn-block" id="welcomeSkipBtn" style="margin-top:12px;">Practicar gratis ahora</a>
       </div>
       <div id="loginPending" style="display:none;text-align:center;">
@@ -437,9 +437,9 @@
         <span class="two-ways-go">Probar la microlección →</span>
       </a>
       <a href="academia.html" class="two-ways-card ac-live-only" id="previewAcademia" style="margin:0 auto 18px;">
-        <span class="two-ways-tag">Prueba gratis · Academia</span>
-        <h3>Prueba el curso TO BE gratis</h3>
-        <p>Una explicación y tres ejercicios, una sola vez con tu cuenta gratis. Después, el curso completo con evaluación e insignia se incluye en la membresía.</p>
+        <span class="two-ways-tag">Gratis con tu cuenta · Academia</span>
+        <h3>Haz el curso TO BE completo</h3>
+        <p>5 lecciones cortas con el Método Leo, la evaluación y tu primera insignia, gratis con tu cuenta. Los demás cursos se incluyen en la membresía.</p>
         <span class="two-ways-go">Explorar la academia →</span>
       </a>
 
@@ -658,7 +658,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="temas.js?v=20261121d"></script>
 <script src="academia-cursos.js?v=20261115a"></script>
 <script src="inicio-alumno.js?v=20261124a"></script>
-<script src="app.js?v=20261206h6"></script>
+<script src="app.js?v=20261206t6"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -673,13 +673,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261206h2';
+    s.src = 'chatbot.js?v=20261206t2';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261206h2&r=1';
+        r.src = 'chatbot.js?v=20261206t2&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

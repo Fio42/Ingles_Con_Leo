@@ -1608,6 +1608,11 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     <p class="icl-text" style="${P}">
       Tu cuenta gratis incluye 6 ejercicios al día y tu progreso queda guardado.
       Lo que más funciona es practicar un poco con regularidad.
+    </p>
+    <p class="icl-text" style="${P}">
+      Además, con tu cuenta tienes gratis el curso completo de TO BE en la academia:
+      5 lecciones cortas, la evaluación y tu primera insignia.
+      <a href="${SITE}/academia.html?curso=to-be&amp;desde=correo-bienvenida" style="${LINK}">Empezar el curso TO BE</a>.
     </p>`,
     ctaText: 'Hacer mi primer ejercicio',
     ctaUrl: `${SITE}/practica.html`,

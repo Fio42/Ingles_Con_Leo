@@ -510,7 +510,7 @@
 
     /* Fase 4: orientación sobre la academia con datos que no cambian (sin cifras que puedan quedar viejas). Sin IA. */
     academiaGuia: {
-      text:'En la academia aprendes con cursos cortos del Profe Leo, organizados por etapas: de presentarte y hablar de ti hasta sostener una conversación sencilla. Empieza por TO BE: con una cuenta gratis puedes hacer su prueba. Cada curso tiene lecciones, práctica corregida y una evaluación con insignia.',
+      text:'En la academia aprendes con cursos cortos del Profe Leo, organizados por etapas: de presentarte y hablar de ti hasta sostener una conversación sencilla. Empieza por TO BE: con una cuenta gratis lo haces completo, con su evaluación e insignia. Cada curso tiene lecciones, práctica corregida y una evaluación con insignia.',
       options:[
         { label:'Ver la academia →', href:'academia.html' },
         { label:'¿Qué significa una insignia?', to:'insigniaInfo' },

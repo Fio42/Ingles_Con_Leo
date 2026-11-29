@@ -186,7 +186,7 @@
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
     var vis = function(id){ var e = d.getElementById(id); return !!(e && getComputedStyle(e).display !== 'none'); };
     var also = [];
-    if(vis('previewAcademia')) also.push(task('academia.html', I4.academia || A.STK.book, 'award', 'Prueba el curso TO BE', 'Una explicación y 3 ejercicios', false));
+    if(vis('previewAcademia')) also.push(task('academia.html', I4.academia || A.STK.book, 'award', 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
     if(vis('previewModoAprender')) also.push(task('aprender.html', I4.bulb || A.STK.bulb, 'mend', 'Tu primera microlección', '3 minutos, solo mirando y escuchando', false));
     also.push(task('juego.html', I4.rush || A.STK.rush, 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
     var act = d.getElementById('previewActivateBtn');
