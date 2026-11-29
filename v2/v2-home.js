@@ -180,6 +180,7 @@
      una práctica principal gratis, lo que también es gratis y UNA invitación (que usa el botón real de pago).
      Lo que incluye la membresía queda plegado. Nada de pagos, límites ni permisos cambia. */
   var pvScreen = null;
+  function guiaCerrada(){ try{ return localStorage.getItem('icl.riso.guia') === 'cerrada'; }catch(e){ return false; } }
   function renderPreview(){
     var pv = d.getElementById('memberPreview'); if(!pv || pvScreen) return;
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
@@ -194,12 +195,17 @@
       '<section class="v2-next" aria-labelledby="v2PvT"><span class="v2-next__eyebrow">' + (lapsed ? 'Mientras tanto, gratis' : 'Tu práctica de hoy') + '</span>' +
         '<h2 id="v2PvT">' + (typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : 6) + ' ejercicios gratis al día</h2><p>Con la explicación del Profe Leo. Tu racha y tu progreso quedan guardados.</p><div class="v2-next__meta"></div>' +
         '<a class="btn btn--lg btn--block" href="practica.html" data-v2-free>Practicar ahora</a></section>' +
+      (!lapsed && !guiaCerrada() ? '<div class="v2-riso-guia" id="v2RisoGuia"><img src="riso/img/riso-neutro.webp" alt="" width="38" height="46" loading="lazy"><button type="button" class="v2-riso-guia__a" data-riso-guia>¿No sabes por dónde empezar? <b>Riso te guía</b></button><button type="button" class="v2-riso-guia__x" aria-label="Cerrar la guía de Riso" data-riso-guia-x>×</button></div>' : '') +
       '<section class="v2-stack-sm"><h2 class="v2-eyebrow">También gratis</h2>' + also.join('') + '</section>' +
       (act ? '<section class="v2-invite"><span class="v2-task__ic v2-task__ic--brand">' + (I4.trophy || A.STK.trophy) + '</span><div><b>' + (lapsed ? 'Vuelve donde lo dejaste' : 'Practica sin límite') + '</b><p>' + (lapsed ? 'Reactiva por $2 USD al mes y retoma la Academia, la práctica sin límite y Riso.' : 'Cursos completos, repaso de errores y Riso por $2 USD al mes.') + '</p>' +
         '<button type="button" class="btn btn--sm btn--secondary" data-v2-activate>' + esc(act.textContent.trim() || 'Activar membresía') + '</button></div></section>' : '') +
       '<details class="v2-expand" id="v2PvIncl"><summary><span class="v2-task__ic">' + (I4.academia || A.ICO.lesson) + '</span><span>Qué incluye la membresía<small>Todo lo que se abre al activarla</small></span>' + A.UI.chevron + '</summary><div class="v2-expand__body v2-pv-slot"></div></details>' +
       '</div>';
     var el = K.h(html); el.classList.add('k-scope');
+    /* Guía de Riso (sin IA): abre la ayuda en «primeros pasos»; al cerrarla no vuelve. */
+    var g = el.querySelector('[data-riso-guia]'), gx = el.querySelector('[data-riso-guia-x]');
+    if(g) g.addEventListener('click', function(){ try{ if(window.LeoBotAPI) window.LeoBotAPI.abrir('primerosPasos'); }catch(e){} try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_guia_abierta', { origen: 'inicio_gratis' }); }catch(e){} });
+    if(gx) gx.addEventListener('click', function(){ try{ localStorage.setItem('icl.riso.guia', 'cerrada'); }catch(e){} var c = d.getElementById('v2RisoGuia'); if(c) c.remove(); });
     var wrap = pv.querySelector('.member-preview-wrap') || pv;
     wrap.insertBefore(el, wrap.firstChild);
     var grid = pv.querySelector('.locked-grid'), slot = el.querySelector('.v2-pv-slot');

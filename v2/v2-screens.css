@@ -331,3 +331,11 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
 }
 /* Fase 0: el porqué de la recomendación, una línea discreta bajo el título de la tarjeta principal */
 .k-scope .v2-next p.v2-next__why{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;line-height:1.4;font-weight:var(--k-fw-bold);max-width:100%}
+
+/* Fase 5: guía de Riso en el Inicio de la cuenta gratis (discreta y cerrable; no compite con «Practicar ahora»). */
+.k-scope .v2-riso-guia{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px dashed var(--v2-line-strong,#323C58);border-radius:14px}
+.k-scope .v2-riso-guia img{width:38px;height:46px;object-fit:contain;flex:none}
+.k-scope .v2-riso-guia__a{flex:1;text-align:left;background:none;border:0;padding:6px 0;color:var(--v2-text,inherit);font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.k-scope .v2-riso-guia__a b{color:var(--v2-blue-text,#7D93FF)}
+.k-scope .v2-riso-guia__x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--v2-muted,#A9B1C7);font-size:1.3rem;cursor:pointer}
+.k-scope .v2-riso-guia__x:focus-visible,.k-scope .v2-riso-guia__a:focus-visible{outline:3px solid var(--v2-blue,#4F6BFF);outline-offset:2px}

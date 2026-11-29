@@ -548,12 +548,64 @@
       options: function(){ return faqOptionsAll().slice(FAQ_PRIMARY_COUNT); }
     },
 
+    /* Fase 5: orientación de primeros pasos para cuentas nuevas. Son respuestas fijas: no usan IA ni gastan cuota. */
+    primerosPasos: {
+      text:'¡Hola! Soy Riso. Te ayudo a ubicarte en Inglés con Leo. ¿Qué quieres hacer primero?',
+      options:[
+        { label:'¿Con qué curso empiezo?', to:'pasoCurso' },
+        { label:'Hacer mi primera práctica', to:'pasoPractica' },
+        { label:'¿Dónde están las clases?', to:'pasoClases' },
+        { label:'¿Cómo sigo aprendiendo?', to:'pasoSeguir' },
+        { label:'¿Dónde veo mi progreso?', to:'pasoProgreso' }
+      ]
+    },
+    pasoCurso: {
+      text:'Empieza por el curso TO BE de la academia: am, is y are son la base para presentarte y hablar de ti. Son lecciones cortas con el Método Leo y la primera tiene la voz del Profe Leo.',
+      options:[
+        { label:'Ir al curso TO BE →', href:'academia.html#/curso/to-be' },
+        { label:'Ver toda la ruta de cursos', to:'academiaGuia' },
+        { label:'Volver', to:'primerosPasos' }
+      ]
+    },
+    pasoPractica: {
+      text:'Elige tu nivel y una habilidad, y haz una sesión corta. Cada respuesta trae la corrección del Profe Leo. Si no sabes tu nivel, el test gratis te lo dice en unos minutos.',
+      options:[
+        { label:'Practicar ahora →', href:'practica.html' },
+        { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' },
+        { label:'Volver', to:'primerosPasos' }
+      ]
+    },
+    pasoClases: {
+      text:'Las clases del Profe Leo están en dos lugares: la academia, con cursos por lecciones, y Aprende inglés, con explicaciones de cada tema y ejercicios al final.',
+      options:[
+        { label:'Abrir la academia →', href:'academia.html' },
+        { label:'Abrir Aprende inglés →', href:'articulos.html' },
+        { label:'Volver', to:'primerosPasos' }
+      ]
+    },
+    pasoSeguir: {
+      text:'Vuelve un rato cada día: en Inicio te espera tu práctica de hoy y cada error que guardas se repasa después. Poco y seguido funciona mejor que mucho de golpe.',
+      options:[
+        { label:'Ir a Inicio →', href:'miembros.html' },
+        { label:'¿Cómo estudio mejor?', to:'studyTips' },
+        { label:'Volver', to:'primerosPasos' }
+      ]
+    },
+    pasoProgreso: {
+      text:'En Inicio ves tu racha y lo que llevas hecho. En la academia, cada curso muestra tus lecciones completadas y tus insignias. Como miembro, además tienes la página Progreso con tus estadísticas.',
+      options:[
+        { label:'Ir a Inicio →', href:'miembros.html' },
+        { label:'Volver', to:'primerosPasos' }
+      ]
+    },
+
     start: {
       text:'Te recomiendo dos pasos: primero haz el test de nivel (o elige tu nivel si ya lo sabes), y luego haz una sesión corta de Gramática o Vocabulario para agarrar el ritmo. No necesitas registrarte para probar.',
       options:[
         { label:'Practicar gratis →', href:'practica.html' },
         { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' },
         { label:'Quiero seguir un curso', to:'academiaGuia' },
+        { label:'Guíame paso a paso', to:'primerosPasos' },
         { label:'¿Cómo estudio mejor?', to:'studyTips' }
       ]
     },
