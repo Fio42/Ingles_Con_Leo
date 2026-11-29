@@ -289,6 +289,8 @@
 .ac-route-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ac-route-c{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);text-decoration:none;font-weight:700}
 .ac-route-c:hover{border-color:var(--blue)}
+html.v2 .ac-route-c{background:var(--v2-surface-2,var(--v2-surface));border-color:var(--v2-line);color:var(--v2-text,inherit)}
+html[data-theme="dark"] .ac-route-c{background:var(--v2-surface-2,#161B29);border-color:var(--v2-line,#2A3145);color:var(--v2-text,#EEF0F7)}
 .ac-route-c:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ac-route-ct{min-width:0}
 .ac-route-tag{flex:none;font-size:.78rem;font-weight:800;color:var(--ink-soft);white-space:nowrap}
