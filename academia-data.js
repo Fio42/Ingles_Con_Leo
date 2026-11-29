@@ -159,6 +159,7 @@ var ACADEMIA = {
           screens: [
             {
               title: 'Una frase afirmativa',
+              audio: 'audio/aprender/to-be/exp-05.mp3',
               listen: ['I am Ana.', 'She is happy.', 'We are at home.', 'They are from Peru.'],
               text: 'Después de am, is o are va la información: quién eres, cómo estás, dónde estás o de dónde eres.',
               table: {
@@ -173,6 +174,7 @@ var ACADEMIA = {
             },
             {
               title: 'Con nombres y cosas',
+              audio: 'audio/aprender/to-be/exp-06.mp3',
               text: 'Piensa en el pronombre que reemplaza al nombre. Si equivale a he, she o it, va con is. Si equivale a we o they, va con are.',
               note: 'La palabra you sirve para una persona (tú) o varias (ustedes) y siempre va con are.',
               table: {
@@ -191,6 +193,7 @@ var ACADEMIA = {
             },
             {
               title: 'Las formas cortas',
+              audio: 'audio/aprender/to-be/exp-07.mp3',
               listen: ["I'm Ana.", "You're kind.", "He's tall.", "She's happy.", "It's cold.", "We're ready.", "They're at home."],
               text: "Al hablar usamos la forma corta. El apóstrofe (') ocupa el lugar de las letras que faltan.",
               table: {
@@ -212,6 +215,7 @@ var ACADEMIA = {
             },
             {
               title: 'Con hambre, frío o años: usa to be',
+              audio: 'audio/aprender/to-be/exp-08.mp3',
               listen: ['I am hungry.', 'I am cold.', 'I am afraid.', 'I am 25 years old.'],
               text: 'En español muchas veces decimos tener. En inglés estas ideas llevan to be.',
               compare: { wrong: 'I have hungry.', right: 'I am hungry.' },
@@ -263,6 +267,7 @@ var ACADEMIA = {
           screens: [
             {
               title: 'Para decir que no, agrega not',
+              audio: 'audio/aprender/to-be/exp-09.mp3',
               listen: ['I am not tired.', 'She is not here.', 'They are not ready.'],
               text: 'Pon not justo después de am, is o are. No cambia nada más en la frase.',
               table: {
@@ -276,6 +281,7 @@ var ACADEMIA = {
             },
             {
               title: 'Las formas cortas de la negación',
+              audio: 'audio/aprender/to-be/exp-10.mp3',
               listen: ["I'm not tired.", "She isn't here.", "She's not here.", "They aren't ready.", "We're not ready."],
               text: 'Al hablar usamos formas cortas. Mira cuál va con cada persona.',
               table: {
@@ -290,6 +296,7 @@ var ACADEMIA = {
             },
             {
               title: 'Cuidado con el español',
+              audio: 'audio/aprender/to-be/exp-11.mp3',
               text: 'En español el no va antes del verbo. En inglés not va después de am, is o are.',
               compare: { wrong: 'I no am ready.', right: 'I am not ready.' },
               items: [
@@ -332,6 +339,7 @@ var ACADEMIA = {
           screens: [
             {
               title: 'Para preguntar, cambia el orden',
+              audio: 'audio/aprender/to-be/exp-12.mp3',
               listen: ['You are ready.', 'Are you ready?', 'She is tired.', 'Is she tired?', 'I am late.', 'Am I late?'],
               text: 'Am, is o are pasa al inicio y el sujeto va después.',
               table: {
@@ -346,6 +354,7 @@ var ACADEMIA = {
             },
             {
               title: 'Respuestas cortas',
+              audio: 'audio/aprender/to-be/exp-13.mp3',
               listen: ["Are you ready?", "Yes, I am.", "No, I'm not.", "Is she a doctor?", "Yes, she is.", "No, she isn't.", "Are they here?", "Yes, they are.", "No, they aren't."],
               text: 'Contesta con yes o no, el sujeto y am, is o are según ese sujeto: Are you ready? Yes, I am. En el sí no se usa la forma corta.',
               table: {
@@ -360,6 +369,7 @@ var ACADEMIA = {
             },
             {
               title: 'Preguntas con what, where, who y how',
+              audio: 'audio/aprender/to-be/exp-14.mp3',
               listen: ['What is your name?', 'Where are you from?', 'Who is she?', 'How are you?'],
               text: 'Primero la palabra de pregunta, luego am, is o are, luego el sujeto.',
               table: {
@@ -375,6 +385,7 @@ var ACADEMIA = {
             },
             {
               title: 'El verbo va con el sujeto',
+              audio: 'audio/aprender/to-be/exp-15.mp3',
               listen: ['Are you ready?', 'How old is your sister?', 'Am I late?'],
               text: 'Elige am, is o are según el sujeto, al preguntar y al responder. Are you ready? Yes, I am. Is she ready? Yes, she is.',
               compare: { wrong: 'Is you ready?', right: 'Are you ready?' },
@@ -420,6 +431,7 @@ var ACADEMIA = {
           screens: [
             {
               title: 'Una presentación completa',
+              audio: 'audio/aprender/to-be/exp-16.mp3',
               listen: [{"t": "Hi! I'm Sofia. What's your name?", "v": "f"}, {"t": "I'm Daniel. Nice to meet you.", "v": "m"}, {"t": "Where are you from?", "v": "f"}, {"t": "I'm from Peru. And you?", "v": "m"}, {"t": "I'm from Chile. Are you a student?", "v": "f"}, {"t": "No, I'm not. I'm an engineer.", "v": "m"}],
               text: 'Mira cómo dos personas usan to be en una conversación real.',
               table: {
@@ -437,6 +449,7 @@ var ACADEMIA = {
             },
             {
               title: 'Frases que usarás cada día',
+              audio: 'audio/aprender/to-be/exp-17.mp3',
               listen: ["How are you?", "I'm fine, thanks.", "She's a teacher.", "We're Colombian.", "I'm tired.", "Where's the bathroom?"],
               text: 'Con to be puedes hablar de casi todo lo básico.',
               table: {
@@ -452,6 +465,7 @@ var ACADEMIA = {
             },
             {
               title: 'Resumen del curso',
+              audio: 'audio/aprender/to-be/exp-18.mp3',
               text: 'Estas son las tres formas que ya dominas.',
               table: {
                 head: ['Persona', 'Afirmar', 'Negar', 'Preguntar'],
