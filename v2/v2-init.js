@@ -103,7 +103,7 @@
      muestra el área de miembro se cargan los estilos y scripts (en orden) y se enciende. */
   var V = '20261204a';
   var CSS = ['v2-tokens.css', 'v2-base.css', 'v2-dark-auto.css', 'v3-ui.css', 'v2-screens.css', 'v2-lecciones.css', 'v2-paginas.css', 'v4-ui.css', 'v2-botones.css', 'v5-ui.css'];
-  var JS = ['v3-art.js', 'v4-icons.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js', 'v2-home.js'];
+  var JS = ['v3-art.js', 'v4-icons.js', 'v6-iconos.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js', 'v2-home.js'];
   var loading = false;
   function loadAll(){
     if(loading) return; loading = true;
@@ -126,7 +126,7 @@
   }
   if(lazyPublic){
     if(!hasSession) return;
-    JS = ['v3-art.js', 'v4-icons.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js'];
+    JS = ['v3-art.js', 'v4-icons.js', 'v6-iconos.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js'];
     root.classList.add('v2-app');
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadAll); else loadAll();
     return;

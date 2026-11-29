@@ -17,6 +17,10 @@
   var d = document, K = window.K, A = K.ART, SND = K.SND, esc = K.esc;
   var I4 = A.I4 || {};   /* Bloque C: familia de iconos propia (v4-icons.js); si faltara, se usan los de antes */
   var screen = null;
+  /* Fase 6: iconos protagonistas (v6-iconos.js) en las tarjetas principales; si no cargó, el icono de siempre. */
+  var HI = A.HERO || {};
+  var hic = function(k, fb){ return HI[k] || fb; }, hc = function(k, c){ return HI[k] ? 'hero' : c; };
+  var SKH = { grammar: 'gramatica', vocab: 'vocabulario', listen: 'listening', speak: 'speaking', write: 'writing', read: 'lectura' };
   var SK = [
     { k: 'gramatica', n: 'Gramática', ic: 'grammar', c: 'brand' }, { k: 'vocabulario', n: 'Vocabulario', ic: 'vocab', c: 'ok' },
     { k: 'listening', n: 'Listening', ic: 'listen', c: 'mend' }, { k: 'speaking', n: 'Speaking', ic: 'speak', c: 'streak' },
@@ -69,13 +73,13 @@
         '<a class="v2-next__alt" href="plan-estudio.html">Cambiar duración o dificultad</a></section>' +
       '</div><div class="v2-stack-sm">' +
       '<section aria-label="O elige tú" class="v2-stack-sm"><h2 class="v2-eyebrow">O elige tú</h2><div class="v5-tiles">' +
-        (hayErr ? tile('data-v5-err id="errores"', 'mend', I4.mend || A.STK.mend, 'mend', 'Repasar mis errores', 'Método Leo' + (cur.length ? ' y tus cursos' : ''), quick.length || curN) : '') +
-        tile('href="gramatica.html"', hayErr ? 'gram' : 'gram v5-tile--solo', I4.grammar || A.ICO.grammar, 'brand', 'Gramática', gp == null ? 'La más usada por los alumnos' : gp + ' % de aciertos · 30 días') +
+        (hayErr ? tile('data-v5-err id="errores"', 'mend', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), 'Repasar mis errores', 'Método Leo' + (cur.length ? ' y tus cursos' : ''), quick.length || curN) : '') +
+        tile('href="gramatica.html"', hayErr ? 'gram' : 'gram v5-tile--solo', hic('gramatica', I4.grammar || A.ICO.grammar), hc('gramatica', 'brand'), 'Gramática', gp == null ? 'La más usada por los alumnos' : gp + ' % de aciertos · 30 días') +
       '</div>' +
       '<div class="v2-reto-slot" id="reto"><div class="v2-slot-real" data-real="reto"></div></div></section>' +
       '<details class="v2-expand" id="porHabilidadV2"><summary><span class="v2-task__ic v2-task__ic--ok">' + (I4.vocab || A.ICO.vocab) + '</span><span>Practicar por habilidad<small>Vocabulario, listening, speaking, writing y lectura</small></span>' + chev + '</summary>' +
         '<div class="v2-expand__body"><div class="v2-grid2 v2-grid3">' + SK.map(function(s){ var a = acc[s.k], pct = a && a.n ? Math.round(a.ok / a.n * 100) : null;
-          return '<a class="v2-skill" href="' + s.k + '.html"><span class="v2-task__ic v2-task__ic--' + s.c + '">' + (I4[s.ic] || A.ICO[s.ic]) + '</span><span><b>' + s.n + '</b><small>' + (pct == null ? 'Sin datos aún' : pct + ' % de aciertos') + '</small></span></a>'; }).join('') +
+          return '<a class="v2-skill" href="' + s.k + '.html"><span class="v2-task__ic v2-task__ic--' + hc(SKH[s.ic], s.c) + '">' + hic(SKH[s.ic], I4[s.ic] || A.ICO[s.ic]) + '</span><span><b>' + s.n + '</b><small>' + (pct == null ? 'Sin datos aún' : pct + ' % de aciertos') + '</small></span></a>'; }).join('') +
         '</div></div></details>' +
       '<details class="v2-expand" id="v2Elegir"><summary><span class="v2-task__ic v2-task__ic--brand">' + (I4.practicar || A.ICO.target) + '</span><span>Más formas de practicar<small>Mixto, un tema concreto, English Rush, clases y exámenes</small></span>' + chev + '</summary>' +
         '<div class="v2-expand__body">' +
@@ -98,7 +102,7 @@
     var h = '<div class="v5-errsheet"><h3>Repasar mis errores</h3>' +
       (info.quick.length ? task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', 'Repaso rápido', (info.quick.length === 1 ? 'Tu error clave' : 'Tus ' + info.quick.length + ' errores clave') + ' · los que más te cuestan ahora') : '') +
       (info.act.length ? task('errores.html', I4.progreso || A.ICO.target, 'brand', 'Todos mis errores', info.act.length + (info.act.length === 1 ? ' error en refuerzo' : ' errores en refuerzo') + ' · por habilidad') : '') +
-      (info.cur.length ? '<h4 class="v2-eyebrow">De tus cursos</h4>' + info.cur.map(function(f){ return task('academia.html#/curso/' + f.id + '/repaso/todo', I4.academia || A.STK.book, 'award', esc(CUR[f.id].title), f.n + (f.n === 1 ? ' punto guardado' : ' puntos guardados') + ' en el curso'); }).join('') : '') +
+      (info.cur.length ? '<h4 class="v2-eyebrow">De tus cursos</h4>' + info.cur.map(function(f){ return task('academia.html#/curso/' + f.id + '/repaso/todo', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), esc(CUR[f.id].title), f.n + (f.n === 1 ? ' punto guardado' : ' puntos guardados') + ' en el curso'); }).join('') : '') +
       '</div>';
     SND.play('open'); track('practicar_errores_abierto');
     return K.sheet({ label: 'Repasar mis errores', html: K.px(h) });

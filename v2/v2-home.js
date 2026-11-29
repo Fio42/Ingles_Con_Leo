@@ -38,6 +38,7 @@
       if(!best) return null; return Math.round((new Date(V2D.ymd(new Date()) + 'T12:00:00') - new Date(best + 'T12:00:00')) / 86400000); }catch(e){ return null; }
   }
   function didToday(skill){ try{ var t = V2D.ymd(new Date()); return loadProgress().sessions.some(function(s){ return s.skill === skill && s.date === t; }); }catch(e){ return false; } }
+  var HI = A.HERO || {}; function hic(k, fb){ return HI[k] || fb; } function hc(k, c){ return HI[k] ? 'hero' : c; }   /* Fase 6: iconos protagonistas */
   function task(href, ic, c, t, sub, done, extra){
     return '<a class="v2-task' + (done ? ' is-done' : '') + '" href="' + href + '"' + (extra || '') + '><span class="v2-task__ic v2-task__ic--' + c + '">' + ic + '</span><span><b>' + t + '</b><small>' + sub + '</small></span>' +
       (done ? '<span class="v2-task__check" aria-label="Hecho hoy">' + A.UI.check + '</span>' : A.UI.chevron) + '</a>';
@@ -105,10 +106,10 @@
       (p.any ? '<div class="v5-dia__sem">' + weekHTML(p) + (p.streak ? '<span class="v5-dia__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b aria-label="' + p.streak + (p.streak === 1 ? ' día' : ' días') + ' de racha">' + p.streak + '</b><span class="v5-racha-t" aria-hidden="true"> ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</span></span>' : '') + '</div>' : '') +
       '</section>';
     var retoHoy = didToday('reto-diario'), errHoy = didToday('errores');
-    var tasks = [task('practica-miembros.html#reto', I4.reto || A.STK.calendar, 'streak', 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
+    var tasks = [task('practica-miembros.html#reto', hic('reto', I4.reto || A.STK.calendar), hc('reto', 'streak'), 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
     if(mis){
       var act = mis.active, quick = V2D.quickReview ? V2D.quickReview(act) : act.slice(0, 10);
-      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy · Método Leo' : 'Método Leo · los que más te cuestan ahora', errHoy));
+      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy · Método Leo' : 'Método Leo · los que más te cuestan ahora', errHoy));
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
     var doneN = tasks.filter(function(t){ return t.indexOf('is-done') >= 0; }).length;
@@ -186,7 +187,7 @@
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
     var vis = function(id){ var e = d.getElementById(id); return !!(e && getComputedStyle(e).display !== 'none'); };
     var also = [];
-    if(vis('previewAcademia')) also.push(task('academia.html', I4.academia || A.STK.book, 'award', 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
+    if(vis('previewAcademia')) also.push(task('academia.html', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
     if(vis('previewModoAprender')) also.push(task('aprender.html', I4.bulb || A.STK.bulb, 'mend', 'Tu primera microlección', '3 minutos, solo mirando y escuchando', false));
     also.push(task('juego.html', I4.rush || A.STK.rush, 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
     var act = d.getElementById('previewActivateBtn');
