@@ -12,6 +12,7 @@ html.v2[data-theme="dark"]{
   --v2-surface:#0E1118; --v2-surface-2:#151925; --v2-surface-3:#1D2231;
   --v2-line:#1B2030; --v2-line-strong:#2A3145;
   --line:#1B2030;
+  --v2-brand:#3F5CFF; --v2-brand-lip:#1D2FAE; --blue:#4F6BFF; --blue-deep:#3F5CFF;
 }
 html.v2[data-theme="dark"] body{background:#06070B}
 html.v2[data-theme="dark"] .k-scope{
