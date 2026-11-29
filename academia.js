@@ -965,7 +965,7 @@
       if(t.article) out.push({ k: 'articulo', href: t.article + via, text: 'Leer la explicación' });
       else if(t.glossary) out.push({ k: 'glosario', href: '/glosario/' + t.glossary + '/' + via, text: 'Ver la ficha del glosario' });
       if(mode === 'member' && t.family && !OPEN_FREE) out.push({ k: 'practica', href: SITE.plan + '?foco=' + encodeURIComponent(t.family) + '&tema=' + encodeURIComponent(t.id) + '&empezar=1', text: 'Practicar con otros ejercicios' });
-      else out.push({ k: 'practica', href: SITE.practica + '?skill=grammar&tema=' + encodeURIComponent(t.id), text: 'Practicar con otros ejercicios' });
+      else out.push({ k: 'practica', href: SITE.practica + '?skill=grammar' + '&tema=' + encodeURIComponent(t.id), text: 'Practicar con otros ejercicios' });
       return out;
     }catch(e){ return []; }
   }
@@ -1845,6 +1845,11 @@
         box.appendChild(el('p', { class: 'ac-text', text: 'La prueba gratis no está disponible ahora. Puedes desbloquear la academia y practicar sin límites.' }));
       }
       box.appendChild(link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-' + ((d && (d.available || d.resumable)) ? 'outline' : 'primary') + ' ac-btn-wide'));
+    } else if(mode === 'unknown' && typeof AcademiaNube !== 'undefined' && AcademiaNube.red && AcademiaNube.red.estado().sesion === 'perdida'){
+      /* Fase 5: la sesión venció o se cerró. Reintentar no sirve: lo útil es volver a entrar (el avance sigue en este dispositivo). */
+      box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Tu sesión se cerró' }));
+      box.appendChild(el('p', { class: 'ac-text', text: 'Entra de nuevo para seguir con tu academia. Tu avance sigue guardado en este dispositivo.' }));
+      box.appendChild(el('a', { href: 'miembros.html?volver=academia.html', class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Iniciar sesión' }));
     } else if(mode === 'unknown'){
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'No pudimos conectar con tu cuenta' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Revisa tu conexión e inténtalo de nuevo. Tu avance está a salvo.' }));
