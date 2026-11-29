@@ -1845,7 +1845,7 @@
       if(stageTag && st.sg) stageTag.textContent = 'Curso ' + (st.i + 1) + ' de ' + st.n + ' · ' + st.sg.t; return true; } }catch(e){} return false; }
     var tags = [];
     if(free) tags.push(el('span', { class: 'ac-cover-tag is-free', text: 'Curso gratis' }));
-    else tags.push(el('span', { class: 'ac-cover-tag', text: 'Membresía' }));
+    else tags.push(el('span', { class: 'ac-cover-tag', text: mode === 'member' ? 'Incluido en tu membresía' : 'Membresía' }));
     if(st.i >= 0){ stageTag = el('span', { class: 'ac-cover-tag is-soft', text: 'Curso ' + (st.i + 1) + ' de ' + st.n + (st.sg ? ' · ' + st.sg.t : '') }); tags.push(stageTag); }
     if(!fillArt()){ var tr = 0; (function wait(){ if(fillArt() || ++tr > 40) return; setTimeout(wait, 100); })(); }
     var facts = el('ul', { class: 'ac-cover-facts', 'aria-label': 'Qué incluye' }, [
