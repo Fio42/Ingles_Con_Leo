@@ -170,7 +170,7 @@
     st.classList.toggle('k-is-off', !today);
     st.classList.toggle('v2-stk-pending', state === 'pending');
     st.setAttribute('aria-label', 'Racha: ' + n + (n === 1 ? ' día' : ' días') + (today ? '' : ', practica hoy para sumar'));
-    if(paintTop.nuevo) st.hidden = true;
+    if(paintTop.nuevo || !n) st.hidden = true;   /* sin racha (alumno nuevo o que vuelve): no se muestra un 0 en la barra, sin culpa */
     var snd = d.getElementById('v2Sound');
     snd.innerHTML = K.px(SND.enabled ? A.UI.speaker : A.UI.soundOff);
     snd.setAttribute('aria-label', SND.enabled ? 'Sonidos de efectos activados. Ajustar' : 'Sonidos de efectos en silencio. Ajustar');

@@ -268,3 +268,20 @@ html.v2 .v2-leo-tip img{animation:v5-marca .4s cubic-bezier(.34,1.56,.64,1) both
 .k-scope .v2-next.k-v5-mision p{color:var(--k-text-2);max-width:none}
 .k-scope .v2-next.k-v5-mision .v2-next__alt{color:var(--k-brand-text)}
 html:not([data-theme="dark"]) .k-scope .k-v5-semana,html:not([data-theme="dark"]) .k-scope .k-v5-viaje,html:not([data-theme="dark"]) .k-scope .k-v5-vitrina{box-shadow:0 16px 40px -28px rgba(27,32,48,.35)}
+
+/* ---------- Fase 3 · Inicio compacto en el teléfono: el día cabe en una fila (meta y racha); la semana vive en Progreso ---------- */
+@media (max-width:1023px){
+  .k-scope .k-v5-dia{flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:18px}
+  .k-scope .k-v5-dia__meta{flex:1;min-width:0;gap:12px}
+  .k-scope .k-v5-ring{width:46px;height:46px}
+  .k-scope .k-v5-dia__meta b{font-size:22px}
+  .k-scope .k-v5-dia__meta small{font-size:11px}
+  .k-scope .k-v5-dia__meta em{font-size:12px}
+  .k-scope .k-v5-dia__sem{padding:0;border:0;flex:none}
+  .k-scope .k-v5-dia__sem .k-week{display:none}
+  .k-scope .k-v5-dia__racha{padding:8px 10px;border-radius:14px;background:rgba(255,138,51,.10);font-size:13px;white-space:nowrap}
+  .k-scope .k-v5-racha-t{display:none}
+  .k-scope .k-v5-hi .v2-sub{margin-top:2px}
+  html.v2.v2-app .k-scope .k-v5-hi .v2-h1{font-size:clamp(30px,8.4vw,40px)!important}
+  .k-scope .v2-home.k-v5-home{gap:14px}
+}

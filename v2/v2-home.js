@@ -80,7 +80,7 @@
         profe('Lección ' + nx.n + ' de ' + nx.c.total) +
         segs(nx.c, nx.n) +
         (V2D.whyCourse ? whyLine(V2D.whyCourse(nx, acad)) : '') +
-        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi primera clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         (fresh ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
     } else if(nx && nx.state === 'done'){
       var sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });
@@ -102,7 +102,7 @@
     var day = '<section class="v5-dia" aria-labelledby="v5DiaT"><h2 class="v2-sr" id="v5DiaT">Tu día</h2>' +
       '<button type="button" class="v5-dia__meta" id="v2Goal" aria-label="Meta de hoy: ' + p.todayMin + ' de ' + p.goal + ' minutos. Cambiar meta">' + goalRing(p) +
         '<span><small>Meta de hoy</small><b>' + p.todayMin + '<span> / ' + p.goal + ' min</span></b><em>' + (metDone ? 'Cumplida' : p.todayMin ? 'Te faltan ' + (p.goal - p.todayMin) + ' min' : 'Toca para cambiarla') + '</em></span></button>' +
-      (p.any ? '<div class="v5-dia__sem">' + weekHTML(p) + (p.streak ? '<span class="v5-dia__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b>' + p.streak + '</b> ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</span>' : '') + '</div>' : '') +
+      (p.any ? '<div class="v5-dia__sem">' + weekHTML(p) + (p.streak ? '<span class="v5-dia__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b aria-label="' + p.streak + (p.streak === 1 ? ' día' : ' días') + ' de racha">' + p.streak + '</b><span class="v5-racha-t" aria-hidden="true"> ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</span></span>' : '') + '</div>' : '') +
       '</section>';
     var retoHoy = didToday('reto-diario'), errHoy = didToday('errores');
     var tasks = [task('practica-miembros.html#reto', I4.reto || A.STK.calendar, 'streak', 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
