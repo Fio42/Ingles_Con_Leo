@@ -2369,6 +2369,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;}
 .ap-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--green-tint);}
 .ap-callout p{margin:0;font-size:1rem;color:var(--ink);}
 .ap-callout a{font-weight:700;color:#0F6B40;text-decoration:underline;text-underline-offset:3px;}
+.ap-course{display:block;padding:18px 20px;}
+.ap-course .ap-course-t{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.25;margin:0 0 4px;}
+.ap-course ul{margin:8px 0 10px;padding-left:1.2em;}
+.ap-course li{margin:2px 0;}
+.ap-course .ap-course-note{font-size:.95rem;color:var(--ink-soft);margin:0 0 12px;}
+.ap-callout a.ap-course-btn{display:inline-flex;width:fit-content;text-decoration:none;color:#fff;}
+html:not([data-theme="light"]) .ap-callout a.ap-course-btn{color:#fff!important}
 
 .writing-pre-hint{margin:-6px 0 12px;padding:8px 12px;border-left:3px solid var(--brand,#2f6fed);background:rgba(47,111,237,.08);border-radius:8px;font-size:.92rem;line-height:1.4;color:var(--ink-soft,#444);}
 

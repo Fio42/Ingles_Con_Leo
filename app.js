@@ -3496,7 +3496,8 @@ const LEO_VOLVER_PARAMS = {
   'practica.html': ['skill', 'tema', 'level'],
   'plan-estudio.html': ['foco', 'tema', 'micro', 'habilidad', 'empezar'],
   'vocabulario.html': ['tema'],
-  'listening.html': ['tema']
+  'listening.html': ['tema'],
+  'academia.html': ['curso']   // vuelve al curso exacto (p. ej. TO BE desde su artículo) despues de crear la cuenta o entrar
 };
 // Paginas que solo abren a miembros: si el destino es una de ellas, quien NO es miembro no debe ser devuelto ahi (lo rebotaria otra vez a miembros.html).
 const LEO_VOLVER_SOLO_MIEMBROS = ['plan-estudio.html', 'vocabulario.html', 'listening.html'];
@@ -3513,7 +3514,7 @@ function leoSafeVolver(raw){
     if(allowed.indexOf(k) === -1 || Object.prototype.hasOwnProperty.call(keep, k)) return;
     if(k === 'skill' && LEO_VOLVER_SKILLS.indexOf(v) !== -1) keep.skill = v;
     else if(k === 'level' && LEO_VOLVER_LEVELS.indexOf(v) !== -1) keep.level = v;
-    else if((k === 'tema' || k === 'foco' || k === 'micro') && /^[a-z0-9-]{1,60}$/.test(v)) keep[k] = v;
+    else if((k === 'tema' || k === 'foco' || k === 'micro' || k === 'curso') && /^[a-z0-9-]{1,60}$/.test(v)) keep[k] = v;
     else if(k === 'habilidad' && v === 'writing') keep.habilidad = v;
     else if(k === 'empezar' && v === '1') keep.empezar = v;
   });

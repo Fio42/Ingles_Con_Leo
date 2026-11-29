@@ -44,6 +44,8 @@
   function readN(k){ try{ return parseInt(localStorage.getItem(k), 10) || 0; }catch(e){ return 0; } }
   function localDailyCount(){ var a = acctKey(); return Math.max(readN('leoLocalDailyCount:' + ymd()), a ? readN(a) : 0); }
   function setLocalDailyCount(n){ try{ var k = acctKey() || ('leoLocalDailyCount:' + ymd()); if(n > readN(k)) localStorage.setItem(k, String(n)); }catch(e){} }
+  /* Regreso tras iniciar sesión: el curso abierto en este momento, si lo hay. */
+  function volverCurso(){ var m = /^#\/curso\/([a-z0-9-]{1,60})/.exec(location.hash || ''); return m ? 'academia.html?curso=' + m[1] : 'academia.html'; }
   function hashParts(){
     var h = (location.hash || '#/').replace(/^#/, ''), q = '', i = h.indexOf('?');
     if(i >= 0){ q = h.slice(i + 1); h = h.slice(0, i); }
@@ -90,8 +92,22 @@
     d.setDate(d.getDate() - day);
     return d.getTime();
   }
+  /* Llegada desde un artículo (?desde=articulo-verbo-to-be): se guarda en la pestaña y viaja como parámetro "desde" en los eventos
+     que ya existen (demo, lecciones, evaluación), para medir qué artículos traen alumnos sin crear eventos nuevos ni datos personales. */
+  var DESDE = '';
+  try{
+    var dq = /[?&]desde=([a-z0-9-]{1,60})(?:&|$)/.exec(location.search);
+    if(dq){ DESDE = dq[1]; sessionStorage.setItem('leo_ac_desde', DESDE); } else { DESDE = sessionStorage.getItem('leo_ac_desde') || ''; }
+  }catch(e){}
+  /* academia.html?curso=to-be (enlace de un artículo o regreso después de crear la cuenta): abre ese curso si no hay otra ruta en la dirección. */
+  try{
+    var cq = /[?&]curso=([a-z0-9-]{1,60})(?:&|$)/.exec(location.search);
+    if(cq && (!location.hash || location.hash === '#' || location.hash === '#/')) history.replaceState(null, '', location.pathname + location.search + '#/curso/' + cq[1]);
+  }catch(e){}
   function track(name, params){
-    try{ if(typeof window.gtag === 'function') window.gtag('event', 'academia_' + name, params || {}); }catch(e){}
+    params = params || {};
+    if(DESDE && !params.desde) params.desde = DESDE;
+    try{ if(typeof window.gtag === 'function') window.gtag('event', 'academia_' + name, params); }catch(e){}
   }
   /* Eventos que no deben repetirse al volver a pintar la pantalla: uno por pestana y clave. */
   var SENT = {};
@@ -157,7 +173,7 @@
       box = document.createElement('div'); box.id = 'acSesionAviso'; box.className = 'ac-sesion-aviso'; box.setAttribute('role', 'status');
       var p = document.createElement('p'); p.className = 'ac-sesion-aviso__t';
       p.appendChild(document.createTextNode('Tu sesión se cerró. Tu avance sigue guardado en este dispositivo. '));
-      var a = document.createElement('a'); a.href = 'miembros.html?volver=academia.html'; a.textContent = 'Inicia sesión';
+      var a = document.createElement('a'); a.href = 'miembros.html?volver=' + encodeURIComponent(volverCurso()); a.textContent = 'Inicia sesión';
       p.appendChild(a); p.appendChild(document.createTextNode(' para sincronizarlo con tu cuenta.'));
       var x = document.createElement('button'); x.type = 'button'; x.className = 'ac-sesion-aviso__x'; x.setAttribute('aria-label', 'Cerrar aviso'); x.textContent = '×';
       x.addEventListener('click', function(){ box.hidden = true; box.dataset.cerrado = '1'; });
@@ -1844,7 +1860,7 @@
     } else if(mode === 'anon'){
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Prueba el curso gratis' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Crea tu cuenta gratis y haz una prueba corta de TO BE: una explicación y tres ejercicios.' }));
-      box.appendChild(el('a', { href: 'miembros.html?modo=registro&volver=academia.html', class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Crear mi cuenta gratis' }));
+      box.appendChild(el('a', { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Crear mi cuenta gratis' }));
     } else if(mode === 'free'){
       var d = ACC && ACC.demo ? ACC.demo : null, left = ACC && ACC.daily ? ACC.daily.remaining : null;
       if(d && d.available || (d && d.resumable)){
@@ -1864,7 +1880,7 @@
       /* Fase 5: la sesión venció o se cerró. Reintentar no sirve: lo útil es volver a entrar (el avance sigue en este dispositivo). */
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Tu sesión se cerró' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Entra de nuevo para seguir con tu academia. Tu avance sigue guardado en este dispositivo.' }));
-      box.appendChild(el('a', { href: 'miembros.html?volver=academia.html', class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Iniciar sesión' }));
+      box.appendChild(el('a', { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Iniciar sesión' }));
     } else if(mode === 'unknown'){
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'No pudimos conectar con tu cuenta' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Revisa tu conexión e inténtalo de nuevo. Tu avance está a salvo.' }));
