@@ -510,14 +510,14 @@ function sweepJs(row, nowSec, hours){
     const s = nuevo({ stripeSubs: { sub_a: subAnnual } });
     await s.send('checkout.session.completed', CHK_A, H(1));
     const w = s.net.emails().find(m => (m.to || [])[0] === 'ana@mail.com');
-    assert.ok(w, 'bienvenida al alumno'); assert.ok(/año/.test(w.subject) && /plan anual/.test(w.html) && /12 meses/.test(w.html));
+    assert.ok(w, 'bienvenida al alumno'); assert.ok(/año/.test(w.subject) && /plan anual/.test(w.html) && /doce meses/.test(w.html));
     assert.ok(!/—/.test(w.subject + w.html), 'sin rayas largas');
   });
   await test('Plan MENSUAL o desconocido (Stripe no responde): bienvenida de siempre', async()=>{
     for(const stripeSubs of [{ sub_a: subMonthly }, {}]){
       const s = nuevo({ stripeSubs }); await s.send('checkout.session.completed', CHK_A, H(1));
       const w = s.net.emails().find(m => (m.to || [])[0] === 'ana@mail.com');
-      assert.strictEqual(w.subject, 'Tu acceso a Inglés con Leo ya está listo 🎉'); assert.ok(!/plan anual/.test(w.html));
+      assert.strictEqual(w.subject, '¡Tu membresía de Inglés con Leo ya está activa!'); assert.ok(!/plan anual/.test(w.html));
     }
   });
   await test('Alta anual: UNA sola bienvenida (anual) y NINGUN correo a otra direccion, aunque Stripe repita el evento', async()=>{

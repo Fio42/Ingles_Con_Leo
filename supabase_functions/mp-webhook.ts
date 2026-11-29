@@ -329,8 +329,9 @@ async function mandarCorreoBienvenida(destinatario: string): Promise<boolean> {
           from: FROM_EMAIL,
           to: [destinatario],
           reply_to: REPLY_TO_EMAIL,
-          subject: 'Tu acceso a Inglés con Leo ya está listo 🎉',
+          subject: '¡Tu membresía de Inglés con Leo ya está activa!',
           html: HTML_BIENVENIDA,
+          text: TEXT_BIENVENIDA,
         }),
       })
       if (res.ok) return true
@@ -381,50 +382,55 @@ async function ensureMemberWelcome(userId: string, email: string): Promise<void>
 }
 
 const HTML_BIENVENIDA = `
-<div style="font-family: Arial, Helvetica, sans-serif; background-color:#faf6ef; padding:32px 16px;">
-  <div style="max-width:520px; margin:0 auto; background-color:#ffffff; border-radius:12px; padding:32px; border:1px solid #eee2cf;">
-    <h1 style="color:#253ECC; font-size:22px; margin-top:0;">¡Bienvenido a Inglés con Leo!</h1>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Tu membresía ya está activa y puedes empezar a practicar desde hoy.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Dentro encontrarás actividades de gramática, vocabulario, listening,
-      speaking y writing, organizadas para que avances a tu ritmo y sin
-      complicaciones.
-    </p>
-    <div style="background-color:#1d2f7a; background-image:linear-gradient(135deg,#0b1736 0%,#1d2f7a 55%,#3554F0 100%); border-radius:12px; padding:20px 18px; margin:18px 0; color:#ffffff;">
-      <span style="display:inline-block; background-color:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#ffffff; font-size:11px; font-weight:bold; letter-spacing:0.5px; text-transform:uppercase; border-radius:999px; padding:3px 10px;">✦ Leo AI · Incluido</span>
-      <p style="color:#ffffff; font-size:18px; font-weight:bold; line-height:1.3; margin:10px 0 6px;">Tu profesor de apoyo con IA ya está activo</p>
-      <p style="color:#dfe5ff; font-size:14px; line-height:1.5; margin:0 0 10px;">Después de contestar un ejercicio, busca los botones con la estrellita ✦:</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Explícame por qué</strong>: te explica tu error en español sencillo</td></tr>
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Revisar mi frase con Leo AI</strong>: en Writing, te dice qué corregir</td></tr>
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Analizar mi sesión con Leo AI</strong>: al terminar, te dice qué reforzar</td></tr>
-      </table>
-    </div>
-    <p style="text-align:center; margin:28px 0;">
-      <a href="https://inglesconleo.com/miembros.html"
-         style="background-color:#253ECC; color:#ffffff; text-decoration:none;
-                padding:12px 24px; border-radius:8px; font-size:15px; display:inline-block;">
-        Entrar a mi cuenta
-      </a>
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      No necesitas estudiar horas. Con unos minutos de práctica constante
-      puedes avanzar muchísimo, sobre todo si cada error lo conviertes en
-      algo que ya entiendes.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Si no sabes por dónde empezar, entra a tu plan de estudio: está armado
-      con tu nivel y tus puntos débiles.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Si en algún momento tienes una duda o necesitas ayuda, puedes responder
-      directamente a este correo.
-    </p>
-    <p style="color:#333; font-size:15px; margin-bottom:0;">
-      Gracias por formar parte de Inglés con Leo. ¡Bienvenida(o)!
-    </p>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>¡Tu membresía de Inglés con Leo ya está activa!</title>
+<style>
+@media (max-width:600px){ .icl-card{padding:26px 20px !important;} .icl-h1{font-size:22px !important;} }
+@media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
+</style></head>
+<body style="margin:0; padding:0; background-color:#F2F3F5;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Comienza a aprender con el Método Leo y descubre todo lo que incluye tu membresía.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+</tr></table></td></tr>
+<tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
+<h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">¡Te doy la bienvenida a la Academia Inglés con Leo!</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333; margin-bottom:6px;"><strong>Tu membresía incluye:</strong></p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;"><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Cursos paso a paso con evaluaciones e insignias.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Práctica ilimitada de ejercicios.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Plan de estudio personalizado.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Repaso de errores y seguimiento de tu progreso.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Clases interactivas y mucho más.</td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">También quiero presentarte a Riso, el asistente de la academia.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr><td class="icl-box" bgcolor="#EEF1FE" style="background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:16px 18px; font-family:Arial, Helvetica, sans-serif;"><p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso, el asistente de la academia</p><p class="icl-text" style="margin:0; font-size:15px; line-height:1.6; color:#1B2333;">Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.</p></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="https://inglesconleo.com/miembros.html" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Comenzar mi aprendizaje &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Gracias por confiar en mi método y formar parte de esta comunidad.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;"><strong>¡Seguimos aprendiendo!</strong></p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+</td></tr>
+<tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#8A909C;">Recibes este correo porque activaste tu membresía en Inglés con Leo.<br>inglesconleo.com</td></tr>
+</table></td></tr></table>
+</body></html>
 `.trim()
+
+// Version de texto plano de la bienvenida (la misma informacion que el HTML, para clientes sin HTML).
+const TEXT_BIENVENIDA = `¡Te doy la bienvenida a la Academia Inglés con Leo!
+
+He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.
+
+Tu membresía incluye:
+- Cursos paso a paso con evaluaciones e insignias.
+- Práctica ilimitada de ejercicios.
+- Plan de estudio personalizado.
+- Repaso de errores y seguimiento de tu progreso.
+- Clases interactivas y mucho más.
+
+También quiero presentarte a Riso, el asistente de la academia.
+
+Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.
+
+Comenzar mi aprendizaje: https://inglesconleo.com/miembros.html
+
+Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.
+
+Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.
+
+Gracias por confiar en mi método y formar parte de esta comunidad.
+
+¡Seguimos aprendiendo!
+
+Profe Leo
+Fundador de Inglés con Leo`

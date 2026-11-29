@@ -87,8 +87,8 @@ Deno.serve(async (req: Request) => {
     const seccion = typeof ctx.seccion === 'string' ? ctx.seccion : ''
     const detalle = typeof ctx.detalle === 'string' ? ctx.detalle : ''
     const subject = isBug
-      ? `LeoBot: reporte${categoria ? ' - ' + categoria : ''} (${seccion || report.page_name || report.page_url || 'página desconocida'})`
-      : `LeoBot: nuevo mensaje de soporte`
+      ? `Riso: reporte${categoria ? ' - ' + categoria : ''} (${seccion || report.page_name || report.page_url || 'página desconocida'})`
+      : `Riso: nuevo mensaje de soporte`
 
     // Captura de pantalla opcional (bucket privado). La ruta SIEMPRE se arma con el id de ESTE reporte (nunca con
     // texto que venga del navegador o del context) y solo se firma si el archivo existe. El link dura 14 dias.

@@ -787,8 +787,9 @@ async function sendMemberWelcomeViaResend(to: string): Promise<boolean> {
         from: FROM_EMAIL,
         to: [to],
         reply_to: REPLY_TO_EMAIL,
-        subject: 'Tu acceso a Inglés con Leo ya está listo 🎉',
+        subject: '¡Tu membresía de Inglés con Leo ya está activa!',
         html: HTML_MEMBER_WELCOME,
+        text: TEXT_MEMBER_WELCOME,
       }),
     })
     if (!res.ok) console.error('Error mandando bienvenida de miembro (barrido):', await res.text())
@@ -800,53 +801,58 @@ async function sendMemberWelcomeViaResend(to: string): Promise<boolean> {
 }
 
 const HTML_MEMBER_WELCOME = `
-<div style="font-family: Arial, Helvetica, sans-serif; background-color:#faf6ef; padding:32px 16px;">
-  <div style="max-width:520px; margin:0 auto; background-color:#ffffff; border-radius:12px; padding:32px; border:1px solid #eee2cf;">
-    <h1 style="color:#253ECC; font-size:22px; margin-top:0;">¡Bienvenido a Inglés con Leo!</h1>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Tu membresía ya está activa y puedes empezar a practicar desde hoy.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Dentro encontrarás actividades de gramática, vocabulario, listening,
-      speaking y writing, organizadas para que avances a tu ritmo y sin
-      complicaciones.
-    </p>
-    <div style="background-color:#1d2f7a; background-image:linear-gradient(135deg,#0b1736 0%,#1d2f7a 55%,#3554F0 100%); border-radius:12px; padding:20px 18px; margin:18px 0; color:#ffffff;">
-      <span style="display:inline-block; background-color:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#ffffff; font-size:11px; font-weight:bold; letter-spacing:0.5px; text-transform:uppercase; border-radius:999px; padding:3px 10px;">✦ Leo AI · Incluido</span>
-      <p style="color:#ffffff; font-size:18px; font-weight:bold; line-height:1.3; margin:10px 0 6px;">Tu profesor de apoyo con IA ya está activo</p>
-      <p style="color:#dfe5ff; font-size:14px; line-height:1.5; margin:0 0 10px;">Después de contestar un ejercicio, busca los botones con la estrellita ✦:</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Explícame por qué</strong>: te explica tu error en español sencillo</td></tr>
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Revisar mi frase con Leo AI</strong>: en Writing, te dice qué corregir</td></tr>
-        <tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;"><strong>Analizar mi sesión con Leo AI</strong>: al terminar, te dice qué reforzar</td></tr>
-      </table>
-    </div>
-    <p style="text-align:center; margin:28px 0;">
-      <a href="https://inglesconleo.com/miembros.html"
-         style="background-color:#253ECC; color:#ffffff; text-decoration:none;
-                padding:12px 24px; border-radius:8px; font-size:15px; display:inline-block;">
-        Entrar a mi cuenta
-      </a>
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      No necesitas estudiar horas. Con unos minutos de práctica constante
-      puedes avanzar muchísimo, sobre todo si cada error lo conviertes en
-      algo que ya entiendes.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Si no sabes por dónde empezar, entra a tu plan de estudio: está armado
-      con tu nivel y tus puntos débiles.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Si en algún momento tienes una duda o necesitas ayuda, puedes responder
-      directamente a este correo.
-    </p>
-    <p style="color:#333; font-size:15px; margin-bottom:0;">
-      Gracias por formar parte de Inglés con Leo. ¡Bienvenida(o)!
-    </p>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>¡Tu membresía de Inglés con Leo ya está activa!</title>
+<style>
+@media (max-width:600px){ .icl-card{padding:26px 20px !important;} .icl-h1{font-size:22px !important;} }
+@media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
+</style></head>
+<body style="margin:0; padding:0; background-color:#F2F3F5;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Comienza a aprender con el Método Leo y descubre todo lo que incluye tu membresía.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+</tr></table></td></tr>
+<tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
+<h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">¡Te doy la bienvenida a la Academia Inglés con Leo!</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333; margin-bottom:6px;"><strong>Tu membresía incluye:</strong></p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;"><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Cursos paso a paso con evaluaciones e insignias.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Práctica ilimitada de ejercicios.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Plan de estudio personalizado.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Repaso de errores y seguimiento de tu progreso.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Clases interactivas y mucho más.</td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">También quiero presentarte a Riso, el asistente de la academia.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr><td class="icl-box" bgcolor="#EEF1FE" style="background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:16px 18px; font-family:Arial, Helvetica, sans-serif;"><p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso, el asistente de la academia</p><p class="icl-text" style="margin:0; font-size:15px; line-height:1.6; color:#1B2333;">Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.</p></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="https://inglesconleo.com/miembros.html" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Comenzar mi aprendizaje &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Gracias por confiar en mi método y formar parte de esta comunidad.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;"><strong>¡Seguimos aprendiendo!</strong></p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+</td></tr>
+<tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#8A909C;">Recibes este correo porque activaste tu membresía en Inglés con Leo.<br>inglesconleo.com</td></tr>
+</table></td></tr></table>
+</body></html>
 `.trim()
+
+// Texto plano de la bienvenida (identico al de los webhooks de pago).
+const TEXT_MEMBER_WELCOME = `¡Te doy la bienvenida a la Academia Inglés con Leo!
+
+He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.
+
+Tu membresía incluye:
+- Cursos paso a paso con evaluaciones e insignias.
+- Práctica ilimitada de ejercicios.
+- Plan de estudio personalizado.
+- Repaso de errores y seguimiento de tu progreso.
+- Clases interactivas y mucho más.
+
+También quiero presentarte a Riso, el asistente de la academia.
+
+Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.
+
+Comenzar mi aprendizaje: https://inglesconleo.com/miembros.html
+
+Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.
+
+Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.
+
+Gracias por confiar en mi método y formar parte de esta comunidad.
+
+¡Seguimos aprendiendo!
+
+Profe Leo
+Fundador de Inglés con Leo`
 
 // ---------------- Decidir qué correo (si acaso) le toca a alguien ----------------
 
@@ -1478,6 +1484,8 @@ type EmailContent = {
   // 'link' = enlace discreto de texto en vez de botón (correos de seguimiento).
   ctaStyle?: 'button' | 'link'
   footerNote: string
+  // Frase de cierre antes de la firma de Profe Leo. Por defecto «¡Seguimos aprendiendo!»; '' la omite.
+  signoff?: string
 }
 
 // ---------------- Nombre de la persona (profiles.display_name) ----------------
@@ -1508,66 +1516,71 @@ function personalize(c: EmailContent, rawName: string | null | undefined): Email
 
 function emailShell(c: EmailContent, unsubUrl: string): string {
   const ctaHtml = c.ctaStyle === 'link'
-    ? `<p style="text-align:center; margin:22px 0 6px; font-size:14px;">
-      <a href="${c.ctaUrl}" style="color:#253ECC; text-decoration:underline;">${c.ctaText}</a>
+    ? `<p class="icl-text" style="text-align:center; margin:22px 0 8px; font-family:${FONT}; font-size:15px;">
+      <a href="${c.ctaUrl}" style="color:#3554F0; font-weight:bold; text-decoration:underline;">${c.ctaText}</a>
     </p>`
-    : `<p style="text-align:center; margin:28px 0 10px;">
-      <a href="${c.ctaUrl}"
-         style="background-color:#253ECC; color:#ffffff; text-decoration:none;
-                padding:14px 28px; border-radius:8px; font-size:15px; font-weight:bold; display:inline-block;">
-        ${c.ctaText} →
-      </a>
-    </p>`
-  return `
+    : `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:26px auto 8px;"><tr>
+      <td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;">
+        <a href="${c.ctaUrl}" style="display:inline-block; padding:15px 32px; font-family:${FONT}; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">${c.ctaText} &rarr;</a>
+      </td></tr></table>`
+  const signoff = c.signoff === undefined ? '¡Seguimos aprendiendo!' : c.signoff
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${c.subject}</title>
+<style>
+@media (max-width:600px){ .icl-card{padding:26px 20px !important;} .icl-h1{font-size:22px !important;} }
+@media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
+</style></head>
+<body style="margin:0; padding:0; background-color:#F2F3F5;">
 <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">${c.preheader}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<div style="font-family: Arial, Helvetica, sans-serif; background-color:#faf6ef; padding:32px 16px;">
-  <div style="max-width:520px; margin:0 auto; background-color:#ffffff; border-radius:12px; padding:32px; border:1px solid #eee2cf;">
-    <p style="color:#333; font-size:15px; margin:0 0 4px;">${c.greeting}</p>
-    <h1 style="color:#253ECC; font-size:22px; margin:0 0 14px;">${c.title}</h1>
-    ${c.bodyHtml}
-    ${ctaHtml}
-    <p style="color:#333; font-size:15px; line-height:1.6; margin:24px 0 0;">
-      Nos vemos en la práctica,<br><strong>Leo</strong>
-    </p>
-    <p style="color:#888; font-size:13px; line-height:1.6; margin:16px 0 0;">
-      ${c.footerNote}
-    </p>
-  </div>
-  <p style="max-width:520px; margin:14px auto 0; text-align:center; color:#999; font-size:12px; line-height:1.6;">
-    Recibes este correo porque tienes una cuenta en Inglés con Leo.<br>
-    <a href="${unsubUrl}" style="color:#999;">Ya no quiero recibir estos correos</a>
-  </p>
-</div>
-`.trim()
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:${FONT}; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" style="padding-left:12px; font-family:${FONT};"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+</tr></table></td></tr>
+<tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px; font-family:${FONT};">
+<p class="icl-text" style="margin:0 0 6px; font-size:15px; color:#1B2333;">${c.greeting}</p>
+<h1 class="icl-h1" style="margin:0 0 18px; font-family:${FONT}; font-size:24px; line-height:1.3; color:#0B0F19;">${c.title}</h1>
+${c.bodyHtml}
+${ctaHtml}
+${signoff ? `<p class="icl-text" style="margin:26px 0 0; font-size:15px; line-height:1.6; color:#1B2333;"><strong>${signoff}</strong></p>` : ''}
+<p class="icl-text" style="margin:14px 0 0; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+<p class="icl-muted" style="margin:18px 0 0; font-size:13px; line-height:1.6; color:#6B7280;">${c.footerNote}</p>
+</td></tr>
+<tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:${FONT}; font-size:12px; line-height:1.6; color:#8A909C;">
+Recibes este correo porque tienes una cuenta en Inglés con Leo.<br>
+<a href="${unsubUrl}" style="color:#8A909C;">Ya no quiero recibir estos correos</a>
+</td></tr>
+</table></td></tr></table>
+</body></html>`
 }
 
-// Estilos compartidos de los correos (para no repetirlos en cada uno).
-const P = 'color:#333; font-size:15px; line-height:1.6;'
+// Estilos compartidos de los correos (identidad 2026-11-29: negro como color de
+// marca y azul eléctrico #3554F0 para lo que se toca). Estilos en línea y tablas
+// para que se vean igual en Gmail, Outlook y el celular.
+const FONT = 'Arial, Helvetica, sans-serif'
+const P = 'margin:0 0 16px; color:#1B2333; font-size:15px; line-height:1.65;'
 // Cajita azul clara para el "mini tip" de inglés de cada correo: le da
 // a la persona algo útil por abrirlo, no solo un "vuelve a practicar".
-const BOX = 'background-color:#f1f4fe; border-left:4px solid #253ECC; border-radius:8px; padding:14px 16px; margin:18px 0; color:#333; font-size:15px; line-height:1.6;'
-const LINK = 'color:#253ECC; font-weight:bold;'
+const BOX = 'background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:14px 16px; margin:4px 0 20px; color:#1B2333; font-size:15px; line-height:1.6;'
+const LINK = 'color:#3554F0; font-weight:bold;'
 
-// Tarjeta oscura de Leo AI (2026-10-02): la misma idea que .ai-pitch del
-// sitio, con estilos en línea para que se vea igual en Gmail y Outlook
-// (Outlook ignora el degradado y usa el azul oscuro de fondo). Solo va en
-// correos donde Leo AI es EL argumento (venta de membresía o activar a un
-// miembro), nunca en todos: así no se vuelve ruido.
-// Ojo con lo que se promete: Leo AI explica ejercicios ya calificados,
-// revisa frases de Writing y analiza sesiones/errores/progreso. NO es un
-// chat libre. Del tope diario NO se habla en los correos (pedido de Leo):
-// ni "ilimitado" ni "tiene límite", simplemente no se menciona.
-function aiCard(title: string, intro: string, points: string[]): string {
-  const items = points.map((t) =>
-    `<tr><td style="color:#9fb1ff; font-size:14px; vertical-align:top; padding:3px 8px 3px 0;">✦</td><td style="color:#ffffff; font-size:14px; line-height:1.45; padding:3px 0;">${t}</td></tr>`
+// Lista de beneficios con palomitas azules (tabla: se ve igual en todos los clientes).
+function checkList(items: string[]): string {
+  const rows = items.map((t) =>
+    `<tr><td valign="top" style="padding:4px 10px 4px 0; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:4px 0; font-size:15px; line-height:1.5; color:#1B2333;">${t}</td></tr>`
   ).join('')
-  return `
-    <div style="background-color:#1d2f7a; background-image:linear-gradient(135deg,#0b1736 0%,#1d2f7a 55%,#3554F0 100%); border-radius:12px; padding:20px 18px; margin:18px 0; color:#ffffff;">
-      <span style="display:inline-block; background-color:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#ffffff; font-size:11px; font-weight:bold; letter-spacing:0.5px; text-transform:uppercase; border-radius:999px; padding:3px 10px;">✦ Leo AI</span>
-      <p style="color:#ffffff; font-size:18px; font-weight:bold; line-height:1.3; margin:10px 0 6px;">${title}</p>
-      <p style="color:#dfe5ff; font-size:14px; line-height:1.5; margin:0 0 10px;">${intro}</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0">${items}</table>
-    </div>`
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">${rows}</table>`
+}
+
+// Riso: el asistente de la academia (complementa el Método Leo, nunca es el
+// argumento principal). Solo se presenta con esta tarjeta en la bienvenida de
+// miembros y en membership_intro; en los demás correos se menciona con una frase
+// distinta en cada uno, para que ningún correo se sienta repetido.
+function risoNote(text: string): string {
+  return `<div class="icl-box" style="${BOX}"><span style="display:block; margin:0 0 4px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso, el asistente de la academia</span>${text}</div>`
 }
 
 const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
@@ -1576,54 +1589,54 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
   // Se deja un getter para cumplir con el tipo sin duplicar texto.
   get long_term() { return LONG_TERM_EMAILS[0] },
   welcome: {
-    subject: 'Ya estás dentro 🎉 (y un truco para empezar bien)',
-    preheader: 'Ya puedes practicar gratis. Así le sacas el máximo.',
-    greeting: '¡Hola! 👋',
+    subject: 'Tu cuenta está lista: empieza hoy con el Método Leo',
+    preheader: 'Practica gratis y descubre tu nivel de inglés en unos minutos.',
+    greeting: '¡Hola!',
     title: 'Tu cuenta gratis ya está activa',
     titleWithName: '{name}, tu cuenta gratis ya está activa',
     bodyHtml: `
-    <p style="${P}">
-      Desde hoy puedes practicar gratis gramática, vocabulario, listening,
-      writing y speaking, con ejercicios adaptados a tu nivel.
+    <p class="icl-text" style="${P}">
+      Gracias por unirte a Inglés con Leo. Desde hoy puedes practicar gramática,
+      vocabulario, listening, writing y speaking con ejercicios pensados para
+      hispanohablantes: cortos, claros y con la explicación en español.
     </p>
-    <div style="${BOX}">
-      <strong>Truco para empezar bien:</strong> si no sabes tu nivel exacto,
-      haz primero el <a href="${SITE}/test-de-nivel-de-ingles.html" style="${LINK}">test de nivel</a>
-      (unos 10 minutos). Así los ejercicios no se te hacen ni muy fáciles ni
-      imposibles.
+    <div class="icl-box" style="${BOX}">
+      <strong>Mi consejo para empezar bien:</strong> si no conoces tu nivel, haz primero el
+      <a href="${SITE}/test-de-nivel-de-ingles.html" style="${LINK}">test de nivel</a>.
+      Así los ejercicios no se te hacen ni muy fáciles ni imposibles.
     </div>
-    <p style="${P}">
-      Mi recomendación: pocos minutos, pero todos los días. Eso le gana a
-      estudiar dos horas una vez a la semana.
+    <p class="icl-text" style="${P}">
+      Tu cuenta gratis incluye 6 ejercicios al día y tu progreso queda guardado.
+      Lo que más funciona es practicar un poco con regularidad.
     </p>`,
-    ctaText: 'Empezar a practicar',
+    ctaText: 'Hacer mi primer ejercicio',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: 'Si tienes alguna duda, responde este correo. Leeré personalmente tu mensaje.',
   },
   abandoned_signup: {
-    subject: '¿Cómo dirías "tengo 25 años" en inglés?',
-    preheader: 'Casi todos lo dicen mal al principio. Aquí va la respuesta.',
+    subject: '¿«I have 25 years» o «I am 25 years old»?',
+    preheader: 'Muchas personas lo dicen mal al principio. Descubre la respuesta.',
     greeting: '¡Hola de nuevo!',
     title: 'Una pregunta rápida',
     titleWithName: '{name}, una pregunta rápida',
     bodyHtml: `
-    <p style="${P}">¿Cuál es la correcta?</p>
-    <div style="${BOX}">
+    <p class="icl-text" style="${P}">¿Cuál es la correcta?</p>
+    <div class="icl-box" style="${BOX}">
       A) I have 25 years.<br>
       B) I am 25 years old.
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Es la <strong>B</strong>. En inglés la edad se dice con <em>to be</em>
-      (soy/estoy), no con <em>have</em>. Si pensaste en la A, no te
-      preocupes: es de los errores más comunes entre hispanohablantes.
+      (ser o estar), no con <em>have</em>. Si pensaste en la A, es uno de los
+      errores más comunes entre hispanohablantes.
     </p>
-    <p style="${P}">
-      Así son los ejercicios de tu cuenta: cortos, con la explicación en
-      español en cuanto contestas. El primero te toma menos de un minuto.
+    <p class="icl-text" style="${P}">
+      Así son los ejercicios de tu cuenta: cortos, prácticos y con la explicación
+      en español en cuanto contestas. Tu cuenta ya está lista para tu primer ejercicio.
     </p>`,
     ctaText: 'Hacer mi primer ejercicio',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Algo no funcionó al entrar? Responde este correo y lo vemos.',
+    footerNote: '¿Tuviste algún problema al entrar? Responde este correo y te ayudo.',
   },
   // reactivation_3d no usa esta entrada directamente: su contenido
   // sale de REACTIVATION_VARIANTS.reactivation_3d según
@@ -1632,334 +1645,320 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
   // long_term arriba.
   get reactivation_3d() { return REACTIVATION_VARIANTS.reactivation_3d![0] },
   day1: {
-    subject: '¿"People is" o "people are"?',
-    preheader: 'Un error que se cuela hasta en nivel intermedio.',
-    greeting: '¡Hola! 👋',
+    subject: '¿«People is» o «people are»? La regla en 10 segundos',
+    preheader: 'Un error que aparece incluso en nivel intermedio.',
+    greeting: '¡Hola!',
     title: 'El tip de hoy',
     titleWithName: '{name}, este es el tip de hoy',
     bodyHtml: `
-    <p style="${P}">
-      Se dice <strong>people are</strong>. En español "la gente" es singular,
+    <p class="icl-text" style="${P}">
+      Se dice <strong>people are</strong>. En español «la gente» es singular,
       pero en inglés <em>people</em> es plural, igual que <em>police</em>.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       ✗ People is very friendly here.<br>
       ✓ People are very friendly here.
     </div>
-    <p style="${P}">
-      Ayer creaste tu cuenta. Hoy te propongo algo sencillo: 5 ejercicios,
-      unos 3 minutos. Tu progreso se guarda solo.
+    <p class="icl-text" style="${P}">
+      Ayer creaste tu cuenta. Hoy te propongo algo sencillo: una sesión corta de
+      ejercicios para empezar con buen ritmo. Tu progreso se guarda solo.
     </p>`,
-    ctaText: 'Hacer mis 5 ejercicios',
+    ctaText: 'Practicar ahora',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   day3: {
-    subject: '¿Hasta qué nivel llegas con 3 vidas? 🎮',
-    preheader: 'English Rush: preguntas rápidas que se ponen cada vez más difíciles.',
-    greeting: '¡Hola! 👋',
+    subject: '¿Hasta qué nivel llegas en English Rush? 🎮',
+    preheader: 'Preguntas rápidas, tres vidas y cada vez más difícil. ¿Aceptas el reto?',
+    greeting: '¡Hola!',
     title: 'Te reto a una partida de English Rush',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       English Rush es el juego gratis de Inglés con Leo: preguntas rápidas de
       vocabulario, gramática y listening, con tiempo. Tienes 3 vidas, y cada
       5 aciertos subes de nivel.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>Reto:</strong> llega al nivel 4 sin perder ni una vida.
-      Suena fácil, hasta que empieza a correr el tiempo. 😅
+      Parece fácil, hasta que empieza a correr el tiempo.
     </div>
-    <p style="${P}">
-      Es la forma más divertida de practicar cuando no tienes ganas de
-      "estudiar".
+    <p class="icl-text" style="${P}">
+      Es una forma divertida de practicar en los días en que no tienes ganas de estudiar.
     </p>`,
     ctaText: 'Jugar una partida',
     ctaUrl: `${SITE}/juego.html`,
-    footerNote: '¿Hasta qué nivel llegaste? Responde este correo y cuéntame.',
+    footerNote: '¿Hasta qué nivel llegaste? Responde este correo y cuéntamelo.',
   },
   day5: {
-    subject: '¿"Make" o "do"? Casi todos se equivocan',
-    preheader: 'Un truco de 10 segundos para no volver a confundirlos.',
-    greeting: '¡Hola! 👋',
-    title: 'El truco para "make" y "do"',
-    titleWithName: '{name}, el truco para "make" y "do"',
+    subject: '¿«Make» o «do»? El truco para elegir bien',
+    preheader: 'Una regla sencilla para dejar de dudar entre los dos.',
+    greeting: '¡Hola!',
+    title: 'El truco para «make» y «do»',
+    titleWithName: '{name}, el truco para «make» y «do»',
     bodyHtml: `
-    <p style="${P}">
-      En español todo es "hacer", pero en inglés se reparte así:
+    <p class="icl-text" style="${P}">
+      En español los dos se traducen como «hacer», pero en inglés se reparten así:
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>do</strong> = actividades y tareas: <em>do homework, do the dishes</em><br>
       <strong>make</strong> = crear o producir algo: <em>make a cake, make a decision</em>
     </div>
-    <p style="${P}">
-      Para fijarlo, nada como practicarlo. Cinco ejercicios, unos 3 minutos,
-      y tu progreso se guarda solo.
+    <p class="icl-text" style="${P}">
+      La mejor forma de fijarlo es practicarlo. Una sesión corta y tu progreso se guarda solo.
     </p>`,
-    ctaText: 'Practicar 3 minutos',
+    ctaText: 'Practicar make y do',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   membership_intro: {
-    subject: 'Una semana practicando 🙌 Ahora entiende por qué fallas',
-    preheader: 'Leo AI te explica cada error en español sencillo. Incluido en la membresía de $2 USD.',
-    greeting: '¡Hola! 👋',
-    title: 'Llevas una semana. Es momento de dejar de adivinar',
-    titleWithName: '{name}, llevas una semana. Es momento de dejar de adivinar',
+    subject: 'Del ejercicio suelto al Método Leo completo, por $2 USD al mes',
+    preheader: 'Cursos paso a paso, práctica sin límite y un plan de estudio hecho para ti.',
+    greeting: '¡Hola!',
+    title: 'Da el siguiente paso con tu inglés',
+    titleWithName: '{name}, da el siguiente paso con tu inglés',
     bodyHtml: `
-    <p style="${P}">
-      Practicar ya lo estás haciendo. Lo que más acelera el inglés es
-      entender <em>por qué</em> te equivocas, para no repetir el mismo error
-      la próxima vez. Para eso está Leo AI:
+    <p class="icl-text" style="${P}">
+      Hace unos días creaste tu cuenta en Inglés con Leo. La práctica gratis es un
+      buen comienzo, y hoy quiero mostrarte lo que te espera dentro de la academia.
     </p>
-    ${aiCard(
-      'Tu profesor de apoyo, dentro de cada ejercicio',
-      'Contestas, ves la respuesta y tocas un botón. En segundos tienes la explicación pensada para tu error.',
-      [
-        'Te explica cada error en español sencillo, con un ejemplo',
-        'Revisa tus frases de Writing y te dice qué corregir',
-        'Analiza tus sesiones y tus errores para decirte qué reforzar',
-      ],
-    )}
-    <p style="${P}">Y además, todo lo de la membresía:</p>
-    <ul style="${P} padding-left:20px; margin:0;">
-      <li>Práctica sin límite diario en las 5 habilidades</li>
-      <li>Plan de estudio armado con tus puntos débiles</li>
-      <li>Repaso automático de tus errores y tu progreso</li>
-      <li>Clases interactivas y preparación para TOEFL, IELTS y más</li>
-    </ul>
-    <div style="${BOX}">
-      <strong>$2 USD al mes</strong>, o <strong>$20 USD al año</strong>,
-      que son 2 meses gratis. Cancelas cuando quieras, sin llamadas ni letras chiquitas.
-    </div>`,
-    ctaText: 'Conocer Leo AI y la membresía',
+    <p class="icl-text" style="${P}">
+      La membresía te da acceso completo al <strong>Método Leo</strong>, la forma de
+      enseñar inglés que he desarrollado en más de 12 años de experiencia: sencilla,
+      práctica y pensada para que avances paso a paso.
+    </p>
+    ${checkList([
+      'Cursos paso a paso con evaluaciones e insignias',
+      'Práctica ilimitada de ejercicios en las 5 habilidades',
+      'Plan de estudio personalizado según tu nivel',
+      'Repaso de errores y seguimiento de tu progreso',
+      'Clases interactivas y mucho más',
+    ])}
+    ${risoNote('Riso complementa mi método con inteligencia artificial: cuando un ejercicio no te queda claro, te ayuda a entender qué pasó y a reforzarlo.')}
+    <p class="icl-text" style="${P}">
+      Todo por <strong>$2 USD al mes</strong>, o <strong>$20 USD al año</strong>
+      (equivale a 2 meses gratis). Puedes cancelar cuando quieras.
+    </p>`,
+    ctaText: 'Conocer la membresía',
     ctaUrl: `${SITE}/miembros.html`,
-    footerNote: 'Sin presión: tu cuenta gratis sigue funcionando igual si prefieres seguir así.',
+    footerNote: 'Tu cuenta gratis sigue disponible con 6 ejercicios al día, si prefieres continuar así.',
   },
   reactivation_day14: {
-    subject: 'Te guardé tu lugar',
-    preheader: '3 frases en inglés para volver sin sentir que empiezas de cero.',
-    greeting: '¡Hola! 👋',
-    title: 'Volver es más fácil de lo que parece',
+    subject: '3 frases para retomar tu inglés hoy',
+    preheader: 'Tu progreso sigue guardado. Retomar es más fácil de lo que parece.',
+    greeting: '¡Hola!',
+    title: 'Retomar es más fácil de lo que parece',
     bodyHtml: `
-    <p style="${P}">
-      Si el inglés se te fue quedando de lado estas semanas, pasa muchísimo.
-      Aquí van 3 frases que sirven justo para eso:
+    <p class="icl-text" style="${P}">
+      Si el inglés se quedó en pausa estas semanas, es algo muy normal. Aquí tienes
+      3 frases que sirven justo para este momento:
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>I'm back!</strong> ¡Ya regresé!<br>
       <strong>Where was I?</strong> ¿En qué me quedé?<br>
       <strong>Let's pick up where we left off.</strong> Sigamos donde nos quedamos.
     </div>
-    <p style="${P}">
-      Tu cuenta y tu progreso siguen ahí. Cinco minutos hoy y ya estás de vuelta.
+    <p class="icl-text" style="${P}">
+      Tu cuenta y tu progreso siguen guardados. Una sesión corta hoy es suficiente para retomar.
     </p>`,
     ctaText: 'Seguir donde me quedé',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: 'Si algo te hizo dejar de practicar, respóndeme y cuéntame. Me ayuda a mejorar la página.',
+    footerNote: 'Si algo te hizo dejar de practicar, cuéntamelo respondiendo este correo. Tu opinión me ayuda a mejorar Inglés con Leo.',
   },
   final_onboarding: {
-    subject: 'Unas semanas después: ¿cuánto has avanzado?',
-    preheader: 'Una forma rápida de medirlo, y un hábito de unos minutos al día.',
-    greeting: '¡Hola! 👋',
-    title: 'Mide cuánto has avanzado',
-    titleWithName: '{name}, mide cuánto has avanzado',
+    subject: '¿Cuánto ha avanzado tu inglés? Compruébalo',
+    preheader: 'Una forma rápida de ver dónde estás y qué practicar después.',
+    greeting: '¡Hola!',
+    title: 'Mira dónde está tu inglés hoy',
+    titleWithName: '{name}, mira dónde está tu inglés hoy',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Ya pasaron unas semanas desde que creaste tu cuenta. Dos ideas para lo que sigue:
     </p>
-    <div style="${BOX}">
-      <strong>1. Vuelve a hacer el test de nivel.</strong> Compara tu resultado
-      con el de antes. Ver el avance en números motiva muchísimo.<br><br>
-      <strong>2. Practica un poco cada día.</strong> Con tus ejercicios gratis de
-      hoy bastan unos minutos. Está en la página de práctica.
+    <div class="icl-box" style="${BOX}">
+      <strong>1. Haz el test de nivel.</strong> Te da una referencia de dónde estás
+      hoy y qué te conviene practicar.<br><br>
+      <strong>2. Practica un poco con regularidad.</strong> Tus ejercicios gratis de
+      cada día te esperan en la página de práctica.
     </div>
-    <p style="${P}">
-      Y si quieres ir más rápido: con la membresía, Leo AI revisa tus
-      errores de estas semanas y te dice qué reforzar primero, para que
-      cada minuto de práctica vaya justo a lo que te falta. $2 USD al mes.
+    <p class="icl-text" style="${P}">
+      Y si quieres avanzar con una guía completa, la membresía te da los cursos paso a
+      paso del Método Leo, práctica sin límite y un plan de estudio que se ajusta a tus
+      errores. Cuando necesitas una explicación adicional, Riso te acompaña. $2 USD al mes.
     </p>
-    <p style="${P}">
-      <a href="${SITE}/test-de-nivel-de-ingles.html" style="${LINK}">Hacer el test de nivel</a>
+    <p class="icl-text" style="${P}">
+      <a href="${SITE}/miembros.html" style="${LINK}">Ver lo que incluye la membresía</a>
     </p>`,
-    ctaText: 'Practicar hoy',
-    ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    ctaText: 'Hacer el test de nivel',
+    ctaUrl: `${SITE}/test-de-nivel-de-ingles.html`,
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   limit_reached: {
-    subject: 'Llegaste al límite 💪 (y eso dice mucho de ti)',
-    preheader: 'Completaste tus 6 ejercicios gratis. Así puedes seguir.',
-    greeting: '¡Hola! 👋',
-    title: 'Completaste tus 6 ejercicios del día',
-    titleWithName: '¡Bien hecho, {name}! Completaste tus 6 ejercicios del día',
+    subject: 'Completaste tus 6 ejercicios de hoy. ¿Seguimos?',
+    preheader: 'Puedes continuar mañana gratis o seguir hoy mismo sin límite diario.',
+    greeting: '¡Hola!',
+    title: '¡Excelente trabajo! Completaste tus 6 ejercicios del día',
+    titleWithName: '¡Excelente trabajo, {name}! Completaste tus 6 ejercicios del día',
     bodyHtml: `
-    <p style="${P}">
-      La mayoría de la gente deja el inglés porque no practica. Tú hiciste
-      justo lo contrario: llegaste al tope de tu cuenta gratis.
+    <p class="icl-text" style="${P}">
+      Llegar al tope de tu cuenta gratis muestra constancia, y eso es justo lo que
+      hace avanzar en inglés. Ahora tienes dos caminos:
     </p>
-    <p style="${P}">Tienes dos opciones:</p>
-    <div style="${BOX}">
-      <strong>Esperar a mañana:</strong> tus 6 ejercicios se reinician solos.<br><br>
-      <strong>Seguir sin límite:</strong> con la membresía practicas todo lo
-      que quieras, por $2 USD al mes (o $20 USD al año). Cancelas cuando quieras.
+    <div class="icl-box" style="${BOX}">
+      <strong>Continuar mañana:</strong> tus 6 ejercicios gratis se renuevan cada día.<br><br>
+      <strong>Seguir hoy sin límite diario:</strong> con la membresía practicas todo lo
+      que quieras, por $2 USD al mes (o $20 USD al año).
     </div>
-    ${aiCard(
-      'Más práctica, y que cada error te enseñe algo',
-      'Si ya practicas tanto, lo que más te va a servir es entender tus errores. Con la membresía, Leo AI:',
-      [
-        'Te explica en segundos por qué fallaste cada ejercicio',
-        'Revisa tus frases de Writing y te dice cómo mejorarlas',
-        'Analiza tu sesión y te dice qué te conviene practicar después',
-      ],
-    )}`,
-    ctaText: 'Ver opciones para seguir hoy',
+    <p class="icl-text" style="${P}">
+      Además, la membresía te abre los cursos paso a paso del Método Leo y tu plan de
+      estudio. Si un ejercicio te deja con dudas, Riso te ayuda a entender el porqué.
+    </p>`,
+    ctaText: 'Seguir practicando hoy',
     ctaUrl: `${SITE}/miembros.html`,
-    footerNote: 'Si prefieres esperar a mañana, perfecto: aquí te esperan tus ejercicios.',
+    footerNote: 'Si prefieres continuar mañana, perfecto: tus ejercicios gratis te esperan.',
   },
   limit_reset: {
-    subject: 'Tus 6 ejercicios gratis ya están listos 🙌',
-    preheader: 'Hoy puedes volver a practicar sin pagar nada.',
-    greeting: '¡Hola! 👋',
+    subject: 'Tus 6 ejercicios gratis de hoy ya están disponibles',
+    preheader: 'Elige una habilidad y sigue avanzando.',
+    greeting: '¡Hola!',
     title: 'Hoy tienes 6 ejercicios gratis de nuevo',
     titleWithName: '{name}, hoy tienes 6 ejercicios gratis de nuevo',
     bodyHtml: `
-    <p style="${P}">
-      Ayer completaste tus 6 ejercicios gratis. Hoy ya se renovaron, así que
-      puedes seguir practicando desde donde quieras.
+    <p class="icl-text" style="${P}">
+      Ayer completaste tus 6 ejercicios gratis. Hoy ya se renovaron, así que puedes
+      seguir practicando desde donde quieras.
     </p>
-    <div style="${BOX}">
-      Con unos minutos basta. Elige gramática, vocabulario, listening, writing
-      o speaking y haz un ejercicio para mantener el ritmo.
+    <div class="icl-box" style="${BOX}">
+      Elige gramática, vocabulario, listening, writing o speaking y haz una sesión
+      corta para mantener el ritmo.
     </div>
-    <p style="${P}">
-      Tu cuenta gratis sigue funcionando igual; no necesitas activar nada para
-      usar los ejercicios de hoy.
+    <p class="icl-text" style="${P}">
+      No necesitas activar nada: tus ejercicios de hoy ya están en tu cuenta.
     </p>`,
-    ctaText: 'Practicar mis 6 ejercicios de hoy',
+    ctaText: 'Practicar mis ejercicios de hoy',
     ctaUrl: `${SITE}/practica.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   checkout_abandoned: {
-    subject: '¿Quieres terminar de activar tu membresía?',
-    preheader: 'Puedes retomarlo cuando te venga bien.',
-    greeting: '¡Hola! 👋',
-    title: 'Tu activación quedó a medias',
+    subject: 'Estás a un paso de empezar con el Método Leo',
+    preheader: 'Tu membresía quedó pendiente. Puedes completarla en un minuto.',
+    greeting: '¡Hola!',
+    title: 'Tu membresía quedó a un paso',
+    titleWithName: '{name}, tu membresía quedó a un paso',
     bodyHtml: `
-    <p style="${P}">
-      Vi que empezaste a activar tu membresía. Si quieres retomarlo, puedes
-      volver a la misma pantalla cuando te venga bien.
+    <p class="icl-text" style="${P}">
+      La activación de tu membresía quedó pendiente. Cuando la completes, tendrás acceso a:
     </p>
-    <div style="${BOX}">
-      Si tuviste algún problema o algo no quedó claro, puedes responder este
-      correo. Me gustaría escucharte.
+    ${checkList([
+      'Los cursos paso a paso del Método Leo, con evaluaciones e insignias',
+      'Práctica ilimitada de ejercicios',
+      'Tu plan de estudio y el repaso de tus errores',
+    ])}
+    <p class="icl-text" style="${P}">
+      Todo por $2 USD al mes, o $20 USD al año. Puedes retomarlo desde la misma pantalla.
+    </p>
+    <div class="icl-box" style="${BOX}">
+      Si tuviste alguna duda o un problema técnico con el pago, responde este correo
+      y te ayudo personalmente.
     </div>`,
-    ctaText: 'Continuar activación',
+    ctaText: 'Completar mi membresía',
     ctaUrl: `${SITE}/miembros.html`,
-    footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue funcionando igual.',
+    footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue disponible.',
   },
   checkout_followup: {
-    subject: 'Una pregunta sobre tu membresía',
-    preheader: 'Si algo no quedó claro, respóndeme este correo.',
-    greeting: '¡Hola! 👋',
-    title: 'Me gustaría entender qué pasó',
+    subject: 'Tu lugar en la Academia Inglés con Leo sigue disponible',
+    preheader: '¿Hubo algo que te detuvo? Puedo ayudarte.',
+    greeting: '¡Hola!',
+    title: '¿Hubo algo que te detuvo?',
     bodyHtml: `
-    <p style="${P}">
-      Vi que empezaste a activar tu membresía pero no la terminaste. Si algo
-      no quedó claro o tuviste algún problema, me gustaría escucharte. Puedes
-      responder directamente a este correo.
+    <p class="icl-text" style="${P}">
+      Tu membresía de Inglés con Leo sigue pendiente. Si hubo algo que te detuvo, me
+      gustaría saberlo para ayudarte:
+    </p>
+    <div class="icl-box" style="${BOX}">
+      <strong>¿Una duda sobre la membresía?</strong> Responde este correo y te contesto personalmente.<br><br>
+      <strong>¿Problemas con el pago?</strong> Puedes pagar con tarjeta, PayPal o Mercado Pago.
+    </div>
+    <p class="icl-text" style="${P}">
+      Cuando quieras, puedes completar la activación desde el mismo lugar.
     </p>`,
-    ctaText: 'Volver a la membresía',
+    ctaText: 'Completar mi membresía',
     ctaUrl: `${SITE}/miembros.html`,
-    ctaStyle: 'link',
-    footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue funcionando igual.',
+    footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue disponible.',
   },
   active_free_pitch: {
-    subject: 'Se nota que le estás echando ganas 🔥',
-    preheader: 'Ya que practicas seguido, esto te puede servir.',
-    greeting: '¡Hola! 👋',
-    title: 'Se nota que le estás echando ganas',
-    titleWithName: '{name}, se nota que le estás echando ganas',
+    subject: 'Tu constancia merece el Método Leo completo',
+    preheader: 'Practicas seguido. La membresía te quita el límite diario.',
+    greeting: '¡Hola!',
+    title: 'Se nota tu constancia',
+    titleWithName: '{name}, se nota tu constancia',
     bodyHtml: `
-    <p style="${P}">
-      Llevas varios días practicando con tu cuenta gratis. Ya que la usas
-      seguido, la membresía te quita el límite diario y te suma tu plan de
-      estudio, el repaso automático de tus errores y las clases interactivas.
+    <p class="icl-text" style="${P}">
+      Llevas varios días practicando con tu cuenta gratis. Ya que la usas seguido, la
+      membresía te quita el límite diario y te suma los cursos paso a paso del Método
+      Leo, tu plan de estudio, el repaso de tus errores y las clases interactivas.
     </p>
-    ${aiCard(
-      'Lo que más vas a notar: Leo AI',
-      'Con tanta práctica, cada error es una oportunidad. Leo AI la aprovecha por ti:',
-      [
-        'Te explica por qué fallaste, en español sencillo',
-        'Revisa tus frases de Writing',
-        'Analiza tu progreso y te dice qué reforzar',
-      ],
-    )}
-    <div style="${BOX}">
-      <strong>$2 USD al mes</strong> o <strong>$20 USD al año</strong>. Cancelas cuando quieras.
+    <p class="icl-text" style="${P}">
+      También tendrás a Riso a tu lado, para aclarar lo que un ejercicio te deje en duda.
+    </p>
+    <div class="icl-box" style="${BOX}">
+      <strong>$2 USD al mes</strong> o <strong>$20 USD al año</strong>. Puedes cancelar cuando quieras.
     </div>`,
-    ctaText: 'Ver la membresía',
+    ctaText: 'Conocer la membresía',
     ctaUrl: `${SITE}/miembros.html`,
-    footerNote: 'Sin presión: tu cuenta gratis sigue funcionando igual si prefieres seguir así.',
+    footerNote: 'Tu cuenta gratis sigue disponible si prefieres continuar así.',
   },
   member_activation: {
-    subject: 'Ya tienes todo listo: empieza tu primer curso 👋',
-    preheader: 'Lecciones cortas, ejercicios, evaluación e insignia.',
-    greeting: '¡Hola! 👋',
+    subject: 'Tu primer paso con el Método Leo',
+    preheader: 'Empieza por un curso corto: lecciones, ejercicios, evaluación e insignia.',
+    greeting: '¡Hola!',
     title: 'Tu membresía ya está activa',
     titleWithName: '{name}, tu membresía ya está activa',
     bodyHtml: `
-    <p style="${P}">
-      Ya tienes acceso completo: los cursos de la academia, práctica sin
-      límite diario, clases interactivas, repaso de tus errores y Leo AI.
+    <p class="icl-text" style="${P}">
+      Todo está listo para que empieces. La Academia te permite aprender paso a paso,
+      con el Método Leo.
     </p>
-    <div style="${BOX}">
-      La forma más sencilla de empezar es la <strong>academia</strong>. Son
-      cursos cortos que van de menos a más, con ejercicios guiados, una
-      evaluación al final y una insignia cuando la apruebas. Tu avance se
-      guarda.
+    <div class="icl-box" style="${BOX}">
+      Cada curso incluye <strong>lecciones cortas, ejercicios, una evaluación y una
+      insignia</strong> cuando la apruebas. Tu progreso se guarda, así que puedes
+      avanzar a tu ritmo.
     </div>
-    ${aiCard(
-      'Cuando falles, no sigas de largo',
-      'Después de contestar, busca los botones de Leo AI (los que tienen la estrellita ✦):',
-      [
-        '<strong>Explícame por qué</strong>: te explica tu error en ese mismo ejercicio',
-        '<strong>Analizar mi sesión con Leo AI</strong>: al terminar, te dice qué reforzar',
-      ],
-    )}
-    <p style="${P}">
-      ¿Prefieres practicar libremente?
-      <a href="${SITE}/plan-estudio.html" style="color:#253ECC;">Tu plan de estudio</a>
-      te dice qué reforzar según tu nivel y tus errores. Con 5-10 minutos
-      hoy ya arrancas.
+    <p class="icl-text" style="${P}">
+      Si en algún ejercicio necesitas una explicación adicional, Riso complementa mi
+      método y te ayuda a entender qué pasó.
+    </p>
+    <p class="icl-text" style="${P}">
+      ¿Prefieres otra forma de empezar?
+      <a href="${SITE}/plan-estudio.html" style="${LINK}">Tu plan de estudio</a>
+      te sugiere qué practicar según tu nivel.
     </p>`,
     ctaText: 'Empezar mi primer curso',
     ctaUrl: `${SITE}/academia.html`,
-    footerNote: '¿Dudas sobre cómo usar tu membresía? Responde este correo, lo leo yo.',
+    footerNote: 'Si tienes alguna duda sobre tu membresía, responde este correo. Leeré personalmente tu mensaje.',
   },
   // Anuncio unico para miembros que no recibieron el correo de activacion.
   academia_announce: {
-    subject: 'Tu membresía incluye la academia: cursos paso a paso',
+    subject: 'Tu membresía incluye la Academia: cursos paso a paso',
     preheader: 'Lecciones cortas, ejercicios, evaluación e insignia, sin costo extra.',
-    greeting: '¡Hola! 👋',
-    title: 'Tu membresía incluye la academia',
-    titleWithName: '{name}, tu membresía incluye la academia',
+    greeting: '¡Hola!',
+    title: 'Tu membresía incluye la Academia',
+    titleWithName: '{name}, tu membresía incluye la Academia',
     bodyHtml: `
-    <p style="${P}">
-      La Academia de Inglés con Leo ya forma parte de tu membresía, sin
-      costo extra. Son cursos cortos que van de menos a más, con lecciones
-      de pocos minutos y ejercicios guiados.
+    <p class="icl-text" style="${P}">
+      La Academia de Inglés con Leo ya forma parte de tu membresía, sin costo extra.
+      Son cursos cortos del Método Leo que van de menos a más, con lecciones de pocos
+      minutos y ejercicios guiados.
     </p>
-    <div style="${BOX}">
-      Al terminar cada curso haces una evaluación y, si la apruebas, ganas
-      una <strong>insignia</strong>. Tu avance se guarda y puedes retomar
-      justo donde lo dejaste.
+    <div class="icl-box" style="${BOX}">
+      Al terminar cada curso haces una evaluación y, si la apruebas, ganas una
+      <strong>insignia</strong>. Tu avance se guarda y puedes retomar justo donde lo dejaste.
     </div>
-    <p style="${P}">
-      Con 5-10 minutos hoy ya puedes empezar. Seguiremos agregando más
-      cursos.
+    <p class="icl-text" style="${P}">
+      Puedes empezar hoy mismo. Seguiremos agregando más cursos.
     </p>`,
-    ctaText: 'Ir a mi academia',
+    ctaText: 'Ir a mi Academia',
     ctaUrl: `${SITE}/academia.html`,
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: 'Si tienes alguna duda, responde este correo. Leeré personalmente tu mensaje.',
   },
 }
 
@@ -1967,27 +1966,27 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
 // práctica (no le habla como si no hubiera empezado nada). El "tip
 // del día" se mantiene (es el gancho del correo), cambia el cierre.
 const DAY1_PRACTICED_CONTENT: EmailContent = {
-  subject: '¿"People is" o "people are"?',
-  preheader: 'Un error que se cuela hasta en nivel intermedio.',
-  greeting: '¡Hola! 👋',
+  subject: '¿«People is» o «people are»? La regla en 10 segundos',
+  preheader: 'Un error que aparece incluso en nivel intermedio.',
+  greeting: '¡Hola!',
   title: 'El tip de hoy',
   titleWithName: '{name}, este es el tip de hoy',
   bodyHtml: `
-    <p style="${P}">
-      Se dice <strong>people are</strong>. En español "la gente" es singular,
+    <p class="icl-text" style="${P}">
+      Se dice <strong>people are</strong>. En español «la gente» es singular,
       pero en inglés <em>people</em> es plural, igual que <em>police</em>.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       ✗ People is very friendly here.<br>
       ✓ People are very friendly here.
     </div>
-    <p style="${P}">
-      Ya hiciste tu primer ejercicio, va muy bien. Hoy te propongo seguir
-      con algo cortito: unos minutos bastan para no perder el impulso.
+    <p class="icl-text" style="${P}">
+      Ya hiciste tu primer ejercicio: buen comienzo. Hoy te propongo seguir con una
+      sesión corta para mantener el impulso.
     </p>`,
   ctaText: 'Seguir practicando',
   ctaUrl: `${SITE}/practica.html`,
-  footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+  footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
 }
 
 // ---------------- Variantes de los correos de reactivación ----------------
@@ -2004,80 +2003,78 @@ const REACTIVATION_VARIANTS: Partial<Record<EmailKey, EmailContent[]>> = {
     // v0: "falsos amigos" (el original, se mantiene igual para no
     // romper continuidad de quien ya lo recibió antes de este cambio).
     {
-      subject: '3 palabras que no significan lo que parece 👀',
-      preheader: 'Una de ellas te puede meter en un lío. Y tu práctica sigue guardada.',
-      greeting: '¡Hola! 👋',
-      title: 'Cuidado con estos "falsos amigos"',
+      subject: '3 palabras en inglés que no significan lo que parece 👀',
+      preheader: 'Una de ellas te puede meter en un lío. Tu progreso sigue guardado.',
+      greeting: '¡Hola!',
+      title: 'Cuidado con estos «falsos amigos»',
       bodyHtml: `
-      <div style="${BOX}">
+      <div class="icl-box" style="${BOX}">
         <strong>Embarrassed</strong> = avergonzado (no embarazada: esa es <em>pregnant</em>)<br>
         <strong>Actually</strong> = en realidad (no actualmente: ese es <em>currently</em>)<br>
         <strong>Library</strong> = biblioteca (no librería: esa es <em>bookstore</em>)
       </div>
-      <p style="${P}">
-        Llevas unos días sin practicar, y tu progreso sigue exactamente donde
-        lo dejaste. Una sesión corta hoy basta para no perder el ritmo.
+      <p class="icl-text" style="${P}">
+        Llevas unos días sin practicar y tu progreso sigue guardado. Una sesión corta
+        hoy basta para mantener el ritmo.
       </p>`,
       ctaText: 'Retomar mi práctica',
       ctaUrl: `${SITE}/practica.html`,
-      footerNote: '¿Te gustan estos tips? Responde este correo y cuéntame qué te cuesta más del inglés.',
+      footerNote: '¿Te sirven estos tips? Responde este correo y cuéntame qué te cuesta más del inglés.',
     },
-    // v1: sesión de 5 minutos (bajar la barrera de entrada).
+    // v1: sesión corta (bajar la barrera de entrada).
     {
-      subject: '¿Tienes 5 minutos? Con eso alcanza',
-      preheader: 'Una sesión cortita, solo para no perder el hilo.',
-      greeting: '¡Hola! 👋',
-      title: 'No hace falta mucho tiempo',
+      subject: 'Una sesión corta hoy y tu inglés sigue avanzando',
+      preheader: 'No necesitas una hora. Elige una habilidad y empieza.',
+      greeting: '¡Hola!',
+      title: 'No necesitas mucho tiempo',
       bodyHtml: `
-      <p style="${P}">
-        No se trata de sentarte una hora. Una sesión de 5 minutos ya cuenta,
-        y suele ser justo lo que hace falta para volver a agarrar el ritmo.
+      <p class="icl-text" style="${P}">
+        No se trata de sentarte una hora. Una sesión corta ya cuenta, y suele ser
+        justo lo que hace falta para recuperar el ritmo.
       </p>
-      <div style="${BOX}">
-        Elige la habilidad que más se te antoje hoy: gramática, vocabulario,
-        listening, writing o speaking. Lo demás puede esperar.
+      <div class="icl-box" style="${BOX}">
+        Elige la habilidad que prefieras hoy: gramática, vocabulario, listening,
+        writing o speaking.
       </div>`,
-      ctaText: 'Hacer una sesión de 5 minutos',
+      ctaText: 'Hacer una sesión corta',
       ctaUrl: `${SITE}/practica.html`,
-      footerNote: 'Si un día quieres más tiempo, ahí también está. Tú decides cuánto.',
+      footerNote: 'Tú decides cuánto practicar. Lo importante es dar el siguiente paso.',
     },
     // v2: hábito/racha (constancia, no intensidad).
     {
-      subject: 'El hábito se construye así',
-      preheader: 'No se trata de hacer mucho, se trata de no cortar la seguidilla.',
-      greeting: '¡Hola! 👋',
-      title: 'Un poquito hoy también cuenta',
+      subject: 'Así se construye el hábito del inglés',
+      preheader: 'No se trata de hacer mucho, sino de practicar con regularidad.',
+      greeting: '¡Hola!',
+      title: 'Un poco hoy también cuenta',
       bodyHtml: `
-      <p style="${P}">
-        Aprender un idioma se parece más a regar una planta todos los días
-        que a estudiar para un examen. Un ejercicio corto hoy pesa más de lo
-        que parece.
+      <p class="icl-text" style="${P}">
+        Aprender un idioma se parece más a regar una planta con regularidad que a
+        estudiar para un examen. Un ejercicio corto hoy suma más de lo que parece.
       </p>
-      <div style="${BOX}">
-        No hace falta retomar donde ibas a full. Basta con un ejercicio para
-        que el hábito siga en pie.
+      <div class="icl-box" style="${BOX}">
+        No hace falta retomar con todo. Con un ejercicio, el hábito sigue en pie.
       </div>`,
       ctaText: 'Practicar hoy',
       ctaUrl: `${SITE}/practica.html`,
-      footerNote: '¿Qué horario del día te queda mejor para practicar? Respóndeme, me sirve para mejorar los recordatorios.',
+      footerNote: '¿Qué horario te queda mejor para practicar? Respóndeme: me ayuda a mejorar los recordatorios.',
     },
     // v3: continuar donde quedó, sin culpa.
     {
-      subject: 'Justo donde lo dejaste',
-      preheader: 'Tu progreso no se borra por unos días de pausa.',
-      greeting: '¡Hola! 👋',
+      subject: 'Tu progreso te espera justo donde lo dejaste',
+      preheader: 'Unos días de pausa no borran nada.',
+      greeting: '¡Hola!',
       title: 'Nada se perdió',
       bodyHtml: `
-      <p style="${P}">
-        Unos días sin practicar no borran nada: tu progreso sigue guardado
-        tal cual lo dejaste, y puedes retomar exactamente ahí.
+      <p class="icl-text" style="${P}">
+        Unos días sin practicar no borran nada: tu progreso sigue guardado y puedes
+        continuar desde donde ibas.
       </p>
-      <div style="${BOX}">
-        Sin presión ni "empezar de cero". Solo entra y sigue donde ibas.
+      <div class="icl-box" style="${BOX}">
+        Sin presión y sin empezar de cero. Solo entra y sigue avanzando.
       </div>`,
       ctaText: 'Seguir donde me quedé',
       ctaUrl: `${SITE}/practica.html`,
-      footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+      footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
     },
   ],
 
@@ -2107,23 +2104,23 @@ const LONG_TERM_EMAILS: EmailContent[] = [
   {
     subject: '¿Cómo dices «ya voy en camino» en inglés?',
     preheader: 'Una frase que puedes usar hoy mismo.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: 'Ya voy en camino',
     bodyHtml: `
-    <p style="${P}">
-      Te escriben «¿Ya vienes?» y tú ya saliste de casa. ¿Qué responderías?
+    <p class="icl-text" style="${P}">
+      Te escriben «¿Ya vienes?» y ya saliste de casa. ¿Qué responderías?
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>A.</strong> I’m on my way.<br>
       <strong>B.</strong> Sounds good.
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       La respuesta es <strong>A</strong>. <em>I’m on my way</em> significa
       «Voy en camino». <em>Sounds good</em> significa «Me parece bien» y lo
       puedes usar cuando alguien te propone un plan.
     </p>
-    <p style="${P}">
-      Si hoy tienes un minuto, prueba otro ejercicio en la academia.
+    <p class="icl-text" style="${P}">
+      Si hoy tienes un minuto, prueba otro ejercicio en tu práctica gratis.
     </p>`,
     ctaText: 'Hacer un ejercicio gratis',
     ctaUrl: ltUrl('practica.html', 1),
@@ -2133,67 +2130,67 @@ const LONG_TERM_EMAILS: EmailContent[] = [
   {
     subject: '¿Worked se pronuncia «work-ed»?',
     preheader: 'Prueba una regla con tres palabras que ya conoces.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: 'Escucha la diferencia',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       <em>Worked</em> (trabajé) termina con sonido <strong>/t/</strong>.
       <em>Played</em> (jugué) termina con <strong>/d/</strong>. En
       <em>wanted</em> (quería), la terminación suena <strong>/ɪd/</strong> y
       añade una sílaba.
     </p>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Ahora prueba con <em>needed</em> (necesitaba). ¿Termina como
       <em>played</em> o como <em>wanted</em>?
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       Como <strong>wanted</strong>. Si el verbo termina en sonido /t/ o /d/,
       la terminación <em>-ed</em> añade una sílaba.
     </div>`,
     ctaText: 'Hacer una práctica de listening',
     ctaUrl: ltUrl('practica.html?skill=listening', 2),
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   // 3. Verbos irregulares
   {
     subject: '¿Yesterday I go o Yesterday I went?',
     preheader: 'Completa una frase sobre algo que hiciste ayer.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: 'Habla de ayer en inglés',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       ¿Cómo dirías «Ayer fui al trabajo»?
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <em>Yesterday I ___ to work.</em><br><br>
       <strong>A.</strong> go<br>
       <strong>B.</strong> went
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       La respuesta es <strong>B</strong>. <em>Went</em> es el pasado de
       <em>go</em>. También puedes cambiar el final para hablar de tu día:
       <em>Yesterday I went to the store.</em> Ayer fui a la tienda.
     </p>`,
     ctaText: 'Practicar gramática gratis',
     ctaUrl: ltUrl('practica.html?skill=grammar&tema=verbos-irregulares', 3),
-    footerNote: '¿Dudas? Responde este correo, lo leo yo.',
+    footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   // 4. Make vs. do
   {
     subject: '¿Make o do a decision?',
     preheader: 'Dos formas de decir «hacer» y un ejemplo para recordarlas.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: '¿Make o do?',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Completa esta frase: <em>I need to ___ a decision.</em> Necesito tomar
       una decisión.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>A.</strong> make<br>
       <strong>B.</strong> do
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       La respuesta es <strong>A</strong>. En inglés decimos
       <em>make a decision</em> para «tomar una decisión» y
       <em>do your homework</em> para «hacer la tarea». Aprender la expresión
@@ -2207,20 +2204,20 @@ const LONG_TERM_EMAILS: EmailContent[] = [
   {
     subject: 'Qué decir cuando te preguntan «Tell me about yourself»',
     preheader: 'Arma tu respuesta con tres frases sencillas.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: 'Cuéntame sobre ti',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Si te hacen esta pregunta en una entrevista, empieza con lo que haces
       hoy, menciona una experiencia anterior y termina con lo que buscas.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <em>I work in customer service.</em> Trabajo en atención al cliente.<br><br>
       <em>Before that, I worked in sales.</em> Antes trabajaba en ventas.<br><br>
       <em>Now I’m looking for a role where I can use my English.</em> Ahora
       busco un puesto donde pueda usar mi inglés.
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Ahora cambia la primera frase por algo sobre ti y dila en voz alta.
     </p>`,
     ctaText: 'Ver más ejemplos de entrevista',
@@ -2231,19 +2228,19 @@ const LONG_TERM_EMAILS: EmailContent[] = [
   {
     subject: '¿In, on o at 7 p.m.?',
     preheader: 'Una pregunta rápida para hablar de horarios.',
-    greeting: '¡Hola! 👋',
+    greeting: '¡Hola!',
     title: '¿A qué hora?',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Completa esta frase: <em>The class starts ___ 7 p.m.</em> La clase
       empieza a las siete.
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>A.</strong> in<br>
       <strong>B.</strong> on<br>
       <strong>C.</strong> at
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       La respuesta es <strong>C</strong>. Usa <strong>at</strong> para horas
       (<em>at 7 p.m.</em>) y en expresiones como <em>at night</em> (por la
       noche). Usa <strong>on</strong> para días (<em>on Monday</em>, el
@@ -2251,37 +2248,37 @@ const LONG_TERM_EMAILS: EmailContent[] = [
     </p>`,
     ctaText: 'Practicar gramática gratis',
     ctaUrl: ltUrl('practica.html?skill=grammar', 6),
-    footerNote: 'Gracias por seguir aquí. Si algo se puede mejorar, respóndeme: lo leo yo.',
+    footerNote: 'Gracias por seguir aquí. Si algo se puede mejorar, respóndeme: leeré personalmente tu mensaje.',
   },
-  // 7. Leo AI (única mención de la membresía; el botón lleva a práctica gratis)
+  // 7. Riso (única mención de la membresía; el botón lleva a práctica gratis)
   {
     subject: '¿Por qué decimos I didn’t go?',
     preheader: 'Una regla que puedes usar cada vez que hables en pasado.',
-    greeting: '¡Hola! 👋',
-    title: 'Así te explica Leo AI un error',
+    greeting: '¡Hola!',
+    title: 'La regla del pasado con didn’t',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       ¿Cómo dirías «Ayer no fui al trabajo»?
     </p>
-    <div style="${BOX}">
+    <div class="icl-box" style="${BOX}">
       <strong>A.</strong> I didn’t went to work yesterday.<br>
       <strong>B.</strong> I didn’t go to work yesterday.
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       La respuesta es <strong>B</strong>. <em>Didn’t</em> ya marca el pasado.
       Después, el verbo vuelve a su forma base. Por eso usamos <em>go</em>.
     </p>
-    <p style="${P}">
-      Así te ayuda <strong>Leo AI</strong> en la membresía. Si te equivocas,
-      te explica en español qué pasó y te da un ejemplo para que puedas
-      intentarlo otra vez.
+    <p class="icl-text" style="${P}">
+      En la membresía, cada ejercicio sigue el Método Leo, y si te equivocas,
+      Riso, el asistente de la academia, te explica en español qué pasó con un
+      ejemplo para que lo intentes otra vez.
     </p>
-    <p style="${P}">
-      Puedes volver a practicar hoy con tu cuenta gratis.
+    <p class="icl-text" style="${P}">
+      Mientras tanto, puedes practicar hoy con tu cuenta gratis.
     </p>`,
     ctaText: 'Hacer un ejercicio gratis',
     ctaUrl: ltUrl('practica.html', 7),
-    footerNote: 'Sin presión: tu cuenta gratis sigue funcionando igual si prefieres seguir así.',
+    footerNote: 'Tu cuenta gratis sigue disponible, sin compromiso.',
   },
 ]
 

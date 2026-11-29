@@ -301,7 +301,7 @@ async function sendEmail(destinatario: string, streakCount: number, userId: stri
         from: FROM_EMAIL,
         to: [destinatario],
         reply_to: REPLY_TO_EMAIL,
-        subject: 'Tu racha está a punto de romperse 🔥',
+        subject: 'Un pequeño paso para mantener tu racha 🔥',
         html: buildHtmlRacha(streakCount, links.page),
         headers: {
           'List-Unsubscribe': `<${links.oneClick}>`,
@@ -337,32 +337,26 @@ function json(body: unknown, status: number) {
 
 function buildHtmlRacha(streakCount: number, unsubUrl: string): string {
   const dias = streakCount === 1 ? 'día' : 'días'
-  return `
-<div style="font-family: Arial, Helvetica, sans-serif; background-color:#faf6ef; padding:32px 16px;">
-  <div style="max-width:520px; margin:0 auto; background-color:#ffffff; border-radius:12px; padding:32px; border:1px solid #eee2cf;">
-    <p style="color:#333; font-size:15px; margin:0 0 4px;">¡Hola! 👋</p>
-    <h1 style="color:#253ECC; font-size:22px; margin:0 0 14px;">Tu racha está a punto de romperse 🔥</h1>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Llevas ${streakCount} ${dias} seguidos practicando en Inglés con Leo, pero todavía no has
-      hecho ningún ejercicio hoy. Con un solo ejercicio corto (2-3 minutos)
-      ya cuenta y sigues tu racha.
-    </p>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Y si fallas alguno, toca <strong>Explícame por qué</strong>: Leo AI te
-      lo explica en segundos, así ese error ya no se repite.
-    </p>
-    <p style="text-align:center; margin:28px 0 10px;">
-      <a href="https://inglesconleo.com/miembros.html"
-         style="background-color:#253ECC; color:#ffffff; text-decoration:none;
-                padding:14px 28px; border-radius:8px; font-size:15px; font-weight:bold; display:inline-block;">
-        Practicar ahora →
-      </a>
-    </p>
-  </div>
-  <p style="max-width:520px; margin:14px auto 0; text-align:center; color:#999; font-size:12px; line-height:1.6;">
-    Recibes este correo porque eres miembro de Inglés con Leo.<br>
-    <a href="${unsubUrl}" style="color:#999;">Ya no quiero recibir estos correos</a>
-  </p>
-</div>
-`.trim()
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>Un pequeño paso para mantener tu racha</title>
+<style>
+@media (max-width:600px){ .icl-card{padding:26px 20px !important;} .icl-h1{font-size:22px !important;} }
+@media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
+</style></head>
+<body style="margin:0; padding:0; background-color:#F2F3F5;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Un ejercicio corto hoy y tu racha sigue en pie.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+</tr></table></td></tr>
+<tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
+<p class="icl-text" style="margin:0 0 6px; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:#1B2333;">¡Hola!</p><h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">Un pequeño paso para mantener tu racha 🔥</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Llevas <strong>${streakCount} ${dias} seguidos</strong> practicando en Inglés con Leo. Esa constancia es la que hace avanzar tu inglés.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Hoy todavía no registras práctica. Con un ejercicio corto mantienes tu racha y sigues sumando.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="https://inglesconleo.com/practica-miembros.html" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Practicar ahora &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;"><strong>¡Seguimos aprendiendo!</strong></p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+</td></tr>
+<tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#8A909C;">Recibes este correo porque eres miembro de Inglés con Leo.<br><a href="${unsubUrl}" style="color:#8A909C;">Ya no quiero recibir estos correos</a></td></tr>
+</table></td></tr></table>
+</body></html>`
 }

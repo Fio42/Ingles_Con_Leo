@@ -332,11 +332,11 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
     const c1 = RC.buildContent({ site: SITE, kind: 'returning', step: 1 });
     const c2 = RC.buildContent({ site: SITE, kind: 'returning', step: 2, leoAi: true });
     const c3 = RC.buildContent({ site: SITE, kind: 'returning', step: 3 });
-    assert.strictEqual(c1.subject, '¿Practicamos inglés cinco minutos?');
+    assert.strictEqual(c1.subject, 'Tu próximo paso en inglés');
     assert.strictEqual(c1.ctaText, 'Retomar mi práctica');
-    assert.strictEqual(c2.subject, 'Hay más formas de practicar tu inglés');
+    assert.strictEqual(c2.subject, 'Aprovecha tu Método Leo');
     assert.strictEqual(c2.ctaText, 'Explorar mi plan de estudio');
-    assert.strictEqual(c3.subject, 'Tu próximo paso puede ser muy sencillo');
+    assert.strictEqual(c3.subject, 'Continúa aprendiendo a tu ritmo');
     assert.strictEqual(c3.ctaText, 'Continuar aprendiendo');
     assert.strictEqual(new Set([c1.subject, c2.subject, c3.subject]).size, 3);
   });
@@ -370,8 +370,8 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
     assert.doesNotMatch(d.bodyHtml, /tienes \d+ error/);
     const e = RC.buildContent({ site: SITE, kind: 'returning', step: 2, mistakes: 1, leoAi: false });
     assert.match(e.bodyHtml, /1 error guardado/);
-    assert.doesNotMatch(e.bodyHtml, /Leo AI/); // si Leo AI no está disponible, no se promete
-    assert.match(c.bodyHtml, /Leo AI/);
+    assert.doesNotMatch(e.bodyHtml, /Riso/); // si el asistente no está disponible, no se promete
+    assert.match(c.bodyHtml, /Riso/);
   });
   test('el correo 2 presenta exactamente 3 funciones reales y el 3 avisa que es el último', () => {
     const c2 = RC.buildContent({ site: SITE, kind: 'returning', step: 2, leoAi: true });

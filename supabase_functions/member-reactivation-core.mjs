@@ -281,10 +281,10 @@ export function finalize(pre, billing, nowMs) {
 }
 
 // ---------------- Contenido de los 3 correos ----------------
-const P = 'color:#333; font-size:15px; line-height:1.6;'
+const P = 'margin:0 0 16px; color:#1B2333; font-size:15px; line-height:1.65;'
 const BOX =
-  'background-color:#f1f4fe; border-left:4px solid #253ECC; border-radius:8px; padding:14px 16px; margin:18px 0; color:#333; font-size:15px; line-height:1.6;'
-const UL = 'color:#333; font-size:15px; line-height:1.6; padding-left:20px; margin:14px 0;'
+  'background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:14px 16px; margin:4px 0 20px; color:#1B2333; font-size:15px; line-height:1.6;'
+const UL = 'color:#1B2333; font-size:15px; line-height:1.6; padding-left:20px; margin:4px 0 18px;'
 const LI = 'margin-bottom:8px;'
 
 const SKILL_LABELS = {
@@ -309,33 +309,33 @@ export function buildContent(ctx) {
   const never = ctx.kind === 'never_started'
   const sk = skillLabel(ctx.skill)
   const mistakes = Number.isInteger(ctx.mistakes) && ctx.mistakes > 0 ? ctx.mistakes : 0
-  const footer = '¿Dudas o algo no te funciona? Responde este correo, lo leo yo.'
+  const footer = 'Si tienes alguna duda o algo no te funciona, responde este correo. Leeré personalmente tu mensaje.'
 
   if (ctx.step === 1) {
     const body = never
       ? `
-    <p style="${P}">
-      Tu cuenta ya está lista y solo falta la parte más fácil: tu primera sesión.
-      No necesitas estudiar una hora. Con cinco minutos ya empiezas.
+    <p class="icl-text" style="${P}">
+      Tu cuenta está lista y solo falta la parte más fácil: tu primera sesión.
+      No necesitas estudiar una hora. Con unos pocos ejercicios ya empiezas.
     </p>
-    <div style="${BOX}">
-      Elige una habilidad que te llame la atención, resuelve unos ejercicios y ya
-      habrás arrancado. Después puedes seguir a tu ritmo.
+    <div class="icl-box" style="${BOX}">
+      Elige una habilidad que te llame la atención y resuelve unos ejercicios.
+      Tu progreso se guarda, así que después sigues a tu ritmo.
     </div>`
       : `
-    <p style="${P}">
-      No necesitas estudiar una hora para retomar el hábito. Una sesión corta de
-      cinco minutos es suficiente para volver a entrar en ritmo.
+    <p class="icl-text" style="${P}">
+      Tu progreso sigue guardado justo donde lo dejaste. Para recuperar el ritmo
+      no necesitas una sesión larga: unos pocos ejercicios son suficientes.
     </p>
-    <div style="${BOX}">
-      ${sk ? `La última vez practicaste ${sk}. Puedes empezar por ahí, con unos pocos ejercicios.` : 'Elige una habilidad, resuelve unos pocos ejercicios y listo. Sin prisa y sin presión.'}
+    <div class="icl-box" style="${BOX}">
+      ${sk ? `La última vez practicaste ${sk}. Puedes seguir por ahí, con unos pocos ejercicios.` : 'Elige una habilidad, resuelve unos pocos ejercicios y listo. A tu ritmo.'}
     </div>`
     return {
-      subject: '¿Practicamos inglés cinco minutos?',
-      preheader: never ? 'Tu primera sesión puede durar solo cinco minutos.' : 'Una sesión corta es suficiente para retomar el hábito.',
-      greeting: '¡Hola! 👋',
-      title: never ? 'Tu primera sesión puede durar cinco minutos' : 'Solo necesitas cinco minutos',
-      titleWithName: never ? '{name}, tu primera sesión puede durar cinco minutos' : '{name}, solo necesitas cinco minutos',
+      subject: 'Tu próximo paso en inglés',
+      preheader: never ? 'Tu primera sesión puede ser corta y sencilla.' : 'Tu progreso sigue guardado. Unos pocos ejercicios bastan.',
+      greeting: '¡Hola!',
+      title: never ? 'Tu primera sesión puede ser muy corta' : 'Sigue desde donde ibas',
+      titleWithName: never ? '{name}, tu primera sesión puede ser muy corta' : '{name}, sigue desde donde ibas',
       bodyHtml: body,
       ctaText: never ? 'Empezar mi primera práctica' : 'Retomar mi práctica',
       ctaUrl: utm(site + '/practica-miembros.html', 1),
@@ -359,26 +359,26 @@ export function buildContent(ctx) {
     }
     if (ctx.leoAi) {
       items.push(
-        `<li style="${LI}"><strong>Leo AI:</strong> después de contestar, el botón "Explícame por qué" te explica tu error en español sencillo.</li>`
+        `<li style="${LI}"><strong>Riso:</strong> el asistente de la academia complementa mi método. Si un ejercicio no te queda claro, el botón «Explícame por qué» te da una explicación adicional en español.</li>`
       )
     } else {
       items.push(
-        `<li style="${LI}"><strong>Cinco habilidades:</strong> gramática, vocabulario, listening, speaking y writing, para practicar lo que más necesites.</li>`
+        `<li style="${LI}"><strong>Cursos de la Academia:</strong> lecciones cortas del Método Leo, con ejercicios, evaluación e insignia.</li>`
       )
     }
     return {
-      subject: 'Hay más formas de practicar tu inglés',
-      preheader: 'Tu plan de estudio, el repaso de errores y más te están esperando.',
-      greeting: '¡Hola! 👋',
-      title: 'Lo que ya tienes disponible',
-      titleWithName: '{name}, mira lo que ya tienes disponible',
+      subject: 'Aprovecha tu Método Leo',
+      preheader: 'Tu plan de estudio, el repaso de errores y los cursos te esperan.',
+      greeting: '¡Hola!',
+      title: 'Todo lo que ya tienes disponible',
+      titleWithName: '{name}, mira todo lo que ya tienes disponible',
       bodyHtml: `
-    <p style="${P}">
-      ${never ? 'Tu cuenta incluye varias formas de practicar, y todas empiezan con pocos minutos.' : 'Por si te sirve, esto es lo que puedes aprovechar hoy en tu cuenta.'}
+    <p class="icl-text" style="${P}">
+      ${never ? 'Tu cuenta incluye varias formas de aprender con el Método Leo, y todas empiezan con pocos minutos.' : 'Tu cuenta incluye varias herramientas del Método Leo que puedes aprovechar hoy mismo.'}
     </p>
-    <ul style="${UL}">${items.join('')}</ul>
-    <p style="${P}">
-      Empieza por el plan de estudio: te dice qué practicar sin que tengas que pensarlo.
+    <ul class="icl-text" style="${UL}">${items.join('')}</ul>
+    <p class="icl-text" style="${P}">
+      Mi sugerencia: empieza por el plan de estudio. Te dice qué practicar sin que tengas que pensarlo.
     </p>`,
       ctaText: 'Explorar mi plan de estudio',
       ctaUrl: utm(site + '/plan-estudio.html', 2),
@@ -388,22 +388,22 @@ export function buildContent(ctx) {
 
   // step 3
   return {
-    subject: 'Tu próximo paso puede ser muy sencillo',
-    preheader: 'Unos pocos ejercicios bastan para recuperar el ritmo.',
-    greeting: '¡Hola! 👋',
+    subject: 'Continúa aprendiendo a tu ritmo',
+    preheader: 'Unos pocos ejercicios bastan para dar el siguiente paso.',
+    greeting: '¡Hola!',
     title: 'Avanzar no tiene que ser todo de golpe',
     titleWithName: '{name}, avanzar no tiene que ser todo de golpe',
     bodyHtml: `
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       ${never ? 'No tienes que hacer nada especial para empezar.' : 'No tienes que ponerte al día con nada.'}
       Lo único que cuenta es el siguiente paso, y puede ser muy pequeño.
     </p>
-    <div style="${BOX}">
-      Tu paso de hoy: ${sk && !never ? `abre ${sk}` : 'elige una habilidad'}, resuelve unos pocos ejercicios y cierra. Eso ya cuenta.
+    <div class="icl-box" style="${BOX}">
+      Tu paso de hoy: ${sk && !never ? `abre ${sk}` : 'elige una habilidad'}, resuelve unos pocos ejercicios y listo. Eso ya cuenta.
     </div>
-    <p style="${P}">
+    <p class="icl-text" style="${P}">
       Este es el último correo de esta serie, así que no te escribiré más sobre esto.
-      Tu cuenta sigue aquí para cuando quieras ${never ? 'empezar' : 'volver'}.
+      Tu cuenta sigue aquí para cuando quieras ${never ? 'empezar' : 'continuar'}.
     </p>`,
     ctaText: never ? 'Hacer mi primera sesión' : 'Continuar aprendiendo',
     ctaUrl: utm(site + '/practica-miembros.html', 3),

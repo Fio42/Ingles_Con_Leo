@@ -193,13 +193,13 @@ test('Despues del correo 7 la secuencia se detiene sola (no da la vuelta)', asyn
 
 /* ---------------- 2. contenido de cada correo ---------------- */
 function cta(html){
-  return [...html.matchAll(/<a href="([^"]+)"[^>]*background-color:#253ECC[^>]*>\s*([^<]*?)\s*<\/a>/g)];
+  return [...html.matchAll(/<a href="([^"]+)"[^>]*padding:15px 32px[^>]*>\s*([^<]*?)\s*<\/a>/g)];
 }
 for(let i = 0; i < 7; i++){
   test(`Correo ${i + 1}: un solo boton, texto y URL final correctos, sin datos personales`, () => {
     const m = previews[i]; assert(m, 'el correo se genero en la prueba anterior');
     const btns = cta(m.html); assert.strictEqual(btns.length, 1, 'exactamente un boton principal');
-    assert.strictEqual(btns[0][2], BUTTONS[i] + ' →');
+    assert.strictEqual(btns[0][2], BUTTONS[i] + ' &rarr;');
     const u = new URL(btns[0][1].replace(/&amp;/g, '&'));
     assert.strictEqual(u.origin, SITE); assert.strictEqual(u.pathname, PATHS[i]);
     assert(fs.existsSync(path.join(root, u.pathname.slice(1))), 'la pagina existe: ' + u.pathname);
@@ -215,11 +215,12 @@ for(let i = 0; i < 7; i++){
   });
   test(`Correo ${i + 1}: saludo con nombre, pie de baja, sin guiones largos y membresia solo en el 7`, () => {
     const h = previews[i].html;
-    assert(h.includes('¡Hola, Ana! 👋'), 'saludo personalizado');
+    assert(h.includes('¡Hola, Ana!'), 'saludo personalizado');
     assert(h.includes('Ya no quiero recibir estos correos'), 'pie de baja de la plantilla comun');
     assert(!h.includes('—'), 'sin guion largo');
-    const vendeMembresia = /membres|\$\s?2|Leo AI/i.test(h);
-    assert.strictEqual(vendeMembresia, i === 6, i === 6 ? 'el correo 7 presenta Leo AI' : 'solo el correo 7 menciona la membresia');
+    const vendeMembresia = /membres|\$\s?2|Riso/i.test(h);
+    assert(!/Leo AI|LeoBot/.test(h), 'sin identidades antiguas');
+    assert.strictEqual(vendeMembresia, i === 6, i === 6 ? 'el correo 7 presenta a Riso' : 'solo el correo 7 menciona la membresia');
     assert(!/miembros\.html/.test(h), 'ningun enlace a la pagina de membresia');
     assert.strictEqual((h.match(/<a /g) || []).length, 2, 'solo el boton y el enlace de baja');
   });

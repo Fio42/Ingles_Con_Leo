@@ -131,7 +131,7 @@ function reset(mk){ state.now = Date.parse('2026-10-08T18:00:00.000Z'); state.db
 // 18:00Z = 13:00 en Cancun (hora permitida).
 const P = id => state.db.profiles.find(r => r.id === id || (!id && true));
 const subjects = () => state.mails.map(m => m.subject);
-const E1 = '¿Quieres terminar de activar tu membresía?', E2 = 'Una pregunta sobre tu membresía';
+const E1 = 'Estás a un paso de empezar con el Método Leo', E2 = 'Tu lugar en la Academia Inglés con Leo sigue disponible';
 async function tick(h){ state.now += h * H; await callCron(NUDGE); }
 
 /* ---------------- 1. intento nuevo vs recarga / doble clic (funciones de pago) ---------------- */
@@ -219,8 +219,9 @@ test('Correo 1 sale entre 2 y 4 h, con el asunto, el CTA y el Reply-To pedidos',
   reset(() => [user({ checkout_started_at: ago(2.5) })]); await callCron(NUDGE);
   assert.deepStrictEqual(subjects(), [E1]);
   const m = state.mails[0]; const flat = m.html.replace(/\s+/g, ' ');
-  assert(m.html.includes('Continuar activación'));
-  assert(flat.includes('Si tuviste algún problema o algo no quedó claro, puedes responder este correo. Me gustaría escucharte.'));
+  assert(m.html.includes('Completar mi membresía'));
+  assert(flat.includes('Si tuviste alguna duda o un problema técnico con el pago, responde este correo y te ayudo personalmente.'));
+  assert(!/Vi que empezaste/.test(flat), 'formulacion neutral, sin "vi que empezaste"');
   assert(m.html.includes('https://inglesconleo.com/miembros.html'));
   assert.strictEqual(m.reply_to, 'inglesconleoreal@gmail.com');
   assert(!/falló el pago|rechazaron la tarjeta|última oportunidad|descuento|—/i.test(m.html), 'copy sin presion ni rayas largas');
@@ -230,15 +231,15 @@ test('Antes de 2 h no sale nada; pasadas 30 h sin correo 1 ya no se manda (nada 
   reset(() => [user({ checkout_started_at: ago(1.5) })]); await callCron(NUDGE); assert.strictEqual(state.mails.length, 0);
   reset(() => [user({ checkout_started_at: ago(31) })]); await callCron(NUDGE); assert.strictEqual(state.mails.length, 0);
 });
-test('Correo 2: 24 a 48 h despues del 1, con el texto pedido y enlace discreto (sin boton)', async () => {
+test('Correo 2: 24 a 48 h despues del 1, con el texto pedido y boton para completar', async () => {
   reset(() => [user({ checkout_started_at: ago(2.5) })]); await callCron(NUDGE);
   state.now += 25 * H; await callCron(NUDGE);
   assert.deepStrictEqual(subjects(), [E1, E2]);
   const h = state.mails[1].html.replace(/\s+/g, ' ');
-  assert(h.includes('Vi que empezaste a activar tu membresía pero no la terminaste.'));
-  assert(h.includes('Puedes responder directamente a este correo.'));
+  assert(h.includes('Tu membresía de Inglés con Leo sigue pendiente.'));
+  assert(h.includes('Responde este correo y te contesto personalmente.'));
   assert(h.includes('https://inglesconleo.com/miembros.html'));
-  assert(!h.includes('padding:14px 28px'), 'el correo 2 no lleva boton grande');
+  assert(h.includes('Completar mi membresía'), 'el correo 2 invita a completar la membresia');
   assert(!/—|última oportunidad|descuento/i.test(h));
 });
 test('Correo 2 no sale antes de 24 h del correo 1, ni despues de 48 h', async () => {

@@ -225,7 +225,7 @@ async function sendSurveyIfStillEligible(userId: string, email: string | null, m
 
   let okToSend = false
   try {
-    okToSend = await sendViaResend(email, '¿Cómo va tu experiencia con Inglés con Leo? 📝', htmlEncuesta(surveyUrl))
+    okToSend = await sendViaResend(email, 'Tu opinión sobre Inglés con Leo es importante para mí', htmlEncuesta(surveyUrl))
   } catch (e) {
     console.error('Error inesperado mandando la encuesta:', e)
   }
@@ -280,31 +280,26 @@ function json(body: unknown, status: number) {
 }
 
 function htmlEncuesta(surveyUrl: string): string {
-  return `
-<div style="font-family: Arial, Helvetica, sans-serif; background-color:#faf6ef; padding:32px 16px;">
-  <div style="max-width:520px; margin:0 auto; background-color:#ffffff; border-radius:12px; padding:32px; border:1px solid #eee2cf;">
-    <div style="text-align:center; margin-bottom:18px;">
-      <img src="https://inglesconleo.com/logo.png" alt="Inglés con Leo" width="56" height="56" style="border-radius:12px;">
-    </div>
-    <p style="color:#333; font-size:15px; margin:0 0 4px; text-align:center;">¡Hola! 👋</p>
-    <h1 style="color:#253ECC; font-size:22px; margin:0 0 14px; text-align:center;">Ya llevas un par de semanas con nosotros</h1>
-    <p style="color:#333; font-size:15px; line-height:1.6;">
-      Queremos que Inglés con Leo sea cada vez mejor, y tu opinión nos
-      ayuda muchísimo a decidir qué mejorar primero. Son solo 3
-      preguntas rápidas y un espacio para lo que quieras contarnos,
-      no toma más de 2 minutos.
-    </p>
-    <p style="text-align:center; margin:28px 0 10px;">
-      <a href="${surveyUrl}"
-         style="background-color:#253ECC; color:#ffffff; text-decoration:none;
-                padding:14px 28px; border-radius:8px; font-size:15px; font-weight:bold; display:inline-block;">
-        Responder la encuesta →
-      </a>
-    </p>
-    <p style="color:#888; font-size:13px; text-align:center; margin:0;">
-      No hace falta que inicies sesión, el link ya sabe quién eres.
-    </p>
-  </div>
-</div>
-`.trim()
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>¿Cómo va tu experiencia con Inglés con Leo?</title>
+<style>
+@media (max-width:600px){ .icl-card{padding:26px 20px !important;} .icl-h1{font-size:22px !important;} }
+@media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
+</style></head>
+<body style="margin:0; padding:0; background-color:#F2F3F5;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Tu opinión es fundamental para seguir mejorando Inglés con Leo.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+</tr></table></td></tr>
+<tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
+<p class="icl-text" style="margin:0 0 6px; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:#1B2333;">¡Hola!</p><h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">¿Cómo va tu experiencia con Inglés con Leo?</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Ya llevas un par de semanas en la academia. Tu experiencia con Inglés con Leo es muy importante para mí. Tus comentarios me permiten identificar qué funciona y qué podemos mejorar para ofrecerte una mejor experiencia de aprendizaje.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Son solo 3 preguntas rápidas y un espacio para lo que quieras contarme.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="${surveyUrl}" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Responder la encuesta &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333; font-size:13px; color:#6B7280;">No necesitas iniciar sesión: el enlace es personal y ya sabe quién eres.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Gracias por ayudarme a mejorar la academia.</p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+</td></tr>
+<tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#8A909C;">Recibes este correo porque eres miembro de Inglés con Leo.</td></tr>
+</table></td></tr></table>
+</body></html>`
 }
