@@ -47,4 +47,14 @@ t('las reglas siguen siendo cortas (costo por llamada)', () => {
   assert.ok(m.RISO_REGLAS.length < 4700, 'reglas del chat: ' + m.RISO_REGLAS.length)
   assert.ok(EXP.length < 6200, 'reglas de explicación: ' + EXP.length)
 })
+// Batería v36 en producción: la consulta 8 empezó con «FALLÓ.» (etiqueta interna del contexto) y la 15 (Lectura) habló de
+// plurales en vez de la frase del texto.
+t('las etiquetas internas ACERTÓ/FALLÓ nunca llegan al alumno', () => {
+  assert.strictEqual(m.validarSalida({ texto: 'FALLÓ. El error está en «works»: con does va la forma base.', ejemplo_en: '', ejemplo_es: '' }).texto, 'El error está en «works»: con does va la forma base.')
+  assert.strictEqual(m.validarSalida({ texto: 'ACERTÓ: muy bien, es la forma correcta.', ejemplo_en: '', ejemplo_es: '' }).texto, 'muy bien, es la forma correcta.')
+})
+t('Lectura y Listening: solo cómo hallar la respuesta (la frase que la da y por qué su opción no coincide), sin gramática ajena', () => {
+  assert.ok(/por qué su opción no coincide/.test(EXP) && /nada de gramática que no la decide/.test(EXP))
+  assert.ok(/luego dile si está bien y dale la frase correcta/.test(m.RISO_REGLAS), 'al responder un mini ejercicio')
+})
 console.log('\n' + ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0)
