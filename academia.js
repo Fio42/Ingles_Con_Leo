@@ -1720,8 +1720,22 @@
       focusMain();
       return;
     }
+    /* Miembro que aprueba: el siguiente curso de la ruta, para que el final del curso no sea un callejón sin salida. */
+    var sig = null;
+    if(res.passed && mode === 'member' && !OPEN_FREE){
+      var ord = Object.keys(SHELL.apps), at = ord.indexOf(courseId);
+      for(var oi = at + 1; at >= 0 && oi < ord.length; oi++){ var ap = SHELL.apps[ord[oi]]; try{ if(ap && ap.visible()){ sig = ord[oi]; break; } }catch(_){ } }
+    }
+    if(sig){
+      root.appendChild(el('section', { class: 'ac-card ac-next-step' }, [
+        el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
+        el('h2', { class: 'ac-h2 ac-h2-in', text: 'Sigue con ' + ((ACADEMIA.courses[sig] || {}).title || 'el próximo curso') }),
+        el('p', { class: 'ac-text', text: 'Ya dominas ' + NAME + '. El próximo curso de tu ruta se apoya en lo que acabas de aprender.' }),
+        el('a', { href: '#/curso/' + sig, class: 'ac-btn ac-btn-primary ac-btn-wide', onclick: function(){ track('siguiente_curso_click', { curso: courseId, siguiente: sig }); }, text: 'Empezar el siguiente curso' })
+      ]));
+    }
     root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
-      el('a', { href: '#/logros', class: 'ac-btn ac-btn-primary ac-btn-wide', text: res.passed ? 'Ver mi insignia' : 'Ver mis logros' }),
+      el('a', { href: '#/logros', class: 'ac-btn ' + (sig ? 'ac-btn-outline' : 'ac-btn-primary') + ' ac-btn-wide', text: res.passed ? 'Ver mi insignia' : 'Ver mis logros' }),
       link(CB, 'Volver al curso', 'ac-btn ac-btn-outline ac-btn-wide')
     ]));
     focusMain();
