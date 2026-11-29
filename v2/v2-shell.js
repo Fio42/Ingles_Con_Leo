@@ -108,7 +108,7 @@
     hb.addEventListener('click', function(){ SND.play('tap'); openLeoBot(); });
     /* Riso (asistente de la academia): se carga en las páginas de la academia; solo se muestra si el servidor lo habilita
        para la cuenta (hoy, solo el piloto). Sin eso no cambia nada. */
-    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261129r'; rj.async = true; d.body.appendChild(rj); }
+    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261202a'; rj.async = true; d.body.appendChild(rj); }
     window.addEventListener('v2:sound', paintTop);
     d.getElementById('v2Theme').addEventListener('click', function(){ SND.play('tap'); setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
     addEventListener('scroll', function(){ d.getElementById('v2Top').classList.toggle('k-is-scrolled', scrollY > 4); }, { passive: true });
@@ -155,7 +155,7 @@
     var KEY = 'icl.racha.estado', uid = acctId(), ymd = (window.V2D && V2D.ymd) ? V2D.ymd(new Date()) : '';
     if(typeof window.computeStreak === 'function'){
       st.hidden = false;
-      try{ if(window.V2D){ var p = V2D.practice(); n = p.streak; today = p.practicedToday; } }catch(e){}
+      try{ if(window.V2D){ var p = V2D.practice(); n = p.streak; today = p.practicedToday; if(!p.any) paintTop.nuevo = true; else paintTop.nuevo = false; } }catch(e){}   /* alumno nuevo: sin racha a la vista (rediseño 2026-11) */
       try{ if(uid && ymd) localStorage.setItem(KEY, JSON.stringify({ u: uid, d: ymd, n: n, t: today })); }catch(e){}
     } else {
       var c = null; try{ c = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
@@ -170,6 +170,7 @@
     st.classList.toggle('k-is-off', !today);
     st.classList.toggle('v2-stk-pending', state === 'pending');
     st.setAttribute('aria-label', 'Racha: ' + n + (n === 1 ? ' día' : ' días') + (today ? '' : ', practica hoy para sumar'));
+    if(paintTop.nuevo) st.hidden = true;
     var snd = d.getElementById('v2Sound');
     snd.innerHTML = K.px(SND.enabled ? A.UI.speaker : A.UI.soundOff);
     snd.setAttribute('aria-label', SND.enabled ? 'Sonidos de efectos activados. Ajustar' : 'Sonidos de efectos en silencio. Ajustar');

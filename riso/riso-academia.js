@@ -591,7 +591,7 @@
     d.querySelectorAll('.leo-ai-btn span').forEach(function (t) { if (/ con Leo AI$/.test(t.textContent)) t.textContent = t.textContent.replace(/ con Leo AI$/, ' con Riso'); });
     // El porqué de la recomendación principal (Inicio y Practicar): la misma línea, con Riso al lado.
     d.querySelectorAll('.v2-next__why').forEach(function (w) {
-      if (w.querySelector('.rsa-why__av')) return;
+      if (w.querySelector('.rsa-why__av') || w.closest('.v2-home')) return;   // en Inicio, Riso ya tiene su tarjeta: una sola aparición
       w.classList.add('rsa-why'); w.insertBefore(avatar('rsa-why__av', 'neutro'), w.firstChild);
     });
   }

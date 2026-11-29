@@ -62,37 +62,43 @@
       mission = '<section class="v2-next' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__em" aria-hidden="true">' + K.emblem(nx.c.id, { shape: 'hex', size: 64 }) + '</span>' +
         '<span class="v2-next__eyebrow">' + (nx.state === 'start' ? (fresh ? 'Una buena forma de empezar' : 'Empieza aquí') : (back ? 'Retoma donde lo dejaste' : 'Tu siguiente paso')) + '</span>' +
         '<h2 id="v2MissionT">' + esc(nx.c.title) + '</h2>' +
-        '<p>Lección ' + nx.n + ' de ' + nx.c.total + ' · Unos 6 min</p>' +
+        '<p class="v2-next__leo"><img src="v2/leo/leo-profe.webp" alt="" width="28" height="28" loading="lazy"><span>Clase con Profe Leo · Lección ' + nx.n + ' de ' + nx.c.total + '</span></p>' +
         (V2D.whyCourse ? whyLine(V2D.whyCourse(nx, acad)) : '') +
         '<div class="v2-next__meta"><span>' + (nx.c.done ? nx.c.done + ' de ' + nx.c.total + ' completadas' : 'Curso de la Academia') + '</span></div>' +
-        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? 'Empezar lección' : 'Continuar lección') + '</a>' +
+        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? 'Empezar lección' : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         (fresh ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
     } else if(nx && nx.state === 'done'){
-      mission = '<section class="v2-next v2-next--done" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Lecciones completadas</span>' +
-        '<h2 id="v2MissionT">Terminaste todas las lecciones abiertas</h2><p>Haz la evaluación de cada curso y gana su insignia.</p><div class="v2-next__meta"></div>' +
-        '<a class="btn btn--lg btn--block" href="academia.html">Ir a la Academia</a></section>';
+      /* Cursos con todas sus lecciones pero sin insignia (dato real de academia_badges): esa es la acción. Si no queda ninguno, se celebra y se propone practicar. */
+      var won = (data.bad || []).map(function(b){ return b.course_id; }), sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });
+      mission = sinEval.length
+        ? '<section class="v2-next v2-next--done" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Lecciones completadas</span>' +
+          '<h2 id="v2MissionT">' + (sinEval.length === 1 ? 'Te falta la evaluación de ' + esc(sinEval[0].title) : 'Te faltan ' + sinEval.length + ' evaluaciones') + '</h2><p>Apruébala y gana su insignia.</p><div class="v2-next__meta"></div>' +
+          '<a class="btn btn--lg btn--block btn--award" href="academia.html#/curso/' + sinEval[0].id + '">Hacer la evaluación <span class="k-btn__go" aria-hidden="true">→</span></a></section>'
+        : '<section class="v2-next v2-next--done" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Ruta completa</span>' +
+          '<h2 id="v2MissionT">Aprobaste todos los cursos abiertos</h2><p>Tienes ' + won.length + (won.length === 1 ? ' insignia' : ' insignias') + '. Sigue practicando para no perder lo que aprendiste.</p><div class="v2-next__meta"></div>' +
+          '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar mi práctica de hoy <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
     } else {
       mission = '<section class="v2-next" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Tu práctica de hoy</span>' +
-        '<h2 id="v2MissionT">Sesión recomendada</h2>' + (V2D.whyPlan ? whyLine(V2D.whyPlan(mis, levelLabel())) : '<p>Con tu nivel y tus errores recientes.</p>') + '<div class="v2-next__meta"></div>' +
-        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar</a></section>';
+        '<h2 id="v2MissionT">' + (p.practicedToday ? 'Sigue con tu práctica' : 'Empezar mi práctica de hoy') + '</h2>' + (V2D.whyPlan ? whyLine(V2D.whyPlan(mis, levelLabel())) : '<p>Con tu nivel y tus errores recientes.</p>') + '<div class="v2-next__meta"></div>' +
+        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
     }
     /* Hoy también: el reto y el repaso de errores. Check = hay una sesión real de hoy */
     var retoHoy = didToday('reto-diario'), errHoy = didToday('errores');
     var tasks = [task('practica-miembros.html#reto', I4.reto || A.STK.calendar, 'streak', 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
     if(mis){
       var act = mis.active, quick = V2D.quickReview ? V2D.quickReview(act) : act.slice(0, 10);
-      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy · Método Leo' : 'Método Leo · unos 3 min', errHoy));
+      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy · Método Leo' : 'Método Leo · los que más te cuestan ahora', errHoy));
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
     var doneN = tasks.filter(function(t){ return t.indexOf('is-done') >= 0; }).length;
     var pct = Math.min(100, Math.round(p.todayMin / p.goal * 100));
     var html = '<div class="v2-screen v2-home v2-stack">' +
       '<header><h1 class="v2-h1">' + (back ? 'Hola de nuevo' : K.greeting()) + (name ? ', ' + esc(name) : '') + '</h1><p class="v2-sub">' + line + '</p></header>' +
-      mission +
-      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') +
+      '<div class="v2-home__cols"><div class="v2-home__main">' + mission + '</div>' +
+      '<section class="v2-stack-sm v2-home__side" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') +
         '<button type="button" class="v2-goal" id="v2Goal" aria-label="Meta de hoy: ' + p.todayMin + ' de ' + p.goal + ' minutos. Cambiar meta"><span class="v2-task__ic v2-task__ic--ok">' + A.ICO.time + '</span>' +
           '<span class="v2-goal__body"><span class="v2-goal__top"><span>Meta de hoy</span><small><b>' + p.todayMin + '</b> de ' + p.goal + ' min</small></span><span class="v2-bar"><i style="--v:' + pct + '%"></i></span></span></button>' +
-      '</section>' +
+      '</section></div>' +
       /* La sugerencia de nivel (tarjeta real) y la encuesta real se conservan, discretas, al final */
       '<div class="v2-slot-real v2-level-slot" data-real="nivel"></div>' +
       '<div class="v2-slot-real" data-real="opinion"></div>' +

@@ -44,6 +44,8 @@
       pulse(card, 'v2-fx-ok');
       if(retry) chip(node, A.STK.mend, 'Revancha superada');
       else if(COMBO_AT[run.combo]) combo(node, COMBO_AT[run.combo]);
+      /* Rediseño 2026-11: la explicación del acierto también es del Profe Leo (antes solo llevaba su foto al fallar) */
+      if(hasExplain(node)) leo(node);
     } else {
       run.bad++; if(!retry) run.combo = 0;
       SND.play('wrong'); SND.haptic([8, 40, 8]);
@@ -58,7 +60,12 @@
     c.classList.add('k-scope');
   }
   function chip(anchor, ico, text){ var c = K.h('<span class="v2-chip-fx">' + ico + text + '</span>'); c.classList.add('k-scope'); anchor.appendChild(c); }
-  /* El Profe Leo aparece solo para enseñar: en el error, junto a la explicación del motor */
+  /* ¿La retroalimentación trae una explicación (no solo el veredicto «¡Correcto!»)? */
+  function hasExplain(fb){
+    var h = fb.querySelector('.fb-head'); if(h && /·\s*\d+\s*%/.test(h.textContent)) return false;      // puntuación de pronunciación: no es una explicación
+    return Array.prototype.some.call(fb.querySelectorAll('.fb-explain, .ac-fb-p'), function(p){ return (p.textContent || '').trim().length > 10; });
+  }
+  /* El Profe Leo aparece para enseñar: junto a la explicación del motor, al acertar y al fallar */
   function leo(fb){
     if(fb.querySelector('.v2-leo-tip')) return;
     var t = d.createElement('div'); t.className = 'v2-leo-tip';
