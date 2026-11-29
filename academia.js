@@ -1186,7 +1186,13 @@
     root.appendChild(el('a', { href: '#/', class: 'ac-back', text: '← Mi ruta' }));
     var cover = courseCover({ h1: true });
     root.appendChild(cover);
-    var bl = badgeLine(); bl.classList.add('ac-cover-badge'); var cf = cover.querySelector('.ac-cover-foot'); if(cf) cf.insertBefore(bl, cf.firstChild); else root.appendChild(bl);   // dentro de la portada: sin espacio extra
+    /* Lecciones terminadas e insignia ya ganada: la acción deja de ser «Hacer la evaluación final» y pasa a repasar el curso. */
+    var bl = badgeLine(function(b){
+      if(!b || doneCount() < COURSE.lessons.length) return;
+      var a = cover.querySelector('.ac-cta-hero'), sub = cover.querySelector('.ac-cover-sub');
+      if(a){ a.textContent = 'Repasar el curso'; a.setAttribute('href', CB + '/leccion/1'); }
+      if(sub) sub.textContent = 'Ya tienes la insignia. Puedes repetir la evaluación cuando quieras.';
+    }); bl.classList.add('ac-cover-badge'); var cf = cover.querySelector('.ac-cover-foot'); if(cf) cf.insertBefore(bl, cf.firstChild); else root.appendChild(bl);   // dentro de la portada: sin espacio extra
     root.appendChild(lessonRoute({ open: true }));
 
     /* Botón fijo abajo en el teléfono: solo cuando el de la portada ya no se ve (una sola acción principal visible). */
