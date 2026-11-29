@@ -314,12 +314,14 @@ html[data-theme="dark"] .ac-leo.ac-leo-big{color:#C3CEFF}
 .ac-goal-say-h{margin:0 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
 .ac-goal-say .ac-cansay-list{margin:0}
 .ac-v{font-weight:800}
-.ac-v.k-am{color:#B7791F}.ac-v.k-is{color:#0F8A80}.ac-v.k-are{color:#7C4DDB}
-.ac-chips li.k-am{border-left:5px solid #F5A524}.ac-chips li.k-is{border-left:5px solid #22C3B5}.ac-chips li.k-are{border-left:5px solid #A78BFA}
-.ac-chips li.k-am .ac-chip-b{color:#B7791F}.ac-chips li.k-is .ac-chip-b{color:#0F8A80}.ac-chips li.k-are .ac-chip-b{color:#7C4DDB}
-html[data-theme="dark"] .ac-v.k-am,html[data-theme="dark"] .ac-chips li.k-am .ac-chip-b{color:#F5B847}
-html[data-theme="dark"] .ac-v.k-is,html[data-theme="dark"] .ac-chips li.k-is .ac-chip-b{color:#3DD6C8}
-html[data-theme="dark"] .ac-v.k-are,html[data-theme="dark"] .ac-chips li.k-are .ac-chip-b{color:#B9A2FF}
+/* am / is / are: tres azules relacionados (marino, cielo, índigo), con contraste AA o mejor en claro y oscuro. */
+.ac-v.k-am{color:#1E3A8A}.ac-v.k-is{color:#0369A1}.ac-v.k-are{color:#4338CA}
+.ac-chips li.k-am{border-left:5px solid #1E3A8A}.ac-chips li.k-is{border-left:5px solid #0EA5E9}.ac-chips li.k-are{border-left:5px solid #6366F1}
+.ac-chips li.k-am .ac-chip-b{color:#1E3A8A}.ac-chips li.k-is .ac-chip-b{color:#0369A1}.ac-chips li.k-are .ac-chip-b{color:#4338CA}
+html[data-theme="dark"] .ac-v.k-am,html[data-theme="dark"] .ac-chips li.k-am .ac-chip-b{color:#A5C8FF}
+html[data-theme="dark"] .ac-v.k-is,html[data-theme="dark"] .ac-chips li.k-is .ac-chip-b{color:#38BDF8}
+html[data-theme="dark"] .ac-v.k-are,html[data-theme="dark"] .ac-chips li.k-are .ac-chip-b{color:#A5B4FC}
+html[data-theme="dark"] .ac-chips li.k-am{border-left-color:#A5C8FF}html[data-theme="dark"] .ac-chips li.k-is{border-left-color:#38BDF8}html[data-theme="dark"] .ac-chips li.k-are{border-left-color:#818CF8}
 html.v2 .ac-profe{background:var(--v2-surface-2,#1A2134);border-color:var(--v2-line,#222A3F)}
 html.v2 .ac-goal-say{background:var(--v2-surface-2,#1A2134);border-color:var(--v2-line,#222A3F)}
 @media (prefers-reduced-motion:no-preference){.ac-profe{animation:acProfeIn .35s ease-out both}@keyframes acProfeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
