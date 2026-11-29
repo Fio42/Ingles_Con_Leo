@@ -266,3 +266,25 @@
 .hm-faq.is-collapsed .hm-faq-more{display:none}
 .hm-faq-toggle{margin-top:14px;background:none;border:1px solid var(--v2-line);color:var(--v2-text);border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
 .hm-faq-toggle:hover{border-color:var(--v2-line-strong)}
+
+/* Fase 4: Riso en la presentación de la membresía y su invitación discreta */
+.hm-riso-img{position:absolute;top:12px;right:14px;width:84px;height:auto;filter:drop-shadow(0 8px 14px rgba(20,24,60,.18))}
+:has(> .hm-riso-img){position:relative}
+.hm-riso-img + h3{padding-right:92px;min-height:64px}
+.hm-riso-inv{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:2px;max-width:min(340px,calc(100vw - 24px));
+  background:var(--card,#fff);border:1px solid var(--line,#E4E6EB);border-radius:18px;box-shadow:0 14px 34px -14px rgba(15,20,40,.35);padding:4px 4px 4px 6px;
+  opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .25s ease}
+.hm-riso-inv.is-on{opacity:1;transform:none}
+.hm-riso-inv__a{display:flex;align-items:center;gap:8px;min-height:48px;background:none;border:0;padding:2px 4px;font:inherit;font-size:.9rem;line-height:1.25;color:var(--ink,#1B2333);text-align:left;cursor:pointer;border-radius:14px}
+.hm-riso-inv__a img{flex:none;width:34px;height:auto}
+.hm-riso-inv__a b{color:var(--blue,#3554F0)}
+.hm-riso-inv__x{flex:none;width:40px;height:40px;border:0;background:none;font-size:1.4rem;line-height:1;color:var(--ink-soft,#6B7280);border-radius:50%;cursor:pointer}
+.hm-riso-inv__a:focus-visible,.hm-riso-inv__x:focus-visible{outline:3px solid var(--blue,#3554F0);outline-offset:2px}
+@media(min-width:900px){.hm-riso-inv{bottom:24px;right:24px}}
+html[data-theme="dark"] .hm-riso-inv{background:#151925;border-color:#2A3145}
+html[data-theme="dark"] .hm-riso-inv__a{color:#F3F5FB}
+html[data-theme="dark"] .hm-riso-inv__a b{color:#93A5FF}
+body:has(.leobot-panel.open) .hm-riso-inv{display:none}
+@media(prefers-reduced-motion:reduce){.hm-riso-inv{transition:none}}
+/* Las cinco habilidades en dos columnas también en el teléfono: la sección ocupa la mitad */
+@media(max-width:599px){.hm-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hm-skills .hm-skill{flex-direction:column;gap:8px;padding:14px}.hm-skills .hm-skill p,.hm-skills .hm-skill small{font-size:.86rem}}

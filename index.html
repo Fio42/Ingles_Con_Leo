@@ -217,6 +217,22 @@
   </script>
 
   <!-- CÓMO FUNCIONA -->
+  <!-- SOBRE LEO -->
+  <section class="hm-sec hm-sec-alt" id="metodo-leo">
+    <div class="wrap">
+      <div class="hm-leo hm-rv">
+        <img src="leo-real.webp" alt="Leo, creador de Inglés con Leo" class="hm-leo-photo" width="168" height="168" loading="lazy">
+        <div>
+          <span class="hm-kicker">Método Leo</span>
+          <h2>Detrás del sistema está el Profe Leo 👋</h2>
+          <p>Con más de 12 años de experiencia, yo diseño el método, creo las clases, preparo y mejoro los ejercicios y decido cómo se enseña, con explicaciones sencillas y ejemplos que sí vas a usar. La tecnología se adapta a ti; la forma de enseñar es mía.</p>
+          <ul class="hm-chips"><li>+12 años enseñando inglés</li><li>Método creado por Leo</li></ul>
+          <p><a href="sobre-leo.html" class="hm-link">Conoce al Profe Leo →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="hm-sec">
     <div class="wrap">
       <div class="hm-head hm-rv">
@@ -321,22 +337,6 @@
     </div>
   </section>
 
-  <!-- SOBRE LEO -->
-  <section class="hm-sec hm-sec-alt" id="metodo-leo">
-    <div class="wrap">
-      <div class="hm-leo hm-rv">
-        <img src="leo-real.webp" alt="Leo, creador de Inglés con Leo" class="hm-leo-photo" width="168" height="168" loading="lazy">
-        <div>
-          <span class="hm-kicker">Método Leo</span>
-          <h2>Detrás del sistema está el Profe Leo 👋</h2>
-          <p>Con más de 12 años de experiencia, yo diseño el método, creo las clases, preparo y mejoro los ejercicios y decido cómo se enseña, con explicaciones sencillas y ejemplos que sí vas a usar. La tecnología se adapta a ti; la forma de enseñar es mía.</p>
-          <ul class="hm-chips"><li>+12 años enseñando inglés</li><li>Método creado por Leo</li></ul>
-          <p><a href="sobre-leo.html" class="hm-link">Conoce al Profe Leo →</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- TESTIMONIOS -->
   <section class="hm-sec home-testimonials" aria-labelledby="testimonios-title">
     <div class="wrap">
@@ -399,13 +399,14 @@
             <li>Práctica ilimitada, repaso de errores y estadísticas</li>
             <li>Reto diario de 5 ejercicios para cuidar tu racha</li>
             <li>Preparación para TOEFL, IELTS, TOEIC y Cambridge</li>
+            <li>Y más</li>
           </ul>
           <a href="miembros.html?pagar=1" class="hm-btn hm-btn-primary hm-btn-block">Hazte miembro</a>
           <p class="hm-plan-note">Cancela cuando quieras · Tarjeta, PayPal o Mercado Pago</p>
         </div>
         <div class="hm-ai">
           <span class="hm-ai-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" fill="currentColor"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor"/></svg>Riso</span>
-          <h3>Riso: apoyo extra cuando lo necesitas</h3>
+          <img src="riso/img/riso-neutro.webp" alt="Riso, el asistente de Inglés con Leo" class="hm-riso-img" width="88" height="106" loading="lazy" decoding="async"><h3>Riso: apoyo extra cuando lo necesitas</h3>
           <p>Parte del método del Profe Leo. Cuando algo no queda claro, Riso, el asistente de Inglés con Leo, te explica tus errores en español sencillo y complementa tus clases, sin cambiar tu calificación.</p>
           <ul>
             <li>Te explica por qué fallaste</li>
@@ -677,6 +678,24 @@
   addEventListener('keydown', loadChatbot, true);
   if(document.readyState === 'complete') scheduleChatbot();
   else addEventListener('load', scheduleChatbot);
+})();
+</script>
+<div class="hm-riso-inv" id="risoInv" hidden><button type="button" class="hm-riso-inv__a" id="risoInvA"><img src="riso/img/riso-neutro.webp" alt="" width="34" height="41" decoding="async"><span>¿Necesitas ayuda para empezar? <b>Riso puede guiarte</b></span></button><button type="button" class="hm-riso-inv__x" id="risoInvX" aria-label="Cerrar la invitación de Riso">&times;</button></div>
+<script>
+/* Fase 4: invitación discreta de Riso. Aparece una sola vez por visita, cuando la persona ya bajó más allá del inicio
+   (no al cargar), no abre ningún panel por sí sola y se puede cerrar (no vuelve en 14 días). Al tocarla se abre la ayuda
+   existente en «¿Por dónde empiezo?». No usa IA ni llama al servidor. */
+(function(){
+  var K = 'icl.riso.inv', box = document.getElementById('risoInv'); if(!box) return;
+  try{ var t = +localStorage.getItem(K) || 0; if(Date.now() - t < 14 * 864e5 || sessionStorage.getItem(K)) return; }catch(e){}
+  function ver(){ if(scrollY < innerHeight * 0.9) return; removeEventListener('scroll', ver); try{ sessionStorage.setItem(K, '1'); }catch(e){} box.hidden = false; requestAnimationFrame(function(){ box.classList.add('is-on'); }); }
+  addEventListener('scroll', ver, { passive: true });
+  function cerrar(recordar){ box.classList.remove('is-on'); setTimeout(function(){ box.hidden = true; }, 200); if(recordar) try{ localStorage.setItem(K, String(Date.now())); }catch(e){} }
+  document.getElementById('risoInvX').onclick = function(){ cerrar(true); };
+  document.getElementById('risoInvA').onclick = function(){
+    cerrar(false);
+    (function abrir(n){ if(window.LeoBotAPI && LeoBotAPI.abrir) return LeoBotAPI.abrir('start'); dispatchEvent(new Event('pointerdown')); if(n < 30) setTimeout(function(){ abrir(n + 1); }, 150); })(0);
+  };
 })();
 </script>
 <script>
