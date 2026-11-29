@@ -95,3 +95,26 @@ html.v2 .btn-primary,html.v2 .ac-btn-primary{background:linear-gradient(180deg,c
 html.v2 .btn-primary:active,html.v2 .ac-btn-primary:active{transform:translateY(var(--v2-lip)) scale(.985);box-shadow:0 0 0 var(--v2-brand-lip),inset 0 1px 0 rgba(255,255,255,.22);transition-duration:50ms}
 html.v2 .btn-primary:focus-visible,html.v2 .ac-btn-primary:focus-visible{outline:3px solid var(--k-focus,#2D4BF0);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ html.v2 .btn-primary:hover,html.v2 .ac-btn-primary:hover,html.v2 .btn-primary:active,html.v2 .ac-btn-primary:active{transform:none} }
+
+/* ===== Fase 6 · Acción recomendada (una por pantalla): .k-btn--hero / .ac-cta-hero =====
+   Entra con un pequeño impulso, hace UN destello al aparecer, relieve inferior más marcado, brillo suave al pasar
+   el ratón y hundimiento físico al tocar. Nada se repite en bucle. Con «reducir movimiento» queda estática. */
+.k-scope .k-btn--hero,html.v2 .ac-cta-hero{position:relative;overflow:hidden;isolation:isolate;--k-lip:5px;--v2-lip:5px;
+  box-shadow:0 5px 0 var(--k-b-lip,var(--v2-brand-lip)),0 16px 30px -14px color-mix(in srgb,var(--k-b-bg,var(--v2-brand)) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
+.k-scope .k-btn--hero::before,html.v2 .ac-cta-hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:radial-gradient(120% 140% at 50% -40%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+.k-scope .k-btn--hero::after,html.v2 .ac-cta-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%)}
+@media (prefers-reduced-motion:no-preference){
+  .k-scope .k-btn--hero,html.v2 .ac-cta-hero{animation:k-hero-in .42s .12s cubic-bezier(.2,1.25,.4,1) both}
+  .k-scope .k-btn--hero::after,html.v2 .ac-cta-hero::after{animation:k-hero-shine 1.1s .7s ease-out 1 both}
+  @media (hover:hover){
+    .k-scope .k-btn--hero:hover::after,html.v2 .ac-cta-hero:hover::after{animation:k-hero-shine .9s ease-out 1 both}
+    .k-scope .k-btn--hero:hover,html.v2 .ac-cta-hero:hover{transform:translateY(-2px);filter:brightness(1.06) saturate(1.05)}
+  }
+  .k-scope .k-btn--hero:active,html.v2 .ac-cta-hero:active{transform:translateY(5px) scale(.98);box-shadow:0 0 0 var(--k-b-lip,var(--v2-brand-lip)),0 6px 12px -10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2);transition-duration:60ms}
+}
+@keyframes k-hero-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes k-hero-shine{to{transform:translateX(130%)}}
+.k-scope .k-btn--hero:focus-visible,html.v2 .ac-cta-hero:focus-visible{outline:3px solid var(--k-focus,#2D4BF0);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){ .k-scope .k-btn--hero,html.v2 .ac-cta-hero{animation:none} .k-scope .k-btn--hero::after,html.v2 .ac-cta-hero::after{display:none} }

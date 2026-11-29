@@ -61,11 +61,11 @@
     var html = '<div class="v2-screen v2-practicar v5-practicar v5-ancho v2-stack">' +
       '<header class="v5-hi"><p class="v5-hi__eyebrow">Practicar</p><h1 class="v2-h1">' + (pi.resume ? 'Sigue donde te quedaste' : 'Aprende algo hoy') + '</h1></header>' +
       '<div class="v5-practicar__grid"><div>' +
-      '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2PlanT"><div class="v5-mision__art v5-mision__art--plan" aria-hidden="true">' + (I4.practicar || A.ICO.target) + '</div><span class="v2-next__eyebrow">' + (pi.resume ? 'Tu sesión a medias' : 'Tu práctica de hoy') + '</span>' +
+      '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2PlanT"><div class="v5-mision__art v5-mision__art--plan' + (A.HERO ? ' v5-mision__art--hero' : '') + '" aria-hidden="true">' + ((A.HERO && A.HERO.practicar) || I4.practicar || A.ICO.target) + '</div><span class="v2-next__eyebrow">' + (pi.resume ? 'Tu sesión a medias' : 'Tu práctica de hoy') + '</span>' +
         '<h2 id="v2PlanT">' + (pi.resume ? 'Continuar mi práctica' : 'Empezar mi práctica') + '</h2>' +
         '<div class="v2-next__meta">' + (pi.dur ? '<span>' + esc(pi.dur) + '</span>' : '') + (pi.level ? '<span>' + esc(pi.level) + '</span>' : '') + '</div>' +
         (V2D.whyPlan ? '<p class="v2-next__why">' + esc(pi.resume && pi.left ? 'Por qué: te ' + (pi.left === 1 ? 'queda 1 ejercicio' : 'quedan ' + pi.left + ' ejercicios') + ' de la sesión que empezaste.' : V2D.whyPlan(mis, pi.level)) + '</p>' : '') +
-        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1" data-v2-plan>' + (pi.resume ? 'Continuar' : 'Empezar') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn--lg btn--block btn--hero" href="plan-estudio.html?empezar=1" data-v2-plan>' + (pi.resume ? 'Continuar' : 'Empezar') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         '<a class="v2-next__alt" href="plan-estudio.html">Cambiar duración o dificultad</a></section>' +
       '</div><div class="v2-stack-sm">' +
       '<section aria-label="O elige tú" class="v2-stack-sm"><h2 class="v2-eyebrow">O elige tú</h2><div class="v5-tiles">' +

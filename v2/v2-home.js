@@ -80,7 +80,7 @@
         profe('Lección ' + nx.n + ' de ' + nx.c.total) +
         segs(nx.c, nx.n) +
         (V2D.whyCourse ? whyLine(V2D.whyCourse(nx, acad)) : '') +
-        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn--lg btn--block btn--hero" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         (fresh ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
     } else if(nx && nx.state === 'done'){
       var sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });

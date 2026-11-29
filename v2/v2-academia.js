@@ -61,7 +61,7 @@
         '<h2 id="v2RtNext">' + esc(cur.next.title) + '</h2>' +
         '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total + '</small></span></div>' +
         segsH(cur, cur.next.n) +
-        '<a class="btn btn--lg btn--block" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>' : '') +
+        '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>' : '') +
       '<div data-v5-eval></div>' +
       '<section class="v5-viaje v5-viaje--comp" aria-label="Tu avance por etapas">' +
         '<div class="v5-viaje__track">' + K.STAGES.map(function(sg, si){ var items = list.slice(sg.from, sg.to); if(!items.length) return '';
