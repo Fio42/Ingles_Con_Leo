@@ -345,3 +345,5 @@ html.v2[data-theme="dark"] .k-scope .v2-stage__dots .v2-dot--won{background:var(
 html.v2[data-theme="dark"] .k-scope .k-badge.is-ready{background:radial-gradient(closest-side,rgba(142,116,255,.16),transparent)}
 .k-scope .k-next-badge .k-bar__fill{background:var(--k-award)!important}
 .k-scope .k-v5-nb-cta{margin-top:10px}
+.k-scope .k-next-badge .k-bar__fill{background:var(--k-award)!important}
+.k-scope .k-v5-nb-cta{margin-top:10px}
