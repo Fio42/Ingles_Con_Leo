@@ -32,7 +32,8 @@
     var reg = window.ICL_ACADEMIA; if(!reg || !reg.apps) return false;
     Object.keys(reg.apps).forEach(function(id){ var a = reg.apps[id]; if(a.__prev) return; a.__prev = true;
       a.mode = function(){ return 'member'; };
-      a.badge = function(){ return Promise.resolve(won.indexOf(id) >= 0 ? { score_pct: 90, awarded_at: new Date(Date.now() - (IDS.indexOf(id) + 1) * 86400000).toISOString() } : null); };
+      a.badge = function(){ var DIAS = { 'wh': 1, 'can': 2, 'in-on-at': 3, 'presente-simple': 5, 'there-is-are': 6, 'to-be': 12, 'pronombres': 9, 'articulos': 4, 'posesivos': 7, 'do-does': 8, 'presente-continuo': 10 };   // fechas que no siguen el orden de la lista, para comprobar la vitrina
+        return Promise.resolve(won.indexOf(id) >= 0 ? { score_pct: 90, awarded_at: new Date(Date.now() - (DIAS[id] || 11) * 86400000).toISOString() } : null); };
       if(a.visible) a.visible = function(){ return true; };
     });
     return true;

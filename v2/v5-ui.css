@@ -285,3 +285,63 @@ html:not([data-theme="dark"]) .k-scope .k-v5-semana,html:not([data-theme="dark"]
   html.v2.v2-app .k-scope .k-v5-hi .v2-h1{font-size:clamp(30px,8.4vw,40px)!important}
   .k-scope .v2-home.k-v5-home{gap:14px}
 }
+
+/* ---------- Fase 3 · Academia: primero continuar; recorrido compacto; escritorio en dos columnas ---------- */
+.k-scope .k-v5-route__grid{display:flex;flex-direction:column;gap:14px}
+.k-scope .k-v5-route__etapas{display:flex;flex-direction:column;gap:10px}
+.k-scope .k-v5-hi--comp .v2-h1{font-size:clamp(28px,7vw,40px)}
+/* Recorrido compacto: tres etapas en una fila, objetivo y avance debajo */
+.k-scope .k-v5-viaje--comp{padding:14px 16px;gap:10px;border-radius:22px}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__track{flex-direction:row;gap:0}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__st{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:0 6px 0 0;min-width:0}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__st:not(:last-child)::before{left:36px;right:6px;top:15px;bottom:auto;width:auto;height:3px}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__node{width:32px;height:32px;font-size:13px}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__node b{font-size:11px}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__t small{font-size:10px}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__t b{font-size:14px;line-height:1.15}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__t em{font-size:11.5px;line-height:1.25}
+.k-scope .k-v5-viaje--comp .k-v5-viaje__meta{font-size:13px}
+.k-scope .k-v5-viaje--comp .v2-route-sum b{font-size:15px}
+/* Evaluación disponible: acceso directo, violeta (insignias) */
+.k-scope .k-v5-eval__a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;text-decoration:none;color:var(--k-text);
+  background:radial-gradient(110% 120% at 0% 0%,rgba(142,116,255,.20),transparent 60%),var(--k-surface);border:1px solid color-mix(in srgb,var(--k-award) 40%,var(--k-line))}
+.k-scope .k-v5-eval__em{flex:none;width:52px;height:52px}
+.k-scope .k-v5-eval__t{flex:1;min-width:0}
+.k-scope .k-v5-eval__t small{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--k-award-text)}
+.k-scope .k-v5-eval__t b{display:block;font-size:16px;font-weight:900;line-height:1.2}
+.k-scope .k-v5-eval__t em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--k-text-2)}
+.k-scope .k-v5-eval__a .k-btn{flex:none;margin-bottom:3px}
+@media (max-width:420px){ .k-scope .k-v5-eval__a{flex-wrap:wrap} .k-scope .k-v5-eval__a .k-btn{width:100%} }
+.k-scope .k-v5-eval--main .k-v5-eval__a{padding:18px}
+.k-scope .k-v5-crow-eval{margin:0 12px 0 0;flex:none;align-self:center}
+.k-scope .v2-crow.is-eval{display:flex;align-items:center}
+/* Etapa aprobada: su cabecera lleva la marca de completada */
+html.v2 .k-scope .v2-stage.is-aprobada > summary{box-shadow:inset 4px 0 0 var(--k-ok)}
+.k-scope .v2-stage.is-aprobada .v2-stage__pill{background:var(--k-ok-tint)!important;color:var(--k-ok-text)!important}
+html.v2[data-theme="dark"] .k-scope .v2-stage > summary{background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--k-st) 18%,transparent),transparent 45%),var(--k-surface-2)}
+html.v2[data-theme="dark"] .k-scope .v2-stage__dots .v2-dot{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+html.v2[data-theme="dark"] .k-scope .v2-stage__dots .v2-dot--won{background:var(--k-st)}
+/* Escritorio: la ruta deja de ser una columna estrecha. Izquierda continuar y etapas; derecha el recorrido (fijo al desplazar) */
+@media (min-width:1100px){
+  html.v2.v2-app .ac-wrap:has(> .k-v5-ancho),html.v2.v2-app main:has(> .k-v5-route){max-width:calc(1060px + 2 * var(--v2-pad))!important}
+  .k-scope .k-v5-route__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);grid-template-areas:"m v" "e v" "s v";gap:16px 24px;align-items:start}
+  .k-scope .k-v5-route__mision{grid-area:m}
+  .k-scope .k-v5-route__grid > [data-v5-eval]{grid-area:e}
+  .k-scope .k-v5-route__grid > .k-v5-viaje{grid-area:v;position:sticky;top:calc(var(--v2-top-h,56px) + 16px)}
+  .k-scope .k-v5-route__etapas{grid-area:s}
+  .k-scope .k-v5-viaje--comp .k-v5-viaje__track{flex-direction:column}
+  .k-scope .k-v5-viaje--comp .k-v5-viaje__st{flex-direction:row;align-items:flex-start;gap:12px;padding:0 0 12px}
+  .k-scope .k-v5-viaje--comp .k-v5-viaje__st:not(:last-child)::before{left:15px;right:auto;top:36px;bottom:2px;width:3px;height:auto}
+  .k-scope .k-v5-viaje--comp .k-v5-viaje__t b{font-size:16px}
+  .k-scope .k-v5-viaje--comp .k-v5-viaje__t em{font-size:13px}
+}
+/* Sin repetir: los aprobados por etapa están en cada etapa; el recorrido dice dónde estás y cuánto llevas en total */
+.k-scope .k-v5-viaje--comp .k-v5-viaje__t em{display:none}
+.k-scope .k-v5-mision .k-v5-profe{max-width:calc(100% - 120px)}
+@media (min-width:1024px){ .k-scope .k-v5-mision .k-v5-profe{max-width:calc(100% - 170px)} }
+/* Logros: insignia con evaluación lista */
+.k-scope .k-badge.is-ready svg{opacity:.9!important;filter:none!important}
+.k-scope .k-v5-lista{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;background:var(--k-award-tint);color:var(--k-award-text)}
+html.v2[data-theme="dark"] .k-scope .k-badge.is-ready{background:radial-gradient(closest-side,rgba(142,116,255,.16),transparent)}
+.k-scope .k-next-badge .k-bar__fill{background:var(--k-award)!important}
+.k-scope .k-v5-nb-cta{margin-top:10px}
