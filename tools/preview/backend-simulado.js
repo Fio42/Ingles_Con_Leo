@@ -4,6 +4,8 @@
    Los datos de progreso viven en el localStorage de localhost, nunca en la nube. Nada de esto se publica. */
 /* Escenarios de alumno para revisar el diseño (solo vista previa): ?escenario=nuevo | sinprogreso | curso | hoy | vuelve | todo
    Siembra sesiones de práctica en el localStorage de localhost y responde academia_progress, academia_badges y mistake_stats simulados. */
+/* La Academia simulada deja una sesión ficticia (solo en esa página); en el resto de la vista previa se quita */
+try{ if(!/academia\.html$/.test(location.pathname)) localStorage.removeItem('sb-preview-auth-token'); }catch(e){}
 const LeoEscenario = (function(){
   const K = 'leo_prev_esc';
   try{ const q = new URLSearchParams(location.search).get('escenario'); if(q) localStorage.setItem(K, q); }catch(e){}
@@ -35,6 +37,8 @@ const LeoEscenario = (function(){
   return { esc, progress, badges, mistakes };
 })();
 const LeoBackend = (function(){
+  /* vista previa: un miembro simulado deja la misma pista de membresía que backend.js (la barra muestra Progreso) */
+  try{ const q = new URLSearchParams(location.search).get('as'); if(q === 'miembro') localStorage.setItem('leo_member_hint', JSON.stringify({ m: 1, t: Date.now() })); else if(q) localStorage.removeItem('leo_member_hint'); }catch(e){}
   const KEY = 'leo_prev_tier';
   try{ const q = new URLSearchParams(location.search).get('as'); if(q && ['visitante', 'gratis', 'miembro'].indexOf(q) !== -1) localStorage.setItem(KEY, q); }catch(e){}
   const tier = () => { try{ return localStorage.getItem(KEY) || 'visitante'; }catch(e){ return 'visitante'; } };
