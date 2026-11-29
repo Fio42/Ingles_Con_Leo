@@ -964,7 +964,7 @@
       var via = '?tema=' + encodeURIComponent(t.id) + '&via=rec', out = [];
       if(t.article) out.push({ k: 'articulo', href: t.article + via, text: 'Leer la explicación' });
       else if(t.glossary) out.push({ k: 'glosario', href: '/glosario/' + t.glossary + '/' + via, text: 'Ver la ficha del glosario' });
-      if(mode === 'member' && !OPEN_FREE && t.family) out.push({ k: 'practica', href: SITE.plan + '?foco=' + encodeURIComponent(t.family) + '&tema=' + encodeURIComponent(t.id) + '&empezar=1', text: 'Practicar con otros ejercicios' });
+      if(mode === 'member' && t.family && !OPEN_FREE) out.push({ k: 'practica', href: SITE.plan + '?foco=' + encodeURIComponent(t.family) + '&tema=' + encodeURIComponent(t.id) + '&empezar=1', text: 'Practicar con otros ejercicios' });
       else out.push({ k: 'practica', href: SITE.practica + '?skill=grammar&tema=' + encodeURIComponent(t.id), text: 'Practicar con otros ejercicios' });
       return out;
     }catch(e){ return []; }
