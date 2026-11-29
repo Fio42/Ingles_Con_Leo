@@ -88,6 +88,24 @@ const CAP = process.env.CAP;
     assert.strictEqual(await V.$('.ac-card-act'), null, 'entrar a mano no abre la lección');
   });
 
+  await test('ARTÍCULO: el botón lleva al curso TO BE y, sin cuenta, el registro vuelve al curso', async()=>{
+    await V.goto(base + '/articulo-verbo-to-be.html'); await V.waitForTimeout(800);
+    const href = await V.$eval('.ap-course a', a => a.getAttribute('href'));
+    assert.strictEqual(href, 'academia.html?curso=to-be&desde=articulo-verbo-to-be');
+    await V.goto(base + '/academia.html?nube=1&curso=to-be&desde=articulo-verbo-to-be'); await V.waitForTimeout(1500);
+    assert.ok(/#\/curso\/to-be$/.test(V.url()), V.url());
+    const reg = await V.$eval('#acRoot a[href^="miembros.html?modo=registro"]', a => a.getAttribute('href'));
+    assert.strictEqual(reg, 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=to-be'));
+    assert.strictEqual(await V.evaluate(() => sessionStorage.getItem('leo_ac_desde')), 'articulo-verbo-to-be');
+  });
+
+  await test('ARTÍCULO: una cuenta gratis que vuelve del registro (?curso=to-be&cuenta=nueva) cae en TO BE con sus 5 lecciones', async()=>{
+    await F.goto(base + '/academia.html?nube=1&curso=to-be&cuenta=nueva'); await F.waitForTimeout(1800);
+    assert.ok(/#\/curso\/to-be$/.test(F.url()), F.url());
+    const links = await F.$$eval('a[href*="/curso/to-be/leccion/"]', as => as.length);
+    assert.ok(links >= 5, 'lecciones: ' + links);
+  });
+
   await test('GRATIS: TO BE completo (5 lecciones con enlace y evaluación), sin pedir pago en el curso', async()=>{
     await F.goto(base + '/academia.html?nube=1#/curso/to-be'); await F.reload(); await F.waitForTimeout(1500);
     const t = await txt(F); await cap(F, 'gratis-to-be-curso');
