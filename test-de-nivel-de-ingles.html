@@ -639,7 +639,7 @@
         '<p style="color:var(--ink-faint);font-size:0.9rem;margin-top:6px;" id="ltBasis">Es un nivel estimado: se basa en tus respuestas de lectura, listening, gramática y vocabulario.</p>' +
         (r.lowEvidence && !r.inconclusive ? '<p style="color:var(--ink-faint);font-size:0.9rem;" id="ltLowEvidence">Como no pudimos usar varios audios, este rango es provisional y no cambiamos el nivel que ya tenías guardado.</p>' : '') +
         (r.skipped ? '<p style="color:var(--ink-faint);font-size:0.9rem;" id="ltSkipped">No contamos ' + r.skipped + (r.skipped === 1 ? ' pregunta de audio que no se pudo reproducir.' : ' preguntas de audio que no se pudieron reproducir.') + '</p>' : '') +
-        '<p style="color:var(--ink-faint);font-size:0.9rem;margin-top:6px;">Acertaste ' + r.right + ' de ' + r.answered + ' preguntas.</p>' +
+        '<p style="color:var(--ink-faint);font-size:0.9rem;margin-top:6px;">Acertaste ' + r.right + ' de ' + r.answered + (r.answered === 1 ? ' pregunta' : ' preguntas') + '.</p>' +
         '<div class="lt-bars">' + bars + '</div>' +
         (r.inconclusive
           ? '<div class="lt-cta-main"><p class="lt-cta-lead">Elige dónde quieres empezar a practicar.</p><h2 class="lt-cta-title">Practica a tu ritmo</h2>' +

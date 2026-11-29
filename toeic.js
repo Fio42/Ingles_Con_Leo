@@ -507,7 +507,7 @@ function renderToeicWritingItem({ card, item, results, next, nextLabel, retry })
   const wc = card.querySelector('#wordCount');
   const wt = card.querySelector('#writeTimer');
   try{ input.value = LS_P.getItem(toeicDraftKey(item.id)) || ''; }catch(e){}
-  const updateCount = ()=>{ wc.textContent = toeicWordCount(input.value) + ' palabras'; };
+  const updateCount = ()=>{ const nw = toeicWordCount(input.value); wc.textContent = nw + (nw === 1 ? ' palabra' : ' palabras'); };
   updateCount();
   let startTs = null, tick = null;
   input.addEventListener('input', ()=>{

@@ -276,6 +276,8 @@
     });
   }
   var bootWaiters = [], bootTimer = null, bootTries = 0;
+  /* La librería de Supabase llegó tarde (segundo CDN): se reintenta la conexión al momento, sin esperar el siguiente intento. */
+  try{ window.addEventListener('leo-supabase-listo', function(){ if(NUBE && bootState !== 'ready'){ bootTries = 0; clearTimeout(bootTimer); bootState = 'pending'; bootCloud(); } }); }catch(e){}
   function bootCloud(){
     if(!NUBE || bootState === 'ready') return;
     clearTimeout(bootTimer);
@@ -288,7 +290,13 @@
       // Pagina de una cuenta (su espacio local) sin sesion valida: la sesion se cerro o vencio. No es un visitante: el avance
       // sigue en el espacio de esa cuenta y se sincroniza cuando ella vuelva a iniciar sesion.
       if(r && r.reason === 'anon' && AC_SFX !== '@@g' && typeof AcademiaNube !== 'undefined' && AcademiaNube.red){ r = { ok: false, reason: 'sesion' }; AcademiaNube.red.sesionPerdida(); }
+      /* Fase 4: «cliente» = la librería de Supabase no cargó todavía. Antes caía en 'off' y la academia decía «no está
+         disponible» a visitantes, cuentas gratis y miembros. Ahora es un fallo de conexión: se reintenta y, mientras tanto,
+         un visitante sin cuenta en este navegador ve la presentación normal (crear cuenta gratis), y una cuenta, su estado
+         guardado o «No pudimos conectar con tu cuenta» con Reintentar. «No disponible» queda solo para un curso apagado. */
+      if(r && r.reason === 'cliente') r = AC_SFX === '@@g' ? { ok: false, reason: 'anon', cliente: true } : { ok: false, reason: 'failed' };
       bootState = (r && r.reason === 'anon') ? 'anon' : ((r && r.reason === 'off') ? 'off' : ((r && r.reason === 'sesion') ? 'sesion' : 'failed'));
+      if(r && r.cliente && bootTries < 6){ bootTries++; clearTimeout(bootTimer); bootTimer = setTimeout(function(){ bootState = 'pending'; bootCloud(); }, Math.min(60000, 3000 * bootTries)); }
       if(bootState === 'anon'){ mode = 'anon'; cacheMember(false); }
       else if(bootState === 'sesion') mode = cachedMember() ? 'member' : 'unknown';   // se reconecta solo cuando vuelva la sesion
       else if(bootState === 'failed') mode = cachedMember() ? 'member' : 'unknown';
@@ -999,7 +1007,7 @@
     if(target){
       mid.appendChild(el('p', { class: 'ac-hero-meta', text: 'Lección ' + target.n + ' de ' + COURSE.lessons.length + (resume ? ' · la dejaste a medias' : (dc === 0 ? ' · para empezar' : ' · sigue aquí')) }));
       mid.appendChild(el('p', { class: 'ac-hero-lesson', text: target.title }));
-      mid.appendChild(el('p', { class: 'ac-hero-meta', text: 'Unos ' + target.minutes + ' minutos' }));
+      mid.appendChild(el('p', { class: 'ac-hero-meta', text: 'Unos ' + nPal(target.minutes, 'minuto', 'minutos') }));
     } else {
       mid.appendChild(el('p', { class: 'ac-hero-meta', text: 'Curso ' + COURSE.title }));
       mid.appendChild(el('p', { class: 'ac-hero-lesson', text: 'Terminaste las ' + COURSE.lessons.length + ' lecciones' }));
@@ -1070,12 +1078,12 @@
     var goalBox = el('div', { class: 'ac-goal', 'aria-label': 'Meta semanal opcional' });
     if(!s.goal){
       goalBox.appendChild(el('span', { class: 'ac-goal-q', text: 'Meta semanal (opcional):' }));
-      CFG.weeklyGoals.forEach(function(g){ goalBox.appendChild(el('button', { type: 'button', class: 'ac-goal-opt', text: g + ' lecciones', onclick: function(){ var st = loadState(); st.goal = g; st.goalAt = Date.now(); saveState(); track('meta_semanal', { meta: g }); viewHome(); } })); });
+      CFG.weeklyGoals.forEach(function(g){ goalBox.appendChild(el('button', { type: 'button', class: 'ac-goal-opt', text: nPal(g, 'lección', 'lecciones'), onclick: function(){ var st = loadState(); st.goal = g; st.goalAt = Date.now(); saveState(); track('meta_semanal', { meta: g }); viewHome(); } })); });
     } else {
       var wc = weekCount(), g = s.goal;
       var segs = el('span', { class: 'ac-segs', 'aria-hidden': 'true' });
       for(var i = 0; i < g; i++) segs.appendChild(el('span', { class: i < wc ? 'is-on' : '' }));
-      goalBox.appendChild(el('span', { class: 'ac-goal-q', text: 'Meta semanal: ' + Math.min(wc, g) + ' de ' + g + ' lecciones' }));
+      goalBox.appendChild(el('span', { class: 'ac-goal-q', text: 'Meta semanal: ' + Math.min(wc, g) + ' de ' + nPal(g, 'lección', 'lecciones') }));
       goalBox.appendChild(segs);
       if(streak() >= 2) goalBox.appendChild(el('span', { class: 'ac-goal-q', text: 'Racha: ' + streak() + ' días' }));
       goalBox.appendChild(el('button', { type: 'button', class: 'ac-goal-opt', text: 'Cambiar', onclick: function(){ var st = loadState(); st.goal = null; st.goalAt = Date.now(); saveState(); viewHome(); } }));
@@ -1936,12 +1944,13 @@
   function otherVisibleApps(){ return otherApps().filter(function(a){ return a.visible(); }); }
   function otherOpenApps(){ return otherVisibleApps().filter(function(a){ return a.mode() === 'member'; }); }
   /* Ruta pública por etapas (solo presentación). Usa las etapas de v2-kit (K.STAGES) si están; si no, una sola lista. */
+  function nPal(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
   function routeSection(lista){
     var all = lista || [{ id: courseId, title: COURSE.title, n: COURSE.lessons.length, demo: !!DEMO }].concat(otherVisibleApps().map(function(a){ var v = a.view(); return { id: v.id, title: v.title, n: v.total }; }));
     var ST = (window.K && K.STAGES) ? K.STAGES : [{ n: 'Ruta', t: 'Todos los cursos', from: 0, to: all.length, goal: '' }];
     var sec = el('section', { class: 'ac-card ac-route-pub', 'aria-label': 'Tu ruta de aprendizaje' }); sec.__lista = all;
     sec.appendChild(el('p', { class: 'ac-eyebrow', text: 'Tu ruta de aprendizaje' }));
-    sec.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: all.length + ' cursos en ' + ST.length + (ST.length === 1 ? ' etapa' : ' etapas') + ', de cero a conversar' }));
+    sec.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: nPal(all.length, 'curso', 'cursos') + ' en ' + nPal(ST.length, 'etapa', 'etapas') + ', de cero a conversar' }));
     sec.appendChild(el('p', { class: 'ac-text', text: 'Cada curso tiene 5 lecciones cortas, práctica corregida por el Profe Leo y una evaluación con insignia. Empiezas por TO BE y avanzas a tu ritmo.' }));
     ST.forEach(function(sg, si){
       var items = all.slice(sg.from, sg.to); if(!items.length) return;
@@ -1949,7 +1958,7 @@
       st.appendChild(el('div', { class: 'ac-route-sth' }, [el('span', { class: 'ac-route-n', text: String(si + 1) }), el('span', null, [el('strong', { text: sg.t }), sg.goal ? el('small', { text: 'Al terminar: ' + sg.goal.charAt(0).toLowerCase() + sg.goal.slice(1) + '.' }) : null])]));
       var ul = el('ul', { class: 'ac-route-list' });
       items.forEach(function(c){ ul.appendChild(el('li', null, [el('a', { href: '#/curso/' + c.id, class: 'ac-route-c', onclick: function(){ track('ruta_publica_curso', { curso: c.id }); } }, [
-        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Prueba gratis' : c.n + ' lecciones' })])])); });
+        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Prueba gratis' : nPal(c.n, 'lección', 'lecciones') })])])); });
       st.appendChild(ul); sec.appendChild(st);
     });
     sec.appendChild(el('div', { class: 'ac-route-cta' }, [

@@ -7,6 +7,9 @@
    No hay backend: todo se guarda en el navegador del usuario.
    ============================================================ */
 
+/* Fase 4: cantidad + palabra con singular/plural correcto («1 ejercicio», «2 ejercicios»). Usar en todo texto armado con un número. */
+function nPal(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
+
 /* Fecha de calendario LOCAL (no UTC) como "YYYY-MM-DD". Todo el sitio
    debe usar esta función (nunca Date#toISOString().slice(0,10) directo)
    para decidir "a qué día pertenece" una sesión, la racha, o el
@@ -2774,7 +2777,7 @@ function runVocabSession({ container, level, onExit }){
     clearInflightSession('vocabulario', level);
     recordSession({ skill:'vocabulario', level, topics:['Vocabulario general'], results, startedAt });
     container.innerHTML = renderSessionSummary({
-      title:'¡Listo!', score:`Repasaste ${total} palabras · ${correct}/${total} en el mini quiz`,
+      title:'¡Listo!', score:`Repasaste ${nPal(total,'palabra','palabras')} · ${correct}/${total} en el mini quiz`,
       topics: ['Vocabulario general'], currentHref:'vocabulario.html'
     });
     wireSummaryButtons(container, ()=>runVocabSession({ container, level, onExit }));
@@ -3812,7 +3815,7 @@ function runWritingSession({ container, level, onExit }){
     clearInflightSession('writing', level);
     recordSession({ skill:'writing', level, topics:['Escritura guiada'], results, startedAt });
     container.innerHTML = renderSessionSummary({
-      title:'¡Listo!', score:`${okCount} / ${total} frases bien encaminadas`,
+      title:'¡Listo!', score:`${okCount} / ${nPal(total,'frase bien encaminada','frases bien encaminadas')}`,
       topics: ['Escritura guiada'], currentHref:'writing.html'
     });
     wireSummaryButtons(container, ()=>runWritingSession({ container, level, onExit }));
@@ -3949,7 +3952,7 @@ function runSpeakingSession({ container, level, onExit }){
     clearInflightSession('speaking', level);
     recordSession({ skill:'speaking', level, topics:['Pronunciación guiada'], results, startedAt });
     container.innerHTML = renderSessionSummary({
-      title:'¡Listo!', score:`Practicaste ${total} frases en voz alta`,
+      title:'¡Listo!', score:`Practicaste ${nPal(total,'frase','frases')} en voz alta`,
       topics: ['Pronunciación guiada'], currentHref:'speaking.html'
     });
     wireSummaryButtons(container, ()=>runSpeakingSession({ container, level, onExit }));
@@ -5003,7 +5006,7 @@ function runMixSessionCore({ container, level, onExit, onOtherSkill, isFree }){
     if(!isFree) clearInflightSession('mixto', level);
     const graded = results.filter(r=> r.isCorrect === true || r.isCorrect === false);
     const correct = graded.filter(r=>r.isCorrect).length;
-    const score = graded.length ? `${correct} / ${graded.length} correctas · ${total} ejercicios en total` : `${total} ejercicios completados`;
+    const score = graded.length ? `${correct} / ${graded.length} correctas · ${nPal(total,'ejercicio','ejercicios')} en total` : `${nPal(total,'ejercicio completado','ejercicios completados')}`;
     if(isFree){
       freeSessionEnd('mixto');
       container.innerHTML = renderFreeSessionSummary({ results: (typeof results !== 'undefined' ? results : null),
@@ -5668,8 +5671,8 @@ function renderPlanIntro(container, opts){
    pero con el texto propio que pidió Leo para esta funcion. */
 function renderPlanSessionSummary({ correct, graded, total, topics }){
   const scoreText = graded
-    ? `${correct} / ${graded} correctas · ${total} ejercicios completados · ${Math.round(correct/graded*100)}% de aciertos`
-    : `${total} ejercicios completados`;
+    ? `${correct} / ${graded} correctas · ${nPal(total,'ejercicio completado','ejercicios completados')} · ${Math.round(correct/graded*100)}% de aciertos`
+    : `${nPal(total,'ejercicio completado','ejercicios completados')}`;
   return `
     <div class="session-summary">
       <h2>¡Sesión completada!</h2>
@@ -6602,7 +6605,7 @@ async function runMistakesSessionCore({ container, mode, skillFilter }){
     const graded = results.filter(r=> r.isCorrect === true || r.isCorrect === false);
     const correct = graded.filter(r=>r.isCorrect).length;
     const wrongAgain = graded.length - correct;
-    const score = graded.length ? `${correct} / ${graded.length} correctas` : `${total} ejercicios completados`;
+    const score = graded.length ? `${correct} / ${graded.length} correctas` : `${nPal(total,'ejercicio completado','ejercicios completados')}`;
     container.innerHTML = renderSessionSummary({ title:'¡Listo!', score, topics: [sessionLabel] });
     if(graded.length){
       const scoreEl = container.querySelector('.summary-score');
@@ -9754,7 +9757,7 @@ function freeFirstOfferHtml(results, opts){
     const nCourses = (window.ACADEMIA_LIVE && typeof ACADEMIA_COURSE_BY_TEMA !== 'undefined') ? new Set(Object.keys(ACADEMIA_COURSE_BY_TEMA).map(k => ACADEMIA_COURSE_BY_TEMA[k].course)).size : 0;
     return '<div class="first-offer" data-first-offer-card><h3>¡Terminaste tu primera práctica!</h3>'
       + '<p class="first-offer-lead">Ya sabes qué necesitas reforzar. Con la membresía puedes seguir avanzando sin el límite diario.</p><ul class="first-offer-list">'
-      + (nCourses ? '<li><strong>' + nCourses + ' cursos</strong></li>' : '')
+      + (nCourses ? '<li><strong>' + nPal(nCourses, 'curso', 'cursos') + '</strong></li>' : '')
       + '<li>Evaluaciones</li><li>Insignias</li><li>Práctica ilimitada</li></ul>'
       + '<p class="first-offer-price"><strong>$2 USD al mes.</strong></p>'
       + '<div class="first-offer-actions"><a class="btn btn-primary" href="miembros.html" data-first-offer="know">Conocer la membresía</a>'
@@ -9962,7 +9965,7 @@ function runFreeVocabSession({ container, level, onOtherSkill, temaId, askedLeve
     const correct = results.filter(r=>r.isCorrect).length;
     freeSessionEnd('vocabulario');
     container.innerHTML = renderFreeSessionSummary({ results: (typeof results !== 'undefined' ? results : null),
-      title:'¡Listo!', score:`Repasaste ${total} palabras · ${correct}/${total} en el mini quiz`,
+      title:'¡Listo!', score:`Repasaste ${nPal(total,'palabra','palabras')} · ${correct}/${total} en el mini quiz`,
       topics: ['Vocabulario en contexto']
     });
     wireFreeSummaryButtons(container, {
@@ -10168,7 +10171,7 @@ function runFreeWritingSession({ container, level, onOtherSkill }){
     const okCount = results.filter(r=>r.isCorrect).length;
     freeSessionEnd('writing');
     container.innerHTML = renderFreeSessionSummary({ results: (typeof results !== 'undefined' ? results : null),
-      title:'¡Listo!', score:`${okCount} / ${total} frases bien encaminadas`,
+      title:'¡Listo!', score:`${okCount} / ${nPal(total,'frase bien encaminada','frases bien encaminadas')}`,
       topics: ['Escritura guiada']
     });
     wireFreeSummaryButtons(container, {
@@ -10302,7 +10305,7 @@ function runFreeSpeakingSession({ container, level, onOtherSkill }){
   function finish(){
     freeSessionEnd('speaking');
     container.innerHTML = renderFreeSessionSummary({ results: (typeof results !== 'undefined' ? results : null),
-      title:'¡Listo!', score:`Practicaste ${total} frases en voz alta`,
+      title:'¡Listo!', score:`Practicaste ${nPal(total,'frase','frases')} en voz alta`,
       topics: ['Pronunciación guiada']
     });
     wireFreeSummaryButtons(container, {

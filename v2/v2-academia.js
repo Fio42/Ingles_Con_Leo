@@ -78,7 +78,7 @@
           '<summary><span><small>' + sg.n + '</small><b>' + sg.t + '</b>' +
             /* Bloque C: el camino de la etapa se ve aunque esté plegada: un punto por curso (aprobado, aquí, pendiente) */
             '<span class="v2-stage__dots" aria-hidden="true">' + items.map(function(v){ return '<i class="v2-dot' + (cur && v.id === cur.id ? ' v2-dot--now' : '') + '" data-dot="' + v.id + '"></i>'; }).join('') + '</span>' +
-            '</span><span class="v2-stage__pill" data-stage-pill="' + si + '">' + items.length + ' cursos</span>' + A.UI.chevron + '</summary>' +
+            '</span><span class="v2-stage__pill" data-stage-pill="' + si + '">' + items.length + (items.length === 1 ? ' curso' : ' cursos') + '</span>' + A.UI.chevron + '</summary>' +
           '<div class="v2-stage__list v2-path">' + items.map(function(v){
             var now = cur && v.id === cur.id;
             return '<div class="v2-crow' + (now ? ' is-now' : '') + (v.done >= v.total ? ' is-done' : '') + '" data-crow="' + v.id + '">' +

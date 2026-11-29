@@ -170,7 +170,9 @@ var AcademiaNube = (function(){
     function enabled(){ return !!env.enabled && !!client(); }
 
     async function boot(localState){
-      if(!enabled()) return { ok: false, reason: 'off' };
+      /* Sin cliente de Supabase (la librería de jsdelivr no cargó: red inestable, bloqueadores, navegadores dentro de apps)
+         NO es «academia apagada»: se informa aparte para que la página reintente y no muestre «no disponible». */
+      if(!enabled()) return { ok: false, reason: env.enabled ? 'cliente' : 'off' };
       if(bloqueo() === 'sesion') return { ok: false, reason: 'sesion' };
       var sess = null;
       try{ sess = await env.getSession(); }catch(e){}
