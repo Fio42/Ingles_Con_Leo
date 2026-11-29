@@ -393,3 +393,13 @@ html.v2 .ac-route-h{font-family:var(--v2-font-display)}
   @keyframes acCoverIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes acCoverArt{from{opacity:0;transform:scale(.82) rotate(-6deg)}to{opacity:1;transform:none}}
 }
+@media (max-width:719px){
+  .ac-cover{padding:16px 14px 14px;gap:10px 12px}
+  .ac-cover-h{font-size:1.5rem}
+  .ac-cover-goal{font-size:.95rem;margin-top:6px}
+  .ac-cover-art{width:76px;height:76px}
+  .ac-cover-facts{gap:6px}
+  .ac-cover-facts li{padding:7px 10px;font-size:.82rem}
+  .ac-cover-facts strong{font-size:.95rem}
+  .ac-cover-leo small{font-size:.8rem}
+}

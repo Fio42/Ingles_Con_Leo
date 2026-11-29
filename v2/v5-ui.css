@@ -369,9 +369,9 @@ html.v2[data-theme="dark"] .k-scope .k-badge.is-ready{background:radial-gradient
 @media (min-width:1100px){ .k-scope .k-v5-mision__art--hero,.k-scope .k-v5-mision__art--hero svg{width:120px!important;height:120px!important} }
 /* Fase 6 · iconos protagonistas en tarjetas (Practicar, Inicio): sin baldosa de color; el icono trae su propio volumen */
 .k-scope .v2-task__ic--hero{background:none!important;box-shadow:none!important;border-radius:0}
-.k-scope .v2-task__ic--hero svg.ico6{width:50px;height:50px;display:block;margin:-3px}
-.k-scope .k-v5-tile .v2-task__ic--hero svg.ico6{width:56px;height:56px;margin:-6px}
+.k-scope .v2-task__ic--hero svg.ico6,.k-scope .v2-task__ic--hero svg.k-ico6{width:50px;height:50px;max-width:none;display:block;margin:-3px}
+.k-scope .k-v5-tile .v2-task__ic--hero svg.ico6,.k-scope .k-v5-tile .v2-task__ic--hero svg.k-ico6{width:56px;height:56px;max-width:none;margin:-6px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .k-scope a:hover > .v2-task__ic--hero svg.ico6,.k-scope button:hover > .v2-task__ic--hero svg.ico6{transform:translateY(-2px) rotate(-3deg);transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
+  .k-scope a:hover > .v2-task__ic--hero svg,.k-scope button:hover > .v2-task__ic--hero svg{transform:translateY(-2px) rotate(-3deg);transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
 }
 .k-scope .k-v2-perfil__sub,.k-scope .v2-perfil__sub{margin:14px 4px 6px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k-text-3)}

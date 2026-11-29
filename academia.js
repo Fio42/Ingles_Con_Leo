@@ -1198,7 +1198,7 @@
     var main = cover.querySelector('.ac-cta-hero');
     if(main && 'IntersectionObserver' in window){
       sticky.classList.add('is-off');
-      var io = new IntersectionObserver(function(en){ sticky.classList.toggle('is-off', en[0].isIntersecting); }, { threshold: 0 });
+      var io = new IntersectionObserver(function(en){ sticky.classList.toggle('is-off', en[0].isIntersecting); }, { threshold: 1, rootMargin: '0px 0px -96px 0px' });   // el botón debe verse entero y por encima de la barra inferior
       io.observe(main);
     }
     focusMain();
