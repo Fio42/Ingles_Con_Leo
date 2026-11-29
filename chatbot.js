@@ -508,6 +508,22 @@
       }
     },
 
+    /* Fase 4: orientación sobre la academia con datos que no cambian (sin cifras que puedan quedar viejas). Sin IA. */
+    academiaGuia: {
+      text:'En la academia aprendes con cursos cortos del Profe Leo, organizados por etapas: de presentarte y hablar de ti hasta sostener una conversación sencilla. Empieza por TO BE: con una cuenta gratis puedes hacer su prueba. Cada curso tiene lecciones, práctica corregida y una evaluación con insignia.',
+      options:[
+        { label:'Ver la academia →', href:'academia.html' },
+        { label:'¿Qué significa una insignia?', to:'insigniaInfo' },
+        { label:'¿Qué incluye la membresía?', to:'members' }
+      ]
+    },
+    insigniaInfo: {
+      text:'Una insignia demuestra que aprobaste la evaluación de un curso de la academia. Se gana una sola vez por curso y queda en Mis logros. No equivale a un nivel oficial (como un certificado de examen), pero sí muestra lo que ya dominas.',
+      options:[
+        { label:'Ver la academia →', href:'academia.html' },
+        { label:'Volver', to:'academiaGuia' }
+      ]
+    },
     explainPage: {
       text: buildExplainText,
       options: function(){
@@ -537,6 +553,7 @@
       options:[
         { label:'Practicar gratis →', href:'practica.html' },
         { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' },
+        { label:'Quiero seguir un curso', to:'academiaGuia' },
         { label:'¿Cómo estudio mejor?', to:'studyTips' }
       ]
     },
@@ -711,8 +728,8 @@
     members: {
       text: function(){
         return isMember()
-          ? 'Ya eres miembro. Tienes a Riso, el asistente de Inglés con Leo (explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube.'
-          : 'La membresía incluye a Riso, el asistente de Inglés con Leo (te explica tus errores, revisa tu Writing y analiza tu progreso), Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, práctica ilimitada de las 5 habilidades más Lectura y Mixto, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, y tu progreso guardado en la nube. Cuesta $2 USD al mes o $20 USD al año, y cancelas cuando quieras.';
+          ? 'Ya eres miembro. Tienes la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Riso, el asistente de Inglés con Leo, complementa el Método Leo: explica tus errores, revisa tu Writing y analiza tu progreso.'
+          : 'La membresía incluye la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Además tienes a Riso, el asistente de Inglés con Leo, que complementa el Método Leo: te explica tus errores, revisa tu Writing y analiza tu progreso. Cuesta $2 USD al mes o $20 USD al año, y cancelas cuando quieras.'
       },
       options: function(){
         var opts = [membersCta()];
