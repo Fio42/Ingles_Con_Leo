@@ -77,7 +77,7 @@ test('limit_reached usa ventana 30–90 minutos, una vez por episodio y conserva
   assert.notStrictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:ago(.49) })), 'limit_reached');
   assert.notStrictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:ago(1.51) })), 'limit_reached');
   assert.notStrictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:ago(1), lifecycle_emails:{ welcome:ago(30), limit_reached:ago(.8) } })), 'limit_reached');
-  assert.match(source, /Esperar a mañana:[\s\S]*tus 6 ejercicios se reinician solos/);
+  assert.match(source, /Continuar mañana:<\/strong> tus 6 ejercicios gratis se renuevan cada día/);   // texto aprobado en el rediseño de correos (e37d43e): sigue ofreciendo mañana gratis
 });
 
 test('limit_reset llega 24–28h solo si no volvió a practicar desde el límite', () => {
@@ -87,7 +87,8 @@ test('limit_reset llega 24–28h solo si no volvió a practicar desde el límite
   assert.notStrictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:ago(23.9) })), 'limit_reset');
   assert.notStrictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:ago(28.1) })), 'limit_reset');
   assert.strictEqual(decideChangedTrigger(free({ free_daily_limit_reached_at:hit, free_last_practice_at:ago(25.01), lifecycle_emails:{ welcome:ago(30), limit_reset:ago(24) } })), null);
-  assert.match(source, /ctaText: 'Practicar mis 6 ejercicios de hoy'/);
+  assert.match(source, /subject: 'Tus 6 ejercicios gratis de hoy ya están disponibles'/);
+  assert.match(source, /ctaText: 'Practicar mis ejercicios de hoy'/);
 });
 
 test('miembro, baja y usuario convertido no reciben los disparadores gratis', () => {
@@ -114,7 +115,7 @@ test('checkout abandonado tiene prioridad detrás del límite y no afirma fallo 
   assert.strictEqual(decideChangedTrigger(free({ checkout_started_at:ago(3), free_daily_limit_reached_at:ago(1), free_last_practice_at:ago(1.01) })), 'limit_reached');
   assert.strictEqual(decideChangedTrigger(free({ checkout_started_at:ago(3) })), 'checkout_abandoned');
   assert.notStrictEqual(decideChangedTrigger(free({ checkout_started_at:ago(4.1) })), 'checkout_abandoned');
-  assert.match(source, /subject: '¿Quieres terminar de activar tu membresía\?'/);
+  assert.match(source, /subject: 'Estás a un paso de empezar con el Método Leo'/);
   assert.doesNotMatch(source.slice(source.indexOf('checkout_abandoned:'), source.indexOf('active_free_pitch:')), /falló el pago|rechazaron la tarjeta/);
 });
 
