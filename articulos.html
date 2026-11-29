@@ -809,7 +809,7 @@
     Miembros
   </button>
 </nav>
-<script src="app.js?v=20261129r"></script>
+<script src="app.js?v=20261205f4"></script>
 <script src="video-tema.js?v=20261123a" defer></script>
 <!-- LeoBot necesita LeoBackend para reportar bugs/soporte y saber si
      hay sesion iniciada. defer: no bloquea el primer render. -->
@@ -828,13 +828,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261203a';
+    s.src = 'chatbot.js?v=20261205f4';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261203a&r=1';
+        r.src = 'chatbot.js?v=20261205f4&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

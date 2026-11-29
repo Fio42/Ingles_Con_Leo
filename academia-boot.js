@@ -19,5 +19,5 @@
   document.write('<script>if(!window.supabase){(function(){var s=document.createElement("script");s.src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js";s.async=true;s.onload=function(){try{window.dispatchEvent(new Event("leo-supabase-listo"))}catch(e){}};document.head.appendChild(s)})()}<\/script>');
   document.write('<script src="backend.js' + v + '"><\/script>');
   document.write('<script src="academia-motor.js' + v + '"><\/script>');
-  document.write('<script src="academia-nube.js?v=20261128s"><\/script>');
+  document.write('<script src="academia-nube.js?v=20261205f4"><\/script>');
 })();
