@@ -173,7 +173,7 @@ var ACADEMIA = {
             },
             {
               title: 'Con nombres y cosas',
-              text: 'Piensa en el pronombre que reemplaza al nombre. Una sola persona o cosa va con is. Varias van con are.',
+              text: 'Piensa en el pronombre que reemplaza al nombre. Si equivale a he, she o it, va con is. Si equivale a we o they, va con are.',
               note: 'La palabra you sirve para una persona (tú) o varias (ustedes) y siempre va con are.',
               table: {
                 head: ['Dices', 'Piensas', 'Usas'],
@@ -286,7 +286,7 @@ var ACADEMIA = {
                   ['you · we · they', "aren't  (también: we're not)"]
                 ]
               },
-              note: "Con I solo se dice I'm not. Nunca amn't."
+              note: "Con I, la forma corta que usamos es I'm not."
             },
             {
               title: 'Cuidado con el español',
@@ -319,7 +319,7 @@ var ACADEMIA = {
               options: ['My brother no is at home.', "My brother aren't at home.", "My brother isn't at home."], answer: 2,
               wrongWhy: {"My brother no is at home.": "En inglés not va después de is, no antes.", "My brother aren't at home.": "My brother es una persona (he). Aren't se usa con you, we y they."}, why: "My brother es una persona (he), así que usamos isn't." },
             { id: 'l3-a8', type: 'type', topic: 'neg', q: 'Escribe la forma corta de I am not.', ex: "she is not  →  she isn't", source: 'I am not →',
-              accepted: ["i'm not"], show: "I'm not", why: "Con I solo existe I'm not. Amn't no existe." }
+              accepted: ["i'm not"], show: "I'm not", why: "Con I, la forma corta que usamos es I'm not." }
           ]
         },
 
@@ -347,7 +347,7 @@ var ACADEMIA = {
             {
               title: 'Respuestas cortas',
               listen: ["Are you ready?", "Yes, I am.", "No, I'm not.", "Is she a doctor?", "Yes, she is.", "No, she isn't.", "Are they here?", "Yes, they are.", "No, they aren't."],
-              text: 'Contesta con yes o no y repite el verbo. En el sí no se usa la forma corta.',
+              text: 'Contesta con yes o no, el sujeto y am, is o are según ese sujeto: Are you ready? Yes, I am. En el sí no se usa la forma corta.',
               table: {
                 head: ['Pregunta', 'Sí', 'No'],
                 rows: [
@@ -361,7 +361,7 @@ var ACADEMIA = {
             {
               title: 'Preguntas con what, where, who y how',
               listen: ['What is your name?', 'Where are you from?', 'Who is she?', 'How are you?'],
-              text: 'Primero la palabra de pregunta, luego is o are, luego el sujeto.',
+              text: 'Primero la palabra de pregunta, luego am, is o are, luego el sujeto.',
               table: {
                 head: ['Palabra', 'Ejemplo'],
                 rows: [
@@ -374,9 +374,9 @@ var ACADEMIA = {
               note: "Con is se acorta mucho: What's your name? Where's the bank? Con are casi no se acorta al escribir."
             },
             {
-              title: 'Responde con el mismo verbo',
+              title: 'El verbo va con el sujeto',
               listen: ['Are you ready?', 'How old is your sister?', 'Am I late?'],
-              text: 'Si te preguntan con are, contestas con are. Si te preguntan con is, contestas con is.',
+              text: 'Elige am, is o are según el sujeto, al preguntar y al responder. Are you ready? Yes, I am. Is she ready? Yes, she is.',
               compare: { wrong: 'Is you ready?', right: 'Are you ready?' },
               note: 'You siempre va con are, también en preguntas. Por eso es Are you, nunca Is you.',
               items: [
@@ -397,7 +397,7 @@ var ACADEMIA = {
             { id: 'l4-a4', type: 'choice', topic: 'preg', q: 'Is she a doctor? Yes, ___.', options: ["she's", 'she am', 'she is'], answer: 2,
               wrongWhy: {"she's": "En una respuesta corta afirmativa no se acorta. Se dice Yes, she is.", "she am": "Am solo va con I. Con she usamos is."}, why: "En una respuesta corta afirmativa no se usa la forma corta: Yes, she is." },
             { id: 'l4-a5', type: 'choice', topic: 'preg', q: 'Are they at school? No, ___.', options: ["they aren't", 'they not', "they don't"], answer: 0,
-              wrongWhy: {"they not": "No basta con not. Repite el verbo: aren't.", "they don't": "Don't no se usa con to be. Repite el verbo de la pregunta: aren't."}, why: "En el no, repites el verbo con n't: No, they aren't." },
+              wrongWhy: {"they not": "No basta con not. Falta el verbo: aren't.", "they don't": "Don't no se usa con to be. Con they va aren't."}, why: "En el no, usas el verbo de they con n't: No, they aren't." },
             { id: 'l4-a6', type: 'choice', topic: 'preg', q: 'Where ___ your keys?', options: ['is', 'are', 'am'], answer: 1,
               why: 'Your keys son varias cosas (they), así que usamos are.' },
             { id: 'l4-a7', type: 'type', topic: 'preg', q: 'Completa la pregunta.', ex: "___ you happy?  →  Are", source: 'How old ___ you?',
@@ -513,15 +513,15 @@ var ACADEMIA = {
           { id: 'x-a5', type: 'error', topic: 'afirm', q: 'Una de estas frases tiene un error. Tócala.', options: ["He's 40 years old.", "She's tired.", "We's late."], wrong: 2, fix: "We're late.", why: "We are se acorta como we're." },
           { id: 'x-a6', type: 'choice', topic: 'afirm', q: '¿Cómo se dice "Tengo 18 años"?', options: ['I have 18.', 'I am have 18.', 'I am 18.'], answer: 2, why: 'La edad se dice con to be: I am 18.' },
           /* neg */
-          { id: 'x-n1', type: 'choice', topic: 'neg', q: 'We ___ late. (negativo)', options: ["isn't", "aren't", "amn't"], answer: 1, wrongWhy: {"isn't": "Isn't va con he, she e it. We va con aren't.", "amn't": "Amn't no existe en inglés estándar."}, why: "We va con are: aren't." },
+          { id: 'x-n1', type: 'choice', topic: 'neg', q: 'We ___ late. (negativo)', options: ["isn't", "aren't", "amn't"], answer: 1, wrongWhy: {"isn't": "Isn't va con he, she e it. We va con aren't.", "amn't": "Con we no se usa am: we va con aren't."}, why: "We va con are: aren't." },
           { id: 'x-n2', type: 'type', topic: 'neg', q: 'Escríbela en negativo.', ex: "He is tall.  →  He isn't tall.", source: 'It is open.', accepted: ["it isn't open", "it is not open", "it's not open"], show: "It isn't open.", why: "Agrega not después de is." },
           { id: 'x-n3', type: 'error', topic: 'neg', q: 'Una de estas frases tiene un error. Tócala.', options: ['She not is here.', "He isn't ready.", "I'm not hungry."], wrong: 0, fix: 'She is not here.', why: 'Not va después de is.' },
           { id: 'x-n4', type: 'type', topic: 'neg', q: 'Escribe la forma corta negativa.', ex: "she is not  →  she isn't", source: 'you are not →', accepted: ["you aren't", "you're not", "you are not"], show: "you aren't", why: "Con you sirven you aren't y you're not." },
           { id: 'x-n5', type: 'order', topic: 'neg', q: 'Ordena las palabras para formar una frase.', tokens: ['They', 'are', 'not', 'from', 'Brazil.'], why: 'Sujeto, are, not y luego el origen.' },
-          { id: 'x-n6', type: 'choice', topic: 'neg', q: '¿Cómo se dice "No estoy cansado"?', options: ["I amn't tired.", "I'm not tired.", 'I no tired.'], answer: 1, wrongWhy: {"I amn't tired.": "Amn't no existe en inglés estándar. Con I se dice I'm not.", "I no tired.": "Falta el verbo. En inglés se dice I'm not tired."}, why: "Con I la negación es I'm not." },
+          { id: 'x-n6', type: 'choice', topic: 'neg', q: '¿Cómo se dice "No estoy cansado"?', options: ["I amn't tired.", "I'm not tired.", 'I no tired.'], answer: 1, wrongWhy: {"I amn't tired.": "Con I, la forma corta que usamos es I'm not.", "I no tired.": "Falta el verbo. En inglés se dice I'm not tired."}, why: "Con I la negación es I'm not." },
           /* preg */
           { id: 'x-p1', type: 'type', topic: 'preg', q: 'Conviértela en pregunta.', ex: "He is happy.  →  Is he happy?", source: 'She is your teacher.', accepted: ['is she your teacher', 'is she your teacher?'], show: 'Is she your teacher?', why: 'Pasa is al inicio.' },
-          { id: 'x-p2', type: 'choice', topic: 'preg', q: 'Is Tom at work? No, ___.', options: ["he isn't", 'he not', "he don't"], answer: 0, wrongWhy: {"he not": "No basta con not. Repite el verbo: isn't.", "he don't": "Don't no se usa con to be. Repite el verbo de la pregunta: isn't."}, why: "Respuesta corta negativa: No, he isn't." },
+          { id: 'x-p2', type: 'choice', topic: 'preg', q: 'Is Tom at work? No, ___.', options: ["he isn't", 'he not', "he don't"], answer: 0, wrongWhy: {"he not": "No basta con not. Falta el verbo: isn't.", "he don't": "Don't no se usa con to be. Con he va isn't."}, why: "Respuesta corta negativa: No, he isn't." },
           { id: 'x-p3', type: 'choice', topic: 'preg', q: '___ old are you?', options: ['What', 'How', 'Who'], answer: 1, why: 'How old are you? es la pregunta por la edad.' },
           { id: 'x-p4', type: 'order', topic: 'preg', q: 'Ordena las palabras para formar una pregunta.', tokens: ['Am', 'I', 'late?'], why: 'Am va primero en la pregunta.' },
           { id: 'x-p5', type: 'error', topic: 'preg', q: 'Una de estas frases tiene un error. Tócala.', options: ['Are you tired?', 'Is your parents at home?', 'Where is she?'], wrong: 1, fix: 'Are your parents at home?', why: 'Your parents son varias personas: are.' },
