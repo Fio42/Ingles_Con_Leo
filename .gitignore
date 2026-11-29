@@ -49,3 +49,9 @@ tools/indexador/config.local.json
 
 # Banco REAL del examen (el repo es publico): nunca subir. Ver tools/academia_seed_examen.js
 private/
+
+# Documentos internos nuevos: no se suben al repositorio público (los que ya estaban siguen, ver _config.yml)
+INFORME_*.md
+BATERIA_*.md
+AUDITORIA_*.md
+SEO_*.md

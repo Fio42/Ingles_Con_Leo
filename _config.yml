@@ -1,0 +1,49 @@
+# GitHub Pages: documentos internos fuera de la publicación de inglesconleo.com.
+# Los archivos siguen en el repositorio y en la computadora: esto solo evita que el sitio los sirva.
+# Las carpetas que empiezan con «_» (_vista_previa_correos, _video_index, _respaldos_privados) ya no se publican.
+# NO excluir: robots.txt, sitemap.xml, CNAME, la llave de IndexNow (41c13...txt) ni
+# supabase/functions/leo-ai/riso-ejercicios.json (el servidor de Riso lo descarga del sitio).
+exclude:
+  # documentos internos y de estrategia
+  - "Claude outputs"
+  - docs
+  - private
+  - DEVLOG.txt
+  - README.md
+  - "AUDITORIA_*.md"
+  - "SEO_*.md"
+  - "INFORME_*.md"
+  - "BATERIA_*.md"
+  - "PLAN_*.md"
+  - "LANZAMIENTO_*.md"
+  - ACADEMIA_INTEGRACION.md
+  - MAPA_CONEXIONES.md
+  - REFUERZOS_FALTANTES.md
+  - SITE_HEALTH_REPORT.md
+  - VIDEOS_ENLACES.md
+  - "INVENTARIO_*.csv"
+  # herramientas, pruebas y resultados de pruebas
+  - tools
+  - "generar_audios_*.py"
+  - audio/leo/LEEME.txt
+  # código y esquema del servidor (el sitio no los usa)
+  - supabase_functions
+  - supabase_schema.sql
+  - supabase/RESPALDO_CORREO.md
+  - supabase/migrations
+  - supabase/pendientes
+  - supabase/rollback
+  - supabase/verify
+  - supabase/functions/brevo-check
+  - supabase/functions/libro-download
+  - supabase/functions/resend-webhook
+  - supabase/functions/stripe-checkout
+  - supabase/functions/upgrade-nudge-emails
+  - supabase/functions/leo-ai/index.ts
+  - supabase/functions/leo-ai/riso-chat.mjs
+  - supabase/functions/leo-ai/riso-motor.js
+  # lo que Jekyll ya excluye por defecto (se repite porque esta lista reemplaza la suya)
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
