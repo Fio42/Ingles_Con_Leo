@@ -159,7 +159,25 @@
   ];
   function emblem(id, o){ try{ return (A.COURSE_ART && A.COURSE_ART[id]) ? A.emblem(id, o || {}) : A.STK.book; }catch(e){ return ''; } }
 
+  /* Estado visual de un botón (biblioteca v2-botones.css): 'cargando' | 'ok' | 'error' | null. 'ok' y 'error' vuelven solos al estado normal. */
+  function boton(b, st, ms){
+    if(!b) return;
+    b.removeAttribute('aria-busy'); b.classList.remove('k-is-ok', 'k-is-error');
+    if(st === 'cargando'){ b.setAttribute('aria-busy', 'true'); return; }
+    if(st === 'ok' || st === 'error'){ void b.offsetWidth; b.classList.add(st === 'ok' ? 'k-is-ok' : 'k-is-error'); setTimeout(function(){ b.classList.remove('k-is-ok', 'k-is-error'); }, ms || 1400); }
+  }
+  /* Riso vivo para momentos educativos (lección completada, insignia): carga riso.js y su CSS solo la primera vez que hace
+     falta. Devuelve la API de Riso.montar o null si no se pudo (se sigue sin él). Con «reducir movimiento», Riso queda quieto. */
+  var risoP = null;
+  function riso(host, alto, estado){
+    if(!risoP) risoP = new Promise(function(ok){
+      if(window.Riso && window.Riso.montar) return ok(window.Riso);
+      var base = 'riso/', l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'riso.css?v=20261204a'; document.head.appendChild(l);
+      var sc = document.createElement('script'); sc.src = base + 'riso.js?v=20261204a'; sc.async = true; sc.onload = function(){ ok(window.Riso || null); }; sc.onerror = function(){ ok(null); }; document.head.appendChild(sc);
+    });
+    return risoP.then(function(R){ if(!R || !host || !host.isConnected) return null; return R.montar(host, { estado: estado || 'neutro', alto: alto || 96, etiqueta: 'Riso' }); });
+  }
   window.K = { h: h, px: pfx, $: $, $$: $$, esc: esc, fmt: fmt, root: root, countTo: countTo, bump: bump, toast: toast, sheet: sheet, modal: modal, confetti: confetti,
     ring: ring, steps: steps, MEND: MEND, barChart: barChart, lineChart: lineChart, wireCharts: wireCharts, greeting: greeting, STAGES: STAGES, emblem: emblem,
-    ART: A, SND: SND, reduced: reduced, soundSheet: soundSheet };
+    ART: A, SND: SND, reduced: reduced, soundSheet: soundSheet, boton: boton, riso: riso };
 })();

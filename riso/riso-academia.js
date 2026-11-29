@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261129r';
+  var d = document, V = '20261204a';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -22,6 +22,23 @@
 
   function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function avatar(cls, tipo) { var i = el('img', cls); i.src = IMG[tipo] || IMG.neutro; i.alt = ''; i.decoding = 'async'; i.width = 40; i.height = 48; return i; }
+  /* Riso vivo (riso.js, por capas: respira, parpadea, saluda, piensa y celebra). Se carga solo cuando hace falta, una vez.
+     Si no carga, se queda la imagen fija de siempre. Con «reducir movimiento» riso.js lo deja quieto. */
+  var VIVO = null;
+  function vivo() {
+    if (VIVO) return VIVO;
+    VIVO = new Promise(function (ok, ko) {
+      if (root.Riso && root.Riso.montar) return ok(root.Riso);
+      var css = el('link'); css.rel = 'stylesheet'; css.href = BASE + 'riso.css?v=' + V; d.head.appendChild(css);
+      var sc = el('script'); sc.src = BASE + 'riso.js?v=' + V; sc.async = true;
+      sc.onload = function () { root.Riso && root.Riso.montar ? ok(root.Riso) : ko(); }; sc.onerror = ko; d.head.appendChild(sc);
+    });
+    VIVO.catch(function () {});
+    return VIVO;
+  }
+  function animar(host, alto, estado, fijo) {
+    return vivo().then(function (R) { var api = R.montar(host, { estado: estado || 'neutro', alto: alto, etiqueta: 'Riso' }); if (fijo) fijo.remove(); return api; });
+  }
   function texto(html) { var t = d.createElement('div'); t.innerHTML = String(html == null ? '' : html); return (t.textContent || '').replace(/\s+/g, ' ').trim(); }
 
   // ---------- 1. ¿Riso está habilitado para esta cuenta? (lo decide el servidor) ----------
@@ -203,9 +220,10 @@
       '<div class="rsa__ctx" hidden><span class="rsa__ctx-t"></span><button type="button" class="rsa__ctx-q">Quitar</button></div>' +
       '<div class="rsa__msgs" aria-live="polite"></div><div class="rsa__chips"></div>' +
       '<form class="rsa__form" autocomplete="off"><textarea rows="1" maxlength="400" placeholder="Escribe tu pregunta: inglés, tu cuenta o la academia" enterkeyhint="send" aria-label="Tu pregunta para Riso"></textarea>' +
-      '<button type="submit" class="rsa__enviar" disabled>Enviar</button></form></div>';
+      '<button type="submit" class="rsa__enviar k-btn k-btn--sm" disabled>Enviar</button></form></div>';
     d.body.appendChild(raiz);
-    raiz.querySelector('.rsa__cab-av').appendChild(avatar('rsa__av', 'neutro'));
+    var cav = raiz.querySelector('.rsa__cab-av'), fijo = avatar('rsa__av', 'neutro'); cav.appendChild(fijo);
+    animar(cav, 50, 'neutro', fijo).then(function (api) { P.riso = api; }, function () {});
     P = { raiz: raiz, msgs: raiz.querySelector('.rsa__msgs'), chips: raiz.querySelector('.rsa__chips'), q: raiz.querySelector('textarea'), env: raiz.querySelector('.rsa__enviar'),
       ctx: raiz.querySelector('.rsa__ctx'), ctxTxt: raiz.querySelector('.rsa__ctx-t'), tutor: null, ejercicio: null, payload: null, ctxApp: null, explicados: {}, pasosVistos: {}, sembrado: {}, convs: {}, clave: '', conv: 0, ocupado: false, lote: [], ultimo: null };
     raiz.addEventListener('click', function (e) { if (e.target && e.target.hasAttribute('data-cerrar')) cerrar(); });
@@ -217,7 +235,7 @@
     d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') enviarLote(); });
     return P;
   }
-  function ajustar() { var q = P.q; q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 120) + 'px'; P.env.disabled = P.ocupado || !q.value.trim(); }
+  function ajustar() { var q = P.q; q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 120) + 'px'; P.env.disabled = P.ocupado || !q.value.trim(); if (P.ocupado) P.env.setAttribute('aria-busy', 'true'); else P.env.removeAttribute('aria-busy'); }
   function bajar() { P.msgs.scrollTop = P.msgs.scrollHeight; }
   function msgAlumno(t) { P.msgs.appendChild(el('div', 'rsa-m rsa-m--al', t)); bajar(); }
   function msgRiso(r) {
@@ -298,7 +316,7 @@
       : ['¿Cuándo uso do y does?', { t: 'Explícame esta página', nodo: 'explainPage' }, { t: 'Precios y pagos', nodo: 'pricing' }, { t: 'Reportar un problema', nodo: 'reportBug' }, { t: 'Hablar con Soporte', nodo: 'contact' }, 'Pasado de go'];
     P.chips.innerHTML = '';
     lista.forEach(function (x) {
-      var t = x.t || x, b = el('button', 'rsa-chip' + (x.nodo ? ' rsa-chip--ayuda' : ''), t); b.type = 'button';
+      var t = x.t || x, b = el('button', 'rsa-chip k-btn k-btn--chip' + (x.nodo ? ' rsa-chip--ayuda' : ''), t); b.type = 'button';
       b.onclick = x.nodo ? function () { if (P.ocupado) return; if (FORM[x.nodo]) { formulario(x.nodo, t); } else { msgAlumno(t); mostrarNodo(x.nodo); } } : function () { enviar(t); };
       P.chips.appendChild(b);
     });
@@ -389,9 +407,15 @@
     t = String(t || '').trim(); if (!t || P.ocupado) return;
     seguirEjercicioActual();
     P.ultimo = t; P.ocupado = true; ajustar();
+    if (P.hola && !P.hola.__fuera) {   // la bienvenida grande deja espacio a la conversación: se recoge y se libera
+      var h = P.hola; h.__fuera = true; h.style.height = h.offsetHeight + 'px'; void h.offsetHeight; h.classList.add('is-fuera');
+      setTimeout(function () { if (P.holaApi) { P.holaApi.destruir(); P.holaApi = null; } h.remove(); }, 320);
+    }
     if (!reintento) msgAlumno(t);
     P.q.value = ''; ajustar();
     var pensando = el('div', 'rsa-pensando', 'Riso está pensando…'), timer = setTimeout(function () { P.msgs.appendChild(pensando); bajar(); }, 250);
+    if (P.riso) P.riso.estado('pensando');
+    var reposo = function () { if (P.riso) P.riso.estado('neutro'); };
     // «¿Por qué?» otra vez sobre el mismo ejercicio: el alumno insiste porque todavía no lo entiende. No se supone que la
     // explicación anterior bastó: Riso lo explica desde otra perspectiva (insistencia), con el contexto del ejercicio.
     var kq = P.ejercicio && PORQUE.test(t) ? P.ejercicio.itemId + '|' + P.ejercicio.respuestaAlumno : null;
@@ -406,7 +430,7 @@
     var tarea = porque || conRiso(conc.texto, conc.sinContexto);
     var conv = P.conv;
     return Promise.resolve(tarea).then(function (r) {
-      clearTimeout(timer); pensando.remove();
+      clearTimeout(timer); pensando.remove(); reposo();
       if (conv !== P.conv) return;   // llegó tarde: el alumno ya está en otro ejercicio u otra conversación
       if (porque && r.capa === 5 && P.tutor.anotar) P.tutor.anotar(t, r.texto + (r.ej && r.ej[0] ? ' Ejemplo mostrado: ' + r.ej[0][0] : ''));
       if (kq && r.capa === 5) { P.porqueDado = P.porqueDado || {}; P.porqueDado[kq] = 1; }
@@ -414,7 +438,7 @@
       if (kq && r.capa === 5 && !porque && P.ultimoBreve) { var cl = pasosClase(); if (cl) r = Object.assign({}, r, { pasos: cl }); }
       if (P.ejercicio && PORQUE.test(t) && r.capa === 5 && !r.pasos) { var ps = pasosSiguientes(); if (ps) r = Object.assign({}, r, { pasos: ps }); }
       msgRiso(r);
-    }).catch(function () { clearTimeout(timer); pensando.remove(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
+    }).catch(function () { clearTimeout(timer); pensando.remove(); reposo(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
       .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
   }
 
@@ -504,6 +528,8 @@
     if (!P) crearPanel();
     foco = d.activeElement;
     P.raiz.hidden = false; d.documentElement.classList.add('rsa-abierto');
+    if (P.riso) { P.riso.estado('bienvenida'); clearTimeout(P.tRep); P.tRep = setTimeout(function () { if (P.riso && !P.ocupado) P.riso.estado('neutro'); }, 2600); }
+    if (!P.hola && !P.msgs.childNodes.length) { P.hola = el('div', 'rsa-hola'); P.hola.setAttribute('aria-hidden', 'true'); P.msgs.appendChild(P.hola); animar(P.hola, 128, 'bienvenida').then(function (api) { P.holaApi = api; setTimeout(function () { api.estado('neutro'); }, 3200); }, function () { P.hola.remove(); }); }
     return motorListo().then(function () {
       // El saludo solo abre una conversación general; en la de un ejercicio, Riso va directo al grano.
       if (!P.tutor) { nuevoTutor(); P.clave = 'general'; if (!opts.ejercicio && !(ULTIMO && ULTIMO.host && ULTIMO.host.isConnected)) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo }); }
@@ -555,7 +581,9 @@
     var hoy = d.getElementById('v2HoyT'); if (!hoy) return;
     var cont = hoy.parentNode; if (!cont || cont.querySelector('.rsa-tarea')) return;
     var a = el('button', 'v2-task rsa-tarea'); a.type = 'button';
-    var ic = el('span', 'v2-task__ic rsa-tarea__ic'); ic.appendChild(avatar('rsa-tarea__av', 'neutro')); a.appendChild(ic);
+    var ic = el('span', 'v2-task__ic rsa-tarea__ic'), fijoI = avatar('rsa-tarea__av', 'neutro'); ic.appendChild(fijoI); a.appendChild(ic);
+    var hoyK = 'icl.riso.saludo', hoyV = new Date().toDateString(), saluda = false; try { saluda = localStorage.getItem(hoyK) !== hoyV; if (saluda) localStorage.setItem(hoyK, hoyV); } catch (e) {}
+    animar(ic, 72, saluda ? 'bienvenida' : 'neutro', fijoI).then(function (api) { if (saluda) setTimeout(function () { api.estado('neutro'); }, 3000); }, function () {});
     var t = el('span'); t.appendChild(el('b', null, 'Pregúntale a Riso')); t.appendChild(el('small', null, 'Tus dudas de inglés, cuando las tengas')); a.appendChild(t);
     a.addEventListener('click', function () { abrir(); });
     var meta = d.getElementById('v2Goal');
@@ -591,7 +619,7 @@
     d.querySelectorAll('.leo-ai-btn span').forEach(function (t) { if (/ con Leo AI$/.test(t.textContent)) t.textContent = t.textContent.replace(/ con Leo AI$/, ' con Riso'); });
     // El porqué de la recomendación principal (Inicio y Practicar): la misma línea, con Riso al lado.
     d.querySelectorAll('.v2-next__why').forEach(function (w) {
-      if (w.querySelector('.rsa-why__av')) return;
+      if (w.querySelector('.rsa-why__av') || w.closest('.v2-home')) return;   // en Inicio, Riso ya tiene su tarjeta: una sola aparición
       w.classList.add('rsa-why'); w.insertBefore(avatar('rsa-why__av', 'neutro'), w.firstChild);
     });
   }

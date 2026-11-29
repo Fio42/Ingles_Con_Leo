@@ -1087,7 +1087,7 @@
       actions.className = 'leobot-form-actions';
       var sendBtn = document.createElement('button');
       sendBtn.type = 'button';
-      sendBtn.className = 'btn btn-primary leobot-form-send';
+      sendBtn.className = 'btn btn-primary k-btn leobot-form-send';
       sendBtn.textContent = formSpec.submitLabel;
       actions.appendChild(sendBtn);
       wrap.appendChild(textarea);
@@ -1141,6 +1141,7 @@
                 ? 'Revisa tu dato: escribe un correo válido (nombre@correo.com) o un teléfono con al menos 7 números.'
                 : 'Escribe tu correo o tu teléfono para que podamos responderte.';
               errorEl.hidden = false;
+              try{ if(window.K && K.boton) K.boton(sendBtn, 'error'); }catch(e){}
               contactInput.focus();
               return;
             }
@@ -1150,10 +1151,13 @@
         sendBtn.disabled = true;
         var originalLabel = sendBtn.textContent;
         sendBtn.textContent = 'Enviando…';
+        sendBtn.setAttribute('aria-busy', 'true');   /* estado de carga de la biblioteca de botones (v2-botones.css) */
         formSpec.onSubmit(msg, contactVal).then(function(ok){
           sending = false;
           sendBtn.disabled = false;
           sendBtn.textContent = originalLabel;
+          sendBtn.removeAttribute('aria-busy');
+          try{ if(window.K && K.boton) K.boton(sendBtn, ok ? 'ok' : 'error'); }catch(e){}
           var shown = msg.length > 140 ? msg.slice(0, 140) + '…' : msg;
           if(dest){ dest.listo(!!ok, ok ? (typeof formSpec.successText === 'function' ? formSpec.successText() : formSpec.successText) : formSpec.errorText, (!ok && formSpec.errorExtra) ? formSpec.errorExtra : []); return; }
           addUserBubble(shown);
@@ -1306,7 +1310,7 @@
       var actions = document.createElement('div');
       actions.className = 'leobot-form-actions';
       var sendBtn = document.createElement('button');
-      sendBtn.type = 'button'; sendBtn.className = 'btn btn-primary leobot-form-send';
+      sendBtn.type = 'button'; sendBtn.className = 'btn btn-primary k-btn leobot-form-send';
       sendBtn.textContent = formSpec.submitLabel;
       actions.appendChild(sendBtn);
       wrap.appendChild(actions);

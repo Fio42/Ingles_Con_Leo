@@ -44,6 +44,8 @@
       pulse(card, 'v2-fx-ok');
       if(retry) chip(node, A.STK.mend, 'Revancha superada');
       else if(COMBO_AT[run.combo]) combo(node, COMBO_AT[run.combo]);
+      /* Rediseño 2026-11: la explicación del acierto también es del Profe Leo (antes solo llevaba su foto al fallar) */
+      if(hasExplain(node)) leo(node);
     } else {
       run.bad++; if(!retry) run.combo = 0;
       SND.play('wrong'); SND.haptic([8, 40, 8]);
@@ -58,7 +60,12 @@
     c.classList.add('k-scope');
   }
   function chip(anchor, ico, text){ var c = K.h('<span class="v2-chip-fx">' + ico + text + '</span>'); c.classList.add('k-scope'); anchor.appendChild(c); }
-  /* El Profe Leo aparece solo para enseñar: en el error, junto a la explicación del motor */
+  /* ¿La retroalimentación trae una explicación (no solo el veredicto «¡Correcto!»)? */
+  function hasExplain(fb){
+    var h = fb.querySelector('.fb-head'); if(h && /·\s*\d+\s*%/.test(h.textContent)) return false;      // puntuación de pronunciación: no es una explicación
+    return Array.prototype.some.call(fb.querySelectorAll('.fb-explain, .ac-fb-p'), function(p){ return (p.textContent || '').trim().length > 10; });
+  }
+  /* El Profe Leo aparece para enseñar: junto a la explicación del motor, al acertar y al fallar */
   function leo(fb){
     if(fb.querySelector('.v2-leo-tip')) return;
     var t = d.createElement('div'); t.className = 'v2-leo-tip';
@@ -102,6 +109,17 @@
     SND.play('complete');
     if(kind === 'leccion' || firstPct >= 90) setTimeout(function(){ K.confetti(kind === 'leccion' ? .7 : .5); }, 250);
     if(kind === 'leccion' && window.V2SHELL && V2SHELL.staleStreak) V2SHELL.staleStreak();
+    if(kind === 'leccion'){
+      /* El avance del curso, visible: los tramos del curso con el de esta lección llenándose (dato real del motor) */
+      try{
+        var hp = location.hash.replace(/^#\/?/, '').split('/'), cid = hp[1], nl = parseInt(hp[3], 10), app = window.ICL_ACADEMIA && ICL_ACADEMIA.apps[cid], v = app && app.view();
+        if(v && nl){
+          var tr = ''; for(var i = 1; i <= v.total; i++){ var lz = v.lessons[i - 1] || {}; tr += '<i class="' + (i === nl ? 'is-new' : lz.done ? 'is-done' : '') + '"></i>'; }
+          box.querySelector('.v2-results__chips').insertAdjacentHTML('beforebegin', K.px('<div class="v5-avance"><div class="v5-segs v5-segs--fin" aria-label="' + v.done + ' de ' + v.total + ' lecciones del curso completadas">' + tr + '</div><small>' + (v.done >= v.total ? 'Terminaste las lecciones de ' + K.esc(v.title) + '. Te espera la evaluación.' : v.done + ' de ' + v.total + ' lecciones de ' + K.esc(v.title)) + '</small></div>'));
+        }
+      }catch(e){}
+      var rh = box.querySelector('.v2-results__top'); if(rh){ var rs = d.createElement('span'); rs.className = 'v5-res-riso'; rs.setAttribute('aria-hidden', 'true'); rh.appendChild(rs); K.riso(rs, 84, 'celebracion'); }
+    }
     var won = dayWins(kind);
     if(won.html) box.querySelector('.v2-results__chips').insertAdjacentHTML('afterend', K.px(won.html));
     whyReturn(box.querySelector('.v2-results__why'), won);
@@ -193,8 +211,10 @@
   function badgeWon(el){
     if(el.dataset.v2Done) return; el.dataset.v2Done = '1';
     var id = (location.hash.replace(/^#\/?/, '').split('/')[1]) || 'to-be';
-    var art = K.h('<div class="v2-badge-reveal">' + K.emblem(id, { shape: 'hex', size: 112, ribbon: true }) + '</div>'); art.classList.add('k-scope');
+    var sh = 'hex'; try{ var ord = Object.keys(ACADEMIA_CURSOS.courses), ix = ord.indexOf(id); sh = (K.STAGES.filter(function(s){ return ix >= s.from && ix < s.to; })[0] || {}).shape || 'hex'; }catch(e){}
+    var art = K.h('<div class="v2-badge-reveal v5-premio"><span class="v5-rayos" aria-hidden="true"></span>' + K.emblem(id, { shape: sh, size: 132, ribbon: true }) + '<span class="v5-premio__riso" aria-hidden="true"></span></div>'); art.classList.add('k-scope');
     el.parentNode.insertBefore(art, el);
+    K.riso(art.querySelector('.k-v5-premio__riso'), 92, 'celebracion');
     SND.play('achievement'); SND.haptic([20, 40, 30]);
     setTimeout(function(){ K.confetti(1); }, 200);
   }

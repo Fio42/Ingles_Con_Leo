@@ -14,6 +14,8 @@ http.createServer((req, res) => {
   if(f.indexOf(root) !== 0){ res.writeHead(403); return res.end('no'); }
   fs.readFile(f, (err, data) => {
     if(err){ res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('404 ' + p); }
+    /* Academia: con ?escenario= se dibuja como la vería un miembro con ese avance (ver academia-simulada.js) */
+    if(p === '/academia.html') data = Buffer.from(String(data).replace('<script src="academia.js', '<script src="tools/preview/academia-simulada.js"></script>\n<script src="academia.js').replace('<script src="v2/v2-init.js', '<script>try{if(/escenario=/.test(location.search)||localStorage.getItem("leo_prev_esc"))localStorage.setItem("leo_member_hint",JSON.stringify({m:1,t:Date.now()}));localStorage.setItem("sb-preview-auth-token",JSON.stringify({user:{id:"prev-miembro"}}))}catch(e){}</script>\n<script src="v2/v2-init.js'));
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });

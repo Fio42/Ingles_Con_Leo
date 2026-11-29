@@ -64,26 +64,49 @@
     var dots = '<div class="v2-wdots" aria-label="Días practicados esta semana">' + names.map(function(n, i){ return '<span class="' + (p.weekDays[i] ? 'is-on' : '') + (i === p.todayIdx ? ' is-today' : '') + '"><i>' + (p.weekDays[i] ? A.UI.check : '') + '</i>' + n + '</span>'; }).join('') + '</div>';
     var row = function(ic, c, t, sub, href, cta){ return '<' + (href ? 'a href="' + href + '"' : 'div') + ' class="v2-task"><span class="v2-task__ic v2-task__ic--' + c + '">' + ic + '</span><span><b>' + t + '</b><small>' + sub + '</small></span>' + (href ? (cta ? '<span class="v2-task__cta">' + cta + '</span>' : A.UI.chevron) : '') + '</' + (href ? 'a' : 'div') + '>'; };
     var lessonsDone = (acad || []).reduce(function(t, c){ return t + (c.done || 0); }, 0);
-    var superaste = mis ? row(I4.mend || A.STK.mend, 'mend', (function(n){ return n ? n + (n === 1 ? ' error superado' : ' errores superados') : 'Todavía sin errores superados'; })(mis.recovered.length + mis.mastered.length),
-        (mis.recoveredWeek ? mis.recoveredWeek + ' esta semana · ' : '') + mis.mastered.length + ' dominados · ' + mis.active.length + ' en refuerzo', '#metodo') : '';
-    var aprendiste = acad && acad.length ? row(I4.trophy || A.STK.trophy, 'award', won.length + (won.length === 1 ? ' curso aprobado' : ' cursos aprobados'), lessonsDone + (lessonsDone === 1 ? ' lección completada' : ' lecciones completadas') + ' en la Academia', 'academia.html#/logros', 'Ver') : '';
-    var mejora = row(I4.progreso || A.ICO.target, 'ok', 'Aciertos: ' + (acc == null ? 'sin datos aún' : acc + ' %'),
-      (cur != null && prev != null ? (cur > prev ? '+' + (cur - prev) + ' puntos frente a la semana pasada' : cur === prev ? 'Igual que la semana pasada' : 'La semana pasada acertaste ' + prev + ' %') : 'Últimos 7 días') + (lvl ? ' · nivel ' + esc(lvl) : ''));
     var quickN = mis ? (V2D.quickReview ? V2D.quickReview(mis.active) : mis.active.slice(0, 10)).length : 0;
-    var nextStep = quickN ? '<a class="btn btn--lg btn--block btn--mend v2-prog-next" href="errores.html?modo=rapido">Siguiente paso: repasa ' + (quickN === 1 ? 'tu error clave' : quickN + ' errores clave') + '</a>'
-      : '<a class="btn btn--lg btn--block v2-prog-next" href="plan-estudio.html?empezar=1">Siguiente paso: tu sesión recomendada</a>';
+    var nextStep = quickN ? '<a class="btn btn--lg btn--block btn--mend v2-prog-next" href="errores.html?modo=rapido">Repasar ' + (quickN === 1 ? 'mi error clave' : 'mis ' + quickN + ' errores clave') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>'
+      : '<a class="btn btn--lg btn--block v2-prog-next" href="plan-estudio.html?empezar=1">Empezar mi práctica de hoy <span class="k-btn__go" aria-hidden="true">→</span></a>';
     var exp = function(id, ic, c, t, sub, body){ return '<details class="v2-expand"' + (id ? ' id="' + id + '"' : '') + '><summary><span class="v2-task__ic v2-task__ic--' + c + '">' + ic + '</span><span>' + t + '<small>' + sub + '</small></span>' + A.UI.chevron + '</summary><div class="v2-expand__body">' + body + '</div></details>'; };
-    var html = '<div class="v2-screen is-wide v2-progreso v2-stack">' +
-      '<header><h1 class="v2-h1">Tu progreso</h1><p class="v2-sub">' + weekLabel() + '</p></header>' +
-      '<section class="v2-week" aria-labelledby="v2WkT"><div class="v2-week__top"><div><b id="v2WkT">' + (p.weekDaysCount ? 'Practicaste ' + p.weekDaysCount + (p.weekDaysCount === 1 ? ' día' : ' días') + ' esta semana' : 'Esta semana todavía no practicas') + '</b>' +
-        '<small>' + (p.weekDaysCount ? p.weekMin + ' minutos' + dd : 'Una sesión corta ya cuenta.') + '</small></div><span class="v2-week__streak" aria-label="Racha: ' + p.streak + ' días">' + (A.flame ? A.flame(!p.streak ? 'off' : p.practicedToday ? 'on' : 'pending') : A.STK.flame) + p.streak + '</span></div>' + dots + '</section>' +
-      (superaste ? '<section class="v2-stack-sm"><h2 class="v2-eyebrow">Lo que superaste</h2>' + superaste + '</section>' : '') +
-      (aprendiste ? '<section class="v2-stack-sm"><h2 class="v2-eyebrow">Lo que aprendiste</h2>' + aprendiste + '</section>' : '') +
-      '<section class="v2-stack-sm"><h2 class="v2-eyebrow">Está mejorando</h2>' + mejora + '</section>' +
-      nextStep +
+    /* Rediseño 2026-11 (Fase 2): resumen en dos niveles. Arriba, una sola tarjeta compacta que separa lo que suele
+       mezclarse: constancia (días), actividad (minutos), aprendizaje (lecciones y errores superados), mejora (aciertos
+       comparados con la semana anterior, solo si hay datos de las dos), logros (insignias) y el siguiente paso.
+       Practicar varios días es constancia, no prueba de aprendizaje: por eso van en filas distintas. Todo sale de datos reales. */
+    var pend = mis ? mis.active.filter(function(e){ return e.kind !== 'reading' && e.kind !== 'article'; }).length : 0;
+    var fila = function(k, val, sub, href){ return '<' + (href ? 'a href="' + href + '"' : 'div') + ' class="v2-res__row"><span class="v2-res__k">' + k + '</span><span class="v2-res__v"><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (href ? A.UI.chevron : '') + '</' + (href ? 'a' : 'div') + '>'; };
+    var nuevo = !p.any && !lessonsDone && !(mis && (mis.active.length || mis.recovered.length || mis.mastered.length));
+    /* Fase 2 del rediseño (dark first): menos informe, más aprendizaje. Tres bloques que se leen en segundos:
+       1) Constancia de esta semana (días, minutos, racha). 2) Lo que aprendiste: aciertos de ESTA semana (frente a la
+       anterior, solo si hay datos de ambas), errores superados EN TOTAL y lecciones EN TOTAL (porcentaje completado, que
+       no es lo mismo que porcentaje de aciertos). 3) Insignias y la próxima. Luego el siguiente paso. Cálculos sin cambios. */
+    var ultima = (function(){ try{ var best = ''; loadProgress().sessions.forEach(function(x){ if(x && x.skill !== 'check' && x.date > best) best = x.date; }); return best ? Math.round((new Date(V2D.ymd(new Date()) + 'T12:00:00') - new Date(best + 'T12:00:00')) / 86400000) : null; }catch(e){ return null; } })();
+    var supera = mis ? mis.recovered.length + mis.mastered.length : 0;
+    var totalLec = (acad || []).reduce(function(t, c){ return t + (c.total || 0); }, 0);
+    var aw = p.accWeek && p.accWeek.pct != null ? p.accWeek.pct : null;
+    var met = function(mod, v, l, s, up, pct, href){ return '<' + (href ? 'a href="' + href + '"' : 'div') + ' class="v5-met v5-met--' + mod + '"><span class="v5-met__v">' + v + '</span><span class="v5-met__l">' + l + '</span>' +
+      (pct != null ? '<span class="v5-bar"><i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i></span>' : '') + (s ? '<span class="v5-met__s' + (up ? ' is-up' : '') + '">' + s + '</span>' : '') + '</' + (href ? 'a' : 'div') + '>'; };
+    var proxima = (function(){ if(!acad || !acad.length) return null; var ord = V2D.courseOrder(); for(var i = 0; i < ord.length; i++){ var c = acad.filter(function(x){ return x.id === ord[i]; })[0]; if(c && won.indexOf(c.id) < 0) return c; } return null; })();
+    var resumen = nuevo
+      ? '<section class="v2-res v2-res--vacio" aria-label="Resumen"><b>Tu progreso aparecerá aquí</b><small>Después de tu primera práctica verás tus días, tus minutos y lo que vas aprendiendo.</small></section>'
+      : '<section class="v5-semana v5-entra" aria-labelledby="v5SemT"><div class="v5-semana__top"><div><span class="v5-semana__k" id="v5SemT">Constancia · esta semana</span>' +
+          (p.weekDaysCount ? '<span class="v5-big">' + p.weekDaysCount + '<small>' + (p.weekDaysCount === 1 ? 'día' : 'días') + ' · ' + p.weekMin + ' min</small></span>' : '<span class="v5-big v5-big--sm">Una sesión corta ya cuenta</span>') + '</div>' +
+          (p.streak ? '<span class="v5-racha" aria-label="Racha de ' + p.streak + ' días">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + p.streak + (p.streak === 1 ? ' día' : ' días') + '</span>' : '') + '</div>' +
+          dots + (!p.weekDaysCount && ultima != null ? '<p class="v5-semana__pie">Tu última práctica fue hace ' + ultima + (ultima === 1 ? ' día' : ' días') + '. Todo lo que aprendiste sigue aquí.</p>' : '') + (dd ? '<p class="v5-semana__pie">' + dd.replace(/^ · /, '').replace(/^./, function(c){ return c.toUpperCase(); }) + '.</p>' : '') + '</section>' +
+        '<section class="v2-stack-sm v5-entra" aria-labelledby="v5ApT"><h2 class="v2-eyebrow" id="v5ApT">Lo que aprendiste</h2><div class="v5-aprende">' +
+          met('ok', aw == null ? '–' : aw + '%', aw == null ? 'sin práctica calificada esta semana' : 'aciertos esta semana', cur != null && prev != null ? (cur > prev ? '+' + (cur - prev) + ' vs. la anterior' : cur === prev ? 'igual que la anterior' : 'la anterior: ' + prev + '%') : 'sin semana anterior', cur != null && prev != null && cur > prev, aw) +
+          (mis ? met('mend', supera, (supera === 1 ? 'error superado' : 'errores superados') + ' en total', mis.recoveredWeek ? '+' + mis.recoveredWeek + ' esta semana' : mis.active.length + ' en refuerzo', !!mis.recoveredWeek, supera + mis.active.length ? Math.round(supera / (supera + mis.active.length) * 100) : 0, '#metodo') : '') +
+          (acad && acad.length ? met('brand', lessonsDone, (lessonsDone === 1 ? 'lección' : 'lecciones') + ' en total', totalLec ? Math.round(lessonsDone / totalLec * 100) + ' % de la ruta' : '', false, totalLec ? Math.round(lessonsDone / totalLec * 100) : null) : '') +
+        '</div></section>' +
+        (acad && acad.length ? '<a class="v5-insig v5-entra" href="academia.html#/logros"><span class="v5-insig__shelf" aria-hidden="true">' + (won.length ? won.slice(-4).map(function(id){ return K.emblem(id, { shape: 'hex', size: 44, ribbon: true }); }).join('') : (proxima ? K.emblem(proxima.id, { shape: 'hex', size: 44, locked: true }) : '')) + '</span>' +
+          '<span class="v5-insig__t"><b>' + (won.length ? won.length + (won.length === 1 ? ' insignia' : ' insignias') : 'Tu primera insignia') + '</b><small>' + (proxima ? 'Próxima: ' + esc(proxima.title) + ' · ' + (proxima.finished ? 'falta la evaluación' : proxima.done + ' de ' + proxima.total + ' lecciones') : 'Ganaste todas las insignias abiertas') + '</small></span>' + A.UI.chevron + '</a>' : '');
+    var html = '<div class="v2-screen is-wide v2-progreso v5-progreso v2-stack">' +
+      '<header class="v5-hi"><p class="v5-hi__eyebrow">' + weekLabel() + (lvl ? ' · nivel ' + esc(lvl) : '') + '</p><h1 class="v2-h1">Tu progreso</h1></header>' +
+      resumen +
+      '<div class="v2-res__next"><h2 class="v2-eyebrow">Siguiente paso</h2>' + nextStep + '</div>' +
       '<section class="v2-stack-sm"><h2 class="v2-eyebrow">En detalle</h2>' +
-      (mis ? exp('metodo', I4.mend || A.STK.mend, 'mend', 'Método Leo', mis.active.length + ' en refuerzo · ' + mis.recovered.length + ' recuperados · ' + mis.mastered.length + ' dominados',
-        '<p class="panel__sub">Un error se recupera con 2 aciertos seguidos y se domina con 4. Si vuelves a fallar, empieza de nuevo.</p>' + mendChart +
+      (mis && !nuevo ? exp('metodo', I4.mend || A.STK.mend, 'mend', 'Método Leo', mis.active.length + ' en refuerzo · ' + mis.recovered.length + (mis.recovered.length === 1 ? ' recuperado · ' : ' recuperados · ') + mis.mastered.length + ' dominados',
+        '<p class="panel__sub">Un error se recupera con 2 aciertos seguidos y se domina con 4. Si vuelves a fallar, empieza de nuevo.</p>' +
+        (mis.active.length && pend !== mis.active.length ? '<p class="panel__sub"><b>' + mis.active.length + ' en refuerzo</b> son todos tus errores sin superar. De ellos, <b>' + pend + '</b> son los <b>pendientes</b> que entran en tus sesiones y en «Repasar mis errores»; los otros ' + (mis.active.length - pend) + ' son de lecturas y artículos, y se refuerzan al volver a esos textos.</p>' : '') + mendChart +
         (mis.active.length ? '<h3 class="v2-sub">En refuerzo</h3><ul class="mlist mlist--panel">' + mis.active.slice(0, 6).map(listRow).join('') + '</ul>' : '') +
         (mis.recovered.length ? '<h3 class="v2-sub">Camino a dominarlos</h3><ul class="mlist mlist--panel">' + mis.recovered.slice(0, 4).map(listRow).join('') + '</ul>' : '') +
         (mis.active.length ? '<a class="btn btn--mend btn--block" href="errores.html">Ver todos mis errores</a>' : '<p class="panel__sub">Sin errores pendientes. Cuando falles algo, aparecerá aquí para reforzarlo.</p>')) : '') +

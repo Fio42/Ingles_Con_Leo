@@ -53,7 +53,7 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261201a"></script>
+<script src="v2/v2-init.js?v=20261204a"></script>
 <!-- /Ingles con Leo 2.0 -->
 </head>
 <body>
@@ -673,13 +673,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261129r';
+    s.src = 'chatbot.js?v=20261203a';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261129r&r=1';
+        r.src = 'chatbot.js?v=20261203a&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

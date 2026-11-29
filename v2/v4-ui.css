@@ -175,3 +175,37 @@ html.v2 .feedback.show.ok .fb-head svg,html.v2 .feedback.show.ok .fb-head .ok-ic
 .k-scope .v2-here{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:999px;background:var(--k-brand);color:#fff;font-size:11px;font-weight:900;line-height:16px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .k-scope .v2-path .v2-crow.is-won .v2-crow__main small{color:var(--k-ok-text)}
 @media (prefers-reduced-motion:reduce){ .k-scope .v2-stage__dots .v2-dot--now,.k-scope .v2-crow.k-is-now .v2-node::before{animation:none!important} }
+
+/* ===== Rediseño 2026-11 · Fase 1: Practicar único ===== */
+.k-scope .v2-pick{display:flex;flex-direction:column;gap:var(--k-sp-2)}
+.k-scope .v2-pick__sub{margin:2px 0 0 var(--k-sp-6);padding-left:var(--k-sp-3);border-left:2px solid var(--k-line);display:flex;flex-direction:column;gap:var(--k-sp-2)}
+.k-scope .v2-pick__sub .v2-eyebrow{margin:6px 0 0}
+.k-scope .v2-pick__sub .v2-task{min-height:0;padding-top:10px;padding-bottom:10px}
+.k-scope #errores,.k-scope #reto,.k-scope #porHabilidadV2{scroll-margin-top:84px}
+
+/* ===== Rediseño 2026-11 · Fase 2: Progreso en dos niveles ===== */
+.k-scope .v2-res{background:var(--k-surface);border:1px solid var(--k-line);border-radius:var(--k-r-lg);padding:14px 16px 6px;box-shadow:0 2px 0 var(--k-line)}
+.k-scope .v2-res .v2-wdots{margin:0 0 6px}
+.k-scope .v2-res__row{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--k-line);color:inherit;text-decoration:none}
+.k-scope .v2-res__row:first-of-type{border-top:0}
+.k-scope .v2-res .v2-wdots + .v2-res__row{border-top:1px solid var(--k-line)}
+.k-scope .v2-res__k{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--k-text-3)}
+.k-scope .v2-res__v b{display:block;font-size:16px;font-weight:900;color:var(--k-text)}
+.k-scope .v2-res__v small{display:block;font-size:13px;font-weight:700;color:var(--k-text-2);margin-top:1px}
+.k-scope a.v2-res__row:hover .v2-res__v b{color:var(--k-brand-text)}
+.k-scope .v2-res__row svg{width:18px;height:18px;color:var(--k-text-3)}
+.k-scope .v2-res--vacio{padding:18px 16px}
+.k-scope .v2-res--vacio b{display:block;font-size:17px;font-weight:900}.k-scope .v2-res--vacio small{display:block;color:var(--k-text-2);font-weight:700;margin-top:4px}
+.k-scope .v2-res__next .v2-eyebrow{margin:0 0 8px}
+@media (min-width:900px){ .k-scope .v2-progreso .v2-res__row{grid-template-columns:130px 1fr auto} }
+
+/* ===== Rediseño 2026-11 · Fase 3: Inicio ===== */
+.k-scope .v2-next__leo{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:800}
+.k-scope .v2-next__leo img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid rgba(255,255,255,.75);background:#fff;flex:none}
+.k-scope .v2-home__cols{display:flex;flex-direction:column;gap:var(--k-sp-5)}
+.k-scope .v2-home__main,.k-scope .v2-home__side{min-width:0}
+@media (min-width:1024px){
+  .k-scope.v2-home{max-width:1040px}
+  .k-scope .v2-home__cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+  .k-scope .v2-home__side .v2-eyebrow:first-child{margin-top:0}
+}

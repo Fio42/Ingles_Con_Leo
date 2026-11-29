@@ -46,38 +46,62 @@
   function task(href, ic, c, t, s, extra){
     return '<a class="v2-task" href="' + href + '"' + (extra || '') + '><span class="v2-task__ic v2-task__ic--' + c + '">' + ic + '</span><span><b>' + t + '</b><small>' + s + '</small></span>' + chev + '</a>';
   }
+  /* Fase 2 del rediseño (dark first): pocas decisiones. Una acción principal (la práctica de hoy) y tres caminos:
+     Repasar mis errores (abre un panel con el repaso rápido, todos los errores y los de cada curso), Gramática (la habilidad
+     más usada, a un toque) y el Reto diario (la tarjeta REAL). Las demás habilidades y «Más formas» quedan plegadas.
+     No hay tarjetas vacías: sin errores, no aparece el camino de errores. */
+  var CURSOS = null, cursosPedidos = false;   // errores guardados en los cursos de la Academia (academia_progress), solo lectura
   function render(mis){
     var acc = acc30(), act = mis ? mis.active : [];
     var quick = V2D.quickReview ? V2D.quickReview(act) : act.slice(0, 10);
-    var pi = planInfo();
-    var html = '<div class="v2-screen v2-practicar v2-stack">' +
-      '<header><h1 class="v2-h1">Practicar</h1><p class="v2-sub">Te recomendamos empezar por aquí.</p></header>' +
-      '<section class="v2-next' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2PlanT"><span class="v2-next__eyebrow">' + (pi.resume ? 'Sigue donde te quedaste' : 'Tu práctica de hoy') + '</span>' +
-        '<h2 id="v2PlanT">' + (pi.resume ? 'Tu sesión recomendada' : 'Sesión recomendada') + '</h2>' +
-        (V2D.whyPlan ? '<p class="v2-next__why">' + esc(pi.resume && pi.left ? 'Por qué: te ' + (pi.left === 1 ? 'queda 1 ejercicio' : 'quedan ' + pi.left + ' ejercicios') + ' de la sesión que empezaste.' : V2D.whyPlan(mis, pi.level)) + '</p>' : '<p>Con tu nivel, tus errores recientes y lo que te toca reforzar.</p>') +
+    var pi = planInfo(), cur = CURSOS || [], curN = cur.reduce(function(t, f){ return t + f.n; }, 0);
+    var hayErr = quick.length || cur.length;
+    var g = acc.gramatica, gp = g && g.n ? Math.round(g.ok / g.n * 100) : null;
+    var tile = function(attrs, mod, ic, c, t, sub, n){ return '<' + (attrs.indexOf('href=') === 0 ? 'a ' + attrs : 'button type="button" ' + attrs) + ' class="v5-tile v5-tile--' + mod + '">' + (n ? '<span class="v5-tile__n">' + n + '</span>' : '') + '<span class="v2-task__ic v2-task__ic--' + c + '">' + ic + '</span><span><b>' + t + '</b><small>' + sub + '</small></span></' + (attrs.indexOf('href=') === 0 ? 'a' : 'button') + '>'; };
+    var html = '<div class="v2-screen v2-practicar v5-practicar v5-ancho v2-stack">' +
+      '<header class="v5-hi"><p class="v5-hi__eyebrow">Practicar</p><h1 class="v2-h1">' + (pi.resume ? 'Sigue donde te quedaste' : 'Aprende algo hoy') + '</h1></header>' +
+      '<div class="v5-practicar__grid"><div>' +
+      '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2PlanT"><div class="v5-mision__art v5-mision__art--plan" aria-hidden="true">' + (I4.practicar || A.ICO.target) + '</div><span class="v2-next__eyebrow">' + (pi.resume ? 'Tu sesión a medias' : 'Tu práctica de hoy') + '</span>' +
+        '<h2 id="v2PlanT">' + (pi.resume ? 'Continuar mi práctica' : 'Empezar mi práctica') + '</h2>' +
         '<div class="v2-next__meta">' + (pi.dur ? '<span>' + esc(pi.dur) + '</span>' : '') + (pi.level ? '<span>' + esc(pi.level) + '</span>' : '') + '</div>' +
-        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1" data-v2-plan>' + (pi.resume ? 'Continuar' : 'Empezar') + '</a>' +
+        (V2D.whyPlan ? '<p class="v2-next__why">' + esc(pi.resume && pi.left ? 'Por qué: te ' + (pi.left === 1 ? 'queda 1 ejercicio' : 'quedan ' + pi.left + ' ejercicios') + ' de la sesión que empezaste.' : V2D.whyPlan(mis, pi.level)) + '</p>' : '') +
+        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1" data-v2-plan>' + (pi.resume ? 'Continuar' : 'Empezar') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         '<a class="v2-next__alt" href="plan-estudio.html">Cambiar duración o dificultad</a></section>' +
-      '<section class="v2-stack-sm" aria-label="También puedes"><h2 class="v2-eyebrow">También puedes</h2>' +
-        (quick.length ? task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave'), 'Método Leo · los que más te cuestan ahora') : '') +
-        '<div class="v2-reto-slot" id="reto"><div class="v2-slot-real" data-real="reto"></div></div>' +
-        '<details class="v2-expand" id="v2Elegir"><summary><span class="v2-task__ic v2-task__ic--brand">' + (I4.practicar || A.ICO.target) + '</span><span>Elegir qué practicar<small>Habilidad, tema, English Rush, clases y exámenes</small></span>' + chev + '</summary>' +
-          '<div class="v2-expand__body">' +
-            '<h3 class="v2-eyebrow">Por habilidad <small>aciertos · 30 días</small></h3>' +
-            '<div class="v2-grid2 v2-grid3">' + SK.map(function(s){ var a = acc[s.k], pct = a && a.n ? Math.round(a.ok / a.n * 100) : null;
-              return '<a class="v2-skill" href="' + s.k + '.html"><span class="v2-task__ic v2-task__ic--' + s.c + '">' + (I4[s.ic] || A.ICO[s.ic]) + '</span><span><b>' + s.n + '</b><small>' + (pct == null ? 'Sin datos aún' : pct + ' % de aciertos') + '</small></span></a>'; }).join('') +
-            '</div>' +
-            task('mixto.html', I4.mix || A.STK.combo, 'brand', 'Mixto', 'Un poco de todo en una sesión') +
-            '<h3 class="v2-eyebrow">Buscar un tema</h3>' +
-            '<div class="v2-topic"><label class="v2-sr" for="v2TopicQ">Buscar un tema</label><input id="v2TopicQ" class="v2-topic__q" type="search" autocomplete="off" placeholder="Ej.: pasado, much, present perfect"><div class="v2-topic__res" id="v2TopicRes" aria-live="polite"></div></div>' +
-            '<h3 class="v2-eyebrow">Más formas de practicar</h3>' +
-            MORE.map(function(m){ return task(m.h, m.ic, m.c, m.t, m.s); }).join('') +
-          '</div></details>' +
-      '</section>' +
+      '</div><div class="v2-stack-sm">' +
+      '<section aria-label="O elige tú" class="v2-stack-sm"><h2 class="v2-eyebrow">O elige tú</h2><div class="v5-tiles">' +
+        (hayErr ? tile('data-v5-err id="errores"', 'mend', I4.mend || A.STK.mend, 'mend', 'Repasar mis errores', 'Método Leo' + (cur.length ? ' y tus cursos' : ''), quick.length || curN) : '') +
+        tile('href="gramatica.html"', hayErr ? 'gram' : 'gram v5-tile--solo', I4.grammar || A.ICO.grammar, 'brand', 'Gramática', gp == null ? 'La más usada por los alumnos' : gp + ' % de aciertos · 30 días') +
+      '</div>' +
+      '<div class="v2-reto-slot" id="reto"><div class="v2-slot-real" data-real="reto"></div></div></section>' +
+      '<details class="v2-expand" id="porHabilidadV2"><summary><span class="v2-task__ic v2-task__ic--ok">' + (I4.vocab || A.ICO.vocab) + '</span><span>Practicar por habilidad<small>Vocabulario, listening, speaking, writing y lectura</small></span>' + chev + '</summary>' +
+        '<div class="v2-expand__body"><div class="v2-grid2 v2-grid3">' + SK.map(function(s){ var a = acc[s.k], pct = a && a.n ? Math.round(a.ok / a.n * 100) : null;
+          return '<a class="v2-skill" href="' + s.k + '.html"><span class="v2-task__ic v2-task__ic--' + s.c + '">' + (I4[s.ic] || A.ICO[s.ic]) + '</span><span><b>' + s.n + '</b><small>' + (pct == null ? 'Sin datos aún' : pct + ' % de aciertos') + '</small></span></a>'; }).join('') +
+        '</div></div></details>' +
+      '<details class="v2-expand" id="v2Elegir"><summary><span class="v2-task__ic v2-task__ic--brand">' + (I4.practicar || A.ICO.target) + '</span><span>Más formas de practicar<small>Mixto, un tema concreto, English Rush, clases y exámenes</small></span>' + chev + '</summary>' +
+        '<div class="v2-expand__body">' +
+          task('mixto.html', I4.mix || A.STK.combo, 'brand', 'Mixto', 'Un poco de todo en una sesión') +
+          '<h3 class="v2-eyebrow">Buscar un tema</h3>' +
+          '<div class="v2-topic"><label class="v2-sr" for="v2TopicQ">Buscar un tema</label><input id="v2TopicQ" class="v2-topic__q" type="search" autocomplete="off" placeholder="Ej.: pasado, much, present perfect"><div class="v2-topic__res" id="v2TopicRes" aria-live="polite"></div></div>' +
+          '<h3 class="v2-eyebrow">Más formas de practicar</h3>' +
+          MORE.map(function(m){ return task(m.h, m.ic, m.c, m.t, m.s); }).join('') +
+        '</div></details>' +
+      '</div></div>' +
       (withEngine ? '<h2 class="v2-engine-h" id="v2Engine">Tu sesión por habilidad</h2>' : '') +
       '</div>';
     var el = K.h(html); el.classList.add('k-scope');
+    el.__v5 = { quick: quick, act: act, cur: cur };
     return el;
+  }
+  /* Panel «Repasar mis errores»: el repaso rápido (Método Leo), todos los errores y los de cada curso de la Academia */
+  function errSheet(info){
+    var CUR = {}; try{ CUR = ACADEMIA_CURSOS.courses; }catch(e){}
+    var h = '<div class="v5-errsheet"><h3>Repasar mis errores</h3>' +
+      (info.quick.length ? task('errores.html?modo=rapido', I4.mend || A.STK.mend, 'mend', 'Repaso rápido', (info.quick.length === 1 ? 'Tu error clave' : 'Tus ' + info.quick.length + ' errores clave') + ' · los que más te cuestan ahora') : '') +
+      (info.act.length ? task('errores.html', I4.progreso || A.ICO.target, 'brand', 'Todos mis errores', info.act.length + (info.act.length === 1 ? ' error en refuerzo' : ' errores en refuerzo') + ' · por habilidad') : '') +
+      (info.cur.length ? '<h4 class="v2-eyebrow">De tus cursos</h4>' + info.cur.map(function(f){ return task('academia.html#/curso/' + f.id + '/repaso/todo', I4.academia || A.STK.book, 'award', esc(CUR[f.id].title), f.n + (f.n === 1 ? ' punto guardado' : ' puntos guardados') + ' en el curso'); }).join('') : '') +
+      '</div>';
+    SND.play('open'); track('practicar_errores_abierto');
+    return K.sheet({ label: 'Repasar mis errores', html: K.px(h) });
   }
   /* Bloque C: mientras llegan los datos, un esqueleto con la forma de la pantalla (sin pantalla en blanco) */
   function skeleton(){ var s = d.createElement('div'); s.className = 'v2-skel-screen'; s.setAttribute('aria-hidden', 'true');
@@ -97,13 +121,35 @@
       main.classList.toggle('v2-no-engine', !withEngine);
       if(wasOpen){ fresh.querySelector('#v2Elegir').open = true; }
       wireTopics(fresh, q);
+      if(!cursosPedidos){ cursosPedidos = true; cursosConErrores(); }
+      var eb = fresh.querySelector('[data-v5-err]'); if(eb) eb.addEventListener('click', function(){ errSheet(fresh.__v5); });
+      if(location.hash === '#errores' && eb && !mount.__abierto){ mount.__abierto = true; setTimeout(function(){ errSheet(fresh.__v5); }, 120); }
+      if(location.hash === '#porHabilidad'){ var phd = fresh.querySelector('#porHabilidadV2'); if(phd) phd.open = true; }
       var dt = fresh.querySelector('#v2Elegir');
       dt.addEventListener('toggle', function(){ if(dt.open){ SND.play('open'); track('practicar_elegir_abierto'); } });
       fresh.querySelector('[data-v2-plan]').addEventListener('click', function(){ SND.play('check'); track('practicar_plan_empezar'); });
       if(location.hash === '#reto'){ var r = d.getElementById('reto'); if(r) r.scrollIntoView(); }
+      if(location.hash === '#porHabilidad' && !/[?&]skill=/.test(location.search)){ var ph = d.getElementById('porHabilidadV2'); if(ph) ph.scrollIntoView(); }
       if(withEngine){ var e = d.getElementById('v2Engine'); if(e && /[?&]skill=/.test(location.search)) setTimeout(function(){ e.scrollIntoView({ block: 'start' }); }, 50); }
       d.title = 'Practicar - Inglés con Leo';
     });
+  }
+  /* Errores guardados en los cursos de la Academia (estado real de academia_progress: «missed»). Solo se listan los cursos
+     que tienen alguno; cada fila abre el repaso de ese curso. Sin errores, no se muestra nada. Solo lectura. */
+  function cursosConErrores(){
+    var lb = null; try{ lb = LeoBackend; }catch(e){}
+    if(!lb || !lb.getClient || !lb.getClient()) return;
+    Promise.resolve(lb.getSession()).then(function(se){
+      if(!se || !se.user) return null;
+      return lb.getClient().from('academia_progress').select('course_id,state');
+    }).then(function(r){
+      if(!r || r.error || !Array.isArray(r.data)) return;
+      var CUR = {}; try{ CUR = ACADEMIA_CURSOS.courses; }catch(e){}
+      var orden = Object.keys(CUR), filas = r.data.map(function(x){ var m = x.state && x.state.missed; return { id: x.course_id, n: m && typeof m === 'object' ? Object.keys(m).length : 0 }; })
+        .filter(function(x){ return x.n > 0 && CUR[x.id]; }).sort(function(a, b){ return orden.indexOf(a.id) - orden.indexOf(b.id); });
+      if(!filas.length) return;
+      CURSOS = filas; mount();
+    }).catch(function(){});
   }
   function track(ev, p){ try{ if(typeof window.gtag === 'function') window.gtag('event', ev, p || {}); }catch(e){} }
 
