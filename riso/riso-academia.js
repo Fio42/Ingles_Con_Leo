@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261128v36';
+  var d = document, V = '20261129r';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -260,13 +260,35 @@
     return cargarAyuda().then(function (ok) {
       var n = ok && root.LeoBotAPI && root.LeoBotAPI.nodo ? root.LeoBotAPI.nodo(id) : null;
       if (!n) { var a0 = el('a', 'rsa-ref', 'Ir a Soporte'); a0.href = 'index.html#contacto'; cont.appendChild(a0); return; }
-      if (n.formulario) { boton(cont, FORM[id] || 'Abrir el formulario', function () { cerrar(); abrirAyuda(id); }); return; }
+      if (n.formulario) { boton(cont, FORM[id] || 'Abrir el formulario', function () { formulario(id, this.textContent); }); return; }
       var t = el('div', 'rsa-oficial__txt'); t.innerHTML = n.texto; cont.appendChild(t);   // texto fijo del sitio (chatbot.js), no del alumno ni de la IA
       n.opciones.forEach(function (o) {
-        if (o.to) { var dest = root.LeoBotAPI.nodo(o.to); boton(cont, o.label.replace(/\s*→\s*$/, ''), function () { if (dest && dest.formulario) { cerrar(); abrirAyuda(o.to); } else { msgAlumno(o.label.replace(/\s*→\s*$/, '')); mostrarNodo(o.to); } }); }
+        if (o.to) { var dest = root.LeoBotAPI.nodo(o.to); boton(cont, o.label.replace(/\s*→\s*$/, ''), function () { if (dest && dest.formulario) { formulario(o.to, o.label.replace(/\s*→\s*$/, '')); } else { msgAlumno(o.label.replace(/\s*→\s*$/, '')); mostrarNodo(o.to); } }); }
         else { var a = el('a', 'rsa-ref rsa-paso', o.label); a.href = o.href; if (o.external) { a.target = '_blank'; a.rel = 'noopener'; } cont.appendChild(a); }
       });
     }).then(bajar);
+  }
+  // Reportes y contacto: los formularios de siempre (mismos campos, validación y envío), dentro de esta conversación.
+  function formulario(id, etiqueta) {
+    if (P.formAbierto) { try { P.formAbierto.scrollIntoView({ block: 'nearest' }); } catch (e) {} return; }
+    if (etiqueta) msgAlumno(etiqueta);
+    var m = el('div', 'rsa-m rsa-m--ri rsa-m--form'); P.msgs.appendChild(m);
+    return cargarAyuda().then(function (ok) {
+      var n = ok && root.LeoBotAPI && root.LeoBotAPI.formulario ? root.LeoBotAPI.nodo(id) : null;
+      if (!n) { m.appendChild(el('div', null, 'No pude cargar el formulario.')); var a0 = el('a', 'rsa-ref', 'Ir a Soporte'); a0.href = 'index.html#contacto'; m.appendChild(a0); return; }
+      var t = el('div', 'rsa-oficial__txt'); t.innerHTML = n.texto; m.appendChild(t);   // texto fijo del sitio (chatbot.js)
+      var caja = el('div', 'rsa-form leobot-scope'); m.appendChild(caja); P.formAbierto = m;
+      var cancelar = boton(m, 'Ahora no', function () { P.formAbierto = null; m.remove(); });
+      cancelar.classList.add('rsa-form__cancelar');
+      root.LeoBotAPI.formulario(id, caja, function (enviado, texto, extra) {
+        P.formAbierto = null; caja.remove(); cancelar.remove();
+        var r = el('div', 'rsa-m rsa-m--ri' + (enviado ? '' : ' is-error')); r.appendChild(el('div', null, texto));
+        (extra || []).forEach(function (o) { if (o.href) { var a = el('a', 'rsa-ref rsa-paso', o.label); a.href = o.href; if (o.external) { a.target = '_blank'; a.rel = 'noopener'; } r.appendChild(a); } });
+        P.msgs.appendChild(r); bajar();
+      });
+      bajar();
+      var f = caja.querySelector('select, textarea'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
+    });
   }
   function boton(cont, txt, fn) { var b = el('button', 'rsa-ref rsa-ref--btn', txt); b.type = 'button'; b.onclick = fn; cont.appendChild(b); return b; }
   function mostrarNodo(id) { var m = el('div', 'rsa-m rsa-m--ri'); P.msgs.appendChild(m); oficial(m, id); bajar(); }
@@ -277,7 +299,7 @@
     P.chips.innerHTML = '';
     lista.forEach(function (x) {
       var t = x.t || x, b = el('button', 'rsa-chip' + (x.nodo ? ' rsa-chip--ayuda' : ''), t); b.type = 'button';
-      b.onclick = x.nodo ? function () { if (P.ocupado) return; if (FORM[x.nodo]) { cerrar(); abrirAyuda(x.nodo); } else { msgAlumno(t); mostrarNodo(x.nodo); } } : function () { enviar(t); };
+      b.onclick = x.nodo ? function () { if (P.ocupado) return; if (FORM[x.nodo]) { formulario(x.nodo, t); } else { msgAlumno(t); mostrarNodo(x.nodo); } } : function () { enviar(t); };
       P.chips.appendChild(b);
     });
   }

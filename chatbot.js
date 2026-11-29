@@ -980,6 +980,14 @@
     /* Para Riso: abrir la ayuda oficial en un nodo concreto (precios, membresía, contacto, reportes). */
     window.LeoBotAPI = {
       abrir: function(nodo){ open(false, NODES[nodo] ? nodo : 'root'); },
+      /* Los formularios de siempre (reportes y contacto: mismos campos, validación y envío a leobot_reports y
+         leobot-notify), dibujados dentro de otro panel. listo(ok, texto, opcionesExtra) avisa el resultado. */
+      formulario: function(id, el, listo){
+        var n = NODES[id]; if(!n || !n.form || !el) return false;
+        FORM_DESTINO = { el: el, listo: typeof listo === 'function' ? listo : function(){} };
+        if(n.form.rich) renderRichForm(id, n.form); else renderForm(id, n.form);
+        return true;
+      },
       nodo: function(id){
         var n = NODES[id]; if(!n) return null;
         var texto = typeof n.text === 'function' ? n.text() : n.text;
@@ -1062,8 +1070,11 @@
       return digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(v);
     }
 
+    var FORM_DESTINO = null;
     function renderForm(nodeId, formSpec){
-      optionsEl.innerHTML = '';
+      var dest = FORM_DESTINO; FORM_DESTINO = null;   // en el panel de Riso (LeoBotAPI.formulario) o aquí
+      var outEl = dest ? dest.el : optionsEl;
+      outEl.innerHTML = '';
       var wrap = document.createElement('div');
       wrap.className = 'leobot-form';
       var textarea = document.createElement('textarea');
@@ -1113,7 +1124,7 @@
         }catch(e){}
       }
       wrap.appendChild(actions);
-      optionsEl.appendChild(wrap);
+      outEl.appendChild(wrap);
 
       var sending = false;
       function trySend(){
@@ -1144,6 +1155,7 @@
           sendBtn.disabled = false;
           sendBtn.textContent = originalLabel;
           var shown = msg.length > 140 ? msg.slice(0, 140) + '…' : msg;
+          if(dest){ dest.listo(!!ok, ok ? (typeof formSpec.successText === 'function' ? formSpec.successText() : formSpec.successText) : formSpec.errorText, (!ok && formSpec.errorExtra) ? formSpec.errorExtra : []); return; }
           addUserBubble(shown);
           addTypingIndicator();
           window.setTimeout(function(){
@@ -1165,14 +1177,16 @@
       menuBtn.style.marginTop = '8px';
       menuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Menú principal</span>';
       menuBtn.addEventListener('click', function(){ goTo('root', true); });
-      optionsEl.appendChild(menuBtn);
+      if(!dest) outEl.appendChild(menuBtn);
     }
 
     /* Formulario completo de "Reportar un problema". Obligatorio: tipo de
        problema y que paso. Opcional: parte del sitio, curso/leccion,
        captura, datos de la sesion (marcado por defecto) y contacto. */
     function renderRichForm(nodeId, formSpec){
-      optionsEl.innerHTML = '';
+      var dest = FORM_DESTINO; FORM_DESTINO = null;   // en el panel de Riso (LeoBotAPI.formulario) o aquí
+      var outEl = dest ? dest.el : optionsEl;
+      outEl.innerHTML = '';
       var wrap = document.createElement('div');
       wrap.className = 'leobot-form';
 
@@ -1296,7 +1310,7 @@
       sendBtn.textContent = formSpec.submitLabel;
       actions.appendChild(sendBtn);
       wrap.appendChild(actions);
-      optionsEl.appendChild(wrap);
+      outEl.appendChild(wrap);
 
       var sending = false;
       function fail(msg, el){ errorEl.textContent = msg; errorEl.hidden = false; if(el) el.focus(); }
@@ -1315,6 +1329,7 @@
           sending = false; sendBtn.disabled = false; sendBtn.textContent = originalLabel;
           var shown = '[' + catSel.value + '] ' + msg;
           if(shown.length > 140) shown = shown.slice(0, 140) + '…';
+          if(dest){ dest.listo(!!ok, ok ? (typeof formSpec.successText === 'function' ? formSpec.successText() : formSpec.successText) : formSpec.errorText, (!ok && formSpec.errorExtra) ? formSpec.errorExtra : []); return; }
           addUserBubble(shown);
           addTypingIndicator();
           window.setTimeout(function(){
@@ -1333,7 +1348,7 @@
       menuBtn.style.marginTop = '8px';
       menuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Menú principal</span>';
       menuBtn.addEventListener('click', function(){ goTo('root', true); });
-      optionsEl.appendChild(menuBtn);
+      if(!dest) outEl.appendChild(menuBtn);
     }
 
     function goTo(nodeId, showTyping){

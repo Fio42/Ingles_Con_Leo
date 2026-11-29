@@ -75,3 +75,8 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa-oficial__txt{margin-top:8px;line-height:1.5}
 .rsa-oficial .rsa-ref,.rsa-opcion{display:block;margin-top:8px}
 .rsa-chip--ayuda{border-style:dashed}
+.rsa-m--form{max-width:100%;width:100%}
+.rsa-form{margin-top:10px}
+.rsa-form .leobot-form{display:flex;flex-direction:column;gap:8px}
+.rsa-form textarea,.rsa-form input,.rsa-form select{width:100%;box-sizing:border-box;font:inherit}
+.rsa-form__cancelar{opacity:.8}
