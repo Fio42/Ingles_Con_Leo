@@ -149,7 +149,8 @@ export async function verificarExplicacion(userId, body, deps) {
   try { const { data, error } = await deps.rpc('riso_intento_valido', { p_user: userId, p_item: r.item, p_respuesta: registrada }); valido = !error && data === true } catch (e) { valido = false }
   if (!valido) return no
   if (!esW) body.isCorrect = rc.ctx.acerto === true   // si acertó lo decide el servidor, no el navegador
-  return { ok: true }
+  // El comprobador de frases de ejercicios viaja como propiedad no enumerable: la respuesta sigue siendo { ok: true }.
+  return Object.defineProperty({ ok: true }, 'esDeEjercicio', { value: (t) => esFraseDeEjercicio(t, indice), enumerable: false })
 }
 
 export function claveEscritura(frase) {
@@ -200,7 +201,7 @@ export function describirEjercicio(ctx) {
     l.push(`Consigna: «${ctx.enunciado}».${ctx.estructura ? ' Estructura que se pedía: «' + ctx.estructura + '».' : ''} Frase que escribió el alumno: «${ctx.respuestaAlumno}».`)
     if (ctx.comprobacion && ctx.comprobacion.length) l.push('Lista que la plataforma le mostró para revisar: ' + ctx.comprobacion.join(' / '))
   } else {
-    l.push(`Pregunta: «${ctx.enunciado}».${ctx.opciones && ctx.opciones.length ? ' Opciones: ' + ctx.opciones.map(o => '«' + o + '»').join(', ') + '.' : ''} El alumno respondió «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La respuesta correcta es «${ctx.respuestaCorrecta}».`)
+    l.push(`Pregunta: «${ctx.enunciado}».${ctx.opciones && ctx.opciones.length ? ' Opciones: ' + ctx.opciones.map(o => '«' + o + '»').join(', ') + '.' : ''} El alumno respondió «${ctx.respuestaAlumno}» y ${ctx.acerto ? 'ACERTÓ' : 'FALLÓ'}. La respuesta correcta es «${ctx.respuestaCorrecta}».${!ctx.acerto && diferenciaExacta(ctx.respuestaAlumno, ctx.respuestaCorrecta) ? ' Su error concreto: ' + diferenciaExacta(ctx.respuestaAlumno, ctx.respuestaCorrecta) + '.' : ''}`)
   }
   return l.join('\n')
 }
@@ -268,6 +269,33 @@ export function repiteExplicacion(texto, base) {
 // El ejemplo que devuelve el modelo no puede ser uno que el alumno ya vio (los de Profe Leo o la frase del ejercicio):
 // se quita y la explicación se entrega igual (mismo criterio que checkExplain de Leo AI).
 const plano2 = (t) => norm0(t).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
+// Frases que ya son de algún ejercicio de la academia (enunciado, respuesta correcta y ejemplos): un ejemplo «nuevo» no
+// puede ser una de ellas (la batería v36 mostró «Does he play soccer?», la respuesta de otro ejercicio, como ejemplo).
+const FRASES = new WeakMap()
+export function esFraseDeEjercicio(texto, indice) {
+  if (!indice || typeof indice !== 'object' || !texto) return false
+  let set = FRASES.get(indice)
+  if (!set) {
+    set = new Set()
+    for (const k in indice) { const it = indice[k]; if (!it) continue; [it.e, it.c].concat(it.ej || []).forEach(x => { const f = plano2(x); if (f.split(' ').length >= 3) set.add(f) }) }
+    FRASES.set(indice, set)
+  }
+  return set.has(plano2(texto))
+}
+export function quitarEjemploDeEjercicio(salida, indice) {
+  return salida && salida.ejemplo_en && esFraseDeEjercicio(salida.ejemplo_en, indice) ? Object.assign({}, salida, { ejemplo_en: '', ejemplo_es: '' }) : salida
+}
+// El error concreto: las palabras que cambian entre lo que eligió y la respuesta correcta (respuestas cortas).
+export function diferenciaExacta(alumno, correcta) {
+  const w = (t) => String(t || '').replace(/[.,!?¿¡;:"“”]/g, ' ').split(/\s+/).filter(Boolean)
+  const a = w(alumno), c = w(correcta)
+  if (!a.length || !c.length || a.length > 14 || c.length > 14) return ''
+  const la = a.map(x => x.toLowerCase()), lc = c.map(x => x.toLowerCase())
+  const puso = a.filter((x, i) => !lc.includes(la[i])), va = c.filter((x, i) => !la.includes(lc[i]))
+  if (!puso.length && !va.length) return a.join(' ') !== c.join(' ') ? 'el orden de las palabras' : ''
+  if (puso.length > 3 || va.length > 3) return ''
+  return (puso.length ? 'puso «' + puso.join(' ') + '»' : 'le falta algo') + (va.length ? ' donde va «' + va.join(' ') + '»' : ' que sobra')
+}
 export function quitarEjemploVisto(salida, ctx) {
   if (!salida || !ctx || !salida.ejemplo_en) return salida
   const ej = plano2(salida.ejemplo_en)
@@ -452,7 +480,7 @@ export async function procesarChat(userId, body, deps) {
   // (conservador) para que una solicitud que el proveedor siga procesando nunca deje gastar de más.
   const cortada = r && !r.ok && (r.reason === 'timeout' || r.reason === 'network')
   const n = cortada ? est : neuronas(usage.input, usage.output)
-  const salida = r && r.ok ? quitarEjemploVisto(validarSalida(r.raw), rc.ctx) : null
+  const salida = r && r.ok ? quitarEjemploDeEjercicio(quitarEjemploVisto(validarSalida(r.raw), rc.ctx), indice) : null
   await deps.rpc('riso_chat_finish', { p_user: userId, p_request: e.requestId, p_ok: !!salida, p_input: usage.input, p_output: usage.output, p_neurons: n, p_answer: salida })
   log({ ev: 'riso_chat', capa: 5, ok: !!salida, motivo: salida ? null : (r && r.reason) || 'bad_output', in: usage.input, out: usage.output, neuronas: Math.round(n * 100) / 100, est, ms: deps.ahora() - t0, ctx: !!rc.ctx, hist: e.historial.length, reintentos })
   // Métrica agregada (fase 1): capa IA, intención, tema corto, tiempo, tokens y neuronas reales. Sin texto ni alumno.

@@ -161,7 +161,7 @@ const EXPLAIN_RULES = `${BASE_RULES}
 - El ejercicio ya está calificado y la "respuesta correcta" es la correcta: no la discutas.
 - El alumno pulsó "Explícame" para aprender más. Eres un profesor particular paciente: enseña algo NUEVO que amplíe lo que sabe; nunca le digas que ya tiene suficiente información.
 - YA leyó la "Explicación que ya leyó" y ve los "Ejemplos que ya ve": no repitas ni parafrasees esa regla ni la respuesta correcta, y no reutilices esas frases.
-- Elige UNA estrategia: la regla desde otro ángulo; cuándo y cómo se usa; otro uso frecuente relacionado; comparar con lo que suele confundirse; un truco sencillo para recordarla; o por qué no funciona su opción en ESTA frase (y dónde sí). Si ACERTÓ: un dato nuevo en 1-2 frases.
+- Elige UNA estrategia: la regla desde otro ángulo; cuándo y cómo se usa; otro uso frecuente relacionado; comparar con lo que suele confundirse; un truco sencillo para recordarla; o por qué no funciona su opción en ESTA frase (y dónde sí). Si FALLÓ y te damos «Su error concreto», nómbralo en la primera frase. Si ACERTÓ: un dato nuevo en 1-2 frases.
 - No inventes reglas, excepciones, usos ni ejemplos: solo hechos del inglés estándar de los que estés seguro. Nombra la forma exacta (verbo base, participio, auxiliar) con una aclaración breve, no una descripción vaga.
 - Datos: tras do/does/did auxiliar, verbo base; presente perfecto = have/has + participio; be, have y los modales no siguen las reglas de do; a/an según el SONIDO inicial. Make/do: colocaciones reales (do homework, make a mistake, make the bed, set the table); "crear vs. actuar" solo orienta.
 - Nada de reglas absolutas ("siempre", "nunca", "obligatorio") para gramática: "normalmente", "en general". No afirmes nada que la frase no diga. Si su opción vale en otro contexto o hay varias formas válidas, dilo.
@@ -352,6 +352,8 @@ export function buildPrompt(mode: string, b: any): { rules: string; text: string
   lines.push(`Respuesta del alumno (${b.isCorrect === true ? 'correcta' : 'INCORRECTA'}): ${studentAnswer}`)
   lines.push(`Respuesta correcta: ${correctAnswer}`)
   lines.push(`El alumno ${b.isCorrect === true ? 'ACERTÓ' : 'FALLÓ'}.`)
+  const dif = b.isCorrect === true || skill === 'Lectura' || skill === 'Listening' ? '' : errorConcreto(studentAnswer, correctAnswer)
+  if (dif) lines.push(`Su error concreto: ${dif}.`)
   const base = cleanText(b.baseExplanation, 500)
   if (base) lines.push(`Explicación que ya leyó (no la repitas): ${base}`)
   const shown = Array.isArray(b.shownExamples) ? b.shownExamples.map((x: unknown) => cleanText(x, 140)).filter(Boolean).slice(0, 3) : []
@@ -370,7 +372,18 @@ export function buildPrompt(mode: string, b: any): { rules: string; text: string
 // ---- Control de calidad de "explain" (SOLO estructura y repetición; NO mide si la pedagogía es buena) ----
 // Si una explicación se descarta aquí (vacía, repite lo que la pantalla ya muestra o es una regla absoluta), el flujo la trata como mala salida:
 // no se entrega, NO se cobra el crédito de bienvenida y se aplica el reintento normal (máx. 2 llamadas al modelo por pulsación). Nunca se muestra "no hay nada más que decir".
-export type ExplainCheck = { base: string; shown: string[]; skill: string; correct?: string; chosen?: string; failed?: boolean; question?: string }
+// El error concreto (las palabras que cambian entre su respuesta y la correcta), igual que riso-chat.mjs (diferenciaExacta).
+export function errorConcreto(alumno: string, correcta: string): string {
+  const w = (t: string) => String(t || '').replace(/[.,!?¿¡;:"“”]/g, ' ').split(/\s+/).filter(Boolean)
+  const a = w(alumno), c = w(correcta)
+  if (!a.length || !c.length || a.length > 14 || c.length > 14) return ''
+  const la = a.map(x => x.toLowerCase()), lc = c.map(x => x.toLowerCase())
+  const puso = a.filter((x, i) => !lc.includes(la[i])), va = c.filter((x, i) => !la.includes(lc[i]))
+  if (!puso.length && !va.length) return a.join(' ') !== c.join(' ') ? 'el orden de las palabras' : ''
+  if (puso.length > 3 || va.length > 3) return ''
+  return (puso.length ? 'puso «' + puso.join(' ') + '»' : 'le falta algo') + (va.length ? ' donde va «' + va.join(' ') + '»' : ' que sobra')
+}
+export type ExplainCheck = { base: string; shown: string[]; skill: string; correct?: string; chosen?: string; failed?: boolean; question?: string; esDeEjercicio?: (t: string) => boolean }
 const normTxt = (v: unknown) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
 // Reglas absolutas dichas como regla de gramática ("siempre debes usar had", "es obligatorio"...).
 // Solo afirmaciones PRESCRIPTIVAS en español ("siempre debes usar", "es obligatorio"). Se ignora lo que va entre comillas (frases en inglés
@@ -456,7 +469,7 @@ export function checkExplain(out: { explanation: string; example_en: string; exa
   const ne = normTxt(out.explanation)
   if (check.shown.some(s => normTxt(s).length >= 15 && ne.includes(normTxt(s)))) return null // cita un ejemplo ya mostrado: igual que arriba
   if (out.example_en) {
-    const bad = check.shown.some(s => sameSentence(out.example_en, s)) || !exampleIsSafe(out.example_en, check)
+    const bad = check.shown.some(s => sameSentence(out.example_en, s)) || !exampleIsSafe(out.example_en, check) || !!(check.esDeEjercicio && check.esDeEjercicio(out.example_en))
     if (bad) return { explanation: out.explanation, example_en: '', example_es: '' } // ejemplo repetido o no verificable: se quita, la explicación sí vale
   }
   return out
@@ -740,6 +753,7 @@ Deno.serve(async (req: Request) => {
       return json(r, r && !r.ok && ['bad_input', 'too_long', 'bad_context'].includes(r.reason) ? 400 : 200)
     }
     const mode = body && MODES.includes(body.mode) ? body.mode : null
+    let risoEsDeEjercicio: ((t: string) => boolean) | null = null   // el ejemplo «nuevo» no puede ser la frase de un ejercicio
     // Flujo de Riso («Explícame más»): si el navegador manda el ejercicio (riso), se comprueba contra el índice del
     // servidor ANTES de reservar nada y de llamar al modelo. Sin ese campo, Leo AI funciona exactamente igual que siempre.
     if (mode && body && body.riso !== undefined) {
@@ -748,12 +762,14 @@ Deno.serve(async (req: Request) => {
         obtenerIndice: () => risoIndice(env('RISO_EJERCICIOS_URL') || 'https://inglesconleo.com/supabase/functions/leo-ai/riso-ejercicios.json', fetch),
       })
       if (!v.ok) { console.log(JSON.stringify({ ev: 'riso_explicar', fallo: v.reason })); return json({ ok: false, reason: v.reason, final: true }, v.reason === 'busy' ? 200 : 400) }
+      risoEsDeEjercicio = (v as { esDeEjercicio?: (t: string) => boolean }).esDeEjercicio || null
     }
     // Writing: sin al menos 2 palabras reales no se revisa nada. Se rechaza ANTES de
     // reservar cupo y de llamar al modelo (0 tokens), aunque alguien se salte la página.
     if (mode === 'writing' && realWords(body.studentAnswer) < 2) return json({ ok: false, reason: 'insufficient_text' }, 400)
     const prompt = mode ? buildPrompt(mode, body) : null
     if (!mode || !prompt) return json({ ok: false, reason: 'bad_input' }, 400)
+    if (prompt.check && risoEsDeEjercicio) prompt.check.esDeEjercicio = risoEsDeEjercicio
     // Cuenta gratis: solo "explain" de un ejercicio FALLADO y siempre con request_id (idempotencia). Writing y los
     // análisis son de miembros. Se rechaza ANTES de reservar nada y de llamar al modelo (0 neurons).
     if (!isMember) {

@@ -57,4 +57,19 @@ t('Lectura y Listening: solo cómo hallar la respuesta (la frase que la da y por
   assert.ok(/por qué su opción no coincide/.test(EXP) && /nada de gramática que no la decide/.test(EXP))
   assert.ok(/luego dile si está bien y dale la frase correcta/.test(m.RISO_REGLAS), 'al responder un mini ejercicio')
 })
+t('el error concreto: las palabras que cambian entre su respuesta y la correcta (chat y «Explícame más»)', () => {
+  assert.strictEqual(m.diferenciaExacta('Do she like coffee?', 'Does she like coffee?'), 'puso «Do» donde va «Does»')
+  assert.strictEqual(m.diferenciaExacta('Does he plays soccer?', 'Does he play soccer?'), 'puso «plays» donde va «play»')
+  assert.strictEqual(m.diferenciaExacta('Does she like coffee?', 'Does she like coffee?'), '')
+  assert.ok(/Su error concreto: \$\{dif\}/.test(idx) && /nómbralo en la primera frase/.test(EXP), 'explicar lo recibe y lo nombra')
+  assert.ok(/skill === 'Lectura' \|\| skill === 'Listening' \? ''/.test(idx), 'en Lectura y Listening no (la pista es el texto)')
+})
+t('un ejemplo «nuevo» nunca es la frase de otro ejercicio (chat y «Explícame más»)', () => {
+  const ind = JSON.parse(fs.readFileSync(path.join(R, 'supabase/functions/leo-ai/riso-ejercicios.json'), 'utf8'))
+  const frase = Object.values(ind).find(it => it && it.c && it.c.split(' ').length >= 3).c
+  assert.strictEqual(m.esFraseDeEjercicio(frase, ind), true)
+  assert.strictEqual(m.quitarEjemploDeEjercicio({ texto: 'x', ejemplo_en: frase, ejemplo_es: 'y' }, ind).ejemplo_en, '')
+  assert.strictEqual(m.esFraseDeEjercicio('My grandmother collects antique teapots from Peru.', ind), false)
+  assert.ok(/check\.esDeEjercicio && check\.esDeEjercicio\(out\.example_en\)/.test(idx))
+})
 console.log('\n' + ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0)
