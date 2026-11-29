@@ -2905,6 +2905,9 @@ html:not([data-theme="light"]) .cp-btn-wa{background:#138A50!important}
 /* cabecera: con el selector de tema hay un boton mas; se compacta un poco para que el logo no toque el menu */
 .nav .logo{margin-right:18px}
 .wrap.nav{padding-left:20px;padding-right:20px}
+/* Fase 4: en pantallas de 320 px (iPhone SE de 1.a generación, Android pequeños) el menú quedaba 36 px fuera de la pantalla.
+   Se compacta la cabecera solo por debajo de 360 px; el resto de tamaños no cambia. */
+@media (max-width:359px){.wrap.nav{padding-left:12px;padding-right:12px}.nav .logo{font-size:1.08rem;gap:6px}.nav .logo-mark{width:28px;height:28px}.nav .tema-btn,.nav .tema-wrap{margin-left:0}.nav .tema-wrap,.nav .leobot-dock-btn{margin-right:2px}}
 @media(min-width:1100px) and (max-width:1279px){html.ac-live .nav-links{gap:11px;font-size:.86rem}.nav .logo{margin-right:10px}}
 @media(min-width:1280px) and (max-width:1399px){html.ac-live .nav-links{gap:14px;font-size:.9rem}}
 @media(min-width:1400px) and (max-width:1599px){html.ac-live .nav-links{gap:20px}}
