@@ -3011,7 +3011,7 @@ function findModalVerbFormError(text){
 // (´, U+00B4) en vez de un apostrofe, y "don´t" no matcheaba nunca el
 // patron "don't" aunque la frase fuera correcta.
 function normalizeApostrophes(text){
-  return (text || '').replace(/[‘’ʼʻ´`＇]/g, "'");
+  return String(text || '').replace(/[\u2018\u2019\u201A\u201B\u2032\u2035\u00B4\u0060\u02B9\u02BB\u02BC\u02BD\u02C8\uFF07]/g, "'");
 }
 
 function evaluateWritingAnswer(text, item){

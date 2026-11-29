@@ -71,8 +71,14 @@
     for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  /* Cualquier variante de apostrofo que pone un teclado (en espanol el apostrofo
+     suele salir como acento suelto ´, en el celular como comilla curva ’) cuenta
+     como el apostrofo recto '. Sin esto "I´m from Argentina" se marcaba mal. */
+  function fixApos(s){
+    return String(s || '').replace(/[\u2018\u2019\u201A\u201B\u2032\u2035\u00B4\u0060\u02B9\u02BB\u02BC\u02BD\u02C8\uFF07]/g, "'");
+  }
   function norm(s){
-    return String(s || '').replace(/[‘’´`]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
+    return fixApos(s).toLowerCase().replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
   }
   function today(){
     var d = new Date();
@@ -786,7 +792,7 @@
       ctl.correct = function(a){
         failMsg = '';
         for(var i = 0; i < item.checks.length; i++){
-          if(!new RegExp(item.checks[i].re, item.checks[i].flags || '').test(a.replace(/[‘’]/g, "'"))){ failMsg = item.checks[i].msg; return false; }
+          if(!new RegExp(item.checks[i].re, item.checks[i].flags || '').test(fixApos(a))){ failMsg = item.checks[i].msg; return false; }
         }
         return true;
       };

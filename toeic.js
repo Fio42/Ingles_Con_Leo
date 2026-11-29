@@ -457,7 +457,7 @@ function renderToeicWritingItem({ card, item, results, next, nextLabel, retry })
     card.querySelector('#checkBtn').addEventListener('click', function(){
       const text = input.value.trim();
       if(!text){ input.focus(); return; }
-      const lower = ' ' + text.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ';
+      const lower = ' ' + text.replace(/[\u2018\u2019\u201A\u201B\u2032\u2035\u00B4\u0060\u02B9\u02BB\u02BC\u02BD\u02C8\uFF07]/g, "'").toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ';
       const checks = item.words.map(w=>{
         const wl = w.toLowerCase();
         const found = wl.indexOf(' ') !== -1 ? lower.indexOf(' ' + wl + ' ') !== -1 : new RegExp('\\b' + wl.replace(/[^a-z]/g,'') + '[a-z]*\\b').test(lower);
