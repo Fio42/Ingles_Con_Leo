@@ -274,6 +274,8 @@
   function cachedMember(){ try{ var m = JSON.parse(localStorage.getItem(MEMBER_KEY) || 'null'); return !!(m && m.m === 1 && Date.now() - m.at < MEMBER_TTL); }catch(e){ return false; } }
   function cacheMember(v){ try{ if(v) localStorage.setItem(MEMBER_KEY, JSON.stringify({ m: 1, at: Date.now() })); else localStorage.removeItem(MEMBER_KEY); }catch(e){} }
   var OPEN_FREE = false;   // curso abierto a cuentas registradas y esta cuenta no es miembro (hoy: TO BE)
+  /* Tipo de acceso para segmentar los eventos existentes (sin datos personales): miembro, curso abierto gratis o cuenta gratis. */
+  function acceso(){ return OPEN_FREE ? 'gratis_abierto' : (mode === 'member' ? 'miembro' : 'gratis'); }
   function refreshAccess(){
     return NUBE.access().then(function(a){
       /* TO BE completo para cuentas registradas (servidor: academia_access.open). La cuenta gratis usa el curso abierto como
@@ -1316,8 +1318,8 @@
           NUBE.recordLesson(l, resList, run.startedAt);
           cloudPush();
         }
-        track('leccion_completada', { curso: courseId, leccion: l.n, aciertos: res.firstOk, total: res.total, primera_vez: first });
-        if(first && COURSE.lessons.every(function(x){ return s.lessons[x.id] && s.lessons[x.id].done; })) track('curso_lecciones_completas', { curso: courseId });
+        track('leccion_completada', { curso: courseId, acceso: acceso(), leccion: l.n, aciertos: res.firstOk, total: res.total, primera_vez: first });
+        if(first && COURSE.lessons.every(function(x){ return s.lessons[x.id] && s.lessons[x.id].done; })) track('curso_lecciones_completas', { curso: courseId, acceso: acceso() });
       }
       var nxt = nextLesson();
       var card2 = el('section', { class: 'ac-card ac-card-end', 'aria-labelledby': 'acH' }, [
@@ -1659,7 +1661,7 @@
     var s = loadState();
     markDay(); saveState();
     track('evaluacion_oficial_terminada', { curso: courseId, porcentaje: res.score_pct, aprobada: !!res.passed });
-    if(res.passed) track('evaluacion_oficial_aprobada', { curso: courseId, porcentaje: res.score_pct });
+    if(res.passed) track('evaluacion_oficial_aprobada', { curso: courseId, acceso: acceso(), porcentaje: res.score_pct });
     root.textContent = '';
     root.appendChild(el('section', { class: 'ac-card ac-card-end', 'aria-labelledby': 'acH' }, [
       el('p', { class: 'ac-kicker', text: 'Resultado de la evaluación' }),
@@ -1706,12 +1708,11 @@
     }
     /* Cuenta gratis que termina TO BE: el siguiente paso honesto es la ruta completa con la membresía (una sola invitación). */
     if(OPEN_FREE && res.passed){
-      track('to_be_gratis_aprobado', { curso: courseId, porcentaje: res.score_pct });
       root.appendChild(el('section', { class: 'ac-card ac-next-step' }, [
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
         el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste TO BE con el Método Leo' }),
         el('p', { class: 'ac-text', text: 'Tu ruta sigue con Pronombres personales y llega hasta conversar. Con la membresía tienes todos los cursos, la práctica sin límites, Riso y tu progreso guardado, por $2 USD al mes.' }),
-        el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', onclick: function(){ track('to_be_gratis_cta_membresia', { curso: courseId }); }, text: 'Seguir mi ruta con la membresía' })
+        el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
       ]));
       root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
         el('a', { href: '#/logros', class: 'ac-btn ac-btn-outline ac-btn-wide', text: 'Ver mi insignia' }),
@@ -1731,7 +1732,7 @@
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
         el('h2', { class: 'ac-h2 ac-h2-in', text: 'Sigue con ' + ((ACADEMIA.courses[sig] || {}).title || 'el próximo curso') }),
         el('p', { class: 'ac-text', text: 'Ya dominas ' + NAME + '. El próximo curso de tu ruta se apoya en lo que acabas de aprender.' }),
-        el('a', { href: '#/curso/' + sig, class: 'ac-btn ac-btn-primary ac-btn-wide', onclick: function(){ track('siguiente_curso_click', { curso: courseId, siguiente: sig }); }, text: 'Empezar el siguiente curso' })
+        el('a', { href: '#/curso/' + sig, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Empezar el siguiente curso' })
       ]));
     }
     root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
