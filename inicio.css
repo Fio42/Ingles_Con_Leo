@@ -288,3 +288,4 @@ body:has(.leobot-panel.open) .hm-riso-inv{display:none}
 @media(prefers-reduced-motion:reduce){.hm-riso-inv{transition:none}}
 /* Las cinco habilidades en dos columnas también en el teléfono: la sección ocupa la mitad */
 @media(max-width:599px){.hm-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hm-skills .hm-skill{flex-direction:column;gap:8px;padding:14px}.hm-skills .hm-skill p,.hm-skills .hm-skill small{font-size:.86rem}}
+.hm-hero-plan{margin-top:4px}
