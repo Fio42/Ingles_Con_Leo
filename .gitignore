@@ -55,3 +55,10 @@ INFORME_*.md
 BATERIA_*.md
 AUDITORIA_*.md
 SEO_*.md
+# Documentos internos retirados del repositorio público (siguen en la computadora; copia verificada en _respaldos_privados/documentos-internos-2026-11-29)
+Claude outputs/
+docs/
+DEVLOG.txt
+ACADEMIA_INTEGRACION.md
+LANZAMIENTO_TO_BE.md
+VIDEOS_ENLACES.md
