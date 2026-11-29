@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script src="tema.js?v=20261201a"></script>
+<script src="tema.js?v=20261129r"></script>
 <meta name="google-site-verification" content="2P-J0XvHurnmWUQpOYhGgduOyg0dLIF-IZQAeTKsGy8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -636,7 +636,7 @@
     Miembros
   </button>
 </nav>
-<script defer src="app.js?v=20261201a"></script>
+<script defer src="app.js?v=20261129r"></script>
 <script defer src="mini-lecciones.js?v=20261122c"></script>
 <!-- LeoBot necesita LeoBackend para reportar bugs/soporte y saber si
      hay sesion iniciada. defer: no bloquea el primer render (esta
@@ -657,13 +657,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261201a';
+    s.src = 'chatbot.js?v=20261129r';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261201a&r=1';
+        r.src = 'chatbot.js?v=20261129r&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

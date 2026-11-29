@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script src="tema.js?v=20261201a"></script>
+<script src="tema.js?v=20261129r"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -187,7 +187,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261122e"></script>
 <script src="temas.js?v=20261121d"></script>
-<script src="app.js?v=20261201a"></script>
+<script src="app.js?v=20261129r"></script>
 <script src="backend.js?v=20261201a"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -202,13 +202,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261201a';
+    s.src = 'chatbot.js?v=20261129r';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261201a&r=1';
+        r.src = 'chatbot.js?v=20261129r&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -233,7 +233,7 @@
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261201a" defer></script>
 <script src="v2/v2-data.js?v=20261201a" defer></script>
-<script src="v2/v2-shell.js?v=20261201b" defer></script>
+<script src="v2/v2-shell.js?v=20261129r" defer></script>
 <script src="v2/v2-fx.js?v=20261201b" defer></script>
 </body>
 </html>
