@@ -144,6 +144,26 @@ const CAP = process.env.CAP;
     assert.ok(!/Seguir mi ruta con la membresía|Desbloquear/.test(await txt(M)));
   });
 
+  await test('MIEMBRO: aprueba la evaluación y ve el siguiente curso de su ruta, sin invitación a pagar', async()=>{
+    await M.goto(base + '/academia.html?nube=1#/curso/to-be/evaluacion'); await M.reload(); await M.waitForTimeout(1500);
+    const start = await M.$('#acRoot >> text=/Empezar|Comenzar/'); assert.ok(start, (await txt(M)).slice(0, 300));
+    await start.click(); await M.waitForSelector('.ac-card-act', { timeout: 9000 });
+    for(let g = 0; g < 40; g++){
+      if(!(await M.$('.ac-card-act'))) break;
+      await M.click('.ac-opt >> text="is"');
+      const btn = await M.$('.ac-actions button:not([disabled])'); if(btn) await btn.click();
+      await M.waitForTimeout(120);
+      const send = await M.$('#acRoot >> text=/Entregar|Enviar mis respuestas/'); if(send && !(await M.$('.ac-card-act .ac-opt'))) { await send.click(); break; }
+    }
+    await M.waitForSelector('text=/Superaste el curso|Todavía no/', { timeout: 9000 });
+    const t = await txt(M); await cap(M, 'miembro-evaluacion-resultado');
+    assert.ok(/Superaste el curso/.test(t), t.slice(0, 300));
+    assert.ok(/Sigue con Pronombres personales/.test(t) && /Empezar el siguiente curso/.test(t), t.slice(0, 600));
+    assert.ok(!/membresía/.test(t), 'el miembro no ve invitación a pagar');
+    assert.strictEqual(await M.$eval('#acRoot .ac-next-step a.ac-btn-primary', a => a.getAttribute('href')), '#/curso/pronombres');
+    assert.strictEqual((await M.$$('#acRoot .ac-btn-primary')).length, 1, 'un solo botón principal');
+  });
+
   await test('sin errores de JavaScript', async()=>{ assert.deepStrictEqual(errors, []); });
   await browser.close(); srv.close();
   console.log(`\n${passed} pruebas ok${failed ? ', ' + failed + ' FALLAN' : ''}`); if(failed) process.exitCode = 1;
