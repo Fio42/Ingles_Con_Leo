@@ -1006,7 +1006,7 @@ const LeoBackend = (function(){
       if(!session) return null;
       const { data, error } = await sb.rpc('academia_access', { p_course: 'to-be', p_today: null, p_local_count: 0 });
       if(error || !data || data.ok !== true || data.member || !data.demo) return null;
-      return { available: !!data.demo.available, resumable: !!data.demo.resumable, used: !!data.demo.used };
+      return { available: !!data.demo.available, resumable: !!data.demo.resumable, used: !!data.demo.used, open: !!data.open };
     }catch(e){ return null; }
   }
   async function dismissMemberFeedback(){

@@ -4863,10 +4863,14 @@ async function hydrateAcademiaDemoOffer(){
   try{
     if(typeof LeoBackend === "undefined" || !LeoBackend.academiaDemoOffer) return;
     var o = await LeoBackend.academiaDemoOffer();
-    if(!o || !(o.available || o.resumable) || !box.isConnected) return;
-    box.innerHTML = '<h3>¿Quieres seguir aprendiendo?</h3>' +
-      '<p>Prueba gratis una parte de nuestro curso TO BE: una explicación sencilla y tres ejercicios.</p>' +
-      '<a class="btn btn-ghost" href="academia.html#/curso/to-be/demo">Probar la Academia gratis</a>';
+    if(!o || !(o.open || o.available || o.resumable) || !box.isConnected) return;
+    box.innerHTML = o.open
+      ? '<h3>¿Quieres seguir aprendiendo?</h3>' +
+        '<p>Con tu cuenta tienes gratis el curso completo TO BE: 5 lecciones cortas, la evaluación y tu primera insignia.</p>' +
+        '<a class="btn btn-ghost" href="academia.html#/curso/to-be">Seguir con el curso TO BE</a>'
+      : '<h3>¿Quieres seguir aprendiendo?</h3>' +
+        '<p>Prueba gratis una parte de nuestro curso TO BE: una explicación sencilla y tres ejercicios.</p>' +
+        '<a class="btn btn-ghost" href="academia.html#/curso/to-be/demo">Probar la Academia gratis</a>';
     box.hidden = false;
     trackLeoEventOncePerDay('academia_demo_oferta_vista', { origen: 'limite_diario' });
     box.querySelector('a').addEventListener('click', function(){ trackLeoEvent('academia_demo_clic', { origen: 'limite_diario' }); });
