@@ -213,18 +213,18 @@
           [5, 10, 15, 20].map(function(g){ return '<button type="button" data-goal="' + g + '" aria-pressed="' + (goal === g) + '">' + g + '</button>'; }).join('') + '</div></div>') +
       '</div>' +
       '<h4 class="v2-perfil__h">Ayuda</h4><div class="more">' + act('bot', U.chat, 'Riso', 'Ayuda con la academia, pagos o cómo usarla') + '</div>' +
-      '<details class="v2-details v2-advanced"><summary>Más secciones</summary><div class="more">' +
+      /* Fase 6: «Más secciones» y «Ajustes avanzados» en un solo desplegable; nada se quita */
+      '<details class="v2-details v2-advanced"><summary>Más opciones</summary><div class="more">' +
         (nonMember ? '' : row('plan-estudio.html', I4.plan || A.ICO.days, 'Plan de estudio', 'Lo que te toca hoy según tus errores') + row('errores.html', I4.mend || A.ICO.mend, 'Mis errores', 'Método Leo: recupera y domina')) +
         row('juego.html', I4.rush || A.ICO.rush, 'English Rush', 'Preguntas rápidas, modo juego') +
         row('clases.html', I4.clases || A.ICO.listen, 'Clases interactivas', 'Situaciones reales con audio') +
         row('examenes.html', I4.exam || A.ICO.level, 'Exámenes', 'TOEFL, IELTS, TOEIC y Cambridge') +
         row('aprender.html', I4.bulb || A.ICO.lesson, 'Modo aprender', 'Microlecciones de 3 minutos para mirar y escuchar') +
         row('articulos.html', I4.read || A.ICO.read, 'Aprende inglés', 'Guías y artículos gratis') +
-      '</div></details>' +
-      /* C22: la versión clásica es un mecanismo de recuperación, no una opción del día a día: queda en Ajustes avanzados */
-      '<details class="v2-details v2-advanced"><summary>Ajustes avanzados</summary><div class="card list">' +
+        /* C22: la versión clásica es un mecanismo de recuperación, no una opción del día a día: queda al final de «Más opciones» */
+        '<h5 class="v2-perfil__sub">Si algo no se ve bien</h5><div class="card list">' +
         '<div class="row">' + U.refresh + '<span class="row__label">Versión clásica<small>Solo si algo no se ve bien: vuelve al diseño anterior en este dispositivo. Al final de cada página tendrás un enlace para regresar</small></span><button type="button" class="btn btn--sm btn--secondary" data-classic>Usar clásica</button></div>' +
-      '</div></details>' +
+      '</div></div></details>' +
       (outBtn ? '<button type="button" class="btn btn--block btn--secondary v2-perfil__out" data-act="out">Cerrar sesión</button>' : '') +
       '<p class="v2-legal"><a href="index.html">Página principal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="index.html#contacto">Contacto</a></p>' });
     m.box.addEventListener('click', function(e){
