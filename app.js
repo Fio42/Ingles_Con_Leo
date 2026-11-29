@@ -9818,7 +9818,7 @@ function renderFreeSessionSummary({ title, score, topics, results }){
       ${firstOffer ? firstOffer : aiVariant ? leoAiPitchHtml(aiVariant) : !atLimit ? '' : `
       <div class="summary-unlock">
         <p class="summary-unlock-label">Esto es una muestra del sistema.</p>
-        <p class="summary-unlock-copy">Como miembro, el sistema recuerda tu progreso, conecta tus errores y te guía con el método del Profe Leo: qué practicar, clases interactivas y Leo AI cuando necesitas ayuda.</p>
+        <p class="summary-unlock-copy">Como miembro, el sistema recuerda tu progreso, conecta tus errores y te guía con el Método Leo: qué practicar, las clases interactivas del Profe Leo y la ayuda de Riso cuando la necesitas.</p>
         <a href="miembros.html" class="btn btn-primary btn-block">Descubrir el sistema completo</a>
       </div>`}
     </div>`;

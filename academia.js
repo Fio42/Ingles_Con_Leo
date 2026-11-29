@@ -277,7 +277,7 @@
   }
   var bootWaiters = [], bootTimer = null, bootTries = 0;
   /* La librería de Supabase llegó tarde (segundo CDN): se reintenta la conexión al momento, sin esperar el siguiente intento. */
-  try{ window.addEventListener('leo-supabase-listo', function(){ if(NUBE && bootState !== 'ready'){ bootTries = 0; clearTimeout(bootTimer); bootState = 'pending'; bootCloud(); } }); }catch(e){}
+  try{ window.addEventListener('leo-nube-lista', function(){ if(NUBE && bootState !== 'ready'){ bootTries = 0; clearTimeout(bootTimer); bootState = 'pending'; bootCloud(); } }); }catch(e){}
   function bootCloud(){
     if(!NUBE || bootState === 'ready') return;
     clearTimeout(bootTimer);
