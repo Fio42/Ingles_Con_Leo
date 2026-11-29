@@ -1947,7 +1947,9 @@
     if(gate(parts)) return;
     if(!parts.length) return viewHome();
     if(parts[0] === 'logros') return viewLogros();
-    if(parts[0] === 'practicar') return viewPracticar();
+    /* Rediseño 2026-11: Practicar es una sola pantalla para miembros (practica-miembros.html), con los errores de cada curso
+       agrupados en «Repasar mis errores». Los enlaces antiguos a #/practicar llevan allí; sin el área de miembro 2.0 se queda la vista de siempre. */
+    if(parts[0] === 'practicar'){ if(document.documentElement.classList.contains('v2')){ location.replace('practica-miembros.html#errores'); return; } return viewPracticar(); }
     if(parts[0] === 'curso' && parts[1] === courseId){
       if(!parts[2]) return viewCourse();
       if(parts[2] === 'leccion') return viewLesson(parseInt(parts[3], 10) || 1);
