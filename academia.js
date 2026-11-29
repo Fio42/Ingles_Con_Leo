@@ -1186,7 +1186,7 @@
     root.appendChild(el('a', { href: '#/', class: 'ac-back', text: '← Mi ruta' }));
     var cover = courseCover({ h1: true });
     root.appendChild(cover);
-    var bl = badgeLine(); bl.classList.add('ac-cover-badge'); root.appendChild(bl);
+    var bl = badgeLine(); bl.classList.add('ac-cover-badge'); var cf = cover.querySelector('.ac-cover-foot'); if(cf) cf.insertBefore(bl, cf.firstChild); else root.appendChild(bl);   // dentro de la portada: sin espacio extra
     root.appendChild(lessonRoute({ open: true }));
 
     /* Botón fijo abajo en el teléfono: solo cuando el de la portada ya no se ve (una sola acción principal visible). */
@@ -1848,20 +1848,22 @@
     else tags.push(el('span', { class: 'ac-cover-tag', text: mode === 'member' ? 'Incluido en tu membresía' : 'Membresía' }));
     if(st.i >= 0){ stageTag = el('span', { class: 'ac-cover-tag is-soft', text: 'Curso ' + (st.i + 1) + ' de ' + st.n + (st.sg ? ' · ' + st.sg.t : '') }); tags.push(stageTag); }
     if(!fillArt()){ var tr = 0; (function wait(){ if(fillArt() || ++tr > 40) return; setTimeout(wait, 100); })(); }
+    var L = function(t){ return el('span', { class: 'ac-cover-long', text: t }); };      // parte que se oculta en el teléfono (chips cortos)
     var facts = el('ul', { class: 'ac-cover-facts', 'aria-label': 'Qué incluye' }, [
-      el('li', null, [el('strong', { text: String(f.n) }), ' lecciones interactivas']),
-      f.voces ? el('li', null, [el('strong', { text: String(f.voces) }), ' explicaciones del Profe Leo']) : el('li', null, ['Explicaciones del ', el('strong', { text: 'Método Leo' })]),
-      el('li', null, [el('strong', { text: String(f.ej) }), ' ejercicios corregidos']),
-      el('li', null, ['Evaluación final e ', el('strong', { text: 'insignia' })])
+      el('li', null, [el('strong', { text: String(f.n) }), ' lecciones', L(' interactivas')]),
+      f.voces ? el('li', null, [el('strong', { text: String(f.voces) }), ' explicaciones', L(' del Profe Leo')]) : el('li', null, ['Explicaciones del ', el('strong', { text: 'Método Leo' })]),
+      el('li', null, [el('strong', { text: String(f.ej) }), ' ejercicios', L(' corregidos')]),
+      el('li', null, ['Evaluación', L(' final'), ' e ', el('strong', { text: 'insignia' })])
     ]);
     var leo = el('div', { class: 'ac-cover-leo' }, [
       el('img', { src: 'v2/leo/leo-profe.webp', alt: '', width: '40', height: '40', decoding: 'async', class: 'ac-cover-leo-img' }),
-      el('span', null, [el('strong', { text: 'Con el Profe Leo' }), el('small', { text: f.voces ? 'Te explica cada paso con su voz · unos ' + f.min + ' minutos en total' : 'Paso a paso con el Método Leo · unos ' + f.min + ' minutos en total' })])
+      el('span', null, [el('strong', { text: 'Con el Profe Leo' }), el('small', { text: (f.voces ? 'Te explica cada paso con su voz' : 'Paso a paso con el Método Leo') + ' · unos ' + f.min + ' min' })])
     ]);
     var main = el('div', { class: 'ac-cover-main' }, [
       el('div', { class: 'ac-cover-tags' }, tags),
       el(o.h1 ? 'h1' : 'h2', { class: 'ac-cover-h', 'data-focus': o.h1 ? '' : null, text: COURSE.title }),
-      el('p', { class: 'ac-cover-goal', text: COURSE.goal })
+      el('p', { class: 'ac-cover-goal' + (COURSE.tagline ? ' is-full' : ''), text: COURSE.goal }),
+      COURSE.tagline ? el('p', { class: 'ac-cover-goal is-short', text: COURSE.tagline }) : null   // teléfono: la versión corta, para que se vea el comienzo de la ruta
     ]);
     var box = el('section', { class: 'ac-cover', 'aria-label': 'Curso ' + COURSE.title }, [main, art]);
     var foot = el('div', { class: 'ac-cover-foot' });

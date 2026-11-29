@@ -357,7 +357,7 @@ html.v2 .ac-goal-say{background:var(--v2-surface-2,#1A2134);border-color:var(--v
 .ac-cover-foot .ac-hero-row{margin-top:0}
 .ac-cover-sub{margin:0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
 .ac-cover-alt{justify-self:center;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px}
-.ac-cover-badge{margin:10px 2px 0}
+.ac-cover-badge{margin:0}
 .ac-route{margin-top:18px}
 .ac-route-h{font-family:'Baloo 2','Inter',sans-serif;font-size:1.15rem;margin:0 2px 2px;color:var(--ink-soft)}
 .ac-route .ac-lessons{margin-top:8px}
@@ -403,3 +403,26 @@ html.v2 .ac-route-h{font-family:var(--v2-font-display)}
   .ac-cover-facts strong{font-size:.95rem}
   .ac-cover-leo small{font-size:.8rem}
 }
+/* Fase 6 · portada en el teléfono: objetivo corto, datos en chips y menos aire, para que se vea el comienzo de la ruta */
+.ac-cover-goal.is-short{display:none}
+@media (max-width:719px){
+  .ac-cover-goal.is-full{display:none}
+  .ac-cover-goal.is-short{display:block}
+  .ac-cover-crumb{margin:8px 0 4px}
+  .ac-cover{padding:14px 14px 12px;gap:8px 10px}
+  .ac-cover-tags{margin-bottom:6px}
+  .ac-cover-art{width:64px;height:64px}
+  .ac-cover-h{font-size:1.4rem}
+  .ac-cover-facts{display:flex;flex-wrap:wrap;gap:6px}
+  .ac-cover-facts li{padding:5px 10px;border-radius:999px;font-size:.8rem;line-height:1.2}
+  .ac-cover-facts strong{font-size:.85rem}
+  .ac-cover-more{gap:8px}
+  .ac-cover-leo-img{width:34px;height:34px}
+  .ac-cover-foot{gap:6px}
+  .ac-cover-sub{font-size:.82rem}
+  .ac-cover-alt{min-height:40px}
+  .ac-route{margin-top:12px}
+}
+#acRoot .ac-route-h{margin:0 2px 4px;padding:0}
+#acRoot .ac-route{padding:0}
+@media (max-width:719px){ .ac-cover-long{display:none} }
