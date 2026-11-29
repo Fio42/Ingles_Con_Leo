@@ -78,5 +78,10 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa-m--form{max-width:100%;width:100%}
 .rsa-form{margin-top:10px}
 .rsa-form .leobot-form{display:flex;flex-direction:column;gap:8px}
-.rsa-form textarea,.rsa-form input,.rsa-form select{width:100%;box-sizing:border-box;font:inherit}
+.rsa-form textarea,.rsa-form input:not([type=checkbox]),.rsa-form select{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--k-surface,#fff);border:1.5px solid var(--k-line,#D9DEEA);border-radius:12px;padding:10px 12px}
+.rsa-form .leobot-label,.rsa-form .leobot-check label,.rsa-form .leobot-what{color:inherit}
+.rsa-form .leobot-hint{color:inherit;opacity:.75}
+.rsa-form .leobot-check{display:flex;align-items:flex-start;gap:10px}
+.rsa-form .leobot-check input{width:20px;height:20px;flex:none}
+.rsa-form .leobot-attach{width:100%}
 .rsa-form__cancelar{opacity:.8}
