@@ -172,8 +172,8 @@
   function riso(host, alto, estado){
     if(!risoP) risoP = new Promise(function(ok){
       if(window.Riso && window.Riso.montar) return ok(window.Riso);
-      var base = 'riso/', l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'riso.css?v=20261203a'; document.head.appendChild(l);
-      var sc = document.createElement('script'); sc.src = base + 'riso.js?v=20261203a'; sc.async = true; sc.onload = function(){ ok(window.Riso || null); }; sc.onerror = function(){ ok(null); }; document.head.appendChild(sc);
+      var base = 'riso/', l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'riso.css?v=20261204a'; document.head.appendChild(l);
+      var sc = document.createElement('script'); sc.src = base + 'riso.js?v=20261204a'; sc.async = true; sc.onload = function(){ ok(window.Riso || null); }; sc.onerror = function(){ ok(null); }; document.head.appendChild(sc);
     });
     return risoP.then(function(R){ if(!R || !host || !host.isConnected) return null; return R.montar(host, { estado: estado || 'neutro', alto: alto || 96, etiqueta: 'Riso' }); });
   }
