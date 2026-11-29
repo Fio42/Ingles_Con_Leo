@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="v2/v2-base.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-dark-auto.css?v=20261201a">
 <link rel="stylesheet" href="v2/v3-ui.css?v=20261201a">
-<link rel="stylesheet" href="v2/v2-screens.css?v=20261201a">
+<link rel="stylesheet" href="v2/v2-screens.css?v=20261206h2">
 <link rel="stylesheet" href="v2/v2-lecciones.css?v=20261201b">
 <link rel="stylesheet" href="v2/v4-ui.css?v=20261202a"><link rel="stylesheet" href="v2/v2-botones.css?v=20261204a">
 <link rel="stylesheet" href="v2/v2-paginas.css?v=20261201a"><link rel="stylesheet" href="v2/v5-ui.css?v=20261204a">
@@ -178,8 +178,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
-<script src="app.js?v=20261129ap"></script>
-<script src="backend.js?v=20261201a"></script>
+<script src="app.js?v=20261206h2"></script>
+<script src="backend.js?v=20261206h2"></script>
 <script src="ielts-data.js?v=20261121d"></script>
 <script src="ielts.js?v=20260912"></script>
 <script>
@@ -195,13 +195,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261205f4';
+    s.src = 'chatbot.js?v=20261206h2';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261205f4&r=1';
+        r.src = 'chatbot.js?v=20261206h2&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

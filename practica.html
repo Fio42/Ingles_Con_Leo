@@ -331,7 +331,7 @@ setTimeout(window.leoShowLate,6000);
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261121d"></script>
-<script src="app.js?v=20261129ap"></script>
+<script src="app.js?v=20261206h2"></script>
 <!-- 2.0 en la práctica gratis: mismas piezas de presentación que miembros (sonidos, combos, Profe Leo, resultados). Sin cambios de límites. -->
 <script src="v2/v3-art.js?v=20261201a" defer></script>
 <script src="v2/v4-icons.js?v=20261201a" defer></script>
@@ -341,7 +341,7 @@ setTimeout(window.leoShowLate,6000);
 <script src="v2/v2-fx.js?v=20261203a" defer></script>
 <script src="video-tema.js?v=20261123a" defer></script>
 <script src="leo-voz.js?v=20261003d" defer></script>
-<script src="backend.js?v=20261201a"></script>
+<script src="backend.js?v=20261206h2"></script>
 <script src="toefl-data.js?v=20261121d"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -356,13 +356,13 @@ setTimeout(window.leoShowLate,6000);
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261205f4';
+    s.src = 'chatbot.js?v=20261206h2';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261205f4&r=1';
+        r.src = 'chatbot.js?v=20261206h2&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
