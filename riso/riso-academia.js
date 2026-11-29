@@ -202,7 +202,7 @@
       '<button type="button" class="rsa__cerrar" data-cerrar aria-label="Cerrar">×</button></div>' +
       '<div class="rsa__ctx" hidden><span class="rsa__ctx-t"></span><button type="button" class="rsa__ctx-q">Quitar</button></div>' +
       '<div class="rsa__msgs" aria-live="polite"></div><div class="rsa__chips"></div>' +
-      '<form class="rsa__form" autocomplete="off"><textarea rows="1" maxlength="400" placeholder="Escribe tu duda de inglés" enterkeyhint="send" aria-label="Tu pregunta para Riso"></textarea>' +
+      '<form class="rsa__form" autocomplete="off"><textarea rows="1" maxlength="400" placeholder="Escribe tu pregunta: inglés, tu cuenta o la academia" enterkeyhint="send" aria-label="Tu pregunta para Riso"></textarea>' +
       '<button type="submit" class="rsa__enviar" disabled>Enviar</button></form></div>';
     d.body.appendChild(raiz);
     raiz.querySelector('.rsa__cab-av').appendChild(avatar('rsa__av', 'neutro'));
@@ -226,12 +226,14 @@
     (r.ej || []).slice(0, 2).forEach(function (e) { if (!e || !e[0]) return; var b = el('div', 'rsa-ej'); b.appendChild(el('div', 'example-en', e[0])); if (e[1]) b.appendChild(el('div', 'example-es', e[1])); m.appendChild(b); });
     if (r.ref) { var a = el('a', 'rsa-ref', 'Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : '')); a.href = r.ref; m.appendChild(a); }
     if (r.soporte) {
-      // Ayuda oficial de la academia (el árbol de respuestas y los formularios de siempre): precios, membresía, contacto, reportes.
-      var et = { pricing: 'Ver precios y formas de pago', members: 'Ver qué incluye la membresía', reportBug: 'Reportar el problema', audioIssue: 'Ver qué revisar', contact: 'Escribir a Soporte' }[r.soporte] || 'Abrir ayuda';
-      var sb = el('button', 'rsa-ref rsa-ref--btn', et); sb.type = 'button';
-      sb.onclick = function () { cerrar(); abrirAyuda(r.soporte); };
-      m.appendChild(sb);
+      // Ayuda oficial de la academia (el árbol de respuestas de siempre, sin IA): Riso la muestra aquí mismo, en la conversación.
+      oficial(m, r.soporte);
     } else if (r.enlace) { var s = el('a', 'rsa-ref', 'Ir a Soporte'); s.href = r.enlace; m.appendChild(s); }
+    if (r.opciones) r.opciones.forEach(function (o) {
+      var ob = el('button', 'rsa-ref rsa-ref--btn rsa-opcion', o.label); ob.type = 'button';
+      ob.onclick = function () { if (o.nodo) { msgAlumno(o.label); mostrarNodo(o.nodo); } else if (o.enviar) enviar(o.enviar); };
+      m.appendChild(ob);
+    });
     if (r.aviso) m.appendChild(el('div', 'rsa-aviso', r.aviso));
     if (r.pasos) {
       // Los pasos siguientes de siempre (leoAiNextSteps en app.js): mismos textos y destinos; Riso solo los presenta.
@@ -249,12 +251,35 @@
     if (r.reintentar) { var b2 = el('button', 'rsa-voto', 'Reintentar'); b2.type = 'button'; b2.onclick = function () { m.remove(); enviar(P.ultimo, true); }; m.appendChild(b2); }
     P.msgs.appendChild(m); bajar();
   }
+  // ---------- Ayuda oficial dentro de la conversación (chatbot.js: NODES, sin IA) ----------
+  // Precios, membresía, cancelación, problemas de pago o de audio, «Explícame esta página»: el texto y las opciones oficiales
+  // de siempre, en el panel de Riso. Los formularios (reportes y contacto) son los de siempre: se abren en su ventana.
+  var FORM = { reportBug: 'Abrir el formulario de reportes', contact: 'Escribir a Soporte' };
+  function oficial(m, id) {
+    var cont = el('div', 'rsa-oficial'); m.appendChild(cont);
+    return cargarAyuda().then(function (ok) {
+      var n = ok && root.LeoBotAPI && root.LeoBotAPI.nodo ? root.LeoBotAPI.nodo(id) : null;
+      if (!n) { var a0 = el('a', 'rsa-ref', 'Ir a Soporte'); a0.href = 'index.html#contacto'; cont.appendChild(a0); return; }
+      if (n.formulario) { boton(cont, FORM[id] || 'Abrir el formulario', function () { cerrar(); abrirAyuda(id); }); return; }
+      var t = el('div', 'rsa-oficial__txt'); t.innerHTML = n.texto; cont.appendChild(t);   // texto fijo del sitio (chatbot.js), no del alumno ni de la IA
+      n.opciones.forEach(function (o) {
+        if (o.to) { var dest = root.LeoBotAPI.nodo(o.to); boton(cont, o.label.replace(/\s*→\s*$/, ''), function () { if (dest && dest.formulario) { cerrar(); abrirAyuda(o.to); } else { msgAlumno(o.label.replace(/\s*→\s*$/, '')); mostrarNodo(o.to); } }); }
+        else { var a = el('a', 'rsa-ref rsa-paso', o.label); a.href = o.href; if (o.external) { a.target = '_blank'; a.rel = 'noopener'; } cont.appendChild(a); }
+      });
+    }).then(bajar);
+  }
+  function boton(cont, txt, fn) { var b = el('button', 'rsa-ref rsa-ref--btn', txt); b.type = 'button'; b.onclick = fn; cont.appendChild(b); return b; }
+  function mostrarNodo(id) { var m = el('div', 'rsa-m rsa-m--ri'); P.msgs.appendChild(m); oficial(m, id); bajar(); }
   function chips() {
     var c = P.ejercicio, lista = c
       ? ['¿Por qué?', 'Dame otro ejemplo', 'Explícamelo más fácil', '¿Cómo se pronuncia?']
-      : ['¿Cuándo uso do y does?', 'Pasado de go', '¿Cómo se dice 7:45?', '¿Cómo le digo a mi jefe que llegaré tarde?'];
+      : ['¿Cuándo uso do y does?', { t: 'Explícame esta página', nodo: 'explainPage' }, { t: 'Precios y pagos', nodo: 'pricing' }, { t: 'Reportar un problema', nodo: 'reportBug' }, { t: 'Hablar con Soporte', nodo: 'contact' }, 'Pasado de go'];
     P.chips.innerHTML = '';
-    lista.forEach(function (t) { var b = el('button', 'rsa-chip', t); b.type = 'button'; b.onclick = function () { enviar(t); }; P.chips.appendChild(b); });
+    lista.forEach(function (x) {
+      var t = x.t || x, b = el('button', 'rsa-chip' + (x.nodo ? ' rsa-chip--ayuda' : ''), t); b.type = 'button';
+      b.onclick = x.nodo ? function () { if (P.ocupado) return; if (FORM[x.nodo]) { cerrar(); abrirAyuda(x.nodo); } else { msgAlumno(t); mostrarNodo(x.nodo); } } : function () { enviar(t); };
+      P.chips.appendChild(b);
+    });
   }
   function ponerEjercicio(c, payload, ctxApp) {
     P.ejercicio = c; P.payload = payload; P.ctxApp = ctxApp || null;
@@ -493,10 +518,11 @@
   function botonBarra() {
     if (d.getElementById('risoTop')) return;
     var help = d.getElementById('v2Help'); if (!help || !help.parentNode) return;
-    // Sin la ayuda cargada (academia): el botón de ayuda de la barra abre la ayuda de Riso (se carga al tocarlo).
-    if (!root.LeoBotAPI && !help.dataset.riso) {
+    // Un solo panel: con Riso activo, el botón de ayuda abre a Riso (inglés, cuenta, pagos, reportes y navegación en la misma
+    // conversación). La ayuda oficial se carga solo cuando hace falta mostrar una respuesta suya.
+    if (!help.dataset.riso) {
       help.dataset.riso = '1';
-      help.addEventListener('click', function (e) { if (root.LeoBotAPI) return; e.stopImmediatePropagation(); abrirAyuda('root'); }, true);
+      help.addEventListener('click', function (e) { e.stopImmediatePropagation(); abrir({ ayuda: true }); }, true);
     }
     // Un solo asistente visible: la ayuda de la barra (la de siempre, con el árbol oficial y los reportes) se presenta como
     // Riso y desde ella se abre también el chat de inglés. No se agrega un segundo botón.

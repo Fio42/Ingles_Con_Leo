@@ -72,3 +72,6 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa-sigue{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
 .rsa-sigue__t{font-size:.88rem;color:var(--v2-text-2,var(--k-text-2,#5A6178))}
 /* el botón usa el mismo estilo que «Explícame más» (.leo-ai-btn), ya probado en modo claro y oscuro */
+.rsa-oficial__txt{margin-top:8px;line-height:1.5}
+.rsa-oficial .rsa-ref,.rsa-opcion{display:block;margin-top:8px}
+.rsa-chip--ayuda{border-style:dashed}

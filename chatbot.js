@@ -730,6 +730,22 @@
       }
     },
 
+    paymentIssue: {
+      text:'Siento el problema con tu pago. Desde aquí no puedo ver ni cambiar pagos: lo revisa Soporte con el correo de tu cuenta. Cuéntales qué pasó (fecha, método de pago y qué viste) en el formulario. No compartas contraseñas ni datos de tarjeta.',
+      options:[
+        { label:'Escribir a Soporte', to:'contact' },
+        { label:'Ver la política de cancelación y reembolsos →', href:'terminos.html#cancelacion-y-reembolsos' }
+      ]
+    },
+
+    cancel: {
+      text:'Para cancelar tu membresía, escríbenos a hola@inglesconleo.com o usa el formulario de Soporte. Al cancelar se detienen los próximos cobros y conservas el acceso hasta que termine el período que ya pagaste. La cancelación por decisión personal no genera reembolso del período pagado, salvo cuando corresponda por ley.',
+      options:[
+        { label:'Escribir a Soporte', to:'contact' },
+        { label:'Ver la política de cancelación y reembolsos →', href:'terminos.html#cancelacion-y-reembolsos' }
+      ]
+    },
+
     privateClasses: {
       text:'Leo da clases particulares online: clase individual de 50 minutos. Para coordinar tu clase y conocer los detalles, escríbele por WhatsApp o correo desde la página de clases particulares.',
       options:[
@@ -913,6 +929,10 @@
     }
 
     function open(isAutomatic, startNode){
+      if(risoActivo()){
+        if(isAutomatic) return;   // con Riso no hay saludos automáticos de un segundo asistente
+        if(!startNode || startNode === 'root'){ try{ window.RisoAcademia.abrir({ ayuda:true }); }catch(e){} return; }
+      }
       isOpen = true;
       hideGreet();
       panel.classList.add('open');
@@ -958,7 +978,16 @@
     aplicarIdentidad();
     window.addEventListener('riso:activo', aplicarIdentidad);
     /* Para Riso: abrir la ayuda oficial en un nodo concreto (precios, membresía, contacto, reportes). */
-    window.LeoBotAPI = { abrir: function(nodo){ open(false, NODES[nodo] ? nodo : 'root'); } };
+    window.LeoBotAPI = {
+      abrir: function(nodo){ open(false, NODES[nodo] ? nodo : 'root'); },
+      nodo: function(id){
+        var n = NODES[id]; if(!n) return null;
+        var texto = typeof n.text === 'function' ? n.text() : n.text;
+        var opts = n.form ? [] : (resolveOptions(n) || []).filter(function(o){ return o && typeof o.fn !== 'function' && (o.to ? !!NODES[o.to] : !!o.href); })
+          .map(function(o){ return o.to ? { label:o.label, to:o.to } : { label:o.label, href:o.href, external:!!o.external }; });
+        return { id:id, texto:String(texto || ''), formulario:!!n.form, opciones:opts };
+      }
+    };
 
     function scrollToBottom(){
       body.scrollTop = body.scrollHeight;
@@ -1308,6 +1337,8 @@
     }
 
     function goTo(nodeId, showTyping){
+      // Con Riso, el menú general es su panel: desde un formulario, «Menú principal» vuelve a Riso.
+      if(nodeId === 'root' && risoActivo() && hasOpenedOnce){ close(); try{ window.RisoAcademia.abrir({ ayuda:true }); }catch(e){} return; }
       var node = NODES[nodeId];
       if(!node) return;
       history.push(nodeId);

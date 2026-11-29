@@ -25,10 +25,11 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
 (async () => {
   const srv = await serve(), base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined, args: ['--no-sandbox'] });
-  const errores = [];
+  const errores = [], cuerpos = [];
+  const alModelo = () => cuerpos.filter(b => /"pregunta"|"question"|"messages"/.test(b)).length + 0;
   async function abrirPagina(html, riso) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.route('https://x.supabase.co/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, riso: riso ? { enabled: true, pilot: true, member: true, usadas: 0, cupo: 60 } : { enabled: false } }) }));
+    await ctx.route('https://x.supabase.co/**', r => (cuerpos.push(r.request().postData() || ''), r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, riso: riso ? { enabled: true, pilot: true, member: true, usadas: 0, cupo: 60 } : { enabled: false } }) })));
     const page = await ctx.newPage(); page.on('pageerror', e => errores.push(e.message));
     await page.goto(base + html);
     await page.evaluate(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = '/riso/riso-academia.js'; s.onload = ok; s.onerror = mal; document.body.appendChild(s); }));
@@ -38,61 +39,108 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
   }
   const pregunta = async (page, t) => { await page.evaluate(t => { const q = document.querySelector('.rsa textarea'); q.value = t; q.dispatchEvent(new Event('input')); document.querySelector('.rsa form').requestSubmit(); }, t); await page.waitForTimeout(700); };
 
-  await test('una sola identidad: el botón de ayuda y la ayuda oficial se presentan como Riso (sin un segundo botón)', async () => {
+  const ultimo = (page) => page.evaluate(() => { const ms = document.querySelectorAll('.rsa__msgs .rsa-m--ri'); return ms[ms.length - 1].textContent; });
+  const abierto = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); return !!(e && !e.hidden && (e.classList.contains('open') || s === '.rsa')); }, sel);
+
+  await test('un solo asistente: el botón de ayuda abre el panel de Riso, no un menú aparte', async () => {
     const { page, ctx } = await abrirPagina('/con.html', true);
     assert.strictEqual(await page.getAttribute('#v2Help', 'aria-label'), 'Ayuda: abrir a Riso');
     assert.strictEqual(await page.$('#risoTop'), null);
-    await page.click('#v2Help'); await page.waitForTimeout(500);
-    assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso');
-    assert.strictEqual(await page.textContent('.leobot-header-sub'), 'El asistente de Inglés con Leo');
-    assert.ok(/riso-neutro/.test(await page.innerHTML('#leobotHeaderAvatar')));
-    await ctx.close();
-  });
-  await test('«¿Cuánto cuesta la membresía?»: respuesta oficial de precios (árbol de siempre), 0 llamadas a la IA', async () => {
-    const { page, ctx } = await abrirPagina('/con.html', true);
-    await page.evaluate(() => RisoAcademia.abrir()); await page.waitForTimeout(400);
-    await pregunta(page, '¿Cuánto cuesta la membresía?');
-    const btn = await page.$('.rsa-ref--btn'); assert.ok(btn, 'botón a la ayuda oficial');
-    assert.strictEqual(await btn.textContent(), 'Ver precios y formas de pago');
-    await btn.click(); await page.waitForTimeout(900);
-    const cuerpo = await page.textContent('#leobotBody');
-    assert.ok(/\$2 USD al mes/.test(cuerpo) && /\$20 USD al año/.test(cuerpo), 'el precio sale del árbol oficial: ' + cuerpo.slice(-160));
-    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
-    await ctx.close();
-  });
-  await test('cancelar, cuenta, cobro: al formulario de contacto (personas), sin pedir contraseñas ni datos de tarjeta', async () => {
-    const { page, ctx } = await abrirPagina('/con.html', true);
-    await page.evaluate(() => RisoAcademia.abrir()); await page.waitForTimeout(400);
-    for (const q of ['¿Cómo cancelo mi membresía?', 'No puedo entrar a mi cuenta', 'Me cobraron dos veces']) {
-      await pregunta(page, q); await page.waitForTimeout(1600);
-    }
-    const t = await page.textContent('.rsa__msgs');
-    assert.strictEqual((t.match(/Escribir a Soporte/g) || []).length, 3, t.slice(-300));
-    assert.ok(/No compartas contraseñas ni datos de tarjeta/.test(t));
-    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
-    await ctx.close();
-  });
-  await test('«Encontré un error»: el formulario de reportes de siempre', async () => {
-    const { page, ctx } = await abrirPagina('/con.html', true);
-    await page.evaluate(() => RisoAcademia.abrir()); await page.waitForTimeout(400);
-    await pregunta(page, 'Encontré un error en la página');
-    await page.click('.rsa-ref--btn'); await page.waitForTimeout(900);
-    assert.ok(await page.$('#leobotOptions textarea, #leobotOptions .leobot-textarea, #leobotPanel textarea'), 'formulario de reporte');
-    await ctx.close();
-  });
-  await test('desde la ayuda: «Tengo una duda de inglés» abre el chat de Riso', async () => {
-    const { page, ctx } = await abrirPagina('/con.html', true);
     await page.click('#v2Help'); await page.waitForTimeout(600);
-    const opt = await page.$('text=Tengo una duda de inglés'); assert.ok(opt);
-    await opt.click(); await page.waitForTimeout(600);
-    assert.strictEqual(await page.evaluate(() => document.querySelector('.rsa').hidden), false);
+    assert.strictEqual(await abierto(page, '.rsa'), true, 'panel de Riso');
+    assert.strictEqual(await abierto(page, '#leobotPanel'), false, 'sin el menú de LeoBot');
+    const chips = await page.textContent('.rsa__chips');
+    for (const c of ['Explícame esta página', 'Precios y pagos', 'Reportar un problema', 'Hablar con Soporte', '¿Cuándo uso do y does?']) assert.ok(chips.includes(c), c);
     await ctx.close();
   });
-  await test('academia (sin chatbot.js en la página): el botón de ayuda carga la ayuda oficial al tocarlo', async () => {
+  await test('«¿Cuánto cuesta la membresía?»: Riso responde con el precio oficial ahí mismo, 0 llamadas a la IA', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true); const antes = cuerpos.length;
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, '¿Cuánto cuesta la membresía?'); await page.waitForTimeout(600);
+    const t = await ultimo(page);
+    assert.ok(/\$2 USD al mes/.test(t) && /\$20 USD al año/.test(t) && /PayPal/.test(t), t.slice(0, 200));
+    assert.ok(/Hazte miembro|Tengo un problema con mi pago/.test(t), 'opciones oficiales');
+    assert.strictEqual(await abierto(page, '#leobotPanel'), false);
+    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
+    assert.strictEqual(cuerpos.slice(antes).filter(b => /preguntar|riso_chat|"q"/.test(b)).length, 0, 'nada al modelo');
+    await ctx.close();
+  });
+  await test('«Tengo un problema con mi pago»: el flujo de Soporte (formulario de contacto de siempre), sin inventar estados de pago', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, 'Tengo un problema con mi pago'); await page.waitForTimeout(600);
+    const t = await ultimo(page);
+    assert.ok(/no puedo ver ni cambiar pagos/.test(t) && /No compartas contraseñas ni datos de tarjeta/.test(t), t);
+    await page.click('.rsa__msgs .rsa-m--ri:last-child >> text=Escribir a Soporte'); await page.waitForTimeout(900);
+    assert.ok(await page.$('#leobotOptions .leobot-textarea'), 'formulario de contacto');
+    await page.click('#leobotOptions >> text=Menú principal'); await page.waitForTimeout(600);
+    assert.strictEqual(await abierto(page, '#leobotPanel'), false, '«Menú principal» vuelve a Riso');
+    assert.strictEqual(await abierto(page, '.rsa'), true);
+    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
+    await ctx.close();
+  });
+  await test('cancelar: el procedimiento oficial (términos), con contacto humano; cuenta y cobro, a Soporte', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, '¿Cómo cancelo mi membresía?'); await page.waitForTimeout(600);
+    let t = await ultimo(page);
+    assert.ok(/hola@inglesconleo\.com/.test(t) && /conservas el acceso/.test(t) && /política de cancelación/.test(t), t);
+    for (const q of ['No puedo entrar a mi cuenta', 'Me cobraron dos veces']) { await pregunta(page, q); await page.waitForTimeout(1600); }
+    t = await page.textContent('.rsa__msgs');
+    assert.strictEqual((t.match(/Escribir a Soporte/g) || []).length, 3, t.slice(-300));
+    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
+    await ctx.close();
+  });
+  await test('«Encontré un error en un ejercicio»: el formulario de reportes de siempre', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, 'Encontré un error en un ejercicio'); await page.waitForTimeout(600);
+    await page.click('text=Abrir el formulario de reportes'); await page.waitForTimeout(900);
+    assert.ok(await page.$('#leobotOptions .leobot-form'), 'formulario de reporte');
+    await ctx.close();
+  });
+  await test('la misma conversación pasa de cuenta a inglés; «pago» como palabra de inglés no es Soporte', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, '¿Cuánto cuesta la membresía?'); await page.waitForTimeout(600);
+    for (const q of ['¿Cuándo utilizo did?', '¿Cómo se dice pago en inglés?', 'Encontré un error en mi frase, ¿por qué está mal?']) {
+      await pregunta(page, q); await page.waitForTimeout(1700);
+      const ofi = await page.evaluate(() => { const ms = document.querySelectorAll('.rsa__msgs .rsa-m--ri'); return !!ms[ms.length - 1].querySelector('.rsa-oficial'); });
+      assert.strictEqual(ofi, false, q + ' no es Soporte');
+    }
+    const msgs = await page.$$eval('.rsa__msgs .rsa-m--al', a => a.map(x => x.textContent));
+    assert.deepStrictEqual(msgs, ['¿Cuánto cuesta la membresía?', '¿Cuándo utilizo did?', '¿Cómo se dice pago en inglés?', 'Encontré un error en mi frase, ¿por qué está mal?']);
+    await ctx.close();
+  });
+  await test('ambigua («pago»): pregunta breve con dos salidas, sin IA', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await pregunta(page, 'pago'); await page.waitForTimeout(400);
+    assert.ok(/membresía o tus pagos, o quieres saber cómo se dice «pago» en inglés/.test(await ultimo(page)));
+    await page.click('text=Mi membresía o mis pagos'); await page.waitForTimeout(700);
+    assert.ok(/\$2 USD al mes/.test(await ultimo(page)));
+    assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
+    await ctx.close();
+  });
+  await test('accesos rápidos: «Precios y pagos» y «Explícame esta página» responden en el panel; «Reportar un problema» abre el formulario', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true);
+    await page.click('#v2Help'); await page.waitForTimeout(500);
+    await page.click('.rsa__chips >> text=Precios y pagos'); await page.waitForTimeout(700);
+    assert.ok(/\$2 USD al mes/.test(await ultimo(page)));
+    await page.click('.rsa__chips >> text=Explícame esta página'); await page.waitForTimeout(700);
+    assert.ok((await ultimo(page)).length > 30);
+    await page.click('.rsa__chips >> text=Reportar un problema'); await page.waitForTimeout(900);
+    assert.ok(await page.$('#leobotOptions .leobot-form'));
+    await ctx.close();
+  });
+  await test('academia (sin chatbot.js en la página): el botón de ayuda abre a Riso; la ayuda oficial se carga solo al necesitarla', async () => {
     const { page, ctx } = await abrirPagina('/sin.html', true);
-    assert.strictEqual(await page.evaluate(() => !!window.LeoBotAPI), false);
-    await page.click('#v2Help'); await page.waitForFunction(() => document.querySelector('#leobotPanel.open'), null, { timeout: 5000 });
-    assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso');
+    await page.click('#v2Help'); await page.waitForTimeout(600);
+    assert.strictEqual(await abierto(page, '.rsa'), true);
+    assert.strictEqual(await page.evaluate(() => !!window.LeoBotAPI), false, 'todavía no se carga');
+    await pregunta(page, '¿Qué incluye la membresía?'); await page.waitForFunction(() => /Riso|Diagnóstico|diagnóstico/.test((document.querySelector('.rsa__msgs .rsa-m--ri:last-child') || {}).textContent || ''), null, { timeout: 5000 });
+    assert.strictEqual(await page.evaluate(() => !!window.LeoBotAPI), true);
+    assert.strictEqual(await abierto(page, '#leobotPanel'), false);
     await ctx.close();
   });
   await test('cuentas sin el chat de Riso: la misma ayuda de siempre, con la identidad Riso y sin la opción de chat', async () => {
