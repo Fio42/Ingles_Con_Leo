@@ -561,6 +561,27 @@
     b.addEventListener('click', function(){ playList(b, [src]); });
     return b;
   }
+  /* Fase 5 (TO BE visual): la grabación real del Profe Leo se presenta como SU tarjeta (foto, nombre y botón grande),
+     no como un botón más. Mismo audio y mismo reproductor; solo cambia la presentación. */
+  function profeCard(src){
+    var b = leoButton(src); b.classList.add('ac-leo-big');
+    var l = b.querySelector('.ac-audio-label'); if(l){ l.textContent = 'Escuchar al Profe Leo'; b.setAttribute('data-label', 'Escuchar al Profe Leo'); }
+    return el('div', { class: 'ac-profe' }, [
+      el('div', { class: 'ac-profe-h' }, [el('img', { src: 'v2/leo/leo-profe.webp', alt: '', width: '44', height: '44', decoding: 'async', class: 'ac-profe-img' }),
+        el('span', null, [el('span', { class: 'ac-profe-n', text: 'Profe Leo' }), el('span', { class: 'ac-profe-s', text: 'Te lo explica con su voz' })])]),
+      b
+    ]);
+  }
+  /* TO BE: am / is / are con un color fijo en todo el curso (código de aprendizaje, no decoración). */
+  var TOBE = courseId === 'to-be';
+  function verbClass(w){ w = String(w || '').toLowerCase().replace(/^'/, ''); return (w === 'am' || w === 'm') ? 'k-am' : (w === 'is' || w === 's') ? 'k-is' : (w === 'are' || w === 're') ? 'k-are' : ''; }
+  function tobeText(text){
+    if(!TOBE) return document.createTextNode(text);
+    var frag = document.createDocumentFragment(), re = /\b(am|is|are)\b|('m|'s|'re)\b/gi, last = 0, m;
+    while((m = re.exec(text))){ frag.appendChild(document.createTextNode(text.slice(last, m.index))); frag.appendChild(el('span', { class: 'ac-v ' + verbClass(m[1] || m[2]), text: m[0] })); last = m.index + m[0].length; }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    return frag;
+  }
   function listenButton(texts, label){
     var srcs = texts.map(audioFor);
     if(!srcs.length || srcs.some(function(s){ return !s; })) return null;
@@ -598,7 +619,7 @@
     if(sc.big) box.appendChild(el('div', { class: 'ac-big', text: sc.big }));
     if(sc.chips){
       var ul = el('ul', { class: 'ac-chips' });
-      sc.chips.forEach(function(c){ ul.appendChild(el('li', null, [el('span', { class: 'ac-chip-a', text: c.a }), el('span', { class: 'ac-chip-arrow', 'aria-hidden': 'true', text: '→' }), el('span', { class: 'ac-chip-b', text: c.b })])); });
+      sc.chips.forEach(function(c){ ul.appendChild(el('li', { class: TOBE ? verbClass(c.b) : '' }, [el('span', { class: 'ac-chip-a', text: c.a }), el('span', { class: 'ac-chip-arrow', 'aria-hidden': 'true', text: '→' }), el('span', { class: 'ac-chip-b', text: c.b })])); });
       box.appendChild(ul);
     }
     if(sc.table){
@@ -638,7 +659,7 @@
       sc.items.forEach(function(it){
         var li = el('li', { class: 'ac-item' });
         var ip = itemPlay(it.en); if(ip) li.appendChild(ip);
-        li.appendChild(el('span', { class: 'ac-item-txt' }, [el('span', { class: 'ac-en', lang: 'en', text: it.en }), el('span', { class: 'ac-es', text: it.es })]));
+        li.appendChild(el('span', { class: 'ac-item-txt' }, [el('span', { class: 'ac-en', lang: 'en' }, [tobeText(it.en)]), el('span', { class: 'ac-es', text: it.es })]));
         ul2.appendChild(li);
       });
       box.appendChild(ul2);
@@ -1226,8 +1247,11 @@
       var sc = l.screens[run.idx];
       var card = el('section', { class: 'ac-card', 'aria-labelledby': 'acH' }, [
         el('p', { class: 'ac-kicker', text: 'Lección ' + l.n + ' · ' + (run.idx + 1) + ' de ' + S }),
+        (run.idx === 0 && l.canSay && l.canSay.length) ? el('div', { class: 'ac-goal-say' }, [el('p', { class: 'ac-goal-say-h', text: 'Al terminar vas a poder decir' }),
+          el('ul', { class: 'ac-cansay-list' }, l.canSay.map(function(x){ return el('li', null, [itemPlay(x, 'ac-item-play ac-item-play-sm'), el('span', { lang: 'en' }, [tobeText(x)])]); }))]) : null,
+        sc.audio ? profeCard(sc.audio) : null,
         el('h1', { class: 'ac-h1 ac-h1-sm', id: 'acH', 'data-focus': '', text: sc.title }),
-        el('div', { class: 'ac-audio-row' }, [sc.audio ? leoButton(sc.audio) : null, sc.listen ? listenButton(sc.listen.map(function(x){ return typeof x === 'string' ? x : x.t; }), sc.listen.length > 1 ? 'Escuchar los ejemplos' : 'Escuchar') : null]),
+        el('div', { class: 'ac-audio-row' }, [sc.listen ? listenButton(sc.listen.map(function(x){ return typeof x === 'string' ? x : x.t; }), sc.listen.length > 1 ? 'Escuchar los ejemplos' : 'Escuchar') : null]),
         renderScreen(sc)
       ]);
       var nav = el('div', { class: 'ac-nav' }, [

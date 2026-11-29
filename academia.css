@@ -298,3 +298,28 @@ html[data-theme="dark"] .ac-route-c{background:var(--v2-surface-2,#161B29);borde
 html[data-theme="dark"] .ac-route-tag.is-demo{color:#5BE3A5;background:rgba(46,196,120,.14)}
 .ac-route-cta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .ac-route-cta .ac-text{margin-bottom:10px}
+
+/* Fase 5 · TO BE visual: tarjeta del Profe Leo con su voz, objetivo de la lección y código de color de am / is / are.
+   Sin cambios de contenido, respuestas, audios ni acceso. */
+.ac-profe{margin:14px 0 6px;padding:12px;border-radius:16px;background:var(--blue-tint);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ac-profe-h{display:flex;align-items:center;gap:10px}
+.ac-profe-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--blue)}
+.ac-profe-n{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.ac-profe-s{display:block;font-size:.9rem;color:var(--ink-soft)}
+/* Tono secundario: el único botón principal de la pantalla sigue siendo «Siguiente». */
+.ac-leo.ac-leo-big{margin-top:0;width:100%;justify-content:flex-start;min-height:52px;background:rgba(79,107,255,.12);border:1px solid rgba(79,107,255,.45);color:var(--blue-deep);font-weight:800}
+.ac-leo.ac-leo-big .ac-leo-ico{background:var(--blue);color:#fff}
+html[data-theme="dark"] .ac-leo.ac-leo-big{color:#C3CEFF}
+.ac-goal-say{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.ac-goal-say-h{margin:0 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.ac-goal-say .ac-cansay-list{margin:0}
+.ac-v{font-weight:800}
+.ac-v.k-am{color:#B7791F}.ac-v.k-is{color:#0F8A80}.ac-v.k-are{color:#7C4DDB}
+.ac-chips li.k-am{border-left:5px solid #F5A524}.ac-chips li.k-is{border-left:5px solid #22C3B5}.ac-chips li.k-are{border-left:5px solid #A78BFA}
+.ac-chips li.k-am .ac-chip-b{color:#B7791F}.ac-chips li.k-is .ac-chip-b{color:#0F8A80}.ac-chips li.k-are .ac-chip-b{color:#7C4DDB}
+html[data-theme="dark"] .ac-v.k-am,html[data-theme="dark"] .ac-chips li.k-am .ac-chip-b{color:#F5B847}
+html[data-theme="dark"] .ac-v.k-is,html[data-theme="dark"] .ac-chips li.k-is .ac-chip-b{color:#3DD6C8}
+html[data-theme="dark"] .ac-v.k-are,html[data-theme="dark"] .ac-chips li.k-are .ac-chip-b{color:#B9A2FF}
+html.v2 .ac-profe{background:var(--v2-surface-2,#1A2134);border-color:var(--v2-line,#222A3F)}
+html.v2 .ac-goal-say{background:var(--v2-surface-2,#1A2134);border-color:var(--v2-line,#222A3F)}
+@media (prefers-reduced-motion:no-preference){.ac-profe{animation:acProfeIn .35s ease-out both}@keyframes acProfeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
