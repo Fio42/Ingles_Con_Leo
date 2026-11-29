@@ -96,3 +96,6 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa .rsa__enviar.k-btn{min-height:46px;margin-bottom:3px;padding:0 18px;border-radius:14px}
 .rsa .rsa__enviar.k-btn:disabled{opacity:1}
 .rsa .rsa-chip.k-btn{white-space:nowrap;margin-bottom:2px}
+.rsa-hola{transition:height .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,min-height .3s;overflow:hidden}
+.rsa-hola.is-fuera{height:0!important;min-height:0;opacity:0;padding:0}
+@media (prefers-reduced-motion:reduce){ .rsa-hola{transition:none} }

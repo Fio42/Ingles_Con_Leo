@@ -347,3 +347,17 @@ html.v2[data-theme="dark"] .k-scope .k-badge.is-ready{background:radial-gradient
 .k-scope .k-v5-nb-cta{margin-top:10px}
 .k-scope .k-next-badge .k-bar__fill{background:var(--k-award)!important}
 .k-scope .k-v5-nb-cta{margin-top:10px}
+
+/* ---------- Fase 3 · Progreso en teléfonos pequeños: las tres métricas como filas legibles ---------- */
+@media (max-width:380px){
+  .k-scope .k-v5-aprende{grid-template-columns:1fr;gap:8px}
+  .k-scope .k-v5-met{display:grid;grid-template-columns:72px 1fr;grid-template-areas:"v l" "v b" "v s";column-gap:12px;row-gap:3px;align-items:center;padding:12px 14px}
+  .k-scope .k-v5-met__v{grid-area:v;font-size:28px}
+  .k-scope .k-v5-met__l{grid-area:l;font-size:14px}
+  .k-scope .k-v5-met .k-v5-bar{grid-area:b}
+  .k-scope .k-v5-met__s{grid-area:s}
+  .k-scope .k-v5-insig__shelf > *{width:34px;height:34px;margin-right:-14px}
+  .k-scope .k-v5-insig__shelf > *:nth-child(n+4){display:none}
+  .k-scope .k-v5-insig{gap:10px;padding:12px 14px}
+  .k-scope .k-v5-big{font-size:46px}
+}

@@ -407,6 +407,10 @@
     t = String(t || '').trim(); if (!t || P.ocupado) return;
     seguirEjercicioActual();
     P.ultimo = t; P.ocupado = true; ajustar();
+    if (P.hola && !P.hola.__fuera) {   // la bienvenida grande deja espacio a la conversación: se recoge y se libera
+      var h = P.hola; h.__fuera = true; h.style.height = h.offsetHeight + 'px'; void h.offsetHeight; h.classList.add('is-fuera');
+      setTimeout(function () { if (P.holaApi) { P.holaApi.destruir(); P.holaApi = null; } h.remove(); }, 320);
+    }
     if (!reintento) msgAlumno(t);
     P.q.value = ''; ajustar();
     var pensando = el('div', 'rsa-pensando', 'Riso está pensando…'), timer = setTimeout(function () { P.msgs.appendChild(pensando); bajar(); }, 250);
