@@ -77,8 +77,11 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     assert(await vis(r.page, '#practicaAcademia') || (await r.page.$('#practicaAcademia')), 'aviso de academia en practica');
     assert.strictEqual(await r.page.$eval('#practicaAcademia a', e => e.getAttribute('href')), 'academia.html'); await r.ctx.close();
     r = await open('articulo-verbo-to-be.html', true);
-    const a = await r.page.$eval('.ap-callout.ac-live-only a', e => e.getAttribute('href')); assert.strictEqual(a, 'academia.html#/curso/to-be');
-    assert(await vis(r.page, '.ap-callout.ac-live-only')); assert(!(await vis(r.page, '.ap-callout.ac-pre'))); await r.ctx.close();
+    const a = await r.page.$eval('.ap-callout.ac-live-only a', e => e.getAttribute('href')); assert.strictEqual(a, 'academia.html?curso=to-be&desde=articulo-verbo-to-be');   // directo al curso TO BE (no a Mi ruta), con la marca de origen para la analítica
+    assert(await vis(r.page, '.ap-callout.ac-live-only')); assert(!(await vis(r.page, '.ap-callout.ac-pre')));
+    await r.page.click('.ap-callout.ac-live-only a'); await r.page.waitForTimeout(1500);
+    assert.ok(/#\/curso\/to-be$/.test(r.page.url()), 'el botón abre el curso TO BE: ' + r.page.url());
+    await r.ctx.close();
     for(const u of ['aprender.html', 'aprender.html?leccion=to-be']){ r = await open(u, false); assert((await text(r.page)).length > 200, u + ' debe seguir funcionando'); await r.ctx.close(); }
     r = await open('aprender.html', true); assert(await vis(r.page, '#apAcademiaAviso')); await r.ctx.close();
   });
