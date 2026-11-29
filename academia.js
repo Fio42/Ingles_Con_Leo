@@ -1798,7 +1798,15 @@
       box.appendChild(el('a', { href: SITE.practica, class: 'ac-btn ac-btn-primary', text: 'Practicar gratis' }));
     }
     root.appendChild(box);
-    if(PRIMARY) otherVisibleApps().forEach(function(a){ root.appendChild(a.presentCard()); });
+    /* Fase 4 (funnel): para quien aún no es miembro, la academia ya no es un catálogo de tarjetas con dos botones cada una.
+       Es una ruta guiada: las etapas reales (las mismas de la academia de miembros) con sus cursos en filas compactas que
+       abren el temario, lo que se consigue en cada etapa y UNA sola invitación a la membresía al final. Mismos cursos, misma
+       disponibilidad: nada se bloquea ni se oculta. */
+    if(PRIMARY){
+      var rs = routeSection(), lista = rs.__lista; root.appendChild(rs);
+      /* Las etapas vienen de v2-kit (se carga aparte): si aún no llegó, se redibuja la ruta en cuanto esté (máx. 3 s). */
+      if(!(window.K && K.STAGES)){ var tries = 0; (function wait(){ if(window.K && K.STAGES){ if(rs.isConnected) rs.replaceWith(routeSection(lista)); return; } if(++tries < 30) setTimeout(wait, 100); })(); }
+    }
 
     var soon = ACADEMIA.route.courses.filter(function(c){ return c.soon; });
     if(PRIMARY && soon.length){
@@ -1927,6 +1935,29 @@
   function otherApps(){ return Object.keys(SHELL.apps).map(function(k){ return SHELL.apps[k]; }).filter(function(a){ return a.id !== courseId; }); }
   function otherVisibleApps(){ return otherApps().filter(function(a){ return a.visible(); }); }
   function otherOpenApps(){ return otherVisibleApps().filter(function(a){ return a.mode() === 'member'; }); }
+  /* Ruta pública por etapas (solo presentación). Usa las etapas de v2-kit (K.STAGES) si están; si no, una sola lista. */
+  function routeSection(lista){
+    var all = lista || [{ id: courseId, title: COURSE.title, n: COURSE.lessons.length, demo: !!DEMO }].concat(otherVisibleApps().map(function(a){ var v = a.view(); return { id: v.id, title: v.title, n: v.total }; }));
+    var ST = (window.K && K.STAGES) ? K.STAGES : [{ n: 'Ruta', t: 'Todos los cursos', from: 0, to: all.length, goal: '' }];
+    var sec = el('section', { class: 'ac-card ac-route-pub', 'aria-label': 'Tu ruta de aprendizaje' }); sec.__lista = all;
+    sec.appendChild(el('p', { class: 'ac-eyebrow', text: 'Tu ruta de aprendizaje' }));
+    sec.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: all.length + ' cursos en ' + ST.length + (ST.length === 1 ? ' etapa' : ' etapas') + ', de cero a conversar' }));
+    sec.appendChild(el('p', { class: 'ac-text', text: 'Cada curso tiene 5 lecciones cortas, práctica corregida por el Profe Leo y una evaluación con insignia. Empiezas por TO BE y avanzas a tu ritmo.' }));
+    ST.forEach(function(sg, si){
+      var items = all.slice(sg.from, sg.to); if(!items.length) return;
+      var st = el('div', { class: 'ac-route-st', style: '--st:' + (['#16A34A', '#0891B2', '#7C3AED'][si] || '#3554F0') });
+      st.appendChild(el('div', { class: 'ac-route-sth' }, [el('span', { class: 'ac-route-n', text: String(si + 1) }), el('span', null, [el('strong', { text: sg.t }), sg.goal ? el('small', { text: 'Al terminar: ' + sg.goal.charAt(0).toLowerCase() + sg.goal.slice(1) + '.' }) : null])]));
+      var ul = el('ul', { class: 'ac-route-list' });
+      items.forEach(function(c){ ul.appendChild(el('li', null, [el('a', { href: '#/curso/' + c.id, class: 'ac-route-c', onclick: function(){ track('ruta_publica_curso', { curso: c.id }); } }, [
+        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Prueba gratis' : c.n + ' lecciones' })])])); });
+      st.appendChild(ul); sec.appendChild(st);
+    });
+    sec.appendChild(el('div', { class: 'ac-route-cta' }, [
+      el('p', { class: 'ac-text', text: 'Todos los cursos, la práctica sin límites, Riso y tu progreso están incluidos en la membresía.' }),
+      link(PAY_URL, 'Ver la membresía', 'ac-btn ac-btn-outline ac-btn-wide')
+    ]));
+    return sec;
+  }
   /* Tarjeta de este curso para quien aun no es miembro (se dibuja en la presentacion de la academia). */
   function presentCard(){
     return el('section', { class: 'ac-card', 'aria-label': COURSE.title }, [

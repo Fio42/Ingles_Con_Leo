@@ -278,3 +278,21 @@
 .ac-sesion-aviso__t{margin:0;flex:1;}
 .ac-sesion-aviso__t a{font-weight:700;}
 .ac-sesion-aviso__x{flex:none;min-width:36px;min-height:36px;border:0;background:transparent;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;border-radius:10px;}
+
+/* Fase 4 (funnel): ruta pública por etapas, en lugar de una tarjeta con dos botones por curso */
+.ac-route-pub .ac-h2-in{margin-bottom:6px}
+.ac-route-st{margin-top:16px;padding-left:14px;border-left:3px solid var(--st,var(--blue))}
+.ac-route-sth{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ac-route-sth strong{display:block;font-size:1.02rem}
+.ac-route-sth small{display:block;color:var(--ink-soft);font-size:.86rem;margin-top:1px}
+.ac-route-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:var(--st,var(--blue))}
+.ac-route-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ac-route-c{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);text-decoration:none;font-weight:700}
+.ac-route-c:hover{border-color:var(--blue)}
+.ac-route-c:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ac-route-ct{min-width:0}
+.ac-route-tag{flex:none;font-size:.78rem;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.ac-route-tag.is-demo{color:#0E7A4F;background:#E3F6EC;padding:3px 8px;border-radius:99px}
+html[data-theme="dark"] .ac-route-tag.is-demo{color:#5BE3A5;background:rgba(46,196,120,.14)}
+.ac-route-cta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ac-route-cta .ac-text{margin-bottom:10px}
