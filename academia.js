@@ -1182,49 +1182,25 @@
   /* ---- Curso ---- */
   function viewCourse(){
     setTabs('ruta'); setTitle(COURSE.title);
-    var s = loadState(), dc = doneCount(), pct = dc / COURSE.lessons.length * 100;
     root.textContent = '';
     root.appendChild(el('a', { href: '#/', class: 'ac-back', text: '← Mi ruta' }));
-    root.appendChild(el('p', { class: 'ac-eyebrow', text: 'Curso disponible' }));
-    root.appendChild(el('h1', { class: 'ac-h1', 'data-focus': '', text: COURSE.title }));
-    root.appendChild(badgeLine());
-    root.appendChild(el('p', { class: 'ac-lead', text: COURSE.tagline }));
-    root.appendChild(el('p', { class: 'ac-text', text: COURSE.goal }));
-    root.appendChild(el('div', { class: 'ac-hero-row' }, [el('span', { text: 'Lecciones completadas: ' + dc + ' de ' + COURSE.lessons.length }), el('strong', { text: Math.round(pct) + ' %' })]));
-    root.appendChild(progressBar(pct, 'Avance del curso'));
+    var cover = courseCover({ h1: true });
+    root.appendChild(cover);
+    var bl = badgeLine(); bl.classList.add('ac-cover-badge'); root.appendChild(bl);
+    root.appendChild(lessonRoute({ open: true }));
 
-    var nl = nextLesson();
-    var ol = el('ol', { class: 'ac-lessons' });
-    COURSE.lessons.forEach(function(l){
-      var st = s.lessons[l.id] || {};
-      var done = !!st.done, isNext = nl && nl.id === l.id;
-      var resume = hasProgress(s.resume[l.id]);
-      var sub = done ? 'Completada' + (st.firstOk !== undefined ? ' · ' + st.firstOk + ' de ' + st.total + ' a la primera' : '') : (resume ? 'La dejaste a medias · sigue donde ibas' : l.minutes + ' min · ' + l.summary);
-      var mark = el('span', { class: 'ac-ln' + (done ? ' is-done' : (isNext ? ' is-now' : '')), 'aria-hidden': 'true', text: done ? '✓' : String(l.n) });
-      ol.appendChild(el('li', { class: 'ac-lesson' + (isNext ? ' is-next' : '') }, [
-        el('a', { href: CB + '/leccion/' + l.n, class: 'ac-lesson-a' }, [
-          mark,
-          el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: l.title }), el('span', { class: 'ac-lesson-s', text: sub })]),
-          el('span', { class: 'ac-course-go', 'aria-hidden': 'true', text: done ? 'Repasar' : (resume ? 'Seguir' : '›') })
-        ])
-      ]));
-    });
-    var best = s.exam.best;
-    var ready = dc === COURSE.lessons.length;
-    var examSub = best !== null ? 'Mejor práctica: ' + best + ' %' : CFG.examSize + ' preguntas · práctica, no certifica';
-    ol.appendChild(el('li', { class: 'ac-lesson ac-lesson-exam' + (ready && best === null ? ' is-next' : '') }, [
-      el('a', { href: CB + '/evaluacion', class: 'ac-lesson-a' }, [
-        el('span', { class: 'ac-ln ac-ln-exam' + (best !== null && best >= CFG.passPct ? ' is-done' : ''), 'aria-hidden': 'true', text: best !== null && best >= CFG.passPct ? '✓' : '★' }),
-        el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: 'Evaluación final (práctica)' }), el('span', { class: 'ac-lesson-s', text: ready ? examSub : 'Se recomienda al terminar las lecciones. Puedes presentarla antes.' })]),
-        el('span', { class: 'ac-course-go', 'aria-hidden': 'true', text: '›' })
-      ])
-    ]));
-    root.appendChild(ol);
-
-    var target = pendingResume() || nl;
-    root.appendChild(el('div', { class: 'ac-sticky' }, [
+    /* Botón fijo abajo en el teléfono: solo cuando el de la portada ya no se ve (una sola acción principal visible). */
+    var target = pendingResume() || nextLesson();
+    var sticky = el('div', { class: 'ac-sticky' }, [
       target ? link(CB + '/leccion/' + target.n, (pendingResume() ? 'Seguir: ' : (doneCount() === 0 ? 'Empezar: ' : 'Continuar: ')) + target.title, 'ac-btn ac-btn-primary ac-btn-wide ac-btn-xl') : link(CB + '/evaluacion', 'Hacer la evaluación de práctica', 'ac-btn ac-btn-primary ac-btn-wide ac-btn-xl')
-    ]));
+    ]);
+    root.appendChild(sticky);
+    var main = cover.querySelector('.ac-cta-hero');
+    if(main && 'IntersectionObserver' in window){
+      sticky.classList.add('is-off');
+      var io = new IntersectionObserver(function(en){ sticky.classList.toggle('is-off', en[0].isIntersecting); }, { threshold: 0 });
+      io.observe(main);
+    }
     focusMain();
   }
 
@@ -1830,28 +1806,116 @@
     root.appendChild(el('section', { class: 'ac-card' }, [el('h1', { class: 'ac-h1 ac-h1-sm', 'data-focus': '', text: title }), el('p', { class: 'ac-text', role: 'status', text: text })].concat(actions || [])));
     focusMain();
   }
+  /* ---- Portada del curso (Fase 6): un solo componente para TODOS los cursos y estados ----
+     Título, objetivo, insignia, Profe Leo, datos reales del curso (contados del contenido, nada inventado), progreso
+     y UNA acción principal según el estado real del alumno. La ruta de lecciones va debajo, con jerarquía secundaria. */
+  function courseFacts(){
+    var min = 0, voces = 0, ej = 0;
+    COURSE.lessons.forEach(function(l){ min += l.minutes || 0; (l.screens || []).forEach(function(sc){ if(sc.audio) voces++; }); ej += (l.activities || []).length; });
+    return { n: COURSE.lessons.length, min: min, voces: voces, ej: ej };
+  }
+  function courseStage(){
+    var ids = Object.keys(SHELL.apps), i = ids.indexOf(courseId);           // orden de la ruta (TO BE primero), el mismo de Mi ruta
+    var ST = (window.K && K.STAGES) ? K.STAGES : null, sg = null;
+    if(ST && i >= 0) ST.forEach(function(x){ if(i >= x.from && i < x.to) sg = x; });
+    return { i: i, n: ids.length, sg: sg };
+  }
+  function isFreeCourse(){ return ACC && ACC.ok ? !!ACC.free_course : !!DEMO; }
+  function coverCta(){
+    var free = isFreeCourse();
+    if(mode === 'member'){
+      var nl = nextLesson(), r = pendingResume(), t = r || nl, dc = doneCount();
+      if(t) return { href: CB + '/leccion/' + t.n, text: (!r && dc === 0) ? (OPEN_FREE ? 'Empezar curso gratis' : 'Empezar curso') : 'Continuar curso',
+        sub: 'Lección ' + t.n + ': ' + t.title + (r ? ' · la dejaste a medias' : '') };
+      return { href: CB + '/evaluacion', text: 'Hacer la evaluación final', sub: 'Terminaste las ' + COURSE.lessons.length + ' lecciones' };
+    }
+    if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Empezar curso gratis',
+      sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Ya tengo cuenta: iniciar sesión' } };
+    if((mode === 'anon' || mode === 'free') && !free) return { href: PAY_URL, text: 'Desbloquear mi academia', sub: 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
+      alt: { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' } };
+    return null;                                      // pendiente, sin conexión o demo: lo resuelve la tarjeta de abajo
+  }
+  function courseCover(o){
+    o = o || {};
+    var f = courseFacts(), st = courseStage(), free = isFreeCourse(), dc = doneCount(), pct = dc / f.n * 100, cta = coverCta();
+    var started = mode === 'member' && (dc > 0 || !!pendingResume());
+    var art = el('div', { class: 'ac-cover-art', 'aria-hidden': 'true' });
+    var stageTag = null;
+    function fillArt(){ try{ if(window.K && K.emblem){ st = courseStage(); art.innerHTML = K.px ? K.px(K.emblem(courseId, { shape: st.sg ? st.sg.shape : 'circle', size: 132 })) : K.emblem(courseId, { size: 132 });
+      if(stageTag && st.sg) stageTag.textContent = 'Curso ' + (st.i + 1) + ' de ' + st.n + ' · ' + st.sg.t; return true; } }catch(e){} return false; }
+    var tags = [];
+    if(free) tags.push(el('span', { class: 'ac-cover-tag is-free', text: 'Curso gratis' }));
+    else tags.push(el('span', { class: 'ac-cover-tag', text: 'Membresía' }));
+    if(st.i >= 0){ stageTag = el('span', { class: 'ac-cover-tag is-soft', text: 'Curso ' + (st.i + 1) + ' de ' + st.n + (st.sg ? ' · ' + st.sg.t : '') }); tags.push(stageTag); }
+    if(!fillArt()){ var tr = 0; (function wait(){ if(fillArt() || ++tr > 40) return; setTimeout(wait, 100); })(); }
+    var facts = el('ul', { class: 'ac-cover-facts', 'aria-label': 'Qué incluye' }, [
+      el('li', null, [el('strong', { text: String(f.n) }), ' lecciones interactivas']),
+      f.voces ? el('li', null, [el('strong', { text: String(f.voces) }), ' explicaciones del Profe Leo']) : el('li', null, ['Explicaciones del ', el('strong', { text: 'Método Leo' })]),
+      el('li', null, [el('strong', { text: String(f.ej) }), ' ejercicios corregidos']),
+      el('li', null, ['Evaluación final e ', el('strong', { text: 'insignia' })])
+    ]);
+    var leo = el('div', { class: 'ac-cover-leo' }, [
+      el('img', { src: 'v2/leo/leo-profe.webp', alt: '', width: '40', height: '40', decoding: 'async', class: 'ac-cover-leo-img' }),
+      el('span', null, [el('strong', { text: 'Con el Profe Leo' }), el('small', { text: f.voces ? 'Te explica cada paso con su voz · unos ' + f.min + ' minutos en total' : 'Paso a paso con el Método Leo · unos ' + f.min + ' minutos en total' })])
+    ]);
+    var main = el('div', { class: 'ac-cover-main' }, [
+      el('div', { class: 'ac-cover-tags' }, tags),
+      el(o.h1 ? 'h1' : 'h2', { class: 'ac-cover-h', 'data-focus': o.h1 ? '' : null, text: COURSE.title }),
+      el('p', { class: 'ac-cover-goal', text: COURSE.goal })
+    ]);
+    var box = el('section', { class: 'ac-cover', 'aria-label': 'Curso ' + COURSE.title }, [main, art]);
+    var foot = el('div', { class: 'ac-cover-foot' });
+    if(started){
+      foot.appendChild(el('div', { class: 'ac-hero-row' }, [el('span', { text: 'Lecciones completadas: ' + dc + ' de ' + f.n }), el('strong', { text: Math.round(pct) + ' %' })]));
+      foot.appendChild(progressBar(pct, 'Avance del curso'));
+    }
+    if(cta){
+      var a = el('a', { href: cta.href, class: 'ac-btn ac-btn-primary ac-btn-wide ac-btn-xl ac-cta-hero', text: cta.text });
+      foot.appendChild(a);
+      if(cta.sub) foot.appendChild(el('p', { class: 'ac-cover-sub', text: cta.sub }));
+      if(cta.alt) foot.appendChild(link(cta.alt.href, cta.alt.text, 'ac-cover-alt'));
+    }
+    box.appendChild(el('div', { class: 'ac-cover-more' }, [facts, leo]));
+    box.appendChild(foot);
+    box.__cta = cta;
+    return box;
+  }
+  function lessonRoute(opts){
+    opts = opts || {};
+    var s = loadState(), nl = opts.open ? nextLesson() : null;
+    var sec = el('section', { class: 'ac-route', 'aria-labelledby': 'acRouteH' }, [el('h2', { class: 'ac-route-h', id: 'acRouteH', text: 'Ruta del curso' })]);
+    var ol = el('ol', { class: 'ac-lessons' });
+    COURSE.lessons.forEach(function(l){
+      var st = opts.open ? (s.lessons[l.id] || {}) : {};
+      var done = !!st.done, isNext = nl && nl.id === l.id, resume = opts.open && hasProgress(s.resume[l.id]);
+      var sub = done ? 'Completada' + (st.firstOk !== undefined ? ' · ' + st.firstOk + ' de ' + st.total + ' a la primera' : '') : (resume ? 'La dejaste a medias · sigue donde ibas' : l.minutes + ' min · ' + l.summary);
+      var mark = el('span', { class: 'ac-ln' + (done ? ' is-done' : (isNext ? ' is-now' : '')), 'aria-hidden': 'true', text: done ? '✓' : String(l.n) });
+      var inner = [mark, el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: l.title }), el('span', { class: 'ac-lesson-s', text: sub })])];
+      if(opts.open) inner.push(el('span', { class: 'ac-course-go', 'aria-hidden': 'true', text: done ? 'Repasar' : (resume ? 'Seguir' : '›') }));
+      ol.appendChild(el('li', { class: 'ac-lesson' + (isNext ? ' is-next' : '') }, [opts.open ? el('a', { href: CB + '/leccion/' + l.n, class: 'ac-lesson-a' }, inner) : el('div', { class: 'ac-lesson-a' }, inner)]));
+    });
+    var best = opts.open ? s.exam.best : null, ready = opts.open && doneCount() === COURSE.lessons.length;
+    var examInner = [
+      el('span', { class: 'ac-ln ac-ln-exam' + (best !== null && best >= CFG.passPct ? ' is-done' : ''), 'aria-hidden': 'true', text: best !== null && best >= CFG.passPct ? '✓' : '★' }),
+      el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: opts.open ? 'Evaluación final (práctica)' : 'Evaluación final' }),
+        el('span', { class: 'ac-lesson-s', text: opts.open ? (ready ? (best !== null ? 'Mejor práctica: ' + best + ' %' : CFG.examSize + ' preguntas · práctica, no certifica') : 'Se recomienda al terminar las lecciones. Puedes presentarla antes.') : 'Apruébala y gana la insignia del curso.' })])
+    ];
+    if(opts.open) examInner.push(el('span', { class: 'ac-course-go', 'aria-hidden': 'true', text: '›' }));
+    ol.appendChild(el('li', { class: 'ac-lesson ac-lesson-exam' + (ready && best === null ? ' is-next' : '') }, [opts.open ? el('a', { href: CB + '/evaluacion', class: 'ac-lesson-a' }, examInner) : el('div', { class: 'ac-lesson-a' }, examInner)]));
+    sec.appendChild(ol);
+    return sec;
+  }
+
   function viewPresentation(){
     setTabs('ruta'); setTitle('Academia');
     root.textContent = '';
-    root.appendChild(el('div', { class: 'ac-head' }, [el('p', { class: 'ac-eyebrow', text: 'Academia' }), el('h1', { class: 'ac-h1', 'data-focus': '', text: 'Academia Inglés con Leo' })]));
-    root.appendChild(el('p', { class: 'ac-lead', text: 'Cursos cortos, con explicación sencilla, práctica corregida y un repaso que se adapta a tus errores. Es parte de la membresía.' }));
-    var course = el('section', { class: 'ac-hero', 'aria-label': 'Curso disponible' });
-    course.appendChild(el('p', { class: 'ac-eyebrow', text: 'Curso disponible' }));
-    course.appendChild(el('h2', { class: 'ac-hero-h', text: COURSE.title }));
-    course.appendChild(el('p', { class: 'ac-text', text: COURSE.goal }));
-    var ul = el('ol', { class: 'ac-lessons' });
-    COURSE.lessons.forEach(function(l){
-      ul.appendChild(el('li', { class: 'ac-lesson' }, [el('div', { class: 'ac-lesson-a' }, [
-        el('span', { class: 'ac-ln', 'aria-hidden': 'true', text: String(l.n) }),
-        el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: l.title }), el('span', { class: 'ac-lesson-s', text: l.minutes + ' min · ' + l.summary })])
-      ])]));
-    });
-    course.appendChild(ul);
-    course.appendChild(el('p', { class: 'ac-hero-meta', text: PRIMARY ? 'Al final, una evaluación y tu primera insignia de Inglés con Leo.' : 'Al final, una evaluación y una insignia de Inglés con Leo.' }));
-    root.appendChild(course);
+    root.appendChild(el('p', { class: 'ac-eyebrow ac-cover-crumb', text: 'Academia Inglés con Leo' }));
+    var cover = courseCover({ h1: true });
+    root.appendChild(cover);
 
     var box = el('section', { class: 'ac-card', 'aria-label': 'Cómo empezar' });
-    if(!DEMO && (mode === 'anon' || mode === 'free')){
+    if(cover.__cta){ box = null; }
+    else if(!DEMO && (mode === 'anon' || mode === 'free')){
       /* Curso solo para miembros y sin prueba gratis: se ve el temario, pero para estudiarlo hace falta la membresia. */
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Este curso es para miembros' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. El curso gratis de la academia es TO BE: puedes hacerlo completo con tu cuenta.' }));
@@ -1890,7 +1954,8 @@
       box.appendChild(el('p', { class: 'ac-text', text: 'Mientras tanto, puedes seguir practicando gratis.' }));
       box.appendChild(el('a', { href: SITE.practica, class: 'ac-btn ac-btn-primary', text: 'Practicar gratis' }));
     }
-    root.appendChild(box);
+    if(box) root.appendChild(box);
+    root.appendChild(lessonRoute({ open: false }));
     /* Fase 4 (funnel): para quien aún no es miembro, la academia ya no es un catálogo de tarjetas con dos botones cada una.
        Es una ruta guiada: las etapas reales (las mismas de la academia de miembros) con sus cursos en filas compactas que
        abren el temario, lo que se consigue en cada etapa y UNA sola invitación a la membresía al final. Mismos cursos, misma

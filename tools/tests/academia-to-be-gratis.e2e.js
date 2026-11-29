@@ -82,7 +82,8 @@ const CAP = process.env.CAP;
   await test('VISITANTE: ve la presentación y la invitación a crear cuenta; ninguna lección', async()=>{
     await V.goto(base + '/academia.html?nube=1#/curso/to-be'); await V.waitForTimeout(1500);
     const t = await txt(V); await cap(V, 'visitante-to-be');
-    assert.ok(/Crear mi cuenta gratis/.test(t), t.slice(0, 300));
+    assert.ok(/Empezar curso gratis/.test(t), t.slice(0, 300));   // portada del curso: una sola acción principal
+    assert.strictEqual(await V.$$eval('#acRoot .ac-btn-primary', as => as.length), 1, 'una sola acción principal');
     assert.strictEqual(await V.$('a[href*="/leccion/"]'), null);
     await V.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/2'); await V.reload(); await V.waitForTimeout(1200);
     assert.strictEqual(await V.$('.ac-card-act'), null, 'entrar a mano no abre la lección');
