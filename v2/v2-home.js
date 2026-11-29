@@ -45,44 +45,65 @@
   /* Fase 0: una línea con el porqué de la recomendación (datos reales; ver V2D.whyCourse / V2D.whyPlan) */
   function whyLine(t){ return t ? '<p class="v2-next__why">' + esc(t) + '</p>' : ''; }
   function levelLabel(){ try{ var m = LEVEL_META[getUserLevel()]; return m ? m.label + ' ' + m.range : ''; }catch(e){ return ''; } }
+  /* Fase 2 del rediseño (dark first): composición propia de Inglés con Leo.
+     Izquierda (o arriba en el teléfono): la clase de hoy con Profe Leo, el emblema del curso y sus lecciones como un
+     camino de 5 tramos. Derecha: el día (meta con anillo, semana y racha) y lo que también se puede hacer hoy.
+     Solo datos reales; un alumno nuevo no ve racha ni errores; quien vuelve tras días ve dónde se quedó, sin culpa. */
+  function segs(c, n){ var o = ''; for(var i = 1; i <= c.total; i++) o += '<i class="' + (i <= c.done ? 'is-done' : i === n ? 'is-now' : '') + '"></i>'; return '<div class="v5-segs" aria-label="' + c.done + ' de ' + c.total + ' lecciones completadas">' + o + '</div>'; }
+  function profe(t){ return '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + t + '</small></span></div>'; }
+  function goalRing(p){
+    var pct = Math.min(1, p.todayMin / Math.max(1, p.goal)), R = 26, C = 2 * Math.PI * R;
+    return '<svg class="v5-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + R + '" class="v5-ring__t"/><circle cx="32" cy="32" r="' + R + '" class="v5-ring__f" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - pct)).toFixed(1) + '"/></svg>';
+  }
   function render(data){
     var p = data.p, acad = data.acad, mis = data.mis;
     var name = V2D.name();
-    var left = Math.max(0, p.goal - p.todayMin), metDone = p.todayMin >= p.goal;
+    var metDone = p.todayMin >= p.goal;
     var nx = nextFrom(acad);
     var away = lastPracticeDays(), back = away != null && away >= 3 && !p.practicedToday;
     var fresh = !p.any && (!nx || nx.state === 'start');
-    var line = back ? 'Qué bueno verte de nuevo. Todo lo que aprendiste sigue aquí.'
-      : fresh ? 'Tu membresía está activa. Elige por dónde empezar.'
+    var lessonsDone = (acad || []).reduce(function(t, c){ return t + (c.done || 0); }, 0);
+    var won = (data.bad || []).map(function(b){ return b.course_id; });
+    var line = back ? (lessonsDone ? 'Todo lo que aprendiste sigue aquí: ' + lessonsDone + (lessonsDone === 1 ? ' lección completada.' : ' lecciones completadas.') : 'Todo lo que aprendiste sigue aquí.')
+      : fresh ? 'Tu membresía está activa. Tu primera clase te espera.'
+      : nx && nx.state === 'done' ? 'Tu ruta está al día. Practicar mantiene fresco lo que aprendiste.'
       : metDone ? 'Hoy ya cumpliste tu meta. Lo que sumes es extra.'
-      : (p.todayMin ? 'Te faltan <b>' + left + ' min</b> para tu meta de hoy.' : 'Tu meta de hoy: <b>' + p.goal + ' minutos</b> de práctica.');
+      : p.practicedToday ? 'Buen ritmo hoy. Sigue donde lo dejaste.' : 'Una clase corta ya cuenta para hoy.';
     var mission;
     if(nx && nx.state !== 'done'){
       var href = 'academia.html#/curso/' + nx.c.id + '/leccion/' + nx.n;
-      mission = '<section class="v2-next' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__em" aria-hidden="true">' + K.emblem(nx.c.id, { shape: 'hex', size: 64 }) + '</span>' +
-        '<span class="v2-next__eyebrow">' + (nx.state === 'start' ? (fresh ? 'Una buena forma de empezar' : 'Empieza aquí') : (back ? 'Retoma donde lo dejaste' : 'Tu siguiente paso')) + '</span>' +
+      var eyebrow = nx.state === 'start' ? (fresh ? 'Tu primera clase' : 'Empieza aquí') : (back ? 'Retoma donde lo dejaste' : 'Tu clase de hoy');
+      mission = '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" aria-labelledby="v2MissionT">' +
+        '<div class="v5-mision__art" aria-hidden="true">' + K.emblem(nx.c.id, { shape: 'hex', size: 112 }) + '</div>' +
+        '<span class="v2-next__eyebrow">' + eyebrow + '</span>' +
         '<h2 id="v2MissionT">' + esc(nx.c.title) + '</h2>' +
-        '<p class="v2-next__leo"><img src="v2/leo/leo-profe.webp" alt="" width="28" height="28" loading="lazy"><span>Clase con Profe Leo · Lección ' + nx.n + ' de ' + nx.c.total + '</span></p>' +
+        profe('Lección ' + nx.n + ' de ' + nx.c.total) +
+        segs(nx.c, nx.n) +
         (V2D.whyCourse ? whyLine(V2D.whyCourse(nx, acad)) : '') +
-        '<div class="v2-next__meta"><span>' + (nx.c.done ? nx.c.done + ' de ' + nx.c.total + ' completadas' : 'Curso de la Academia') + '</span></div>' +
-        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? 'Empezar lección' : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn--lg btn--block" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi primera clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         (fresh ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
     } else if(nx && nx.state === 'done'){
-      /* Cursos con todas sus lecciones pero sin insignia (dato real de academia_badges): esa es la acción. Si no queda ninguno, se celebra y se propone practicar. */
-      var won = (data.bad || []).map(function(b){ return b.course_id; }), sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });
+      var sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });
+      var shelf = '<div class="v5-shelf" aria-hidden="true">' + won.slice(-5).map(function(id){ return K.emblem(id, { shape: 'hex', size: 56, ribbon: true }); }).join('') + '</div>';
       mission = sinEval.length
-        ? '<section class="v2-next v2-next--done" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Lecciones completadas</span>' +
-          '<h2 id="v2MissionT">' + (sinEval.length === 1 ? 'Te falta la evaluación de ' + esc(sinEval[0].title) : 'Te faltan ' + sinEval.length + ' evaluaciones') + '</h2><p>Apruébala y gana su insignia.</p><div class="v2-next__meta"></div>' +
+        ? '<section class="v2-next v5-mision v5-mision--eval" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(sinEval[0].id, { shape: 'hex', size: 112 }) + '</div><span class="v2-next__eyebrow">Tu próxima insignia</span>' +
+          '<h2 id="v2MissionT">' + esc(sinEval[0].title) + '</h2>' + profe('Lecciones completas · falta la evaluación') +
+          '<p class="v2-next__why">' + (sinEval.length === 1 ? 'Apruébala y gana su insignia.' : 'Tienes ' + sinEval.length + ' evaluaciones pendientes. Empieza por esta.') + '</p>' +
           '<a class="btn btn--lg btn--block btn--award" href="academia.html#/curso/' + sinEval[0].id + '">Hacer la evaluación <span class="k-btn__go" aria-hidden="true">→</span></a></section>'
-        : '<section class="v2-next v2-next--done" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Ruta completa</span>' +
-          '<h2 id="v2MissionT">Aprobaste todos los cursos abiertos</h2><p>Tienes ' + won.length + (won.length === 1 ? ' insignia' : ' insignias') + '. Sigue practicando para no perder lo que aprendiste.</p><div class="v2-next__meta"></div>' +
+        : '<section class="v2-next v5-mision v5-mision--done" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Ruta completa</span>' +
+          '<h2 id="v2MissionT">Aprobaste todos los cursos abiertos</h2>' + shelf + '<p class="v2-next__why">Tienes ' + won.length + (won.length === 1 ? ' insignia' : ' insignias') + '. Practicar unos minutos mantiene fresco lo que aprendiste.</p>' +
           '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar mi práctica de hoy <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
     } else {
-      mission = '<section class="v2-next" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Tu práctica de hoy</span>' +
-        '<h2 id="v2MissionT">' + (p.practicedToday ? 'Sigue con tu práctica' : 'Empezar mi práctica de hoy') + '</h2>' + (V2D.whyPlan ? whyLine(V2D.whyPlan(mis, levelLabel())) : '<p>Con tu nivel y tus errores recientes.</p>') + '<div class="v2-next__meta"></div>' +
+      mission = '<section class="v2-next v5-mision" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Tu práctica de hoy</span>' +
+        '<h2 id="v2MissionT">' + (p.practicedToday ? 'Sigue con tu práctica' : 'Empezar mi práctica de hoy') + '</h2>' + (V2D.whyPlan ? whyLine(V2D.whyPlan(mis, levelLabel())) : '') +
         '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
     }
-    /* Hoy también: el reto y el repaso de errores. Check = hay una sesión real de hoy */
+    /* El día: meta con anillo (toca para cambiarla), semana y racha. Un alumno nuevo solo ve su meta. */
+    var day = '<section class="v5-dia" aria-labelledby="v5DiaT"><h2 class="v2-sr" id="v5DiaT">Tu día</h2>' +
+      '<button type="button" class="v5-dia__meta" id="v2Goal" aria-label="Meta de hoy: ' + p.todayMin + ' de ' + p.goal + ' minutos. Cambiar meta">' + goalRing(p) +
+        '<span><small>Meta de hoy</small><b>' + p.todayMin + '<span> / ' + p.goal + ' min</span></b><em>' + (metDone ? 'Cumplida' : p.todayMin ? 'Te faltan ' + (p.goal - p.todayMin) + ' min' : 'Toca para cambiarla') + '</em></span></button>' +
+      (p.any ? '<div class="v5-dia__sem">' + weekHTML(p) + (p.streak ? '<span class="v5-dia__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b>' + p.streak + '</b> ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</span>' : '') + '</div>' : '') +
+      '</section>';
     var retoHoy = didToday('reto-diario'), errHoy = didToday('errores');
     var tasks = [task('practica-miembros.html#reto', I4.reto || A.STK.calendar, 'streak', 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
     if(mis){
@@ -91,19 +112,14 @@
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
     var doneN = tasks.filter(function(t){ return t.indexOf('is-done') >= 0; }).length;
-    var pct = Math.min(100, Math.round(p.todayMin / p.goal * 100));
-    var html = '<div class="v2-screen v2-home v2-stack">' +
-      '<header><h1 class="v2-h1">' + (back ? 'Hola de nuevo' : K.greeting()) + (name ? ', ' + esc(name) : '') + '</h1><p class="v2-sub">' + line + '</p></header>' +
+    var html = '<div class="v2-screen v2-home v5-home v5-ancho v2-stack">' +
+      '<header class="v5-hi"><p class="v5-hi__eyebrow">' + (back ? 'Hola de nuevo' : K.greeting()) + '</p><h1 class="v2-h1">' + (name ? esc(name) : 'Hola') + '</h1><p class="v2-sub">' + line + '</p></header>' +
       '<div class="v2-home__cols"><div class="v2-home__main">' + mission + '</div>' +
-      '<section class="v2-stack-sm v2-home__side" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') +
-        '<button type="button" class="v2-goal" id="v2Goal" aria-label="Meta de hoy: ' + p.todayMin + ' de ' + p.goal + ' minutos. Cambiar meta"><span class="v2-task__ic v2-task__ic--ok">' + A.ICO.time + '</span>' +
-          '<span class="v2-goal__body"><span class="v2-goal__top"><span>Meta de hoy</span><small><b>' + p.todayMin + '</b> de ' + p.goal + ' min</small></span><span class="v2-bar"><i style="--v:' + pct + '%"></i></span></span></button>' +
-      '</section></div>' +
-      /* La sugerencia de nivel (tarjeta real) y la encuesta real se conservan, discretas, al final */
+      '<div class="v2-home__side v2-stack-sm">' + day +
+      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') + '</section></div></div>' +
       '<div class="v2-slot-real v2-level-slot" data-real="nivel"></div>' +
       '<div class="v2-slot-real" data-real="opinion"></div>' +
       '</div>';
-    /* En miembros.html el sitio fija "#memberContent section{padding}": se usan div con rol de región */
     html = html.replace(/<section\b/g, '<div role="region"').replace(/<\/section>/g, '</div>');
     var el = K.h(html); el.classList.add('k-scope');
     return el;
