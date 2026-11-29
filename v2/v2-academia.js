@@ -49,14 +49,26 @@
     var pct = totalL ? Math.round(doneL / totalL * 100) : 0;
     var cur = current(list), curIdx = cur ? list.indexOf(cur) : -1;
     var curStage = cur ? K.STAGES.indexOf(stageOf(curIdx)) : 0;
-    var html = '<div class="v2-screen is-wide v2-route v2-stack">' +
-      '<header><h1 class="v2-h1">Academia</h1><p class="v2-sub">Cursos cortos con evaluación e insignia.</p></header>' +
-      '<section class="v2-route-sum" aria-label="Tu avance"><b id="v2RtAprob">Cursos aprobados: …</b><span class="v2-bar"><i id="v2RtBar" style="--v:0%"></i></span>' +
-        '<small>' + doneL + ' de ' + totalL + ' lecciones completadas · un curso se aprueba al superar su evaluación</small></section>' +
-      (cur && cur.next ? '<section class="v2-next' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2RtNext"><span class="v2-next__em" aria-hidden="true">' + K.emblem(cur.id, { shape: stageOf(curIdx).shape, size: 64 }) + '</span>' +
+    /* Fase 2 del rediseño (dark first): la ruta como un recorrido. Arriba, las tres etapas como un viaje (dónde estás,
+       qué completaste y el objetivo de la etapa actual). Luego la lección para seguir con Profe Leo y, debajo, cada etapa
+       con su camino de cursos. Ningún curso se bloquea: los no empezados se ven «Disponibles». */
+    var segsH = function(v, n){ var o = ''; for(var i = 1; i <= v.total; i++) o += '<i class="' + (i <= v.done ? 'is-done' : i === n ? 'is-now' : '') + '"></i>'; return '<div class="v5-segs" aria-label="' + v.done + ' de ' + v.total + ' lecciones completadas">' + o + '</div>'; };
+    var html = '<div class="v2-screen is-wide v2-route v5-route v5-ancho v2-stack">' +
+      '<header class="v5-hi"><p class="v5-hi__eyebrow">Academia</p><h1 class="v2-h1">Tu ruta de inglés</h1></header>' +
+      '<section class="v5-viaje" aria-label="Tu avance por etapas">' +
+        '<div class="v5-viaje__track">' + K.STAGES.map(function(sg, si){ var items = list.slice(sg.from, sg.to); if(!items.length) return '';
+          var dn = items.filter(function(v){ return v.done >= v.total; }).length;
+          return '<div class="v5-viaje__st' + (si < curStage ? ' is-past' : si === curStage ? ' is-now' : '') + '" style="--st:' + sg.c + '"><span class="v5-viaje__node">' + (si === curStage ? '<b>Tú</b>' : si < curStage ? A.UI.check : (si + 1)) + '</span>' +
+            '<span class="v5-viaje__t"><small>' + sg.n + '</small><b>' + sg.t + '</b><em data-stage-won="' + si + '">' + dn + ' de ' + items.length + ' con lecciones completas</em></span></div>'; }).join('') + '</div>' +
+        '<p class="v5-viaje__meta">' + (K.STAGES[curStage] && K.STAGES[curStage].goal ? '<b>Objetivo de esta etapa:</b> ' + esc(K.STAGES[curStage].goal) + '. ' : '') + '</p>' +
+        '<div class="v2-route-sum v5-viaje__sum"><b id="v2RtAprob">Cursos aprobados: …</b><span class="v2-bar"><i id="v2RtBar" style="--v:0%"></i></span><small>' + doneL + ' de ' + totalL + ' lecciones completadas (' + pct + ' %) · un curso se aprueba al superar su evaluación</small></div>' +
+      '</section>' +
+      (cur && cur.next ? '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2RtNext"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(cur.id, { shape: stageOf(curIdx).shape, size: 112 }) + '</div>' +
         '<span class="v2-next__eyebrow">' + (cur.next.resume ? 'La dejaste a medias' : (cur.done ? 'Tu siguiente lección' : 'Empieza aquí')) + '</span>' +
-        '<h2 id="v2RtNext">' + esc(cur.next.title) + '</h2><p>' + esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total + '</p><div class="v2-next__meta"></div>' +
-        '<a class="btn btn--lg btn--block" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + '</a></section>' : '') +
+        '<h2 id="v2RtNext">' + esc(cur.next.title) + '</h2>' +
+        '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total + '</small></span></div>' +
+        segsH(cur, cur.next.n) +
+        '<a class="btn btn--lg btn--block" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>' : '') +
       K.STAGES.map(function(sg, si){
         var items = list.slice(sg.from, sg.to); if(!items.length) return '';
         var open = si === curStage;
@@ -85,6 +97,7 @@
         var ids = list.slice(sg.from, sg.to).map(function(v){ return v.id; }); if(!ids.length) return;
         var won = rs.filter(function(r){ return r.b && ids.indexOf(r.id) >= 0; }).length, pill = screen.querySelector('[data-stage-pill="' + si + '"]');
         if(pill) pill.innerHTML = won === ids.length ? A.UI.check + 'Etapa aprobada' : won + ' de ' + ids.length + ' aprobados';
+        var stw = screen.querySelector('[data-stage-won="' + si + '"]'); if(stw) stw.textContent = won === ids.length ? 'Etapa aprobada' : won + ' de ' + ids.length + ' aprobados';
       });
       rs.forEach(function(r){ if(!r.b) return; var row = screen.querySelector('[data-crow="' + r.id + '"]'); if(!row) return;
         row.classList.add('is-won'); var st = row.querySelector('[data-cstate]'); if(st) st.textContent = 'Aprobado · insignia ganada';
@@ -117,8 +130,9 @@
   /* ---------------- Mis logros: colección de insignias reales ---------------- */
   function renderLogros(){
     var list = apps().map(function(a){ return a.view(); });
-    var html = '<div class="v2-screen is-wide v2-logros v2-stack">' +
-      '<header><h1 class="v2-h1">Mis logros</h1><p class="v2-sub">Cada insignia demuestra que aprobaste un curso: se gana al superar su evaluación.</p></header>' +
+    var html = '<div class="v2-screen is-wide v2-logros v5-logros v5-ancho v2-stack">' +
+      '<header class="v5-hi"><p class="v5-hi__eyebrow">Mis logros</p><h1 class="v2-h1">Tus insignias</h1><p class="v2-sub">Cada una demuestra que aprobaste un curso: se gana al superar su evaluación.</p></header>' +
+      '<section class="v5-vitrina" aria-label="Tus insignias más recientes" hidden><div class="v5-vitrina__luz" aria-hidden="true"></div><div class="v5-vitrina__fila" data-vitrina></div><p class="v5-vitrina__pie" data-vitrina-pie></p></section>' +
       '<section class="v2-route-sum" aria-label="Tu colección"><b><span id="v2LgBad">–</span> de ' + list.length + ' insignias</b><span class="v2-bar"><i id="v2LgBar" style="--v:0%"></i></span><small>' + list.reduce(function(t, v){ return t + v.done; }, 0) + ' lecciones completadas · cada insignia es un curso aprobado</small></section>' +
       '<div class="v2-next-badge-slot"></div>' +
       '<h2 class="v2-eyebrow">Colección por etapa</h2>' +
@@ -141,6 +155,15 @@
         btn.className = 'k-badge k-is-new'; btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(' (pendiente)', ', conseguida'));
         btn.replaceChild(K.h('<span>' + K.emblem(r.id, { shape: sg.shape, size: 58, ribbon: true }) + '</span>').firstChild, btn.firstChild);
       });
+      /* Vitrina: las tres insignias más recientes (fecha real de academia_badges), grandes y con luz */
+      var rec = rs.filter(function(r){ return r.b; }).sort(function(x, y){ return String(y.b.awarded_at || '').localeCompare(String(x.b.awarded_at || '')); }).slice(0, 3);
+      var vit = screen.querySelector('[data-vitrina]');
+      if(vit && rec.length){
+        vit.innerHTML = K.px(rec.map(function(r, k){ var i = apps().map(function(x){ return x.id; }).indexOf(r.id), v = list[i] || {};
+          return '<button type="button" class="v5-vitrina__b' + (k === 0 ? ' is-main' : '') + '" data-badge="' + r.id + '" aria-label="' + esc(v.title || r.id) + ', conseguida">' + K.emblem(r.id, { shape: stageOf(i).shape, size: k === 0 ? 104 : 76, ribbon: true }) + '<span>' + esc(v.name || v.title || '') + '</span></button>'; }).join(''));
+        var pie = screen.querySelector('[data-vitrina-pie]'); if(pie) pie.textContent = rec[0].b.awarded_at ? 'La más reciente: ' + new Date(rec[0].b.awarded_at).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' }) + '.' : '';
+        vit.parentNode.hidden = false;
+      }
       var b = d.getElementById('v2LgBad'); if(b) b.textContent = won; var lb = d.getElementById('v2LgBar'); if(lb) lb.style.setProperty('--v', Math.round(won / list.length * 100) + '%');
       var pl = d.getElementById('v2LgPill'); if(pl) pl.textContent = won + ' de ' + list.length;
       K.STAGES.forEach(function(sg){ var s = screen.querySelector('[data-grp="' + sg.from + '"]'); if(!s) return; var ids = list.slice(sg.from, sg.to).map(function(v){ return v.id; }); s.textContent = ids.filter(function(id){ return got[id]; }).length + '/' + ids.length; });
