@@ -55,7 +55,8 @@ t('las etiquetas internas ACERTÓ/FALLÓ nunca llegan al alumno', () => {
 })
 t('Lectura y Listening: solo cómo hallar la respuesta (la frase que la da y por qué su opción no coincide), sin gramática ajena', () => {
   assert.ok(/por qué su opción no coincide/.test(EXP) && /nada de gramática que no la decide/.test(EXP))
-  assert.ok(/luego dile si está bien y dale la frase correcta/.test(m.RISO_REGLAS), 'al responder un mini ejercicio')
+  assert.ok(/pon la frase correcta en ejemplo_en/.test(m.RISO_REGLAS), 'al responder un mini ejercicio')
+  assert.strictEqual(m.validarSalida({ texto: 'Fallaste en esta ocasión. Con your friend va does.', ejemplo_en: '', ejemplo_es: '' }).texto, 'Casi. Con your friend va does.')
 })
 t('el error concreto: las palabras que cambian entre su respuesta y la correcta (chat y «Explícame más»)', () => {
   assert.strictEqual(m.diferenciaExacta('Do she like coffee?', 'Does she like coffee?'), 'puso «Do» donde va «Does»')
