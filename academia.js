@@ -1909,8 +1909,10 @@
   function viewPresentation(){
     setTabs('ruta'); setTitle('Academia');
     root.textContent = '';
-    root.appendChild(el('p', { class: 'ac-eyebrow ac-cover-crumb', text: 'Academia Inglés con Leo' }));
-    var cover = courseCover({ h1: true });
+    /* SEO: academia.html es una sola URL indexada; su H1 sigue siendo «Academia Inglés con Leo» (con estilo de antetítulo)
+       y el nombre del curso va como H2 dentro de la portada. */
+    root.appendChild(el('h1', { class: 'ac-eyebrow ac-cover-crumb', 'data-focus': '', text: 'Academia Inglés con Leo' }));
+    var cover = courseCover({ h1: false });
     root.appendChild(cover);
 
     var box = el('section', { class: 'ac-card', 'aria-label': 'Cómo empezar' });
