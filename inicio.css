@@ -289,3 +289,8 @@ body:has(.leobot-panel.open) .hm-riso-inv{display:none}
 /* Las cinco habilidades en dos columnas también en el teléfono: la sección ocupa la mitad */
 @media(max-width:599px){.hm-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hm-skills .hm-skill{flex-direction:column;gap:8px;padding:14px}.hm-skills .hm-skill p,.hm-skills .hm-skill small{font-size:.86rem}}
 .hm-hero-plan{margin-top:4px}
+
+/* Fase 5 (conversión móvil): el enlace del inicio lleva a la tarjeta de miembro y el botón de pago queda junto al precio. */
+.hm-plan-member{scroll-margin-top:92px}
+.hm-plan-member .hm-plan-cta{margin:14px 0 4px}
+.hm-plan-member .hm-plan-note-top{margin:0 0 14px}
