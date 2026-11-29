@@ -71,10 +71,10 @@
 .k-scope .k-btn:focus-visible{outline:3px solid var(--k-focus,#2D4BF0);outline-offset:3px}
 
 /* Botón «Siguiente» y acciones de los ejercicios (páginas de práctica, .btn heredado): mismo relieve y respuesta */
-html.v2 .session-card .next-row .btn,html.v2 .session-card .btn-primary{border-radius:16px;min-height:54px;font-weight:900;
+html.v2 .session-card .next-row .btn:not(.retry-btn),html.v2 .session-card .btn-primary{border-radius:16px;min-height:54px;font-weight:900;
   background:linear-gradient(180deg,color-mix(in srgb,#fff 12%,var(--k-brand,#2D4BF0)) 0%,var(--k-brand,#2D4BF0) 62%);
   box-shadow:0 4px 0 var(--k-brand-lip,#172B9E),0 10px 22px -12px rgba(45,75,240,.6),inset 0 1px 0 rgba(255,255,255,.22)}
-html.v2 .session-card .next-row .btn:active,html.v2 .session-card .btn-primary:active{transform:translateY(4px) scale(.985);box-shadow:0 0 0 var(--k-brand-lip,#172B9E),inset 0 1px 0 rgba(255,255,255,.22)}
+html.v2 .session-card .next-row .btn:not(.retry-btn):active,html.v2 .session-card .btn-primary:active{transform:translateY(4px) scale(.985);box-shadow:0 0 0 var(--k-brand-lip,#172B9E),inset 0 1px 0 rgba(255,255,255,.22)}
 
 @media (prefers-reduced-motion:reduce){
   .k-scope .k-btn{transition:box-shadow 60ms,filter 60ms}
@@ -82,3 +82,7 @@ html.v2 .session-card .next-row .btn:active,html.v2 .session-card .btn-primary:a
   .k-scope .k-btn.k-is-ok,.k-scope .k-btn.k-is-error,.k-scope .k-btn.k-is-ok::after{animation:none}
   .k-scope .k-btn[aria-busy="true"]::before{animation-duration:1.6s}
 }
+
+/* «Volver a intentar» es secundaria: una sola acción dominante (Siguiente) */
+html.v2 .session-card .next-row .retry-btn{border-radius:16px;min-height:50px;font-weight:900;background:var(--v2-surface,#fff);color:var(--v2-brand-text,#2D4BF0);border:1.5px solid var(--v2-line-strong,#D9DEEA);box-shadow:0 3px 0 var(--v2-line-strong,#D9DEEA);transition:transform 80ms ease-out,box-shadow 80ms ease-out}
+html.v2 .session-card .next-row .retry-btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--v2-line-strong,#D9DEEA)}
