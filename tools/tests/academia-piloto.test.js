@@ -62,7 +62,11 @@ test('las respuestas correctas de choice no estan siempre en la misma posicion',
 test('grabaciones de Leo existen; sin rayas largas en textos', () => {
   const files = [];
   course.lessons.forEach(l => l.screens.forEach(s => { if(s.audio) files.push(s.audio); }));
-  assert.ok(files.length === 4);
+  // Las 18 explicaciones de TO BE tienen la voz real del Profe Leo: una por pantalla, sin repetir archivo.
+  const screens = course.lessons.reduce((n, l) => n + l.screens.length, 0);
+  assert.strictEqual(files.length, 18);
+  assert.strictEqual(files.length, screens, 'hay pantallas sin la voz del Profe Leo');
+  assert.strictEqual(new Set(files).size, files.length, 'audio repetido entre pantallas');
   files.forEach(f => assert.ok(fs.existsSync(path.join(root, f)), f));
   assert.ok(!/[—–]/.test(fs.readFileSync(path.join(root, 'academia-data.js'), 'utf8')), 'raya larga en el contenido');
 });
