@@ -3647,7 +3647,7 @@ function leoAiNextSteps(ctx){
       const lvl = (typeof getUserLevel === 'function') ? getUserLevel() : 'facil';
       if(freeMemoryHasNew({ kind: mem.kind, temaId: mem.temaId, ids: mem.ids }, lvl)) note = 'En tu próxima sesión de práctica incluiremos ejercicios distintos de este tema.';
     }
-    if(row && row.course) links.push({ key: 'course', href: row.course.href, text: 'Curso: ' + row.course.title + (mem.member ? '' : (row.course.demo ? ' (demo gratis)' : '')) });
+    if(row && row.course) links.push({ key: 'course', href: row.course.href, text: 'Curso: ' + row.course.title + (mem.member ? '' : (row.course.gratis ? ' (gratis con tu cuenta)' : '')) });
     if(!links.length && !note) return null;
     return { intro: label ? `Has fallado varias veces en ${temaEnFrase(label)}. Para reforzarlo:` : 'Has fallado varias veces en este tema. Para reforzarlo:', links: links.slice(0, 3), note, tema: mem.temaId };
   }catch(e){ return null; }
@@ -4833,7 +4833,7 @@ function freeMemoryCardHtml(){
     const n = w.ids.length;
     const links = [];
     if(row && row.lesson) links.push('<a href="' + commentEscapeHtml(row.lesson.href) + '" data-rf="lesson">' + commentEscapeHtml(row.lesson.label) + '</a>');
-    if(row && row.course) links.push('<a href="' + commentEscapeHtml(row.course.href) + '" data-rf="course">Curso: ' + commentEscapeHtml(row.course.title) + '</a> <small style="color:var(--ink-faint);">con membresía' + (row.course.demo ? ' (demo gratis)' : '') + '</small>');
+    if(row && row.course) links.push('<a href="' + commentEscapeHtml(row.course.href) + '" data-rf="course">Curso: ' + commentEscapeHtml(row.course.title) + '</a> <small style="color:var(--ink-faint);">' + (row.course.gratis ? 'gratis con tu cuenta' : 'con membresía') + '</small>');
     const action = !hasNew
       ? '<span style="color:var(--ink-faint);">Repasa la explicación y vuelve mañana: por ahora no tenemos más ejercicios gratis de este tema en tu nivel.</span>'
       : atLimit
@@ -6075,7 +6075,7 @@ function articleQuizReinforceHtml(d){
     links.push('<a href="' + esc(practiceUrl) + '" target="_blank" rel="noopener">' + esc(practiceText) + '</a>');
     const course = typeof academiaCourseForTema === 'function' ? academiaCourseForTema(a.tema) : null;
     const memberOk = window.__leoMemberVerified === true;
-    if(course) links.push(memberOk ? '<a href="' + esc(course.href) + '" target="_blank" rel="noopener">Seguir el curso: ' + esc(course.title) + '</a>' : '<a href="academia-de-ingles.html" target="_blank" rel="noopener">Ver el temario del curso (completo con membresía)</a>');
+    if(course) links.push((memberOk || course.gratis) ? '<a href="' + esc(course.href) + '" target="_blank" rel="noopener">Seguir el curso: ' + esc(course.title) + '</a>' : '<a href="academia-de-ingles.html" target="_blank" rel="noopener">Ver el temario del curso (completo con membresía)</a>');
     return '<div class="aq-reinforce" data-aq-reinforce="1" style="margin-top:12px;padding:12px 14px;border:1px solid #cfe0f5;border-radius:10px;background:#f4f8fd"><strong>Para reforzar: ' + esc(c.label) + '</strong><p style="margin:6px 0 8px">Fallaste ' + d.failed.length + ' en este tema. Estos enlaces abren en otra pestaña: tu quiz sigue aquí.</p><div style="display:flex;flex-wrap:wrap;gap:10px">' + links.join('') + '</div></div>';
   }catch(e){ return ''; }
 }
@@ -8852,7 +8852,7 @@ function sessionReinforceHtml(rows){
   return `
       <div class="sess-insight-label sess-insight-next">Para reforzar</div>
       <ul class="sess-reinforce">
-        ${rows.map(r=>`<li><span class="sess-rf-name">${r.label}<small>${r.n} ${r.n === 1 ? 'error' : 'errores'} hoy</small>${r.course ? `<small class="sess-rf-course">Curso: <a href="${r.course.href}" data-rf="course" style="display:inline-block;padding:12px 0">${r.course.title}</a>${window.__leoMemberVerified === true ? '' : ' · con membresía' + (r.course.demo ? ' (demo gratis)' : '')}</small>` : ''}</span>
+        ${rows.map(r=>`<li><span class="sess-rf-name">${r.label}<small>${r.n} ${r.n === 1 ? 'error' : 'errores'} hoy</small>${r.course ? `<small class="sess-rf-course">Curso: <a href="${r.course.href}" data-rf="course" style="display:inline-block;padding:12px 0">${r.course.title}</a>${window.__leoMemberVerified === true ? '' : (r.course.gratis ? ' · gratis con tu cuenta' : ' · con membresía')}</small>` : ''}</span>
           <span class="sess-rf-links">${r.lesson ? `<a href="${r.lesson.href}" data-rf="lesson">${r.lesson.label}</a>` : ''}${r.practiceHref && r.practiceKind !== 'general' ? `<a href="${r.practiceHref}" data-rf="practice">${r.practiceLabel || 'Practicar'}</a>` : ''}</span></li>`).join('')}
       </ul>`;
 }

@@ -416,11 +416,12 @@ const GUIDE_BY_SKILL_LEVEL = {
   listening:  { principiante: { article:'articulo-listening-a1.html', title:'Listening A1 para principiantes' } }
 };
 
-/* Academia: curso PUBLICADO (open:true en academia-motor.js) que corresponde a un tema. Todos requieren membresía; TO BE además
-   tiene una demo gratis. Los cursos apagados NO están aquí (hoy están abiertos los 11). tools/tests/conexion-educativa.test.js
+/* Academia: curso PUBLICADO (open:true en academia-motor.js) que corresponde a un tema. Todos requieren membresía salvo los
+   marcados gratis:true (completos con una cuenta gratis; el servidor lo decide con academia_courses.members_only). Los cursos
+   apagados NO están aquí (hoy están abiertos los 11; Pasado simple, gratis, se agrega al lanzarlo). tools/tests/conexion-educativa.test.js
    exige que esta tabla coincida con academia-motor.js: cuando se abre o cierra un curso, hay que actualizarla. */
 const ACADEMIA_COURSE_BY_TEMA = {
-  'to-be-presente': { course:'to-be', title:'Domina el verbo TO BE', demo:true },
+  'to-be-presente': { course:'to-be', title:'Domina el verbo TO BE', gratis:true },
   'pronombres':     { course:'pronombres', title:'Pronombres personales' },
   'a-an':           { course:'articulos', title:'Artículos y plurales' },
   'posesivos':      { course:'posesivos', title:'Posesivos y demostrativos' },
@@ -458,7 +459,7 @@ const ARTICLE_QUIZ_CATALOG = {
 
 function academiaCourseForTema(temaId){
   const c = ACADEMIA_COURSE_BY_TEMA[canonicalTemaId(temaId)] || ACADEMIA_COURSE_BY_TEMA[temaId];
-  return c ? { course:c.course, title:c.title, demo:!!c.demo, member:true, href:'academia.html#/curso/' + c.course } : null;
+  return c ? { course:c.course, title:c.title, gratis:!!c.gratis, member:!c.gratis, href:'academia.html#/curso/' + c.course } : null;
 }
 
 // Ejercicios de Listening que cumplen un criterio por texto pero NO practican ese patrón

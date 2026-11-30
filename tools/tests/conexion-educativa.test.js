@@ -100,13 +100,13 @@ test('Resumen de sesión: errores de DO/DOES ofrecen explicación, practicar y e
   const html = T.sessionReinforceHtml(rows);
   assert(/Curso: <a href="academia\.html#\/curso\/do-does"/.test(html) && /con membresía/.test(html));
 });
-test('Un tema sin curso publicado no muestra curso; to-be indica la demo gratis', () => {
+test('Un tema sin curso publicado no muestra curso; to-be se marca como gratis con tu cuenta', () => {
   assert.strictEqual(T.academiaCourseForTema('pasado-continuo'), null);
   assert.strictEqual(T.academiaCourseForTema('comparativos'), null);
   assert.strictEqual(plain(T.academiaCourseForTema('in-on-at')).course, 'in-on-at');
   assert.strictEqual(plain(T.academiaCourseForTema('presente-continuo')).course, 'presente-continuo');
-  assert.strictEqual(plain(T.academiaCourseForTema('to-be-presente')).demo, true);
-  assert.strictEqual(plain(T.academiaCourseForTema('do-does')).demo, false);
+  assert.strictEqual(plain(T.academiaCourseForTema('to-be-presente')).gratis, true);
+  assert.strictEqual(plain(T.academiaCourseForTema('do-does')).gratis, false);
 });
 
 console.log('Cuenta gratis / invitado');

@@ -5,7 +5,7 @@ Dos maneras de marcar dónde empieza cada explicación (las dos sirven para cual
   A. Con Audacity (recomendada): grabas de corrido y pulsas Ctrl+M justo antes de empezar cada bloque. Al terminar
      exportas el audio en WAV y las etiquetas en TXT (Archivo > Exportar > Exportar etiquetas).
      Qué puedes escribir en una etiqueta (o dejarla vacía):
-        (vacía)        el siguiente bloque del guion, en orden
+        (vacía)        el siguiente bloque del guion, en orden (una etiqueta al final, sin voz después, cierra el último)
         r              otra toma del bloque anterior (te equivocaste y lo repites): se usa la nueva y la anterior se aparta
         8 o exp-08     ese bloque concreto (sirve para regrabar uno suelto otro día)
         x              no usar este tramo (una pausa, un café, una prueba de micrófono)
@@ -166,6 +166,8 @@ def tomas_por_etiquetas(x, sr, etiquetas, items):
         i0, i1 = int(a0 / FRAME), min(m, int(fin / FRAME))
         t = texto.strip().lower(); nota = 'etiqueta %d%s' % (k + 1, (' «%s»' % texto) if texto else '')
         v = voz_en(e, activo, i0, i1)
+        if k == len(etiquetas) - 1 and k > 0 and not t and (not v or v[2] * FRAME < 0.5):
+            continue   # una etiqueta al final, sin voz después: es el cierre del último bloque
         if t in IGNORA:
             if v: apartadas.append((v[0] * FRAME, v[1] * FRAME, nota + ': marcada para no usar'))
             continue
@@ -178,8 +180,10 @@ def tomas_por_etiquetas(x, sr, etiquetas, items):
             generales.append('%s (a los %.0f s) no tiene voz: no se usó' % (nota, a0)); continue
         a, b = v[0] * FRAME, v[1] * FRAME
         avisos = []
-        if a0 > 0.05 and v[0] - i0 <= 2: avisos.append('empezaste a hablar antes de marcar: puede faltar el comienzo')
-        if i1 < m and i1 - v[1] <= 2 and not (b0 > a0 + 0.05): avisos.append('la siguiente marca llegó mientras hablabas: puede estar cortado el final')
+        # solo es un corte de palabra si en el borde todavía hay voz fuerte (no la cola suave de la última sílaba o la respiración)
+        ref = float(np.percentile(e[i0:i1], 90)) if i1 > i0 else 0.0
+        if a0 > 0.05 and v[0] - i0 <= 2 and float(np.max(e[i0:i0 + 3])) > ref - 25: avisos.append('empezaste a hablar antes de marcar: puede faltar el comienzo')
+        if i1 < m and i1 - v[1] <= 2 and not (b0 > a0 + 0.05) and float(np.max(e[i1 - 3:i1])) > ref - 25: avisos.append('la siguiente marca llegó mientras hablabas: puede estar cortado el final')
         if destino >= len(items):
             apartadas.append((a, b, nota + ': sobra, el guion tiene %d bloques' % len(items)))
             generales.append('%s sobra: el guion tiene %d bloques. ¿Faltó marcar una repetición con r?' % (nota, len(items))); continue
@@ -236,11 +240,23 @@ def comparar(guion, oido):
     sm = difflib.SequenceMatcher(None, g, o, autojunk=False); pistas = []
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == 'delete': pistas.append('posible omisión: «%s»' % ' '.join(g[i1:i2]))
-        elif op == 'replace': pistas.append('posible cambio: guion «%s», se oyó «%s»' % (' '.join(g[i1:i2]), ' '.join(o[j1:j2])))
+        elif op == 'replace':
+            a_, b_ = ''.join(g[i1:i2]), ''.join(o[j1:j2])
+            # «were/where», «e d/ede», «didn't/didnt»: la transcripción escribe distinto lo mismo; no es una pista útil
+            if difflib.SequenceMatcher(None, a_, b_).ratio() >= 0.8: continue
+            pistas.append('posible cambio: guion «%s», se oyó «%s»' % (' '.join(g[i1:i2]), ' '.join(o[j1:j2])))
         elif op == 'insert' and j2 - j1 >= 2: pistas.append('posibles palabras de más: «%s»' % ' '.join(o[j1:j2]))
     return round(sm.ratio(), 2), pistas
 
 def transcriptor(modelo):
+    if modelo.lower().endswith('.bin'):   # modelo de whisper.cpp ya descargado (ggml-small.bin): pip install pywhispercpp
+        try: from pywhispercpp.model import Model
+        except ImportError: raise SystemExit('Para usar %s escribe primero:  pip install pywhispercpp' % modelo)
+        w = Model(modelo, n_threads=max(1, (os.cpu_count() or 2)), print_progress=False, print_realtime=False, language='es')
+        def oir(s, sr):
+            n = int(len(s) * 16000 / sr); s16 = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
+            return ' '.join(sg.text.strip() for sg in w.transcribe(s16))
+        return oir
     try: from faster_whisper import WhisperModel
     except ImportError: raise SystemExit('Para --transcribir escribe primero:  pip install faster-whisper')
     print('Cargando Whisper (%s). La primera vez se descarga el modelo, puede tardar unos minutos...' % modelo)
@@ -282,7 +298,7 @@ def main(argv=None):
     ap.add_argument('--etiquetas', help='TXT de etiquetas exportado de Audacity (modo A)')
     ap.add_argument('--salida'); ap.add_argument('--cortes'); ap.add_argument('--pausa', type=float, default=PAUSA); ap.add_argument('--repetir', type=float, default=REPETIR)
     ap.add_argument('--transcribir', action='store_true', help='comparar con el guion usando Whisper local (pip install faster-whisper)')
-    ap.add_argument('--modelo', default='small', help='modelo de Whisper: base (rápido) o small (mejor, por defecto)')
+    ap.add_argument('--modelo', default='small', help='modelo de Whisper: base (rápido), small (mejor, por defecto) o la ruta a un ggml-*.bin de whisper.cpp')
     o = ap.parse_args(argv)
     G = json.load(open(o.guion, encoding='utf-8')); items = G['items']
     for k, it in enumerate(items, 1): it.setdefault('n', k)
@@ -334,7 +350,7 @@ def main(argv=None):
         avisos = list(t['avisos'])
         if esperado and not (0.5 * esperado <= dur <= 1.8 * esperado): avisos.append('dura %.0f s y se esperaban unos %.0f s: ¿corte equivocado o bloque cambiado?' % (dur, esperado))
         med, probs = calidad(x, sr, a, b, umbral); avisos += probs
-        sim, pistas = None, []
+        sim, pistas, oido = None, [], None
         if oir and it:
             oido = oir(x[int(a * sr):int(b * sr)], sr); sim, pistas = comparar(it['texto'], oido)
             mejor = max(range(len(items)), key=lambda j: comparar(items[j]['texto'], oido)[0])
@@ -343,7 +359,7 @@ def main(argv=None):
         ruta = libre(os.path.join(rev, nombre)); open(ruta, 'wb').write(a_mp3(preparar(x, sr, a, b), sr))
         filas.append({'it': it, 'archivo': os.path.basename(ruta), 'inicio': round(a, 2), 'fin': round(b, 2), 'dur': round(dur, 1),
                       'esperado': round(esperado, 1) if esperado else None, 'avisos': avisos, 'pistas': pistas, 'parecido': sim,
-                      'nota': t['nota'], 'reemplaza': t['reemplaza'], 'med': med})
+                      'nota': t['nota'], 'reemplaza': t['reemplaza'], 'med': med, 'oido': oido})
     # volumen distinto al resto de las tomas
     niveles = [f['med']['voz_db'] for f in filas if f['med']['voz_db'] > -90]
     if len(niveles) >= 3:
@@ -359,7 +375,7 @@ def main(argv=None):
     try: E = json.load(open(ep, encoding='utf-8')); B = E.get('bloques', {})
     except Exception: B = {}
     for f in filas:
-        if f['it']: B[f['it']['id']] = {'archivo': f['archivo'], 'avisos': f['avisos'], 'pistas': f['pistas'], 'fecha': sello}
+        if f['it']: B[f['it']['id']] = {'archivo': f['archivo'], 'avisos': f['avisos'], 'pistas': f['pistas'], 'transcripcion': f['oido'], 'parecido': f['parecido'], 'fecha': sello}
     ok = bool(cuadra and not generales and not any(f['avisos'] for f in filas))
     json.dump({'ok': ok, 'modo': modo, 'fecha': sello, 'generales': generales, 'bloques': B,
                'avisos': [a for f in filas for a in f['avisos']], 'dudas': [d[2] for d in dudas]},
@@ -395,6 +411,7 @@ def pagina(rev, G, o, sal, copia, modo, filas, apartadas, generales, sello):
         if f['avisos']: h.append('<ul class="av">' + ''.join('<li>%s</li>' % E(a) for a in f['avisos']) + '</ul>')
         if f['parecido'] is not None:
             h.append('<p class="pi">Transcripción automática: %d %% parecido al guion. %s</p>' % (round(f['parecido'] * 100), 'Pistas (la transcripción también se equivoca, sobre todo con palabras en inglés): ' + E('; '.join(f['pistas'][:8])) if f['pistas'] else 'Sin diferencias.'))
+            h.append('<details class="pi"><summary>Lo que entendió la transcripción</summary><p>%s</p></details>' % E(f['oido'] or ''))
         h.append('<p class="bt"><button data-v="ok" disabled>Aprobar</button><button data-v="re">Regrabar</button> <span class="m est"></span></p></div>')
     if apartadas:
         h.append('<h2>Apartado (no se usa, pero se guarda)</h2>' + ''.join('<p><audio controls preload="none" src="apartadas/%s"></audio> %s, %.1f-%.1f s: %s</p>' % (E(n), E(n), a, b, E(mo)) for n, a, b, mo in apartadas))

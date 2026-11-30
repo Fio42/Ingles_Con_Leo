@@ -241,7 +241,7 @@ test('3 + 3: invitado con 3 que se registra le quedan 3; registro directo 6; el 
 test('el refuerzo del resumen no le vende la membresía a un miembro (sí a invitados y cuentas gratis)', ()=>{
   const rows = [{ label:'Pronombres', n:2, course:{ href:'academia.html', title:'Pronombres personales' }, practiceHref:'practica.html' }];
   const m = mk('mem1'); m.__leoMemberVerified = true; m.gtag = () => {};
-  const hm = m.__t.sessionReinforceHtml(rows); assert(/Pronombres personales/.test(hm) && !/con membresía|demo gratis/.test(hm));
+  const hm = m.__t.sessionReinforceHtml(rows); assert(/Pronombres personales/.test(hm) && !/con membresía|demo gratis|gratis con tu cuenta/.test(hm));
   const f = mk('free1'); const hf = f.__t.sessionReinforceHtml(rows); assert(/con membresía/.test(hf));
 });
 

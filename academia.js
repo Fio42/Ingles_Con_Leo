@@ -1708,12 +1708,15 @@
       });
       root.appendChild(det);
     }
-    /* Cuenta gratis que termina TO BE: el siguiente paso honesto es la ruta completa con la membresía (una sola invitación). */
+    /* Cuenta gratis que termina un curso gratis: el siguiente paso honesto es la ruta completa con la membresía (una sola invitación).
+       Si hay otro curso gratis visible que todavía no terminó, se menciona sin cambiar el orden de la ruta. */
     if(OPEN_FREE && res.passed){
+      var otrosG = gratisVisibles().filter(function(n){ return n !== NAME; });
+      var sigTxt = courseId === 'to-be' ? 'Tu ruta sigue con Pronombres personales y llega hasta conversar. ' : 'Tu ruta completa tiene ' + Object.keys(SHELL.apps).filter(function(k){ return SHELL.apps[k].primary || SHELL.apps[k].visible(); }).length + ' cursos, de cero a conversar. ';
       root.appendChild(el('section', { class: 'ac-card ac-next-step' }, [
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
-        el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste TO BE con el Método Leo' }),
-        el('p', { class: 'ac-text', text: 'Tu ruta sigue con Pronombres personales y llega hasta conversar. Con la membresía tienes todos los cursos, la práctica sin límites, Riso y tu progreso guardado, por $2 USD al mes.' }),
+        el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste ' + NAME + ' con el Método Leo' }),
+        el('p', { class: 'ac-text', text: sigTxt + (otrosG.length ? 'Con tu cuenta gratis también tienes ' + otrosG.join(' y ') + '. ' : '') + 'Con la membresía tienes todos los cursos, la práctica sin límites, Riso y tu progreso guardado, por $2 USD al mes.' }),
         el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
       ]));
       root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
@@ -1809,6 +1812,20 @@
 
   /* ---------------- Cuenta gratis y visitantes: presentacion + una demostracion ---------------- */
   var DEMO = COURSE.demo;
+  /* Curso gratis con una cuenta registrada (hoy TO BE; Pasado simple al lanzarlo). Solo PRESENTACIÓN para quien todavía no tiene
+     sesión: el permiso real lo da el servidor (academia_courses.members_only, academia_access.open / free_course). */
+  var GRATIS = !!COURSE.gratis;
+  /* Nombres de los cursos gratis que el alumno puede ver hoy, en el orden de la ruta («TO BE» o «TO BE y Pasado simple»). */
+  function gratisVisibles(){
+    var out = [];
+    try{ Object.keys(SHELL.apps).forEach(function(k){ var a = SHELL.apps[k]; if(a.gratis && (a.primary || a.visible())) out.push(a.view().name || a.title); }); }catch(e){}
+    return out.length ? out : ['TO BE'];
+  }
+  function gratisFrase(){
+    var g = gratisVisibles();
+    return g.length > 1 ? 'Los cursos gratis de la academia son ' + g.slice(0, -1).join(', ') + ' y ' + g[g.length - 1] + ': puedes hacerlos completos con tu cuenta.'
+      : 'El curso gratis de la academia es ' + g[0] + ': puedes hacerlo completo con tu cuenta.';
+  }
   var SALE_TEXT = '¡Muy bien! Ya empezaste a utilizar AM, IS y ARE. Continúa con afirmaciones, negaciones y preguntas. Completa el curso TO BE, practica sin límites y consigue tu primera insignia con Inglés con Leo. Desbloquea la academia por $2 USD al mes.';
   var PAY_URL = 'miembros.html?pagar=1';
   function msgCard(title, text, actions){
@@ -1831,7 +1848,7 @@
     if(ST && i >= 0) ST.forEach(function(x){ if(i >= x.from && i < x.to) sg = x; });
     return { i: i, n: ids.length, sg: sg };
   }
-  function isFreeCourse(){ return ACC && ACC.ok ? !!ACC.free_course : !!DEMO; }
+  function isFreeCourse(){ return ACC && ACC.ok ? !!ACC.free_course : (GRATIS || !!DEMO); }
   /* Fase 7: cómo le fue en TO BE (el curso gratis) a quien mira un curso de miembros: 2 aprobado, 1 lecciones completas, 0 aún no.
      Solo cambia el texto de la portada para que el siguiente paso tenga sentido; no toca permisos ni progreso. */
   function tobeHecho(){
@@ -1857,9 +1874,11 @@
       sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Ya tengo cuenta: iniciar sesión' } };
     if((mode === 'anon' || mode === 'free') && !free){
       var th = mode === 'free' ? tobeHecho() : 0, sig = th ? siguienteTrasTobe() : null, esSig = !!(sig && sig.id === courseId);
+      var gl = gratisVisibles();
       var otro = sig && !esSig ? { href: '#/curso/' + sig.id, text: 'Tu siguiente curso es ' + sig.title } : null;
       return { href: PAY_URL, text: 'Desbloquear mi academia',
-        sub: th === 2 && esSig ? 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.' : 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
+        sub: (th === 2 && esSig ? 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.' : 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.')
+          + (gl.length > 1 ? ' Con tu cuenta tienes gratis ' + gl.slice(0, -1).join(', ') + ' y ' + gl[gl.length - 1] + '.' : ''),
         alt: th === 1 ? { href: '#/curso/to-be/evaluacion', text: 'Hacer la evaluación de TO BE' } : otro ? otro : th === 2 ? { href: '#/curso/to-be', text: 'Repasar TO BE' } : { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' },
         tobe: th, esSig: esSig, otro: !!otro };
     }
@@ -1959,10 +1978,10 @@
 
     var box = el('section', { class: 'ac-card', 'aria-label': 'Cómo empezar' });
     if(cover.__cta){ box = null; }
-    else if(!DEMO && (mode === 'anon' || mode === 'free')){
+    else if(!isFreeCourse() && (mode === 'anon' || mode === 'free')){
       /* Curso solo para miembros y sin prueba gratis: se ve el temario, pero para estudiarlo hace falta la membresia. */
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Este curso es para miembros' }));
-      box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. El curso gratis de la academia es TO BE: puedes hacerlo completo con tu cuenta.' }));
+      box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. ' + gratisFrase() }));
       box.appendChild(link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-primary ac-btn-wide'));
       box.appendChild(link('#/curso/to-be', 'Hacer el curso TO BE gratis', 'ac-btn ac-btn-outline ac-btn-wide'));
     } else if(mode === 'anon'){
@@ -2140,7 +2159,7 @@
   /* Ruta pública por etapas (solo presentación). Usa las etapas de v2-kit (K.STAGES) si están; si no, una sola lista. */
   function nPal(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
   function routeSection(lista){
-    var all = lista || [{ id: courseId, title: COURSE.title, n: COURSE.lessons.length, demo: !!DEMO }].concat(otherVisibleApps().map(function(a){ var v = a.view(); return { id: v.id, title: v.title, n: v.total }; }));
+    var all = lista || [{ id: courseId, title: COURSE.title, n: COURSE.lessons.length, gratis: GRATIS || !!DEMO }].concat(otherVisibleApps().map(function(a){ var v = a.view(); return { id: v.id, title: v.title, n: v.total, gratis: v.gratis }; }));
     var ST = (window.K && K.STAGES) ? K.STAGES : [{ n: 'Ruta', t: 'Todos los cursos', from: 0, to: all.length, goal: '' }];
     var sec = el('section', { class: 'ac-card ac-route-pub', 'aria-label': 'Tu ruta de aprendizaje' }); sec.__lista = all;
     sec.appendChild(el('p', { class: 'ac-eyebrow', text: 'Tu ruta de aprendizaje' }));
@@ -2152,7 +2171,7 @@
       st.appendChild(el('div', { class: 'ac-route-sth' }, [el('span', { class: 'ac-route-n', text: String(si + 1) }), el('span', null, [el('strong', { text: sg.t }), sg.goal ? el('small', { text: 'Al terminar: ' + sg.goal.charAt(0).toLowerCase() + sg.goal.slice(1) + '.' }) : null])]));
       var ul = el('ul', { class: 'ac-route-list' });
       items.forEach(function(c){ ul.appendChild(el('li', null, [el('a', { href: '#/curso/' + c.id, class: 'ac-route-c', onclick: function(){ track('ruta_publica_curso', { curso: c.id }); } }, [
-        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.demo ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.demo ? 'Gratis con tu cuenta' : nPal(c.n, 'lección', 'lecciones') })])])); });
+        el('span', { class: 'ac-route-ct', text: c.title }), el('span', { class: c.gratis ? 'ac-route-tag is-demo' : 'ac-route-tag', text: c.gratis ? 'Gratis con tu cuenta' : nPal(c.n, 'lección', 'lecciones') })])])); });
       st.appendChild(ul); sec.appendChild(st);
     });
     sec.appendChild(el('div', { class: 'ac-route-cta' }, [
@@ -2167,10 +2186,10 @@
       el('p', { class: 'ac-eyebrow', text: 'Otro curso de la academia' }),
       el('h2', { class: 'ac-h2 ac-h2-in', text: COURSE.title }),
       el('p', { class: 'ac-text', text: COURSE.goal }),
-      el('p', { class: 'ac-hero-meta', text: COURSE.lessons.length + ' lecciones y evaluación final. Incluido en la membresía, sin prueba gratis. Es una buena base si empiezas desde cero.' }),
+      el('p', { class: 'ac-hero-meta', text: COURSE.lessons.length + ' lecciones y evaluación final. ' + ((GRATIS || DEMO) ? 'Gratis completo con tu cuenta: solo necesitas registrarte.' : 'Incluido en la membresía, sin prueba gratis. Es una buena base si empiezas desde cero.') }),
       el('div', { class: 'ac-nav ac-nav-col' }, [
         link(CB, 'Ver el temario', 'ac-btn ac-btn-outline ac-btn-wide'),
-        link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-primary ac-btn-wide')
+        (GRATIS || DEMO) ? link('miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), 'Crear mi cuenta gratis', 'ac-btn ac-btn-primary ac-btn-wide') : link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-primary ac-btn-wide')
       ])
     ]);
   }
@@ -2196,7 +2215,7 @@
 
   var api = {
     id: courseId, primary: PRIMARY, dispatch: dispatch, stopAudio: stopAudio, visible: visible,
-    mode: function(){ return mode; }, openFree: function(){ return OPEN_FREE; }, boot: function(){ if(NUBE && launched()) bootCloud(); },   /* Fase 8: un curso oculto no consulta al servidor */
+    mode: function(){ return mode; }, openFree: function(){ return OPEN_FREE; }, gratis: GRATIS || !!DEMO, boot: function(){ if(NUBE && launched()) bootCloud(); },   /* Fase 8: un curso oculto no consulta al servidor */
     /* Sube lo pendiente de este curso (progreso, errores y sesiones). Si el arranque quedo detenido por la sesion, rearranca. */
     sync: function(){
       if(!NUBE) return Promise.resolve({ ok: true });
@@ -2209,7 +2228,7 @@
     /* Solo LECTURA para la interfaz 2.0 (v2/v2-academia.js): no cambia estado, progreso ni reglas. */
     view: function(){
       var s = loadState(), nl = nextLesson(), r = pendingResume();
-      return { id: courseId, title: COURSE.title, name: NAME, mode: mode, total: COURSE.lessons.length, done: doneCount(), examBest: s.exam.best, passPct: CFG.passPct,
+      return { id: courseId, title: COURSE.title, name: NAME, gratis: GRATIS || !!DEMO, mode: mode, total: COURSE.lessons.length, done: doneCount(), examBest: s.exam.best, passPct: CFG.passPct,
         next: (r || nl) ? { n: (r || nl).n, title: (r || nl).title, minutes: (r || nl).minutes, resume: !!r } : null,
         lessons: COURSE.lessons.map(function(l){ var st = s.lessons[l.id] || {}; return { n: l.n, title: l.title, minutes: l.minutes, summary: l.summary, done: !!st.done, firstOk: st.firstOk, total: st.total, resume: hasProgress(s.resume[l.id]), next: !!(nl && nl.id === l.id) }; }) };
     },

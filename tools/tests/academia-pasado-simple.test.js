@@ -21,7 +21,7 @@ test('público: esqueleto protegido, oculto, sin anunciar y con 5 lecciones de 8
 });
 test('público: la migración crea el curso APAGADO con la evaluación de los demás (15 preguntas, 3 por tema, 80 %, 3 intentos)', () => {
   const sql = read('supabase/migrations/20261130120000_academia_curso_pasado_simple.sql');
-  assert(/values \('pasado-simple', 'Pasado simple: cuenta lo que pasó', false, true, 80, 15, 3, 3,/.test(sql));
+  assert(/values \('pasado-simple', 'Pasado simple: cuenta lo que pasó', false, false, 80, 15, 3, 3,/.test(sql))   // apagado y, por decisión de Leo (30-nov), gratis para cuentas registradas;
   assert(!/enabled\s*=\s*true/.test(sql.split('\n').filter(l => !/^--/.test(l)).join('\n')), 'nada lo enciende');
 });
 test('público: el motor lo conoce pero no lo recomienda (open=false) y no entra en el catálogo de cursos abiertos', () => {
@@ -73,7 +73,10 @@ if(!fs.existsSync(path.join(P, 'contenido', 'pasado-simple.json')) || !fs.exists
   test('reglas precisas y sencillas: I was en pasado simple, doble consonante en verbos cortos y no con w/x/y, -ed por cómo termina el verbo, did delimitado y to be frente a los demás verbos', () => {
     const t = JSON.stringify(C.lessons.map(l => l.screens));
     assert(/En el pasado simple, I va con was/.test(t) && !/Con I siempre es was/.test(t));
-    assert(/es corto y termina en consonante, vocal, consonante/.test(t) && /w, x o y/.test(t));
+    assert(/es corto y termina en consonante, vocal, consonante/.test(t) && /w o x/.test(t))
+    // la y con reglas visuales: consonante + y → ied (study → studied); vocal + y → ed (play → played); nunca «y y griega» ni «la y por i y»
+    assert(/consonante \+ y[^]*y → ied[^]*study → studied/.test(t) && /vocal \+ y[^]*agregas ed[^]*play → played/.test(t));
+    assert(!/y y griega|y por i y|i y y/.test(t), 'sin combinaciones confusas de i e y');
     assert(/worked suena con \/t\//.test(t) && /played suena con \/d\//.test(t) && /\/ɪd\//.test(t) && /needed/.test(t));
     assert(/sin negar ni preguntar/.test(t));
     assert(/Para preguntar sí o no con verbos como go, work o like/.test(t) && /dónde, qué o cuándo/.test(t));

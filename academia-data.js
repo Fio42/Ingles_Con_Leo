@@ -67,6 +67,7 @@ var ACADEMIA = {
       id: 'to-be',
       title: 'Domina el verbo TO BE',
       name: 'TO BE',
+      gratis: true,   // completo con una cuenta gratis (el servidor lo decide: academia_courses.members_only = false)
       short: 'Am, is y are',
       tagline: 'Aprende a decir quién eres, cómo estás y dónde estás.',
       goal: 'Al terminar podrás presentarte, hablar de otras personas y hacer y contestar preguntas con am, is y are.',
@@ -3205,6 +3206,7 @@ var ACADEMIA = {
       "id": "pasado-simple",
       "title": "Pasado simple: cuenta lo que pasó",
       "name": "Pasado simple",
+      "gratis": true,
       "short": "Lo que pasó",
       "tagline": "Cuenta lo que hiciste ayer, el fin de semana o hace años.",
       "goal": "Al terminar podrás usar was y were, escribir y pronunciar los verbos con -ed, usar los irregulares más frecuentes, negar y preguntar con did y contar una historia corta en orden.",

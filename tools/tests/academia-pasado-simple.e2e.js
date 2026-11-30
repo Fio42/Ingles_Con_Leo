@@ -59,11 +59,11 @@ async function until(fn, ms, what){
   const byId = {}; exam.forEach(b => byId[b.id] = b);
 
   const db = await H.freshDb(PGlite, []);
-  await db.exec(H.read('supabase/migrations/20261130120000_academia_curso_pasado_simple.sql'));
-  await db.exec(H.read('supabase/migrations/20261028180000_academia_contenido_protegido.sql'));
+  /* Todas las migraciones reales de la academia, en orden (TO BE gratis, curso 12 y Pasado simple gratis incluidos). */
+  for(const m of fs.readdirSync(path.join(root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f)).sort()) await db.exec(H.read('supabase/migrations/' + m));
+  await db.exec(`update public.academia_courses set enabled = true where course_id = 'to-be'`);
   { const cj = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pasado-simple.json'), 'utf8')); cj.audio = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pasado-simple.audio.json'), 'utf8'));
-    /* Fase 8: explicación grabada del Profe Leo en un curso PROTEGIDO (privada y firmada como el resto del audio). Para la prueba se usa un mp3 existente. */
-    cj.lessons[0].screens[0].audio = 'leo:pasado-simple:exp-01'; cj.audio['leo:pasado-simple:exp-01'] = cj.audio['I was at home yesterday.'];
+    /* Fase 8: las 25 explicaciones grabadas por el Profe Leo (30-nov) ya están en el contenido PROTEGIDO, privadas y firmadas como el resto del audio. */
     await db.query('insert into public.academia_content (course_id, version, content) values ($1,$2,$3)', ['pasado-simple', cj.version || 1, JSON.stringify(cj)]); }
   for(const b of exam) await db.query('insert into public.academia_exam_items (course_id, id, topic, type, public, answer) values ($1,$2,$3,$4,$5,$6)', ['pasado-simple', b.id, b.topic, b.type, JSON.stringify(b.public), JSON.stringify(b.answer)]);
   await db.exec(`update public.academia_courses set exam_size = 15, per_topic = 3, pass_pct = 80, max_attempts_day = 8`);
@@ -281,7 +281,8 @@ async function until(fn, ms, what){
     const n0 = resp.length; await b.click(); await until(async () => resp.length > n0, 6000, 'pide el mp3 firmado');
     assert(resp.slice(n0).every(s => s === 200 || s === 206), JSON.stringify(resp));
     await pg.click('#acRoot button:text-is("Siguiente →")').catch(() => {});
-    assert.strictEqual(await pg.$('#acRoot .ac-leo-big'), null, 'la pantalla 2 no tiene grabación: no sale la tarjeta'); await new Promise(r => setTimeout(r, 2500)); await LD.ctx.close();
+    const b2 = await pg.waitForSelector('#acRoot .ac-leo-big', { timeout: 9000 });   // la pantalla 2 tiene su propia grabación
+    assert(/Escuchar al Profe Leo/.test(await b2.innerText())); await new Promise(r => setTimeout(r, 2500)); await LD.ctx.close();
     await q("delete from public.academia_progress where user_id = $1 and course_id = 'pasado-simple'", [UID]);
   });
   await test('AUDIO en la interfaz: cada ejemplo y cada celda de tabla en ingles tiene su boton (mayusculas o no) y ninguno falta ni queda sin audio', async()=>{
@@ -353,22 +354,33 @@ async function until(fn, ms, what){
   /* ============ 3. Cuenta gratis con canario ============ */
   client = H.fakeClient(db, F, net); CUR = F;
   const G = await newDevice('gratis', { width: 390, height: 800 }, F, true);
-  await test('cuenta gratis: ve la presentación y el temario con aviso de miembros, SIN prueba gratis, y no puede estudiar ni entrar al examen', async()=>{
-    await G.page.goto(base + '/academia.html?nube=1#/curso/pasado-simple'); await G.page.reload(); await G.page.waitForSelector('#acRoot');
-    await until(async () => /Este curso es para miembros/.test(await G.page.innerText('#acRoot')), 9000, 'aviso de miembros');
+  await test('cuenta gratis: Pasado simple es GRATIS y completo (decisión del 30-nov): estudia con el Profe Leo, guarda avance y no gasta su práctica gratis', async()=>{
+    await G.page.goto(base + '/academia.html?nube=1&v2=0#/curso/pasado-simple'); await G.page.reload(); await G.page.waitForSelector('#acRoot');
+    await until(async () => /Curso gratis/.test(await G.page.innerText('#acRoot')), 9000, 'etiqueta Curso gratis');
     const txt = await G.page.innerText('#acRoot');
-    assert(/Was y were/.test(txt) && /Cuenta lo que hiciste/.test(txt), 'se ve el temario: ' + txt.slice(0, 400));
-    for(const w of WIDTHS){ await G.page.setViewportSize({ width: w, height: w >= 768 ? 900 : 780 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'temario gratis a ' + w); await shot(G.page, 'gratis-w' + w); }
+    assert(!/Este curso es para miembros|Desbloquear mi academia/.test(txt), 'no se le pide la membresía: ' + txt.slice(0, 300));
+    assert(/Empezar curso gratis|Continuar curso/.test(txt), txt.slice(0, 300));
+    for(const w of WIDTHS){ await G.page.setViewportSize({ width: w, height: w >= 768 ? 900 : 780 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'portada gratis a ' + w); await shot(G.page, 'gratis-w' + w); }
     await G.page.setViewportSize({ width: 390, height: 800 });
-    assert.strictEqual(await G.page.$('a[href="#/curso/pasado-simple/demo"]'), null, 'sin boton de demo');
-    assert(await G.page.$('a[href="#/curso/to-be/demo"]') || true);
+    const resp = []; G.page.on('response', r => { if(/private-audio\/pasado-simple\/leo\/.*\.mp3/.test(r.url())) resp.push(r.status()); });
+    await q("delete from public.academia_progress where user_id = $1 and course_id = 'pasado-simple'", [F]);
+    await G.page.evaluate(() => { Object.keys(localStorage).filter(k => /pasado-simple/.test(k)).forEach(k => localStorage.removeItem(k)); });
+    await G.page.goto(base + '/academia.html?nube=1&v2=0#/curso/pasado-simple/leccion/1'); await G.page.reload();
+    const b = await G.page.waitForSelector('#acRoot .ac-leo-big', { timeout: 9000 }).catch(async e => { throw new Error('sin tarjeta: ' + JSON.stringify(await G.page.evaluate(() => { var o = {}; for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(/academia|pasado|ac_/.test(k)) o[k] = localStorage.getItem(k).slice(0, 300); } return o; })) + JSON.stringify(await q("select state from public.academia_progress where user_id = $1", [F]))); }); await b.click();
+    await until(async () => resp.length > 0, 6000, 'la grabación del Profe Leo (privada y firmada) suena también en la cuenta gratis');
+    assert(resp.every(x => x === 200 || x === 206), JSON.stringify(resp));
+    const r = await doLesson(G.page, 1, [], false);
+    assert(r.n >= 8);
+    await until(async () => (await q("select count(*)::int n from public.academia_progress where user_id = $1 and course_id = 'pasado-simple'", [F]))[0].n === 1, 9000, 'avance guardado');
+    assert.strictEqual((await q("select coalesce(free_daily_count,0)::int n from public.profiles where id = $1", [F]))[0].n, 0, 'igual que TO BE: no gasta la práctica gratis del día');
+    assert.strictEqual((await q("select is_member from public.profiles where id = $1", [F]))[0].is_member, false);
+  });
+  await test('cuenta gratis en un curso de MIEMBROS: sigue cerrado y nombra los dos cursos gratis', async()=>{
+    await db.exec(`update public.academia_courses set enabled = true where course_id = 'pronombres'`);
+    await G.page.goto(base + '/academia.html?nube=1&v2=0#/curso/pronombres'); await G.page.reload(); await G.page.waitForSelector('#acRoot');
+    await until(async () => /Este curso es para miembros/.test(await G.page.innerText('#acRoot')), 9000, 'aviso de miembros').catch(async e => { throw new Error('texto: ' + (await G.page.url()) + (await G.page.innerText('#acRoot')).slice(0, 900)); });
+    assert(/TO BE y Pasado simple/.test(await G.page.innerText('#acRoot')), 'nombra los cursos gratis');
     assert(await overflow(G.page) <= 0);
-    await G.page.goto(base + '/academia.html?nube=1#/curso/pasado-simple/leccion/1'); await G.page.reload(); await G.page.waitForSelector('#acRoot');
-    await new Promise(r => setTimeout(r, 900));
-    assert.strictEqual(await G.page.$('.ac-card-act'), null, 'una cuenta gratis no practica el curso');
-    assert.strictEqual((await q("select count(*)::int n from public.academia_progress where user_id = $1", [F]))[0].n, 0);
-    assert.strictEqual((await q("select count(*)::int n from public.mistake_stats where user_id = $1", [F]))[0].n, 0);
-    assert.strictEqual((await q("select coalesce(free_daily_count,0)::int n from public.profiles where id = $1", [F]))[0].n, 0, 'no se gasto el limite gratis');
   });
   await test('cuenta gratis: TO BE sigue gratis y completo', async()=>{
     await G.page.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1'); await G.page.reload(); await G.page.waitForSelector('.ac-card', { timeout: 9000 });

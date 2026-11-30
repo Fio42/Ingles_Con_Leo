@@ -41,7 +41,7 @@
      como lo que es («con la membresía»), sin bloquearlo ni esconderlo: la hoja del curso explica cómo seguir. */
   function locked(v){ return v.mode === 'free' || v.mode === 'anon'; }
   function stateText(v, now){
-    if(locked(v) && !v.done) return 'Con la membresía · ' + v.total + ' lecciones';
+    if(locked(v) && !v.done) return (v.gratis ? 'Gratis con tu cuenta · ' : 'Con la membresía · ') + v.total + ' lecciones';
     if(v.done >= v.total) return 'Lecciones completas · falta la evaluación';
     if(now && v.next) return 'Lección ' + v.next.n + ' de ' + v.total + ' · estás aquí';
     if(v.done) return v.done + ' de ' + v.total + ' lecciones';
@@ -67,7 +67,7 @@
         '<h2 id="v2RtNext">' + esc(locked(cur) ? cur.title : cur.next.title) + '</h2>' +
         '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + (locked(cur) ? cur.total + ' lecciones · empieza con «' + esc(cur.next.title) + '»' : esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total) + '</small></span></div>' +
         segsH(cur, cur.next.n) +
-        (locked(cur) ? '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '" data-v2-next>Ver el curso <span class="k-btn__go" aria-hidden="true">→</span></a><p class="v2-next__why">Incluido en la membresía de $2 USD al mes, con todos los cursos de tu ruta.</p></section>' :
+        (locked(cur) ? '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '" data-v2-next>Ver el curso <span class="k-btn__go" aria-hidden="true">→</span></a><p class="v2-next__why">' + (cur.gratis ? 'Gratis completo con tu cuenta.' : 'Incluido en la membresía de $2 USD al mes, con todos los cursos de tu ruta.') + '</p></section>' :
         '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>') : '') +
       '<div data-v5-eval></div>' +
       '<section class="v5-viaje v5-viaje--comp" aria-label="Tu avance por etapas">' +
