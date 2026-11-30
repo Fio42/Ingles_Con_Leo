@@ -1010,6 +1010,8 @@
   function setTabs(active){
     tabs.hidden = !active;
     if(!active) return;
+    var tp = tabs.querySelector('a[data-tab="practicar"]');
+    if(tp && document.documentElement.classList.contains('v2') && !(NUBE && mode === 'pending')) tp.setAttribute('href', practicarDestino());
     Array.prototype.forEach.call(tabs.querySelectorAll('a'), function(a){
       var on = a.getAttribute('data-tab') === active;
       a.classList.toggle('is-on', on);
@@ -2238,7 +2240,7 @@
           f.ej ? el('li', null, [el('strong', { text: String(f.ej) }), ' ejercicios']) : null,
           f.min ? el('li', null, ['unos ', el('strong', { text: String(f.min) }), ' min']) : null
         ]),
-        el('a', { href: '#/curso/' + v.id, class: 'ac-btn ac-btn-primary ac-btn-wide ac-hub-fc-btn', onclick: function(){ track('academia_inicio_gratis', { curso: v.id }); } }, ['Empezar ' + v.name + ' gratis'])
+        el('a', { href: '#/curso/' + v.id, class: 'ac-btn ac-btn-primary ac-btn-wide ac-hub-fc-btn', onclick: function(){ track('inicio_gratis', { curso: v.id }); } }, ['Empezar ' + v.name + ' gratis'])
       ]));
     });
     free.appendChild(grid);
@@ -2312,13 +2314,22 @@
 
   function route(){ SHELL.route(); }
   /* Dibuja lo que corresponde a esta direccion (parts = la ruta del hash separada por /). */
+  /* «Practicar» de la academia: cada cuenta va directo a SU práctica. Los miembros, a la práctica de miembros (con sus
+     errores por repasar); las cuentas gratis y los visitantes, a la práctica gratis (practica.html). Antes todas iban a
+     practica-miembros.html y una cuenta gratis rebotaba a su Inicio, donde tenía que pulsar otra vez «Practicar ahora». */
+  function esMiembroCuenta(){
+    if(ACC) return !!ACC.member;
+    try{ return !!localStorage.getItem('leo_member_hint'); }catch(e){ return false; }
+  }
+  function practicarDestino(){ return esMiembroCuenta() ? 'practica-miembros.html#errores' : 'practica.html'; }
   function dispatch(parts){
+    if(parts[0] === 'practicar' && document.documentElement.classList.contains('v2') && !(NUBE && mode === 'pending')){ location.replace(practicarDestino()); return; }
     if(gate(parts)) return;
     if(!parts.length) return viewHome();
     if(parts[0] === 'logros') return viewLogros();
     /* Rediseño 2026-11: Practicar es una sola pantalla para miembros (practica-miembros.html), con los errores de cada curso
        agrupados en «Repasar mis errores». Los enlaces antiguos a #/practicar llevan allí; sin el área de miembro 2.0 se queda la vista de siempre. */
-    if(parts[0] === 'practicar'){ if(document.documentElement.classList.contains('v2')){ location.replace('practica-miembros.html#errores'); return; } return viewPracticar(); }
+    if(parts[0] === 'practicar'){ if(document.documentElement.classList.contains('v2')){ location.replace(practicarDestino()); return; } return viewPracticar(); }
     if(parts[0] === 'curso' && parts[1] === courseId){
       if(!parts[2]) return viewCourse();
       if(parts[2] === 'leccion') return viewLesson(parseInt(parts[3], 10) || 1);
