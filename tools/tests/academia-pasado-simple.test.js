@@ -66,10 +66,19 @@ if(!fs.existsSync(path.join(P, 'contenido', 'pasado-simple.json')) || !fs.exists
     const pos = {}; acts.concat(C.practice).filter(a => a.type === 'choice').forEach(a => { pos[a.answer] = (pos[a.answer] || 0) + 1; });
     assert(Object.keys(pos).length === 3 && Object.values(pos).every(n => n >= 8), 'la respuesta cambia de posición: ' + JSON.stringify(pos));
   });
-  test('escritura abierta: cualquier frase personal en pasado vale; no se exige una frase fija', () => {
-    const w = acts.find(a => a.type === 'write'); const ok = s => w.checks.every(c => new RegExp(c.re, c.flags).test(s));
-    ['Yesterday I cooked pasta.', 'I visited my aunt.', 'We went to the beach', "I didn't sleep well", 'My sister made a cake', 'I was very tired'].forEach(s => assert(ok(s), 'debería aceptar: ' + s));
-    ['Yesterday I go to the bank.', 'I play football.'].forEach(s => assert(!ok(s), 'debería pedir pasado: ' + s));
+  test('producción libre: la frase personal no se califica (el sistema no puede verificar su gramática) y se invita a decirla en voz alta', () => {
+    assert(!acts.concat(C.practice).some(a => a.type === 'write'), 'ningún ejercicio abierto calificado');
+    assert(/no se califica/.test(C.lessons[4].screens[4].text));
+  });
+  test('reglas precisas y sencillas: I was en pasado simple, doble consonante en verbos cortos y no con w/x/y, -ed por cómo termina el verbo, did delimitado y to be frente a los demás verbos', () => {
+    const t = JSON.stringify(C.lessons.map(l => l.screens));
+    assert(/En el pasado simple, I va con was/.test(t) && !/Con I siempre es was/.test(t));
+    assert(/es corto y termina en consonante, vocal, consonante/.test(t) && /w, x o y/.test(t));
+    assert(/worked suena con \/t\//.test(t) && /played suena con \/d\//.test(t) && /\/ɪd\//.test(t) && /needed/.test(t));
+    assert(/sin negar ni preguntar/.test(t));
+    assert(/Para preguntar sí o no con verbos como go, work o like/.test(t) && /dónde, qué o cuándo/.test(t));
+    assert(/como go, like, know o want, usas did/.test(t) && !/un estado: tired/.test(t));
+    assert(!/sílaba tónica|sonido sordo|sonoro|indicativo/.test(t), 'sin tecnicismos');
   });
   test('respuestas escritas alternativas válidas: mayúsculas, formas cortas y largas', () => {
     const e8 = E.find(e => e.id === 'e-w8'); assert(e8.answer.accepted.indexOf("wasn't") !== -1 && e8.answer.accepted.indexOf('was not') !== -1);

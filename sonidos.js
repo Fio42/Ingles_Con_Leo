@@ -12,9 +12,20 @@
   var D = window.SONIDOS; if(!D) return;
   var root = document.getElementById('sndRoot'); if(!root) return;
   var SESSION = 10;                 /* ejercicios por sesión de un miembro */
+  /* PILOTO APAGADO: además de noindex y de no tener enlaces, la sección no funciona para nadie salvo con ?piloto=1
+     (se recuerda en ese navegador; ?piloto=0 lo quita). Sin el permiso no hay ejercicios, ni conteo, ni progreso. */
+  var PUBLICO = false;
+  var PKEY = 'leo_sonidos_piloto';
+  (function(){ var m = /[?&]piloto=([01])/.exec(location.search || ''); if(!m) return; try{ if(m[1] === '1') localStorage.setItem(PKEY, '1'); else localStorage.removeItem(PKEY); }catch(e){} })();
+  function abierto(){ if(PUBLICO) return true; try{ return localStorage.getItem(PKEY) === '1'; }catch(e){ return false; } }
+  /* Grabaciones del Profe Leo por par (tools/grabacion/aprobar_grabacion.py escribe la lista). Sin lista: no se muestra nada. */
+  var LEO = {};
+  function cargarLeo(){ try{ return fetch(D.audio + 'leo/manifest.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){ LEO = j || {}; }, function(){}); }catch(e){ return Promise.resolve(); } }
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var has = function(f){ return typeof window[f] === 'function'; };
   function member(){ return window.__sndMember === true; }
+  function lvl(){ try{ return getUserLevel() || 'principiante'; }catch(e){ return 'principiante'; } }
+  function topic(p){ return has('sonidosTopic') ? sonidosTopic(p) : 'Sonidos: ' + p.a.w + ' / ' + p.b.w; }
   function left(){
     if(member()) return SESSION;
     try{
@@ -43,13 +54,33 @@
   function note(t){ var n = document.getElementById('sndNote'); if(n){ n.textContent = t; n.hidden = false; } }
   function pbtn(label, cls){ return '<button type="button" class="snd-play ' + (cls || '') + '"><span class="snd-play__ic" aria-hidden="true">▶</span><span>' + label + '</span></button>'; }
 
+  /* ---------- resultados reales del alumno (miembro: su progreso de Listening; nada inventado) ---------- */
+  function stats(){
+    var out = {};
+    try{
+      if(!member() || !has('loadProgress')) return out;
+      (loadProgress().sessions || []).forEach(function(se){ (se.results || []).forEach(function(r){
+        var m = /^snd-(.+)-([a-z]+)$/.exec(String(r && r.itemId || '')); if(!m) return;
+        var o = out[m[1]] || (out[m[1]] = { n: 0, ok: 0 }); o.n++; if(r.isCorrect) o.ok++;
+      }); });
+    }catch(e){}
+    return out;
+  }
+  function recomendado(S){
+    var peor = null;
+    D.pairs.forEach(function(p){ var o = S[p.id]; if(o && o.n >= 3 && o.ok / o.n < 0.8 && (!peor || o.ok / o.n < S[peor.id].ok / S[peor.id].n)) peor = p; });
+    return peor;
+  }
   /* ---------- pantalla: lista de pares ---------- */
   function home(){
     stop();
-    root.innerHTML = '<p class="snd-lead">Elige un par. Primero escuchas cómo suena cada palabra y luego entrenas el oído.</p>' +
+    var S = stats(), rec = recomendado(S);
+    root.innerHTML = (rec ? '<div class="snd-tip snd-rec-box"><b>Te conviene practicar ' + rec.a.w + ' / ' + rec.b.w + '.</b> Llevas ' + S[rec.id].ok + ' de ' + S[rec.id].n + ' bien escuchados. <a href="#' + rec.id + '">Practicar ahora</a></div>' : '') +
+      '<p class="snd-lead">Elige un par. Primero escuchas cómo suena cada palabra y luego entrenas el oído.</p>' +
       '<div class="snd-grid">' + D.pairs.map(function(p){
         var saved = has('loadInflightSession') ? loadInflightSession('sonidos', p.id) : null;
-        return '<a class="snd-pair" href="#' + p.id + '"><b>' + p.a.w + ' / ' + p.b.w + '</b><small>' + esc(p.sonidos) + (saved ? ' · a medias' : '') + '</small></a>';
+        var o = S[p.id];
+        return '<a class="snd-pair" href="#' + p.id + '"><b>' + p.a.w + ' / ' + p.b.w + '</b><small>' + esc(p.sonidos) + (saved ? ' · a medias' : '') + (o ? ' · ' + o.ok + ' de ' + o.n + ' bien' : '') + '</small></a>';
       }).join('') + '</div>';
   }
 
@@ -64,6 +95,7 @@
     var n = left();
     root.innerHTML = '<a class="snd-back" href="#">← Todos los pares</a>' +
       '<h2 class="snd-h2" lang="en">' + p.a.w + ' / ' + p.b.w + ' <small>' + esc(p.sonidos) + '</small></h2>' +
+      (LEO[p.id] ? '<div class="snd-leo"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44"><span><b>Profe Leo</b><small>Te lo explica con su voz</small></span>' + pbtn('Escuchar al Profe Leo', 'js-leo') + '</div>' : '') +
       '<div class="snd-words" data-a="' + p.a.w + '" data-b="' + p.b.w + '">' + side(p.a, p.a_how) + side(p.b, p.b_how) + '</div>' +
       '<p class="snd-tip"><b>Consejo:</b> ' + esc(p.tip) + '</p>' +
       '<p class="snd-voices">Los ejemplos usan voces naturales del sitio (no son la voz del Profe Leo).</p>' +
@@ -77,6 +109,7 @@
       el.querySelector('.js-m').addEventListener('click', function(){ play(src(w, 'm'), this); });
     });
     var st = root.querySelector('.snd-start'); if(st) st.addEventListener('click', function(){ session(p); });
+    var lb = root.querySelector('.js-leo'); if(lb) lb.addEventListener('click', function(){ play(D.audio + 'leo/' + LEO[p.id], this); });
     var lim = document.getElementById('sndLimit'); if(lim && has('renderFreeDailyLimitReachedBlock')) lim.innerHTML = renderFreeDailyLimitReachedBlock([]);
     wireRepeat(p);
   }
@@ -142,6 +175,7 @@
       var n = Math.min(SESSION, left());
       if(n <= 0 || limitReached()) return explain(p);
       st = { items: build(p, n), idx: 0, results: [], startedAt: Date.now() };
+      if(!member() && has('freeSessionBegin')) freeSessionBegin('listening');
     }
     function render(){
       if(limitReached()){ root.innerHTML = has('renderFreeDailyLimitReachedBlock') ? renderFreeDailyLimitReachedBlock(st.results) : '<p>Ya completaste tus ejercicios gratis de hoy.</p>'; return; }
@@ -160,8 +194,13 @@
       btns.forEach(function(b){ b.addEventListener('click', function(){
         var o = opts[+b.getAttribute('data-i')];
         btns.forEach(function(x, j){ x.disabled = true; x.__done = true; if(opts[j].ok) x.classList.add('correct'); else if(x === b) x.classList.add('incorrect'); });
-        st.results.push({ itemId: 'snd:' + p.id + ':' + it.k, isCorrect: !!o.ok });
-        if(!member() && has('bumpFreeDailyExerciseCount')) bumpFreeDailyExerciseCount();
+        /* El resultado es del ejercicio de escucha de la palabra que sonó (el mismo id que usa «Repasar mis errores»). */
+        var res = { itemId: 'snd-' + p.id + '-' + it.w, isCorrect: !!o.ok };
+        st.results.push(res);
+        if(!member()){
+          if(has('bumpFreeDailyExerciseCount')) bumpFreeDailyExerciseCount();                   /* el mismo límite diario, una vez por ejercicio */
+          if(has('freeSessionAnswer')) freeSessionAnswer('listening', lvl(), [topic(p)], res);  /* cuenta gratis: su sesión de Listening (visitante: no se guarda) */
+        }
         var words = it.k === 'igual' ? [it.w, it.w2] : [it.w];
         var pa = words.map(function(w){ var x = w === p.a.w ? p.a : p.b; return '<span lang="en"><b>' + x.w + '</b> ' + esc(x.ipa) + '</span>'; }).join(' y ');
         root.querySelector('.snd-fb').innerHTML = '<p class="snd-verdict ' + (o.ok ? 'is-ok' : 'is-no') + '">' + (o.ok ? '¡Bien escuchado!' : 'Esta vez no.') + '</p><p>Sonaba: ' + pa + '.</p>' +
@@ -176,9 +215,13 @@
     }
     function finish(){
       if(has('clearInflightSession')) clearInflightSession('sonidos', p.id);
+      /* Miembro: UNA sesión de Listening con estos resultados (progreso, errores y Repasar mis errores de siempre). */
+      if(member() && has('recordSession') && st.results.length && !st.saved){ st.saved = true; recordSession({ skill: 'listening', level: lvl(), topics: [topic(p)], results: st.results, startedAt: st.startedAt }); }
+      if(!member() && has('freeSessionEnd')) freeSessionEnd('listening');
       var ok = st.results.filter(function(r){ return r.isCorrect; }).length, n = st.results.length;
       root.innerHTML = '<div class="session-card snd-card"><h2 class="snd-h2">' + ok + ' de ' + n + ' bien escuchados</h2>' +
-        '<p>' + (ok === n ? 'Tu oído ya separa ' + p.a.w + ' y ' + p.b.w + '. Prueba con otro par.' : 'Vuelve a escuchar las dos palabras con calma y repite la sesión mañana: el oído mejora con práctica corta y frecuente.') + '</p>' +
+        '<p>' + (ok === n ? 'Tu oído ya separa ' + p.a.w + ' y ' + p.b.w + '. Prueba con otro par.' : (ok / n >= 0.8 ? 'Vas muy bien con ' + p.a.w + ' y ' + p.b.w + '. Un repaso más y lo tienes.' : 'Este par todavía te cuesta: vuelve a escuchar las dos palabras con calma y repite la sesión mañana. El oído mejora con práctica corta y frecuente.')) + '</p>' +
+        (member() && ok < n ? '<p class="snd-small">Las palabras que fallaste ya están en <a href="practica-miembros.html#errores">Repasar mis errores</a>.</p>' : '') +
         '<div class="next-row"><a class="btn btn-primary" href="#' + p.id + '">Volver a ' + p.a.w + ' / ' + p.b.w + '</a> <a class="btn" href="#">Otro par</a></div></div>' +
         (!member() && limitReached() && has('renderFreeDailyLimitReachedBlock') ? renderFreeDailyLimitReachedBlock([]) : '');   /* el resultado ya está arriba: el aviso no lo repite */
     }
@@ -187,11 +230,12 @@
   function stop(){ try{ if(cur) cur.pause(); }catch(e){} try{ if(rec) rec.stop(); }catch(e){} }
 
   function route(){
+    if(!abierto()){ stop(); root.innerHTML = '<div class="snd-tip"><b>Esta sección todavía no está disponible.</b> Mientras tanto, puedes entrenar el oído en <a href="practica.html?skill=listening">Listening</a>.</div>'; return; }
     var id = (location.hash || '').replace(/^#/, '');
     var p = D.pairs.filter(function(x){ return x.id === id; })[0];
     if(p) explain(p); else home();
     try{ window.scrollTo(0, 0); }catch(e){}
   }
   window.addEventListener('hashchange', route);
-  window.SonidosStart = route;   /* sonidos.html lo llama cuando ya sabe si la cuenta es visitante, gratis o miembro */
+  window.SonidosStart = function(){ if(abierto()) cargarLeo().then(route, route); else route(); };   /* sonidos.html lo llama cuando ya sabe si la cuenta es visitante, gratis o miembro */
 })();

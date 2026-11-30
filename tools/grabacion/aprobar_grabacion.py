@@ -14,30 +14,44 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--guion', required=True); ap.add_argument('--salida'); ap.add_argument('--private', default=os.path.join(RAIZ, 'private'))
-    ap.add_argument('--solo'); ap.add_argument('--todos', action='store_true'); ap.add_argument('--reemplazar', action='store_true')
+    ap.add_argument('--solo'); ap.add_argument('--todos', action='store_true'); ap.add_argument('--reemplazar', action='store_true'); ap.add_argument('--aceptar-avisos', action='store_true')
     o = ap.parse_args(argv)
     if not o.solo and not o.todos: raise SystemExit('Indica --solo exp-01,exp-02 o --todos.')
     G = json.load(open(o.guion, encoding='utf-8')); curso = G['curso']
     sal = o.salida or os.path.dirname(os.path.abspath(o.guion)); rev = os.path.join(sal, 'revision')
     quiero = None if o.todos else set(o.solo.split(','))
+    est = os.path.join(rev, 'ESTADO.json')
+    if os.path.exists(est) and not o.aceptar_avisos:
+        E = json.load(open(est, encoding='utf-8'))
+        if not E.get('ok'):
+            raise SystemExit('El corte tiene avisos sin revisar (%s). Escucha revision.html; si todo está bien, repite con --aceptar-avisos.' % ('; '.join(E.get('avisos', []) + E.get('dudas', [])) or 'los bloques no coinciden'))
     sello = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    cf = os.path.join(o.private, 'contenido', curso + '.json'); af = os.path.join(o.private, 'contenido', curso + '.audio.json')
-    C = json.load(open(cf, encoding='utf-8')); A = json.load(open(af, encoding='utf-8')) if os.path.exists(af) else {}
-    lec = {l['id']: l for l in C['lessons']}
+    publico = bool(G.get('publico'))   # Sonidos: audio público en audio/sonidos/leo/ y una lista (manifest.json) que lee la página
+    if publico:
+        C = A = lec = None; mf = os.path.join(RAIZ, 'audio', curso, 'leo', 'manifest.json')
+        MAN = json.load(open(mf, encoding='utf-8')) if os.path.exists(mf) else {}
+    else:
+        cf = os.path.join(o.private, 'contenido', curso + '.json'); af = os.path.join(o.private, 'contenido', curso + '.audio.json')
+        C = json.load(open(cf, encoding='utf-8')); A = json.load(open(af, encoding='utf-8')) if os.path.exists(af) else {}
+        lec = {l['id']: l for l in C['lessons']}
     hechos, avisos = 0, []
     for it in G['items']:
         if quiero is not None and it['id'] not in quiero: continue
         src = os.path.join(rev, it['id'] + '.mp3')
         if not os.path.exists(src): avisos.append(it['id'] + ': no está en revision/'); continue
-        dst = os.path.join(o.private, 'audio', it['archivo']); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        dst = os.path.join(RAIZ, it['archivo']) if publico else os.path.join(o.private, 'audio', it['archivo']); os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.exists(dst):
             if not o.reemplazar: avisos.append(it['id'] + ': ya existe ' + it['archivo'] + ' (usa --reemplazar para cambiarlo)'); continue
             bk = os.path.join(sal, 'reemplazados', sello); os.makedirs(bk, exist_ok=True); shutil.move(dst, os.path.join(bk, os.path.basename(dst)))
         shutil.copy2(src, dst)
-        A[it['clave']] = it['archivo']
-        sc = lec[it['leccion']]['screens'][it['pantalla'] - 1]; sc['audio'] = it['clave']
+        if publico: MAN[it['id']] = os.path.basename(it['archivo'])
+        else:
+            A[it['clave']] = it['archivo']
+            sc = lec[it['leccion']]['screens'][it['pantalla'] - 1]; sc['audio'] = it['clave']
         hechos += 1
-    if hechos:
+    if hechos and publico:
+        json.dump(MAN, open(mf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    elif hechos:
         for f, d in ((cf, C), (af, A)):
             if os.path.exists(f): shutil.copy2(f, f[:-5] + '.antes-' + sello + '.json')
             json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

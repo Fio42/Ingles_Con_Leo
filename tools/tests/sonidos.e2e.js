@@ -12,7 +12,10 @@ async function test(n, f){ try{ await f(); passed++; console.log('  ok  ' + n); 
 const BACKEND = p => `var LeoBackend = { isConfigured: function(){ return true; }, getClient: function(){ return null; },
   getSession: function(){ return Promise.resolve(${p ? '{ user: { id: "u1" } }' : 'null'}); },
   getMemberProfile: function(){ return Promise.resolve(${p ? JSON.stringify(p) : 'null'}); },
-  bumpFreeDailyCount: function(n){ return Promise.resolve(n); } };`;
+  bumpFreeDailyCount: function(n){ return Promise.resolve(n); },
+  applyMistakeResults: function(items){ (window.__mist = window.__mist || []).push(items); return Promise.resolve({ ok: true }); },
+  pushSession: function(s){ (window.__push = window.__push || []).push(s); return Promise.resolve('ok'); },
+  pushFreeSession: function(s){ (window.__free = window.__free || []).push(s); return Promise.resolve('ok'); } };`;
 const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
   if(!p.startsWith(root) || /\/private\//.test(p) || !fs.existsSync(p) || fs.statSync(p).isDirectory()){ r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
@@ -31,7 +34,7 @@ srv.listen(0, '127.0.0.1', async () => {
     if(opts.state) await c.addInitScript(s => { Object.keys(s).forEach(k => localStorage.setItem(k, s[k])); }, opts.state);
     const p = await c.newPage(); const mp3 = [];
     p.on('pageerror', e => errors.push(who + ' ' + e.message)); p.on('response', r => { if(/\.mp3/.test(r.url())) mp3.push(r.status()); });
-    await p.goto(base + '/sonidos.html' + (hash || '')); await p.waitForTimeout(1200);
+    await p.goto(base + '/sonidos.html' + (opts.cerrado ? '' : '?piloto=1') + (hash || '')); await p.waitForTimeout(1200);
     return { p, c, mp3 };
   }
   const txt = p => p.innerText('#sndRoot');
@@ -40,7 +43,11 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.click('.js-listen'); await p.waitForTimeout(150);
     const ok = await p.evaluate(() => [...document.querySelectorAll('.snd-opts .option')].map(b => b.disabled));
     assert(ok.every(d => d === false), 'las opciones se activan después de escuchar');
-    await p.click('.snd-opts .option >> nth=' + (right ? 0 : 1));
+    /* la respuesta correcta sale del estado guardado de la sesión (no del DOM, que no la muestra) */
+    const want = await p.evaluate(ok => { const k = Object.keys(localStorage).find(x => /leo_inflight_sonidos_/.test(x)); const st = JSON.parse(localStorage.getItem(k)); const it = st.items[st.idx];
+      const good = it.k === 'igual' ? (it.same ? 'Igual' : 'Diferente') : it.w; const btns = [...document.querySelectorAll('.snd-opts .option')];
+      return btns.findIndex(b => (b.innerText.trim() === good) === ok); }, right);
+    await p.click('.snd-opts .option >> nth=' + want);
     await p.waitForSelector('.snd-fb .snd-verdict');
     await p.click('.next-row .btn');
   }
@@ -51,6 +58,13 @@ srv.listen(0, '127.0.0.1', async () => {
     assert(!/sonidos\.html/.test(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')));
     const links = fs.readdirSync(root).filter(f => /\.html$/.test(f) && f !== 'sonidos.html').filter(f => /href="sonidos\.html/.test(fs.readFileSync(path.join(root, f), 'utf8')));
     assert.deepStrictEqual(links, []);
+  });
+  await test('apagado de verdad: sin el permiso de piloto no hay ejercicios, ni conteo, ni progreso (no depende solo de noindex)', async () => {
+    const { p, c } = await open('m', '#ship-sheep', { cerrado: true });
+    assert(/todavía no está disponible/.test(await txt(p)));
+    assert.strictEqual(await p.$('.snd-start, .snd-pair'), null);
+    assert(/var PUBLICO = false;/.test(fs.readFileSync(path.join(root, 'sonidos.js'), 'utf8')));
+    await c.close();
   });
   await test('los 10 pares aprobados, con transcripción de EE. UU. y explicación de calidad de la vocal (no solo duración)', async () => {
     const { p, c } = await open('v', '');
@@ -108,10 +122,38 @@ srv.listen(0, '127.0.0.1', async () => {
     assert(/Ejercicio 1 de 10/.test(await txt(p)));
     await answerOne(p, true); await answerOne(p, false);
     assert.strictEqual(await p.evaluate(() => getLocalDailyCount()), 0, 'el miembro no gasta límite');
+    assert.strictEqual(await p.evaluate(() => (loadProgress().sessions || []).length), 0, 'a medias todavía no se guarda ninguna sesión');
     await p.reload(); await p.waitForTimeout(1200);
     assert(/Seguir donde lo dejé/.test(await txt(p)));
     await p.click('.snd-start'); await p.waitForSelector('.snd-card');
     assert(/Ejercicio 3 de 10/.test(await txt(p)), 'retoma en el ejercicio 3');
+    await c.close();
+  });
+  await test('miembro: al terminar, UNA sesión de Listening con el contraste, sus errores van a «Repasar mis errores» y la recomendación sale de sus resultados reales', async () => {
+    const { p, c } = await open('m', '#cat-cut');
+    await p.click('.snd-start'); await p.waitForSelector('.snd-card');
+    for(let i = 0; i < 10; i++) await answerOne(p, i % 2 === 0);
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const ss = loadProgress().sessions; return { n: ss.length, s: ss[0], push: (window.__push || []).length, mist: [].concat.apply([], window.__mist || []) }; });
+    assert.strictEqual(r.n, 1, 'una sola sesión'); assert.strictEqual(r.push, 1, 'una sola subida');
+    assert.strictEqual(r.s.skill, 'listening'); assert.deepStrictEqual(r.s.topics, ['Sonidos: cat / cut']);
+    assert.strictEqual(r.s.results.length, 10); assert(r.s.results.every(x => /^snd-cat-cut-(cat|cut)$/.test(x.itemId)));
+    assert(r.mist.length === 10 && r.mist.every(m => m.kind === 'listening' && m.topic === 'Sonidos: cat / cut'), JSON.stringify(r.mist.slice(0, 2)));
+    const it = await p.evaluate(() => getMistakesItemIndex().get('snd-cat-cut-cut'));
+    assert(it && it.kind === 'listening' && it.item.question === '¿Qué palabra escuchaste?' && it.item.options.join() === 'cat,cut' && /audio\/sonidos\/cut-f\.mp3/.test(it.item.audioFile), JSON.stringify(it));
+    assert(/Repasar mis errores/.test(await txt(p)));
+    await p.goto(base + '/sonidos.html?piloto=1#'); await p.reload(); await p.waitForTimeout(1200);
+    assert(/Te conviene practicar cat \/ cut/.test(await txt(p)) && /5 de 10 bien/.test(await txt(p)), (await txt(p)).slice(0, 300));
+    assert.strictEqual(await p.evaluate(() => (loadProgress().sessions || []).length), 1, 'volver a la página no duplica la sesión');
+    await c.close();
+  });
+  await test('cuenta gratis: cada respuesta va a SU sesión de Listening (sin duplicar) y el límite es el compartido', async () => {
+    const { p, c } = await open('g', '#yet-jet');
+    await p.click('.snd-start'); await p.waitForSelector('.snd-card');
+    for(let i = 0; i < 2; i++) await answerOne(p, true);
+    const d = await p.evaluate(() => readFreePending().map(x => ({ skill: x.skill, n: x.results.length, ids: x.results.map(r => r.itemId) })));
+    assert.strictEqual(d.length, 1); assert.strictEqual(d[0].skill, 'listening'); assert.strictEqual(d[0].n, 2); assert(d[0].ids.every(x => /^snd-yet-jet-/.test(x)));
+    assert.strictEqual(await p.evaluate(() => getFreeAcctExerciseCount()), 2, 'mismo contador de cuenta gratis');
     await c.close();
   });
   await test('escuchar y repetir: el micrófono es opcional, no califica y avisa cuando no se puede grabar', async () => {
@@ -125,7 +167,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const c2 = await browser.newContext(); await c2.addInitScript(() => { try{ delete window.MediaRecorder; }catch(e){} window.MediaRecorder = undefined; });
     await c2.route('**/supabase.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
     await c2.route('**/backend.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: BACKEND(null) }));
-    const p2 = await c2.newPage(); await p2.goto(base + '/sonidos.html#very-berry'); await p2.waitForTimeout(1200);
+    const p2 = await c2.newPage(); await p2.goto(base + '/sonidos.html?piloto=1#very-berry'); await p2.waitForTimeout(1200);
     assert(/Este navegador no permite grabar aquí/.test(await txt(p2)) && !(await p2.$('.js-rec')));
     await c2.close();
   });

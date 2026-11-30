@@ -5944,6 +5944,22 @@ function renderMicroCheckReady(container, microId){
 // así que un solo índice sirve para buscar sin importar el nivel
 // o la habilidad con la que se guardó la sesión original.
 let _mistakesItemIndexCache = null;
+/* Fase 8 · Sonidos del inglés dentro de Listening (sin una sexta habilidad ni un sistema aparte).
+   Cada palabra de un par mínimo es UN ejercicio de escucha estable ('snd-<par>-<palabra>'): «¿Qué palabra escuchaste?» con las dos
+   palabras del par como opciones. Así sus errores entran al mismo «Repasar mis errores» y el repaso los muestra con el motor de
+   Listening de siempre (audio primero, opciones mezcladas, transcripción solo después de responder). Necesita sonidos-data.js. */
+function sonidosListeningItem(p, x){
+  const isA = x === p.a;
+  return { id: 'snd-' + p.id + '-' + x.w, audioFile: SONIDOS.audio + x.w + '-f.mp3', transcript: x.w + ' ' + x.ipa, translation: '',
+    question: '¿Qué palabra escuchaste?', options: [p.a.w, p.b.w], correct: isA ? 0 : 1, explain: (isA ? p.a_how : p.b_how) + ' ' + p.tip, sonidos: p.id };
+}
+function sonidosTopic(p){ return 'Sonidos: ' + p.a.w + ' / ' + p.b.w; }
+function sonidosIntoIndex(index){
+  try{
+    if(typeof SONIDOS === 'undefined' || !SONIDOS.pairs) return;
+    SONIDOS.pairs.forEach(p => [p.a, p.b].forEach(x => { const it = sonidosListeningItem(p, x); index.set(it.id, { kind:'listening', item: it, topic: sonidosTopic(p) }); }));
+  }catch(e){}
+}
 function getMistakesItemIndex(){
   if(_mistakesItemIndexCache) return _mistakesItemIndexCache;
   const index = new Map();
@@ -5960,6 +5976,7 @@ function getMistakesItemIndex(){
     LISTENING_BANK[level].forEach(variant=> variant.forEach(item=> index.set(item.id, { kind:'listening', item, topic:null })));
     WRITING_BANK[level].forEach(variant=> variant.forEach(item=> index.set(item.id, { kind:'writing', item, topic:null })));
   });
+  sonidosIntoIndex(index);
   _mistakesItemIndexCache = index;
   return index;
 }
