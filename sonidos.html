@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="tema.js?v=20261129r"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PILOTO (Fase 8): sin indexar, fuera del sitemap y sin enlaces desde el sitio hasta que Leo lo apruebe. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<meta name="theme-color" content="#030b1a">
+<title>Sonidos del inglés: pares mínimos (piloto) - Inglés con Leo</title>
+<link rel="preload" href="v2/fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261206t6">
+<link rel="stylesheet" href="v2/v2-botones.css?v=20261207d4">
+<script src="error-monitor.js?v=20261007e"></script>
+<style>
+.snd-wrap{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+.snd-lead,.snd-voices,.snd-small{color:var(--ink-faint);font-size:15px}
+.snd-small{font-size:13px}
+.snd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.snd-pair{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;border:1.5px solid var(--line,#e5e1d8);background:var(--card,#fff);text-decoration:none;color:inherit;min-height:64px}
+.snd-pair b{font-size:18px}.snd-pair small{color:var(--ink-faint)}
+.snd-back{display:inline-block;margin-bottom:10px;font-weight:600}
+.snd-h2{font-size:26px;margin:4px 0 12px}.snd-h2 small{font-size:15px;color:var(--ink-faint);font-weight:600}
+.snd-words{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.snd-words{grid-template-columns:1fr}}
+.snd-word{padding:14px;border-radius:16px;border:1.5px solid var(--line,#e5e1d8);background:var(--card,#fff)}
+.snd-word__w{font-size:30px;font-weight:800}.snd-word__ipa{font-size:18px;color:var(--ink-faint);margin-bottom:8px}
+.snd-word__btns,.snd-rep__row{display:flex;flex-wrap:wrap;gap:8px}
+.snd-play,.snd-rec{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line,#d9d4c8);background:var(--card,#fff);color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.snd-play.is-playing{border-color:#2D4BF0;color:#2D4BF0}.snd-play.is-missing{opacity:.55}
+.snd-rec.is-rec{border-color:#E5484D;color:#E5484D}
+.snd-play[hidden],.snd-rec[hidden]{display:none}
+.snd-big{min-height:56px;font-size:18px;margin:6px 0 14px}
+.snd-tip{margin:14px 0;padding:12px 14px;border-radius:14px;background:rgba(45,75,240,.07)}
+.snd-start{margin-top:8px}
+.snd-rep{margin-top:24px;padding-top:12px;border-top:1px solid var(--line,#e5e1d8)}
+.snd-rep__w{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;border:1.5px dashed var(--line,#d9d4c8)}
+.snd-count{font-size:13px;font-weight:700;color:var(--ink-faint);margin-bottom:6px}
+.snd-opts .option{min-height:52px;font-size:20px}
+.snd-verdict{font-weight:800;font-size:18px}.snd-verdict.is-ok{color:#13804A}.snd-verdict.is-no{color:#C2410C}
+.snd-fb .snd-play{margin:4px 6px 4px 0}
+.snd-note{color:#C2410C;font-size:14px}
+html[data-theme="dark"] .snd-pair,html[data-theme="dark"] .snd-word,html[data-theme="dark"] .snd-play,html[data-theme="dark"] .snd-rec{background:#101a33;border-color:#243258}
+html[data-theme="dark"] .snd-tip{background:rgba(120,140,255,.12)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="logo.png" class="logo-mark" alt="Inglés con Leo" width="36" height="36"> Inglés con <span class="leo">Leo</span></a>
+  </div>
+</header>
+<main class="snd-wrap">
+  <span class="badge badge-free">Piloto</span>
+  <h1 style="margin:10px 0 6px;">Sonidos del inglés</h1>
+  <p class="snd-lead">Entrena el oído con pares de palabras que se parecen. Aquí se califica solo lo que escuchas.</p>
+  <div id="sndRoot" style="min-height:360px" aria-live="polite"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="data.js?v=20261129m"></script>
+<script src="temas.js?v=20261121d"></script>
+<script src="app.js?v=20261210a"></script>
+<script src="backend.js?v=20261206h2"></script>
+<script src="sonidos-data.js?v=20261210a"></script>
+<script src="sonidos.js?v=20261210a"></script>
+<script>
+/* Quién es: miembro (sin límite), cuenta gratis (6 al día) o visitante (3 al día). La misma decisión que practica.html. */
+(async function(){
+  var profile = null;
+  if(typeof LeoBackend !== 'undefined' && LeoBackend.isConfigured()){
+    try{ profile = await LeoBackend.getMemberProfile(); }catch(e){}
+  }
+  window.__sndMember = !!(profile && profile.is_member);
+  if(!window.__sndMember && typeof initLeoAccessTier === 'function') initLeoAccessTier(profile ? 'free' : 'guest', profile || null);
+  if(window.SonidosStart) window.SonidosStart();
+})();
+</script>
+</body>
+</html>
