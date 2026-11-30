@@ -56,7 +56,9 @@ var ACADEMIA = {
       { id: 'do-does', title: 'DO / DOES', blurb: 'Preguntas y negaciones en presente.' },
       { id: 'in-on-at', title: 'IN / ON / AT', blurb: 'Lugar y tiempo.' },
       { id: 'wh', title: 'WH-QUESTIONS', blurb: 'Preguntar con what, where, when, who, why y how.' },
-      { id: 'presente-continuo', title: 'PRESENTE CONTINUO', blurb: 'Lo que pasa ahora.' }
+      { id: 'presente-continuo', title: 'PRESENTE CONTINUO', blurb: 'Lo que pasa ahora.' },
+      /* Curso 12 (Fase 8): construido y OCULTO (soon: true) y sin anunciarse en «Lo que viene» (oculto: true). Se lanza solo con la autorización de Leo. */
+      { id: 'pasado-simple', title: 'PASADO SIMPLE', soon: true, oculto: true, blurb: 'Contar lo que pasó.' }
     ]
   },
 
@@ -3194,6 +3196,243 @@ var ACADEMIA = {
           {
             "id": "x-v6",
             "topic": "vs"
+          }
+        ]
+      }
+    },
+    /* Curso 12 (Fase 8): BORRADOR construido, oculto y apagado. Contenido y evaluación solo en el servidor (privado). */
+    'pasado-simple': {
+      "id": "pasado-simple",
+      "title": "Pasado simple: cuenta lo que pasó",
+      "name": "Pasado simple",
+      "short": "Lo que pasó",
+      "tagline": "Cuenta lo que hiciste ayer, el fin de semana o hace años.",
+      "goal": "Al terminar podrás usar was y were, escribir y pronunciar los verbos con -ed, usar los irregulares más frecuentes, negar y preguntar con did y contar una historia corta en orden.",
+      "protected": true,
+      "topics": {
+        "ww": "Was y were",
+        "ed": "Verbos regulares con -ed",
+        "irr": "Verbos irregulares frecuentes",
+        "did": "Didn't y preguntas con did",
+        "vida": "Cuenta lo que hiciste"
+      },
+      "lessons": [
+        {
+          "id": "ps-ww",
+          "n": 1,
+          "minutes": 7,
+          "topic": "ww",
+          "title": "Was y were",
+          "summary": "El pasado de am, is y are: decir dónde estabas y cómo estabas.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "ps-ed",
+          "n": 2,
+          "minutes": 7,
+          "topic": "ed",
+          "title": "Verbos regulares con -ed",
+          "summary": "Agregar -ed, escribirlo bien y pronunciarlo.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "ps-irr",
+          "n": 3,
+          "minutes": 8,
+          "topic": "irr",
+          "title": "Verbos irregulares frecuentes",
+          "summary": "Los 10 verbos que más vas a usar al contar algo.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "ps-did",
+          "n": 4,
+          "minutes": 8,
+          "topic": "did",
+          "title": "Didn't y preguntas con did",
+          "summary": "Negar y preguntar en pasado: el verbo vuelve a su forma base.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "ps-vida",
+          "n": 5,
+          "minutes": 8,
+          "topic": "vida",
+          "title": "Cuenta lo que hiciste",
+          "summary": "Contar tu día, ordenar la historia y preguntar por el fin de semana.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "pasado-simple-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-w1",
+            "topic": "ww"
+          },
+          {
+            "id": "x-w2",
+            "topic": "ww"
+          },
+          {
+            "id": "x-w3",
+            "topic": "ww"
+          },
+          {
+            "id": "x-w4",
+            "topic": "ww"
+          },
+          {
+            "id": "x-w5",
+            "topic": "ww"
+          },
+          {
+            "id": "x-w6",
+            "topic": "ww"
+          },
+          {
+            "id": "x-e1",
+            "topic": "ed"
+          },
+          {
+            "id": "x-e2",
+            "topic": "ed"
+          },
+          {
+            "id": "x-e3",
+            "topic": "ed"
+          },
+          {
+            "id": "x-e4",
+            "topic": "ed"
+          },
+          {
+            "id": "x-e5",
+            "topic": "ed"
+          },
+          {
+            "id": "x-e6",
+            "topic": "ed"
+          },
+          {
+            "id": "x-i1",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i2",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i3",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i4",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i5",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i6",
+            "topic": "irr"
+          },
+          {
+            "id": "x-d1",
+            "topic": "did"
+          },
+          {
+            "id": "x-d2",
+            "topic": "did"
+          },
+          {
+            "id": "x-d3",
+            "topic": "did"
+          },
+          {
+            "id": "x-d4",
+            "topic": "did"
+          },
+          {
+            "id": "x-d5",
+            "topic": "did"
+          },
+          {
+            "id": "x-d6",
+            "topic": "did"
+          },
+          {
+            "id": "x-v1",
+            "topic": "vida"
+          },
+          {
+            "id": "x-v2",
+            "topic": "vida"
+          },
+          {
+            "id": "x-v3",
+            "topic": "vida"
+          },
+          {
+            "id": "x-v4",
+            "topic": "vida"
+          },
+          {
+            "id": "x-v5",
+            "topic": "vida"
+          },
+          {
+            "id": "x-v6",
+            "topic": "vida"
           }
         ]
       }

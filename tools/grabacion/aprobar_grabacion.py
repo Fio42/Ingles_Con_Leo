@@ -1,0 +1,48 @@
+"""Incorpora al curso las explicaciones del Profe Leo que ya revisaste (paso 2 de la grabación continua).
+
+Para cada bloque del guion con su archivo en <salida>/revision/<id>.mp3:
+  - lo copia a private/audio/<archivo del guion> (p. ej. private/audio/pasado-simple/leo/exp-01.mp3), el almacenamiento privado del curso;
+  - agrega su clave (leo:<curso>:exp-01) a private/contenido/<curso>.audio.json;
+  - pone screen.audio = clave en la pantalla correspondiente de private/contenido/<curso>.json (así sale «Escuchar al Profe Leo»).
+Nunca sobrescribe: si el destino ya existe, lo deja y avisa. Con --reemplazar, el archivo anterior se MUEVE antes a
+<salida>/reemplazados/<fecha>/ (no se borra). Los cambios de los .json se guardan con una copia previa (.antes-<fecha>.json).
+Solo incorpora los bloques que pases con --solo (por ejemplo --solo exp-01,exp-02) o todos con --todos.
+
+Uso:  python tools/grabacion/aprobar_grabacion.py --guion private/grabaciones/pasado-simple/guion-pasado-simple.json --todos"""
+import argparse, datetime, json, os, shutil, sys
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument('--guion', required=True); ap.add_argument('--salida'); ap.add_argument('--private', default=os.path.join(RAIZ, 'private'))
+    ap.add_argument('--solo'); ap.add_argument('--todos', action='store_true'); ap.add_argument('--reemplazar', action='store_true')
+    o = ap.parse_args(argv)
+    if not o.solo and not o.todos: raise SystemExit('Indica --solo exp-01,exp-02 o --todos.')
+    G = json.load(open(o.guion, encoding='utf-8')); curso = G['curso']
+    sal = o.salida or os.path.dirname(os.path.abspath(o.guion)); rev = os.path.join(sal, 'revision')
+    quiero = None if o.todos else set(o.solo.split(','))
+    sello = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+    cf = os.path.join(o.private, 'contenido', curso + '.json'); af = os.path.join(o.private, 'contenido', curso + '.audio.json')
+    C = json.load(open(cf, encoding='utf-8')); A = json.load(open(af, encoding='utf-8')) if os.path.exists(af) else {}
+    lec = {l['id']: l for l in C['lessons']}
+    hechos, avisos = 0, []
+    for it in G['items']:
+        if quiero is not None and it['id'] not in quiero: continue
+        src = os.path.join(rev, it['id'] + '.mp3')
+        if not os.path.exists(src): avisos.append(it['id'] + ': no está en revision/'); continue
+        dst = os.path.join(o.private, 'audio', it['archivo']); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.exists(dst):
+            if not o.reemplazar: avisos.append(it['id'] + ': ya existe ' + it['archivo'] + ' (usa --reemplazar para cambiarlo)'); continue
+            bk = os.path.join(sal, 'reemplazados', sello); os.makedirs(bk, exist_ok=True); shutil.move(dst, os.path.join(bk, os.path.basename(dst)))
+        shutil.copy2(src, dst)
+        A[it['clave']] = it['archivo']
+        sc = lec[it['leccion']]['screens'][it['pantalla'] - 1]; sc['audio'] = it['clave']
+        hechos += 1
+    if hechos:
+        for f, d in ((cf, C), (af, A)):
+            if os.path.exists(f): shutil.copy2(f, f[:-5] + '.antes-' + sello + '.json')
+            json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('Incorporados: %d' % hechos)
+    for a in avisos: print('  ' + a)
+    return 0
+
+if __name__ == '__main__': sys.exit(main())

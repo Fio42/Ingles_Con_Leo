@@ -56,6 +56,11 @@ var ACADEMIA_CURSOS = {
    "title": "Presente continuo: lo que pasa ahora",
    "open": true,
    "lessons": 5
+  },
+  "pasado-simple": {
+   "title": "Pasado simple: cuenta lo que pasó",
+   "open": false,
+   "lessons": 5
   }
  }
 };

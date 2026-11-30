@@ -576,7 +576,9 @@
       el('span', { class: 'ac-leo-ico', 'aria-hidden': 'true', text: '▶' }),
       el('span', { class: 'ac-audio-label', text: 'Escuchar a Leo' })
     ]);
-    b.addEventListener('click', function(){ playList(b, [src]); });
+    /* Fase 8: en un curso protegido la grabación del Profe Leo es privada como el resto del audio: sc.audio = 'leo:<curso>:<n>'
+       y el contenido del servidor trae su archivo (content.audio), que se firma igual que las frases. */
+    b.addEventListener('click', function(){ playList(b, [PROT ? function(){ return audioFor(src); } : src]); });
     return b;
   }
   /* Fase 5 (TO BE visual): la grabación real del Profe Leo se presenta como SU tarjeta (foto, nombre y botón grande),
@@ -1141,7 +1143,7 @@
     root.appendChild(goalBox);
 
     /* Lo que viene: sin dar la impresion de una ruta ya avanzada */
-    var soon = ACADEMIA.route.courses.filter(function(c){ return c.soon; });
+    var soon = ACADEMIA.route.courses.filter(function(c){ return c.soon && !c.oculto; });   /* Fase 8: un curso «oculto» no se anuncia */
     if(soon.length){
       var next = el('section', { class: 'ac-soon', 'aria-label': 'Próximos cursos' }, [
         el('h2', { class: 'ac-h2 ac-h2-in', text: 'Lo que viene' }),
@@ -1251,7 +1253,7 @@
         el('p', { class: 'ac-kicker', text: 'Lección ' + l.n + ' · ' + (run.idx + 1) + ' de ' + S }),
         (run.idx === 0 && l.canSay && l.canSay.length) ? el('div', { class: 'ac-goal-say' }, [el('p', { class: 'ac-goal-say-h', text: 'Al terminar vas a poder decir' }),
           el('ul', { class: 'ac-cansay-list' }, l.canSay.map(function(x){ return el('li', null, [itemPlay(x, 'ac-item-play ac-item-play-sm'), el('span', { lang: 'en' }, [tobeText(x)])]); }))]) : null,
-        sc.audio ? profeCard(sc.audio) : null,
+        (sc.audio && (!PROT || audioFor(sc.audio))) ? profeCard(sc.audio) : null,
         el('h1', { class: 'ac-h1 ac-h1-sm', id: 'acH', 'data-focus': '', text: sc.title }),
         el('div', { class: 'ac-audio-row' }, [sc.listen ? listenButton(sc.listen.map(function(x){ return typeof x === 'string' ? x : x.t; }), sc.listen.length > 1 ? 'Escuchar los ejemplos' : 'Escuchar') : null]),
         renderScreen(sc)
@@ -1823,7 +1825,8 @@
     return { n: COURSE.lessons.length, min: min, voces: voces, ej: ej };
   }
   function courseStage(){
-    var ids = Object.keys(SHELL.apps), i = ids.indexOf(courseId);           // orden de la ruta (TO BE primero), el mismo de Mi ruta
+    /* Fase 8: «Curso N de M» cuenta solo los cursos que el alumno puede ver (un curso oculto, como Pasado simple antes de su lanzamiento, no suma) */
+    var ids = Object.keys(SHELL.apps).filter(function(k){ var a = SHELL.apps[k]; return k === courseId || a.primary || a.visible(); }), i = ids.indexOf(courseId);   // orden de la ruta (TO BE primero), el mismo de Mi ruta
     var ST = (window.K && K.STAGES) ? K.STAGES : null, sg = null;
     if(ST && i >= 0) ST.forEach(function(x){ if(i >= x.from && i < x.to) sg = x; });
     return { i: i, n: ids.length, sg: sg };
@@ -2007,7 +2010,7 @@
       if(!(window.K && K.STAGES)){ var tries = 0; (function wait(){ if(window.K && K.STAGES){ if(rs.isConnected) rs.replaceWith(routeSection(lista)); return; } if(++tries < 30) setTimeout(wait, 100); })(); }
     }
 
-    var soon = ACADEMIA.route.courses.filter(function(c){ return c.soon; });
+    var soon = ACADEMIA.route.courses.filter(function(c){ return c.soon && !c.oculto; });   /* Fase 8: un curso «oculto» no se anuncia */
     if(PRIMARY && soon.length){
       var sl = el('ul', { class: 'ac-soon' });
       soon.forEach(function(c){ sl.appendChild(el('li', null, [el('strong', { text: c.title }), ' · Próximamente. ', c.blurb])); });
@@ -2193,7 +2196,7 @@
 
   var api = {
     id: courseId, primary: PRIMARY, dispatch: dispatch, stopAudio: stopAudio, visible: visible,
-    mode: function(){ return mode; }, openFree: function(){ return OPEN_FREE; }, boot: function(){ if(NUBE) bootCloud(); },
+    mode: function(){ return mode; }, openFree: function(){ return OPEN_FREE; }, boot: function(){ if(NUBE && launched()) bootCloud(); },   /* Fase 8: un curso oculto no consulta al servidor */
     /* Sube lo pendiente de este curso (progreso, errores y sesiones). Si el arranque quedo detenido por la sesion, rearranca. */
     sync: function(){
       if(!NUBE) return Promise.resolve({ ok: true });
@@ -2217,7 +2220,7 @@
   }
 
   /* ---------------- Router de la pagina ---------------- */
-  ['to-be', 'pronombres', 'articulos', 'posesivos', 'there-is-are', 'can', 'presente-simple', 'do-does', 'in-on-at', 'wh', 'presente-continuo'].forEach(function(id){ if(ACADEMIA.courses[id]) SHELL.apps[id] = makeApp(id); });
+  ['to-be', 'pronombres', 'articulos', 'posesivos', 'there-is-are', 'can', 'presente-simple', 'do-does', 'in-on-at', 'wh', 'presente-continuo', 'pasado-simple'].forEach(function(id){ if(ACADEMIA.courses[id]) SHELL.apps[id] = makeApp(id); });
   SHELL.primary = SHELL.apps['to-be'];
   SHELL.route = function(){
     var parts = hashParts().path.split('/').filter(Boolean);

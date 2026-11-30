@@ -155,7 +155,7 @@
   var STAGES = [
     { n: 'Etapa 1', t: 'Primeros pasos', c: 'var(--k-ok)', from: 0, to: 4, shape: 'circle', goal: 'Presentarte y hablar de ti' },
     { n: 'Etapa 2', t: 'Tu día a día', c: 'var(--k-info)', from: 4, to: 8, shape: 'hex', goal: 'Contar tu rutina y hacer preguntas' },
-    { n: 'Etapa 3', t: 'Conversaciones reales', c: 'var(--k-award)', from: 8, to: 11, shape: 'shield', goal: 'Sostener una conversación sencilla' }
+    { n: 'Etapa 3', t: 'Conversaciones reales', c: 'var(--k-award)', from: 8, to: 12, shape: 'shield', goal: 'Sostener una conversación sencilla' }   /* Fase 8: 4 cursos con Pasado simple (mientras esté oculto, la etapa muestra los 3 visibles) */
   ];
   function emblem(id, o){ try{ return (A.COURSE_ART && A.COURSE_ART[id]) ? A.emblem(id, o || {}) : A.STK.book; }catch(e){ return ''; } }
 

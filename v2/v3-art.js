@@ -111,6 +111,7 @@ const COURSE_ART = {
   'in-on-at':          {glyph:'in',   c:'#7656F5'},
   'wh':                {glyph:'wh?',  c:'#EE4B3A'},
   'presente-continuo': {glyph:'-ing', c:'#0EA396'},
+  'pasado-simple':     {glyph:'-ed',  c:'#FF7A1A'},
 };
 const SHAPES = {
   circle:'M40 6a34 34 0 1 1 0 68 34 34 0 0 1 0-68Z',
