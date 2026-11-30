@@ -189,7 +189,7 @@
     var also = [];
     if(vis('previewAcademia')) also.push(task('academia.html', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
     if(vis('previewModoAprender')) also.push(task('aprender.html', I4.bulb || A.STK.bulb, 'mend', 'Tu primera microlección', '3 minutos, solo mirando y escuchando', false));
-    also.push(task('juego.html', I4.rush || A.STK.rush, 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
+    also.push(task('juego.html', (A.iconoListo && A.iconoListo('rush')) ? A.iconoLeo('rush', 'lg') : (I4.rush || A.STK.rush), (A.iconoListo && A.iconoListo('rush')) ? 'hero' : 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
     var act = d.getElementById('previewActivateBtn');
     var html = '<div class="v2-screen v2-home v2-stack v2-preview-home">' +
       '<header><h1 class="v2-h1">Hola' + (name ? ', ' + esc(name) : '') + '</h1><p class="v2-sub">' + (lapsed ? 'Tu membresía no está activa. Tu progreso y tus insignias siguen aquí.' : 'Tu cuenta gratis está lista.') + '</p></header>' +

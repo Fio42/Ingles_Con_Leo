@@ -375,3 +375,18 @@ html.v2[data-theme="dark"] .k-scope .k-badge.is-ready{background:radial-gradient
   .k-scope a:hover > .v2-task__ic--hero svg,.k-scope button:hover > .v2-task__ic--hero svg{transform:translateY(-2px) rotate(-3deg);transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
 }
 .k-scope .k-v2-perfil__sub,.k-scope .v2-perfil__sub{margin:14px 4px 6px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k-text-3)}
+/* Fase 7 · Iconos protagonistas definitivos (imágenes WebP de v6-iconos.js · iconoLeo). Hueco reservado: sin saltos. */
+.k-hico{display:inline-block;flex:0 0 auto;width:var(--k-hico,48px);height:var(--k-hico,48px);line-height:0;position:relative}
+.k-hico__img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.k-hico__img--oscuro{display:none}
+html[data-theme="dark"] .k-hico__img--claro{display:none}
+html[data-theme="dark"] .k-hico__img--oscuro{display:block}
+/* en oscuro, una sombra de contacto apenas visible separa el volumen del fondo (sin halo) */
+html[data-theme="dark"] .k-hico__img:not(.k-hico__img--oscuro){filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.k-scope .v2-task__ic--hero .k-hico{width:50px;height:50px;margin:-3px}
+.k-scope .k-v5-tile .v2-task__ic--hero .k-hico{width:56px;height:56px;margin:-6px}
+.k-scope .k-v5-mision__art--hero .k-hico{width:100%!important;height:100%!important}
+.k-hico--fb svg{width:100%;height:100%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .k-scope a:hover > .v2-task__ic--hero .k-hico,.k-scope button:hover > .v2-task__ic--hero .k-hico{transform:translateY(-2px) rotate(-3deg);transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
+}

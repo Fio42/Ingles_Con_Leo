@@ -99,4 +99,71 @@
       '<path d="M44 16v10l3-2.2 3 2.2V15.2" fill="' + C.coral[1] + '"/>'); })('h6le', C.mint)
   };
   A.HERO = HERO;
+
+  /* =========================================================
+     Fase 7 · Sistema central de iconos protagonistas (18)
+     Un solo registro para todo el sitio: nombre, archivo definitivo y respaldo.
+     - Mientras un icono no tenga su imagen definitiva (listo:false), se sigue viendo el de siempre
+       (el SVG de arriba o el icono funcional de v4-icons.js): no cambia nada en pantalla.
+     - Cuando llegue la imagen: copiar los dos WebP a img/iconos/ y poner listo:true en su fila. Nada más.
+     - Archivos: img/iconos/leo-<clave>-128.webp y -256.webp (cuadrados, fondo transparente).
+       Opcional: -oscuro-128/-256.webp si en modo oscuro necesita otra versión (oscuro:true).
+     - El hueco está reservado con el tamaño de la tarjeta (sin saltos de diseño, CLS 0) y la imagen
+       carga en diferido. Si falla, vuelve sola al icono de respaldo.
+     Uso: K.ART.iconoLeo('racha', 'lg')  ·  tamaños: sm 32 · md 48 · lg 56 · xl 96 (px CSS)
+     ========================================================= */
+  var R = A.ICONOS_LEO = [
+    { k: 'practicar',   n: 'Practicar',             listo: false },
+    { k: 'academia',    n: 'Academia',              listo: false },
+    { k: 'repasar',     n: 'Repasar errores',       listo: false },
+    { k: 'reto',        n: 'Reto diario',           listo: false },
+    { k: 'gramatica',   n: 'Gramática',             listo: false },
+    { k: 'vocabulario', n: 'Vocabulario',           listo: false },
+    { k: 'listening',   n: 'Listening',             listo: false },
+    { k: 'speaking',    n: 'Speaking',              listo: false },
+    { k: 'writing',     n: 'Writing',               listo: false },
+    { k: 'lectura',     n: 'Lectura',               listo: false },
+    { k: 'racha',       n: 'Racha',                 listo: false, i4: 'flame' },
+    { k: 'insignias',   n: 'Insignias',             listo: false, i4: 'badge' },
+    { k: 'plan',        n: 'Plan de estudio',       listo: false, i4: 'plan' },
+    { k: 'rush',        n: 'English Rush',          listo: false, i4: 'rush' },
+    { k: 'clases',      n: 'Clases interactivas',   listo: false, i4: 'clases' },
+    { k: 'examenes',    n: 'Exámenes',              listo: false, i4: 'exam' },
+    { k: 'aprender',    n: 'Modo aprender',         listo: false, i4: 'lesson' },
+    { k: 'progreso',    n: 'Progreso',              listo: false, i4: 'progreso' }
+  ];
+  var BY = {}, SVG0 = {}; R.forEach(function(r){ BY[r.k] = r; if(HERO[r.k]) SVG0[r.k] = HERO[r.k]; });
+  var PX = { sm: 32, md: 48, lg: 56, xl: 96 };
+  function respaldo(k){
+    var r = BY[k] || {};
+    if(SVG0[k]) return SVG0[k];
+    var I4 = A.I4 || {};
+    if(r.i4 === 'flame' && A.flame) return A.flame('on');
+    return (r.i4 && I4[r.i4]) || '';
+  }
+  function src(k, dark, w){ return 'img/iconos/leo-' + k + (dark ? '-oscuro' : '') + '-' + w + '.webp'; }
+  function img(k, dark, px, r){
+    return '<img class="k-hico__img' + (r.oscuro ? (dark ? ' k-hico__img--oscuro' : ' k-hico__img--claro') : '') + '" src="' + src(k, dark, 128) + '"' +
+      ' srcset="' + src(k, dark, 128) + ' 128w, ' + src(k, dark, 256) + ' 256w" sizes="' + px + 'px" width="' + px + '" height="' + px + '"' +
+      ' alt="" loading="lazy" decoding="async" data-k="' + k + '">';
+  }
+  A.iconoListo = function(k){ return !!(BY[k] && BY[k].listo); };
+  /* Devuelve el HTML del icono: la imagen definitiva si está lista, o el respaldo. Decorativo (el texto de la tarjeta lo nombra). */
+  A.iconoLeo = function(k, size){
+    var r = BY[k]; if(!r) return '';
+    if(!r.listo) return respaldo(k);
+    var px = PX[size] || PX.md;
+    return '<span class="k-hico" style="--k-hico:' + px + 'px" aria-hidden="true">' + img(k, false, px, r) + (r.oscuro ? img(k, true, px, r) : '') + '</span>';
+  };
+  /* Los sitios que ya usan K.ART.HERO (Inicio y Practicar) reciben la imagen definitiva sin tocar su código. */
+  R.forEach(function(r){ if(r.listo){ HERO[r.k] = A.iconoLeo(r.k, r.k === 'practicar' ? 'xl' : 'lg'); } });
+  /* Si una imagen no carga (sin red, archivo ausente), se reemplaza por su icono de respaldo. */
+  if(!A.__hicoErr){
+    A.__hicoErr = true;
+    document.addEventListener('error', function(e){
+      var t = e.target; if(!t || !t.classList || !t.classList.contains('k-hico__img')) return;
+      var box = t.closest('.k-hico'); if(!box || box.__fb) return; box.__fb = true;
+      var k = t.getAttribute('data-k'); box.classList.add('k-hico--fb'); box.innerHTML = respaldo(k);
+    }, true);
+  }
 })();

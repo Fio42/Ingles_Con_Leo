@@ -20,6 +20,8 @@
   /* Fase 6: iconos protagonistas (v6-iconos.js) en las tarjetas principales; si no cargó, el icono de siempre. */
   var HI = A.HERO || {};
   var hic = function(k, fb){ return HI[k] || fb; }, hc = function(k, c){ return HI[k] ? 'hero' : c; };
+  /* Fase 7: los demás iconos protagonistas (Rush, Clases, Modo aprender, Exámenes) salen del registro central en cuanto su imagen esté lista */
+  var lx = function(k){ return !!(A.iconoListo && A.iconoListo(k)); }, hix = function(k, fb){ return lx(k) ? A.iconoLeo(k, 'lg') : fb; }, hxc = function(k, c){ return lx(k) ? 'hero' : c; };
   var SKH = { grammar: 'gramatica', vocab: 'vocabulario', listen: 'listening', speak: 'speaking', write: 'writing', read: 'lectura' };
   var SK = [
     { k: 'gramatica', n: 'Gramática', ic: 'grammar', c: 'brand' }, { k: 'vocabulario', n: 'Vocabulario', ic: 'vocab', c: 'ok' },
@@ -27,10 +29,10 @@
     { k: 'writing', n: 'Writing', ic: 'write', c: 'award' }, { k: 'lectura', n: 'Lectura', ic: 'read', c: 'brand' }
   ];
   var MORE = [
-    { h: 'juego.html', ic: I4.rush || A.STK.rush, c: 'streak', t: 'English Rush', s: 'Modo juego con dificultad progresiva' },
-    { h: 'clases.html', ic: I4.clases || A.ICO.lesson, c: 'brand', t: 'Clases interactivas', s: 'Situaciones reales: aeropuerto, restaurante, trabajo' },
-    { h: 'aprender.html', ic: I4.bulb || A.STK.bulb, c: 'mend', t: 'Modo aprender', s: 'Microlecciones de 3 minutos para mirar y escuchar' },
-    { h: 'examenes.html', ic: I4.exam || A.STK.grad, c: 'award', t: 'Preparación de exámenes', s: 'TOEFL, IELTS, TOEIC y Cambridge' }
+    { h: 'juego.html', ic: hix('rush', I4.rush || A.STK.rush), c: hxc('rush', 'streak'), t: 'English Rush', s: 'Modo juego con dificultad progresiva' },
+    { h: 'clases.html', ic: hix('clases', I4.clases || A.ICO.lesson), c: hxc('clases', 'brand'), t: 'Clases interactivas', s: 'Situaciones reales: aeropuerto, restaurante, trabajo' },
+    { h: 'aprender.html', ic: hix('aprender', I4.bulb || A.STK.bulb), c: hxc('aprender', 'mend'), t: 'Modo aprender', s: 'Microlecciones de 3 minutos para mirar y escuchar' },
+    { h: 'examenes.html', ic: hix('examenes', I4.exam || A.STK.grad), c: hxc('examenes', 'award'), t: 'Preparación de exámenes', s: 'TOEFL, IELTS, TOEIC y Cambridge' }
   ];
   var withEngine = /[?&]skill=/.test(location.search) || location.hash === '#porHabilidad';
   function acc30(){
