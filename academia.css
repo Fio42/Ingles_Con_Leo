@@ -432,3 +432,92 @@ html.v2 .ac-route-h{font-family:var(--v2-font-display)}
 .ac-riso-line span{display:flex;flex-direction:column;min-width:0}
 .ac-riso-line strong{font-size:15px}
 .ac-riso-line small{font-size:13px;line-height:1.35;opacity:.9}
+
+/* ================= Página principal de la academia (UX 30-nov) =================
+   Una sola columna en el teléfono; dos tarjetas gratis lado a lado desde 640 px. Sin recuadros dentro de recuadros:
+   las secciones se separan con espacio y un título claro. Mismo sistema de tokens que las portadas (claro y oscuro). */
+html.v2 .ac-wrap:has(.ac-hub),html .ac-wrap:has(.ac-hub){max-width:1040px}
+.ac-hub{display:flex;flex-direction:column;gap:44px;padding:8px 0 24px}
+.ac-hub section{padding:0;margin:0}
+.ac-hub .ac-hub-mem{padding:26px 22px}
+.ac-hub-eyebrow{margin:0;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-deep)}
+.ac-hub-h1{font-family:'Baloo 2','Inter',sans-serif;font-weight:800;font-size:clamp(2rem,7.5vw,3rem);line-height:1.05;margin:6px 0 0;outline:none;color:var(--ink)}
+.ac-hub-h2{font-family:'Baloo 2','Inter',sans-serif;font-weight:800;font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.15;margin:4px 0 0;color:var(--ink)}
+.ac-hub-lead{margin:12px 0 0;font-size:clamp(1.05rem,3.6vw,1.2rem);line-height:1.55;color:var(--ink);max-width:62ch}
+.ac-hub-sub{margin:8px 0 0;font-size:1.05rem;line-height:1.5;color:var(--ink-soft);max-width:62ch}
+.ac-hub-sech{margin-bottom:16px}
+.ac-hub-stats{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ac-hub-stats li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.ac-hub-stats strong{font-family:'Baloo 2','Inter',sans-serif;font-size:1.7rem;line-height:1;color:var(--blue-deep)}
+.ac-hub-stats span{font-size:.95rem;line-height:1.3;color:var(--ink-soft)}
+@media (min-width:720px){.ac-hub-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ac-hub-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.ac-hub-tag.is-free{background:#DCFCE7;color:#166534}
+.ac-hub-tag.is-mem{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue-deep)}
+/* Empieza gratis */
+.ac-hub-freegrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:640px){.ac-hub-freegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac-hub-fc{display:flex;flex-direction:column;gap:16px;padding:22px 20px;border-radius:24px;background:#fff;border:2px solid #BBE5CB;box-shadow:var(--shadow);min-width:0}
+.ac-hub-fc-top{display:flex;gap:16px;align-items:flex-start}
+.ac-hub-em{flex:none;display:inline-flex;width:var(--em);height:var(--em)}
+.ac-hub-em svg,.ac-hub-em img{width:100%;height:100%}
+.ac-hub-fc-meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+.ac-hub-fc-h{font-family:'Baloo 2','Inter',sans-serif;font-weight:800;font-size:1.4rem;line-height:1.15;margin:6px 0 0;color:var(--ink)}
+.ac-hub-fc-p{margin:6px 0 0;font-size:1rem;line-height:1.45;color:var(--ink)}
+.ac-hub-fc-facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem;color:var(--ink-soft)}
+.ac-hub-fc-facts strong{color:var(--ink)}
+.ac-hub-fc-btn{margin-top:auto;min-height:52px;font-size:1.05rem}
+.ac-hub-login{margin:14px 0 0;font-size:1rem;color:var(--ink-soft)}
+.ac-hub-login a{font-weight:700;color:var(--blue-deep)}
+/* Ruta */
+.ac-hub-legend{margin:12px 0 0;font-size:.92rem;line-height:1.8;color:var(--ink-soft)}
+.ac-hub-legend .ac-hub-tag{margin-right:6px}
+.ac-hub-st{margin-top:18px;padding-left:14px;border-left:4px solid var(--st)}
+.ac-hub-sth{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ac-hub-stn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--st);color:#fff;font-weight:800}
+.ac-hub-sth strong{display:block;font-size:1.08rem;color:var(--ink)}
+.ac-hub-sth small{display:block;font-size:.92rem;color:var(--ink-soft)}
+.ac-hub-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:720px){.ac-hub-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac-hub-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;min-width:0}
+.ac-hub-row:hover{border-color:var(--blue)}
+.ac-hub-row.is-free{border-color:#BBE5CB}
+.ac-hub-row-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ac-hub-row-t small{font-size:.82rem;color:var(--ink-soft)}
+.ac-hub-row-t strong{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+/* Membresía */
+.ac-hub-mem{padding:26px 20px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--blue) 10%,#fff),#fff 70%);border:2px solid color-mix(in srgb,var(--blue) 25%,var(--line))}
+.ac-hub-memgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+@media (min-width:640px){.ac-hub-memgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-hub-mem-btn{max-width:360px}}
+.ac-hub-mc{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;min-width:0}
+.ac-hub-mc.is-riso{border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.06)}
+.ac-hub-mc-img{flex:none;width:52px;height:auto}
+.ac-hub-mc-img.is-round{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.ac-hub-mc-h{margin:0;font-size:1.08rem;line-height:1.25;color:var(--ink)}
+.ac-hub-mc-p{margin:4px 0 0;font-size:.98rem;line-height:1.45;color:var(--ink-soft)}
+/* Portadas: migas y regreso a todos los cursos */
+.ac-crumbs{margin:6px 0 2px;font-size:.95rem;color:var(--ink-soft)}
+.ac-crumbs-a{font-weight:700;color:var(--blue-deep)}
+.ac-allcourses{margin:22px 0 0}
+/* Oscuro */
+html[data-theme="dark"] .ac-hub-fc,html[data-theme="dark"] .ac-hub-row,html[data-theme="dark"] .ac-hub-mc{background:var(--v2-surface,#121725);border-color:var(--v2-line,#2A3145);color:var(--v2-text,#EEF0F7)}
+html[data-theme="dark"] .ac-hub-fc{border-color:rgba(46,196,120,.45)}
+html[data-theme="dark"] .ac-hub-row.is-free{border-color:rgba(46,196,120,.45)}
+html[data-theme="dark"] .ac-hub-mc.is-riso{background:rgba(124,58,237,.14);border-color:rgba(167,139,250,.45)}
+html[data-theme="dark"] .ac-hub-mem{background:linear-gradient(150deg,rgba(53,84,240,.18),var(--v2-surface,#121725) 70%);border-color:rgba(99,125,255,.4)}
+html[data-theme="dark"] .ac-hub-h1,html[data-theme="dark"] .ac-hub-h2,html[data-theme="dark"] .ac-hub-fc-h,html[data-theme="dark"] .ac-hub-sth strong,html[data-theme="dark"] .ac-hub-mc-h,html[data-theme="dark"] .ac-hub-lead,html[data-theme="dark"] .ac-hub-fc-p,html[data-theme="dark"] .ac-hub-fc-facts strong{color:var(--v2-text,#EEF0F7)}
+html[data-theme="dark"] .ac-hub-sub,html[data-theme="dark"] .ac-hub-stats span,html[data-theme="dark"] .ac-hub-fc-meta,html[data-theme="dark"] .ac-hub-fc-facts,html[data-theme="dark"] .ac-hub-row-t small,html[data-theme="dark"] .ac-hub-sth small,html[data-theme="dark"] .ac-hub-mc-p,html[data-theme="dark"] .ac-hub-legend,html[data-theme="dark"] .ac-hub-login,html[data-theme="dark"] .ac-crumbs{color:var(--v2-text-2,#AEB6CC)}
+html[data-theme="dark"] .ac-hub-eyebrow,html[data-theme="dark"] .ac-hub-stats strong,html[data-theme="dark"] .ac-hub-login a,html[data-theme="dark"] .ac-crumbs-a{color:#A5B4FC}
+html[data-theme="dark"] .ac-hub-stats li{background:rgba(99,125,255,.12)}
+html[data-theme="dark"] .ac-hub-tag.is-free{color:#5BE3A5;background:rgba(46,196,120,.16)}
+html[data-theme="dark"] .ac-hub-tag.is-mem{color:#C3CEFF;background:rgba(99,125,255,.18)}
+
+/* Moviles estrechos: el emblema del curso gratis va arriba para que el titulo tenga todo el ancho. */
+@media (max-width:440px){
+  .ac-hub-fc-top{flex-direction:column;gap:10px}
+  .ac-hub-fc-top > .ac-hub-em{--em:64px}
+  .ac-hub-fc-top > .ac-hub-em svg{width:64px!important;height:64px!important}
+  .ac-hub-fc{padding:20px 16px}
+  .ac-hub-row{gap:10px;padding:10px}
+  .ac-hub-mc{flex-direction:column;gap:8px}
+}

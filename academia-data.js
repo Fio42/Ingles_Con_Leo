@@ -3207,6 +3207,7 @@ var ACADEMIA = {
       "title": "Pasado simple: cuenta lo que pasó",
       "name": "Pasado simple",
       "gratis": true,
+      "vocesLeo": 25,
       "short": "Lo que pasó",
       "tagline": "Cuenta lo que hiciste ayer, el fin de semana o hace años.",
       "goal": "Al terminar podrás usar was y were, escribir y pronunciar los verbos con -ed, usar los irregulares más frecuentes, negar y preguntar con did y contar una historia corta en orden.",
