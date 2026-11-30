@@ -2759,6 +2759,7 @@ function runVocabSession({ container, level, onExit }){
         reveal.className = 'vocab-card';
         reveal.style.marginTop = '16px';
         reveal.innerHTML = `<div class="vocab-word">${item.word}</div><div class="vocab-sub">${item.translation}</div>`;
+        if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);
@@ -4035,6 +4036,7 @@ function renderMixItemInto(card, entry, onAnswered){
         reveal.className = 'vocab-card';
         reveal.style.marginTop = '16px';
         reveal.innerHTML = `<div class="vocab-word">${item.word}</div><div class="vocab-sub">${item.translation}</div>`;
+        if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);
@@ -4664,14 +4666,17 @@ function freeMemoryWeakSpots(){
    Los de Do/Does son la muestra del sistema que aparece en las sesiones gratis. Los tres de miembros100 (g-principiante-m100-1, g-facil-m100-1, g-medio-m100-1)
    dejan un ejercicio gratis de verbo-have, verbos-irregulares y question-tags para que los enlaces que prometen practica gratis de esos temas abran un ejercicio real. */
 const FREE_SAMPLE_IDS = {
-  principiante: ['g-principiante5-dodoes-1', 'g-principiante5-dodoes-2', 'g-principiante5-dodoes-4', 'g-principiante-m100-1'],
+  principiante: ['g-principiante5-dodoes-1', 'g-principiante5-dodoes-2', 'g-principiante5-dodoes-4', 'g-principiante-m100-1',
+    /* Fase 7: muestra gratis de Pronombres (he, she, it) y de There is / there are, solo en la práctica de SU tema */
+    'g-principiante6-1', 'g-principiante6-2', 'g-principiante6-3', 'g-principiante-m500-thereis-1', 'g-principiante-m500-thereis-2', 'g-principiante-m500-thereis-5'],
   facil: ['g-facil7-dodoes-1', 'g-facil7-dodoes-2', 'g-facil7-dodoes-4', 'g-facil-m100-1'],
   medio: ['g-medio-m100-1']
 };
 const FREE_SAMPLE_PER_SESSION = 2;
-/* Estos tres ejercicios solo se ofrecen cuando el visitante abre la practica de SU tema (enlace del correo, del articulo o de la tarjeta del inicio):
+/* Estos ejercicios solo se ofrecen cuando el visitante abre la practica de SU tema (enlace del correo, del articulo o de la tarjeta del inicio):
    no entran en la rotacion de muestra de las sesiones gratis normales, que sigue siendo la de Do/Does. */
-const FREE_SAMPLE_TEMA_ONLY_IDS = ['g-principiante-m100-1', 'g-facil-m100-1', 'g-medio-m100-1'];
+const FREE_SAMPLE_TEMA_ONLY_IDS = ['g-principiante-m100-1', 'g-facil-m100-1', 'g-medio-m100-1',
+  'g-principiante6-1', 'g-principiante6-2', 'g-principiante6-3', 'g-principiante-m500-thereis-1', 'g-principiante-m500-thereis-2', 'g-principiante-m500-thereis-5'];
 function freeSampleItems(level){
   const ids = (FREE_SAMPLE_IDS[level] || []).filter(id => FREE_SAMPLE_TEMA_ONLY_IDS.indexOf(id) === -1);
   const out = [];
@@ -9952,6 +9957,7 @@ function runFreeVocabSession({ container, level, onOtherSkill, temaId, askedLeve
         reveal.className = 'vocab-card';
         reveal.style.marginTop = '16px';
         reveal.innerHTML = `<div class="vocab-word">${item.word}</div><div class="vocab-sub">${item.translation}</div>`;
+        if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);

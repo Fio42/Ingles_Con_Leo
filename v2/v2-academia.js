@@ -17,7 +17,9 @@
 
   function apps(){
     var reg = window.ICL_ACADEMIA; if(!reg) return [];
-    var order = []; try{ order = ACADEMIA.route.courses.map(function(c){ return c.id; }); }catch(e){}
+    /* Fase 7: el mismo orden que numera la portada de cada curso («Curso 1 de 11» = TO BE, la puerta gratis);
+       antes Mi ruta seguía el de academia-data.js y ponía Pronombres primero: dos «primer curso» distintos. */
+    var order = []; try{ order = (reg.order && reg.order.length) ? reg.order.slice() : ACADEMIA.route.courses.map(function(c){ return c.id; }); }catch(e){}
     Object.keys(reg.apps).forEach(function(k){ if(order.indexOf(k) < 0) order.push(k); });
     return order.filter(function(k){ var a = reg.apps[k]; return a && (a.primary || a.visible()); }).map(function(k){ return reg.apps[k]; });
   }
@@ -35,7 +37,11 @@
      Bloque B (UX): ruta compacta. Arriba, qué tan lejos vas (cursos aprobados y lecciones) y la lección para
      seguir con un toque. Debajo, cada etapa es una lista corta; la etapa actual se ve abierta y las demás se
      despliegan. Cada curso abre su hoja real (lecciones, evaluación). Los datos son los del motor real. */
+  /* Fase 7: con TO BE gratis, la ruta también la ve la cuenta gratis. Un curso que su cuenta todavía no abre se nombra
+     como lo que es («con la membresía»), sin bloquearlo ni esconderlo: la hoja del curso explica cómo seguir. */
+  function locked(v){ return v.mode === 'free' || v.mode === 'anon'; }
   function stateText(v, now){
+    if(locked(v) && !v.done) return 'Con la membresía · ' + v.total + ' lecciones';
     if(v.done >= v.total) return 'Lecciones completas · falta la evaluación';
     if(now && v.next) return 'Lección ' + v.next.n + ' de ' + v.total + ' · estás aquí';
     if(v.done) return v.done + ' de ' + v.total + ' lecciones';
@@ -57,11 +63,12 @@
       '<header class="v5-hi v5-hi--comp"><p class="v5-hi__eyebrow">Academia</p><h1 class="v2-h1">Tu ruta de inglés</h1></header>' +
       '<div class="v5-route__grid">' +
       (cur && cur.next ? '<section class="v2-next v5-mision v5-route__mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2RtNext"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(cur.id, { shape: stageOf(curIdx).shape, size: 112 }) + '</div>' +
-        '<span class="v2-next__eyebrow">' + (cur.next.resume ? 'La dejaste a medias' : (cur.done ? 'Tu siguiente lección' : 'Empieza aquí')) + '</span>' +
-        '<h2 id="v2RtNext">' + esc(cur.next.title) + '</h2>' +
-        '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total + '</small></span></div>' +
+        '<span class="v2-next__eyebrow">' + (locked(cur) ? 'Tu siguiente curso' : cur.next.resume ? 'La dejaste a medias' : (cur.done ? 'Tu siguiente lección' : 'Empieza aquí')) + '</span>' +
+        '<h2 id="v2RtNext">' + esc(locked(cur) ? cur.title : cur.next.title) + '</h2>' +
+        '<div class="v5-profe"><img src="v2/leo/leo-profe.webp" alt="" width="44" height="44" decoding="async"><span><b>Profe Leo</b><small>' + (locked(cur) ? cur.total + ' lecciones · empieza con «' + esc(cur.next.title) + '»' : esc(cur.title) + ' · Lección ' + cur.next.n + ' de ' + cur.total) + '</small></span></div>' +
         segsH(cur, cur.next.n) +
-        '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>' : '') +
+        (locked(cur) ? '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '" data-v2-next>Ver el curso <span class="k-btn__go" aria-hidden="true">→</span></a><p class="v2-next__why">Incluido en la membresía de $2 USD al mes, con todos los cursos de tu ruta.</p></section>' :
+        '<a class="btn btn--lg btn--block btn--hero" href="#/curso/' + cur.id + '/leccion/' + cur.next.n + '" data-v2-next>' + (cur.next.resume ? 'Seguir la lección' : (cur.done ? 'Continuar' : 'Empezar')) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>') : '') +
       '<div data-v5-eval></div>' +
       '<section class="v5-viaje v5-viaje--comp" aria-label="Tu avance por etapas">' +
         '<div class="v5-viaje__track">' + K.STAGES.map(function(sg, si){ var items = list.slice(sg.from, sg.to); if(!items.length) return '';
@@ -84,7 +91,7 @@
             return '<div class="v2-crow' + (now ? ' is-now' : '') + (v.done >= v.total ? ' is-done' : '') + '" data-crow="' + v.id + '">' +
               '<button type="button" class="v2-crow__main" data-course="' + v.id + '"><span class="v2-node"><span class="v2-crow__em">' + K.emblem(v.id, { shape: sg.shape, size: 44, locked: true }) + '</span>' + (now ? '<span class="v2-here">Tú</span>' : '') + '</span>' +
               '<span><b>' + esc(v.name || v.title) + '</b><small data-cstate>' + stateText(v, now) + '</small></span>' + (now ? '' : A.UI.chevron) + '</button>' +
-              (now && v.next ? '<a class="btn btn--sm" href="#/curso/' + v.id + '/leccion/' + v.next.n + '">Seguir</a>' : '') + '</div>';
+              (now && v.next ? (locked(v) ? '<a class="btn btn--sm" href="#/curso/' + v.id + '">Ver</a>' : '<a class="btn btn--sm" href="#/curso/' + v.id + '/leccion/' + v.next.n + '">Seguir</a>') : '') + '</div>';
           }).join('') + '</div></details>';
       }).join('') + '</div></div></div>';
     show(html, 'Mi ruta');

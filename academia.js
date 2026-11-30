@@ -678,6 +678,8 @@
         var li = el('li', { class: 'ac-item' });
         var ip = itemPlay(it.en); if(ip) li.appendChild(ip);
         li.appendChild(el('span', { class: 'ac-item-txt' }, [el('span', { class: 'ac-en', lang: 'en' }, [tobeText(it.en)]), el('span', { class: 'ac-es', text: it.es })]));
+        /* Fase 7: dibujo del concepto (piloto de aprendizaje visual, solo en explicaciones; it.img fija o quita el dibujo) */
+        if(window.LeoVisual && it.img !== false){ var lv = LeoVisual.nodo(it.img || LeoVisual.para(it.en), 'explicacion'); if(lv){ li.appendChild(lv); li.classList.add('lv-has'); } }
         ul2.appendChild(li);
       });
       box.appendChild(ul2);
@@ -1827,6 +1829,12 @@
     return { i: i, n: ids.length, sg: sg };
   }
   function isFreeCourse(){ return ACC && ACC.ok ? !!ACC.free_course : !!DEMO; }
+  /* Fase 7: cómo le fue en TO BE (el curso gratis) a quien mira un curso de miembros: 2 aprobado, 1 lecciones completas, 0 aún no.
+     Solo cambia el texto de la portada para que el siguiente paso tenga sentido; no toca permisos ni progreso. */
+  function tobeHecho(){
+    try{ if(courseId === 'to-be') return 0; var t = SHELL.apps['to-be']; if(!t) return 0; var v = t.view();
+      if(v.examBest !== null && v.examBest !== undefined && v.examBest >= v.passPct) return 2; return v.done >= v.total ? 1 : 0; }catch(e){ return 0; }
+  }
   function coverCta(){
     var free = isFreeCourse();
     if(mode === 'member'){
@@ -1837,8 +1845,12 @@
     }
     if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Empezar curso gratis',
       sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Ya tengo cuenta: iniciar sesión' } };
-    if((mode === 'anon' || mode === 'free') && !free) return { href: PAY_URL, text: 'Desbloquear mi academia', sub: 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
-      alt: { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' } };
+    if((mode === 'anon' || mode === 'free') && !free){
+      var th = mode === 'free' ? tobeHecho() : 0;
+      return { href: PAY_URL, text: 'Desbloquear mi academia',
+        sub: th === 2 ? 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.' : 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
+        alt: th === 2 ? { href: '#/curso/to-be', text: 'Repasar TO BE' } : th === 1 ? { href: '#/curso/to-be/evaluacion', text: 'Hacer la evaluación de TO BE' } : { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' }, tobe: th };
+    }
     return null;                                      // pendiente, sin conexión o demo: lo resuelve la tarjeta de abajo
   }
   function courseCover(o){
@@ -1880,8 +1892,16 @@
     if(cta){
       var a = el('a', { href: cta.href, class: 'ac-btn ac-btn-primary ac-btn-wide ac-btn-xl ac-cta-hero', text: cta.text });
       foot.appendChild(a);
-      if(cta.sub) foot.appendChild(el('p', { class: 'ac-cover-sub', text: cta.sub }));
-      if(cta.alt) foot.appendChild(link(cta.alt.href, cta.alt.text, 'ac-cover-alt'));
+      var subP = cta.sub ? el('p', { class: 'ac-cover-sub', text: cta.sub }) : null, altA = cta.alt ? link(cta.alt.href, cta.alt.text, 'ac-cover-alt') : null;
+      if(subP) foot.appendChild(subP);
+      if(altA) foot.appendChild(altA);
+      /* Fase 7: la insignia de TO BE la confirma el servidor (asíncrono); si ya la tiene, el texto lo reconoce */
+      if(cta.tobe === 1 && altA && SHELL.apps['to-be']){
+        SHELL.apps['to-be'].badge().then(function(b){ if(!b) return;
+          altA.textContent = 'Repasar TO BE'; altA.setAttribute('href', '#/curso/to-be');
+          if(subP) subP.textContent = 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.';
+        }).catch(function(){});
+      }
     }
     box.appendChild(el('div', { class: 'ac-cover-more' }, [facts, leo]));
     box.appendChild(foot);
