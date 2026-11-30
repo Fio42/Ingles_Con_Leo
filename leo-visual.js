@@ -2,9 +2,9 @@
    Inglés con Leo · Fase 7 · Aprendizaje visual (PILOTO, desactivado para el público)
    Una sola biblioteca de ilustraciones que se reutiliza en cursos, vocabulario y ejercicios:
    - ASSETS: cada dibujo existe una vez (img/aprende/<grupo>/<id>.webp).
-   - CONCEPTOS: qué palabras o frases en inglés llaman a cada dibujo. «tired» sirve igual en TO BE,
-     en el vocabulario de principiante y en el de fácil; la misma mesa y la misma pelota sirven para
-     todas las preposiciones. Así no hace falta un dibujo por ejercicio.
+   - FRASES y PALABRAS: asociaciones explícitas, revisadas a mano. «tired» sirve igual en TO BE y en el
+     vocabulario de principiante y de fácil; la misma mesa y la misma pelota sirven para todas las
+     preposiciones (fijadas con img:'prep-on' en cada pantalla). Así no hace falta un dibujo por ejercicio.
    - Regla anti-pistas: solo se muestra en explicaciones y DESPUÉS de responder. Nunca junto a una
      pregunta sin contestar ni en evaluaciones. No toca respuestas, opciones ni calificación.
    Activar para revisar: añadir ?visual=1 a la dirección (se recuerda en este navegador); ?visual=0 lo quita.
@@ -55,22 +55,23 @@
     'prep-between':  { g: 'preposiciones', alt: 'La pelota entre dos cajas' }
   };
 
-  /* Frases primero (más específicas), palabras sueltas después. Solo inglés. */
-  var CONCEPTOS = [
-    [/\bin the (?:box|bag|drawer)\b/i, 'prep-in'],
-    [/\bon the (?:table|desk|chair|bed)\b/i, 'prep-on'],
-    [/\bunder the (?:table|desk|chair|bed)\b/i, 'prep-under'],
-    [/\bnext to\b/i, 'prep-next-to'],
-    [/\bbehind the\b/i, 'prep-behind'],
-    [/\bin front of\b/i, 'prep-in-front'],
-    [/\bbetween\b/i, 'prep-between'],
-    [/\btired\b/i, 'tired'], [/\bhappy\b/i, 'happy'], [/\bsad\b/i, 'sad'], [/\bhungry\b/i, 'hungry'],
-    [/\bteachers?\b/i, 'teacher'], [/\bnurses?\b/i, 'nurse'], [/\bdoctors?\b/i, 'doctor'], [/\bstudents?\b/i, 'student'],
-    [/\bat school\b|\bschools?\b/i, 'school'], [/\bat home\b|\bhouses?\b/i, 'house'],
-    [/\bphones?\b/i, 'phone'], [/\bshoes?\b/i, 'shoes'], [/\bwater\b/i, 'water'], [/\bbooks?\b/i, 'book'],
-    [/\btables?\b/i, 'table'], [/\bchairs?\b/i, 'chair'], [/\bbread\b/i, 'bread'], [/\bapples?\b/i, 'apple'],
-    [/\bcoffee\b/i, 'coffee'], [/\bcups?\b/i, 'cup'], [/\bdoors?\b/i, 'door'], [/\bwindows?\b/i, 'window'], [/\bbeds?\b/i, 'bed']
-  ];
+  /* Asociaciones EXPLÍCITAS (revisadas a mano). Una coincidencia de palabras no basta: «My brother isn't at home» no se ilustra
+     con una casa, «They are doctors» no con UNA doctora, ni «next to the bank» con la pelota y la caja.
+     - FRASES: frase exacta de un curso → dibujo que la representa de verdad. Un ejercicio o pantalla también puede fijarlo con img:'id'.
+     - PALABRAS: tarjeta de vocabulario de UNA palabra → su dibujo (mismo número: «Shoe» no usa el par de zapatos). */
+  var FRASES = {
+    'she is tired today.': 'tired',
+    'they are at school.': 'school',
+    'my phone is new.': 'phone',
+    'my shoes are new.': 'shoes'
+  };
+  var PALABRAS = {
+    water: 'water', book: 'book', table: 'table', chair: 'chair', bread: 'bread', apple: 'apple', coffee: 'coffee', cup: 'cup',
+    door: 'door', window: 'window', bed: 'bed', house: 'house', school: 'school', shoes: 'shoes', phone: 'phone',
+    happy: 'happy', sad: 'sad', tired: 'tired', hungry: 'hungry', teacher: 'teacher', nurse: 'nurse', doctor: 'doctor', student: 'student'
+  };
+  var NEGACION = /\b(not|never|no)\b|n't\b/i;
+  function norm(t){ return String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’]/g, "'"); }
 
   /* Dónde se permite: explicación, después de responder, o un ejercicio cuya consigna ES la asociación con la imagen. */
   var PERMITIDO = { explicacion: true, despues: true, asociacion: true };
@@ -86,12 +87,10 @@
   V.activo = function(){ return PUBLICO || piloto(); };
   V.assets = ASSETS;
   V.archivo = function(id){ var a = ASSETS[id]; return a ? 'img/aprende/' + a.g + '/' + id + '.webp' : ''; };
-  /* id del dibujo para un texto en inglés (o null). Una frase con varios conceptos usa el primero de la lista. */
-  V.para = function(texto){
-    if(!texto) return null;
-    for(var i = 0; i < CONCEPTOS.length; i++){ if(CONCEPTOS[i][0].test(texto)) return CONCEPTOS[i][1]; }
-    return null;
-  };
+  /* id del dibujo para una frase de curso: solo asociaciones explícitas y nunca en negaciones */
+  V.frase = function(texto){ var t = norm(texto); if(!t || NEGACION.test(t)) return null; return FRASES[t] || null; };
+  /* id del dibujo para una tarjeta de vocabulario de una sola palabra */
+  V.palabra = function(word){ return PALABRAS[norm(word)] || null; };
   /* ¿Se dibuja algo aquí? Respeta la regla anti-pistas y, fuera del piloto, solo los dibujos terminados. */
   function visible(id, ctx){
     if(!id || !ASSETS[id] || !PERMITIDO[ctx] || !V.activo()) return false;
@@ -119,7 +118,7 @@
   /* Vocabulario: la tarjeta que aparece DESPUÉS de responder (palabra + traducción) gana su dibujo a la izquierda */
   V.vocabReveal = function(card, word){
     if(!card) return;
-    var h = V.html(V.para(word), 'despues'); if(!h) return;
+    var h = V.html(V.palabra(word), 'despues'); if(!h) return;
     card.innerHTML = h + '<div>' + card.innerHTML + '</div>'; card.classList.add('lv-has');
   };
   /* Igual que html() pero como nodo, para el código que arma el DOM con elementos */

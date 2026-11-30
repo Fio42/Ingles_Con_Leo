@@ -28,15 +28,21 @@ test('con ?visual=1 se ve el hueco del dibujo pendiente, solo donde se permite',
   assert.strictEqual(V.html('tired', 'pregunta'), '', 'nunca junto a una pregunta sin responder');
   assert.strictEqual(V.html('tired', 'evaluacion'), '', 'nunca en evaluaciones');
 });
-test('un dibujo por concepto, reutilizado en cursos y vocabulario', () => {
+test('asociaciones explícitas: un dibujo por concepto, sin adivinar por coincidencia de palabras', () => {
   const V = load('');
-  assert.strictEqual(V.para('She is tired today.'), 'tired');
-  assert.strictEqual(V.para('Tired'), 'tired');
-  assert.strictEqual(V.para('The keys are on the table.'), 'prep-on', 'la preposición gana a la palabra table');
-  assert.strictEqual(V.para('Is there a bank next to the hotel?'), 'prep-next-to');
-  assert.strictEqual(V.para('My brother isn\'t at home.'), 'house');
-  assert.strictEqual(V.para('I am from Mexico.'), null);
+  assert.strictEqual(V.frase('She is tired today.'), 'tired');
+  assert.strictEqual(V.palabra('Tired'), 'tired', 'el mismo dibujo sirve en TO BE y en vocabulario');
+  assert.strictEqual(V.frase("My brother isn't at home."), null, 'negación: sin dibujo');
+  assert.strictEqual(V.frase('She is not tired today.'), null, 'negación: sin dibujo');
+  assert.strictEqual(V.frase('They are doctors.'), null, 'plural de profesión: sin dibujo de una sola persona');
+  assert.strictEqual(V.frase('Is there a bank next to the hotel?'), null, 'preposición fuera de la escena de la pelota: sin dibujo');
+  assert.strictEqual(V.frase('The keys are on the table.'), null, 'solo frases revisadas o img fijada');
+  assert.strictEqual(V.palabra('Shoe'), null, 'singular: no usa el par de zapatos');
+  assert.strictEqual(V.palabra('Phone number'), null);
   Object.keys(V.assets).forEach(id => assert.ok(/^img\/aprende\/[a-z]+\/[a-z-]+\.webp$/.test(V.archivo(id)), id));
+});
+test('apagado para el público: PUBLICO = false en el archivo', () => {
+  assert.ok(/var PUBLICO = false;/.test(fs.readFileSync(path.join(root, 'leo-visual.js'), 'utf8')));
 });
 test('iconos: 18 en el registro y, sin imágenes listas, el mismo icono de siempre', () => {
   const ctx = { document: { addEventListener(){} } }; ctx.window = ctx; vm.createContext(ctx);

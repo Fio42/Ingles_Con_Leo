@@ -679,7 +679,7 @@
         var ip = itemPlay(it.en); if(ip) li.appendChild(ip);
         li.appendChild(el('span', { class: 'ac-item-txt' }, [el('span', { class: 'ac-en', lang: 'en' }, [tobeText(it.en)]), el('span', { class: 'ac-es', text: it.es })]));
         /* Fase 7: dibujo del concepto (piloto de aprendizaje visual, solo en explicaciones; it.img fija o quita el dibujo) */
-        if(window.LeoVisual && it.img !== false){ var lv = LeoVisual.nodo(it.img || LeoVisual.para(it.en), 'explicacion'); if(lv){ li.appendChild(lv); li.classList.add('lv-has'); } }
+        if(window.LeoVisual && it.img !== false){ var lv = LeoVisual.nodo(it.img || LeoVisual.frase(it.en), 'explicacion'); if(lv){ li.appendChild(lv); li.classList.add('lv-has'); } }
         ul2.appendChild(li);
       });
       box.appendChild(ul2);
@@ -1835,6 +1835,13 @@
     try{ if(courseId === 'to-be') return 0; var t = SHELL.apps['to-be']; if(!t) return 0; var v = t.view();
       if(v.examBest !== null && v.examBest !== undefined && v.examBest >= v.passPct) return 2; return v.done >= v.total ? 1 : 0; }catch(e){ return 0; }
   }
+  /* El siguiente paso real de la ruta después de TO BE: el primer curso visible, en el orden de la ruta, con lecciones por hacer.
+     Solo ESE curso dice «Este es tu siguiente curso»; los demás cursos de miembros no lo dicen. */
+  function siguienteTrasTobe(){
+    try{ var ids = Object.keys(SHELL.apps);
+      for(var i = 0; i < ids.length; i++){ var a = SHELL.apps[ids[i]]; if(ids[i] === 'to-be' || !(a.primary || a.visible())) continue; var v = a.view(); if(v.done < v.total) return { id: ids[i], title: v.title }; }
+    }catch(e){} return null;
+  }
   function coverCta(){
     var free = isFreeCourse();
     if(mode === 'member'){
@@ -1846,10 +1853,12 @@
     if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Empezar curso gratis',
       sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Ya tengo cuenta: iniciar sesión' } };
     if((mode === 'anon' || mode === 'free') && !free){
-      var th = mode === 'free' ? tobeHecho() : 0;
+      var th = mode === 'free' ? tobeHecho() : 0, sig = th ? siguienteTrasTobe() : null, esSig = !!(sig && sig.id === courseId);
+      var otro = sig && !esSig ? { href: '#/curso/' + sig.id, text: 'Tu siguiente curso es ' + sig.title } : null;
       return { href: PAY_URL, text: 'Desbloquear mi academia',
-        sub: th === 2 ? 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.' : 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
-        alt: th === 2 ? { href: '#/curso/to-be', text: 'Repasar TO BE' } : th === 1 ? { href: '#/curso/to-be/evaluacion', text: 'Hacer la evaluación de TO BE' } : { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' }, tobe: th };
+        sub: th === 2 && esSig ? 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.' : 'Este curso es para miembros: incluido en la membresía de $2 USD al mes.',
+        alt: th === 1 ? { href: '#/curso/to-be/evaluacion', text: 'Hacer la evaluación de TO BE' } : otro ? otro : th === 2 ? { href: '#/curso/to-be', text: 'Repasar TO BE' } : { href: '#/curso/to-be', text: 'Hacer el curso TO BE gratis' },
+        tobe: th, esSig: esSig, otro: !!otro };
     }
     return null;                                      // pendiente, sin conexión o demo: lo resuelve la tarjeta de abajo
   }
@@ -1898,8 +1907,10 @@
       /* Fase 7: la insignia de TO BE la confirma el servidor (asíncrono); si ya la tiene, el texto lo reconoce */
       if(cta.tobe === 1 && altA && SHELL.apps['to-be']){
         SHELL.apps['to-be'].badge().then(function(b){ if(!b) return;
+          var sig = siguienteTrasTobe();
+          if(sig && sig.id !== courseId){ altA.textContent = 'Tu siguiente curso es ' + sig.title; altA.setAttribute('href', '#/curso/' + sig.id); return; }
           altA.textContent = 'Repasar TO BE'; altA.setAttribute('href', '#/curso/to-be');
-          if(subP) subP.textContent = 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.';
+          if(subP && sig) subP.textContent = 'Ya aprobaste TO BE. Este es tu siguiente curso, incluido en la membresía de $2 USD al mes.';
         }).catch(function(){});
       }
     }
