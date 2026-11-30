@@ -29,7 +29,16 @@
      a la práctica gratis y Progreso (exclusivo de miembros) no aparece. Solo cambia la navegación: los permisos los sigue
      decidiendo la página real (guardMember) y el servidor. La pista leo_member_hint la escribe backend.js al verificar. */
   var nonMember = (function(){ try{ return !localStorage.getItem('leo_member_hint'); }catch(e){ return false; } })();
-  function items(){ return nonMember ? [
+  /* 30-nov: estado neutro mientras se confirma la cuenta. Un miembro en un navegador nuevo (sin pista) ya no ve
+     «Membresía» unos segundos: hasta saber el tipo de cuenta la barra muestra solo Inicio · Academia · Practicar · Perfil.
+     La cuenta gratis confirmada queda recordada en este navegador (leo_free_hint, con el id de la cuenta). Solo presentación. */
+  function freeKnown(){ try{ var f = localStorage.getItem('leo_free_hint'); return !!f && f === acctId(); }catch(e){ return false; } }
+  var tierKnown = !nonMember || freeKnown();
+  function markFree(){ try{ var id = acctId(); if(id) localStorage.setItem('leo_free_hint', id); }catch(e){} tierKnown = true; }
+  function items(){ return !tierKnown ? [
+    { k:'inicio', t:'Inicio', h:'miembros.html' }, { k:'academia', t:'Academia', h:'academia.html' },
+    { k:'practicar', t:'Practicar', h:'practica.html' }, { k:'perfil', t:'Perfil' }
+  ] : nonMember ? [
     { k:'inicio', t:'Inicio', h:'miembros.html' }, { k:'academia', t:'Academia', h:'academia.html' },
     { k:'practicar', t:'Practicar', h:'practica.html' }, { k:'membresia', t:'Membresía', h:'miembros.html?plan=1' }, { k:'perfil', t:'Perfil' }
   ] : [
@@ -88,7 +97,9 @@
     addEventListener('leo-member-hint', function(){
       if(html.classList.contains('v2-preview')) return;
       var nm = (function(){ try{ return !localStorage.getItem('leo_member_hint'); }catch(e){ return nonMember; } })();
-      if(nm === nonMember) return; nonMember = nm;
+      var wasKnown = tierKnown;
+      if(nm) markFree(); else { tierKnown = true; try{ localStorage.removeItem('leo_free_hint'); }catch(e){} }
+      if(nm === nonMember && wasKnown) return; nonMember = nm;
       var nav = shell.querySelector('.k-nav'); [].slice.call(nav.querySelectorAll('.k-nav__item')).forEach(function(x){ x.remove(); });
       nav.insertAdjacentHTML('beforeend', K.px(navHTML()));
       var stk = d.getElementById('v2Streak'); if(stk) stk.setAttribute('href', nonMember ? 'practica.html' : 'progreso.html');
@@ -305,11 +316,11 @@
     if(!mc) return;
     var vis = function(e){ return !!(e && e.style.display !== 'none' && getComputedStyle(e).display !== 'none'); };
     var go = function(){
-      if(vis(mc)){ obs.disconnect(); window.ICL_V2.activate(); build(); return; }
+      if(vis(mc)){ obs.disconnect(); nonMember = false; tierKnown = true; window.ICL_V2.activate(); build(); return; }
       /* C8: cuenta gratis o vencida con sesión: misma barra 2.0 (sin Progreso, con la práctica gratis) */
-      if(vis(pv)){ obs.disconnect(); nonMember = true; window.ICL_V2.activate(); html.classList.add('v2-preview'); build(); return; }
+      if(vis(pv)){ obs.disconnect(); nonMember = true; markFree(); window.ICL_V2.activate(); html.classList.add('v2-preview'); build(); return; }
       /* 30-nov: elegir el plan con sesión (cuenta gratis o vencida): misma barra de la app, con «Membresía» marcada */
-      if(lp && vis(lp) && hasSession()){ obs.disconnect(); nonMember = true; window.ICL_V2.activate(); html.classList.add('v2-preview', 'v2-pay'); build(); }
+      if(lp && vis(lp) && hasSession()){ obs.disconnect(); nonMember = true; markFree(); window.ICL_V2.activate(); html.classList.add('v2-preview', 'v2-pay'); build(); }
     };
     var lp = d.getElementById('loginPending');
     var obs = new MutationObserver(go);

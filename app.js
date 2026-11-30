@@ -408,7 +408,7 @@ function initMobileNavToggle(){
     closeMenu();
   });
   window.addEventListener('resize', ()=>{
-    if(window.innerWidth >= 900) closeMenu();
+    if(window.innerWidth >= 1200) closeMenu();   // 30-nov: el menú compacto se usa hasta 1199 px (así siempre están Entrar y Crear cuenta)
   });
 }
 initMobileNavToggle();

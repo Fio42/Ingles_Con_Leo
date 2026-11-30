@@ -2953,3 +2953,16 @@ html:not([data-theme="light"]) .cp-btn-wa{background:#138A50!important}
 #loginPending .pay-steps{margin-bottom:14px;}
 html[data-theme="dark"] .pay-steps li.is-done{border-color:rgba(46,196,120,.45);color:#5BE3A5;}
 .pay-steps[hidden],.pay-steps-price[hidden]{display:none;}
+/* 30-nov · De 900 a 1199 px la cabecera pública usa el menú compacto (como en el celular): así «Iniciar sesión» y
+   «Crear cuenta gratis» siempre están a la vista en el menú. Desde 1200 px, menú completo con «Entrar» y «Crear cuenta gratis». */
+@media(min-width:900px) and (max-width:1199px){
+  .nav-links{display:none;}
+  .nav .nav-cta{display:none;}
+  .nav-burger{display:flex;}
+  .nav-links.mnav-open{display:flex;flex-direction:column;gap:2px!important;position:absolute;top:calc(100% + 1px);left:auto;right:16px;width:320px;background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 var(--radius-md) var(--radius-md);box-shadow:0 12px 24px rgba(27,35,51,0.12);padding:8px;z-index:70;font-size:1rem!important;}
+  .nav-links.mnav-open a{padding:12px;border-radius:10px;font-size:1rem;}
+  .nav-links.mnav-open a:hover{background:var(--paper-dim);}
+  .nav-links.mnav-open a.current{background:var(--blue-tint);}
+  .nav-links.mnav-open .nav-acc{display:block;}
+  .nav-links.mnav-open .nav-acc-signup{color:var(--blue);font-weight:800;}
+}
