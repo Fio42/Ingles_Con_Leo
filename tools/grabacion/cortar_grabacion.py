@@ -18,7 +18,13 @@ Uso:  python tools/grabacion/cortar_grabacion.py --guion private/grabaciones/pas
 Formatos: WAV, FLAC, OGG o MP3 (con soundfile). Otro formato (m4a del teléfono): se convierte con ffmpeg si está instalado.
 Requiere: pip install numpy soundfile lameenc av  (gratis; av lee el m4a de la Grabadora de Windows y del teléfono)."""
 import argparse, csv, datetime, html, json, os, shutil, stat, subprocess, sys, tempfile
-import numpy as np
+import sys as _sys
+try: _sys.stdout.reconfigure(errors='replace'); _sys.stderr.reconfigure(errors='replace')   # CMD de Windows: nunca fallar por una tilde
+except Exception: pass
+try:
+    import numpy as np
+except ImportError:
+    raise SystemExit('Falta una pieza. Escribe primero:  pip install numpy soundfile lameenc av')
 
 FRAME = 0.02            # segundos por cuadro de análisis
 PAUSA = 2.2             # silencio que separa dos bloques (Leo deja 3 s)
@@ -44,7 +50,7 @@ def leer(ruta):
             return np.concatenate(partes).astype(np.float32), st.rate or 44100
         except ImportError: pass
         ff = shutil.which('ffmpeg')
-        if not ff: raise SystemExit('No pude leer %s (%s). Graba en WAV o MP3, o instala ffmpeg.' % (ruta, e))
+        if not ff: raise SystemExit('No pude leer %s (%s). Escribe  pip install av  y vuelve a intentarlo.' % (ruta, e))
         tmp = tempfile.mktemp(suffix='.wav')
         subprocess.check_call([ff, '-v', 'error', '-i', ruta, '-ac', '1', '-ar', '44100', tmp])
         import soundfile as sf

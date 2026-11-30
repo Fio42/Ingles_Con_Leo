@@ -10,6 +10,9 @@ Solo incorpora los bloques que pases con --solo (por ejemplo --solo exp-01,exp-0
 
 Uso:  python tools/grabacion/aprobar_grabacion.py --guion private/grabaciones/pasado-simple/guion-pasado-simple.json --todos"""
 import argparse, datetime, json, os, shutil, sys
+import sys as _sys
+try: _sys.stdout.reconfigure(errors='replace'); _sys.stderr.reconfigure(errors='replace')   # CMD de Windows: nunca fallar por una tilde
+except Exception: pass
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def main(argv=None):
