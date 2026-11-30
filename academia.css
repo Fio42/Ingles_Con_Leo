@@ -464,6 +464,8 @@ html.v2 .ac-wrap:has(.ac-hub),html .ac-wrap:has(.ac-hub){max-width:1040px}
 .ac-hub-fc-meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
 .ac-hub-fc-h{font-family:'Baloo 2','Inter',sans-serif;font-weight:800;font-size:1.4rem;line-height:1.15;margin:6px 0 0;color:var(--ink)}
 .ac-hub-fc-p{margin:6px 0 0;font-size:1rem;line-height:1.45;color:var(--ink)}
+.ac-hub-fc-ideal{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:4px 10px;border-radius:10px;font-size:.92rem;font-weight:700;line-height:1.35;color:var(--blue-deep);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+html[data-theme="dark"] .ac-hub-fc-ideal{color:#C3CEFF;background:rgba(99,125,255,.16)}
 .ac-hub-fc-facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem;color:var(--ink-soft)}
 .ac-hub-fc-facts strong{color:var(--ink)}
 .ac-hub-fc-btn{margin-top:auto;min-height:52px;font-size:1.05rem}
@@ -520,4 +522,15 @@ html[data-theme="dark"] .ac-hub-tag.is-mem{color:#C3CEFF;background:rgba(99,125,
   .ac-hub-fc{padding:20px 16px}
   .ac-hub-row{gap:10px;padding:10px}
   .ac-hub-mc{flex-direction:column;gap:8px}
+}
+
+/* Moviles: cabecera y cifras mas compactas para llegar antes a los cursos gratis (misma informacion). */
+@media (max-width:719px){
+  .ac-hub{gap:32px}
+  .ac-hub-h1{font-size:clamp(1.8rem,7vw,2.2rem)}
+  .ac-hub-lead{margin-top:8px;font-size:1rem;line-height:1.5}
+  .ac-hub-stats{margin-top:14px;gap:8px}
+  .ac-hub-stats li{flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-radius:12px}
+  .ac-hub-stats strong{font-size:1.35rem;flex:none}
+  .ac-hub-stats span{font-size:.88rem;line-height:1.25}
 }

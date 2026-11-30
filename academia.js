@@ -2228,7 +2228,8 @@
           el('div', null, [
             el('p', { class: 'ac-hub-fc-meta' }, [el('span', { class: 'ac-hub-tag is-free', text: 'Gratis' }), el('span', { text: 'Curso ' + v.num + (sg ? ' · ' + sg.t : '') })]),
             el('h3', { class: 'ac-hub-fc-h', text: v.title }),
-            el('p', { class: 'ac-hub-fc-p', text: v.tagline || v.goal })
+            el('p', { class: 'ac-hub-fc-p', text: v.tagline || v.goal }),
+            v.ideal ? el('p', { class: 'ac-hub-fc-ideal', text: v.ideal }) : null
           ])
         ]),
         el('ul', { class: 'ac-hub-fc-facts', 'aria-label': 'Qué incluye ' + v.name }, [
@@ -2343,7 +2344,7 @@
     /* Solo LECTURA para la interfaz 2.0 (v2/v2-academia.js): no cambia estado, progreso ni reglas. */
     view: function(){
       var s = loadState(), nl = nextLesson(), r = pendingResume();
-      return { id: courseId, title: COURSE.title, name: NAME, goal: COURSE.goal, tagline: COURSE.tagline || '', facts: courseFacts(), gratis: GRATIS || !!DEMO, mode: mode, total: COURSE.lessons.length, done: doneCount(), examBest: s.exam.best, passPct: CFG.passPct,
+      return { id: courseId, title: COURSE.title, name: NAME, goal: COURSE.goal, tagline: COURSE.tagline || '', ideal: COURSE.ideal || '', facts: courseFacts(), gratis: GRATIS || !!DEMO, mode: mode, total: COURSE.lessons.length, done: doneCount(), examBest: s.exam.best, passPct: CFG.passPct,
         next: (r || nl) ? { n: (r || nl).n, title: (r || nl).title, minutes: (r || nl).minutes, resume: !!r } : null,
         lessons: COURSE.lessons.map(function(l){ var st = s.lessons[l.id] || {}; return { n: l.n, title: l.title, minutes: l.minutes, summary: l.summary, done: !!st.done, firstOk: st.firstOk, total: st.total, resume: hasProgress(s.resume[l.id]), next: !!(nl && nl.id === l.id) }; }) };
     },

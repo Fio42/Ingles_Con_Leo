@@ -183,7 +183,7 @@ async function until(fn, ms, what){
   await test('volver a una pagina del sitio (ej. desde el diagnostico) y valores de "volver" peligrosos se ignoran', async()=>{
     const p = B.page;
     await p.goto(base + '/academia.html?nube=1#/curso/to-be/repaso/forma?volver=progreso.html'); await p.reload();
-    await p.waitForSelector('.ac-card, .ac-card-end');
+    await p.waitForSelector('.ac-card, .ac-card-end, .ac-cover-tag');   // sin acceso al repaso se ve la portada del curso (ya no hay bloque «Próximamente»)
     if(await p.$('.ac-card-act')){ await runPractice(p, []); await p.waitForSelector('.ac-card-end'); const b = await p.$('.ac-btn-back'); assert.strictEqual(await b.getAttribute('href'), 'progreso.html'); assert(/tu progreso/.test(await b.innerText())); }
     for(const bad of ['javascript:alert(1)', 'https://malo.example/x', '//malo.example', 'x.html?a=<script>']){
       await p.goto(base + '/academia.html?nube=1#/curso/to-be/repaso/forma?volver=' + encodeURIComponent(bad)); await p.reload(); await p.waitForTimeout(300);
@@ -311,16 +311,14 @@ async function until(fn, ms, what){
   await db.exec(`update public.academia_courses set demo_items = array['d1','d2','d3']`);
   const C = await newDevice('gratis', { width: 390, height: 800 }, F);
   const demoItem = (p, id) => p.evaluate(id => ACADEMIA.courses['to-be'].demo.activities.find(a => a.id === id), id);
-  await test('GRATIS: ve la presentacion (curso, temario, proximamente) pero NINGUN enlace a lecciones ni evaluacion', async()=>{
+  await test('GRATIS: la academia muestra los dos cursos gratis (TO BE y Pasado simple) y NINGUN enlace a lecciones o evaluaciones de cursos de miembros', async()=>{
     await C.page.goto(base + '/academia.html?nube=1#/'); await C.page.reload();
-    await until(async () => /Probar TO BE gratis/.test(await C.page.innerText('#acRoot')), 9000, 'presentacion de cuenta gratis');
-    const txt = await C.page.innerText('#acRoot');
-    assert(/Próximamente/.test(txt) && /Domina el verbo TO BE/.test(txt) && /Desbloquear mi academia/.test(txt));
-    const hrefs = await C.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
-    assert(!hrefs.some(h => /leccion|evaluacion|practica|repaso/.test(h || '')), 'enlaces premium visibles: ' + hrefs);
-    assert(hrefs.includes('miembros.html?pagar=1'), 'usa el pago actual');
-    assert.strictEqual(hrefs.filter(h => /pagar=1/.test(h)).length, 1, 'una sola invitacion a pagar');
-    await shot(C.page, 'gratis-presentacion');
+    await until(async () => { const t = await C.page.innerText('#acRoot'); return /TO BE/.test(t) && /Pasado simple/.test(t); }, 9000, 'los dos cursos gratis a la vista');
+    const hrefs = await C.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href') || ''));
+    const premium = hrefs.filter(h => /#\/curso\/([a-z-]+)\/(leccion|evaluacion|practica|repaso)/.test(h) && !/#\/curso\/(to-be|pasado-simple)\//.test(h));
+    assert.deepStrictEqual(premium, [], 'enlaces a contenido de miembros: ' + premium);
+    assert(hrefs.some(h => /curso\/to-be/.test(h)) && hrefs.some(h => /curso\/pasado-simple/.test(h)), 'enlaces a los dos cursos gratis: ' + hrefs);
+    await shot(C.page, 'gratis-academia');
   });
   await test('GRATIS: entrar a mano a una leccion, la evaluacion, la practica o el repaso muestra la presentacion, no el contenido', async()=>{
     for(const h of ['#/curso/to-be/leccion/1', '#/curso/to-be/leccion/3', '#/curso/to-be/evaluacion', '#/curso/to-be/practica', '#/curso/to-be/repaso/forma', '#/logros']){
@@ -413,12 +411,22 @@ async function until(fn, ms, what){
   await test('VISITANTE sin cuenta: informacion e invitacion a crear cuenta, sin demostracion extra', async()=>{
     const V = await newDevice('visitante', { width: 390, height: 800 }, '');
     await V.page.goto(base + '/academia.html?nube=1#/'); await V.page.reload();
-    await until(async () => /Crear mi cuenta gratis/.test(await V.page.innerText('#acRoot')), 9000, 'invitacion a crear cuenta');
+    await V.page.waitForSelector('[data-hub-gratis="to-be"]', { timeout: 9000 });   // pagina principal: los dos cursos gratis con el mismo protagonismo
+    assert(await V.page.$('[data-hub-gratis="pasado-simple"]'), 'tarjeta de Pasado simple');
     const hrefs = await V.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
-    assert(hrefs.some(h => /miembros\.html\?modo=registro/.test(h)));
-    assert(!hrefs.some(h => /demo|leccion|evaluacion/.test(h || '')));
+    assert(!hrefs.some(h => /#\/curso\/[a-z-]+\/(demo|leccion|evaluacion)/.test(h || '')), 'sin demo ni contenido directo: ' + hrefs);   // la demostracion de Riso (riso-demo.html) si se permite
+    assert(hrefs.includes('riso-demo.html?origen=academia_inicio'), 'enlace a la demostracion de Riso');
+    for(const id of ['to-be', 'pasado-simple']){            // cada tarjeta lleva a su portada, y el registro vuelve a ese curso
+      await V.page.goto(base + '/academia.html?nube=1#/'); await V.page.waitForSelector('[data-hub-gratis="' + id + '"] a');
+      await V.page.click('[data-hub-gratis="' + id + '"] a');
+      await until(async () => (await V.page.evaluate(() => location.hash)) === '#/curso/' + id, 5000, 'portada de ' + id);
+      await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'invitacion a crear cuenta en ' + id);
+      const h2 = await V.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
+      assert(h2.includes('miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + id)), 'registro vuelve a ' + id + ': ' + h2);
+      assert(h2.includes('miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + id)), 'inicio de sesion vuelve a ' + id);
+    }
     await V.page.goto(base + '/academia.html?nube=1#/curso/to-be/demo'); await V.page.reload();
-    await until(async () => /Crear mi cuenta gratis/.test(await V.page.innerText('#acRoot')), 9000, 'la demo directa no abre para visitantes');
+    await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'la demo directa no abre para visitantes: se ve la portada con la invitacion a crear cuenta');
     assert.strictEqual(await V.page.$('.ac-card-act'), null);
     await V.ctx.close();
   });

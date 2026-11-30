@@ -70,6 +70,7 @@ var ACADEMIA = {
       gratis: true,   // completo con una cuenta gratis (el servidor lo decide: academia_courses.members_only = false)
       short: 'Am, is y are',
       tagline: 'Aprende a decir quién eres, cómo estás y dónde estás.',
+      ideal: 'Ideal para empezar desde cero.',
       goal: 'Al terminar podrás presentarte, hablar de otras personas y hacer y contestar preguntas con am, is y are.',
       topics: {
         forma: 'Elegir am, is o are',
@@ -3208,6 +3209,7 @@ var ACADEMIA = {
       "name": "Pasado simple",
       "gratis": true,
       "vocesLeo": 25,
+      "ideal": "Ideal si ya tienes conocimientos básicos.",
       "short": "Lo que pasó",
       "tagline": "Cuenta lo que hiciste ayer, el fin de semana o hace años.",
       "goal": "Al terminar podrás usar was y were, escribir y pronunciar los verbos con -ed, usar los irregulares más frecuentes, negar y preguntar con did y contar una historia corta en orden.",
