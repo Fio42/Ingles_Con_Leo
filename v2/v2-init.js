@@ -72,7 +72,9 @@
   /* English Rush y Modo aprender son páginas públicas e indexadas (C13): para visitantes y buscadores no se descarga
      nada de 2.0. Con sesión guardada se cargan los estilos y scripts al vuelo (como en miembros.html) y aparece la
      barra del alumno; el juego y las microlecciones no cambian. */
-  var lazyPublic = page === 'juego.html' || page === 'aprender.html';
+  /* practica.html (30-nov): la práctica gratis es pública para visitantes, pero una cuenta con sesión conserva aquí su
+     navegación de la app (Inicio · Academia · Practicar · Membresía · Perfil) en vez del menú público. */
+  var lazyPublic = page === 'juego.html' || page === 'aprender.html' || page === 'practica.html';
   if(lazyPublic) deferred = true;
   if(!deferred){
     /* Páginas privadas con sesión: la cabecera y la barra clásicas no se pintan nunca (antes se veían un instante
@@ -101,7 +103,7 @@
 
   /* miembros.html: nada de 2.0 se descarga para visitantes ni buscadores. Solo cuando la página
      muestra el área de miembro se cargan los estilos y scripts (en orden) y se enciende. */
-  var V = '20261211a';   // versión de todo lo que carga este archivo (súbela si cambia cualquiera de esos archivos)
+  var V = '20261213c';   // versión de todo lo que carga este archivo (súbela si cambia cualquiera de esos archivos)
   var CSS = ['v2-tokens.css', 'v2-base.css', 'v2-dark-auto.css', 'v3-ui.css', 'v2-screens.css', 'v2-lecciones.css', 'v2-paginas.css', 'v4-ui.css', 'v2-botones.css', 'v5-ui.css'];
   var JS = ['v3-art.js', 'v4-icons.js', 'v6-iconos.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js', 'v2-home.js'];
   var loading = false;
@@ -118,6 +120,8 @@
     var check = function(){
       if(shown('memberContent')){ obs.disconnect(); loadAll(); return; }
       if(shown('memberPreview')){ obs.disconnect(); loadAll(); return; }   /* C8: cuenta gratis o vencida: también en 2.0 */
+      /* 30-nov: con sesión, elegir el plan (menú «Membresía» o «Hazte miembro») no saca a la persona de su app */
+      if(hasSession && shown('loginPending')){ obs.disconnect(); loadAll(); return; }
       if(shown('gate')){ preDark(false); uncloak(); }
     };
     var obs = new MutationObserver(check);
@@ -127,6 +131,11 @@
   if(lazyPublic){
     if(!hasSession) return;
     JS = ['v3-art.js', 'v4-icons.js', 'v6-iconos.js', 'v3-sound.js', 'v2-kit.js', 'v2-data.js', 'v2-shell.js'];
+    /* practica.html ya trae v3-art, v4-icons, v3-sound y v2-kit (y parte de los estilos) para la práctica 2.0: solo se suma lo que falta */
+    if(page === 'practica.html'){
+      JS = ['v6-iconos.js', 'v2-data.js', 'v2-shell.js'];
+      CSS = ['v2-tokens.css', 'v2-base.css', 'v2-dark-auto.css', 'v2-screens.css', 'v2-paginas.css'];
+    }
     root.classList.add('v2-app');
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadAll); else loadAll();
     return;

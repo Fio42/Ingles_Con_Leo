@@ -96,10 +96,16 @@ const CAP = process.env.CAP;
     await V.goto(base + '/academia.html?nube=1&curso=to-be&desde=articulo-verbo-to-be'); await V.waitForTimeout(1500);
     assert.ok(/#\/curso\/to-be$/.test(V.url()), V.url());
     const reg = await V.$eval('#acRoot a[href^="miembros.html?modo=registro"]', a => a.getAttribute('href'));
-    assert.strictEqual(reg, 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=to-be'));
+    // 30-nov: el registro vuelve a la LECCIÓN del curso elegido (empezar=1: la primera o la que va), no solo a la portada
+    assert.strictEqual(reg, 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=to-be&empezar=1'));
     assert.strictEqual(await V.evaluate(() => sessionStorage.getItem('leo_ac_desde')), 'articulo-verbo-to-be');
   });
 
+  await test('INTENCIÓN: una cuenta gratis que vuelve del registro con empezar=1 cae directo en su lección de TO BE', async()=>{
+    await F.goto(base + '/academia.html?nube=1&curso=to-be&empezar=1&cuenta=nueva'); await F.waitForTimeout(2200);
+    assert.ok(/#\/curso\/to-be\/leccion\/[1-5]$/.test(F.url()), F.url());
+    assert.ok(!/empezar=1/.test(F.url()), 'el parámetro se limpia para no repetir el salto');
+  });
   await test('ARTÍCULO: una cuenta gratis que vuelve del registro (?curso=to-be&cuenta=nueva) cae en TO BE con sus 5 lecciones', async()=>{
     await F.goto(base + '/academia.html?nube=1&curso=to-be&cuenta=nueva'); await F.waitForTimeout(1800);
     assert.ok(/#\/curso\/to-be$/.test(F.url()), F.url());

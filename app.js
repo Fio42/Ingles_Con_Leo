@@ -714,7 +714,51 @@ function leoSessionAwarePublicNav(){
     });
   }catch(e){}
 }
+/* 30-nov · Navegación pública clara para VISITANTES: tres caminos distintos en vez de un solo «Entrar a miembros».
+   «Iniciar sesión» (miembros.html), «Crear cuenta gratis» (miembros.html?modo=registro) y «Membresía» (miembros.html?pagar=1:
+   paso 1 crear cuenta, paso 2 elegir plan). Solo cambian etiquetas y destinos de enlaces; los buscadores ven la página igual. */
+function leoVisitorPublicNav(){
+  try{
+    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if(page === 'miembros.html' || leoHasSavedSession() || isMemberUnlocked()) return;
+    const cta = document.querySelector('header .nav-cta');
+    if(cta && !cta.dataset.leoVisitor){
+      cta.dataset.leoVisitor = '1';
+      cta.textContent = 'Crear cuenta gratis';
+      cta.href = 'miembros.html?modo=registro';
+      const login = document.createElement('a');
+      login.href = 'miembros.html'; login.className = 'nav-login'; login.textContent = 'Entrar'; login.setAttribute('aria-label', 'Iniciar sesión');
+      cta.parentNode.insertBefore(login, cta);
+    }
+    const links = document.querySelector('header .nav-links');
+    if(links && !links.dataset.leoVisitor){
+      links.dataset.leoVisitor = '1';
+      links.querySelectorAll('a[href="miembros.html"]').forEach(a => { if(a.textContent.trim() === 'Miembros'){ a.textContent = 'Membresía'; a.href = 'miembros.html?pagar=1'; } });
+      /* Menú del celular (y pantallas medianas): entrar y crear cuenta también a la vista */
+      const l1 = document.createElement('a'); l1.href = 'miembros.html'; l1.className = 'nav-acc nav-acc-login'; l1.textContent = 'Iniciar sesión';
+      const l2 = document.createElement('a'); l2.href = 'miembros.html?modo=registro'; l2.className = 'nav-acc nav-acc-signup'; l2.textContent = 'Crear cuenta gratis';
+      links.appendChild(l1); links.appendChild(l2);
+    }
+    document.querySelectorAll('.mobile-nav:not(.mobile-nav--miembro) .mnav-item').forEach(btn => {
+      if(btn.getAttribute('onclick') !== "location.href='miembros.html'" || btn.dataset.leoVisitor) return;
+      btn.dataset.leoVisitor = '1';
+      Array.from(btn.childNodes).forEach(n => { if(n.nodeType === 3 && n.textContent.trim()) n.textContent = ' Entrar '; });
+      btn.setAttribute('aria-label', 'Iniciar sesión o crear cuenta');
+    });
+  }catch(e){}
+}
+/* Con sesión en la práctica gratis: sin «Sin registrarte» (ya tiene cuenta) y la invitación a la membresía va a elegir plan (no al Inicio). */
+function leoSessionPracticeTexts(){
+  try{
+    if(!(leoHasSavedSession() || isMemberUnlocked())) return;
+    const lead = document.getElementById('practicaLead');
+    if(lead) lead.textContent = 'Elige tu nivel y una habilidad y empieza ahora. Tu progreso queda guardado en tu cuenta.';
+    document.querySelectorAll('a[data-membresia-sesion]').forEach(a => { a.href = 'miembros.html?plan=1'; });
+  }catch(e){}
+}
 try{ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', leoSessionAwarePublicNav); else leoSessionAwarePublicNav(); }catch(e){}
+try{ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', leoVisitorPublicNav); else leoVisitorPublicNav(); }catch(e){}
+try{ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', leoSessionPracticeTexts); else leoSessionPracticeTexts(); }catch(e){}
 
 /* Animación sutil al hacer scroll: las secciones marcadas con
    .reveal (o .reveal-stagger, para que sus hijos aparezcan uno a uno)
@@ -3498,7 +3542,7 @@ const LEO_VOLVER_PARAMS = {
   'plan-estudio.html': ['foco', 'tema', 'micro', 'habilidad', 'empezar'],
   'vocabulario.html': ['tema'],
   'listening.html': ['tema'],
-  'academia.html': ['curso']   // vuelve al curso exacto (p. ej. TO BE desde su artículo) despues de crear la cuenta o entrar
+  'academia.html': ['curso', 'empezar']   // vuelve al curso exacto (p. ej. TO BE desde su artículo); con empezar=1 abre su lección (la primera o la que va)
 };
 // Paginas que solo abren a miembros: si el destino es una de ellas, quien NO es miembro no debe ser devuelto ahi (lo rebotaria otra vez a miembros.html).
 const LEO_VOLVER_SOLO_MIEMBROS = ['plan-estudio.html', 'vocabulario.html', 'listening.html'];
@@ -4937,8 +4981,15 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
         <p class="upgrade-price"><strong>$2 USD al mes</strong>. Cancela cuando quieras.</p>
         <div class="summary-actions">
           <a href="miembros.html?pagar=1" class="btn btn-primary" onclick="trackLeoEvent('membership_cta_clicked')">Seguir practicando sin límite</a>
-          <a href="index.html" class="btn btn-ghost">Volver mañana</a>
+          <a href="miembros.html" class="btn btn-ghost">Volver mañana</a>
         </div>
+        ${window.ACADEMIA_LIVE ? `<div class="free-wall-cursos">
+          <p class="free-wall-cursos-t"><strong>¿Quieres seguir aprendiendo hoy gratis?</strong> Tus cursos gratis no gastan tus ${FREE_USER_DAILY_LIMIT} ejercicios del día:</p>
+          <div class="free-wall-cursos-l">
+            <a href="academia.html?curso=to-be&amp;empezar=1" class="btn btn-ghost" onclick="trackLeoEvent('free_wall_course_clicked', { curso: 'to-be' })">Curso TO BE</a>
+            <a href="academia.html?curso=pasado-simple&amp;empezar=1" class="btn btn-ghost" onclick="trackLeoEvent('free_wall_course_clicked', { curso: 'pasado-simple' })">Curso Pasado simple</a>
+          </div>
+        </div>` : ''}
         <div class="academia-demo-offer" data-academia-offer hidden></div>
         <p class="upgrade-note">Tus ${FREE_USER_DAILY_LIMIT} ejercicios gratis se renuevan mañana.</p>
       </div>`;
@@ -9731,7 +9782,7 @@ function leoAiPitchHtml(variant){
       <span class="ai-pitch-badge">${LEO_AI_ICON}Riso · Apoyo para miembros</span>
       <h3>${c.h}</h3>
       <p>${c.p}</p>
-      <a href="miembros.html#leo-ai" class="btn btn-primary" onclick="if(typeof trackLeoEvent==='function')trackLeoEvent('leo_ai_pitch_clicked',{variant:'${variant}'})">${c.cta} →</a>
+      <a href="${leoHasSavedSession() ? 'miembros.html?plan=1' : 'miembros.html#leo-ai'}" class="btn btn-primary" onclick="if(typeof trackLeoEvent==='function')trackLeoEvent('leo_ai_pitch_clicked',{variant:'${variant}'})">${c.cta} →</a>
       <p class="ai-pitch-note">Membresía de $2 USD al mes. Cancela cuando quieras.</p>
     </div>`;
 }
@@ -9846,7 +9897,7 @@ function renderFreeSessionSummary({ title, score, topics, results }){
       <div class="summary-unlock">
         <p class="summary-unlock-label">Esto es una muestra del sistema.</p>
         <p class="summary-unlock-copy">Como miembro, el sistema recuerda tu progreso, conecta tus errores y te guía con el Método Leo: qué practicar, las clases interactivas del Profe Leo y la ayuda de Riso cuando la necesitas.</p>
-        <a href="miembros.html" class="btn btn-primary btn-block">Descubrir el sistema completo</a>
+        <a href="${leoHasSavedSession() ? 'miembros.html?plan=1' : 'miembros.html'}" class="btn btn-primary btn-block">Descubrir el sistema completo</a>
       </div>`}
     </div>`;
 }
@@ -10497,6 +10548,12 @@ function initFreePractice({ levelsEl, tabsEl, headEl, bodyEl }){
         '<p style="margin:8px 0 0;font-size:13px;color:var(--ink-faint);text-align:center;">Nivel ' + ((LEVEL_META[currentLevel] && LEVEL_META[currentLevel].label) || currentLevel) + '. Si no es el tuyo, cámbialo en las tarjetas de abajo.</p>';
       levelsEl.parentNode.insertBefore(qs, levelsEl);
       qs.querySelector('[data-quick-start]').addEventListener('click', ()=>{ trackLeoEvent('practice_quick_start_clicked', { level: currentLevel }); focusFirstQuestion(); });
+    }
+    /* «Practicar ahora» del Inicio de la cuenta (practica.html?empezar=1): baja directo a la primera pregunta, en su nivel.
+       Abrir la página no gasta ejercicios (solo cuentan las respuestas) y con el límite del día alcanzado se ve el aviso de siempre. */
+    if(sp.get('empezar') === '1' && !sp.get('tema') && !freeDailyLimitReached()){
+      setTimeout(focusFirstQuestion, 400);
+      try{ history.replaceState(null, '', location.pathname + location.search.replace(/([?&])empezar=1(&|$)/, function(m, a, b){ return b ? a : ''; }).replace(/[?&]$/, '') + location.hash); }catch(e){}
     }
   }catch(e){}
   // Memoria de la cuenta gratis: tarjeta con lo que costó (no existe para invitados). Se repinta al llegar el progreso de la nube.

@@ -2922,3 +2922,34 @@ html:not([data-theme="light"]) .cp-btn-wa{background:#138A50!important}
 @media(min-width:900px) and (max-width:1099px){.nav-links{gap:12px!important;font-size:.86rem!important}}
 
 /* ===== FIN TEMA 2.0 ===== */
+
+/* 30-nov · Navegación pública para visitantes (app.js, leoVisitorPublicNav): «Iniciar sesión», «Crear cuenta gratis» y «Membresía» por separado */
+.nav .nav-login{display:none;align-items:center;font-weight:700;font-size:0.95rem;color:var(--ink-soft);margin-right:10px;white-space:nowrap;}
+.nav .nav-login:hover{color:var(--ink);}
+.nav-links .nav-acc{display:none;}
+@media(max-width:899px){
+  .nav-links.mnav-open .nav-acc{display:block;}
+  .nav-links.mnav-open .nav-acc-signup{color:var(--blue);font-weight:800;}
+}
+@media(min-width:1200px){.nav .nav-login{display:inline-flex;}}
+/* El menú de escritorio no debe ensanchar la página (ya pasaba por pocos píxeles en 900 y 1100 px) */
+@media(min-width:900px) and (max-width:1023px){.nav-links{gap:7px!important;font-size:0.8rem!important;}}
+@media(min-width:1100px) and (max-width:1199px){html .nav-links{gap:9px!important;font-size:0.84rem!important;}.nav .nav-cta{padding:10px 14px;font-size:0.9rem;}}
+/* Muro del límite diario: los cursos gratis como alternativa (no gastan los ejercicios del día) */
+.free-wall-cursos{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+.free-wall-cursos-t{margin:0 0 10px;font-size:0.95rem;line-height:1.5;color:var(--ink-soft);}
+.free-wall-cursos-l{display:flex;flex-wrap:wrap;gap:8px;}
+.free-wall-cursos-l .btn{flex:1 1 160px;}
+/* 30-nov · «Hazte miembro»: pasos claros (crear cuenta, elegir plan) en miembros.html */
+.pay-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;}
+.pay-steps li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink-faint);font-size:0.86rem;line-height:1.3;}
+.pay-steps li b{font-size:0.74rem;letter-spacing:.04em;text-transform:uppercase;}
+.pay-steps li span{font-weight:800;font-size:0.95rem;color:var(--ink-soft);}
+.pay-steps li.is-now{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-deep);}
+.pay-steps li.is-now span{color:var(--ink);}
+.pay-steps li.is-done{border-color:#BBE5CB;color:#166534;}
+.pay-steps li.is-done span::before{content:'✓ ';}
+.pay-steps-price{margin:0 0 14px;font-size:0.92rem;line-height:1.5;color:var(--ink-soft);text-align:center;}
+#loginPending .pay-steps{margin-bottom:14px;}
+html[data-theme="dark"] .pay-steps li.is-done{border-color:rgba(46,196,120,.45);color:#5BE3A5;}
+.pay-steps[hidden],.pay-steps-price[hidden]{display:none;}

@@ -103,6 +103,9 @@
   try{
     var cq = /[?&]curso=([a-z0-9-]{1,60})(?:&|$)/.exec(location.search);
     if(cq && (!location.hash || location.hash === '#' || location.hash === '#/')) history.replaceState(null, '', location.pathname + location.search + '#/curso/' + cq[1]);
+    /* ?curso=X&empezar=1 (regreso tras crear la cuenta o entrar desde la portada, o los cursos gratis del límite diario):
+       quien puede abrir el curso va directo a su lección: la primera o la que va. Nunca reinicia un curso con avance. */
+    if(cq && /[?&]empezar=1(&|$)/.test(location.search) && window.__acEmpezar === undefined) window.__acEmpezar = cq[1];
   }catch(e){}
   function track(name, params){
     params = params || {};
@@ -1187,6 +1190,12 @@
 
   /* ---- Curso ---- */
   function viewCourse(){
+    if(window.__acEmpezar === courseId){
+      window.__acEmpezar = '';
+      var nl0 = nextLesson(), limpia = location.search.replace(/([?&])empezar=1(&|$)/, function(m, a, b){ return b ? a : ''; }).replace(/[?&]$/, '');
+      try{ history.replaceState(null, '', location.pathname + limpia + (nl0 ? CB + '/leccion/' + nl0.n : CB)); }catch(e){}
+      if(nl0){ route(); return; }
+    }
     setTabs('ruta'); setTitle(COURSE.title);
     root.textContent = '';
     root.appendChild(el('a', { href: '#/', class: 'ac-back', text: '← Mi ruta' }));
@@ -1736,7 +1745,11 @@
         risoLinea('final_gratis'),
         el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
       ]));
+      /* 30-nov: el otro curso gratis, a un toque (si todavía no tiene sus lecciones completas) */
+      var otroG = null;
+      try{ Object.keys(SHELL.apps).some(function(id){ if(id === courseId) return false; var ap = SHELL.apps[id]; if(!ap || !(ap.primary || ap.visible())) return false; var v = ap.view(); if(v.gratis && v.done < v.total){ otroG = v; return true; } return false; }); }catch(e){}
       root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
+        otroG ? el('a', { href: '#/curso/' + otroG.id, class: 'ac-btn ac-btn-outline ac-btn-wide', 'data-otro-gratis': otroG.id, onclick: function(){ track('otro_curso_gratis', { curso: otroG.id, desde_curso: courseId }); } }, [(otroG.done ? 'Seguir ' : 'Hacer gratis ') + otroG.name]) : null,
         el('a', { href: '#/logros', class: 'ac-btn ac-btn-outline ac-btn-wide', text: 'Ver mi insignia' }),
         link(CB, 'Volver al curso', 'ac-btn ac-btn-quiet ac-btn-wide')
       ]));
@@ -1900,8 +1913,8 @@
         sub: 'Lección ' + t.n + ': ' + t.title + (r ? ' · la dejaste a medias' : '') };
       return { href: CB + '/evaluacion', text: 'Hacer la evaluación final', sub: 'Terminaste las ' + COURSE.lessons.length + ' lecciones' };
     }
-    if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Empezar curso gratis',
-      sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId), text: 'Ya tengo cuenta: iniciar sesión' } };
+    if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId + '&empezar=1'), text: 'Empezar curso gratis',
+      sub: 'Solo necesitas tu cuenta gratis', alt: { href: 'miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + courseId + '&empezar=1'), text: 'Ya tengo cuenta: iniciar sesión' } };
     if((mode === 'anon' || mode === 'free') && !free){
       var th = mode === 'free' ? tobeHecho() : 0, sig = th ? siguienteTrasTobe() : null, esSig = !!(sig && sig.id === courseId);
       var gl = gratisVisibles();
@@ -1989,8 +2002,13 @@
     var best = opts.open ? s.exam.best : null, ready = opts.open && doneCount() === COURSE.lessons.length;
     var examInner = [
       el('span', { class: 'ac-ln ac-ln-exam' + (best !== null && best >= CFG.passPct ? ' is-done' : ''), 'aria-hidden': 'true', text: best !== null && best >= CFG.passPct ? '✓' : '★' }),
-      el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: opts.open ? 'Evaluación final (práctica)' : 'Evaluación final' }),
-        el('span', { class: 'ac-lesson-s', text: opts.open ? (ready ? (best !== null ? 'Mejor práctica: ' + best + ' %' : CFG.examSize + ' preguntas · práctica, no certifica') : 'Se recomienda al terminar las lecciones. Puedes presentarla antes.') : 'Apruébala y gana la insignia del curso.' })])
+      /* 30-nov: con la cuenta conectada la evaluación es la real (da la insignia). «(práctica)» queda solo para el piloto local sin nube.
+         La insignia reconoce el curso; no es un certificado oficial de nivel. */
+      el('span', { class: 'ac-lesson-b' }, [el('span', { class: 'ac-lesson-t', text: opts.open && !NUBE ? 'Evaluación final (práctica)' : 'Evaluación final' }),
+        el('span', { class: 'ac-lesson-s', text: !opts.open ? 'Apruébala y gana la insignia del curso.'
+          : !NUBE ? (ready ? (best !== null ? 'Mejor práctica: ' + best + ' %' : CFG.examSize + ' preguntas · práctica, no certifica') : 'Se recomienda al terminar las lecciones. Puedes presentarla antes.')
+          : best !== null ? 'Mejor resultado: ' + best + ' %' + (best >= CFG.passPct ? ' · insignia ganada' : ' · apruébala con ' + CFG.passPct + ' % y gana la insignia')
+          : (ready ? CFG.examSize + ' preguntas · apruébala y gana la insignia del curso (no es un certificado oficial de nivel)' : 'Se recomienda al terminar las lecciones. Puedes presentarla antes.') })])
     ];
     if(opts.open) examInner.push(el('span', { class: 'ac-course-go', 'aria-hidden': 'true', text: '›' }));
     ol.appendChild(el('li', { class: 'ac-lesson ac-lesson-exam' + (ready && best === null ? ' is-next' : '') }, [opts.open ? el('a', { href: CB + '/evaluacion', class: 'ac-lesson-a' }, examInner) : el('div', { class: 'ac-lesson-a' }, examInner)]));
@@ -2021,7 +2039,7 @@
     } else if(mode === 'anon'){
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Haz el curso TO BE gratis' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Crea tu cuenta gratis y haz el curso completo: 5 lecciones cortas, la evaluación y tu primera insignia.' }));
-      box.appendChild(el('a', { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId), class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Crear mi cuenta gratis' }));
+      box.appendChild(el('a', { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId + '&empezar=1'), class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Crear mi cuenta gratis' }));
     } else if(mode === 'free'){
       var d = ACC && ACC.demo ? ACC.demo : null, left = ACC && ACC.daily ? ACC.daily.remaining : null;
       if(d && d.available || (d && d.resumable)){
@@ -2161,6 +2179,8 @@
     }
     if(DEMO && parts[0] === 'curso' && parts[1] === courseId && parts[2] === 'demo'){ viewDemo(); return true; }
     if(PRIMARY && !parts.length && (mode === 'anon' || mode === 'free')){ viewHub(); return true; }
+    /* «Mis logros» sin cuenta: no hay insignias que mostrar; se ve la página principal de la academia (antes salía la portada de TO BE) */
+    if(PRIMARY && parts[0] === 'logros' && mode === 'anon'){ viewHub(); return true; }
     viewPresentation();
     return true;
   }
@@ -2314,14 +2334,14 @@
 
   function route(){ SHELL.route(); }
   /* Dibuja lo que corresponde a esta direccion (parts = la ruta del hash separada por /). */
-  /* «Practicar» de la academia: cada cuenta va directo a SU práctica. Los miembros, a la práctica de miembros (con sus
-     errores por repasar); las cuentas gratis y los visitantes, a la práctica gratis (practica.html). Antes todas iban a
+  /* «Practicar» de la academia: cada cuenta va directo a SU práctica. Los miembros, a su práctica principal (practica-miembros.html;
+     el repaso de errores tiene su acceso propio, «Repasar mis errores»); las cuentas gratis y los visitantes, a la práctica gratis (practica.html). Antes todas iban a
      practica-miembros.html y una cuenta gratis rebotaba a su Inicio, donde tenía que pulsar otra vez «Practicar ahora». */
   function esMiembroCuenta(){
     if(ACC) return !!ACC.member;
     try{ return !!localStorage.getItem('leo_member_hint'); }catch(e){ return false; }
   }
-  function practicarDestino(){ return esMiembroCuenta() ? 'practica-miembros.html#errores' : 'practica.html'; }
+  function practicarDestino(){ return esMiembroCuenta() ? 'practica-miembros.html' : 'practica.html'; }
   function dispatch(parts){
     if(parts[0] === 'practicar' && document.documentElement.classList.contains('v2') && !(NUBE && mode === 'pending')){ location.replace(practicarDestino()); return; }
     if(gate(parts)) return;

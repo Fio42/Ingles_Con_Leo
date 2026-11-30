@@ -18,9 +18,11 @@
               'errores.html':'practicar', 'progreso.html':'progreso',
               'gramatica.html':'practicar', 'vocabulario.html':'practicar', 'listening.html':'practicar', 'speaking.html':'practicar', 'writing.html':'practicar',
               'mixto.html':'practicar', 'lectura.html':'practicar', 'clases.html':'practicar', 'examenes.html':'practicar', 'toefl.html':'practicar', 'ielts.html':'practicar',
-              'toeic.html':'practicar', 'cambridge.html':'practicar', 'aprender.html':'practicar', 'juego.html':'practicar' };
+              'toeic.html':'practicar', 'cambridge.html':'practicar', 'aprender.html':'practicar', 'juego.html':'practicar', 'practica.html':'practicar' };
   var current = APP[page];
   if(!current) return;
+  /* Menú de la cuenta gratis (30-nov): «Membresía» lleva directo a elegir el plan (miembros.html?plan=1). Se marca activa ahí. */
+  if(page === 'miembros.html' && /[?&](plan|pagar)=1(&|$)/.test(location.search)) current = 'membresia';
 
   var MAS = '<svg class="ico nav-ico" viewBox="0 0 32 32" aria-hidden="true"><g class="nav-ico__body" stroke-width="2.4" stroke-linejoin="round"><rect x="4.5" y="4.5" width="9.5" height="9.5" rx="3"/><rect x="18" y="4.5" width="9.5" height="9.5" rx="3"/><rect x="4.5" y="18" width="9.5" height="9.5" rx="3"/><rect x="18" y="18" width="9.5" height="9.5" rx="3"/></g><g class="nav-ico__detail"></g></svg>';
   /* C8: la barra se adapta a los accesos de la cuenta. Sin membresía activa (cuenta gratis o vencida) Practicar lleva
@@ -29,7 +31,7 @@
   var nonMember = (function(){ try{ return !localStorage.getItem('leo_member_hint'); }catch(e){ return false; } })();
   function items(){ return nonMember ? [
     { k:'inicio', t:'Inicio', h:'miembros.html' }, { k:'academia', t:'Academia', h:'academia.html' },
-    { k:'practicar', t:'Practicar', h:'practica.html' }, { k:'perfil', t:'Perfil' }
+    { k:'practicar', t:'Practicar', h:'practica.html' }, { k:'membresia', t:'Membresía', h:'miembros.html?plan=1' }, { k:'perfil', t:'Perfil' }
   ] : [
     { k:'inicio', t:'Inicio', h:'miembros.html' }, { k:'academia', t:'Academia', h:'academia.html' },
     { k:'practicar', t:'Practicar', h:'practica-miembros.html' }, { k:'progreso', t:'Progreso', h:'progreso.html' }, { k:'perfil', t:'Perfil' }
@@ -305,13 +307,17 @@
     var go = function(){
       if(vis(mc)){ obs.disconnect(); window.ICL_V2.activate(); build(); return; }
       /* C8: cuenta gratis o vencida con sesión: misma barra 2.0 (sin Progreso, con la práctica gratis) */
-      if(vis(pv)){ obs.disconnect(); nonMember = true; window.ICL_V2.activate(); html.classList.add('v2-preview'); build(); }
+      if(vis(pv)){ obs.disconnect(); nonMember = true; window.ICL_V2.activate(); html.classList.add('v2-preview'); build(); return; }
+      /* 30-nov: elegir el plan con sesión (cuenta gratis o vencida): misma barra de la app, con «Membresía» marcada */
+      if(lp && vis(lp) && hasSession()){ obs.disconnect(); nonMember = true; window.ICL_V2.activate(); html.classList.add('v2-preview', 'v2-pay'); build(); }
     };
+    var lp = d.getElementById('loginPending');
     var obs = new MutationObserver(go);
     obs.observe(mc, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
     if(pv) obs.observe(pv, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    if(lp) obs.observe(lp, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
     go();
-  } else if((page === 'academia.html' || page === 'juego.html' || page === 'aprender.html') && !hasSession()){
+  } else if((page === 'academia.html' || page === 'juego.html' || page === 'aprender.html' || page === 'practica.html') && !hasSession()){
     /* Visitantes en la Academia, English Rush o Modo aprender: su página pública de siempre, sin la barra de la app */
   } else {
     build();

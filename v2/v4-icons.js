@@ -57,7 +57,9 @@
     academia: N('<path d="M3.5 12.5 16 6.5l12.5 6-12.5 6z"/><path d="M8.5 15.5v5.2c0 1.9 3.4 3.8 7.5 3.8s7.5-1.9 7.5-3.8v-5.2"/>', '<path d="M28.5 12.5v7"/>'),
     practicar: N('<path d="M21 5.6a2.2 2.2 0 0 1 3.1 0l2.3 2.3a2.2 2.2 0 0 1 0 3.1L13 24.4l-6.2 1.5 1.5-6.2z"/>', '<path d="m18.6 8 5.4 5.4"/>'),
     progreso: N('<rect x="5" y="17" width="5.5" height="10" rx="1.8"/><rect x="13.25" y="11.5" width="5.5" height="15.5" rx="1.8"/><rect x="21.5" y="6" width="5.5" height="21" rx="1.8"/>', ''),
-    perfil: N('<circle cx="16" cy="11" r="5.5"/><path d="M5.5 27c1.4-5 5.4-7.5 10.5-7.5s9.1 2.5 10.5 7.5z"/>', '')
+    perfil: N('<circle cx="16" cy="11" r="5.5"/><path d="M5.5 27c1.4-5 5.4-7.5 10.5-7.5s9.1 2.5 10.5 7.5z"/>', ''),
+    /* Membresía (solo cuentas gratis): corona sencilla, misma familia de trazo */
+    membresia: N('<path d="M5 10.5l5.6 4.8L16 6.5l5.4 8.8 5.6-4.8-2.3 13H7.3z"/>', '<path d="M8 27.5h16"/>')
   };
   Object.keys(NAV).forEach(function(k){ A.NAV_ICO[k] = NAV[k]; });
 

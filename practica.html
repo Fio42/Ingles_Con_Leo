@@ -31,10 +31,10 @@
 <!-- Fase 5 (CLS): la fuente llega antes de pintar el texto, así las líneas no cambian de tamaño al cargar. -->
 <link rel="preload" href="v2/fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="v2/fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261206t6">
+<link rel="stylesheet" href="style.css?v=20261213c">
 <link rel="stylesheet" href="v2/v3-ui.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-lecciones.css?v=20261201b">
-<link rel="stylesheet" href="v2/v4-ui.css?v=20261202a"><link rel="stylesheet" href="v2/v2-botones.css?v=20261207d4"><link rel="stylesheet" href="v2/v5-ui.css?v=20261212b">
+<link rel="stylesheet" href="v2/v4-ui.css?v=20261202a"><link rel="stylesheet" href="v2/v2-botones.css?v=20261207d4"><link rel="stylesheet" href="v2/v5-ui.css?v=20261213c">
 <link rel="stylesheet" href="v2/v2-gratis.css?v=20261201a">
 <link rel="preload" as="style" href="chatbot.css?v=20261124b">
 <link rel="stylesheet" href="chatbot.css?v=20261124b" media="print" onload="this.media='all'">
@@ -50,6 +50,8 @@
 </script>
 <!-- Google tag (gtag.js) -->
 <script src="error-monitor.js?v=20261007e"></script>
+<!-- Ingles con Leo 2.0: con sesion iniciada, la practica conserva la barra de la app. Visitantes y buscadores: sin cambios. -->
+<script src="v2/v2-init.js?v=20261213c"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DRL810MYR"></script>
 <script src="meta-pixel.js"></script>
 <script>
@@ -142,7 +144,7 @@ setTimeout(window.leoShowLate,6000);
     <div class="wrap">
       <span class="badge badge-free">Gratis</span>
       <h1 style="margin-top:14px;">Elige tu nivel y practica</h1>
-      <p class="lead">Elige tu nivel y una habilidad y empieza ahora. Sin registrarte, sin tarjeta.</p>
+      <p class="lead" id="practicaLead">Elige tu nivel y una habilidad y empieza ahora. Sin registrarte, sin tarjeta.</p>
       <p style="margin-top:8px;font-size:14px;color:var(--ink-faint);">¿No sabes cuál es tu nivel? <a href="test-de-nivel-de-ingles.html" style="color:var(--blue);font-weight:600;">Haz el test de nivel gratis</a>.</p>
       <div id="newAccountBanner" role="status" style="display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(37,62,204,0.08);border:1px solid rgba(37,62,204,0.25);font-size:15px;line-height:1.5;"></div>
     </div>
@@ -166,7 +168,7 @@ setTimeout(window.leoShowLate,6000);
         <div class="practice-members-copy">
           <h3>Esto es una muestra del sistema</h3>
           <p>Como miembro, el sistema recuerda tu progreso, conecta tus errores y te dice qué practicar después, con el método del Profe Leo y Riso cuando necesitas una explicación extra.</p>
-          <a href="miembros.html" class="btn btn-primary" style="width:fit-content;">Descubrir el sistema completo <span aria-hidden="true">→</span></a>
+          <a href="miembros.html" class="btn btn-primary" data-membresia-sesion style="width:fit-content;">Descubrir el sistema completo <span aria-hidden="true">→</span></a>
           <p class="practice-members-price">$2 USD al mes. Cancela cuando quieras.</p>
         </div>
         <div class="practice-members-benefits" aria-label="Beneficios de ser miembro">
@@ -337,10 +339,10 @@ setTimeout(window.leoShowLate,6000);
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
 <script src="leo-visual.js?v=20261210b"></script>
-<script src="app.js?v=20261211a"></script>
+<script src="app.js?v=20261213c"></script>
 <!-- 2.0 en la práctica gratis: mismas piezas de presentación que miembros (sonidos, combos, Profe Leo, resultados). Sin cambios de límites. -->
 <script src="v2/v3-art.js?v=20261211a" defer></script>
-<script src="v2/v4-icons.js?v=20261201a" defer></script>
+<script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-gratis.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261211a" defer></script>

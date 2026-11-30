@@ -422,8 +422,9 @@ async function until(fn, ms, what){
       await until(async () => (await V.page.evaluate(() => location.hash)) === '#/curso/' + id, 5000, 'portada de ' + id);
       await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'invitacion a crear cuenta en ' + id);
       const h2 = await V.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
-      assert(h2.includes('miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + id)), 'registro vuelve a ' + id + ': ' + h2);
-      assert(h2.includes('miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + id)), 'inicio de sesion vuelve a ' + id);
+      /* 30-nov: registro e inicio de sesión vuelven a la lección del curso elegido (empezar=1) */
+      assert(h2.includes('miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + id + '&empezar=1')), 'registro vuelve a ' + id + ': ' + h2);
+      assert(h2.includes('miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + id + '&empezar=1')), 'inicio de sesion vuelve a ' + id);
     }
     await V.page.goto(base + '/academia.html?nube=1#/curso/to-be/demo'); await V.page.reload();
     await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'la demo directa no abre para visitantes: se ve la portada con la invitacion a crear cuenta');

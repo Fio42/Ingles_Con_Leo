@@ -109,6 +109,14 @@ a{color:var(--brand)}
   function ev(n, p){ try{ if(typeof window.gtag === 'function') window.gtag('event', n, p || {}); }catch(e){} }
   ev('riso_demo_vista', { origen: (new URLSearchParams(location.search).get('origen') || 'directo').slice(0, 30) });
   document.addEventListener('click', function(e){ var a = e.target.closest('[data-riso-demo]'); if(a) ev('riso_demo_clic', { destino: a.getAttribute('data-riso-demo') }); });
+  /* 30-nov: un miembro activo no ve invitaciones a comprar la membresía que ya tiene (pista leo_member_hint de backend.js) */
+  var miembro = false; try{ miembro = !!localStorage.getItem('leo_member_hint'); }catch(e){}
+  if(miembro){
+    var pay = document.querySelector('a[data-riso-demo="membresia"]'); if(pay) pay.remove();
+    var h = document.getElementById('cta'); if(h) h.textContent = 'Riso está incluido en tu membresía';
+    var p = h && h.nextElementSibling; if(p && p.tagName === 'P') p.textContent = 'Como miembro ya tienes todos los cursos de la academia, la práctica sin límite y la ayuda de Riso:';
+    var top = document.querySelector('.top a[href="miembros.html"]'); if(top) top.textContent = 'Mi cuenta';
+  }
 })();
 </script>
 </body>

@@ -534,3 +534,6 @@ html[data-theme="dark"] .ac-hub-tag.is-mem{color:#C3CEFF;background:rgba(99,125,
   .ac-hub-stats strong{font-size:1.35rem;flex:none}
   .ac-hub-stats span{font-size:.88rem;line-height:1.25}
 }
+
+/* 30-nov: en la app, la regla general de H1 agrandaba el título pequeño «Academia Inglés con Leo» de las portadas */
+html.v2.v2-app .ac-wrap h1.ac-eyebrow,html.v2.v2-app .ac-wrap h1.ac-cover-crumb{font-size:.78rem!important;line-height:1.3!important;letter-spacing:.06em;margin:0 0 8px!important}

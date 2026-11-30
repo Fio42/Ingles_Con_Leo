@@ -406,4 +406,8 @@ html[data-theme="dark"] .k-hico__img:not(.k-hico__img--oscuro){filter:drop-shado
   .k-scope .k-nav__label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .k-scope .k-v5-hi,.k-scope .k-v5-route__grid,.k-scope .k-v5-route__grid > *{min-width:0;max-width:100%}
   .k-scope .k-v5-hi .v2-h1{overflow-wrap:anywhere}
+  /* Tarjeta «Tu clase de hoy»: emblema más pequeño para que el título y el botón respiren */
+  .k-scope .k-v5-mision__art,.k-scope .k-v5-mision__art svg{width:72px;height:72px}
+  .k-scope .k-v5-mision h2{max-width:calc(100% - 68px);font-size:24px}
+  .k-scope .k-v5-mision .btn{font-size:16px;padding-left:12px;padding-right:12px}
 }

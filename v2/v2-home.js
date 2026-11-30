@@ -188,19 +188,31 @@
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
     var vis = function(id){ var e = d.getElementById(id); return !!(e && getComputedStyle(e).display !== 'none'); };
     var also = [];
-    if(vis('previewAcademia')) also.push(task('academia.html#/curso/to-be', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
-    /* Segundo curso gratis (decisión de Leo, 30-nov): sale aquí solo cuando Pasado simple se lance (PASADO_SIMPLE_PUBLICO). */
-    if(vis('previewAcademia') && PASADO_SIMPLE_PUBLICO) also.push(task('academia.html#/curso/pasado-simple', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso Pasado simple gratis', 'Con el Profe Leo, evaluación e insignia', false));
+    /* 30-nov (P4): los dos cursos gratis con el mismo peso que la práctica diaria, con sus insignias reales; si hay un curso
+       gratis empezado, arriba una tarjeta para seguir su lección (el mismo componente del Inicio de miembro). Solo usa el avance
+       real (academia_progress); nada nuevo en la base. */
+    var FREE = [];
+    if(vis('previewAcademia')){ FREE.push({ id: 'to-be', name: 'TO BE', sub: '5 lecciones, evaluación e insignia' }); if(PASADO_SIMPLE_PUBLICO) FREE.push({ id: 'pasado-simple', name: 'Pasado simple', sub: '5 lecciones, evaluación e insignia' }); }
+    var shapeOf = function(id){ try{ var i = V2D.courseOrder().indexOf(id); for(var k = 0; k < K.STAGES.length; k++){ if(i >= K.STAGES[k].from && i < K.STAGES[k].to) return K.STAGES[k].shape; } }catch(e){} return 'circle'; };
+    var nEj = (typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : 6);
+    var freeGrid = '<section class="v2-stack-sm" aria-labelledby="v2FreeT"><h2 class="v2-eyebrow" id="v2FreeT">Gratis con tu cuenta</h2><div class="v2-free-grid">' +
+      '<a class="v2-free-card v2-free-card--practica" href="practica.html?empezar=1" data-v2-free><span class="v2-free-card__em v2-free-card__ic" aria-hidden="true">' + ((A.HERO && A.HERO.practicar) || (A.NAV_ICO || {}).practicar || '') + '</span>' +
+        '<span class="v2-free-card__t"><small>Tu práctica de hoy</small><b>' + nEj + ' ejercicios al día</b><em>Con la explicación del Profe Leo</em></span><span class="btn btn--sm v2-free-card__go">Practicar ahora</span></a>' +
+      FREE.map(function(c){ return '<a class="v2-free-card" href="academia.html#/curso/' + c.id + '" data-free-go="' + c.id + '"><span class="v2-free-card__em" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 56 }) + '</span>' +
+        '<span class="v2-free-card__t"><small>Curso completo gratis</small><b>' + esc(c.name) + '</b><em data-free-st="' + c.id + '">' + c.sub + '</em></span><span class="btn btn--sm btn--secondary v2-free-card__go" data-free-btn="' + c.id + '">Ver el curso</span></a>'; }).join('') +
+      '</div></section>';
     if(vis('previewModoAprender')) also.push(task('aprender.html', I4.bulb || A.STK.bulb, 'mend', 'Tu primera microlección', '3 minutos, solo mirando y escuchando', false));
     also.push(task('juego.html', (A.iconoListo && A.iconoListo('rush')) ? A.iconoLeo('rush', 'lg') : (I4.rush || A.STK.rush), (A.iconoListo && A.iconoListo('rush')) ? 'hero' : 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
     var act = d.getElementById('previewActivateBtn');
     var html = '<div class="v2-screen v2-home v2-stack v2-preview-home">' +
       '<header><h1 class="v2-h1">Hola' + (name ? ', ' + esc(name) : '') + '</h1><p class="v2-sub">' + (lapsed ? 'Tu membresía no está activa. Tu progreso y tus insignias siguen aquí.' : 'Tu cuenta gratis está lista.') + '</p></header>' +
+      '<div data-free-mision></div>' +
+      (FREE.length ? freeGrid :
       '<section class="v2-next" aria-labelledby="v2PvT"><span class="v2-next__eyebrow">' + (lapsed ? 'Mientras tanto, gratis' : 'Tu práctica de hoy') + '</span>' +
-        '<h2 id="v2PvT">' + (typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : 6) + ' ejercicios gratis al día</h2><p>Con la explicación del Profe Leo. Tu racha y tu progreso quedan guardados.</p><div class="v2-next__meta"></div>' +
-        '<a class="btn btn--lg btn--block" href="practica.html" data-v2-free>Practicar ahora</a></section>' +
+        '<h2 id="v2PvT">' + nEj + ' ejercicios gratis al día</h2><p>Con la explicación del Profe Leo. Tu racha y tu progreso quedan guardados.</p><div class="v2-next__meta"></div>' +
+        '<a class="btn btn--lg btn--block" href="practica.html?empezar=1" data-v2-free>Practicar ahora</a></section>') +
       (!lapsed && !guiaCerrada() ? '<div class="v2-riso-guia" id="v2RisoGuia"><img src="riso/img/riso-neutro.webp" alt="" width="38" height="46" loading="lazy"><button type="button" class="v2-riso-guia__a" data-riso-guia>¿No sabes por dónde empezar? <b>Riso te guía</b></button><button type="button" class="v2-riso-guia__x" aria-label="Cerrar la guía de Riso" data-riso-guia-x>×</button></div>' : '') +
-      '<section class="v2-stack-sm"><h2 class="v2-eyebrow">También gratis</h2>' + also.join('') + '</section>' +
+      (also.length ? '<section class="v2-stack-sm"><h2 class="v2-eyebrow">También gratis</h2>' + also.join('') + '</section>' : '') +
       /* Riso, beneficio principal de la membresía (estrategia 30-nov): una tarjeta propia, no escondida en la lista. Lleva a la demostración preparada. */
       (!lapsed ? '<a class="v2-riso-pv" href="riso-demo.html?origen=inicio_gratis" data-riso-demo-link="inicio_gratis"><img src="riso/img/riso-neutro.webp" alt="" width="44" height="52" loading="lazy"><span><b>Riso, tu asistente de inglés con IA</b><small>Entiende tus errores y recibe explicaciones personalizadas. Incluido en la membresía · mira una demostración</small></span></a>' : '') +
       (act ? '<section class="v2-invite"><span class="v2-task__ic v2-task__ic--brand">' + (I4.trophy || A.STK.trophy) + '</span><div><b>' + (lapsed ? 'Vuelve donde lo dejaste' : 'Practica sin límite') + '</b><p>' + (lapsed ? 'Reactiva por $2 USD al mes y retoma la Academia, la práctica sin límite y Riso.' : 'Todos los cursos, la práctica sin límite y Riso, tu asistente de inglés con IA, por $2 USD al mes.') + '</p>' +
@@ -218,6 +230,23 @@
     if(grid && slot) slot.appendChild(grid);
     pv.classList.add('v2-pv-on');
     pvScreen = el;
+    /* Avance real de los cursos gratis: estado de cada tarjeta y, si hay uno empezado, «Tu clase de hoy» arriba */
+    if(FREE.length) Promise.resolve(V2D.academy()).then(function(courses){
+      if(!courses || pvScreen !== el) return;
+      var mine = courses.filter(function(c){ return FREE.some(function(f){ return f.id === c.id; }); });
+      mine.forEach(function(c){
+        var st = el.querySelector('[data-free-st="' + c.id + '"]'), bt = el.querySelector('[data-free-btn="' + c.id + '"]'), go = el.querySelector('[data-free-go="' + c.id + '"]');
+        if(c.finished){ if(st) st.textContent = 'Lecciones completas · ' + c.done + ' de ' + c.total; if(bt) bt.textContent = 'Ver el curso'; }
+        else if(c.started){ if(st) st.textContent = 'Lección ' + Math.min(c.done + 1, c.total) + ' de ' + c.total; if(bt) bt.textContent = 'Continuar'; if(go) go.setAttribute('href', 'academia.html#/curso/' + c.id + '/leccion/' + Math.min(c.done + 1, c.total)); }
+      });
+      var pk = window.InicioAlumno ? InicioAlumno.pick(mine) : null, slot = el.querySelector('[data-free-mision]');
+      if(pk && slot){
+        var n = Math.min(pk.done + 1, pk.total);
+        slot.outerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(pk.id, { shape: shapeOf(pk.id), size: 112 }) + '</div>' +
+          '<span class="v2-next__eyebrow">Tu clase de hoy</span><h2 id="v2MissionT">' + esc(pk.title) + '</h2>' + profe('Lección ' + n + ' de ' + pk.total) + segs(pk, n) +
+          '<a class="btn btn--lg btn--block btn--hero" href="academia.html#/curso/' + pk.id + '/leccion/' + n + '" data-free-continuar>Continuar lección <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
+      }
+    }, function(){});
     el.addEventListener('click', function(e){
       if(e.target.closest('[data-v2-activate]')){ SND.play('tap'); if(act) act.click(); return; }
       if(e.target.closest('[data-v2-free]')){ SND.play('check'); try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('preview_free_practice_clicked'); }catch(_){} }

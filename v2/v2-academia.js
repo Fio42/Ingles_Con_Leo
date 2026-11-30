@@ -84,7 +84,9 @@
       '<section class="v5-viaje v5-viaje--comp" aria-label="Tu avance por etapas">' +
         '<div class="v5-viaje__track">' + K.STAGES.map(function(sg, si){ var items = list.slice(sg.from, sg.to); if(!items.length) return '';
           var dn = items.filter(function(v){ return v.done >= v.total; }).length;
-          return '<div class="v5-viaje__st' + (si < curStage ? ' is-past' : si === curStage ? ' is-now' : '') + '" style="--st:' + sg.c + '"><span class="v5-viaje__node">' + (si === curStage ? '<b>Tú</b>' : si < curStage ? A.UI.check : (si + 1)) + '</span>' +
+          /* 30-nov: «Tú» marca la etapa del curso que estudias; el check de etapa completa llega solo cuando TODOS sus cursos
+             están aprobados (insignias reales, más abajo). Antes se marcaban como hechas las etapas anteriores al curso actual. */
+          return '<div class="v5-viaje__st' + (si === curStage ? ' is-now' : '') + '" data-stage-st="' + si + '" style="--st:' + sg.c + '"><span class="v5-viaje__node" data-stage-node="' + si + '">' + (si === curStage ? '<b>Tú</b>' : (si + 1)) + '</span>' +
             '<span class="v5-viaje__t"><small>' + sg.n + '</small><b>' + sg.t + '</b><em data-stage-won="' + si + '">' + dn + ' de ' + items.length + ' con lecciones completas</em></span></div>'; }).join('') + '</div>' +
         '<p class="v5-viaje__meta">' + (K.STAGES[curStage] && K.STAGES[curStage].goal ? '<b>Objetivo de esta etapa:</b> ' + esc(K.STAGES[curStage].goal) + '. ' : '<b>Recorriste todas las etapas abiertas.</b> Repasar mantiene fresco lo que aprendiste.') + '</p>' +
         '<div class="v2-route-sum v5-viaje__sum"><b id="v2RtAprob">Cursos aprobados: …</b><span class="v2-bar"><i id="v2RtBar" style="--v:0%"></i></span><small>' + doneL + ' de ' + totalL + ' lecciones completadas (' + pct + ' %) · un curso se aprueba al superar su evaluación</small></div>' +
@@ -118,6 +120,11 @@
         var won = rs.filter(function(r){ return r.b && ids.indexOf(r.id) >= 0; }).length, pill = screen.querySelector('[data-stage-pill="' + si + '"]');
         if(pill) pill.innerHTML = won === ids.length ? A.UI.check + 'Etapa aprobada' : won + ' de ' + ids.length + ' aprobados';
         var stw = screen.querySelector('[data-stage-won="' + si + '"]'); if(stw) stw.textContent = won === ids.length ? 'Etapa aprobada' : won + ' de ' + ids.length + ' aprobados';
+        if(won === ids.length){
+          var stEl = screen.querySelector('[data-stage-st="' + si + '"]'), nd = screen.querySelector('[data-stage-node="' + si + '"]');
+          if(stEl) stEl.classList.add('k-is-past');
+          if(nd && si !== curStage) nd.innerHTML = K.px(A.UI.check);
+        }
       });
       /* Evaluación disponible (lecciones completas y sin insignia, dato real): acceso directo, en la ruta y en la fila del curso */
       var sinIns = list.filter(function(v){ return v.done >= v.total && !rs.some(function(r){ return r.id === v.id && r.b; }); });

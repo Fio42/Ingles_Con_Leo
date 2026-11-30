@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="academia-lanzamiento.js?v=20261026b"></script>
-<link rel="stylesheet" href="style.css?v=20261206t6">
+<link rel="stylesheet" href="style.css?v=20261213c">
 <link rel="preload" as="style" href="chatbot.css?v=20261124b">
 <link rel="stylesheet" href="chatbot.css?v=20261124b" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="chatbot.css?v=20261124b"></noscript>
@@ -53,7 +53,7 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261211a"></script>
+<script src="v2/v2-init.js?v=20261213c"></script>
 <!-- /Ingles con Leo 2.0 -->
 </head>
 <body>
@@ -164,12 +164,18 @@
       </svg>
       <div id="loginStep1">
         <div class="gate-auth-head">
+          <!-- 30-nov: «Hazte miembro» sin sesión = dos pasos claros (crear cuenta, elegir plan) con los precios a la vista -->
+          <ol class="pay-steps" id="paySteps1" hidden aria-label="Pasos para hacerte miembro">
+            <li class="is-now"><b>Paso 1 de 2</b><span id="paySteps1Label">Crea tu cuenta</span></li>
+            <li><b>Paso 2 de 2</b><span>Elige tu plan</span></li>
+          </ol>
+          <p class="pay-steps-price" id="paySteps1Price" hidden>Mensual: <strong>US$2 al mes</strong> · Anual: <strong>US$20 al año</strong> (2 meses gratis). Cancela cuando quieras.</p>
           <h2 class="gate-auth-title" id="authTitle">Entra a tu cuenta</h2>
           <p class="gate-auth-sub" id="authSub" hidden>Sin tarjeta. 6 ejercicios al día y tu progreso guardado.</p>
           <p class="gate-auth-switch"><span id="toggleModeLead">¿Primera vez?</span> <a href="#" id="toggleModeLink">Crea tu cuenta gratis</a></p>
         </div>
         <div id="googleLoginWrap" style="display:none;">
-          <div id="googleGsiBtn" style="display:flex;justify-content:center;min-height:44px;"></div>
+          <div id="googleGsiBtn" style="display:flex;justify-content:center;min-height:44px;height:44px;overflow:hidden;"></div>
           <button type="button" class="btn btn-block" id="googleLoginBtn" style="background:#fff;color:#1f1f1f;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;">
             <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
             <span>Continuar con Google</span>
@@ -270,7 +276,11 @@
         <a href="practica.html?cuenta=nueva" class="btn btn-ghost btn-block" id="welcomeSkipBtn" style="margin-top:12px;">Practicar gratis ahora</a>
       </div>
       <div id="loginPending" style="display:none;text-align:center;">
-        <p style="margin:0 0 18px;">Tu cuenta ya está creada. Elige tu plan y activa tu membresía.</p>
+        <ol class="pay-steps" id="paySteps2" hidden aria-label="Pasos para hacerte miembro">
+          <li class="is-done"><b>Paso 1 de 2</b><span>Cuenta lista</span></li>
+          <li class="is-now"><b>Paso 2 de 2</b><span>Elige tu plan</span></li>
+        </ol>
+        <p style="margin:0 0 18px;" id="payLead">Tu cuenta ya está creada. Elige tu plan y activa tu membresía.</p>
 
         <div id="paypalConfirming" style="display:none;">
           <p style="margin:0 0 10px;font-weight:700;">Estamos confirmando tu pago... ⏳</p>
@@ -660,7 +670,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="academia-cursos.js?v=20261211c"></script>
 <script src="inicio-alumno.js?v=20261124a"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261211a"></script>
+<script src="app.js?v=20261213c"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -781,6 +791,25 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   try{
     if(new URLSearchParams(window.location.search).get('modo') === 'registro') authMode = 'signup';
   }catch(e){}
+  /* 30-nov · intención del visitante. ?pagar=1 («Hazte miembro») sin sesión guardada: paso 1 de 2, crear cuenta (la mayoría
+     aún no tiene); «¿Ya tienes cuenta? Inicia sesión» sigue a la vista. ?plan=1 (menú «Membresía» de la cuenta): elegir plan
+     sin contarlo como intento de compra (eso pasa al tocar el pago). */
+  const leoQS = (function(){ try{ return new URLSearchParams(window.location.search); }catch(e){ return { get: function(){ return null; } }; } })();
+  const planView = leoQS.get('plan') === '1';
+  const savedSessionAtLoad = (function(){ try{ for(let i = 0; i < localStorage.length; i++){ if(/^sb-.*-auth-token$/.test(localStorage.key(i) || '')) return true; } }catch(e){} return false; })();
+  const payFlowVisitor = leoQS.get('pagar') === '1' && !savedSessionAtLoad;
+  if(payFlowVisitor && leoQS.get('modo') !== 'entrar') authMode = 'signup';
+  /* Analítica del embudo (sin datos personales, una vez por página): formulario de registro abierto y acceso a la membresía */
+  const leoEvOnce = (function(){ const sent = {}; return function(name, params){ if(sent[name]) return; sent[name] = 1; try{ if(typeof trackLeoEvent === 'function') trackLeoEvent(name, params || {}); }catch(e){} }; })();
+  function leoSignupOrigen(){
+    if(payFlowVisitor || leoQS.get('pagar') === '1') return 'membresia';
+    const v = leoQS.get('volver') || '';
+    if(/^academia\.html/.test(v)) return 'curso';
+    if(/^practica\.html/.test(v)) return 'practica';
+    return v ? 'otra_pagina' : 'directo';
+  }
+  function trackSignupFormOpened(){ if(authMode === 'signup' && !hasSessionNow()) leoEvOnce('signup_form_opened', Object.assign({ origen: leoSignupOrigen() }, (typeof leoCursoOrigen === 'function' ? leoCursoOrigen() : {}))); }
+  function hasSessionNow(){ return typeof hasSession !== 'undefined' && hasSession; }
   let hasSession = false;
 
   // Botón de "ojo" para mostrar/ocultar la contraseña mientras se escribe.
@@ -915,6 +944,11 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   const heardFromInput = document.getElementById('heardFromInput');
   if(heardFromInput) heardFromInput.addEventListener('change', ()=>{ heardFromInput.style.color = heardFromInput.value ? 'var(--ink)' : '#757575'; });
   function updateAuthModeUI(){
+    /* Pasos del pago (solo con «Hazte miembro» sin sesión) */
+    const ps = document.getElementById('paySteps1'), pp = document.getElementById('paySteps1Price'), pl = document.getElementById('paySteps1Label');
+    if(ps) ps.hidden = !payFlowVisitor; if(pp) pp.hidden = !payFlowVisitor;
+    if(pl) pl.textContent = authMode === 'signup' ? 'Crea tu cuenta' : 'Inicia sesión';
+    if(payFlowVisitor){ const h = document.querySelector('#gate h1'); if(h) h.textContent = 'Hazte miembro de Inglés con Leo'; }
     /* Fase 0: el título de la tarjeta dice en qué modo está (registro o entrada) y el cambio de modo queda arriba, a la vista.
        Solo cambian textos y la pista de autocompletado de la contraseña (nueva al registrarse); la autenticación no cambia. */
     const authTitle = document.getElementById('authTitle'), authSub = document.getElementById('authSub'), toggleLead = document.getElementById('toggleModeLead'), freeHint = document.getElementById('freeAcctHint');
@@ -1022,11 +1056,14 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
         return;
       }
       if(wantsPay()){ goToPaymentAuto(); return; } // vino de un botón "Hazte miembro": directo al pago
-      showGate();
-      showLoginStep(5);
-      maybeOnboard();
+      if(planView){ showPlanView(); return; }
+      /* 30-nov: una cuenta recién creada sin otro destino va a su Inicio gratis (aprender primero). La membresía sigue
+         a un toque en el menú («Membresía») y en el Inicio, sin pantalla de pago antes de empezar. */
+      showMemberPreview(profile);
     } else if(wantsPay()){
       goToPaymentAuto();
+    } else if(planView){
+      showPlanView();
     } else {
       showMemberPreview(profile);
     }
@@ -1133,7 +1170,11 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     if(selectedPlan !== previousPlan && payChooser.style.display !== 'none' && stripeEmbeddedWrap && stripeEmbeddedWrap.style.display === 'block') mountStripeInline(true);
   }
   planOptions.forEach(function(o){
-    o.addEventListener('click', function(){ setPlan(o.getAttribute('data-plan')); });
+    o.addEventListener('click', function(){
+      const p = o.getAttribute('data-plan') === 'annual' ? 'annual' : 'monthly';
+      if(p !== selectedPlan){ try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('plan_seleccionado', Object.assign({ plan: p }, leoCursoOrigen())); }catch(e){} }
+      setPlan(p);
+    });
   });
   // Valor del pago para Analytics / Pixel de Meta al volver del pago.
   /* Fase 8 (medición de los cursos gratis): de qué curso gratis viene una cuenta nueva o una membresía.
@@ -1332,6 +1373,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     authMode = authMode === 'signup' ? 'login' : 'signup';
     loginError.classList.remove('show');
     updateAuthModeUI();
+    trackSignupFormOpened();
   });
 
   async function sendResetTo(email, btn, defaultLabel){
@@ -1416,8 +1458,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 
   // Un solo clic hasta el pago: muestra el paso de pago Y baja hasta él (antes el botón cambiaba de pantalla
   // pero el alumno quedaba más arriba, en la parte de Leo AI, y necesitaba otro clic/scroll).
-  function showPaymentStep(){
+  function showPaymentStep(origen){
     showGate(); showLoginStep(3);
+    const p2 = document.getElementById('paySteps2'); if(p2) p2.hidden = !payFlowVisitor;
+    const lead = document.getElementById('payLead');
+    if(lead && !payFlowVisitor) lead.textContent = 'Elige tu plan. Cancela cuando quieras.';
+    { const h = document.querySelector('#gate h1'); if(h) h.textContent = 'Hazte miembro de Inglés con Leo'; }
+    leoEvOnce('membresia_vista', Object.assign({ origen: origen || (planView ? 'menu' : 'boton') }, leoCursoOrigen()));
     const target = document.getElementById('payChooser') || loginPending; if(loginPending) loginPending.style.scrollMarginTop = '90px';
     const go = ()=>{ try{ (loginPending || target).scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ window.scrollTo(0, 0); } };
     if(window.requestAnimationFrame) requestAnimationFrame(()=>requestAnimationFrame(go)); else go();
@@ -1439,14 +1486,26 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       try{ last = parseInt(sessionStorage.getItem('leoIntentAt') || '0', 10) || 0; }catch(e){}
       if(Date.now() - last < 10 * 60000) return;
       try{ sessionStorage.setItem('leoIntentAt', String(Date.now())); }catch(e){}
-      if(typeof trackLeoEvent === 'function'){ let from = ''; try{ from = sessionStorage.getItem('leoOfferFrom') || ''; }catch(e){} trackLeoEvent('checkout_started', Object.assign(from ? { origen: from } : {}, leoCursoOrigen()) || undefined); }   // mismo momento que checkout_started_at en Supabase (sin datos personales)
+      if(typeof trackLeoEvent === 'function'){ let from = ''; try{ from = sessionStorage.getItem('leoOfferFrom') || ''; }catch(e){} trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen()) || undefined); }   // mismo momento que checkout_started_at en Supabase (sin datos personales)
       LeoBackend.markPurchaseIntent();
     }catch(e){}
   }
   // Clic en un boton de "Activar membresía".
-  function goToPayment(){ registerPurchaseIntent(); showPaymentStep(); }
+  function goToPayment(){ registerPurchaseIntent(); showPaymentStep('boton'); }
+  /* Menú «Membresía» (?plan=1): muestra los planes y el pago SIN registrar un intento de compra (mirar no es intentar
+     pagar ni debe disparar correos de pago sin terminar; misma regla de siempre: nada de esperas ni toques). PayPal y
+     Mercado Pago ya registran el intento en el servidor al tocarlos; aquí solo se suma su evento de Analytics. */
+  let planViewActive = false;
+  function showPlanView(){
+    planViewActive = true;
+    showPaymentStep('menu');
+  }
+  [[payPaypalBtn, 'paypal'], [payBtnMP, 'mercadopago']].forEach(function(x){ if(x[0]) x[0].addEventListener('click', function(){
+    if(!planViewActive) return; planViewActive = false;
+    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan, metodo: x[1], origen: 'menu' }, leoCursoOrigen())); }catch(e){}
+  }); });
   // Llegada automatica al pago (vino de "Hazte miembro" en otra pagina o regreso de iniciar sesion).
-  function goToPaymentAuto(opts){ registerPurchaseIntent(opts); showPaymentStep(); }
+  function goToPaymentAuto(opts){ registerPurchaseIntent(opts); showPaymentStep('boton'); }
   // Las tarjetas con candado también llevan directo al pago (cualquier clic en lo bloqueado = pagar).
   document.querySelectorAll('#memberPreview .locked-card').forEach(card=>{
     card.style.cursor = 'pointer';
@@ -1579,12 +1638,22 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
           }
         });
         const width = Math.min(400, Math.max(240, googleLoginWrap.clientWidth || 320));
+        /* 30-nov: el botón de Google se dibuja escondido y solo reemplaza al nuestro cuando ya cargó (antes se veían
+           los dos unos segundos y el formulario saltaba). Misma altura (44 px): el cambio no mueve nada. */
+        googleGsiBtn.style.cssText = 'display:flex;justify-content:center;height:44px;overflow:hidden;position:absolute;left:-9999px;width:' + width + 'px;';
         google.accounts.id.renderButton(googleGsiBtn, {
           type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
           text: 'continue_with', logo_alignment: 'center', locale: 'es', width: width
         });
-        googleGsiBtn.style.display = 'flex';
-        googleLoginBtn.style.display = 'none';
+        let swapped = false;
+        const swap = function(){
+          if(swapped) return; swapped = true;
+          googleGsiBtn.style.cssText = 'display:flex;justify-content:center;min-height:44px;height:44px;overflow:hidden;';
+          googleLoginBtn.style.display = 'none';
+        };
+        const frame = googleGsiBtn.querySelector('iframe');
+        if(frame) frame.addEventListener('load', function(){ setTimeout(swap, 120); });
+        else new MutationObserver(function(muts, ob){ const f = googleGsiBtn.querySelector('iframe'); if(f){ ob.disconnect(); f.addEventListener('load', function(){ setTimeout(swap, 120); }); } }).observe(googleGsiBtn, { childList: true, subtree: true });
       }catch(e){ /* se queda el botón de respaldo */ }
     };
     document.head.appendChild(s);
@@ -1637,11 +1706,14 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
           startCheckoutConfirming();
         } else if(wantsPay()){
           goToPaymentAuto({ fromLoad:true });
+        } else if(planView){
+          showPlanView();
         } else {
           showMemberPreview(profile);
         }
       } else {
         showGate();
+        trackSignupFormOpened();
       }
     }catch(e){
       showGate();

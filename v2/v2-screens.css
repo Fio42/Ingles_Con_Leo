@@ -344,3 +344,22 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
 .k-scope .v2-riso-pv img{flex:none;width:44px;height:auto}
 .k-scope .v2-riso-pv span{display:flex;flex-direction:column;min-width:0}
 .k-scope .v2-riso-pv small{opacity:.85;font-size:13px;line-height:1.35}
+
+/* 30-nov (P4) · Inicio de la cuenta gratis: práctica diaria y los dos cursos gratis con el mismo peso */
+.k-scope .v2-free-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.k-scope .v2-free-card{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"em t" "go go";gap:10px 14px;align-items:center;padding:14px;border:1px solid var(--v2-line-strong,#323C58);border-radius:18px;background:var(--v2-surface,#121725);color:inherit;text-decoration:none;min-width:0}
+.k-scope .v2-free-card__em{grid-area:em;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.k-scope .v2-free-card__em svg{width:56px;height:56px}
+.k-scope .v2-free-card__ic{border-radius:16px;background:color-mix(in srgb,var(--k-brand,#3F5CFF) 14%,transparent)}
+.k-scope .v2-free-card__ic svg{width:34px;height:34px}
+.k-scope .v2-free-card__t{grid-area:t;display:flex;flex-direction:column;gap:2px;min-width:0}
+.k-scope .v2-free-card__t small{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--v2-text-2,#AEB6CC)}
+.k-scope .v2-free-card__t b{font-size:1.12rem;line-height:1.25}
+.k-scope .v2-free-card__t em{font-style:normal;font-size:.92rem;color:var(--v2-text-2,#AEB6CC)}
+.k-scope .v2-free-card__go{grid-area:go;width:100%;justify-content:center}
+.k-scope .v2-free-card--practica{border-color:color-mix(in srgb,var(--k-brand,#3F5CFF) 45%,transparent)}
+@media (min-width:720px){
+  .k-scope .v2-free-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .k-scope .v2-free-card{grid-template-columns:1fr;grid-template-areas:"em" "t" "go";align-content:start}
+  .k-scope .v2-free-card__go{align-self:end}
+}

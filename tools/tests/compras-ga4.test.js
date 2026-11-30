@@ -49,10 +49,14 @@ test('cobros intactos: las funciones de pago no se tocaron (return_url, webhooks
 test('eventos esenciales instrumentados sin datos personales', ()=>{
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   ['first_practice_started', 'first_session_completed', 'free_daily_limit_reached'].forEach(e => assert(app.indexOf("'" + e + "'") !== -1, e));
-  assert(html.indexOf("trackLeoEvent('checkout_started', Object.assign(from ? { origen: from } : {}, leoCursoOrigen())") !== -1 && html.indexOf("trackLeoEvent('free_signup_completed', leoCursoOrigen())") !== -1);
+  // 30-nov: checkout_started lleva también el plan con el que empieza (mensual o anual)
+  assert(html.indexOf("trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen())") !== -1 && html.indexOf("trackLeoEvent('free_signup_completed', leoCursoOrigen())") !== -1);
+  // 30-nov: embudo completo con los eventos nuevos (formulario de registro abierto, acceso a la membresía, plan elegido)
+  ['signup_form_opened', 'membresia_vista', 'plan_seleccionado'].forEach(e => assert(html.indexOf("'" + e + "'") !== -1, e));
   // el curso gratis de origen solo lleva el id del curso (nada personal)
   const fo = html.slice(html.indexOf('function leoCursoOrigen'), html.indexOf('function getPurchaseParams'));
   assert(/return curso \? \{ curso_gratis: curso \} : \{\};/.test(fo) && !/email|uid|user/i.test(fo.replace(/volverDestino/g, '')));
-  assert(!/trackLeoEvent\('(first_practice_started|first_session_completed|checkout_started)'[^)]*(email|uid|userId|\.id)/.test(app + html));
+  assert(!/trackLeoEvent\('(first_practice_started|first_session_completed|checkout_started|signup_form_opened|membresia_vista|plan_seleccionado)'[^)]*(email|uid|userId|\.id)/.test(app + html));
+  assert(!/leoEvOnce\('[a-z_]+'[^)]*(email|uid|userId|\.id)/.test(html), 'eventos de una vez sin datos personales');
 });
 console.log('\n' + passed + ' ok, ' + failed + ' fallos'); process.exit(failed ? 1 : 0);
