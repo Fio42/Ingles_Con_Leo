@@ -47,6 +47,16 @@
     if(v.done) return v.done + ' de ' + v.total + ' lecciones';
     return 'Disponible · ' + v.total + ' lecciones';
   }
+  /* Cuenta gratis o visitante: los cursos gratis a la vista, arriba, sin cambiar el orden de la ruta (TO BE sigue primero).
+     Solo nombra los cursos visibles: mientras Pasado simple esté oculto, aquí solo sale TO BE. */
+  function gratisStrip(list){
+    var reg = window.ICL_ACADEMIA, tb = reg && reg.apps['to-be'];
+    if(tb && tb.mode() === 'member' && !tb.openFree()) return '';   // miembro de verdad (la cuenta gratis abre TO BE como «member», con openFree)
+    var g = list.filter(function(v){ return v.gratis; });
+    if(!g.length) return '';
+    return '<section class="v5-gratis" aria-label="Cursos gratis con tu cuenta"><p class="v5-gratis__t"><b>' + (g.length > 1 ? 'Cursos gratis con tu cuenta' : 'Curso gratis con tu cuenta') + '</b> · completos, con evaluación e insignia</p><div class="v5-gratis__l">' +
+      g.map(function(v){ return '<a class="v5-gratis__c" href="#/curso/' + v.id + '" data-gratis="' + v.id + '">' + K.emblem(v.id, { size: 36 }) + '<span>' + esc(v.name || v.title) + '<small>' + (v.done ? v.done + ' de ' + v.total + ' lecciones' : v.total + ' lecciones') + '</small></span></a>'; }).join('') + '</div></section>';
+  }
   function renderRoute(){
     var list = apps().map(function(a){ return a.view(); });
     if(!list.length) return;
@@ -61,6 +71,7 @@
     var segsH = function(v, n){ var o = ''; for(var i = 1; i <= v.total; i++) o += '<i class="' + (i <= v.done ? 'is-done' : i === n ? 'is-now' : '') + '"></i>'; return '<div class="v5-segs" aria-label="' + v.done + ' de ' + v.total + ' lecciones completadas">' + o + '</div>'; };
     var html = '<div class="v2-screen is-wide v2-route v5-route v5-ancho v2-stack">' +
       '<header class="v5-hi v5-hi--comp"><p class="v5-hi__eyebrow">Academia</p><h1 class="v2-h1">Tu ruta de inglés</h1></header>' +
+      gratisStrip(list) +
       '<div class="v5-route__grid">' +
       (cur && cur.next ? '<section class="v2-next v5-mision v5-route__mision' + (window.__v2Shone ? '' : ' v2-shine') + '" aria-labelledby="v2RtNext"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(cur.id, { shape: stageOf(curIdx).shape, size: 112 }) + '</div>' +
         '<span class="v2-next__eyebrow">' + (locked(cur) ? 'Tu siguiente curso' : cur.next.resume ? 'La dejaste a medias' : (cur.done ? 'Tu siguiente lección' : 'Empieza aquí')) + '</span>' +

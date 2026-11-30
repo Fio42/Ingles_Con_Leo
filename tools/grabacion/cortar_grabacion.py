@@ -381,13 +381,16 @@ def main(argv=None):
                'avisos': [a for f in filas for a in f['avisos']], 'dudas': [d[2] for d in dudas]},
               open(ep, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     pagina(rev, G, o, sal, copia, modo, filas, apartadas, generales, sello)
+    try:   # además, la página con TODOS los bloques del curso (la toma elegida de cada uno), para escuchar sin comandos
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pagina_revision; pagina_revision.construir(o.guion, sal)
+    except Exception as e: print('  (no se pudo escribir ESCUCHAR_TODAS.html: %s)' % e)
     print('Original guardado: %s' % copia); print('Modo: %s · tomas: %d · bloques del guion: %d' % (modo, len(filas), len(items)))
     for g in generales: print('  AVISO: ' + g)
     for f in filas:
         for a in f['avisos']: print('  %s: %s' % (f['archivo'], a))
         for p in f['pistas'][:4]: print('  %s (transcripción) %s' % (f['archivo'], p))
     for n, a, b, mo in apartadas: print('  apartada (guardada): %s %.1f-%.1f s, %s' % (n, a, b, mo))
-    print('Revisa: %s' % os.path.join(rev, 'revision.html'))
+    print('Revisa: %s  (todos los bloques: ESCUCHAR_TODAS.html)' % os.path.join(rev, 'revision.html'))
     if not ok: print('REVISIÓN NECESARIA: escucha los avisos en la página antes de aprobar.')
     return 0 if ok else 2
 

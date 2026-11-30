@@ -1216,6 +1216,20 @@
 
   /* ---- Lección ---- */
   var run = null;
+  /* Medición (GA4, la misma de siempre): inicio de lección, primer inicio del curso, regreso otro día y el último curso gratis
+     usado (miembros.html lo adjunta al registro, al pago y a la compra para saber qué curso gratis convierte). Sin datos personales. */
+  function medirCurso(s, lesson, nueva){
+    var g = (GRATIS || !!DEMO) ? 1 : 0, base = { curso: courseId, acceso: acceso(), gratis: g };
+    var empezado = Object.keys(s.lessons || {}).length > 0 || Object.keys(s.resume || {}).some(function(k){ return hasProgress(s.resume[k]); });
+    if(nueva) track('leccion_iniciada', Object.assign({ leccion: lesson.n }, base));
+    if(nueva && !empezado) trackOnce('curso_iniciado', base, courseId);
+    var dias = s.days || [], ult = dias.length ? dias[dias.length - 1] : null, hoy = today();
+    if(ult && ult !== hoy){
+      var d = Math.round((Date.parse(hoy) - Date.parse(ult)) / 86400000);
+      trackOnce('curso_regreso', Object.assign({ dias_sin_venir: isFinite(d) ? d : 0 }, base), courseId + ':' + hoy);
+    }
+    if(g && mode !== 'anon'){ try{ localStorage.setItem('leo_curso_gratis_ultimo', JSON.stringify({ curso: courseId, at: Date.now() })); }catch(e){} }
+  }
   function viewLesson(n){
     var lesson = lessonByN(n);
     if(!lesson){ location.hash = CB; return; }
@@ -1225,7 +1239,7 @@
     var S = lesson.screens.length, A = lesson.activities.length;
     var r = s.resume[lesson.id] || null;
     run = { lesson: lesson, stage: r ? r.stage : 'learn', idx: r && r.stage === 'learn' ? Math.min(r.idx | 0, S - 1) : 0, saved: r && r.stage === 'practice' ? r : null, t0: (r && r.t0) || Date.now() };
-    if(!r) track('leccion_iniciada', { curso: courseId, leccion: lesson.n });
+    medirCurso(s, lesson, !r);
     drawLesson();
   }
   function saveResume(patch){
@@ -1321,7 +1335,7 @@
           cloudPush();
         }
         track('leccion_completada', { curso: courseId, acceso: acceso(), leccion: l.n, aciertos: res.firstOk, total: res.total, primera_vez: first });
-        if(first && COURSE.lessons.every(function(x){ return s.lessons[x.id] && s.lessons[x.id].done; })) track('curso_lecciones_completas', { curso: courseId, acceso: acceso() });
+        if(first && COURSE.lessons.every(function(x){ return s.lessons[x.id] && s.lessons[x.id].done; })) track('curso_lecciones_completas', { curso: courseId, acceso: acceso(), gratis: (GRATIS || !!DEMO) ? 1 : 0 });
       }
       var nxt = nextLesson();
       var card2 = el('section', { class: 'ac-card ac-card-end', 'aria-labelledby': 'acH' }, [
@@ -1663,7 +1677,7 @@
     var s = loadState();
     markDay(); saveState();
     track('evaluacion_oficial_terminada', { curso: courseId, porcentaje: res.score_pct, aprobada: !!res.passed });
-    if(res.passed) track('evaluacion_oficial_aprobada', { curso: courseId, acceso: acceso(), porcentaje: res.score_pct });
+    if(res.passed) track('evaluacion_oficial_aprobada', { curso: courseId, acceso: acceso(), gratis: (GRATIS || !!DEMO) ? 1 : 0, porcentaje: res.score_pct });
     root.textContent = '';
     root.appendChild(el('section', { class: 'ac-card ac-card-end', 'aria-labelledby': 'acH' }, [
       el('p', { class: 'ac-kicker', text: 'Resultado de la evaluación' }),
@@ -1717,6 +1731,7 @@
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
         el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste ' + NAME + ' con el Método Leo' }),
         el('p', { class: 'ac-text', text: sigTxt + (otrosG.length ? 'Con tu cuenta gratis también tienes ' + otrosG.join(' y ') + '. ' : '') + 'Con la membresía tienes todos los cursos, la práctica sin límites, Riso y tu progreso guardado, por $2 USD al mes.' }),
+        risoLinea('final_gratis'),
         el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
       ]));
       root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
@@ -1862,6 +1877,16 @@
       for(var i = 0; i < ids.length; i++){ var a = SHELL.apps[ids[i]]; if(ids[i] === 'to-be' || !(a.primary || a.visible())) continue; var v = a.view(); if(v.done < v.total) return { id: ids[i], title: v.title }; }
     }catch(e){} return null;
   }
+  /* Riso, beneficio principal de la membresía (estrategia del 30-nov): visible en portadas, pantallas de conversión y al terminar
+     un curso gratis. El Profe Leo enseña; Riso complementa. Lleva a la demostración preparada (riso-demo.html), nunca al chat. */
+  function risoLinea(origen){
+    var free = isFreeCourse();
+    return el('a', { href: 'riso-demo.html?origen=' + origen + '_' + courseId, class: 'ac-riso-line', 'data-riso-demo-link': origen, onclick: function(){ track('riso_demo_clic', { curso: courseId, origen: origen, acceso: acceso() }); } }, [
+      el('img', { src: 'riso/img/riso-neutro.webp', alt: '', width: '36', height: '43', loading: 'lazy', class: 'ac-riso-img' }),
+      el('span', null, [el('strong', { text: 'Riso, tu asistente de inglés con IA' }),
+        el('small', { text: (free ? 'Con la membresía sumas a Riso: entiende tus errores y recibe explicaciones personalizadas.' : 'Incluido en la membresía: entiende tus errores y recibe explicaciones personalizadas con la ayuda de Riso.') + ' Mira una demostración.' })])
+    ]);
+  }
   function coverCta(){
     var free = isFreeCourse();
     if(mode === 'member'){
@@ -1937,6 +1962,7 @@
       }
     }
     box.appendChild(el('div', { class: 'ac-cover-more' }, [facts, leo]));
+    if(mode === 'anon' || mode === 'free' || OPEN_FREE) foot.appendChild(risoLinea('portada'));
     box.appendChild(foot);
     box.__cta = cta;
     return box;
@@ -1982,6 +2008,7 @@
       /* Curso solo para miembros y sin prueba gratis: se ve el temario, pero para estudiarlo hace falta la membresia. */
       box.appendChild(el('h2', { class: 'ac-h2 ac-h2-in', text: 'Este curso es para miembros' }));
       box.appendChild(el('p', { class: 'ac-text', text: 'Está incluido en la membresía de $2 USD al mes. Aquí puedes ver el temario. ' + gratisFrase() }));
+      box.appendChild(risoLinea('solo_miembros'));
       box.appendChild(link(PAY_URL, 'Desbloquear mi academia', 'ac-btn ac-btn-primary ac-btn-wide'));
       box.appendChild(link('#/curso/to-be', 'Hacer el curso TO BE gratis', 'ac-btn ac-btn-outline ac-btn-wide'));
     } else if(mode === 'anon'){

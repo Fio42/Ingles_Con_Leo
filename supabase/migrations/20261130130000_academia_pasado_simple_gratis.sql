@@ -7,7 +7,8 @@
 -- Lo unico nuevo: Pasado simple es el primer curso GRATIS con contenido protegido (textos y audio privados), asi que las dos
 -- puertas de ese contenido pasan de «solo miembros» a la misma regla:
 --   * academia_get_content(curso): contenido del curso si el curso esta abierto para esa cuenta.
---   * academia_audio_allowed('<curso>/archivo.mp3'): audio privado del bucket con la misma regla.
+--   * academia_audio_allowed('<curso>/archivo.mp3'): audio privado del bucket con la misma regla, y solo para nombres normales
+--     (sin '..' ni rutas armadas a mano): el curso se decide por la primera carpeta y nada más.
 -- Para los 10 cursos de miembros no cambia nada (members_only = true: solo miembros). Visitantes sin sesion: nada.
 -- No cambia: is_member, pagos, cuotas, limite diario, RLS, tablas, politicas, grants.
 -- Reversion: supabase/rollback/20261130_academia_pasado_simple_gratis_revertir.sql
@@ -45,6 +46,9 @@ create or replace function public.academia_audio_allowed(p_name text)
  set search_path to 'public'
 as $function$
   select auth.uid() is not null
+     -- solo nombres normales '<curso>/<archivo>.mp3' o '<curso>/leo/<archivo>.mp3': nada de '..', barras dobles ni rutas absolutas,
+     -- para que abrir un curso gratis nunca sirva para pedir el audio de otro curso con un nombre armado a mano
+     and p_name ~ '^[a-z0-9-]+/([A-Za-z0-9_-]+/)?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.mp3$'
      and public.academia_course_open(auth.uid(), split_part(p_name, '/', 1))
      and exists (select 1 from public.academia_content k
                    join public.academia_courses c on c.course_id = k.course_id and c.enabled

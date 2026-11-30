@@ -86,6 +86,15 @@ const fnSrc = async (db) => JSON.stringify((await db.query(`select p.proname, md
   await test('GRATIS en un curso de MIEMBROS con contenido protegido: contenido, audio, lecciones y evaluación siguen cerrados', async()=>{
     assert.strictEqual((await call(F, 'academia_get_content', { p_course: 'can' })).data.error, 'members');
     assert.strictEqual((await call(F, 'academia_audio_allowed', { p_name: 'can/abc.mp3' })).data, false);
+    // nombres armados a mano: con el curso gratis delante no se llega al audio de otro curso
+    for(const n of ['pasado-simple/../can/abc.mp3', 'pasado-simple/../../can/abc.mp3', 'pasado-simple//can/abc.mp3', '/pasado-simple/abc.mp3', 'pasado-simple/a/b/c.mp3', 'pasado-simple/abc.mp3/../../can/x.mp3', 'pasado-simple/abc.txt', 'can%2Fabc.mp3'])
+      assert.strictEqual((await call(F, 'academia_audio_allowed', { p_name: n })).data, false, n);
+    assert.strictEqual((await call(F, 'academia_audio_allowed', { p_name: 'pasado-simple/02db3ae59d.mp3' })).data, true, 'audio normal del curso');
+    // el contenido y el banco de examen de otros cursos tampoco se leen directo de las tablas
+    for(const t of ['academia_content', 'academia_exam_items']){
+      const r = await H.asUser(db, H.U.free, () => db.query(`select count(*)::int n from public.${t}`)).then(x => x.rows[0].n, () => 'rechazado');
+      assert.ok(r === 'rechazado' || r === 0, t + ': ' + r);
+    }
     assert.strictEqual((await call(F, 'academia_save_progress', { p_course: 'can', p_state: { v: 1 }, p_base_version: 0 })).data.error, 'members');
     assert.strictEqual((await call(F, 'academia_exam_start', { p_course: 'can' })).data.error, 'members');
     assert.strictEqual((await call(F, 'academia_access', { p_course: 'can' })).data.open, false);
@@ -95,6 +104,7 @@ const fnSrc = async (db) => JSON.stringify((await db.query(`select p.proname, md
     for(const c of ['pasado-simple', 'can']){
       assert.strictEqual((await call(M, 'academia_get_content', { p_course: c })).data.ok, true, c);
       assert.strictEqual((await call(M, 'academia_audio_allowed', { p_name: c + '/x.mp3' })).data, true, c);
+      assert.strictEqual((await call(M, 'academia_audio_allowed', { p_name: c + '/leo/exp-01.mp3' })).data, true, c + ' leo');
       assert.strictEqual((await call(M, 'academia_access', { p_course: c })).data.open, true, c);
     }
   });

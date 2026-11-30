@@ -339,3 +339,8 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
 .k-scope .v2-riso-guia__a b{color:var(--v2-blue-text,#7D93FF)}
 .k-scope .v2-riso-guia__x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--v2-muted,#A9B1C7);font-size:1.3rem;cursor:pointer}
 .k-scope .v2-riso-guia__x:focus-visible,.k-scope .v2-riso-guia__a:focus-visible{outline:3px solid var(--v2-blue,#4F6BFF);outline-offset:2px}
+/* Riso como beneficio principal (30-nov): tarjeta propia en el Inicio de la cuenta gratis, lleva a la demostración preparada */
+.k-scope .v2-riso-pv{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--v2-line-strong,#323C58);border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(53,84,240,.06))}
+.k-scope .v2-riso-pv img{flex:none;width:44px;height:auto}
+.k-scope .v2-riso-pv span{display:flex;flex-direction:column;min-width:0}
+.k-scope .v2-riso-pv small{opacity:.85;font-size:13px;line-height:1.35}

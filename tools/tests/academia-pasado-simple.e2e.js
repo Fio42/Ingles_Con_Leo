@@ -168,6 +168,10 @@ async function until(fn, ms, what){
     
     const txt = await A.page.innerText('#acRoot');
     assert(/TO BE/.test(txt));
+    assert.strictEqual(await A.page.$('#acRoot .ac-riso-line'), null, 'al miembro no se le vende Riso en la portada');
+    await A.page.goto(base + '/academia.html?nube=1#/'); await A.page.reload();
+    await A.page.waitForSelector('.k-v5-route', { timeout: 9000 }); await new Promise(r => setTimeout(r, 500));
+    assert.strictEqual(await A.page.$('.k-v5-gratis'), null, 'el miembro no ve la franja de cursos gratis');
   });
   await test('lección 1 con 2 errores: progreso SOLO del curso nuevo, errores al motor adaptativo, una sesión, sin tocar TO BE', async()=>{
     const r = await doLesson(A.page, 1, [1, 2], true);
@@ -360,6 +364,8 @@ async function until(fn, ms, what){
     const txt = await G.page.innerText('#acRoot');
     assert(!/Este curso es para miembros|Desbloquear mi academia/.test(txt), 'no se le pide la membresía: ' + txt.slice(0, 300));
     assert(/Empezar curso gratis|Continuar curso/.test(txt), txt.slice(0, 300));
+    const rl = await G.page.$('#acRoot .ac-riso-line'); assert(rl, 'Riso visible en la portada para la cuenta gratis');
+    assert(/Riso, tu asistente de inglés con IA/.test(await rl.innerText()) && /riso-demo\.html/.test(await rl.getAttribute('href')), 'lleva a la demostración, no al chat');
     for(const w of WIDTHS){ await G.page.setViewportSize({ width: w, height: w >= 768 ? 900 : 780 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'portada gratis a ' + w); await shot(G.page, 'gratis-w' + w); }
     await G.page.setViewportSize({ width: 390, height: 800 });
     const resp = []; G.page.on('response', r => { if(/private-audio\/pasado-simple\/leo\/.*\.mp3/.test(r.url())) resp.push(r.status()); });
@@ -380,7 +386,15 @@ async function until(fn, ms, what){
     await G.page.goto(base + '/academia.html?nube=1&v2=0#/curso/pronombres'); await G.page.reload(); await G.page.waitForSelector('#acRoot');
     await until(async () => /Este curso es para miembros/.test(await G.page.innerText('#acRoot')), 9000, 'aviso de miembros').catch(async e => { throw new Error('texto: ' + (await G.page.url()) + (await G.page.innerText('#acRoot')).slice(0, 900)); });
     assert(/TO BE y Pasado simple/.test(await G.page.innerText('#acRoot')), 'nombra los cursos gratis');
+    assert(await G.page.$('#acRoot .ac-riso-line'), 'Riso visible en la pantalla de conversión');
     assert(await overflow(G.page) <= 0);
+    /* Mi ruta (2.0) de la cuenta gratis: los dos cursos gratis arriba, y el orden de la ruta intacto (TO BE primero, Pasado simple al final) */
+    await G.page.goto(base + '/academia.html?nube=1#/'); await G.page.reload();
+    await until(async () => !!(await G.page.$('.k-v5-gratis')), 9000, 'franja de cursos gratis en Mi ruta').catch(async e => { throw new Error('ruta: ' + (await G.page.evaluate(() => document.documentElement.className + ' | ' + [].slice.call(document.querySelectorAll('[class*=v5-route],[class*=v2-route]')).map(x => x.className).join(',') + ' | ' + document.body.innerText.slice(0, 300)))); });
+    const ids = await G.page.$$eval('.k-v5-gratis [data-gratis]', x => x.map(e => e.dataset.gratis));
+    assert.deepStrictEqual(ids, ['to-be', 'pasado-simple']);
+    for(const w of [320, 390, 1440]){ await G.page.setViewportSize({ width: w, height: 800 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'Mi ruta gratis a ' + w); await shot(G.page, 'ruta-gratis-w' + w); }
+    await G.page.setViewportSize({ width: 390, height: 800 });
   });
   await test('cuenta gratis: TO BE sigue gratis y completo', async()=>{
     await G.page.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1'); await G.page.reload(); await G.page.waitForSelector('.ac-card', { timeout: 9000 });

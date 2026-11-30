@@ -180,6 +180,7 @@
   /* Bloque B (UX): cuenta gratis o vencida (vista previa de miembros.html). Misma lógica de permisos de siempre:
      una práctica principal gratis, lo que también es gratis y UNA invitación (que usa el botón real de pago).
      Lo que incluye la membresía queda plegado. Nada de pagos, límites ni permisos cambia. */
+  var PASADO_SIMPLE_PUBLICO = false;   // poner en true al lanzar Pasado simple (checklist de lanzamiento)
   var pvScreen = null;
   function guiaCerrada(){ try{ return localStorage.getItem('icl.riso.guia') === 'cerrada'; }catch(e){ return false; } }
   function renderPreview(){
@@ -187,7 +188,9 @@
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
     var vis = function(id){ var e = d.getElementById(id); return !!(e && getComputedStyle(e).display !== 'none'); };
     var also = [];
-    if(vis('previewAcademia')) also.push(task('academia.html', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
+    if(vis('previewAcademia')) also.push(task('academia.html#/curso/to-be', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso TO BE gratis', '5 lecciones, evaluación e insignia', false));
+    /* Segundo curso gratis (decisión de Leo, 30-nov): sale aquí solo cuando Pasado simple se lance (PASADO_SIMPLE_PUBLICO). */
+    if(vis('previewAcademia') && PASADO_SIMPLE_PUBLICO) also.push(task('academia.html#/curso/pasado-simple', hic('academia', I4.academia || A.STK.book), hc('academia', 'award'), 'Curso Pasado simple gratis', 'Con el Profe Leo, evaluación e insignia', false));
     if(vis('previewModoAprender')) also.push(task('aprender.html', I4.bulb || A.STK.bulb, 'mend', 'Tu primera microlección', '3 minutos, solo mirando y escuchando', false));
     also.push(task('juego.html', (A.iconoListo && A.iconoListo('rush')) ? A.iconoLeo('rush', 'lg') : (I4.rush || A.STK.rush), (A.iconoListo && A.iconoListo('rush')) ? 'hero' : 'streak', 'English Rush', 'Preguntas rápidas, modo juego', false));
     var act = d.getElementById('previewActivateBtn');
@@ -198,7 +201,9 @@
         '<a class="btn btn--lg btn--block" href="practica.html" data-v2-free>Practicar ahora</a></section>' +
       (!lapsed && !guiaCerrada() ? '<div class="v2-riso-guia" id="v2RisoGuia"><img src="riso/img/riso-neutro.webp" alt="" width="38" height="46" loading="lazy"><button type="button" class="v2-riso-guia__a" data-riso-guia>¿No sabes por dónde empezar? <b>Riso te guía</b></button><button type="button" class="v2-riso-guia__x" aria-label="Cerrar la guía de Riso" data-riso-guia-x>×</button></div>' : '') +
       '<section class="v2-stack-sm"><h2 class="v2-eyebrow">También gratis</h2>' + also.join('') + '</section>' +
-      (act ? '<section class="v2-invite"><span class="v2-task__ic v2-task__ic--brand">' + (I4.trophy || A.STK.trophy) + '</span><div><b>' + (lapsed ? 'Vuelve donde lo dejaste' : 'Practica sin límite') + '</b><p>' + (lapsed ? 'Reactiva por $2 USD al mes y retoma la Academia, la práctica sin límite y Riso.' : 'Cursos completos, repaso de errores y Riso por $2 USD al mes.') + '</p>' +
+      /* Riso, beneficio principal de la membresía (estrategia 30-nov): una tarjeta propia, no escondida en la lista. Lleva a la demostración preparada. */
+      (!lapsed ? '<a class="v2-riso-pv" href="riso-demo.html?origen=inicio_gratis" data-riso-demo-link="inicio_gratis"><img src="riso/img/riso-neutro.webp" alt="" width="44" height="52" loading="lazy"><span><b>Riso, tu asistente de inglés con IA</b><small>Entiende tus errores y recibe explicaciones personalizadas. Incluido en la membresía · mira una demostración</small></span></a>' : '') +
+      (act ? '<section class="v2-invite"><span class="v2-task__ic v2-task__ic--brand">' + (I4.trophy || A.STK.trophy) + '</span><div><b>' + (lapsed ? 'Vuelve donde lo dejaste' : 'Practica sin límite') + '</b><p>' + (lapsed ? 'Reactiva por $2 USD al mes y retoma la Academia, la práctica sin límite y Riso.' : 'Todos los cursos, la práctica sin límite y Riso, tu asistente de inglés con IA, por $2 USD al mes.') + '</p>' +
         '<button type="button" class="btn btn--sm btn--secondary" data-v2-activate>' + esc(act.textContent.trim() || 'Activar membresía') + '</button></div></section>' : '') +
       '<details class="v2-expand" id="v2PvIncl"><summary><span class="v2-task__ic">' + (I4.academia || A.ICO.lesson) + '</span><span>Qué incluye la membresía<small>Todo lo que se abre al activarla</small></span>' + A.UI.chevron + '</summary><div class="v2-expand__body v2-pv-slot"></div></details>' +
       '</div>';

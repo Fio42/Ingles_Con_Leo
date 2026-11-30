@@ -4913,7 +4913,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
     const mineLine = mine.length ? '<p class="upgrade-mine">En tu cuenta ya tienes ' + (mine.length > 1 ? mine.slice(0, -1).join(', ') + ' y ' + mine[mine.length - 1] : mine[0]) + '. Todo queda guardado.</p>' : '';
     const top3 = [
       me.errors > 0 ? '<strong>Método Leo</strong>: repasa ' + (me.errors === 1 ? 'tu error guardado' : 'tus ' + me.errors + ' errores guardados') + ' hasta que los domines' : '<strong>Método Leo</strong>: recuerda tus errores y te dice qué practicar después',
-      '<strong>Riso, el asistente de Inglés con Leo</strong>: te explica por qué una respuesta está bien o mal cuando necesitas ayuda',
+      '<strong>Riso, tu asistente de inglés con IA</strong>: entiende tus errores y recibe explicaciones personalizadas (<a href="riso-demo.html?origen=limite" data-riso-demo-link="limite">mira cómo funciona</a>)',
       'Práctica sin límite, también hoy',
       window.ACADEMIA_LIVE ? '<strong>Academia Inglés con Leo</strong>: cursos cortos con evaluación e insignia' : ''
     ].filter(Boolean);

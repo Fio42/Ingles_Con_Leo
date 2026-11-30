@@ -426,3 +426,9 @@ html.v2 .ac-route-h{font-family:var(--v2-font-display)}
 #acRoot .ac-route-h{margin:0 2px 4px;padding:0}
 #acRoot .ac-route{padding:0}
 @media (max-width:719px){ .ac-cover-long{display:none} }
+/* Riso, beneficio principal de la membresía (30-nov): línea propia en portadas, conversión y final de los cursos gratis */
+.ac-riso-line{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid rgba(124,58,237,.35);background:rgba(124,58,237,.07);color:inherit;text-decoration:none;min-width:0}
+.ac-riso-line .ac-riso-img{flex:none;width:36px;height:auto}
+.ac-riso-line span{display:flex;flex-direction:column;min-width:0}
+.ac-riso-line strong{font-size:15px}
+.ac-riso-line small{font-size:13px;line-height:1.35;opacity:.9}
