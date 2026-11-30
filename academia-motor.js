@@ -1915,7 +1915,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "pasado-regulares",
   "engineTopic": "Pasado simple con verbos regulares (-ed)",
   "level": "facil",
-  "open": false,
+  "open": true,
   "topics": {
    "ww": "Was y were",
    "ed": "Verbos regulares con -ed",

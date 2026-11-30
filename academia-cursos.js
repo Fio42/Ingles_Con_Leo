@@ -59,7 +59,7 @@ var ACADEMIA_CURSOS = {
   },
   "pasado-simple": {
    "title": "Pasado simple: cuenta lo que pasó",
-   "open": false,
+   "open": true,
    "lessons": 5
   }
  }

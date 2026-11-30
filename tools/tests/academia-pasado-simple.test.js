@@ -12,10 +12,10 @@ const ctx = {}; vm.createContext(ctx); vm.runInContext(read('academia-data.js') 
 const SK = ctx.A.courses['pasado-simple'];
 console.log('Curso Pasado simple');
 
-test('público: esqueleto protegido, oculto, sin anunciar y con 5 lecciones de 8 ejercicios', () => {
+test('público: esqueleto protegido, LANZADO (30-nov) y con 5 lecciones de 8 ejercicios', () => {
   assert(SK && SK.protected === true);
   const r = ctx.A.route.courses.find(c => c.id === 'pasado-simple');
-  assert(r && r.soon === true && r.oculto === true, 'soon y oculto');
+  assert(r && !r.soon && !r.oculto, 'lanzado: sin soon ni oculto'); assert(SK.gratis === true, 'gratis con cuenta');
   assert.strictEqual(SK.lessons.length, 5); SK.lessons.forEach(l => { assert.strictEqual(l.activityIds.length, 8, l.id); assert(!l.screens && !l.activities, 'sin contenido en el repo'); });
   assert.strictEqual(SK.exam.practiceIds.length, 30); assert.strictEqual(SK.exam.bank.length, 0);
 });
@@ -24,10 +24,10 @@ test('público: la migración crea el curso APAGADO con la evaluación de los de
   assert(/values \('pasado-simple', 'Pasado simple: cuenta lo que pasó', false, false, 80, 15, 3, 3,/.test(sql))   // apagado y, por decisión de Leo (30-nov), gratis para cuentas registradas;
   assert(!/enabled\s*=\s*true/.test(sql.split('\n').filter(l => !/^--/.test(l)).join('\n')), 'nada lo enciende');
 });
-test('público: el motor lo conoce pero no lo recomienda (open=false) y no entra en el catálogo de cursos abiertos', () => {
+test('público: lanzado, el motor lo recomienda (open=true) y el catálogo tiene 12 cursos abiertos', () => {
   const m = {}; vm.createContext(m); vm.runInContext(read('academia-cursos.js') + ';this.C=ACADEMIA_CURSOS;', m);
-  assert.strictEqual(m.C.courses['pasado-simple'].open, false);
-  assert.strictEqual(Object.keys(m.C.courses).filter(k => m.C.courses[k].open).length, 11, 'siguen 11 cursos abiertos');
+  assert.strictEqual(m.C.courses['pasado-simple'].open, true);
+  assert.strictEqual(Object.keys(m.C.courses).filter(k => m.C.courses[k].open).length, 12, '12 cursos abiertos');
 });
 test('público: la etapa 3 admite 4 cursos y el contenido protegido no está en el repositorio', () => {
   assert(/n: 'Etapa 3'[^\n]*from: 8, to: 12/.test(read('v2/v2-kit.js')));

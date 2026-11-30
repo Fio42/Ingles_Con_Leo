@@ -418,7 +418,7 @@ const GUIDE_BY_SKILL_LEVEL = {
 
 /* Academia: curso PUBLICADO (open:true en academia-motor.js) que corresponde a un tema. Todos requieren membresía salvo los
    marcados gratis:true (completos con una cuenta gratis; el servidor lo decide con academia_courses.members_only). Los cursos
-   apagados NO están aquí (hoy están abiertos los 11; Pasado simple, gratis, se agrega al lanzarlo). tools/tests/conexion-educativa.test.js
+   apagados NO están aquí (hoy están abiertos los 12; TO BE y Pasado simple son gratis). tools/tests/conexion-educativa.test.js
    exige que esta tabla coincida con academia-motor.js: cuando se abre o cierra un curso, hay que actualizarla. */
 const ACADEMIA_COURSE_BY_TEMA = {
   'to-be-presente': { course:'to-be', title:'Domina el verbo TO BE', gratis:true },
@@ -431,7 +431,8 @@ const ACADEMIA_COURSE_BY_TEMA = {
   'do-does':        { course:'do-does', title:'DO / DOES: preguntas y negaciones' },
   'question-words': { course:'wh', title:'WH-QUESTIONS: What, Where, When, Who, Why, How' },
   'presente-continuo': { course:'presente-continuo', title:'Presente continuo: lo que pasa ahora' },
-  'in-on-at':       { course:'in-on-at', title:'IN / ON / AT: lugar y tiempo' }
+  'in-on-at':       { course:'in-on-at', title:'IN / ON / AT: lugar y tiempo' },
+  'pasado-regulares': { course:'pasado-simple', title:'Pasado simple: cuenta lo que pasó', gratis:true }
 };
 /* ARTICLE_QUIZ_CATALOG:BEGIN (generado por tools/gen-article-quiz-catalog.js, no editar a mano) */
 const ARTICLE_QUIZ_CATALOG = {

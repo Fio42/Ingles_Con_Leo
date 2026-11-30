@@ -12,7 +12,7 @@
   try{ canary = localStorage.getItem('leo_academia_canary') === '1'; }catch(e){}
   if(!CLOUD_ON && !local && !canary) return;
   window.ACADEMIA_CLOUD = true;
-  var v = '?v=20261115a';
+  var v = '?v=20261211c';
   document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"><\/script>');
   /* Fase 4: si jsdelivr no entregó la librería (red inestable, bloqueadores, navegadores dentro de apps), se intenta una vez
      con un segundo CDN, sin bloquear la página. Al llegar, avisa con «leo-nube-lista» y la academia reintenta conectar. */

@@ -180,7 +180,7 @@
   /* Bloque B (UX): cuenta gratis o vencida (vista previa de miembros.html). Misma lógica de permisos de siempre:
      una práctica principal gratis, lo que también es gratis y UNA invitación (que usa el botón real de pago).
      Lo que incluye la membresía queda plegado. Nada de pagos, límites ni permisos cambia. */
-  var PASADO_SIMPLE_PUBLICO = false;   // poner en true al lanzar Pasado simple (checklist de lanzamiento)
+  var PASADO_SIMPLE_PUBLICO = true;   // Pasado simple lanzado el 30-nov (segundo curso gratis)
   var pvScreen = null;
   function guiaCerrada(){ try{ return localStorage.getItem('icl.riso.guia') === 'cerrada'; }catch(e){ return false; } }
   function renderPreview(){

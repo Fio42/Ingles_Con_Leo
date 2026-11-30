@@ -57,8 +57,8 @@ var ACADEMIA = {
       { id: 'in-on-at', title: 'IN / ON / AT', blurb: 'Lugar y tiempo.' },
       { id: 'wh', title: 'WH-QUESTIONS', blurb: 'Preguntar con what, where, when, who, why y how.' },
       { id: 'presente-continuo', title: 'PRESENTE CONTINUO', blurb: 'Lo que pasa ahora.' },
-      /* Curso 12 (Fase 8): construido y OCULTO (soon: true) y sin anunciarse en «Lo que viene» (oculto: true). Se lanza solo con la autorización de Leo. */
-      { id: 'pasado-simple', title: 'PASADO SIMPLE', soon: true, oculto: true, blurb: 'Contar lo que pasó.' }
+      /* Curso 12 (Fase 8): lanzado el 30-nov con autorización de Leo. Gratis con cuenta registrada (servidor: members_only = false). */
+      { id: 'pasado-simple', title: 'PASADO SIMPLE', blurb: 'Contar lo que pasó.' }
     ]
   },
 

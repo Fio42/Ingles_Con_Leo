@@ -142,20 +142,17 @@ async function until(fn, ms, what){
   const prog = async (course) => (await q('select state, version from public.academia_progress where user_id = $1 and course_id = $2', [UID, course]))[0];
   const events = p => p.evaluate(() => (window.dataLayer || []).filter(a => a[0] === 'event').map(a => a[1]));
 
-  /* ============ 1. Sin canario (curso OCULTO): ni el miembro ve el curso, aunque la fila ya este encendida ============ */
+  /* ============ 1. Sin canario: el curso ya está lanzado ============ */
   await db.exec(`update public.academia_courses set enabled = true where course_id = 'pasado-simple'`);
   const N = await newDevice('sin-canario', { width: 390, height: 800 }, UID, false);
-  await test('OCULTO: SIN canario ni el miembro ve el curso, aunque la fila esté encendida, y la portada no lo cuenta en «Curso N de M»', async()=>{
-    await N.page.goto(base + '/academia.html?nube=1&v2=0#/'); await N.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
-    await new Promise(r => setTimeout(r, 800));
-    assert.strictEqual(await N.page.$('a[href="#/curso/pasado-simple"], [data-course="pasado-simple"]'), null, 'no hay enlace al curso oculto');
-    assert(!/Pasado simple/i.test(await N.page.innerText('#acRoot')), 'el nombre no aparece');
+  await test('LANZADO (30-nov): SIN canario el miembro ve el curso, puede estudiarlo y la portada lo cuenta en «Curso N de 12»', async()=>{
     await N.page.goto(base + '/academia.html?nube=1#/curso/to-be'); await N.page.reload(); await N.page.waitForSelector('#acRoot'); await new Promise(r => setTimeout(r, 900));
     const cnt = await N.page.evaluate(() => { const A = window.ICL_ACADEMIA.apps; return Object.keys(A).filter(k => A[k].primary || A[k].visible()).length; });
+    assert(await N.page.evaluate(() => window.ICL_ACADEMIA.apps['pasado-simple'].visible() === true), 'visible sin canario');
     const tt = await N.page.innerText('#acRoot');
-    assert(new RegExp('Curso 1 de ' + cnt + '\\b').test(tt) && await N.page.evaluate(() => window.ICL_ACADEMIA.apps['pasado-simple'].visible() === false), 'la portada cuenta solo los cursos visibles (' + cnt + '): ' + (tt.match(/Curso \d+ de \d+/) || [''])[0]);
-    await N.page.goto(base + '/academia.html?nube=1#/curso/pasado-simple/leccion/1'); await N.page.reload(); await new Promise(r => setTimeout(r, 900));
-    assert.strictEqual(await N.page.$('.ac-card-act'), null, 'sin canario no se puede estudiar');
+    assert(new RegExp('Curso 1 de ' + cnt + '\\b').test(tt), 'la portada cuenta los cursos visibles (' + cnt + '): ' + (tt.match(/Curso \d+ de \d+/) || [''])[0]);
+    await N.page.goto(base + '/academia.html?nube=1#/curso/pasado-simple/leccion/2'); await N.page.reload();
+    await N.page.waitForSelector('#acRoot .ac-leo-big, #acRoot .ac-card-act', { timeout: 9000 });
   });
   await N.ctx.close();
 
