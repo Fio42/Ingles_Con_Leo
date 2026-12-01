@@ -4317,7 +4317,16 @@ function initLeoAccessTier(tier, profile){
   _leoAccessProfile = (tier === 'free') ? (profile || null) : null;
 }
 
+/* Enlaces de videos (inglesconleo.com/v/<slug>/, ver tools/videos/generar_enlaces.js): guardan el primer video que trajo a la
+   persona (30 días). Estos eventos del embudo llevan ese origen para medir cuentas y primera actividad por video y por red. */
+var LEO_EV_CON_ORIGEN_VIDEO = { first_practice_started:1, signup_form_opened:1, free_signup_completed:1, checkout_started:1, membership_purchase_completed:1 };
+function leoOrigenVideo(){
+  try{ if(navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return null; }catch(e){}
+  try{ var o = JSON.parse(localStorage.getItem('icl_origen_video') || 'null'); if(o && o.s && Date.now() - o.t < 2592e6) return o; }catch(e){}
+  return null;
+}
 function trackLeoEvent(name, params){
+  if(LEO_EV_CON_ORIGEN_VIDEO[name]){ var ov = leoOrigenVideo(); if(ov) params = Object.assign({}, params || {}, { video_origen: String(ov.s).slice(0, 60), video_red: String(ov.r || '').slice(0, 20) }); }
   try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){}
   try{ if(typeof fbq === 'function') fireMetaPixelEvent(name, params); }catch(e){}
 }
