@@ -2,7 +2,8 @@
    1) Registra el service worker (sw.js) para que el sitio se pueda instalar y abra sin conexión.
    2) Detecta si la persona está DENTRO de la app: ?app=pwa (instalada desde el navegador),
       ?app=android o referrer android-app:// (app de Google Play). Marca <html class="icl-app icl-app-android">.
-   3) Guarda el aviso de instalación de Chrome para el botón «Instalar» de app.html.
+   3) En la app de Android carga app-android.js (sin precios ni compras dentro de la app).
+   4) Guarda el aviso de instalación de Chrome para el botón «Instalar» de app.html.
    Apagado de emergencia: abrir cualquier página con ?sw=off borra el service worker y su copia en ese dispositivo.
    No toca contenido, sesión, pagos ni Supabase. */
 (function(){
@@ -19,11 +20,18 @@
   if(!mode && ss){ try{ mode = ss.getItem('icl_app'); }catch(e){} }
   var standalone = false;
   try{ standalone = matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }catch(e){}
-  if(!mode && standalone) mode = 'pwa';
+  /* Abierta como app sin marca (p. ej. un enlace del correo que Android abre en la app): en Android se trata como
+     la app de Google Play, por la regla de cobros de Play; la PWA instalada desde Chrome ya trae ?app=pwa al abrir. */
+  if(!mode && standalone) mode = /Android/i.test(navigator.userAgent || '') ? 'android' : 'pwa';
   if(mode !== 'android' && mode !== 'pwa') mode = null;
   if(mode){
     if(ss){ try{ ss.setItem('icl_app', mode); }catch(e){} }
     r.classList.add('icl-app', 'icl-app-' + mode);
+    /* App de Google Play: sin precios ni compras dentro de la app (ver app-android.js). La web no lo descarga. */
+    if(mode === 'android' && !document.getElementById('icl-app-android')){
+      var sa = document.createElement('script'); sa.id = 'icl-app-android'; sa.src = '/app-android.js?v=20261201b';
+      (document.head || r).appendChild(sa);
+    }
   }
 
   var deferred = null, listeners = [];

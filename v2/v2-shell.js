@@ -239,7 +239,7 @@
         '<div class="row">' + U.refresh + '<span class="row__label">Versión clásica<small>Solo si algo no se ve bien: vuelve al diseño anterior en este dispositivo. Al final de cada página tendrás un enlace para regresar</small></span><button type="button" class="btn btn--sm btn--secondary" data-classic>Usar clásica</button></div>' +
       '</div></div></details>' +
       (outBtn ? '<button type="button" class="btn btn--block btn--secondary v2-perfil__out" data-act="out">Cerrar sesión</button>' : '') +
-      '<p class="v2-legal"><a href="index.html">Página principal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="index.html#contacto">Contacto</a></p>' });
+      '<p class="v2-legal"><a href="index.html">Página principal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="index.html#contacto">Contacto</a> · <a href="eliminar-cuenta.html">Eliminar mi cuenta</a></p>' });
     m.box.addEventListener('click', function(e){
       var t = e.target.closest('[data-t]');
       if(t){ SND.play('select'); setTheme(t.getAttribute('data-t')); K.$$('[data-t]', m.box).forEach(function(b){ b.setAttribute('aria-pressed', String(b === t)); }); return; }

@@ -3,6 +3,10 @@
 # Las carpetas que empiezan con «_» (_vista_previa_correos, _video_index, _respaldos_privados) ya no se publican.
 # NO excluir: robots.txt, sitemap.xml, CNAME, la llave de IndexNow (41c13...txt) ni
 # supabase/functions/leo-ai/riso-ejercicios.json (el servidor de Riso lo descarga del sitio).
+# App de Android (Google Play): Jekyll ignora las carpetas que empiezan con punto.
+# .well-known/assetlinks.json demuestra a Android que la app y la web son del mismo dueño (sin eso, la app muestra una barra de navegador).
+include:
+  - .well-known
 exclude:
   # documentos internos y de estrategia
   - "Claude outputs"
@@ -22,6 +26,12 @@ exclude:
   - SITE_HEALTH_REPORT.md
   - VIDEOS_ENLACES.md
   - "INVENTARIO_*.csv"
+  # llaves y paquetes de la app de Android (por si alguno quedara fuera de private/)
+  - "*.keystore"
+  - "*.jks"
+  - "*.aab"
+  - "*.apk"
+  - "signing-key-info*.txt"
   # herramientas, pruebas y resultados de pruebas
   - tools
   - "generar_audios_*.py"

@@ -62,3 +62,11 @@ DEVLOG.txt
 ACADEMIA_INTEGRACION.md
 LANZAMIENTO_TO_BE.md
 VIDEOS_ENLACES.md
+
+# App de Android (Google Play): llaves de firma, contraseñas y paquetes NUNCA van a git (aunque estén fuera de private/)
+*.keystore
+*.jks
+*.aab
+*.apk
+signing-key-info*.txt
+*Google Play package*.zip

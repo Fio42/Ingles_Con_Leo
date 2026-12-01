@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.inglesconleo.app",
+    "sha256_cert_fingerprints": [
+      "F8:34:0A:D8:36:1E:F2:98:B5:41:32:CC:D4:23:30:BF:F5:BD:11:0E:08:09:E9:F4:96:A4:A9:53:70:05:34:06"
+    ]
+  }
+}]
