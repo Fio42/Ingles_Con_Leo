@@ -121,7 +121,7 @@
     hb.addEventListener('click', function(){ SND.play('tap'); openLeoBot(); });
     /* Riso (asistente de la academia): se carga en las páginas de la academia; solo se muestra si el servidor lo habilita
        para la cuenta (hoy, solo el piloto). Sin eso no cambia nada. */
-    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261205f4'; rj.async = true; d.body.appendChild(rj); }
+    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261214r'; rj.async = true; d.body.appendChild(rj); }
     window.addEventListener('v2:sound', paintTop);
     d.getElementById('v2Theme').addEventListener('click', function(){ SND.play('tap'); setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
     addEventListener('scroll', function(){ d.getElementById('v2Top').classList.toggle('k-is-scrolled', scrollY > 4); }, { passive: true });
@@ -213,7 +213,7 @@
       '<h4 class="v2-perfil__h">Tu cuenta</h4><div class="more">' +
         (real('navEditNameBtn') ? act('name', I4.perfil || A.ICO.level, 'Editar tu nombre', 'Cómo te llamamos en la academia') : '') +
         (nonMember ? row('practica.html?personalizar=1', I4.goal || A.ICO.target, 'Personalizar mi práctica', 'Tu nombre y tu nivel') : '') +
-        (nonMember ? row('miembros.html?pagar=1', I4.trophy || A.STK.trophy, 'Hazte miembro', 'Cursos completos, repaso de errores y Riso') : '') +
+        (nonMember ? row('miembros.html?pagar=1', I4.trophy || A.STK.trophy, 'Hazte miembro', 'Cursos completos, repaso de errores y Riso AI') : '') +
         (!nonMember && real('navManageSubBtn') ? act('sub', I4.badge || A.ICO.days, 'Suscripción', 'Tu membresía y cómo cambiarla o cancelarla') : '') +
         (hasMenu || outBtn ? '' : row('miembros.html', I4.perfil || A.ICO.days, 'Cuenta y suscripción', 'En Inicio: nombre, suscripción y cerrar sesión')) +
       '</div>' +

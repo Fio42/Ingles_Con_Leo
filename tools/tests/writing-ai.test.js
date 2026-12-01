@@ -70,13 +70,13 @@ const labelOf = btn => find(btn, 'span').textContent;
     asked = [];
     const r = reviewLikePage(first, first.example.en);
     assert.strictEqual(r.ev.isOk, true, 'la prueba necesita una frase que la página califique bien');
-    assert(r.btn && labelOf(r.btn) === 'Revisar mi frase con Riso');
+    assert(r.btn && labelOf(r.btn) === 'Revisar mi frase con Riso AI');
     await wait(); assert.strictEqual(asked.length, 0, 'ninguna llamada automática');
   });
   await test('frase INCORRECTA: también aparece el botón', async()=>{
     const r = reviewLikePage(first, 'I am cat the blue');
     assert.strictEqual(r.ev.isOk, false);
-    assert(r.btn && labelOf(r.btn) === 'Revisar mi frase con Riso');
+    assert(r.btn && labelOf(r.btn) === 'Revisar mi frase con Riso AI');
   });
   await test('frase de 2+ palabras aunque sea incompleta o sin sentido: aparece el botón', async()=>{
     for(const t of ['text ee', 'I have', 'asdf qwer zxcv']){

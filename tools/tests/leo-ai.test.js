@@ -143,7 +143,7 @@ test('etiquetas del botón según el caso', ()=>{
   assert.strictEqual(T.leoAiDefaultLabel({ kind:'grammar', isCorrect:false }), 'Explícame por qué');
   assert.strictEqual(T.leoAiDefaultLabel({ kind:'grammar', isCorrect:false, reviewMode:true }), 'Explícame este error');
   assert.strictEqual(T.leoAiDefaultLabel({ kind:'vocab', isCorrect:true }), '¿Por qué es correcta?');
-  assert.strictEqual(T.leoAiDefaultLabel({ kind:'writing' }), 'Revisar mi frase con Riso');
+  assert.strictEqual(T.leoAiDefaultLabel({ kind:'writing' }), 'Revisar mi frase con Riso AI');
   assert.strictEqual(T.leoAiDefaultLabel({ kind:'diagnosis' }), '¿Por qué es mi punto débil?');
 });
 

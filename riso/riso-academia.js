@@ -162,7 +162,7 @@
       // Con el chat abierto en ESTE ejercicio (llegó con el panel abierto), la explicación entra a la conversación.
       if (P && !P.raiz.hidden && P.ejercicio === c && P.tutor) sembrar(c, explicacion);
       var s = el('div', 'rsa-sigue'); s.appendChild(el('span', 'rsa-sigue__t', '¿Todavía tienes dudas?'));
-      var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso' : 'Preguntarle a Riso'); b.type = 'button';
+      var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso' : 'Pregúntale a Riso AI'); b.type = 'button';
       b.addEventListener('click', function () { abrir({ ejercicio: c, payload: payload, ctx: ctx, explicacion: explicacion }); });
       s.appendChild(b); box.appendChild(s);
     } catch (e) {}
@@ -584,7 +584,7 @@
     var ic = el('span', 'v2-task__ic rsa-tarea__ic'), fijoI = avatar('rsa-tarea__av', 'neutro'); ic.appendChild(fijoI); a.appendChild(ic);
     var hoyK = 'icl.riso.saludo', hoyV = new Date().toDateString(), saluda = false; try { saluda = localStorage.getItem(hoyK) !== hoyV; if (saluda) localStorage.setItem(hoyK, hoyV); } catch (e) {}
     animar(ic, 72, saluda ? 'bienvenida' : 'neutro', fijoI).then(function (api) { if (saluda) setTimeout(function () { api.estado('neutro'); }, 3000); }, function () {});
-    var t = el('span'); t.appendChild(el('b', null, 'Pregúntale a Riso')); t.appendChild(el('small', null, 'Tus dudas de inglés, cuando las tengas')); a.appendChild(t);
+    var t = el('span'); t.appendChild(el('b', null, 'Pregúntale a Riso AI')); t.appendChild(el('small', null, 'Tus dudas de inglés, cuando las tengas')); a.appendChild(t);
     a.addEventListener('click', function () { abrir(); });
     var meta = d.getElementById('v2Goal');
     if (meta && meta.parentNode === cont) cont.insertBefore(a, meta); else cont.appendChild(a);
@@ -616,7 +616,7 @@
       b.classList.add('rsa-firmado'); b.insertBefore(firma('Lo que noté en tus respuestas'), b.firstChild);
     });
     // Botones de análisis creados antes de que Riso se activara («Analizar mi sesión con Leo AI»): mismo botón, con su nombre.
-    d.querySelectorAll('.leo-ai-btn span').forEach(function (t) { if (/ con Leo AI$/.test(t.textContent)) t.textContent = t.textContent.replace(/ con Leo AI$/, ' con Riso'); });
+    d.querySelectorAll('.leo-ai-btn span').forEach(function (t) { if (/ con Leo AI$/.test(t.textContent)) t.textContent = t.textContent.replace(/ con Leo AI$/, ' con Riso AI'); });
     // El porqué de la recomendación principal (Inicio y Practicar): la misma línea, con Riso al lado.
     d.querySelectorAll('.v2-next__why').forEach(function (w) {
       if (w.querySelector('.rsa-why__av') || w.closest('.v2-home')) return;   // en Inicio, Riso ya tiene su tarjeta: una sola aparición

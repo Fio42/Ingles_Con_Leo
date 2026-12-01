@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css?v=20261213d">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0 (paginas privadas). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261213d"></script>
+<script src="v2/v2-init.js?v=20261214r"></script>
 <link rel="stylesheet" href="v2/v2-tokens.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-base.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-dark-auto.css?v=20261201a">
@@ -181,7 +181,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
-<script src="app.js?v=20261213d"></script>
+<script src="app.js?v=20261214r"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -196,13 +196,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261206t2';
+    s.src = 'chatbot.js?v=20261214r';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261206t2&r=1';
+        r.src = 'chatbot.js?v=20261214r&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -236,7 +236,7 @@
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261211a" defer></script>
 <script src="v2/v2-data.js?v=20261201a" defer></script>
-<script src="v2/v2-shell.js?v=20261213d" defer></script>
+<script src="v2/v2-shell.js?v=20261214r" defer></script>
 <script src="v2/v2-fx.js?v=20261203a" defer></script>
 </body>
 </html>

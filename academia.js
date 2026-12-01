@@ -1741,7 +1741,7 @@
       root.appendChild(el('section', { class: 'ac-card ac-next-step' }, [
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
         el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste ' + NAME + ' con el Método Leo' }),
-        el('p', { class: 'ac-text', text: sigTxt + (otrosG.length ? 'Con tu cuenta gratis también tienes ' + otrosG.join(' y ') + '. ' : '') + 'Con la membresía tienes todos los cursos, la práctica sin límites, Riso y tu progreso guardado, por $2 USD al mes.' }),
+        el('p', { class: 'ac-text', text: sigTxt + (otrosG.length ? 'Con tu cuenta gratis también tienes ' + otrosG.join(' y ') + '. ' : '') + 'Con la membresía tienes todos los cursos, la práctica sin límites, acceso a Riso AI y tu progreso guardado, por $2 USD al mes.' }),
         risoLinea('final_gratis'),
         el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
       ]));
@@ -1901,8 +1901,8 @@
     var free = isFreeCourse();
     return el('a', { href: 'riso-demo.html?origen=' + origen + '_' + courseId, class: 'ac-riso-line', 'data-riso-demo-link': origen, onclick: function(){ track('riso_demo_clic', { curso: courseId, origen: origen, acceso: acceso() }); } }, [
       el('img', { src: 'riso/img/riso-neutro.webp', alt: '', width: '36', height: '43', loading: 'lazy', class: 'ac-riso-img' }),
-      el('span', null, [el('strong', { text: 'Riso, tu asistente de inglés con IA' }),
-        el('small', { text: (free ? 'Con la membresía sumas a Riso: entiende tus errores y recibe explicaciones personalizadas.' : 'Incluido en la membresía: entiende tus errores y recibe explicaciones personalizadas con la ayuda de Riso.') + ' Mira una demostración.' })])
+      el('span', null, [el('strong', { text: 'Conoce Riso AI' }),
+        el('small', { text: (free ? 'Tu asistente de inglés con inteligencia artificial. Con la membresía entiende tus errores y recibe explicaciones personalizadas.' : 'Tu asistente de inglés con inteligencia artificial, incluido en la membresía: entiende tus errores y recibe explicaciones personalizadas.') + ' Mira una demostración.' })])
     ]);
   }
   function coverCta(){
@@ -2274,7 +2274,7 @@
     wrap.appendChild(el('section', { class: 'ac-hub-mem', 'aria-labelledby': 'acHubMem' }, [
       el('div', { class: 'ac-hub-sech' }, [
         el('p', { class: 'ac-hub-eyebrow', text: 'Membresía · US$2 al mes' }),
-        el('h2', { id: 'acHubMem', class: 'ac-hub-h2', text: 'Toda la academia, con el Profe Leo y Riso' })
+        el('h2', { id: 'acHubMem', class: 'ac-hub-h2', text: 'Toda la academia, con el Profe Leo y Riso AI' })
       ]),
       el('div', { class: 'ac-hub-memgrid' }, [
         el('div', { class: 'ac-hub-mc' }, [
@@ -2283,7 +2283,7 @@
         ]),
         el('a', { href: 'riso-demo.html?origen=academia_inicio', class: 'ac-hub-mc is-riso', onclick: function(){ track('riso_demo_clic', { curso: 'academia', origen: 'academia_inicio', acceso: mode }); } }, [
           el('img', { src: 'riso/img/riso-neutro.webp', alt: '', width: '48', height: '57', loading: 'lazy', class: 'ac-hub-mc-img' }),
-          el('div', null, [el('h3', { class: 'ac-hub-mc-h', text: 'Riso, tu asistente de inglés con IA' }), el('p', { class: 'ac-hub-mc-p', text: 'Entiende tus errores y recibe explicaciones personalizadas con la ayuda de Riso. Mira una demostración →' })])
+          el('div', null, [el('h3', { class: 'ac-hub-mc-h', text: 'Riso AI, tu asistente de inglés con inteligencia artificial' }), el('p', { class: 'ac-hub-mc-p', text: 'Entiende tus errores y recibe explicaciones personalizadas. Mira una demostración →' })])
         ])
       ]),
       el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide ac-hub-mem-btn', text: 'Ver la membresía' })

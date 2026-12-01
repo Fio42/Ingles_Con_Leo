@@ -362,7 +362,7 @@ async function until(fn, ms, what){
     assert(!/Este curso es para miembros|Desbloquear mi academia/.test(txt), 'no se le pide la membresía: ' + txt.slice(0, 300));
     assert(/Empezar curso gratis|Continuar curso/.test(txt), txt.slice(0, 300));
     const rl = await G.page.$('#acRoot .ac-riso-line'); assert(rl, 'Riso visible en la portada para la cuenta gratis');
-    assert(/Riso, tu asistente de inglés con IA/.test(await rl.innerText()) && /riso-demo\.html/.test(await rl.getAttribute('href')), 'lleva a la demostración, no al chat');
+    assert(/Conoce Riso AI/.test(await rl.innerText()) && /riso-demo\.html/.test(await rl.getAttribute('href')), 'lleva a la demostración, no al chat');
     for(const w of WIDTHS){ await G.page.setViewportSize({ width: w, height: w >= 768 ? 900 : 780 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'portada gratis a ' + w); await shot(G.page, 'gratis-w' + w); }
     await G.page.setViewportSize({ width: 390, height: 800 });
     const resp = []; G.page.on('response', r => { if(/private-audio\/pasado-simple\/leo\/.*\.mp3/.test(r.url())) resp.push(r.status()); });

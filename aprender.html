@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css?v=20261213d">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0: solo se descarga con sesion iniciada (barra del alumno). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261213d"></script>
+<script src="v2/v2-init.js?v=20261214r"></script>
 <link rel="stylesheet" href="aprender.css?v=20261021c">
 <link rel="preload" as="style" href="chatbot.css?v=20261124b">
 <link rel="stylesheet" href="chatbot.css?v=20261124b" media="print" onload="this.media='all'">
@@ -194,7 +194,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
-<script src="app.js?v=20261213d"></script>
+<script src="app.js?v=20261214r"></script>
 <script src="aprender-data.js?v=20261121d"></script>
 <script src="aprender.js?v=20261124b"></script>
 <script src="backend.js?v=20261206h2"></script>
@@ -211,13 +211,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261206t2';
+    s.src = 'chatbot.js?v=20261214r';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261206t2&r=1';
+        r.src = 'chatbot.js?v=20261214r&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

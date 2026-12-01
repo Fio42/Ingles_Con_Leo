@@ -112,7 +112,7 @@
      predecibles" que el resto del árbol de nodos.
      ============================================================ */
   var PAGE_CONTEXT = {
-    'index.html': { explain:'Esta es la página de inicio. Desde aquí puedes practicar gratis sin registrarte, hacer el test de nivel, leer las guías de Aprende inglés o conocer la membresía, que incluye a Riso, el asistente de Inglés con Leo.', cta:{ label:'Practicar gratis →', href:'practica.html' } },
+    'index.html': { explain:'Esta es la página de inicio. Desde aquí puedes practicar gratis sin registrarte, hacer el test de nivel, leer las guías de Aprende inglés o conocer la membresía, que incluye acceso a Riso AI, el asistente de Inglés con Leo.', cta:{ label:'Practicar gratis →', href:'practica.html' } },
     'articulos.html': { explain:'Aquí están todas las guías y videos para aprender inglés, organizados por tema. Puedes filtrar por categoría o usar el buscador de arriba para encontrar un tema en particular (por ejemplo "preposiciones" o "pasado").', cta:null },
     'practica.html': { explain:'Esta es la práctica gratis: eliges tu nivel y una habilidad, y haces una sesión corta sin necesidad de cuenta. Si creas una cuenta gratis, tu progreso y tu racha quedan guardados.', cta:{ label:'¿Qué practicar?', to:'practice' } },
     'practica-miembros.html': { explain:'Desde aquí eliges tu nivel y qué habilidad practicar dentro de tu cuenta: Gramática, Vocabulario, Listening, Writing, Speaking, Lectura o Mixto. Cada sesión trae ejercicios que todavía no has hecho, y si sales a la mitad, puedes continuar donde te quedaste.', cta:null },
@@ -122,11 +122,11 @@
     'gramatica.html': { explain:'Estás en Gramática: eliges o completas la respuesta correcta y siempre te explico por qué, con ejemplos reales. Si eres miembro, después de responder puedes tocar "Explícame por qué" para que Riso te lo explique a tu medida.', cta:null },
     'vocabulario.html': { explain:'Estás en Vocabulario: cada palabra viene con su traducción y ejemplos reales de uso, no solo la definición. Si eres miembro, Riso te puede explicar cualquier respuesta.', cta:null },
     'listening.html': { explain:'Estás en Listening: escuchas un audio corto y respondes sobre lo que entendiste. Después puedes ver la transcripción y, si eres miembro, pedirle a Riso que te explique la respuesta.', cta:null },
-    'writing.html': { explain:'Estás en Writing: escribes una frase en inglés y la revisas con la guía que te doy. Si eres miembro, también puedes tocar "Revisar mi frase con Riso" para recibir una revisión con IA y un consejo para mejorarla.', cta:null },
+    'writing.html': { explain:'Estás en Writing: escribes una frase en inglés y la revisas con la guía que te doy. Si eres miembro, también puedes tocar "Revisar mi frase con Riso AI" para recibir una revisión con IA y un consejo para mejorarla.', cta:null },
     'speaking.html': { explain:'Estás en Speaking: escuchas la pronunciación correcta, te grabas diciendo lo mismo y comparas ambos audios tú mismo.', cta:null },
     'lectura.html': { explain:'Estás en Lectura: lees un texto corto y respondes preguntas sobre lo que entendiste. Si eres miembro, Riso te puede explicar por qué una respuesta es la correcta.', cta:null },
     'mixto.html': { explain:'Mixto combina varias habilidades en una sola sesión, para practicar de forma más parecida a usar inglés de verdad.', cta:null },
-    'errores.html': { explain:'Esta es la página Mis errores: arriba ves tus patrones de error y debajo una sesión de repaso con los ejercicios que más te han costado, lista para empezar. "Analizar mis errores con Riso" te explica qué patrón se repite y qué hacer.', cta:null },
+    'errores.html': { explain:'Esta es la página Mis errores: arriba ves tus patrones de error y debajo una sesión de repaso con los ejercicios que más te han costado, lista para empezar. "Analizar mis errores con Riso AI" te explica qué patrón se repite y qué hacer.', cta:null },
     'juego.html': { explain:'English Rush es un juego rápido para practicar inglés jugando, sin necesidad de cuenta.', cta:null },
     'clases.html': { explain:'Las clases interactivas son lecciones guiadas paso a paso sobre situaciones reales (entrevistas, viajes, trabajo, etc.), no solo ejercicios sueltos.', cta:null },
     'clases-particulares.html': { explain:'Aquí puedes pedir una clase particular online con Leo (individual, 50 minutos). Se consulta la disponibilidad por WhatsApp o correo.', cta:null },
@@ -383,7 +383,7 @@
      ============================================================ */
   var BASE_ROOT_OPTIONS = [
     { label:'¿Por dónde empiezo?', to:'start' },
-    { label:'¿Quién es Riso?', to:'leoAi' },
+    { label:'¿Qué es Riso AI?', to:'leoAi' },
     { label:'¿Qué nivel elijo?', to:'level' },
     { label:'¿Qué incluye Miembros?', to:'members' },
     { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' },
@@ -396,11 +396,11 @@
   /* Leo AI aparece después de responder en estas habilidades (ver
      leoAiDefaultLabel en app.js), así que en esas páginas la duda
      "¿Cómo uso Leo AI aquí?" va entre las primeras. */
-  var LEO_AI_EXERCISE_OPT = { label:'¿Cómo uso a Riso aquí?', to:'leoAi' };
+  var LEO_AI_EXERCISE_OPT = { label:'¿Cómo uso Riso AI aquí?', to:'leoAi' };
 
   var PAGE_EXTRA_ROOT = {
     'index.html': [
-      { label:'¿Quién es Riso?', to:'leoAi' },
+      { label:'¿Qué es Riso AI?', to:'leoAi' },
       { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }
     ],
     'speaking.html': [
@@ -438,7 +438,7 @@
     ],
     'miembros.html': [
       { label:'¿Qué hago hoy?', to:'todayPick' },
-      { label:'¿Quién es Riso?', to:'leoAi' },
+      { label:'¿Qué es Riso AI?', to:'leoAi' },
       { label:'¿Cómo continúo mi sesión?', to:'continueSession' },
       { label:'¿Cómo cambio de nivel?', to:'changeLevel' }
     ],
@@ -447,7 +447,7 @@
     ],
     'errores.html': [
       { label:'¿Cómo funciona el Repaso personal?', to:'mistakesInfo' },
-      { label:'¿Quién es Riso?', to:'leoAi' }
+      { label:'¿Qué es Riso AI?', to:'leoAi' }
     ],
     'articulos.html': [
       { label:'¿Cómo busco un tema?', to:'searchArticles' },
@@ -457,7 +457,7 @@
     'practica.html': [
       { label:'¿Qué nivel elijo?', to:'level' },
       { label:'¿Qué es el Reto diario?', to:'dailyChallenge' },
-      { label:'¿Quién es Riso?', to:'leoAi' }
+      { label:'¿Qué es Riso AI?', to:'leoAi' }
     ]
   };
 
@@ -676,7 +676,7 @@
     practice_writing: {
       text: function(){
         return isMember()
-          ? 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Además, como miembro tienes "Revisar mi frase con Riso": una revisión con IA de tu frase y un consejo concreto para mejorarla.'
+          ? 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Además, como miembro tienes "Revisar mi frase con Riso AI": una revisión con IA de tu frase y un consejo concreto para mejorarla.'
           : 'Escribes una frase en inglés y la revisas con "Revisar mi frase", que te dice si vas bien encaminado o qué ajustar, con un ejemplo. Los miembros también pueden pedirle a Riso una revisión con IA de su frase.';
       },
       options:[
@@ -703,13 +703,13 @@
     leoAi: {
       text: function(){
         return isMember()
-          ? 'Riso, el asistente de Inglés con Leo, ya está incluido en tu membresía. Usa inteligencia artificial y lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso".<br>• Al terminar una sesión: "Analizar mi sesión con Riso".<br>• En Mis errores: "Analizar mis errores con Riso".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
-          : 'Riso es el asistente de Inglés con Leo, incluido en la membresía. Usa inteligencia artificial: Te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. En la práctica gratis no está disponible.';
+          ? 'Riso AI, tu asistente de inglés con inteligencia artificial, ya está incluido en tu membresía. Usa inteligencia artificial y lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso AI".<br>• Al terminar una sesión: "Analizar mi sesión con Riso".<br>• En Mis errores: "Analizar mis errores con Riso AI".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
+          : 'Riso AI es tu asistente de inglés con inteligencia artificial, incluido en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. En la práctica gratis no está disponible.';
       },
       options: function(){
         return isMember()
           ? [{ label:'Ir a practicar →', href:'practica-miembros.html' }, { label:'Ver mi progreso →', href:'progreso.html' }]
-          : [{ label:'Conocer a Riso →', href:'miembros.html#leo-ai' }, { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }];
+          : [{ label:'Conoce Riso AI →', href:'miembros.html#leo-ai' }, { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }];
       }
     },
 
@@ -1567,7 +1567,7 @@
       'miembros.html': '¿Necesitas ayuda con tu panel? 👋',
       'plan-estudio.html': 'Puedo explicarte tu plan. 👋',
       'errores.html': '¿Te explico cómo repasar tus errores? 👋',
-      'writing.html': '¿Sabías que Riso puede revisar tu frase? 👋'
+      'writing.html': '¿Sabías que Riso AI puede revisar tu frase? 👋'
     };
     function defaultGreetText(){
       return CONTEXTUAL_GREETS[currentPage()] || '¿Necesitas ayuda? 👋';
