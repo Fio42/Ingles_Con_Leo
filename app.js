@@ -4325,8 +4325,30 @@ function leoOrigenVideo(){
   try{ var o = JSON.parse(localStorage.getItem('icl_origen_video') || 'null'); if(o && o.s && Date.now() - o.t < 2592e6) return o; }catch(e){}
   return null;
 }
+/* Experimento de títulos del glosario (desde 2026-12-01): 20 fichas con título y descripción nuevos («exp») frente al resto
+   («control»). Si alguien llega a una página del sitio DESDE una ficha del glosario, se guarda esa ficha (30 días, primer toque)
+   y los eventos del embudo llevan glosario_origen y glosario_grupo. Solo el nombre de la ficha, nada personal; con No rastrear
+   o Global Privacy Control no se guarda. No cambia nada en las fichas. */
+var LEO_GLOSARIO_EXP = ['thought','ill-contraction','isnt','ive','were-contraction','mustnt','tough','usually','havent','doesnt','hasnt','arent','bought','through','yet','throughout','cant','actually','couldnt','probably'];
+function leoNoRastrear(){ try{ return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; }catch(e){ return false; } }
+(function(){
+  try{
+    if(leoNoRastrear()) return;
+    var m = /^https:\/\/(?:www\.)?inglesconleo\.com\/glosario\/([a-z0-9-]{1,80})\/?(?:[?#].*)?$/.exec(document.referrer || '');
+    if(!m || /^\/glosario\//.test(location.pathname)) return;
+    var o = JSON.parse(localStorage.getItem('icl_origen_glosario') || 'null');
+    if(o && Date.now() - o.t < 2592e6) return;
+    localStorage.setItem('icl_origen_glosario', JSON.stringify({ s: m[1], g: LEO_GLOSARIO_EXP.indexOf(m[1]) !== -1 ? 'exp' : 'control', t: Date.now() }));
+  }catch(e){}
+})();
+function leoOrigenGlosario(){
+  if(leoNoRastrear()) return null;
+  try{ var o = JSON.parse(localStorage.getItem('icl_origen_glosario') || 'null'); if(o && o.s && Date.now() - o.t < 2592e6) return o; }catch(e){}
+  return null;
+}
 function trackLeoEvent(name, params){
-  if(LEO_EV_CON_ORIGEN_VIDEO[name]){ var ov = leoOrigenVideo(); if(ov) params = Object.assign({}, params || {}, { video_origen: String(ov.s).slice(0, 60), video_red: String(ov.r || '').slice(0, 20) }); }
+  if(LEO_EV_CON_ORIGEN_VIDEO[name]){ var ov = leoOrigenVideo(); if(ov) params = Object.assign({}, params || {}, { video_origen: String(ov.s).slice(0, 60), video_red: String(ov.r || '').slice(0, 20) });
+    var og = leoOrigenGlosario(); if(og) params = Object.assign({}, params || {}, { glosario_origen: String(og.s).slice(0, 60), glosario_grupo: og.g === 'exp' ? 'exp' : 'control' }); }
   try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){}
   try{ if(typeof fbq === 'function') fireMetaPixelEvent(name, params); }catch(e){}
 }

@@ -299,12 +299,14 @@ function seccionesHtml(secs) {
   }).join('\n');
 }
 
+const SEO_CTR = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'glosario', 'seo-ctr.json'), 'utf8')); } catch (e) { return {}; } })();
 function termPage(t) {
   const url = `${SITE}/glosario/${t.slug}/`;
   const h1 = h1Of(t);
-  const title = t.titulo || `${h1} - Inglés con Leo`;
+  const seo = SEO_CTR[t.slug] || {};   // experimento de títulos (tools/glosario/seo-ctr.json)
+  const title = seo.titulo || t.titulo || `${h1} - Inglés con Leo`;
   const suffix = t.tipo === 'diferencia' ? ' Con ejemplos, errores comunes y audio.' : ' Con ejemplos, pronunciación y audio.';
-  const desc = t.descripcion || trunc(plain(t.metaResp || t.resp) + suffix, 158);
+  const desc = seo.descripcion || t.descripcion || trunc(plain(t.metaResp || t.resp) + suffix, 158);
   const hasAudio = exists(`audio/glosario/${t.slug}.mp3`);
   const hasDialogAudio = t.dialogo && exists(`audio/glosario/${t.slug}-dialogo.mp3`);
   const arts = [t.art, t.art2].filter(Boolean).map(articleInfo);
