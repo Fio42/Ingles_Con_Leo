@@ -1,7 +1,7 @@
 /* Test rápido de 5 preguntas (opcional). Recomienda UN curso o actividad concreta de la ruta de la academia.
    - Nunca es obligatorio: desde el principio y en cada pregunta se puede practicar ya o elegir curso sin terminarlo.
    - Adaptativo: búsqueda binaria sobre los 12 cursos de la ruta (4 preguntas) + 1 pregunta de confirmación.
-   - No guarda nada en la cuenta ni cambia el progreso; solo recomienda. El test completo de 30 preguntas sigue igual.
+   - No guarda nada en la cuenta ni cambia el progreso; solo recomienda. El test completo (15 preguntas) es aparte.
    - Las opciones se muestran en orden aleatorio cada vez. Cada frase en inglés es única. */
 (function (root) {
   'use strict';
