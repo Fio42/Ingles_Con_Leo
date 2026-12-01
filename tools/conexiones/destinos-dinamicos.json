@@ -240,6 +240,18 @@
       "estado": "verificado",
       "verificacion": "prueba",
       "nota": "Si el tema se agota en la sesion, el relleno de su familia queda marcado y avisado. Sin ejercicios del tema en ningun nivel (cuantificadores) o sin familia (question-tags, inversion-enfasis, subjuntivo-formal, hedging): el texto del boton ya no nombra el tema (practiceKind familia/general). Las cuatro familias que faltan siguen pendientes porque tocan el diagnostico."
+    },
+    {
+      "id": "D16", "tipo": "JS", "archivo": "test-rapido.js", "aguja": "practica.html?skill=grammar&tema=",
+      "origen": "Resultado del test rápido de 5 preguntas (test-rapido.html)",
+      "texto": "Practicar este tema gratis ahora",
+      "tema": "el tema del curso recomendado (CURSOS[i].tema)",
+      "destino_real": "practica.html?skill=grammar&tema=<tema>. Solo aparece si el curso recomendado tiene un tema con 3+ ejercicios gratis (to-be-presente, a-an, do-does, in-on-at); si no, el botón es «Practicar gratis ahora» (practica.html?empezar=1).",
+      "destino_esperado": "Ejercicios gratis de ese tema",
+      "acceso": "gratis",
+      "estado": "verificado",
+      "verificacion": "prueba",
+      "nota": "tools/tests/test-rapido.test.js comprueba que cada tema exista, sea del mismo curso y tenga 3+ ejercicios gratis."
     }
   ]
 }
