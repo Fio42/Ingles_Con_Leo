@@ -122,11 +122,11 @@ if(m){ const tm = /[?&]tema=([\w-]+)/.exec(m[1]); ok(!!tm && A.LEVELS.some(l => 
   const items = A.freeGrammarItemsOfTema(l, id), w = 'gratis ' + id + '/' + l + ': ';
   const permitidos = new Set(); A.GRAMMAR_BANK[l].forEach((v, vi) => v.forEach(g => g.items.forEach(it => { if(blockedOf(l).indexOf(vi) === -1 || (A.FREE_SAMPLE_IDS[l] || []).indexOf(it.id) !== -1) permitidos.add(it.id); })));
   items.forEach(it => ok(permitidos.has(it.id), w + it.id + ' es gratis de verdad (no es de variante reservada a miembros)'));
-  ok(items.length === 0 || /Practicas solo ejercicios/.test(A.freeTemaNoteHtml(id, l, l, items.length)), w + 'el aviso dice que solo son de ese tema');
+  ok(items.length === 0 || /Estás practicando <b>/.test(A.freeTemaNoteHtml(id, l, l, items.length)), w + 'el aviso dice que solo son de ese tema');
   ok(items.length > 0 || /Todav[ií]a no hay ejercicios gratis/.test(A.freeTemaNoteHtml(id, l, l, 0)), w + 'sin ejercicios gratis lo dice y no los inventa');
 }));
 ok(A.freeLevelForTema('question-tags', 'facil') === 'medio', 'question-tags: pedido en Facil, el nivel gratis mas cercano es Medio');
-ok(/No hay ejercicios gratis de este tema en el nivel F/.test(A.freeTemaNoteHtml('question-tags', 'medio', 'facil', 5)), 'question-tags: avisa del cambio de nivel');
+ok(/\(nivel Medio\)/.test(A.freeTemaNoteHtml('question-tags', 'medio', 'facil', 5)), 'question-tags: dice en qué nivel practica, sin disculpas, y avisa del cambio de nivel');
 ok(A.freeLevelForTema('your-vs-youre', 'facil') === null, 'your-vs-youre: no hay ejercicios gratis en ningun nivel');
 
 // Limite diario: la sesion de un tema pasa por el mismo recorte que la practica de siempre

@@ -4802,9 +4802,8 @@ function freeTemaNoteHtml(temaId, level, askedLevel, n){
   let msg;
   if(!n) msg = 'Todavía no hay ejercicios gratis de <b>' + commentEscapeHtml(t.label) + '</b> en el nivel ' + nm(level) + '. Esta es la práctica general de ' + ({ vocabulary: 'vocabulario', listening: 'listening' }[t.skill] || 'gramática') + '.';
   else {
-    msg = 'Practicas solo ejercicios de <b>' + commentEscapeHtml(t.label) + '</b>.';
-    if(askedLevel && askedLevel !== level) msg += ' No hay ejercicios gratis de este tema en el nivel ' + nm(askedLevel) + ', así que usamos los de ' + nm(level) + '.';
-    if(n < FREE_TEMA_SESSION_MAX) msg += ' Son todos los gratis que hay de este tema en este nivel.';
+    // Aviso corto y positivo: qué tema practicas y, si cambió, en qué nivel. Sin disculpas ni conteos de lo que falta.
+    msg = 'Estás practicando <b>' + commentEscapeHtml(t.label) + '</b>' + (askedLevel && askedLevel !== level ? ' (nivel ' + nm(level) + ')' : '') + '.';
   }
   return '<p class="free-memory-note" data-honest="tema-gratis" style="margin:0 0 12px;padding:10px 14px;border-radius:10px;background:rgba(37,62,204,0.08);font-size:14px;">' + msg + '</p>';
 }

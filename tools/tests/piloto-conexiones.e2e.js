@@ -59,7 +59,7 @@ function freeScenario(tier, temaId, level, askedLevel, remaining){
     const tope = Math.min(esperados, limiteHoy);
     ok(seen.length === tope, where + 'cantidad de ejercicios = ' + tope + ' (hay ' + seen.length + ')');
     ok(bumped === seen.length, where + 'cada ejercicio respondido suma 1 al limite diario (' + bumped + ' de ' + seen.length + ')');
-    ok(/Practicas solo ejercicios de/.test(html) || remaining === 0 || !seen.length, where + 'aviso honesto visible');
+    ok(/Estás practicando <b>/.test(html) || remaining === 0 || !seen.length, where + 'aviso honesto visible');
     if(askedLevel && askedLevel !== level) ok(html.indexOf('usamos los de ' + lvlNm(w, level)) !== -1, where + 'avisa que cambio de nivel');
   } else {
     ok(/Todav[ií]a no hay ejercicios gratis de/.test(html), where + 'sin ejercicios gratis lo dice');

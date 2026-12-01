@@ -90,7 +90,7 @@ const IDS_VOCAB = "(function(t){ var o = {}; Object.keys(VOCAB_BANK).forEach(fun
     const body = w.document.getElementById('body').textContent + w.document.getElementById('head').textContent;
     const label = w.run("TEMA_BY_ID['" + tema + "'].label");
     ok(body.indexOf(label) !== -1 || /Practicas solo ejercicios|Todav/.test(body), where + tema + ' muestra el aviso del tema (' + body.slice(0, 120) + ')');
-    ok(/Practicas solo ejercicios de/.test(w.document.body.innerHTML), where + tema + ' abre en modo tema, no en la practica general');
+    ok(/Estás practicando <b>/.test(w.document.body.innerHTML), where + tema + ' abre en modo tema, no en la practica general');
     // Los ejercicios que el nivel tiene gratis de este tema, y solo esos, son los que se pueden sacar.
     const lvl = w.run("freeLevelForTema('" + tema + "', getUserLevel ? getUserLevel() : 'facil') || 'facil'");
     const items = w.run("freeTemaItems('" + lvl + "', '" + tema + "').length");
@@ -100,7 +100,7 @@ const IDS_VOCAB = "(function(t){ var o = {}; Object.keys(VOCAB_BANK).forEach(fun
   });
   // Un tema de otra habilidad no se cuela: ?skill=grammar&tema=vocab-numeros ignora el tema.
   const x = abrir(tier, '?skill=grammar&tema=vocab-numeros');
-  ok(!/Practicas solo ejercicios de/.test(x.document.body.innerHTML), where + 'tema de vocabulario en la pestana de gramatica se ignora');
+  ok(!/Estás practicando <b>/.test(x.document.body.innerHTML), where + 'tema de vocabulario en la pestana de gramatica se ignora');
 });
 if(fails.length){ console.error('FALLA refuerzo-exacto.e2e (' + fails.length + ' de ' + checks + '):\n - ' + fails.join('\n - ')); process.exit(1); }
 console.log('refuerzo-exacto.e2e: ' + checks + ' comprobaciones (visitante, cuenta gratis y miembro, con y sin refuerzo exacto), todas bien');
