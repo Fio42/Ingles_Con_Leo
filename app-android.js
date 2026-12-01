@@ -22,7 +22,9 @@
     '#gate .pricing-card', '.pricing-card', '.gate-divider', '.practice-members-cta', '.practice-members-price',
     '.book-note', '.upgrade-price', '.first-offer-price', '.ai-pitch-note', '.leo-ai-price',
     'a[href*="pagar=1"]', 'a[href*="buy.stripe.com"]', 'a[href*="paypal.com"]', 'a[href*="mercadopago"]',
-    'a[href*="libro-100-errores"]', '.icl-solo-web'
+    'a[href*="libro-100-errores"]', '.icl-solo-web',
+    /* miembros.html: paso de pago que aparece al crear la cuenta (pasos, plan, Stripe, Mercado Pago, PayPal) */
+    '#paySteps1', '#paySteps1Price', '#paySteps2', '#payLead', '#payChooser', '#mpEmailStep', '#paypalConfirming', '#paypalDelayed'
   ].map(function(s){ return 'html.icl-app-android ' + s; }).join(',\n') + '{display:none !important;}';
   var st = d.createElement('style'); st.id = 'icl-app-android-css'; st.textContent = CSS;
   (d.head || r).appendChild(st);
@@ -66,6 +68,18 @@
     };
     if(d.readyState === 'loading') d.addEventListener('DOMContentLoaded', swap); else swap();
   }
+
+  /* En lugar del paso de pago (miembros.html, al crear la cuenta): aviso neutro, sin precios ni enlaces de compra. */
+  function appNote(){
+    var lp = d.getElementById('loginPending'); if(!lp || lp.querySelector('.icl-app-note')) return;
+    var box = d.createElement('div'); box.className = 'icl-app-note';
+    box.innerHTML = '<p style="margin:0 0 6px;font-weight:700;">Tu cuenta está lista</p>' +
+      '<p class="gate-hint" style="margin:0 0 16px;">Sigue con tus cursos gratis y tu práctica diaria.</p>' +
+      '<a class="btn btn-primary btn-block" href="/academia.html">Ir a la Academia</a>' +
+      '<a class="btn btn-ghost btn-block" href="/practica.html" style="margin-top:10px;">Practicar ahora</a>';
+    lp.insertBefore(box, lp.firstChild);
+  }
+  if(d.readyState === 'loading') d.addEventListener('DOMContentLoaded', appNote); else appNote();
 
   /* --- 3) Botones de compra (por su texto) y frases con precio --- */
   var CTA = /(hazte miembro|hazme miembro|accede por|ver la membres|activar (mi |tu )?membres|activa tu membres|reactiva|desbloquea|comprar|^pagar|ver planes|elige tu plan|quiero ser miembro|suscr[ií]bete|mejora a miembro|únete a la membres|unete a la membres|empezar membres|cambiar (mi |el )?m[eé]todo de pago|gestionar (mi )?(suscripci|membres)|cancelar (mi )?(suscripci|membres)|^membres[ií]a$)/i;

@@ -29,7 +29,7 @@
     r.classList.add('icl-app', 'icl-app-' + mode);
     /* App de Google Play: sin precios ni compras dentro de la app (ver app-android.js). La web no lo descarga. */
     if(mode === 'android' && !document.getElementById('icl-app-android')){
-      var sa = document.createElement('script'); sa.id = 'icl-app-android'; sa.src = '/app-android.js?v=20261201b';
+      var sa = document.createElement('script'); sa.id = 'icl-app-android'; sa.src = '/app-android.js?v=20261201c';
       (document.head || r).appendChild(sa);
     }
   }

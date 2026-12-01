@@ -53,4 +53,4 @@
 })();
 
 /* App (PWA y Android): pwa.js se carga sin bloquear la página. Para publicar un cambio de pwa.js basta con subir su ?v= aquí. */
-(function(){ if(window.ICL_APP || document.getElementById('icl-pwa')) return; var s = document.createElement('script'); s.id = 'icl-pwa'; s.src = '/pwa.js?v=20261201b'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
+(function(){ if(window.ICL_APP || document.getElementById('icl-pwa')) return; var s = document.createElement('script'); s.id = 'icl-pwa'; s.src = '/pwa.js?v=20261201c'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
