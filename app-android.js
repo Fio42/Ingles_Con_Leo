@@ -19,7 +19,7 @@
   /* --- 1) Estilos: secciones de precio y compra --- */
   var CSS = [
     'section#planes', '.hm-hero-plan', '.hm-book', '.hm-plan-annual', '.hm-ai-note',
-    '#gate .pricing-card', '.pricing-card', '.gate-divider', '.practice-members-cta', '.practice-members-price',
+    '#gate .pricing-card', '.v2-invite', '.pricing-card', '.gate-divider', '.practice-members-cta', '.practice-members-price',
     '.book-note', '.upgrade-price', '.first-offer-price', '.ai-pitch-note', '.leo-ai-price',
     'a[href*="pagar=1"]', 'a[href*="buy.stripe.com"]', 'a[href*="paypal.com"]', 'a[href*="mercadopago"]',
     'a[href*="libro-100-errores"]', '.icl-solo-web',
