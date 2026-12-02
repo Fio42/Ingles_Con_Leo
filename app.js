@@ -4988,7 +4988,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
     if(me.errors > 0) mine.push(me.errors + (me.errors === 1 ? ' error guardado' : ' errores guardados') + (me.topic ? ' (sobre todo de «' + commentEscapeHtml(me.topic) + '»)' : ''));
     const mineLine = mine.length ? '<p class="upgrade-mine">En tu cuenta ya tienes ' + (mine.length > 1 ? mine.slice(0, -1).join(', ') + ' y ' + mine[mine.length - 1] : mine[0]) + '. Todo queda guardado.</p>' : '';
     const top3 = [
-      me.errors > 0 ? '<strong>Método Leo</strong>: repasa ' + (me.errors === 1 ? 'tu error guardado' : 'tus ' + me.errors + ' errores guardados') + ' hasta que los domines' : '<strong>Método Leo</strong>: recuerda tus errores y te dice qué practicar después',
+      me.errors > 0 ? '<strong>Repaso de errores</strong>: repasa ' + (me.errors === 1 ? 'tu error guardado' : 'tus ' + me.errors + ' errores guardados') + ' hasta que los domines' : '<strong>Repaso de errores</strong>: recuerda tus errores y te dice qué practicar después',
       '<strong>Acceso a Riso AI</strong>: entiende tus errores y recibe explicaciones personalizadas (<a href="riso-demo.html?origen=limite" data-riso-demo-link="limite">mira cómo funciona</a>)',
       'Práctica sin límite, también hoy',
       window.ACADEMIA_LIVE ? '<strong>Academia Inglés con Leo</strong>: cursos cortos con evaluación e insignia' : ''
@@ -9928,7 +9928,7 @@ function renderFreeSessionSummary({ title, score, topics, results }){
       ${firstOffer ? firstOffer : aiVariant ? leoAiPitchHtml(aiVariant) : !atLimit ? '' : `
       <div class="summary-unlock">
         <p class="summary-unlock-label">Esto es una muestra del sistema.</p>
-        <p class="summary-unlock-copy">Como miembro, el sistema recuerda tu progreso, conecta tus errores y te guía con el Método Leo: qué practicar, las clases interactivas del Profe Leo y acceso a Riso AI cuando lo necesitas.</p>
+        <p class="summary-unlock-copy">Como miembro, el sistema recuerda tu progreso, conecta tus errores y te guía: qué practicar, las clases interactivas del Profe Leo y acceso a Riso AI cuando lo necesitas.</p>
         <a href="${leoHasSavedSession() ? 'miembros.html?plan=1' : 'miembros.html'}" class="btn btn-primary btn-block">Descubrir el sistema completo</a>
       </div>`}
     </div>`;

@@ -2966,3 +2966,4 @@ html[data-theme="dark"] .pay-steps li.is-done{border-color:rgba(46,196,120,.45);
   .nav-links.mnav-open .nav-acc{display:block;}
   .nav-links.mnav-open .nav-acc-signup{color:var(--blue);font-weight:800;}
 }
+.foot-lema{color:var(--blue);font-weight:800;margin-right:4px}

@@ -238,7 +238,7 @@ const FOOT = `
       <a href="/clases-particulares.html">Clases con Leo</a>
       <a href="/privacidad.html">Privacidad</a>
     </div>
-    <div class="foot-copy">© 2026 Inglés con Leo</div>
+    <div class="foot-copy"><b class="foot-lema">Inglés sin miedo.</b> © 2026 Inglés con Leo</div>
   </div>
 </footer>
 

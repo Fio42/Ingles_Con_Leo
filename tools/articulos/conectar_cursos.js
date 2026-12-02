@@ -50,7 +50,7 @@ function bloque(x, V){
   const curso = 'academia.html?curso=' + x.curso + '&amp;desde=' + slug;
   if(!x.tema) return `    <div class="ap-callout ap-course ac-live-only" data-art-curso="${x.curso}">${MARCA}
       <p class="ap-course-t">Sigue con el curso gratis de ${n}</p>
-      <p>Lecciones cortas con el Método Leo, ejercicios para practicar, evaluación final e insignia.</p>
+      <p>Lecciones cortas con el Profe Leo, ejercicios para practicar, evaluación final e insignia.</p>
       <p class="ap-course-note">Gratis con tu cuenta: la creas en un minuto y vuelves directo al curso.</p>
       <a href="${curso}" class="btn btn-primary ap-course-btn">Empezar curso gratis</a>
     </div>

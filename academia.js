@@ -1740,7 +1740,7 @@
       var sigTxt = courseId === 'to-be' ? 'Tu ruta sigue con Pronombres personales y llega hasta conversar. ' : 'Tu ruta completa tiene ' + Object.keys(SHELL.apps).filter(function(k){ return SHELL.apps[k].primary || SHELL.apps[k].visible(); }).length + ' cursos, de cero a conversar. ';
       root.appendChild(el('section', { class: 'ac-card ac-next-step' }, [
         el('p', { class: 'ac-eyebrow', text: 'Tu siguiente paso' }),
-        el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste ' + NAME + ' con el Método Leo' }),
+        el('h2', { class: 'ac-h2 ac-h2-in', text: 'Terminaste ' + NAME + ' con el Profe Leo' }),
         el('p', { class: 'ac-text', text: sigTxt + (otrosG.length ? 'Con tu cuenta gratis también tienes ' + otrosG.join(' y ') + '. ' : '') + 'Con la membresía tienes todos los cursos, la práctica sin límites, acceso a Riso AI y tu progreso guardado, por $2 USD al mes.' }),
         risoLinea('final_gratis'),
         el('a', { href: PAY_URL, class: 'ac-btn ac-btn-primary ac-btn-wide', text: 'Seguir mi ruta con la membresía' })
@@ -1943,13 +1943,13 @@
     var L = function(t){ return el('span', { class: 'ac-cover-long', text: t }); };      // parte que se oculta en el teléfono (chips cortos)
     var facts = el('ul', { class: 'ac-cover-facts', 'aria-label': 'Qué incluye' }, [
       el('li', null, [el('strong', { text: String(f.n) }), ' lecciones', L(' interactivas')]),
-      f.voces ? el('li', null, [el('strong', { text: String(f.voces) }), ' explicaciones', L(' del Profe Leo')]) : el('li', null, ['Explicaciones del ', el('strong', { text: 'Método Leo' })]),
+      f.voces ? el('li', null, [el('strong', { text: String(f.voces) }), ' explicaciones', L(' del Profe Leo')]) : el('li', null, ['Explicaciones del ', el('strong', { text: 'Profe Leo' })]),
       el('li', null, [el('strong', { text: String(f.ej) }), ' ejercicios', L(' corregidos')]),
       el('li', null, ['Evaluación', L(' final'), ' e ', el('strong', { text: 'insignia' })])
     ]);
     var leo = el('div', { class: 'ac-cover-leo' }, [
       el('img', { src: 'v2/leo/leo-profe.webp', alt: '', width: '40', height: '40', decoding: 'async', class: 'ac-cover-leo-img' }),
-      el('span', null, [el('strong', { text: 'Con el Profe Leo' }), el('small', { text: (f.voces ? 'Te explica cada paso con su voz' : 'Paso a paso con el Método Leo') + ' · unos ' + f.min + ' min' })])
+      el('span', null, [el('strong', { text: 'Con el Profe Leo' }), el('small', { text: (f.voces ? 'Te explica cada paso con su voz' : 'Paso a paso con el Profe Leo') + ' · unos ' + f.min + ' min' })])
     ]);
     var main = el('div', { class: 'ac-cover-main' }, [
       el('div', { class: 'ac-cover-tags' }, tags),

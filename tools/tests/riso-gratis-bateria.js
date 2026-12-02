@@ -39,7 +39,7 @@ module.exports = [
   ['como se dice nieta', /granddaughter/i],
   ['como se dice "me duele la cabeza"', /headache/i],
   ['como se dice tenedor', /fork/i],
-  ['como se dice desarrollador de software', /^nose\|/],
+  ['como se dice desfibrilador', /^nose\|/],
   // ---- qué significa ----
   ['que significa dog', /perro/i],
   ['what does "cheap" mean', /barato/i],

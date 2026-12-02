@@ -38,7 +38,7 @@ for (const t of require(path.join(root, 'tools', 'glosario', 'terminos.js'))) {
   partes.forEach(p => poner(p.toLowerCase(), t.t, ej));
 }
 // Vocabulario base (tools/tutor/vocabulario-base.js): completa lo que el sitio todavía no enseña. Nunca pisa lo anterior.
-for (const linea of require('./vocabulario-base.js').split('\n')) {
+for (const linea of (require('./vocabulario-base.js') + '\n' + require('./vocabulario-ampliado.js')).split('\n')) {   // base primero; el ampliado (dic 2026) completa
   const l = linea.trim(); if (!l || l[0] === '#') continue;
   const m = /^(v:\s*)?(.+?)\s*=\s*(.+)$/.exec(l); if (!m) continue;
   const es = m[2].trim(), ens = m[3].split('/').map(x => x.trim()).filter(Boolean).slice(0, 2), k = norm(es);

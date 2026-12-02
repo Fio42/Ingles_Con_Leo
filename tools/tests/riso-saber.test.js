@@ -138,7 +138,8 @@ t('el diccionario se generó con el data.js actual', () => {
   assert.ok(Array.isArray(global.RISO_DICCIONARIO) && global.RISO_DICCIONARIO.length > 150);
   assert.ok(S.traducir('como se dice gato en ingles').texto.indexOf('cat') > 0);
   assert.ok(/I'm hungry/.test(S.traducir('como se dice tengo hambre en ingles').texto));
-  assert.strictEqual(S.traducir('como se dice desarrollador de software'), null);
+  assert.ok(/software developer/.test(S.traducir('como se dice desarrollador de software').texto));   // vocabulario ampliado (dic 2026)
+  assert.strictEqual(S.traducir('como se dice desfibrilador'), null);   // lo que no está: null, nunca inventa
 });
 global.window = global; require(path.join(root, 'riso', 'tutor', 'conocimiento.js'));
 const TEMAS = [['explicame el presente continuo', 'presente-continuo'], ['cuando uso much y many', 'much-many'], ['tienen curso de pasado simple', 'pasado-regulares'],

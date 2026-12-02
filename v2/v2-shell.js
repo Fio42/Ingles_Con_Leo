@@ -228,7 +228,7 @@
       '<h4 class="v2-perfil__h">Ayuda</h4><div class="more">' + act('bot', U.chat, 'Riso', 'Ayuda con la academia, pagos o cómo usarla') + '</div>' +
       /* Fase 6: «Más secciones» y «Ajustes avanzados» en un solo desplegable; nada se quita */
       '<details class="v2-details v2-advanced"><summary>Más opciones</summary><div class="more">' +
-        (nonMember ? '' : row('plan-estudio.html', I4.plan || A.ICO.days, 'Plan de estudio', 'Lo que te toca hoy según tus errores') + row('errores.html', I4.mend || A.ICO.mend, 'Mis errores', 'Método Leo: recupera y domina')) +
+        (nonMember ? '' : row('plan-estudio.html', I4.plan || A.ICO.days, 'Plan de estudio', 'Lo que te toca hoy según tus errores') + row('errores.html', I4.mend || A.ICO.mend, 'Mis errores', 'Recupera y domina tus errores')) +
         row('juego.html', I4.rush || A.ICO.rush, 'English Rush', 'Preguntas rápidas, modo juego') +
         row('clases.html', I4.clases || A.ICO.listen, 'Clases interactivas', 'Situaciones reales con audio') +
         row('examenes.html', I4.exam || A.ICO.level, 'Exámenes', 'TOEFL, IELTS, TOEIC y Cambridge') +

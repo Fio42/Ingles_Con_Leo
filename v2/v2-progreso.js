@@ -104,7 +104,7 @@
       resumen +
       '<div class="v2-res__next"><h2 class="v2-eyebrow">Siguiente paso</h2>' + nextStep + '</div>' +
       '<section class="v2-stack-sm"><h2 class="v2-eyebrow">En detalle</h2>' +
-      (mis && !nuevo ? exp('metodo', I4.mend || A.STK.mend, 'mend', 'Método Leo', mis.active.length + ' en refuerzo · ' + mis.recovered.length + (mis.recovered.length === 1 ? ' recuperado · ' : ' recuperados · ') + mis.mastered.length + ' dominados',
+      (mis && !nuevo ? exp('metodo', I4.mend || A.STK.mend, 'mend', 'Repaso de errores', mis.active.length + ' en refuerzo · ' + mis.recovered.length + (mis.recovered.length === 1 ? ' recuperado · ' : ' recuperados · ') + mis.mastered.length + ' dominados',
         '<p class="panel__sub">Un error se recupera con 2 aciertos seguidos y se domina con 4. Si vuelves a fallar, empieza de nuevo.</p>' +
         (mis.active.length && pend !== mis.active.length ? '<p class="panel__sub"><b>' + mis.active.length + ' en refuerzo</b> son todos tus errores sin superar. De ellos, <b>' + pend + '</b> son los <b>pendientes</b> que entran en tus sesiones y en «Repasar mis errores»; los otros ' + (mis.active.length - pend) + ' son de lecturas y artículos, y se refuerzan al volver a esos textos.</p>' : '') + mendChart +
         (mis.active.length ? '<h3 class="v2-sub">En refuerzo</h3><ul class="mlist mlist--panel">' + mis.active.slice(0, 6).map(listRow).join('') + '</ul>' : '') +

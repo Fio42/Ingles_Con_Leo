@@ -75,7 +75,7 @@
         '<a class="v2-next__alt" href="plan-estudio.html">Cambiar duración o dificultad</a></section>' +
       '</div><div class="v2-stack-sm">' +
       '<section aria-label="O elige tú" class="v2-stack-sm"><h2 class="v2-eyebrow">O elige tú</h2><div class="v5-tiles">' +
-        (hayErr ? tile('data-v5-err id="errores"', 'mend', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), 'Repasar mis errores', 'Método Leo' + (cur.length ? ' y tus cursos' : ''), quick.length || curN) : '') +
+        (hayErr ? tile('data-v5-err id="errores"', 'mend', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), 'Repasar mis errores', 'Tus errores clave' + (cur.length ? ' y tus cursos' : ''), quick.length || curN) : '') +
         tile('href="gramatica.html"', hayErr ? 'gram' : 'gram v5-tile--solo', hic('gramatica', I4.grammar || A.ICO.grammar), hc('gramatica', 'brand'), 'Gramática', gp == null ? 'La más usada por los alumnos' : gp + ' % de aciertos · 30 días') +
       '</div>' +
       '<div class="v2-reto-slot" id="reto"><div class="v2-slot-real" data-real="reto"></div></div></section>' +

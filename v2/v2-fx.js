@@ -198,7 +198,7 @@
         Object.keys(after).forEach(function(id){ var b = before[id]; if(!b) return; if(after[id].s === 'mastered' && b.s !== 'mastered') mas.push(after[id].label); else if(after[id].s === 'recovered' && b.s === 'active') rec.push(after[id].label); });
         if(!rec.length && !mas.length){ if(tries < 3) setTimeout(check, 2500); return; }
         var li = function(t, cls){ return '<li class="' + cls + '">' + K.esc(t) + '</li>'; };
-        el.innerHTML = K.px('<div class="v2-mend-win">' + A.STK.mend + '<div><b>' + (mas.length ? 'Método Leo: ¡dominaste ' + mas.length + (mas.length === 1 ? ' error' : ' errores') + '!' : 'Método Leo: recuperaste ' + rec.length + (rec.length === 1 ? ' error' : ' errores')) + '</b>' +
+        el.innerHTML = K.px('<div class="v2-mend-win">' + A.STK.mend + '<div><b>' + (mas.length ? '¡Dominaste ' + mas.length + (mas.length === 1 ? ' error' : ' errores') + '!' : 'Recuperaste ' + rec.length + (rec.length === 1 ? ' error' : ' errores')) + '</b>' +
           '<ul>' + mas.map(function(t){ return li('Dominado: ' + t, 'is-mas'); }).join('') + rec.map(function(t){ return li('Recuperado: ' + t, 'is-rec'); }).join('') + '</ul></div></div>');
         el.hidden = false;
         SND.play(mas.length ? 'achievement' : 'recovered'); SND.haptic([20, 40, 30]);

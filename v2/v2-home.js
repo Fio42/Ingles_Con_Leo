@@ -109,7 +109,7 @@
     var tasks = [task('practica-miembros.html#reto', hic('reto', I4.reto || A.STK.calendar), hc('reto', 'streak'), 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
     if(mis){
       var act = mis.active, quick = V2D.quickReview ? V2D.quickReview(act) : act.slice(0, 10);
-      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy · Método Leo' : 'Método Leo · los que más te cuestan ahora', errHoy));
+      if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy' : 'Los que más te cuestan ahora', errHoy));
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
     var doneN = tasks.filter(function(t){ return t.indexOf('is-done') >= 0; }).length;

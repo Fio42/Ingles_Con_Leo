@@ -19,10 +19,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="academia-lanzamiento.js?v=20261026b"></script>
-<link rel="stylesheet" href="style.css?v=20261218a">
-<link rel="preload" as="style" href="chatbot.css?v=20261219a">
-<link rel="stylesheet" href="chatbot.css?v=20261219a" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="chatbot.css?v=20261219a"></noscript>
+<link rel="stylesheet" href="style.css?v=20261218c">
+<link rel="preload" as="style" href="chatbot.css?v=20261218a">
+<link rel="stylesheet" href="chatbot.css?v=20261218a" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="chatbot.css?v=20261218a"></noscript>
 <!-- Google tag (gtag.js) -->
 <script src="error-monitor.js?v=20261007e"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DRL810MYR"></script>
@@ -162,7 +162,7 @@
         <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2.5V5H14c-2.2 0-4 1.8-4 4v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9c0-.6.4-1 1-1z" fill="currentColor"/></svg>
       </a>
     </div>
-    <div class="foot-copy">© 2026 Inglés con Leo</div>
+    <div class="foot-copy"><b class="foot-lema">Inglés sin miedo.</b> © 2026 Inglés con Leo</div>
   </div>
 </footer>
 
@@ -195,7 +195,7 @@
 <script src="academia-cursos.js?v=20261211c"></script>
 <script src="inicio-alumno.js?v=20261124a"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261216c"></script>
+<script src="app.js?v=20261218c"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -210,13 +210,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219a';
+    s.src = 'chatbot.js?v=20261218c';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219a&r=1';
+        r.src = 'chatbot.js?v=20261218c&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -244,17 +244,17 @@
 </script>
 
 <!-- Ingles con Leo 2.0 (scripts) -->
-<script src="v2/v3-art.js?v=20261211a" defer></script>
+<script src="v2/v3-art.js?v=20261218c" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261218a" defer></script>
 <script src="v2/v2-data.js?v=20261201a" defer></script>
-<script src="v2/v2-shell.js?v=20261218a" defer></script>
-<script src="v2/v2-home.js?v=20261214x" defer></script>
+<script src="v2/v2-shell.js?v=20261218c" defer></script>
+<script src="v2/v2-home.js?v=20261218c" defer></script>
 <script src="v2/v2-academia.js?v=20261213a" defer></script>
-<script src="v2/v2-progreso.js?v=20261205f4" defer></script>
-<script src="v2/v2-practicar.js?v=20261210a" defer></script>
-<script src="v2/v2-fx.js?v=20261203a" defer></script>
+<script src="v2/v2-progreso.js?v=20261218c" defer></script>
+<script src="v2/v2-practicar.js?v=20261218c" defer></script>
+<script src="v2/v2-fx.js?v=20261218c" defer></script>
 <!-- /Ingles con Leo 2.0 (scripts) -->
 </body>
 </html>
