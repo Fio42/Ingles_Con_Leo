@@ -36,7 +36,7 @@ module.exports = [
   ['I did my homework yesterday', /^nose\||did my homework|está bien|correct/i],
   ['diferencia entre lend y borrow', /lend|borrow/],
   ['que es el pasado continuo', /was|were|ing/],
-  ['cuando uso much', /much/],
+  ['cuando uso much', /much/i],
   ['explicame los adjetivos posesivos', /my|your|his|her/],
   ['como se forman las preguntas con do', /do/i],
   ['para que sirve should', /should/],
@@ -48,7 +48,7 @@ module.exports = [
   ['quien hizo esta pagina', /^aboutLeo|^aboutSite|^nose/],
   ['tienen ejercicios de listening', /^practice_listening|^practice/],
   ['funciona sin internet', /^app|^nose/],
-  ['quiero prepararme para una entrevista de trabajo', /^goalWork/],
+  ['quiero prepararme para una entrevista de trabajo', /^goalWork|^tema\|.*Tell me about yourself/],
   ['buenas tardes riso', /Hola/],
   ['eres una inteligencia artificial', /^risoInfo/]
 ];

@@ -193,7 +193,7 @@
   // Preguntas de INGLÉS: no son de la academia aunque nombren una palabra de la lista («¿cómo se dice precio?»).
   var LENGUA = /\b(como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
   // Una sola palabra ambigua: la decide el motor de Riso (pregunta si es cuenta o vocabulario).
-  var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|membresia|suscripcion|factura|cuenta|cancelar|cancelacion|reembolso)$/;
+  var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|factura|cuenta|cancelar|cancelacion|reembolso)$/;   // «membresía» sola es la de la academia
 
   function responder(q) {
     var n = norm(q);
@@ -239,7 +239,7 @@
     if (!obj || obj.split(' ').length > 3) return null;
     return buscarPalabra(obj, dic);
   }
-  function minus(w) { return /^I(?=$|[ '’])/.test(w) || /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|Spanish|Christmas|New Year)\b/.test(w) || /\b(Christmas|New Year|Spanish|English)\b/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
+  function minus(w) { return /^I(?=$|[ '’])/.test(w) || /^[A-Z]{2}|^Wi-Fi|^(Mr|Mrs|Ms)\./.test(w) || /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|Spanish|Christmas|New Year)\b/.test(w) || /\b(Christmas|New Year|Spanish|English)\b/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
   function buscarPalabra(obj, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     for (var i = 0; i < dic.length; i++) {
@@ -671,7 +671,138 @@
     } catch (e) { return false; }
   }
 
-  var api = { responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+
+  // ---------- 4y. Respuestas escritas por el Profe Leo (riso/riso-leo.js, que sale de tools/tutor/respuestas-leo.txt) ----------
+  // Son la palabra del Profe Leo: si una coincide bien, gana sobre todo lo demás (después de la seguridad).
+  var VACIAS_L = ' que como cual el la los las un una unos unas de del en y o a al es se me mi tu lo le por para con hay puedo quiero necesito tengo tienen ustedes riso hola oye favor ';
+  function tokL(s) { return norm(s).split(' ').filter(function (t) { return t.length > 1 && VACIAS_L.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/(es|s)$/, '') : t; }); }
+  function igualL(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && dist(a, b, 1) <= 1); }
+  var PIDE_TRAD_L = /^(como se dice|como digo|como le digo|como se escribe|que significa|que quiere decir|traduce|traduceme|how do you say)\b/;
+  function respuestaLeo(q, plan) {
+    var L = root.RISO_LEO; if (!L || !L.length) return null;
+    var n = norm(q); if (!n || PIDE_TRAD_L.test(n)) return null;
+    var qt = tokL(q), qn = ' ' + n + ' '; if (!qt.length) return null;
+    var mejor = null, ms = 0;
+    L.forEach(function (e) {
+      if (e[3] && e[3].length && e[3].indexOf(plan || 'visitante') < 0) return;   // respuesta solo para ciertas cuentas
+      e[0].forEach(function (p) {
+        var pt = tokL(p), s = 0; if (!pt.length) return;
+        if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 4) s = 3;   // la frase de Leo, tal cual, dentro de la pregunta
+        else {
+          var hit = pt.filter(function (t) { return qt.some(function (x) { return igualL(x, t); }); }).length;
+          var cubre = hit / pt.length, sobra = qt.filter(function (x) { return pt.some(function (t) { return igualL(x, t); }); }).length / qt.length;
+          if (cubre >= 0.8 && sobra >= 0.6) s = cubre + sobra;   // está casi toda la pregunta de Leo y la del alumno no habla de otra cosa
+        }
+        if (s > ms) { ms = s; mejor = e; }
+      });
+    });
+    return mejor ? { texto: mejor[1], links: mejor[2] || [] } : null;
+  }
+
+  // ---------- 4z. El mapa de Inglés con Leo (riso/riso-mapa.js): todos los enlaces juntos y «llévame a...» ----------
+  var PIDE_MAPA = /\b(todos los (links|enlaces|recursos|articulos)|todas las (paginas|secciones|guias|clases|lecciones)|mapa del sitio|mapa de la (pagina|academia|web)|mapa del (sitio|curso)|^mapa$|todo lo que (hay|tienen|ofrecen|tiene)|que (secciones|paginas|cosas) (hay|tiene|tienen)|ver todo|mostrar todo|muestrame todo|ensename todo|^indice$|indice del sitio|directorio|(lista|listado) de (links|enlaces|paginas|guias|articulos|clases)|los links|los enlaces|todo el sitio|toda la pagina|toda la academia|todo lo del sitio)\b/;
+  var GRUPO_PAL = [['academia', /\b(curso|cursos|academia)\b/], ['trabajo', /\b(trabajo|entrevista|entrevistas|laboral|oficina)\b/], ['viajar', /\b(viaje|viajes|viajar|turismo)\b/],
+    ['examenes', /\b(examen|examenes|toefl|ielts|toeic|cambridge)\b/], ['gramatica', /\bgramatica\b/], ['vocabulario', /\b(vocabulario|pronunciacion|conversacion)\b/], ['practicar', /\b(practicar|practica|ejercicios)\b/]];
+  var PIDE_IR = /^(?:(?:oye|hola|riso|disculpa|por favor|ayudame)\s+)*(?:llevame(?: a| al| hasta)?|quiero ir(?: a| al)|ir a|ir al|abre(?:me)?|abrir|donde (?:esta|estan|encuentro|consigo|veo|hay|queda|puedo ver|puedo encontrar)|en donde (?:esta|estan|encuentro)|(?:dame|pasame|mandame|me das|me pasas|comparteme|enviame|me mandas)(?: el| los)? (?:link|links|enlace|enlaces|url)|(?:link|enlace|url)|busco(?: el| la| los| las)? (?:link|enlace|pagina|seccion|guia|articulo|clase|curso))\s+(?:(?:de|del|para|a|al|sobre)\s+)?(.+)$/;
+  var VACIAS_M = ' que como cual cuando donde por para con sin del las los una uno unos unas el la lo le se es son esta estan mi tu su en de y o a al un ingles english hay pagina paginas seccion secciones link links enlace enlaces guia guias articulo articulos clase clases sobre tema temas quiero ver todo toda ';
+  function tokM(s) { return norm(s).split(' ').filter(function (t) { return t.length > 1 && VACIAS_M.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/(es|s)$/, '') : t; }); }
+  function igualM(a, b) { return a === b || (a.length >= 6 && b.length >= 6 && (a.slice(0, 6) === b.slice(0, 6) && Math.abs(a.length - b.length) <= 3 || dist(a, b, 1) <= 1)); }
+  var cacheMapa = {};
+  function docsMapa(plan) {
+    var M = root.RISO_MAPA; if (!M) return [];
+    plan = plan || 'visitante';
+    if (cacheMapa[plan]) return cacheMapa[plan];
+    var miembro = plan === 'miembro', docs = [];
+    M.paginas.forEach(function (p) {
+      if (p[5] && !miembro) return;                       // páginas de miembros: nunca a quien no lo es
+      if (miembro && p[0] === 'practica.html') return;     // el miembro practica en su propia sección
+      var t = p[2];
+      if (p[0] === 'miembros.html' && plan !== 'visitante') t = 'Tu panel de miembros';
+      docs.push({ u: p[0], g: p[1], t: t, d: p[3], k: p[4] });
+    });
+    if (plan === 'visitante') {
+      docs.push({ u: 'miembros.html', g: 'academia', t: 'Crea tu cuenta gratis: TO BE y Pasado simple completos', d: '', k: 'cuenta gratis cursos gratis to be pasado simple', ex: 1 });
+      M.cursos.forEach(function (c) { docs.push({ u: 'academia-de-ingles.html', g: 'academia', t: 'Curso ' + c[1], d: c[2], k: 'curso ' + c[0].replace(/-/g, ' '), nota: c[3] ? 'gratis con cuenta' : 'membresía', oculto: 1 }); });
+    } else {
+      M.cursos.forEach(function (c) { docs.push({ u: 'academia.html#/curso/' + c[0], g: 'academia', t: 'Curso ' + c[1], d: c[2], k: 'curso ' + c[0].replace(/-/g, ' '), nota: miembro ? '' : (c[3] ? 'gratis con tu cuenta' : 'membresía') }); });
+    }
+    // Índice para buscar: palabras del título (valen doble), descripción, palabras clave y la dirección.
+    var df = {};
+    docs.forEach(function (d) {
+      d.tt = tokM(d.t); d.tk = d.tt.concat(tokM(d.k + ' ' + d.u.replace(/\.html.*$/, '').replace(/[-/#]/g, ' '))); d.td = tokM(d.d); d.tok = d.tk.concat(d.td);
+      d.tok.filter(function (t, i, a) { return a.indexOf(t) === i; }).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+    });
+    docs.df = df; docs.N = docs.length;
+    return (cacheMapa[plan] = docs);
+  }
+  function buscarPaginas(q, plan, min, max) {
+    var docs = docsMapa(plan); if (!docs.length) return [];
+    var qt = tokM(q).filter(function (t, i, a) { return a.indexOf(t) === i; }); if (!qt.length) return [];
+    function idf(t) { var c = 0; Object.keys(docs.df).forEach(function (k) { if (igualM(t, k) && docs.df[k] > c) c = docs.df[k]; }); return Math.log(1 + docs.N / (c || 0.5)); }
+    var pesos = qt.map(idf), total = pesos.reduce(function (a, b) { return a + b; }, 0);
+    var res = docs.map(function (d) {
+      var s = 0, ti = 0;
+      qt.forEach(function (t, i) {
+        if (d.tk.some(function (x) { return igualM(t, x); })) s += pesos[i];
+        else if (d.td.some(function (x) { return igualM(t, x); })) s += pesos[i] * 0.5;   // la descripción cuenta, pero menos
+        if (d.tt.some(function (x) { return igualM(t, x); })) ti++;
+      });
+      return { d: d, s: s / total + ti * 0.04 };
+    }).filter(function (x) { return x.s >= (min || 0.6); }).sort(function (a, b) { return b.s - a.s; });
+    var vistos = {}, out = [];
+    res.forEach(function (x) { if (out.length < (max || 3) && !vistos[x.d.u] && (!out.length || x.s >= res[0].s - 0.35)) { vistos[x.d.u] = 1; out.push(x.d); } });
+    return out;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mapaHtml(plan, solo) {
+    var M = root.RISO_MAPA, docs = docsMapa(plan), h = '';
+    M.grupos.forEach(function (g) {
+      if (solo && g[0] !== solo) return;
+      var ps = docs.filter(function (d) { return d.g === g[0] && !d.oculto; });
+      if (!ps.length) return;
+      h += '<details class="riso-mapa-g"' + (solo ? ' open' : '') + '><summary>' + g[1] + ' ' + esc(g[2]) + ' <span class="riso-mapa-n">' + ps.length + '</span></summary><ul>' +
+        ps.map(function (d) { return '<li><a href="/' + esc(d.u) + '">' + esc(d.t) + '</a>' + (d.nota ? ' <small>(' + esc(d.nota) + ')</small>' : '') + '</li>'; }).join('') + '</ul></details>';
+    });
+    return h;
+  }
+  function mapa(q, plan) {
+    if (!root.RISO_MAPA) return null;
+    var n = norm(q); if (!n || n.length > 160) return null;
+    if (PIDE_MAPA.test(n) && n.split(' ').length <= 12) {
+      var solo = null; GRUPO_PAL.forEach(function (g) { if (!solo && g[1].test(n)) solo = g[0]; });
+      var nombre = solo ? root.RISO_MAPA.grupos.filter(function (g) { return g[0] === solo; })[0][2] : '';
+      return { tipo: 'mapa', grupo: solo, texto: solo ? 'Aquí tienes todo lo de «' + nombre + '» en Inglés con Leo:' : 'Aquí tienes todo Inglés con Leo en un solo lugar. Toca una sección para ver sus enlaces:', html: mapaHtml(plan, solo) };
+    }
+    var m = PIDE_IR.exec(n);
+    if (m && /\b(cursos|guias|articulos|lecciones|clases|todas|todos|recursos)\b/.test(n)) {   // «¿dónde están los cursos / las guías de trabajo?»: la sección completa
+      var g2 = null; GRUPO_PAL.forEach(function (g) { if (!g2 && g[1].test(m[1])) g2 = g[0]; });
+      if (g2) { var nom = root.RISO_MAPA.grupos.filter(function (g) { return g[0] === g2; })[0][2]; return { tipo: 'mapa', grupo: g2, texto: 'Aquí tienes todo lo de «' + nom + '» en Inglés con Leo:', html: mapaHtml(plan, g2) }; }
+    }
+    if (m) {
+      var r = buscarPaginas(m[1], plan, 0.6, 3);
+      if (r.length) return { tipo: 'ir', texto: r.length === 1 ? 'Aquí lo tienes:' : 'Esto es lo que encontré en el sitio:', links: r.map(function (d) { return { label: d.t + (d.nota ? ' (' + d.nota + ')' : ''), href: d.u }; }) };
+    }
+    return null;
+  }
+
+  // ---------- 4w. Frase corta que no está completa en el diccionario: sus palabras, una por una (con aviso honesto) ----------
+  var VACIAS_P = ' de del el la los las un una y o a al en con para por mi tu su que se es ';
+  function porPartes(q, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    var m = PIDE_TRAD.exec(norm(q)); if (!m) return null;
+    var obj = m[1].replace(/^(el|la|los|las|un|una|mi)\s+/, ''), ws = obj.split(' ').filter(Boolean);
+    if (ws.length < 2 || ws.length > 5) return null;
+    var partes = [], falta = 0;
+    ws.forEach(function (w) {
+      if (VACIAS_P.indexOf(' ' + w + ' ') >= 0) return;
+      var e = buscarPalabra(w, dic) || (w.length > 4 ? buscarPalabra(w.replace(/(es|s)$/, ''), dic) : null);
+      if (e && e.palabra) partes.push('«' + e.palabra.es.toLowerCase() + '» = «' + e.palabra.en + '»'); else falta++;
+    });
+    if (partes.length < 2 || falta) return null;
+    return { texto: 'No tengo «' + obj + '» como frase completa, pero estas son sus palabras: ' + partes.join('; ') + '. Ojo: en inglés el orden suele cambiar (la palabra que describe va antes: «a red car», no «a car red»), así que tómalo como pista, no como traducción final.', tipo: 'partes' };
+  }
+
+  var api = { responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

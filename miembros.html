@@ -55,6 +55,9 @@
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
 <script src="v2/v2-init.js?v=20261215a"></script>
 <!-- /Ingles con Leo 2.0 -->
+<!-- Paso de pago en el celular: el botón de Riso no tapa «Crear cuenta» ni el botón de pagar -->
+<style>@media(max-width:767px){html.icl-pagando .leobot-fab,html.icl-pagando .leobot-greet{display:none!important}}</style>
+<script>try{if(/[?&]pagar=1/.test(location.search))document.documentElement.classList.add('icl-pagando')}catch(e){}</script>
 </head>
 <body>
 
@@ -670,7 +673,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="academia-cursos.js?v=20261211c"></script>
 <script src="inicio-alumno.js?v=20261124a"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261218c"></script>
+<script src="app.js?v=20261218d"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta

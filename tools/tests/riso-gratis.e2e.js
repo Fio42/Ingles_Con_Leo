@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..', '..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { console.log('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js' }[arg('--bateria', '1')]);
+const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js' }[arg('--bateria', '1')]);
 const CONVERSACIONES = [
   ['Visitante que llega por primera vez', 'visitante', ['hola', 'que es esto', 'que es ingles con leo', 'es gratis?', 'como me registro']],
   ['Números (el caso que falló)', 'visitante', ['¿Cómo se dice 15 mil en inglés?', 'y 250 mil?', 'como se dice $20', 'como se dice tres cuartos']],
@@ -26,7 +26,11 @@ const CONVERSACIONES = [
   ['Visitante: invitación a crear cuenta', 'visitante', ['pasado de go', 'como se dice perro', 'que es el presente perfecto']],
   ['Miembro en una página pública', 'miembro', ['que es ingles con leo', 'quiero practicar gramatica', 'cuanto cuesta']],
   ['Practicar sin cuenta', 'visitante', ['practicar sin cuenta gramatica', 'cuantos ejercicios gratis tengo']],
-  ['Pregunta ambigua de una palabra', 'visitante', ['pago', 'membresia']]
+  ['Pregunta ambigua de una palabra', 'visitante', ['pago', 'membresia']],
+  ['Todo el sitio y «llévame a...» (dic 2026)', 'visitante', ['todos los links', 'donde esta el glosario', 'pasame el link del libro', 'donde estan las guias de entrevistas']],
+  ['Lo que el Profe Leo le enseñó (dic 2026)', 'visitante', ['se puede pagar con paypal', 'tengo una entrevista en ingles', 'me da miedo hablar en ingles']],
+  ['Frases que no están completas (dic 2026)', 'visitante', ['como se dice perro negro', 'como se dice fotosintesis']],
+  ['Miembro: todo el sitio (dic 2026)', 'miembro', ['todos los links', 'donde veo mi progreso', 'llevame al curso de can']]
 ];
 function serve() { return new Promise(res => { const srv = http.createServer((req, rsp) => {
   const u = decodeURIComponent(req.url.split('?')[0]);

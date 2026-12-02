@@ -10723,7 +10723,9 @@ function renderDailyMiniLesson(){
   const enEl = document.querySelector('.hero-v2-card-en');
   const esEl = document.querySelector('.hero-v2-card-es');
   if(!enEl || !esEl) return;
-  const lesson = MINI_LESSONS[Math.floor(Math.random() * MINI_LESSONS.length)];
+  // En la portada la mayoría de visitantes empieza desde cero: solo temas básicos (la lista va de fácil a difícil; los primeros 46 son A0-A2)
+  const basicos = MINI_LESSONS.slice(0, Math.min(46, MINI_LESSONS.length));
+  const lesson = basicos[Math.floor(Math.random() * basicos.length)];
   const strong = document.createElement('strong');
   strong.textContent = lesson[0];
   enEl.textContent = 'Siguiente refuerzo:';

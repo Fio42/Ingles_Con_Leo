@@ -47,7 +47,7 @@ module.exports = [
   ['que significa kitchen', /cocina/i],
   ['que quiere decir tired', /cansad/i],
   ['significado de although', /aunque/i],
-  ['que significa awesome', /^nose\||asombroso|incre/i],
+  ['que significa awesome', /^nose\||asombroso|incre|genial/i],
   ['que significa breakfast', /desayuno/i],
   // ---- verbos ----
   ['pasado de go', /went/],
@@ -129,7 +129,7 @@ module.exports = [
   // ---- metas ----
   ['necesito ingles para mi trabajo', /^goalWork/],
   ['me voy de viaje a estados unidos', /^goalTravel/],
-  ['tengo una entrevista en ingles la proxima semana', /^goalWork/],
+  ['tengo una entrevista en ingles la proxima semana', /^goalWork|^tema\|.*Tell me about yourself/],
   ['quiero perder el miedo a hablar', /^goalTalk/],
   ['quiero mejorar mi pronunciacion', /pronunci/i],
   ['quiero prepararme para el ielts', /^exams/],

@@ -27,7 +27,7 @@ module.exports = [
   ['como se dice fin de semana', /weekend/i],
   ['como se dice pasaporte', /passport/i],
   ['como se dice sobrina', /niece/i],
-  ['como se dice chancla', /^nose\|/],
+  ['como se dice chancla', /flip-flop|^nose\|/],
   // significado
   ['que significa grandmother', /abuela/i],
   ['que significa enough', /suficiente/i],
@@ -58,7 +58,7 @@ module.exports = [
   ['cuando se pone the', /the/],
   ['explicame there is', /there/i],
   ['que diferencia hay entre say y tell', /say|tell/],
-  ['para que sirve will', /will/],
+  ['para que sirve will', /will/i],
   ['como se usa can', /can/],
   ['que son los pronombres', /pronombre|I|you/i],
   ['como se pronuncia la th', /th/],
