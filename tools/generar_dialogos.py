@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import sys as _sys; _sys.exit('Edge TTS retirado el 2 dic 2026 (decision de Leo): ya no se generan audios nuevos con Microsoft Edge. Usa el sistema central tools/audio (ver private/AUDIOS_PLAN.md).')  # BLOQUEO-EDGE
 """
 generar_dialogos.py
 --------------------

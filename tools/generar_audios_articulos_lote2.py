@@ -1,3 +1,4 @@
+import sys as _sys; _sys.exit('Edge TTS retirado el 2 dic 2026 (decision de Leo): ya no se generan audios nuevos con Microsoft Edge. Usa el sistema central tools/audio (ver private/AUDIOS_PLAN.md).')  # BLOQUEO-EDGE
 """
 generar_audios_articulos_lote2.py
 Genera los 6 audios de la guia "Articulos en ingles: a, an, the" (voz US Ava).

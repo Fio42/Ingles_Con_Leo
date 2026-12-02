@@ -1,0 +1,612 @@
+[
+ {
+  "texto": "bow",
+  "tipo": "palabra",
+  "significado": "arco"
+ },
+ {
+  "texto": "subject",
+  "tipo": "palabra",
+  "significado": "asignatura"
+ },
+ {
+  "texto": "increase",
+  "tipo": "palabra",
+  "significado": "aumentar"
+ },
+ {
+  "texto": "close",
+  "tipo": "palabra",
+  "significado": "cerca"
+ },
+ {
+  "texto": "close",
+  "tipo": "palabra",
+  "significado": "cercano"
+ },
+ {
+  "texto": "close",
+  "tipo": "palabra",
+  "significado": "cerrar"
+ },
+ {
+  "texto": "contract",
+  "tipo": "palabra",
+  "significado": "contrato"
+ },
+ {
+  "texto": "résumé",
+  "tipo": "palabra",
+  "significado": "curriculum"
+ },
+ {
+  "texto": "Discount",
+  "tipo": "palabra",
+  "significado": "descuento"
+ },
+ {
+  "texto": "desert",
+  "tipo": "palabra",
+  "significado": "desierto"
+ },
+ {
+  "texto": "Address",
+  "tipo": "palabra",
+  "significado": "direccion"
+ },
+ {
+  "texto": "lead",
+  "tipo": "palabra",
+  "significado": "dirigir"
+ },
+ {
+  "texto": "live",
+  "tipo": "palabra",
+  "significado": "en vivo"
+ },
+ {
+  "texto": "row",
+  "tipo": "palabra",
+  "significado": "fila"
+ },
+ {
+  "texto": "record",
+  "tipo": "palabra",
+  "significado": "grabar"
+ },
+ {
+  "texto": "graduate",
+  "tipo": "palabra",
+  "significado": "graduarse"
+ },
+ {
+  "texto": "wound",
+  "tipo": "palabra",
+  "significado": "herida"
+ },
+ {
+  "texto": "resume",
+  "tipo": "palabra",
+  "significado": "hoja de vida"
+ },
+ {
+  "texto": "import",
+  "tipo": "palabra",
+  "significado": "importar"
+ },
+ {
+  "texto": "tear",
+  "tipo": "palabra",
+  "significado": "lagrima"
+ },
+ {
+  "texto": "bow",
+  "tipo": "palabra",
+  "significado": "lazo"
+ },
+ {
+  "texto": "read",
+  "tipo": "palabra",
+  "significado": "leer"
+ },
+ {
+  "texto": "subject",
+  "tipo": "palabra",
+  "significado": "materia"
+ },
+ {
+  "texto": "minute",
+  "tipo": "palabra",
+  "significado": "minuto"
+ },
+ {
+  "texto": "upset",
+  "tipo": "palabra",
+  "significado": "molesto"
+ },
+ {
+  "texto": "perfect",
+  "tipo": "palabra",
+  "significado": "perfecto"
+ },
+ {
+  "texto": "present",
+  "tipo": "palabra",
+  "significado": "presentar"
+ },
+ {
+  "texto": "produce",
+  "tipo": "palabra",
+  "significado": "producir"
+ },
+ {
+  "texto": "project",
+  "tipo": "palabra",
+  "significado": "proyecto"
+ },
+ {
+  "texto": "tear",
+  "tipo": "palabra",
+  "significado": "rasgar"
+ },
+ {
+  "texto": "discount",
+  "tipo": "palabra",
+  "significado": "rebaja"
+ },
+ {
+  "texto": "reject",
+  "tipo": "palabra",
+  "significado": "rechazar"
+ },
+ {
+  "texto": "present",
+  "tipo": "palabra",
+  "significado": "regalo"
+ },
+ {
+  "texto": "row",
+  "tipo": "palabra",
+  "significado": "remar"
+ },
+ {
+  "texto": "separate",
+  "tipo": "palabra",
+  "significado": "separar"
+ },
+ {
+  "texto": "use",
+  "tipo": "palabra",
+  "significado": "usar"
+ },
+ {
+  "texto": "wind",
+  "tipo": "palabra",
+  "significado": "viento"
+ },
+ {
+  "texto": "live",
+  "tipo": "palabra",
+  "significado": "vivir"
+ },
+ {
+  "texto": "what time do you close?",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "SUV",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "how do you use it?",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I don't think so",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "who's calling?",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "Age doesn't matter.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "it's cheap",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "it's cloudy",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm tired",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm excited",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm ready",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "What's your date of birth?",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "it's windy",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "bachelor's degree",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "master's degree",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm embarrassed",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I don't feel well",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I don't understand",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "it doesn't matter",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I don't feel like it",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'll pay cash",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "that's why",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "it's so hot",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "that's weird",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "Mr.",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'll call you later",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm thirsty",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm here on vacation",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I'm 30 years old.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "Let's discuss the plan.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "blindly",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "save",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "here",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "whale",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "hi",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "affection",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "surgeon",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "answer",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "must",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "costume",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "appetizer",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "Explain",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "hanger",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "iron",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "interrupt",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "flashlight",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "memorize",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "browse",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "page",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "Dog",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "software",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "resentment",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "semester",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "either",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "streetcar",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "two blocks away",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "to knead",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "good morning",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "how are you?",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "let me think",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "at the moment",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "I have a cold",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "to swell",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "checked bag",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "job market",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "separate checks",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "just in case",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "have a good one",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "it went viral",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "finish work",
+  "tipo": "palabra"
+ },
+ {
+  "texto": "Despite the rain, they went out.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "These shoes were cheap.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "My colleagues are very supportive.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "Breakfast is ready.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "The delay exacerbated the crisis.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "My dog is big.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "I have two books.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "I lost my motivation to study.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "This discovery shifted the scientific paradigm.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "This problem was foreseeable.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "We welcome customer feedback.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "She is a tenacious negotiator.",
+  "tipo": "ejemplo"
+ },
+ {
+  "texto": "A university is nearby.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "There are two entrances.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "I look forward to seeing you.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "I attend English class.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "It depends on the price.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "I waited for you all morning.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "Between you and me.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "I cut myself with a knife.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "When did you arrive?",
+  "tipo": "libro"
+ },
+ {
+  "texto": "I know the answer.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "Please tell me the answer.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "This is better.",
+  "tipo": "libro"
+ },
+ {
+  "texto": "put, put, put",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "teach, taught, taught",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "meet, met, met",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "tell, told, told",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "forget, forgot, forgotten",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "grow, grew, grown",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "ride, rode, ridden",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "shine, shone / shined, shone / shined",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "sweep, swept, swept",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "kneel, knelt / kneeled, knelt / kneeled",
+  "tipo": "verbo"
+ },
+ {
+  "texto": "read, read, read",
+  "tipo": "verbo"
+ }
+]

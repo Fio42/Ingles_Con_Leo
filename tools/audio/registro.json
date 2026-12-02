@@ -1,0 +1,97 @@
+{
+ "4280bde660cf4d": {
+  "texto": "It is cold today.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz kˈoʊld tədˈeɪ.",
+  "corregido": false,
+  "destino": "audio/a0/a0listening-019.mp3",
+  "staging": "private/audio-staging/4280bde660cf4d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.27,
+  "aprobado": true,
+  "lotes": [
+   "prueba-sistema"
+  ],
+  "fecha": "2026-12-02"
+ },
+ "b53b13ceb7a70f": {
+  "texto": "live",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": "vivir",
+  "fonemas": "lˈɪv",
+  "corregido": true,
+  "destino": null,
+  "staging": "private/audio-staging/b53b13ceb7a70f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 0.58,
+  "aprobado": false,
+  "lotes": [
+   "prueba-sistema"
+  ],
+  "fecha": "2026-12-02"
+ },
+ "6f118655a1d08b": {
+  "texto": "I read it yesterday.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "aɪ ɹˈɛd ɪt jˈɛstɚdˌeɪ.",
+  "corregido": true,
+  "destino": null,
+  "staging": "private/audio-staging/6f118655a1d08b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": false,
+  "lotes": [
+   "prueba-sistema"
+  ],
+  "fecha": "2026-12-02"
+ },
+ "182fb051bbb460": {
+  "texto": "What time do you close?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌʌt tˈaɪm dˈuː juː klˈoʊz?",
+  "corregido": false,
+  "destino": null,
+  "staging": "private/audio-staging/182fb051bbb460.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "palabra con dos pronunciaciones: close"
+  ],
+  "segundos": 1.27,
+  "aprobado": false,
+  "lotes": [
+   "prueba-sistema"
+  ],
+  "fecha": "2026-12-02"
+ },
+ "54413583d2b328": {
+  "texto": "The SUV costs 30,000 dollars.",
+  "voz": "ejercicios-f2",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðɪ ˌɛsjˌuːvˈiː kˈɔsts θˈɜːɾi θˈaʊzənd dˈɑːlɚz.",
+  "corregido": false,
+  "destino": null,
+  "staging": "private/audio-staging/54413583d2b328.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números",
+   "tiene siglas"
+  ],
+  "segundos": 3.67,
+  "aprobado": false,
+  "lotes": [
+   "prueba-sistema"
+  ],
+  "fecha": "2026-12-02"
+ }
+}
