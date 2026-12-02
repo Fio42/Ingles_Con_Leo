@@ -687,7 +687,7 @@
       if (e[3] && e[3].length && e[3].indexOf(plan || 'visitante') < 0) return;   // respuesta solo para ciertas cuentas
       e[0].forEach(function (p) {
         var pt = tokL(p), s = 0; if (!pt.length) return;
-        if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 4) s = 3;   // la frase de Leo, tal cual, dentro de la pregunta
+        if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 1) s = 3;   // la frase de Leo casi sola, no dentro de otra pregunta   // la frase de Leo, tal cual, dentro de la pregunta
         else {
           var hit = pt.filter(function (t) { return qt.some(function (x) { return igualL(x, t); }); }).length;
           var cubre = hit / pt.length, sobra = qt.filter(function (x) { return pt.some(function (t) { return igualL(x, t); }); }).length / qt.length;

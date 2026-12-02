@@ -180,3 +180,618 @@ P: diccionario de ingles
 P: glosario
 R: Sí: el glosario del Profe Leo explica en español el significado, el uso y las diferencias de cientos de palabras y expresiones. También puedes preguntarme a mí «¿qué significa…?» o «¿cómo se dice…?».
 L: Abrir el glosario | glosario-ingles/
+
+# ---------- Más consejos, gramática y situaciones (dic 2026) ----------
+
+P: sirve ver series en ingles
+P: aprendo ingles viendo series
+P: series para aprender ingles
+R: ¡Sí sirven! Empieza con algo que ya viste en español y ponle subtítulos en inglés, no en español. Cuando escuches una frase útil, pausa y repítela en voz alta.
+L: Mejorar mi listening | articulo-listening-a1.html
+L: Practicar pronunciación | articulo-pronunciacion-ingles.html
+
+P: aprender ingles con canciones
+P: sirve escuchar musica en ingles
+P: aprendo ingles con musica
+R: La música te ayuda con el oído y el ritmo del idioma. Busca la letra, canta una parte varias veces y anota frases que se repiten, como «I can't stop thinking about you».
+L: Mejorar mi pronunciación | articulo-pronunciacion-ingles.html
+L: Vocabulario básico | articulo-vocabulario-basico.html
+
+P: como practico ingles sola
+P: como practico ingles solo
+P: no tengo con quien practicar
+P: practicar ingles sin companero
+R: Puedes practicar sin nadie: habla en voz alta de lo que haces («I'm cooking dinner»), grábate un minuto al día y escucha audios cortos. Lo importante es abrir la boca todos los días, aunque sea poco.
+L: Rutina diaria en inglés | articulo-rutina-diaria-ingles.html
+L: Crear el hábito diario | articulo-habito-diario.html
+
+P: como pienso en ingles
+P: quiero pensar en ingles
+P: dejar de traducir en mi cabeza
+P: traduzco todo al espanol
+R: Empieza con cosas pequeñas: nombra en inglés lo que ves («a cup, a window») y describe tu día con frases cortas. Con el tiempo traduces menos, porque ya conectas la idea directo con la palabra.
+L: Rutina diaria en inglés | articulo-rutina-diaria-ingles.html
+L: Vocabulario básico | articulo-vocabulario-basico.html
+
+P: se me olvida lo que estudio
+P: olvido todo lo que aprendo
+P: como no olvidar el ingles
+R: Olvidar es normal; lo que ayuda es repasar poquito y seguido, no estudiar mucho un solo día. Usa lo nuevo en una frase tuya, por ejemplo «I usually wake up at seven», y repásalo al día siguiente.
+L: Rutina de 5 minutos al día | articulo-habito-diario.html
+
+P: no tengo motivacion para estudiar
+P: me aburro estudiando ingles
+P: siempre abandono el ingles
+P: perdi la motivacion
+R: Te entiendo, nos pasa a todos. Ponte una meta chiquita que sí puedas cumplir, como cinco minutos al día, y estudia cosas que de verdad vas a usar, como tu trabajo o un viaje.
+L: Rutina de 5 minutos al día | articulo-habito-diario.html
+L: Cuánto tiempo toma aprender | articulo-cuanto-tiempo-aprender-ingles.html
+
+P: diferencia entre do y does
+P: cuando uso does
+P: do o does cual uso
+R: Do va con I, you, we y they; does va con he, she e it. Por ejemplo: «Do you work?» y «Does she work?». Ojo: después de does el verbo va sin -s.
+L: Guía de do y does | articulo-do-vs-does.html
+L: Presente simple | articulo-presente-simple.html
+
+P: cuando uso in on at
+P: no entiendo in on at
+P: preposiciones in on at
+R: Un truco rápido para el tiempo: at para horas («at 5»), on para días y fechas («on Monday») e in para meses y años («in July»). Para lugares y transporte hay más reglas, y en la guía las tienes con ejercicios.
+L: Guía de in, on, at | articulo-in-on-at.html
+
+P: cuando uso a o an
+P: diferencia entre a an the
+P: cuando se usa the
+R: A y an son para algo no específico: a antes de sonido de consonante («a car») y an antes de sonido de vocal («an apple»). The es para algo específico que ya conocemos: «the car is outside».
+L: Guía de a, an, the | articulo-articulos-a-an-the.html
+
+P: no entiendo el presente perfecto
+P: para que sirve el present perfect
+P: cuando uso have been
+R: El presente perfecto se forma con have o has + participio: «I have lived here for two years». Lo usamos para experiencias y cosas que empezaron antes y siguen hasta ahora.
+L: Guía de presente perfecto | articulo-presente-perfecto.html
+L: Verbos irregulares | articulo-verbos-irregulares.html
+
+P: diferencia entre will y going to
+P: cuando uso going to
+P: will o going to
+R: Usa will para decisiones del momento («I'll call you») y going to para planes que ya decidiste («I'm going to travel in May»). Los dos sirven para predicciones.
+L: Guía de will vs going to | articulo-will-vs-going-to.html
+
+P: como funcionan los condicionales
+P: no entiendo los condicionales
+P: cuando uso would
+R: Con el condicional 1 hablas de algo que puede pasar: «If it rains, I will stay home». Con el condicional 2 imaginas: «If I had money, I would travel».
+L: Guía de condicionales | articulo-condicionales-1-y-2.html
+
+P: que es la voz pasiva
+P: como se forma la pasiva
+P: explicame la voz pasiva
+R: La voz pasiva se forma con be + participio y se usa cuando importa más la acción que quién la hace: «The house was built in 1990».
+L: Guía de voz pasiva | articulo-voz-pasiva-ingles.html
+
+P: que son los phrasal verbs
+P: me cuestan los phrasal verbs
+P: phrasal verbs mas usados
+R: Son verbos con una partícula que cambia el significado, como «get up» (levantarse) o «give up» (rendirse). Apréndelos con una frase completa, no sueltos.
+L: Phrasal verbs más usados | articulo-phrasal-verbs.html
+
+P: cuando uso much o many
+P: contables e incontables en ingles
+P: diferencia entre much y many
+R: Many va con cosas que se cuentan («many books») y much con las que no («much water»). En la guía también ves some, any, a few y a little.
+L: Contables e incontables | articulo-sustantivos-contables-incontables.html
+
+P: como se hacen los comparativos
+P: cuando uso more o er
+P: comparativos y superlativos en ingles
+R: Con palabras cortas agregas -er («taller than»), y con largas usas more («more expensive than»). Para el superlativo: «the tallest», «the most expensive».
+L: Comparativos y superlativos | articulo-comparativos-y-superlativos.html
+
+P: cuando uso ing o to
+P: gerundio o infinitivo
+P: enjoy se usa con ing
+R: Depende del verbo que va antes: «I enjoy reading» lleva -ing, pero «I want to read» lleva to. En la guía tienes los patrones más frecuentes.
+L: Gerundio e infinitivo | articulo-gerundio-e-infinitivo.html
+
+P: que son los question tags
+P: para que sirve isnt it
+P: preguntas cortas al final
+R: Son preguntitas al final de una frase para confirmar algo: «It's cold, isn't it?» o «You like coffee, don't you?». Si la frase es positiva, la tag va en negativo.
+L: Guía de question tags | articulo-question-tags-ingles.html
+
+P: cuando uso there is
+P: diferencia entre there is y there are
+P: hay en ingles cual uso
+R: There is para una cosa («There is a bank near here») y there are para varias («There are two banks»). Es nuestro «hay» en español.
+L: Guía de there is y there are | articulo-there-is-there-are.html
+
+P: cuando uso have o has
+P: diferencia entre have y has
+P: she have o she has
+R: Has va con he, she e it, y have con todos los demás: «She has a dog», «They have a car». En preguntas y negativas vuelve a have: «Does she have a dog?».
+L: Guía de have y has | articulo-have-y-has-en-ingles.html
+
+P: diferencia entre this y that
+P: cuando uso these y those
+P: this that these those
+R: This y these son para lo que está cerca; that y those para lo que está lejos. This y that van en singular, these y those en plural: «this book», «those books».
+L: Guía de this, that, these, those | articulo-this-that-these-those.html
+
+P: como hago preguntas en ingles
+P: me cuesta formar preguntas
+P: orden de las preguntas en ingles
+R: Normalmente el auxiliar va antes del sujeto: «Do you like pizza?», «Where do you live?». En la guía ves cómo hacerlo con be, do, did y los modales.
+L: Cómo hacer preguntas | articulo-como-hacer-preguntas-en-ingles.html
+
+P: que son las contracciones
+P: cuando uso im y dont
+P: contracciones en ingles
+R: Son formas cortas que se usan mucho al hablar: «I'm» es «I am» y «don't» es «do not». Son normales en conversaciones y mensajes; en un texto muy formal se usan menos.
+L: Guía de contracciones | articulo-contracciones-ingles.html
+
+P: donde va always en la frase
+P: adverbios de frecuencia en ingles
+P: always usually sometimes never
+R: Van antes del verbo principal («I always drink coffee»), pero después del verbo to be («She is always late»).
+L: Adverbios de frecuencia | articulo-adverbios-de-frecuencia-ingles.html
+
+P: que es el pasado continuo
+P: cuando uso was ing
+P: diferencia pasado simple y continuo
+R: El pasado continuo es was o were + -ing y cuenta algo que estaba pasando: «I was cooking when you called». La acción corta que interrumpe va en pasado simple.
+L: Pasado continuo | articulo-pasado-continuo.html
+L: Pasado simple | articulo-pasado-simple.html
+
+P: cuando uso did o was
+P: diferencia entre did y was
+P: did was were
+R: Was y were son el pasado de to be («I was tired»), y did es el auxiliar de los demás verbos en pasado («Did you sleep well?»).
+L: Did, was y were | articulo-did-was-were.html
+
+P: que son los verbos modales
+P: diferencia entre can y could
+P: cuando uso should o must
+R: Los modales como can, should y must van seguidos del verbo sin to: «You should rest», nunca «You should to rest». En la guía los ves por función.
+L: Verbos modales | articulo-verbos-modales.html
+
+P: pronombres personales en ingles
+P: diferencia entre his y her
+P: posesivos en ingles my your
+R: His es de él y her es de ella, según quién es el dueño: «Ana and her brother». Repasa los pronombres (I, you, he...) y los posesivos (my, your, his...) en estas guías.
+L: Adjetivos posesivos | articulo-adjetivos-posesivos-ingles.html
+L: Pronombres personales | articulo-pronombres-personales-ingles.html
+
+P: voy a viajar a estados unidos
+P: ingles para viajar
+P: frases para el aeropuerto
+P: preguntas en migracion
+R: ¡Buen viaje! Repasa lo básico del aeropuerto y las preguntas típicas de migración, como «What's the purpose of your visit?».
+L: Inglés en el aeropuerto | articulo-ingles-aeropuerto.html
+L: Preguntas de migración | articulo-preguntas-migracion-ingles.html
+L: Problemas en un hotel | articulo-problemas-hotel-ingles.html
+
+P: decir la hora en ingles
+P: como digo la hora
+P: fechas y meses en ingles
+R: Para la hora: «It's three o'clock», «It's half past three». Para fechas: «on Monday», «in March».
+L: La hora en inglés | articulo-hora-en-ingles.html
+L: Días, meses y fechas | articulo-dias-meses-fechas-ingles.html
+
+P: numeros en ingles con pronunciacion
+P: abecedario en ingles
+P: deletrear mi nombre en ingles
+R: Los números y el abecedario son clave para dar tu teléfono o deletrear tu nombre. Cuidado con 13 y 30: «thirteen» lleva la fuerza al final y «thirty» al principio.
+L: Números en inglés | articulo-numeros-en-ingles.html
+L: Abecedario en inglés | articulo-abecedario-ingles.html
+
+P: quiero empezar ingles desde cero
+P: no se nada de ingles
+P: soy principiante total
+R: ¡Perfecto, todos empezamos ahí! Arranca con el verbo to be, vocabulario básico y frases para presentarte: «Hi, I'm Ana. I'm from Peru».
+L: Inglés desde cero | articulo-como-aprender-ingles-desde-cero.html
+L: Verbo to be | articulo-verbo-to-be.html
+L: Vocabulario básico | articulo-vocabulario-basico.html
+
+P: cual es mi nivel de ingles
+P: soy b1 o b2
+P: niveles de ingles a1 c2
+R: Los niveles van de A1 (principiante) a C2 (casi nativo). Puedes hacer el test gratis para saber dónde estás.
+L: Hacer el test de nivel | test-de-nivel-de-ingles.html
+L: Qué significa cada nivel | articulo-niveles-de-ingles.html
+
+P: cuanto tiempo tarda aprender ingles
+P: en cuanto tiempo hablo ingles
+P: cuantos meses para aprender
+R: Depende de tu nivel actual y de cuánto practiques; nadie se vuelve fluido en 30 días. Lo que más ayuda es practicar un poquito todos los días.
+L: Respuesta honesta | articulo-cuanto-tiempo-aprender-ingles.html
+
+P: voy a dar el toefl
+P: preparar el ielts
+P: examen toeic para trabajo
+P: diferencia entre toefl e ielts
+R: Los tres son exámenes oficiales, pero sirven para cosas distintas: TOEFL e IELTS suelen pedirse para estudiar o migrar, y TOEIC para trabajo. Mira cómo es cada uno y cómo prepararte.
+L: Examen TOEFL | articulo-examen-toefl.html
+L: Examen IELTS | articulo-examen-ielts.html
+L: Examen TOEIC | articulo-examen-toeic.html
+
+
+# ---------- Palabras que se confunden (dic 2026) ----------
+
+P: diferencia entre ago y before
+P: ago o before
+P: cuando uso ago y cuando before
+R: Ago va después de una cantidad de tiempo y cuenta hacia atrás desde ahora, siempre con pasado simple: I met her two years ago (La conocí hace dos años). Before significa "antes" o "antes de" y se usa con otro momento de referencia o al final de la frase: I had seen it before (Lo había visto antes).
+
+P: diferencia entre during y while
+P: during o while
+P: cuando uso during y cuando while
+R: During es preposición y va seguido de un sustantivo: I slept during the movie (Dormí durante la película). While es conjunción y va seguido de sujeto y verbo: I slept while they watched the movie (Dormí mientras ellos veían la película).
+
+P: diferencia entre each y every
+P: each o every
+P: cuando uso each y cuando every
+R: Each mira los elementos uno por uno y sirve para grupos de dos o más: She has a ring on each hand (Tiene un anillo en cada mano). Every mira el grupo completo, se usa con tres o más y suena a "todos": I run every day (Corro todos los días).
+
+P: diferencia entre embarrassed y ashamed
+P: embarrassed o ashamed
+P: cuando uso embarrassed y cuando ashamed
+R: Embarrassed es sentir vergüenza o pena por una situación incómoda, no por algo malo: I was embarrassed when I fell (Me dio vergüenza cuando me caí). Ashamed es sentir vergüenza moral por algo malo que hiciste: He is ashamed of his lies (Se avergüenza de sus mentiras). Ojo: embarrassed nunca significa "embarazada"; eso es pregnant.
+
+P: diferencia entre tall y high
+P: tall o high
+P: cuando uso tall y cuando high
+R: Tall describe personas y cosas altas y delgadas, medidas de abajo hacia arriba: My brother is very tall (Mi hermano es muy alto). High describe cosas que están lejos del suelo o que son altas y anchas, como montañas o muros: The shelf is too high (La repisa está demasiado alta). Para personas nunca uses high.
+
+P: diferencia entre fit y suit
+P: fit o suit
+P: cuando uso fit y cuando suit
+R: Fit habla de la talla o el tamaño correcto: These shoes don't fit me (Estos zapatos no me quedan). Suit habla de si algo te queda bien en estilo o color, o si te conviene: That color suits you (Ese color te queda bien).
+
+P: diferencia entre in the end y at the end
+P: in the end o at the end
+P: cuando uso in the end y cuando at the end
+R: In the end significa "al final" en el sentido de "finalmente, después de todo": In the end, we stayed home (Al final, nos quedamos en casa). At the end se refiere al final físico o temporal de algo y casi siempre lleva of: at the end of the movie (al final de la película).
+
+P: diferencia entre last y latest
+P: last o latest
+P: cuando uso last y cuando latest
+R: Last es "último" en el sentido de final, o "pasado": This is the last page (Esta es la última página). Latest es "último" en el sentido de más reciente, y puede haber más después: Have you seen his latest movie? (¿Viste su película más reciente?).
+
+P: diferencia entre sit y seat
+P: sit o seat
+P: cuando uso sit y cuando seat
+R: Sit es el verbo "sentarse": Please sit down (Por favor, siéntate). Seat casi siempre es el sustantivo "asiento": This seat is free (Este asiento está libre). Como verbo, seat significa "sentar a alguien" o "tener capacidad para", y suele aparecer en pasiva: Please be seated (Por favor, tomen asiento).
+
+P: diferencia entre avoid y prevent
+P: avoid o prevent
+P: cuando uso avoid y cuando prevent
+R: Avoid es evitar algo alejándote de ello o no haciéndolo: I avoid sugar (Evito el azúcar). Prevent es impedir que algo pase, actuando antes: Vaccines prevent diseases (Las vacunas previenen enfermedades). Después de avoid el verbo va con -ing: avoid eating late (evitar comer tarde).
+
+P: diferencia entre cook y cooker
+P: cook o cooker
+P: cuando uso cook y cuando cooker
+R: Cook es la persona que cocina (y también el verbo cocinar): My dad is a good cook (Mi papá cocina muy bien). Cooker no es una persona, sino la estufa o un aparato para cocinar, sobre todo en inglés británico: a pressure cooker (una olla de presión).
+
+P: diferencia entre price y prize
+P: price o prize
+P: cuando uso price y cuando prize
+R: Price es el precio, lo que cuesta algo: The price is too high (El precio es muy alto). Prize es un premio que ganas: She won first prize (Ganó el primer premio). La pronunciación también cambia: price termina en sonido de s y prize en sonido de z.
+
+P: diferencia entre salary y wage
+P: salary o wage
+P: cuando uso salary y cuando wage
+R: Salary es un sueldo fijo, normalmente anual o mensual, típico de trabajos de oficina: Her salary is good (Su sueldo es bueno). Wage es el pago por hora, día o semana, típico de trabajos por turnos: The minimum wage went up (El salario mínimo subió).
+
+P: diferencia entre hurt y injure
+P: hurt o injure
+P: cuando uso hurt y cuando injure
+R: Hurt es el verbo general para doler o lastimar, físico o emocional: My back hurts (Me duele la espalda). Injure es más formal y se usa para lesiones físicas, sobre todo en accidentes o deportes: He was injured in the crash (Resultó herido en el choque).
+
+P: diferencia entre kitchen y chicken
+P: kitchen o chicken
+P: cuando uso kitchen y cuando chicken
+R: Kitchen es la cocina, el cuarto donde se cocina: The kitchen is clean (La cocina está limpia). Chicken es el pollo o la gallina: I ate chicken (Comí pollo). Escúchalas bien: kitchen empieza con sonido de k y chicken con sonido de ch.
+
+P: diferencia entre so y such
+P: so o such
+P: cuando uso so y cuando such
+R: So va antes de un adjetivo o adverbio solo: The movie was so good (La película estuvo tan buena). Such va antes de un sustantivo, con o sin adjetivo, y lleva a o an si es singular contable: It was such a good movie (Fue una película tan buena).
+
+P: diferencia entre too y very
+P: too o very
+P: cuando uso too y cuando very
+R: Very solo intensifica y es neutral: The coffee is very hot (El café está muy caliente). Too significa "demasiado" e indica un problema: The coffee is too hot to drink (El café está demasiado caliente para tomarlo).
+
+P: diferencia entre if y whether
+P: if o whether
+P: cuando uso if y cuando whether
+R: Los dos significan "si" cuando hay duda entre opciones: I don't know if he is coming (No sé si viene). Whether es más formal y es el único correcto después de preposición o con or not justo después: It depends on whether it rains (Depende de si llueve). Para condiciones solo se usa if: If it rains, we stay (Si llueve, nos quedamos).
+
+P: diferencia entre know y meet
+P: know o meet
+P: cuando uso know y cuando meet
+R: Meet es conocer a alguien por primera vez, o reunirse con alguien: I met my wife in 2010 (Conocí a mi esposa en 2010). Know es conocer a alguien o algo que ya conoces desde antes: I know him well (Lo conozco bien). Por eso al presentarte dices Nice to meet you (Mucho gusto).
+
+P: diferencia entre will y shall
+P: will o shall
+P: cuando uso will y cuando shall
+R: Will es la forma normal del futuro: I will call you tomorrow (Te llamaré mañana). Shall hoy se usa sobre todo con I o we para ofrecer o sugerir algo: Shall we dance? (¿Bailamos?). En otros usos shall suena muy formal o legal.
+
+P: diferencia entre mistake y fault
+P: mistake o fault
+P: cuando uso mistake y cuando fault
+R: Mistake es un error que alguien comete: I made a mistake (Cometí un error). Fault es la culpa o responsabilidad de algo malo: It's not your fault (No es tu culpa). Ojo: con mistake se usa make, no do.
+
+P: diferencia entre receipt y recipe
+P: receipt o recipe
+P: cuando uso receipt y cuando recipe
+R: Receipt es el recibo o comprobante de una compra: Keep the receipt (Guarda el recibo). Recipe es la receta de cocina: This is my grandma's recipe (Esta es la receta de mi abuela). En receipt la p no se pronuncia. La receta del médico es prescription.
+
+P: diferencia entre also y too
+P: also o too
+P: cuando uso also y cuando too
+R: Los dos significan "también", pero cambian de lugar. Also suele ir antes del verbo principal o después de be: I also like jazz (A mí también me gusta el jazz). Too va al final de la frase y es más común al hablar: I like jazz too (Me gusta el jazz también).
+
+P: diferencia entre late y lately
+P: late o lately
+P: cuando uso late y cuando lately
+R: Late significa "tarde", como adjetivo o adverbio: I arrived late (Llegué tarde). Lately no significa "tardíamente", sino "últimamente", y suele ir con presente perfecto: I have been tired lately (He estado cansado últimamente).
+
+P: diferencia entre shop y store
+P: shop o store
+P: cuando uso shop y cuando store
+R: Los dos significan "tienda". Store es lo más común en Estados Unidos: I went to the store (Fui a la tienda). Shop es lo más común en el Reino Unido o para tiendas pequeñas o especializadas: a coffee shop (una cafetería). Como verbo, shop significa "ir de compras": I love to shop (Me encanta ir de compras).
+
+P: diferencia entre below y under
+P: below o under
+P: cuando uso below y cuando under
+R: Under es "debajo de", a menudo cubierto o tocando lo de arriba: The cat is under the bed (El gato está debajo de la cama). Below es "por debajo de" en nivel o posición, sin estar cubierto, y también se usa en textos y escalas: The temperature is below zero (La temperatura está bajo cero).
+
+P: diferencia entre above y over
+P: above o over
+P: cuando uso above y cuando over
+R: Above es "por encima de" en nivel, sin tocar ni cubrir: The picture is above the sofa (El cuadro está arriba del sofá). Over también puede ser "encima" cubriendo algo, "al otro lado" o "más de": He put a blanket over me (Me puso una cobija encima).
+
+P: diferencia entre across y through
+P: across o through
+P: cuando uso across y cuando through
+R: Across es cruzar de un lado a otro de una superficie: We walked across the street (Cruzamos la calle). Through es pasar por dentro de algo, de una entrada a una salida: We drove through the tunnel (Pasamos por el túnel).
+
+P: diferencia entre either y neither
+P: either o neither
+P: cuando uso either y cuando neither
+R: Either es "cualquiera de los dos" en frases afirmativas, o "tampoco" en frases negativas: I don't like it either (A mí tampoco me gusta). Neither es "ninguno de los dos" y ya es negativo, así que va con verbo afirmativo: Neither answer is correct (Ninguna de las dos respuestas es correcta).
+
+P: diferencia entre whos y whose
+P: whos o whose
+P: cuando uso whos y cuando whose
+R: Who's es la contracción de who is o who has: Who's there? (¿Quién está ahí?). Whose indica posesión, "de quién" o "cuyo": Whose phone is this? (¿De quién es este teléfono?). Suenan igual, así que fíjate en el significado.
+
+P: diferencia entre foreigner y stranger
+P: foreigner o stranger
+P: cuando uso foreigner y cuando stranger
+R: Foreigner es una persona de otro país: Many foreigners visit Mexico (Muchos extranjeros visitan México). Stranger es una persona que no conoces, aunque sea de tu ciudad: Don't talk to strangers (No hables con desconocidos). Stranger no significa "extranjero".
+
+P: diferencia entre ancient y old
+P: ancient o old
+P: cuando uso ancient y cuando old
+R: Old es la palabra general para "viejo" o "antiguo": My car is old (Mi carro es viejo). Ancient es para algo de hace muchísimo tiempo, de siglos o milenios: ancient Rome (la antigua Roma). Para tu exnovio o tu antiguo trabajo usa old o former, nunca ancient.
+
+P: diferencia entre sign y signature
+P: sign o signature
+P: cuando uso sign y cuando signature
+R: Sign como verbo es "firmar": Please sign here (Por favor, firme aquí). Signature es el sustantivo "firma", tu nombre escrito a mano: I need your signature (Necesito su firma). Como sustantivo, sign significa "letrero" o "señal": a stop sign (una señal de alto).
+
+P: diferencia entre advertise y warn
+P: advertise o warn
+P: cuando uso advertise y cuando warn
+R: Advertise no es "advertir", sino anunciar o hacer publicidad: They advertise on TV (Se anuncian en la tele). Para "advertir" se usa warn: I warned you about the dog (Te advertí del perro).
+
+P: diferencia entre hurry y rush
+P: hurry o rush
+P: cuando uso hurry y cuando rush
+R: Hurry es apurarse y se usa mucho en expresiones fijas: Hurry up! (¡Apúrate!) y I'm in a hurry (Tengo prisa). Rush es moverse o hacer algo con demasiada prisa, a veces sin cuidado: Don't rush your work (No hagas tu trabajo a la carrera). Rush hour es la hora pico.
+
+P: diferencia entre big y great
+P: big o great
+P: cuando uso big y cuando great
+R: Big habla de tamaño físico o de importancia: They have a big house (Tienen una casa grande). Great casi siempre significa "excelente" o "genial", no "grande" de tamaño: We had a great time (La pasamos muy bien). Great también describe cosas grandes en sentido importante: a great leader (un gran líder).
+
+P: diferencia entre afraid y scared
+P: afraid o scared
+P: cuando uso afraid y cuando scared
+R: Los dos significan "con miedo" y van con of: I'm afraid of dogs (Le tengo miedo a los perros). Scared es más informal y también puede ir antes del sustantivo: a scared child (un niño asustado). I'm afraid también sirve para dar una mala noticia con cortesía: I'm afraid we're closed (Lo siento, ya cerramos).
+
+P: diferencia entre argument y discussion
+P: argument o discussion
+P: cuando uso argument y cuando discussion
+R: Argument suele ser una pelea o discusión acalorada: They had an argument (Se pelearon). Discussion es una conversación tranquila para intercambiar ideas: We had a discussion about the project (Platicamos sobre el proyecto). Argument también puede ser un argumento o razón en un debate.
+
+P: diferencia entre carpet y folder
+P: carpet o folder
+P: cuando uso carpet y cuando folder
+R: Carpet no es "carpeta", sino la alfombra: The carpet is new (La alfombra es nueva). La carpeta para papeles o archivos de la computadora es folder: Save it in this folder (Guárdalo en esta carpeta).
+
+P: diferencia entre fabric y factory
+P: fabric o factory
+P: cuando uso fabric y cuando factory
+R: Fabric no es "fábrica", sino la tela: This fabric is soft (Esta tela es suave). La fábrica es factory: My uncle works in a factory (Mi tío trabaja en una fábrica).
+
+# ---------- Palabras que se confunden, parte 2 (dic 2026) ----------
+
+P: diferencia entre which y what
+P: which o what
+P: cuando uso which y cuando what
+R: Usa «what» cuando las opciones son abiertas o ilimitadas, y «which» cuando eliges entre un grupo limitado. What do you want to eat? (¿Qué quieres comer?) Which color do you prefer, red or blue? (¿Qué color prefieres, rojo o azul?)
+
+P: diferencia entre around y about
+P: around o about
+P: cuando uso around y cuando about
+R: Para cantidades aproximadas ambos significan «más o menos», pero «about» también significa «sobre» o «acerca de», y «around» también significa «alrededor de» en sentido físico. The book is about love (El libro trata sobre el amor). We walked around the lake (Caminamos alrededor del lago).
+
+P: diferencia entre during y for
+P: during o for
+P: cuando uso during y cuando for
+R: «During» responde a cuándo pasa algo y va seguido de un evento o período; «for» indica cuánto dura y va seguido de una cantidad de tiempo. I slept during the movie (Dormí durante la película). I slept for two hours (Dormí dos horas).
+
+P: diferencia entre assume y suppose
+P: assume o suppose
+P: cuando uso assume y cuando suppose
+R: «Assume» es dar algo por hecho sin pruebas, y también puede significar asumir una responsabilidad; «suppose» es suponer o imaginar una posibilidad, y es más común en conversación. I assumed you were busy (Di por hecho que estabas ocupado). I suppose you're right (Supongo que tienes razón).
+
+P: diferencia entre soon y early
+P: soon o early
+P: cuando uso soon y cuando early
+R: «Soon» significa pronto, dentro de poco tiempo; «early» significa temprano, antes de la hora normal o esperada. See you soon (Nos vemos pronto). I woke up early today (Hoy me desperté temprano).
+
+P: diferencia entre tired y tiring
+P: tired o tiring
+P: cuando uso tired y cuando tiring
+R: «Tired» describe cómo te sientes tú; «tiring» describe la cosa que causa el cansancio. I'm tired (Estoy cansado). The trip was tiring (El viaje fue agotador).
+
+P: diferencia entre deception y disappointment
+P: deception o disappointment
+P: cuando uso deception y cuando disappointment
+R: «Deception» es un engaño, no una decepción; para decir «decepción» se usa «disappointment». The movie was a big disappointment (La película fue una gran decepción). He won through deception (Ganó mediante engaños).
+
+P: diferencia entre large y long
+P: large o long
+P: cuando uso large y cuando long
+R: «Large» significa grande, no largo; para decir «largo» se usa «long». They have a large house (Tienen una casa grande). She has long hair (Ella tiene el pelo largo).
+
+P: diferencia entre conductor y driver
+P: conductor o driver
+P: cuando uso conductor y cuando driver
+R: «Driver» es la persona que maneja un auto, autobús o camión; «conductor» es el director de una orquesta o, en inglés británico, el cobrador de un tren o autobús. The driver stopped the bus (El conductor detuvo el autobús). The conductor raised his baton (El director de orquesta levantó la batuta).
+
+P: diferencia entre introduce y insert
+P: introduce o insert
+P: cuando uso introduce y cuando insert
+R: «Introduce» se usa para presentar a una persona o un tema nuevo, no para meter algo dentro de otra cosa; para eso se usa «insert» o «put in». Let me introduce my sister (Déjame presentarte a mi hermana). Insert your card here (Introduce tu tarjeta aquí).
+
+P: diferencia entre compromise y commitment
+P: compromise o commitment
+P: cuando uso compromise y cuando commitment
+R: «Compromise» es un acuerdo en el que ambas partes ceden; «commitment» es un compromiso en el sentido de obligación o dedicación. We reached a compromise (Llegamos a un acuerdo). Marriage is a big commitment (El matrimonio es un gran compromiso).
+
+P: diferencia entre lecture y reading
+P: lecture o reading
+P: cuando uso lecture y cuando reading
+R: «Lecture» es una conferencia o clase magistral, no una lectura; para decir «lectura» se usa «reading». I attended a lecture on history (Asistí a una conferencia sobre historia). Reading is my favorite hobby (La lectura es mi pasatiempo favorito).
+
+P: diferencia entre molest y bother
+P: molest o bother
+P: cuando uso molest y cuando bother
+R: «Molest» significa abusar sexualmente de alguien, así que nunca lo uses para decir «molestar»; para eso se usa «bother» o «annoy». Sorry to bother you (Perdón por molestarte). The noise bothers me (El ruido me molesta).
+
+P: diferencia entre terrible y terrific
+P: terrible o terrific
+P: cuando uso terrible y cuando terrific
+R: Aunque se parecen, son opuestos: «terrible» es muy malo y «terrific» es excelente o fantástico. The food was terrible (La comida estuvo horrible). You did a terrific job (Hiciste un trabajo fantástico).
+
+P: diferencia entre sane y healthy
+P: sane o healthy
+P: cuando uso sane y cuando healthy
+R: «Sane» significa cuerdo, en su sano juicio, no sano; para decir «sano» se usa «healthy». She eats healthy food (Ella come comida sana). No sane person would do that (Ninguna persona cuerda haría eso).
+
+P: diferencia entre cup y glass
+P: cup o glass
+P: cuando uso cup y cuando glass
+R: «Cup» es una taza, normalmente para bebidas calientes; «glass» es un vaso de vidrio para agua o jugo. A cup of coffee, please (Una taza de café, por favor). Can I have a glass of water? (¿Me das un vaso de agua?)
+
+P: diferencia entre for y to
+P: for o to
+P: cuando uso for y cuando to
+R: Para expresar el propósito con un verbo se usa «to», nunca «for»; «for» va seguido de un sustantivo. I came here to study (Vine aquí para estudiar). This gift is for you (Este regalo es para ti).
+
+P: diferencia entre how y what
+P: how o what
+P: cuando uso how y cuando what
+R: «How» pregunta por la manera o el estado, y «what» pregunta por una cosa o información. Ojo: «¿Cómo te llamas?» se dice con «what», no con «how». What's your name? (¿Cómo te llamas?) How are you? (¿Cómo estás?)
+
+P: diferencia entre become y get
+P: become o get
+P: cuando uso become y cuando get
+R: Ambos expresan un cambio de estado, pero «get» es más informal y común con adjetivos, mientras que «become» es más formal y también va con sustantivos. It's getting cold (Está empezando a hacer frío). She became a doctor (Ella se hizo médica).
+
+P: diferencia entre big y large
+P: big o large
+P: cuando uso big y cuando large
+R: Significan casi lo mismo, pero «big» es más informal y común en conversación, y «large» es más formal y se usa mucho con tallas y cantidades. That's a big dog (Ese es un perro grande). I'd like a large coffee (Quisiera un café grande).
+
+P: diferencia entre rest y stay
+P: rest o stay
+P: cuando uso rest y cuando stay
+R: «Rest» significa descansar, y «stay» significa quedarse o permanecer en un lugar. Para «quedarse en casa» se dice «stay home», no «rest home». I need to rest (Necesito descansar). I'm staying at a hotel (Me estoy quedando en un hotel).
+
+P: diferencia entre watch y clock
+P: watch o clock
+P: cuando uso watch y cuando clock
+R: «Watch» es el reloj que llevas en la muñeca; «clock» es el reloj de pared o de mesa. I lost my watch (Perdí mi reloj de pulsera). The clock in the kitchen is slow (El reloj de la cocina está atrasado).
+
+P: diferencia entre date y appointment
+P: date o appointment
+P: cuando uso date y cuando appointment
+R: «Appointment» es una cita formal con un profesional, como un médico; «date» es una cita romántica o también una fecha del calendario. I have a dentist appointment (Tengo cita con el dentista). We went on a date last night (Anoche salimos en una cita).
+
+P: diferencia entre excuse me y sorry
+P: excuse me o sorry
+P: cuando uso excuse me y cuando sorry
+R: «Excuse me» se usa antes de interrumpir o para pedir paso o atención; «sorry» se usa para disculparte después de un error o para expresar lástima. Excuse me, where is the bank? (Disculpe, ¿dónde está el banco?) Sorry, I'm late (Perdón, llegué tarde).
+
+P: diferencia entre sale y sell
+P: sale o sell
+P: cuando uso sale y cuando sell
+R: «Sell» es el verbo vender, y «sale» es el sustantivo venta, que también significa rebaja u oferta. I want to sell my car (Quiero vender mi auto). These shoes are on sale (Estos zapatos están en oferta).
+
+P: diferencia entre nervous y anxious
+P: nervous o anxious
+P: cuando uso nervous y cuando anxious
+R: «Nervous» describe los nervios antes de algo concreto, como un examen; «anxious» expresa una preocupación más profunda o duradera, y también puede significar ansioso por hacer algo. I'm nervous about the interview (Estoy nervioso por la entrevista). She's anxious about her health (Ella está angustiada por su salud).
+
+P: diferencia entre comprehensive y understanding
+P: comprehensive o understanding
+P: cuando uso comprehensive y cuando understanding
+R: «Comprehensive» significa completo o exhaustivo, no comprensivo; para una persona comprensiva se dice «understanding». My boss is very understanding (Mi jefe es muy comprensivo). We need a comprehensive report (Necesitamos un informe completo).
+
+P: diferencia entre taste y try
+P: taste o try
+P: cuando uso taste y cuando try
+R: Ambos se traducen como «probar», pero «taste» se refiere al sabor o a probar comida, y «try» es probar algo por primera vez en general. Taste the soup (Prueba la sopa). I want to try surfing (Quiero probar el surf).
+
+P: diferencia entre happen y pass
+P: happen o pass
+P: cuando uso happen y cuando pass
+R: Para decir que algo «pasa» u ocurre se usa «happen», no «pass»; «pass» significa pasar por un lugar, aprobar o dar algo a alguien. What happened? (¿Qué pasó?) Can you pass the salt? (¿Me pasas la sal?)
+
+P: diferencia entre spend y waste
+P: spend o waste
+P: cuando uso spend y cuando waste
+R: «Spend» es gastar dinero o pasar tiempo de forma neutral; «waste» es desperdiciar o malgastar. I spent the weekend with my family (Pasé el fin de semana con mi familia). Don't waste your money (No malgastes tu dinero).
+
+P: diferencia entre question y ask
+P: question o ask
+P: cuando uso question y cuando ask
+R: «Ask» es el verbo preguntar o pedir, y «question» es normalmente el sustantivo pregunta. Por eso se dice «ask a question», no «make a question». Can I ask you something? (¿Puedo preguntarte algo?) I have a question (Tengo una pregunta).
+
+P: diferencia entre just y only
+P: just o only
+P: cuando uso just y cuando only
+R: «Only» significa solo o únicamente; «just» también puede significar eso, pero además significa «acabar de» o «justo». I only have five dollars (Solo tengo cinco dólares). I just arrived (Acabo de llegar).
+
+P: diferencia entre ever y never
+P: ever o never
+P: cuando uso ever y cuando never
+R: «Never» significa nunca y ya es negativo; «ever» significa alguna vez y se usa en preguntas o con otra negación. Have you ever been to Mexico? (¿Alguna vez has estado en México?) I have never been there (Nunca he estado allí).
+
+P: diferencia entre because y because of
+P: because o because of
+P: cuando uso because y cuando because of
+R: «Because» va seguido de una oración con sujeto y verbo, y «because of» va seguido de un sustantivo. I stayed home because it was raining (Me quedé en casa porque estaba lloviendo). I stayed home because of the rain (Me quedé en casa por la lluvia).
+
+P: diferencia entre agenda y diary
+P: agenda o diary
+P: cuando uso agenda y cuando diary
+R: «Agenda» es la lista de temas de una reunión; la libreta para anotar citas se llama «diary» en inglés británico o «planner» en inglés estadounidense. What's on the agenda? (¿Qué temas hay en la agenda de la reunión?) I wrote it in my diary (Lo anoté en mi agenda).
