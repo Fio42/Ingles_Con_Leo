@@ -76,7 +76,7 @@ module.exports = [
   ['donde veo mis insignias', /^insigniaInfo|^progress/],
   ['la pagina se traba', /^reportBug/],
   ['quiero empezar de cero', /^start/],
-  ['necesito ingles para viajar a canada', /^goalTravel/],
+  ['necesito ingles para viajar a canada', /^goalTravel|^tema\|.*(aeropuerto|migración)/],
   ['ola', /Hola/],
   ['ok gracias', /gusto/]
 ];

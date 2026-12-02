@@ -2231,7 +2231,9 @@
         el('li', null, [el('strong', { text: String(lecciones) }), el('span', { text: 'lecciones interactivas' })]),
         el('li', null, [el('strong', { text: String(lista.length) }), el('span', { text: 'evaluaciones con insignia' })]),
         el('li', null, [el('strong', { text: String(gratis.length) }), el('span', { text: gratis.length === 1 ? 'curso gratis completo' : 'cursos gratis completos' })])
-      ])
+      ]),
+      /* Atajo a la membresía arriba (antes solo estaba al final, después de los 12 cursos). No es una barra flotante. */
+      el('a', { href: PAY_URL, class: 'ac-hub-topmem' }, ['Todos los ' + lista.length + ' cursos por US$2 al mes ', el('span', { 'aria-hidden': 'true', text: '→' })])
     ]));
 
     /* 2. Empieza gratis: los cursos gratis con el mismo protagonismo */

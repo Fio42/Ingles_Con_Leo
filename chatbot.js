@@ -1786,6 +1786,7 @@
        «¿y para Android?», «¿y el participio?», «otro ejemplo» o «no entendí». */
     var ctxChat = {};
     var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1 };
+    var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1 };
     function conTema(res, t, plan){
       var S = window.RisoSaber, rec = t ? S.recomendar(t, plan) : null;
       if(rec){ res.links = (res.links || []).concat(rec.links); res.temaObj = t; }
@@ -1828,7 +1829,9 @@
         if(rl) return { tipo:'tema', texto:rl.texto, links:rl.links, intencion:'leo' };
         var mp = sinDatos && S.mapa ? S.mapa(q, plan) : null;
         if(mp && mp.tipo === 'mapa') return { tipo:'mapa', texto:mp.texto, html:mp.html, grupo:mp.grupo, intencion:'mapa' };
-        if(mp && mp.tipo === 'ir') return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
+        // «llévame a...» gana, salvo que la ayuda oficial tenga una respuesta propia para eso (videos, progreso, precios, app...).
+        var sOf = mp && mp.tipo === 'ir' ? S.responder(q) : null;
+        if(mp && mp.tipo === 'ir' && !(sOf && NODES[sOf.nodo] && OFICIAL_GANA[sOf.nodo])) return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
         var s = R.tienePII(q) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
           var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general

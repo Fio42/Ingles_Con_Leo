@@ -386,13 +386,7 @@ R: Los números y el abecedario son clave para dar tu teléfono o deletrear tu n
 L: Números en inglés | articulo-numeros-en-ingles.html
 L: Abecedario en inglés | articulo-abecedario-ingles.html
 
-P: quiero empezar ingles desde cero
-P: no se nada de ingles
-P: soy principiante total
-R: ¡Perfecto, todos empezamos ahí! Arranca con el verbo to be, vocabulario básico y frases para presentarte: «Hi, I'm Ana. I'm from Peru».
-L: Inglés desde cero | articulo-como-aprender-ingles-desde-cero.html
-L: Verbo to be | articulo-verbo-to-be.html
-L: Vocabulario básico | articulo-vocabulario-basico.html
+
 
 P: cual es mi nivel de ingles
 P: soy b1 o b2
@@ -401,11 +395,7 @@ R: Los niveles van de A1 (principiante) a C2 (casi nativo). Puedes hacer el test
 L: Hacer el test de nivel | test-de-nivel-de-ingles.html
 L: Qué significa cada nivel | articulo-niveles-de-ingles.html
 
-P: cuanto tiempo tarda aprender ingles
-P: en cuanto tiempo hablo ingles
-P: cuantos meses para aprender
-R: Depende de tu nivel actual y de cuánto practiques; nadie se vuelve fluido en 30 días. Lo que más ayuda es practicar un poquito todos los días.
-L: Respuesta honesta | articulo-cuanto-tiempo-aprender-ingles.html
+
 
 P: voy a dar el toefl
 P: preparar el ielts

@@ -372,11 +372,11 @@
         <li>Complementa tus clases</li>
         <li>Te ayuda a entender tu progreso</li>
       </ul>
-      <p style="margin:10px 0 0;font-size:14px;"><a href="riso-demo.html?origen=membresia" data-riso-demo-link="membresia">Mira una demostración con ejemplos preparados →</a> <span style="opacity:.8">Uso diario justo, no ilimitado.</span></p>
+      <p style="margin:10px 0 0;font-size:14px;"><a href="riso-demo.html?origen=membresia" data-riso-demo-link="membresia">Mira una demostración con ejemplos preparados →</a></p>
     </div>
 
     <div class="pricing-card" style="margin-top:14px;">
-      <span class="pricing-kicker ac-pre">Sistema completo + método del Profe Leo</span>
+      <span class="pricing-kicker ac-pre">Sistema completo con el Profe Leo</span>
       <span class="pricing-kicker ac-live-only">Academia Inglés con Leo + sistema completo</span>
       <h2>Todo para avanzar de verdad</h2>
       <div class="pricing-price">
@@ -385,13 +385,10 @@
       </div>
       <p class="pricing-annual">o <strong>$20 USD al año</strong> (2 meses gratis)</p>
       <ul class="pricing-features">
-        <li class="ac-live-only">Acceso a todos los cursos publicados de la academia (pronombres, artículos, presente simple, DO / DOES y más; TO BE y Pasado simple ya son gratis con tu cuenta): lecciones progresivas, evaluaciones e insignias</li>
-        <li class="ac-live-only">Evaluaciones e insignias de los cursos que apruebes</li>
+        <li class="ac-live-only">Los 12 cursos de la academia con el Profe Leo, con evaluaciones e insignias</li>
         <li class="is-ai"><strong>Acceso a Riso AI</strong>: explicaciones personalizadas de tus errores</li>
-        <li>Un sistema que aprende contigo: detecta tus errores y puntos débiles</li>
-        <li>No tienes que decidir qué estudiar: te muestra qué hacer después</li>
-        <li>Método del Profe Leo: clases y explicaciones sencillas y prácticas</li>
         <li>Práctica ilimitada en 5 habilidades y Reto diario de 5 ejercicios</li>
+        <li>Repaso de tus errores: el sistema te dice qué practicar después</li>
         <li>Preparación para el TOEFL, IELTS y más</li>
       </ul>
       <button type="button" class="btn btn-primary btn-block" id="pricingCtaBtn">Accede por $2 USD/mes <span aria-hidden="true">→</span></button>
@@ -952,13 +949,15 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     if(ps) ps.hidden = !payFlowVisitor; if(pp) pp.hidden = !payFlowVisitor;
     if(pl) pl.textContent = authMode === 'signup' ? 'Crea tu cuenta' : 'Inicia sesión';
     if(payFlowVisitor){ const h = document.querySelector('#gate h1'); if(h) h.textContent = 'Hazte miembro de Inglés con Leo'; }
+    /* Quien vino a pagar no ve la salida a lo gratis en este paso */
+    const fsh = document.getElementById('freeSampleHint'); if(fsh) fsh.hidden = !!payFlowVisitor;
     /* Fase 0: el título de la tarjeta dice en qué modo está (registro o entrada) y el cambio de modo queda arriba, a la vista.
        Solo cambian textos y la pista de autocompletado de la contraseña (nueva al registrarse); la autenticación no cambia. */
     const authTitle = document.getElementById('authTitle'), authSub = document.getElementById('authSub'), toggleLead = document.getElementById('toggleModeLead'), freeHint = document.getElementById('freeAcctHint');
     if(authMode === 'signup'){
       authBtn.textContent = 'Crear cuenta';
-      if(authTitle) authTitle.textContent = 'Crea tu cuenta gratis';
-      if(authSub) authSub.hidden = false;
+      if(authTitle) authTitle.textContent = payFlowVisitor ? 'Crea tu cuenta para continuar' : 'Crea tu cuenta gratis';
+      if(authSub){ authSub.hidden = false; authSub.textContent = payFlowVisitor ? 'Toma un minuto. Después eliges tu plan y pagas.' : 'Sin tarjeta. 6 ejercicios al día y tu progreso guardado.'; }
       if(toggleLead) toggleLead.textContent = '¿Ya tienes cuenta?';
       toggleModeLink.textContent = 'Inicia sesión';
       if(freeHint) freeHint.style.display = 'none';
