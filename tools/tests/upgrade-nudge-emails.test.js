@@ -115,7 +115,7 @@ test('checkout abandonado tiene prioridad detrás del límite y no afirma fallo 
   assert.strictEqual(decideChangedTrigger(free({ checkout_started_at:ago(3), free_daily_limit_reached_at:ago(1), free_last_practice_at:ago(1.01) })), 'limit_reached');
   assert.strictEqual(decideChangedTrigger(free({ checkout_started_at:ago(3) })), 'checkout_abandoned');
   assert.notStrictEqual(decideChangedTrigger(free({ checkout_started_at:ago(4.1) })), 'checkout_abandoned');
-  assert.match(source, /subject: 'Estás a un paso de empezar con el Método Leo'/);
+  assert.match(source, /subject: 'Tu membresía quedó a un paso'/);
   assert.doesNotMatch(source.slice(source.indexOf('checkout_abandoned:'), source.indexOf('active_free_pitch:')), /falló el pago|rechazaron la tarjeta/);
 });
 

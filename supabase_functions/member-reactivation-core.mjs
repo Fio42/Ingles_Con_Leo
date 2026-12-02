@@ -363,18 +363,18 @@ export function buildContent(ctx) {
       )
     } else {
       items.push(
-        `<li style="${LI}"><strong>Cursos de la Academia:</strong> lecciones cortas del Método Leo, con ejercicios, evaluación e insignia.</li>`
+        `<li style="${LI}"><strong>Cursos de la Academia:</strong> lecciones cortas del Profe Leo, con ejercicios, evaluación e insignia.</li>`
       )
     }
     return {
-      subject: 'Aprovecha tu Método Leo',
+      subject: 'Aprovecha todo lo que tienes en Inglés con Leo',
       preheader: 'Tu plan de estudio, el repaso de errores y los cursos te esperan.',
       greeting: '¡Hola!',
       title: 'Todo lo que ya tienes disponible',
       titleWithName: '{name}, mira todo lo que ya tienes disponible',
       bodyHtml: `
     <p class="icl-text" style="${P}">
-      ${never ? 'Tu cuenta incluye varias formas de aprender con el Método Leo, y todas empiezan con pocos minutos.' : 'Tu cuenta incluye varias herramientas del Método Leo que puedes aprovechar hoy mismo.'}
+      ${never ? 'Tu cuenta incluye varias formas de aprender con el Profe Leo, y todas empiezan con pocos minutos.' : 'Tu cuenta incluye varias herramientas del Profe Leo que puedes aprovechar hoy mismo.'}
     </p>
     <ul class="icl-text" style="${UL}">${items.join('')}</ul>
     <p class="icl-text" style="${P}">

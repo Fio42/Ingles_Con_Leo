@@ -334,7 +334,7 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
     const c3 = RC.buildContent({ site: SITE, kind: 'returning', step: 3 });
     assert.strictEqual(c1.subject, 'Tu próximo paso en inglés');
     assert.strictEqual(c1.ctaText, 'Retomar mi práctica');
-    assert.strictEqual(c2.subject, 'Aprovecha tu Método Leo');
+    assert.strictEqual(c2.subject, 'Aprovecha todo lo que tienes en Inglés con Leo');
     assert.strictEqual(c2.ctaText, 'Explorar mi plan de estudio');
     assert.strictEqual(c3.subject, 'Continúa aprendiendo a tu ritmo');
     assert.strictEqual(c3.ctaText, 'Continuar aprendiendo');

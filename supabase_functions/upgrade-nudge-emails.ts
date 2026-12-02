@@ -808,13 +808,13 @@ const HTML_MEMBER_WELCOME = `
 @media (prefers-color-scheme: dark){ .icl-bg{background-color:#0B0F19 !important;} .icl-card{background-color:#151A26 !important; border-color:#2A3142 !important;} .icl-text{color:#E7E9EF !important;} .icl-h1{color:#FFFFFF !important;} .icl-muted{color:#A3AAB8 !important;} .icl-box{background-color:#1C2440 !important;} }
 </style></head>
 <body style="margin:0; padding:0; background-color:#F2F3F5;">
-<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Comienza a aprender con el Método Leo y descubre todo lo que incluye tu membresía.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">Comienza a aprender inglés sin miedo y descubre todo lo que incluye tu membresía.&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="icl-bg" bgcolor="#F2F3F5" style="background-color:#F2F3F5;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 <tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
-<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+<td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Inglés sin miedo</span></td>
 </tr></table></td></tr>
 <tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
 <tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
@@ -1537,7 +1537,7 @@ function emailShell(c: EmailContent, unsubUrl: string): string {
 <tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:${FONT}; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
-<td valign="middle" style="padding-left:12px; font-family:${FONT};"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Método Leo</span></td>
+<td valign="middle" style="padding-left:12px; font-family:${FONT};"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Inglés sin miedo</span></td>
 </tr></table></td></tr>
 <tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
 <tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px; font-family:${FONT};">
@@ -1575,7 +1575,7 @@ function checkList(items: string[]): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">${rows}</table>`
 }
 
-// Riso: el asistente de la academia (complementa el Método Leo, nunca es el
+// Riso: el asistente de la academia (complementa al Profe Leo, nunca es el
 // argumento principal). Solo se presenta con esta tarjeta en la bienvenida de
 // miembros y en membership_intro; en los demás correos se menciona con una frase
 // distinta en cada uno, para que ningún correo se sienta repetido.
@@ -1589,7 +1589,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
   // Se deja un getter para cumplir con el tipo sin duplicar texto.
   get long_term() { return LONG_TERM_EMAILS[0] },
   welcome: {
-    subject: 'Tu cuenta está lista: empieza hoy con el Método Leo',
+    subject: 'Tu cuenta está lista: empieza hoy, inglés sin miedo',
     preheader: 'Practica gratis y descubre tu nivel de inglés en unos minutos.',
     greeting: '¡Hola!',
     title: 'Tu cuenta gratis ya está activa',
@@ -1716,7 +1716,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   membership_intro: {
-    subject: 'Del ejercicio suelto al Método Leo completo, por $2 USD al mes',
+    subject: 'Del ejercicio suelto a la academia completa, por $2 USD al mes',
     preheader: 'Cursos paso a paso, práctica sin límite y un plan de estudio hecho para ti.',
     greeting: '¡Hola!',
     title: 'Da el siguiente paso con tu inglés',
@@ -1727,7 +1727,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       buen comienzo, y hoy quiero mostrarte lo que te espera dentro de la academia.
     </p>
     <p class="icl-text" style="${P}">
-      La membresía te da acceso completo al <strong>Método Leo</strong>, la forma de
+      La membresía te da acceso completo a <strong>Inglés sin miedo</strong>, la forma de
       enseñar inglés que he desarrollado en más de 12 años de experiencia: sencilla,
       práctica y pensada para que avances paso a paso.
     </p>
@@ -1787,7 +1787,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     </div>
     <p class="icl-text" style="${P}">
       Y si quieres avanzar con una guía completa, la membresía te da los cursos paso a
-      paso del Método Leo, práctica sin límite y un plan de estudio que se ajusta a tus
+      paso del Profe Leo, práctica sin límite y un plan de estudio que se ajusta a tus
       errores. Cuando necesitas una explicación adicional, Riso te acompaña. $2 USD al mes.
     </p>
     <p class="icl-text" style="${P}">
@@ -1814,7 +1814,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       que quieras, por $2 USD al mes (o $20 USD al año).
     </div>
     <p class="icl-text" style="${P}">
-      Además, la membresía te abre los cursos paso a paso del Método Leo y tu plan de
+      Además, la membresía te abre los cursos paso a paso del Profe Leo y tu plan de
       estudio. Si un ejercicio te deja con dudas, Riso te ayuda a entender el porqué.
     </p>`,
     ctaText: 'Seguir practicando hoy',
@@ -1844,7 +1844,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     footerNote: '¿Tienes alguna duda? Responde este correo y te ayudo.',
   },
   checkout_abandoned: {
-    subject: 'Estás a un paso de empezar con el Método Leo',
+    subject: 'Tu membresía quedó a un paso',
     preheader: 'Tu membresía quedó pendiente. Puedes completarla en un minuto.',
     greeting: '¡Hola!',
     title: 'Tu membresía quedó a un paso',
@@ -1854,7 +1854,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       La activación de tu membresía quedó pendiente. Cuando la completes, tendrás acceso a:
     </p>
     ${checkList([
-      'Los cursos paso a paso del Método Leo, con evaluaciones e insignias',
+      'Los 12 cursos paso a paso del Profe Leo, con evaluaciones e insignias',
       'Práctica ilimitada de ejercicios',
       'Tu plan de estudio y el repaso de tus errores',
     ])}
@@ -1866,7 +1866,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       y te ayudo personalmente.
     </div>`,
     ctaText: 'Completar mi membresía',
-    ctaUrl: `${SITE}/miembros.html`,
+    ctaUrl: `${SITE}/miembros.html?pagar=1`,
     footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue disponible.',
   },
   checkout_followup: {
@@ -1887,11 +1887,11 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       Cuando quieras, puedes completar la activación desde el mismo lugar.
     </p>`,
     ctaText: 'Completar mi membresía',
-    ctaUrl: `${SITE}/miembros.html`,
+    ctaUrl: `${SITE}/miembros.html?pagar=1`,
     footerNote: 'Si decidiste no continuar, no hay problema: tu cuenta gratis sigue disponible.',
   },
   active_free_pitch: {
-    subject: 'Tu constancia merece el Método Leo completo',
+    subject: 'Tu constancia merece la academia completa',
     preheader: 'Practicas seguido. La membresía te quita el límite diario.',
     greeting: '¡Hola!',
     title: 'Se nota tu constancia',
@@ -1913,7 +1913,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     footerNote: 'Tu cuenta gratis sigue disponible si prefieres continuar así.',
   },
   member_activation: {
-    subject: 'Tu primer paso con el Método Leo',
+    subject: 'Tu primer paso en la academia',
     preheader: 'Empieza por un curso corto: lecciones, ejercicios, evaluación e insignia.',
     greeting: '¡Hola!',
     title: 'Tu membresía ya está activa',
@@ -1921,7 +1921,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     bodyHtml: `
     <p class="icl-text" style="${P}">
       Todo está listo para que empieces. La Academia te permite aprender paso a paso,
-      con el Método Leo.
+      con el Profe Leo.
     </p>
     <div class="icl-box" style="${BOX}">
       Cada curso incluye <strong>lecciones cortas, ejercicios, una evaluación y una
@@ -1951,7 +1951,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     bodyHtml: `
     <p class="icl-text" style="${P}">
       La Academia de Inglés con Leo ya forma parte de tu membresía, sin costo extra.
-      Son cursos cortos del Método Leo que van de menos a más, con lecciones de pocos
+      Son cursos cortos del Profe Leo que van de menos a más, con lecciones de pocos
       minutos y ejercicios guiados.
     </p>
     <div class="icl-box" style="${BOX}">
@@ -2274,7 +2274,7 @@ const LONG_TERM_EMAILS: EmailContent[] = [
       Después, el verbo vuelve a su forma base. Por eso usamos <em>go</em>.
     </p>
     <p class="icl-text" style="${P}">
-      En la membresía, cada ejercicio sigue el Método Leo, y si te equivocas,
+      En la membresía, cada ejercicio lo diseñó el Profe Leo, y si te equivocas,
       Riso, el asistente de la academia, te explica en español qué pasó con un
       ejemplo para que lo intentes otra vez.
     </p>

@@ -131,7 +131,7 @@ function reset(mk){ state.now = Date.parse('2026-10-08T18:00:00.000Z'); state.db
 // 18:00Z = 13:00 en Cancun (hora permitida).
 const P = id => state.db.profiles.find(r => r.id === id || (!id && true));
 const subjects = () => state.mails.map(m => m.subject);
-const E1 = 'Estás a un paso de empezar con el Método Leo', E2 = 'Tu lugar en la Academia Inglés con Leo sigue disponible';
+const E1 = 'Tu membresía quedó a un paso', E2 = 'Tu lugar en la Academia Inglés con Leo sigue disponible';
 async function tick(h){ state.now += h * H; await callCron(NUDGE); }
 
 /* ---------------- 1. intento nuevo vs recarga / doble clic (funciones de pago) ---------------- */

@@ -228,7 +228,7 @@ test('secuencia completa en el tiempo: correo 1, 21 días, correo 2, 21 días, c
   }
   assert.strictEqual(days.length, 3);
   assert.ok(days[1] - days[0] >= 21 && days[2] - days[1] >= 21, JSON.stringify(days));
-  assert.deepStrictEqual(state.mails.map(m => m.subject), ['Tu próximo paso en inglés', 'Aprovecha tu Método Leo', 'Continúa aprendiendo a tu ritmo']);
+  assert.deepStrictEqual(state.mails.map(m => m.subject), ['Tu próximo paso en inglés', 'Aprovecha todo lo que tienes en Inglés con Leo', 'Continúa aprendiendo a tu ritmo']);
   assert.strictEqual(logs('sent', 'a1').length, 3);
 });
 
@@ -403,7 +403,7 @@ test('activación de miembro nuevo se conserva y no se mezcla con la reactivaci�
   reset(); add('v1', { member_since: ago(1.3), last_practice_at: null, lifecycle_emails: {} });
   await run();
   assert.strictEqual(state.mails.length, 1);
-  assert.match(state.mails[0].subject, /Tu primer paso con el Método Leo/);
+  assert.match(state.mails[0].subject, /Tu primer paso en la academia/);
   assert.strictEqual(logs('sent').length, 0);
 });
 
@@ -475,7 +475,7 @@ test('FRENO DE 14 DÍAS: no bloquea la activación inicial de un miembro nuevo (
   reset(); add('v1', { member_since: ago(1.3), last_practice_at: null, lifecycle_emails: {}, last_marketing_email_at: ago(3) });
   await run();
   assert.strictEqual(state.mails.length, 1);
-  assert.match(state.mails[0].subject, /Tu primer paso con el Método Leo/);
+  assert.match(state.mails[0].subject, /Tu primer paso en la academia/);
 });
 
 test('FRENO DE 14 DÍAS: no bloquea la bienvenida de pago de un miembro nuevo (barrido de respaldo)', async () => {
@@ -512,7 +512,7 @@ test('ACADEMIA: contraste: miembro nuevo SIN actividad (ni academia ni nada) sig
   reset(); add('ac3', { member_since: ago(1.3), last_practice_at: null, lifecycle_emails: {} });
   await run();
   assert.strictEqual(mailsTo('ac3').length, 1);
-  assert.match(mailsTo('ac3')[0].subject, /Tu primer paso con el Método Leo/);
+  assert.match(mailsTo('ac3')[0].subject, /Tu primer paso en la academia/);
 });
 
 test('ACADEMIA: inactivo que recibio el correo 1 y vuelve estudiando SOLO en la academia: el ciclo se cierra y no sale mas', async () => {
@@ -532,7 +532,7 @@ test('ACADEMIA: inactivo que recibio el correo 1 y vuelve estudiando SOLO en la 
 test('ACADEMIA: cuenta gratis que hace la demostracion no entra al flujo de miembros (la funcion sigue sin tocar a no miembros)', async () => {
   reset(); state.db.profiles.push(mem('fr1', { is_member: false, member_since: null, last_practice_at: null, stripe_customer_id: null, member_welcome_sent_at: null }));
   await run();
-  assert.strictEqual(mailsTo('fr1').filter(m => /Tu primer paso con el Método Leo|Tu próximo paso en inglés/.test(m.subject)).length, 0);
+  assert.strictEqual(mailsTo('fr1').filter(m => /Tu primer paso en la academia|Tu próximo paso en inglés/.test(m.subject)).length, 0);
 });
 
 /* ---------------- Anuncio de la academia (academia_announce) y activacion con academia ---------------- */
@@ -595,7 +595,7 @@ test('ACADEMIA: nadie se queda fuera. Sin practicar recibe la activacion (con ac
   add('n2', { member_since: iso(T0 - 30 * H), last_practice_at: iso(T0 - 10 * H), lifecycle_emails: { welcome: iso(T0 - 30 * H) }, member_welcome_sent_at: iso(T0 - 30 * H) });
   await run();
   assert.strictEqual(mailsTo('n1').length, 1);
-  assert.strictEqual(mailsTo('n1')[0].subject, 'Tu primer paso con el Método Leo');
+  assert.strictEqual(mailsTo('n1')[0].subject, 'Tu primer paso en la academia');
   assert.match(mailsTo('n1')[0].html, /href="https:\/\/inglesconleo\.com\/academia\.html"/);
   assert.match(mailsTo('n1')[0].html, /plan-estudio\.html/);
   assert.strictEqual(annTo('n1').length, 0, 'n1 no recibe el anuncio ademas de la activacion');
