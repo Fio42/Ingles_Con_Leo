@@ -93,7 +93,8 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
     assert.ok(/hola@inglesconleo\.com/.test(t) && /conservas el acceso/.test(t) && /política de cancelación/.test(t), t);
     for (const q of ['No puedo entrar a mi cuenta', 'Me cobraron dos veces']) { await pregunta(page, q); await page.waitForTimeout(1600); }
     t = await page.textContent('.rsa__msgs');
-    assert.strictEqual((t.match(/Escribir a Soporte/g) || []).length, 3, t.slice(-300));
+    // dic 2026: «No puedo entrar a mi cuenta» ya tiene su respuesta oficial propia (acceso), con su botón «Hablar con Soporte».
+    assert.strictEqual((t.match(/Escribir a Soporte/g) || []).length, 2, t.slice(-300)); assert.ok(/Olvidaste tu contraseña/.test(t) && /Hablar con Soporte/.test(t), t.slice(-400));
     assert.strictEqual(await page.evaluate(() => window.__pedidos.length), 0);
     await ctx.close();
   });

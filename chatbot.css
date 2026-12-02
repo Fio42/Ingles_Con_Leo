@@ -448,3 +448,24 @@ body.leobot-away .leobot-fab{right:auto;left:14px;}
 @media (max-width:480px){
   .leobot-fab{width:56px;height:56px;right:8px;}
 }
+
+/* ---------- Chat abierto (dic 2026): campo para escribir a Riso, siempre visible bajo las opciones ---------- */
+.leobot-composer{display:flex;align-items:flex-end;gap:8px;padding:8px 16px 4px;border-top:1px solid var(--line,#E4E7F0);background:#fff;flex-shrink:0;min-width:0;}
+.leobot-composer-input{flex:1 1 auto;min-width:0;box-sizing:border-box;resize:none;overflow-y:auto;border:1.5px solid var(--line,#E4E7F0);border-radius:14px;padding:10px 13px;font-family:inherit;font-size:16px;line-height:1.35;color:var(--ink,#1B2333);background:#fff;max-height:110px;}
+.leobot-composer-input::placeholder{color:var(--ink-faint,#8A90A6);}
+.leobot-composer-input:focus-visible{outline:2px solid var(--blue,#3554F0);outline-offset:1px;border-color:var(--blue,#3554F0);}
+.leobot-composer-send{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:none;background:var(--blue,#3554F0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .12s ease;}
+.leobot-composer-send:disabled{opacity:.4;cursor:default;}
+.leobot-composer-send:focus-visible{outline:2px solid var(--blue,#3554F0);outline-offset:2px;}
+.leobot-options:empty{display:none;}
+.leobot-bubble em{font-style:normal;font-weight:600;}
+html:not([data-theme="light"]) .leobot-composer{background-color:var(--v2-surface,#141a28)!important;border-color:var(--v2-line,rgba(255,255,255,.1));}
+html:not([data-theme="light"]) .leobot-composer-input{background-color:var(--v2-surface-2,#1c2335);border-color:var(--v2-line,rgba(255,255,255,.14));color:var(--ink,#EEF1F8);}
+@media (max-width:480px){.leobot-composer{padding:8px 12px 4px;}}
+/* Con el campo de texto, la conversación necesita más alto en el teléfono (sigue sin tapar toda la pantalla). */
+@media (max-width:480px){
+  .leobot-panel{max-height:min(84vh, 700px);}
+  .leobot-footer{padding:2px 16px 8px;}
+  .leobot-options{padding:8px 12px 4px;}
+  .leobot-opt-btn{min-height:40px;}
+}

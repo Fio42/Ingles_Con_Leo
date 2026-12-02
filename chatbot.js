@@ -31,6 +31,10 @@
 (function(){
   'use strict';
 
+  /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
+  var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
+  var RISO_V = '20261216a';
+
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
      nueva, así el saludo aparece "cuando alguien entra a la página" en cada
@@ -58,13 +62,43 @@
   function isMember(){
     return memberStatusCache;
   }
+  /* Sesión iniciada (con o sin membresía). En páginas sin backend.js se mira solo si el navegador guarda una sesión
+     de Supabase, sin leerla: así Riso no le ofrece «crear una cuenta» a quien ya la tiene. */
+  var sessionCache = false;
+  function hasSession(){
+    if(sessionCache) return true;
+    try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(/^sb-.+-auth-token$/.test(k || '')) return true; } }catch(e){}
+    return false;
+  }
+  /* Plan para las respuestas sin IA: 'visitante', 'gratis', 'miembro' o 'cuenta' (hay sesión pero esta página no sabe si es miembro). */
+  function accountPlan(){
+    if(isMember()) return 'miembro';
+    if(sessionCache) return 'gratis';
+    return hasSession() ? 'cuenta' : 'visitante';
+  }
   function refreshMemberStatus(){
     try{
       if(typeof LeoBackend === 'undefined' || !LeoBackend.isConfigured()) return;
+      LeoBackend.getSession().then(function(s){ sessionCache = !!(s && s.access_token); }).catch(function(){});
       LeoBackend.getMemberProfile().then(function(profile){
         memberStatusCache = !!(profile && profile.is_member);
       }).catch(function(){});
     }catch(e){}
+  }
+  /* Dentro de la app (PWA instalada o app de Android). */
+  function appMode(){ return /\bicl-app\b/.test(document.documentElement.className || ''); }
+  function deviceKind(){
+    var ua = navigator.userAgent || '';
+    if(/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if(/Android/i.test(ua)) return 'android';
+    return 'pc';
+  }
+  /* Límites diarios de la práctica gratis: los mismos números que usa app.js (única fuente). Si esta página no carga
+     app.js, el texto no da cifras en vez de arriesgar una vieja. */
+  function dailyLimits(){
+    var g = typeof GUEST_EXERCISE_LIMIT === 'number' ? GUEST_EXERCISE_LIMIT : null;
+    var f = typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : null;
+    return (g && f) ? { guest:g, free:f } : null;
   }
 
   function membersCta(){
@@ -491,9 +525,8 @@
     root: {
       text: function(){
         var name = localName();
-        return name
-          ? ('¡Hola, ' + escapeHtmlLite(name) + '! 👋 ¿En qué te ayudo?')
-          : '¡Hola! 👋 ¿En qué te ayudo?';
+        var hola = name ? ('¡Hola, ' + escapeHtmlLite(name) + '! 👋') : '¡Hola! Soy Riso 👋';
+        return hola + ' Escríbeme lo que necesites: la academia, tu cuenta, los pagos o una duda de inglés. También puedes tocar una opción.';
       },
       options: function(){
         var opts = [];
@@ -790,6 +823,139 @@
       }
     },
 
+    /* ---------- Chat abierto (dic 2026): respuestas oficiales nuevas, sin IA. Fuente: app.html, academia-data.js,
+       app.js (límites), eliminar-cuenta.html, miembros.html (acceso) y las decisiones de Leo en el DEVLOG. ---------- */
+    app: {
+      text: function(){
+        if(appMode()) return 'Ya estás usando la app de Inglés con Leo. 🎉 No tienes que actualizarla: cada mejora llega sola la próxima vez que la abres, y tu progreso es el mismo que en la web.';
+        var pasos = {
+          android:'En Android (Chrome): abre inglesconleo.com, toca el menú de los tres puntos (arriba a la derecha), elige «Instalar app» o «Agregar a la pantalla principal» y confirma.',
+          ios:'En iPhone (Safari): abre inglesconleo.com, toca el botón Compartir (el cuadrado con una flecha hacia arriba), elige «Agregar a inicio» y toca «Agregar».',
+          pc:'En la computadora (Chrome o Edge): abre inglesconleo.com y busca la opción «Instalar» en la barra de direcciones o en el menú del navegador. En el celular, la guía te muestra los pasos de Android y de iPhone.'
+        }[deviceKind()];
+        return 'La versión para Google Play está en proceso. Mientras tanto, puedes instalar la academia como app desde tu navegador: es gratis, tarda segundos y tendrás el ícono en tu pantalla, con tu misma cuenta y tu mismo progreso.<br><br>' + pasos;
+      },
+      options: function(){
+        return appMode() ? [{ label:'Ir a practicar →', href:'practica.html' }] : [{ label:'Ver la guía de instalación →', href:'app.html' }, { label:'¿Qué es gratis?', to:'free' }];
+      }
+    },
+
+    signup: {
+      text:'Crear tu cuenta es gratis y no pide tarjeta. En la página de Miembros puedes registrarte con tu correo o con «Continuar con Google». Si te pide confirmar el correo, revisa tu bandeja de entrada y también la carpeta de spam.<br><br>Con tu cuenta gratis se guardan tu progreso y tu racha, y tienes completos los cursos TO BE y Pasado simple, con su evaluación e insignia.',
+      options: function(){
+        return accountPlan() === 'visitante'
+          ? [{ label:'Crear mi cuenta gratis →', href:'miembros.html' }, { label:'¿Qué es gratis?', to:'free' }]
+          : [{ label:'Ya tengo cuenta: ir a mi panel →', href:'miembros.html' }];
+      }
+    },
+
+    access: {
+      text:'Para entrar, ve a Miembros e inicia sesión con el mismo método con el que creaste tu cuenta: correo y contraseña, o «Continuar con Google».<br><br>Si olvidaste tu contraseña, toca «¿Olvidaste tu contraseña?» y te llega un correo para crear una nueva. A veces tarda unos minutos o cae en spam. Si aun así no puedes entrar, cuéntale a Soporte qué ves. Nunca escribas tu contraseña en este chat.',
+      options:[
+        { label:'Ir a iniciar sesión →', href:'miembros.html' },
+        { label:'Hablar con Soporte', to:'contact' }
+      ]
+    },
+
+    deleteAccount: {
+      text:'Puedes pedir que se elimine tu cuenta desde la página «Eliminar mi cuenta» (también la encuentras en tu Perfil). La solicitud se procesa en un máximo de 7 días.<br><br>Ojo: eliminar la cuenta no es lo mismo que cancelar la membresía. Si solo quieres dejar de pagar, basta con cancelar.',
+      options:[
+        { label:'Eliminar mi cuenta →', href:'eliminar-cuenta.html' },
+        { label:'Solo quiero cancelar', to:'cancel' }
+      ]
+    },
+
+    free: {
+      text: function(){
+        var l = dailyLimits();
+        var practica = l
+          ? 'Sin cuenta puedes practicar ' + l.guest + ' ejercicios por día. Con una cuenta gratis (no pide tarjeta) son ' + l.free + ' por día'
+          : 'Sin cuenta puedes practicar unos ejercicios por día. Con una cuenta gratis (no pide tarjeta) tienes más';
+        var base = 'Sí, hay bastante gratis. ' + practica + ', se guardan tu progreso y tu racha, y tienes completos los cursos TO BE y Pasado simple, con su evaluación e insignia. Además, las guías de Aprende inglés son libres para todos.';
+        return isMember() ? 'Como miembro ya tienes todo: práctica sin límite y la academia completa. Para quien empieza: ' + base.charAt(0).toLowerCase() + base.slice(1) : base + '<br><br>La membresía desbloquea el resto: los demás cursos, práctica sin límite y Riso AI.';
+      },
+      options: function(){
+        if(isMember()) return [{ label:'Ir a mi panel →', href:'miembros.html' }];
+        return accountPlan() === 'visitante'
+          ? [{ label:'Practicar gratis →', href:'practica.html' }, { label:'Crear mi cuenta gratis →', href:'miembros.html' }, { label:'¿Qué incluye la membresía?', to:'members' }]
+          : [{ label:'Practicar →', href:'practica.html' }, { label:'Mis cursos →', href:'academia.html' }, { label:'¿Qué incluye la membresía?', to:'members' }];
+      }
+    },
+
+    limits: {
+      text: function(){
+        if(isMember()) return 'Como miembro practicas sin límite diario. Si algo te bloquea la práctica, no debería pasar: repórtalo y lo revisamos.';
+        var l = dailyLimits();
+        var cifras = l ? 'Sin cuenta puedes hacer ' + l.guest + ' ejercicios por día y con una cuenta gratis, ' + l.free + '. ' : 'La práctica gratis tiene un límite de ejercicios por día. ';
+        return cifras + 'El contador se renueva cada día. Mientras tanto, puedes leer las guías de Aprende inglés, que no tienen límite. Los miembros practican sin límite.';
+      },
+      options: function(){
+        return accountPlan() === 'visitante'
+          ? [{ label:'Crear mi cuenta gratis →', href:'miembros.html' }, { label:'Leer las guías →', href:'articulos.html' }, { label:'¿Qué incluye la membresía?', to:'members' }]
+          : [{ label:'Leer las guías →', href:'articulos.html' }, { label:'¿Qué incluye la membresía?', to:'members' }];
+      }
+    },
+
+    safe: {
+      text:'Sí. Los pagos los procesan plataformas de pago reconocidas (Stripe para tarjeta, PayPal y Mercado Pago): los datos de tu tarjeta los maneja directamente esa plataforma, no Inglés con Leo. Puedes cancelar cuando quieras.',
+      options:[
+        { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' },
+        { label:'¿Cómo cancelo?', to:'cancel' }
+      ]
+    },
+
+    schedule: {
+      text:'No hay horarios: la academia y la práctica están abiertas siempre y avanzas a tu ritmo, desde el celular o la computadora. Si sales a mitad de una práctica, sigues donde te quedaste. Las clases particulares en vivo con Leo se coordinan aparte.',
+      options:[
+        { label:'Ver los cursos →', href:'academia-de-ingles.html' },
+        { label:'Clases particulares', to:'privateClasses' }
+      ]
+    },
+
+    howLong: {
+      text:'Depende de tu punto de partida y de cuánto practiques. Lo que más ayuda es practicar poco pero todos los días. En esta guía te explicamos tiempos realistas por nivel.',
+      options:[
+        { label:'¿Cuánto tiempo se tarda? →', href:'articulo-cuanto-tiempo-aprender-ingles.html' },
+        { label:'¿Por dónde empiezo?', to:'start' }
+      ]
+    },
+
+    onlyEnglish: {
+      text:'Inglés con Leo enseña solo inglés, explicado en español. Si quieres, te ayudo a empezar.',
+      options:[
+        { label:'¿Por dónde empiezo?', to:'start' }
+      ]
+    },
+
+    courses: {
+      text:'La academia del Profe Leo tiene la ruta «Fundamentos del inglés», con 12 cursos cortos: Pronombres personales, TO BE, Artículos y plurales, Posesivos y demostrativos, There is / There are, Can / Can\'t, Presente simple, Do / Does, In / On / At, Wh-questions, Presente continuo y Pasado simple.<br><br>Cada curso tiene lecciones, práctica corregida y una evaluación con insignia. TO BE y Pasado simple son gratis con tu cuenta; los demás son parte de la membresía.',
+      options: function(){
+        return [{ label:'Ver la academia →', href: accountPlan() === 'visitante' ? 'academia-de-ingles.html' : 'academia.html' }, { label:'¿Con qué curso empiezo?', to:'pasoCurso' }, { label:'¿Qué es una insignia?', to:'insigniaInfo' }];
+      }
+    },
+
+    risoInfo: {
+      text: function(){
+        var base = 'Soy Riso, la mascota y el asistente de Inglés con Leo. El Profe Leo es el profesor y creador del método; yo te acompaño. ';
+        if(risoActivo()) return base + 'En tu cuenta puedo responder tus dudas de inglés con inteligencia artificial, así que a veces me equivoco: lo importante, revísalo también en las guías.';
+        var aqui = 'Aquí te oriento sobre la academia, tu cuenta y la práctica, y respondo dudas comunes de inglés (números, horas, fechas, verbos y palabras del glosario) con respuestas ya revisadas, sin inteligencia artificial.';
+        return base + aqui + (isMember()
+          ? '<br><br>Como miembro también tienes Riso AI en tus ejercicios: «Explícame por qué», la revisión de tu Writing y el análisis de tu progreso.'
+          : '<br><br>Riso AI, la parte con inteligencia artificial, está en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing y analiza tu progreso.');
+      },
+      options: function(){
+        return isMember() ? [{ label:'¿Cómo uso Riso AI?', to:'leoAi' }] : [{ label:'Conoce Riso AI →', href:'miembros.html#leo-ai' }, { label:'¿Qué es gratis?', to:'free' }];
+      }
+    },
+
+    aboutLeo: {
+      text:'El Profe Leo es el profesor y creador del Método Leo: inglés sencillo y práctico, explicado tan claro que se entiende a la primera, con ejemplos que de verdad vas a usar. Él prepara los cursos y graba las explicaciones; yo, Riso, te acompaño mientras practicas.',
+      options:[
+        { label:'Conoce al Profe Leo →', href:'sobre-leo.html' },
+        { label:'Ver los cursos', to:'courses' }
+      ]
+    },
+
     pricing: {
       text:'La membresía cuesta $2 USD al mes o $20 USD al año (2 meses gratis). Puedes pagar con tarjeta (Stripe), PayPal o Mercado Pago; el plan anual se paga solo con tarjeta. Con tarjeta el precio se ajusta a tu país. Puedes cancelar cuando quieras.<br><br>También puedes practicar gratis: sin cuenta, o con una cuenta gratis (no pide tarjeta) que guarda tu progreso y tu racha. La práctica gratis tiene un límite de ejercicios por día.',
       options: function(){
@@ -960,6 +1126,12 @@
         '</div>' +
         '<div class="leobot-body" id="leobotBody"></div>' +
         '<div class="leobot-options" id="leobotOptions"></div>' +
+        '<form class="leobot-composer" id="leobotComposer" autocomplete="off">' +
+          '<textarea class="leobot-composer-input" id="leobotInput" rows="1" maxlength="400" placeholder="Escribe tu pregunta" enterkeyhint="send" aria-label="Escribe tu pregunta para Riso"></textarea>' +
+          '<button type="submit" class="leobot-composer-send" id="leobotSend" aria-label="Enviar" disabled>' +
+            '<svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M4 12l15-7-6 15-2-6-7-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+        '</form>' +
         '<div class="leobot-footer">' +
           '<button type="button" class="leobot-hide-link" id="leobotHideBtn">Ocultar este asistente</button>' +
         '</div>' +
@@ -985,6 +1157,10 @@
     var fabDot = document.getElementById('leobotFabDot');
     var greetTextEl = document.getElementById('leobotGreetText');
     var greetPendingNode = null;
+    var composer = document.getElementById('leobotComposer');
+    var inputEl = document.getElementById('leobotInput');
+    var sendBtn = document.getElementById('leobotSend');
+    var busy = false;
 
     var isOpen = false;
     var hasOpenedOnce = false;
@@ -1017,8 +1193,8 @@
       }
       window.setTimeout(function(){
         if(isAutomatic) return;
-        var firstBtn = optionsEl.querySelector('.leobot-opt-btn, .leobot-textarea');
-        if(firstBtn) firstBtn.focus();
+        var firstBtn = optionsEl.querySelector('.leobot-textarea') || (window.matchMedia && window.matchMedia('(pointer:fine)').matches ? inputEl : null) || optionsEl.querySelector('.leobot-opt-btn');
+        if(firstBtn) firstBtn.focus({ preventScroll:true });
       }, 220);
     }
 
@@ -1456,6 +1632,7 @@
 
     function handleChoice(opt){
       if(typeof opt.fn === 'function'){ close(); try{ opt.fn(); }catch(e){} return; }
+      if(opt.enviar){ preguntar(opt.enviar); return; }
       addUserBubble(opt.label.replace(/→/g,'').trim());
       optionsEl.innerHTML = '';
       if(opt.href){
@@ -1482,6 +1659,119 @@
         goTo(opt.to, true);
       }
     }
+
+    /* ============================================================
+       CHAT ABIERTO SIN IA (dic 2026). Cualquiera escribe su pregunta y Riso responde con lo que ya sabe:
+       1) filtro de seguridad del motor de Riso (datos personales, temas sensibles, manipulación, insultos);
+       2) RisoSaber: preguntas de la academia (precios, pagos, cuenta, app, cursos...) con tolerancia a errores,
+          llevadas a la respuesta OFICIAL de este mismo árbol (NODES);
+       3) herramientas, glosario y fichas revisadas del motor de Riso (números, horas, fechas, verbos, palabras);
+       4) si nada de eso sirve, lo dice con naturalidad, ofrece caminos útiles y anota la pregunta (anónima).
+       Aquí NUNCA se llama a la inteligencia artificial ni al servidor de Riso: 0 tokens. La IA vive en el panel de
+       Riso AI (riso-academia.js), que el servidor activa solo para las cuentas habilitadas.
+       ============================================================ */
+    var MOTOR = null, tutorLocal = null, membresiaOfrecida = false;
+    function cargarScript(src){
+      return new Promise(function(ok, ko){ var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+    }
+    function cargarMotor(){
+      if(MOTOR) return MOTOR;
+      var b = SCRIPT_BASE + 'riso/';
+      MOTOR = Promise.all([
+        window.RisoSaber ? true : cargarScript(b + 'riso-saber.js?v=' + RISO_V),
+        window.RISO_DICCIONARIO ? true : cargarScript(b + 'tutor/diccionario.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional
+        (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
+      ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
+      return MOTOR;
+    }
+    var SEGURIDAD = { vacio:1, largo:1, dato_personal:1, sensible:1, inyeccion:1, abuso:1 };
+    var EN_WORDS = /\b(the|is|are|was|were|i|you|what|how|do|does|did|my|your|this|that|can|have|has|want|learn|english|please)\b/g;
+    function pareceIngles(q){ var m = String(q).toLowerCase().match(EN_WORDS); return !!(m && m.length >= 2); }
+    function responderLocal(q){
+      return cargarMotor().then(function(ok){
+        var plan = accountPlan();
+        if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
+        var R = window.RisoTutor._int, S = window.RisoSaber, n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
+        if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        var s = R.tienePII(q) ? null : S.responder(q);
+        if(s && NODES[s.nodo]) return { tipo:'nodo', nodo:s.nodo, intencion:s.intencion };
+        if(f){
+          if(f.tipo === 'identidad') return { tipo:'nodo', nodo:'risoInfo', intencion:'identidad' };
+          if(f.tipo === 'soporte' && NODES[f.soporte]) return { tipo:'nodo', nodo:f.soporte, intencion:'soporte' };
+          if(f.tipo === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y responder dudas comunes de inglés.' };
+          if(f.tipo === 'aclarar') return { tipo:'texto', texto:f.texto, opciones:(f.opciones || []).map(function(o){ return o.nodo ? { label:o.label, to:o.nodo } : { label:o.label, enviar:o.enviar }; }) };
+          return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        }
+        if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
+        return tutorLocal.preguntar(q).then(function(r){
+          if(r && (r.capa === 2 || r.capa === 3)) return { tipo:'tutor', r:r };
+          var tr = S.traducir(q);
+          if(tr) return { tipo:'tutor', r:tr };
+          var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
+          var guia = null; try{ guia = R.capaBusqueda(q, window.RISO_CONOCIMIENTO); }catch(e){}
+          var ofrecer = ingles && plan === 'gratis' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
+          var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
+          S.registrarSinRespuesta(q, plan, ingles ? 'ingles' : 'academia');
+          return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
+        });
+      });
+    }
+    function sugerencias(){
+      return [{ label:'¿Cuánto cuesta?', enviar:'¿Cuánto cuesta la membresía?' }, { label:'¿Qué es gratis?', to:'free' }, { label:'Instalar la app', to:'app' }, { label:'Reportar un problema', to:'reportBug' }];
+    }
+    function htmlTutor(r){
+      var h = escapeHtmlLite(r.texto);
+      (r.ej || []).slice(0, 2).forEach(function(e){ if(e && e[0]) h += '<br><br><em>' + escapeHtmlLite(e[0]) + '</em>' + (e[1] ? '<br>' + escapeHtmlLite(e[1]) : ''); });
+      return h;
+    }
+    function medir(res){
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
+    }
+    function mostrar(res){
+      medir(res);
+      if(res.tipo === 'nodo'){ goTo(res.nodo, false); return; }
+      if(res.tipo === 'tutor'){
+        addBotBubble(htmlTutor(res.r));
+        var op = [];
+        if(res.r.ref) op.push({ label:'Ver la guía →', href:res.r.ref });
+        renderOptions('chat', op.concat(sugerencias()).slice(0, 4));
+        return;
+      }
+      if(res.tipo === 'nose'){
+        addBotBubble(escapeHtmlLite(res.texto));
+        var ops = (res.links || []).map(function(l){ return { label:l.label + ' →', href:l.href }; });
+        if(res.soporte) ops.push({ label:'Hablar con Soporte', to:'contact' });
+        renderOptions('chat', ops.slice(0, 4));
+        return;
+      }
+      addBotBubble(escapeHtmlLite(res.texto));
+      renderOptions('chat', res.opciones && res.opciones.length ? res.opciones : sugerencias());
+    }
+    function ajustarCampo(){
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+      sendBtn.disabled = busy || !inputEl.value.trim();
+    }
+    function preguntar(texto){
+      var q = String(texto || '').replace(/\s+/g, ' ').trim();
+      if(!q || busy) return;
+      busy = true;
+      addUserBubble(q);
+      inputEl.value = ''; ajustarCampo();
+      optionsEl.innerHTML = '';
+      var typing = addTypingIndicator(), t0 = Date.now();
+      responderLocal(q).catch(function(){ return { tipo:'texto', texto:'Algo falló de mi lado. Inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] }; }).then(function(res){
+        window.setTimeout(function(){
+          if(typing && typing.parentNode) typing.remove();
+          try{ mostrar(res); }finally{ busy = false; ajustarCampo(); }
+        }, Math.max(0, 380 - (Date.now() - t0)));   // una pausa corta y natural, nunca una espera falsa larga
+      });
+    }
+    composer.addEventListener('submit', function(e){ e.preventDefault(); preguntar(inputEl.value); });
+    inputEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); preguntar(inputEl.value); } });
+    inputEl.addEventListener('input', ajustarCampo);
+    inputEl.addEventListener('focus', function(){ cargarMotor(); }, { once:true });   // se descarga solo cuando alguien va a escribir
+    window.LeoBotAPI.preguntar = function(q){ if(!isOpen) open(false); preguntar(q); };
 
     function restart(){
       body.innerHTML = '';

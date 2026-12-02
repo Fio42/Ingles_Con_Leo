@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+/* Riso sin IA (riso/riso-saber.js): cada forma de preguntar por la academia llega a la respuesta oficial correcta, y las
+   dudas de inglés NUNCA se confunden con preguntas de la academia. Además: toda respuesta apunta a un nodo que existe en
+   chatbot.js, la lista de cursos de la respuesta coincide con academia-data.js y el diccionario está al día con data.js.
+   Las frases vienen de 4 baterías «a ciegas» escritas antes de ajustar el motor (dic 2026).
+   Uso: node tools/tests/riso-saber.test.js */
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const root = path.join(__dirname, '..', '..');
+const S = require(path.join(root, 'riso', 'riso-saber.js'));
+const C = [
+['ola cuanto me cuesta entrar a la academia','pricing'],['el precio es por mes o por año?','pricing'],['aceptan tarjeta de debito','pricing'],['se puede pagar en efectivo','pricing'],
+['hice el pago y sigo sin acceso','paymentIssue'],['me descontaron y no tengo membresia','paymentIssue'],['necesito factura','paymentIssue'],
+['como hago para que no me cobren mas','cancel'],['puedo anular la suscripcion cuando quiera?','cancel'],
+['la membresia que me da?','members'],['que ventajas tiene pagar','members'],['vale la pena pagar?','members'],
+['todo es de pago?','free'],['hay prueba gratis?','free'],['puedo estudiar gratis','free'],
+['por que solo me deja hacer 3 ejercicios','limits'],['se me acabaron los ejercicios de hoy','limits'],
+['existe la app en la play','app'],['tienen app movil','app'],['como pongo la pagina en mi pantalla de inicio','app'],['descargar en iphone','app'],['no encuentro la app en la tienda','app'],
+['como abro una cuenta','signup'],['me quiero inscribir','signup'],['donde me registro gratis','signup'],
+['no recuerdo mi clave','access'],['no puedo iniciar sesion con google','access'],['olvidé la contraseña','access'],['no me deja entrar','access'],
+['quiero eliminar mi perfil','deleteAccount'],
+['que curso me recomiendas','courses'],['que lecciones hay','courses'],['tienen curso de pasado simple','courses'],
+['al final me dan un certificado?','insigniaInfo'],['el certificado tiene validez?','insigniaInfo'],
+['leo es nativo?','aboutLeo'],['quien es leo','aboutLeo'],
+['dan clases personalizadas','privateClasses'],['quiero un profesor particular','privateClasses'],
+['las clases son en vivo o grabadas','privateClasses|schedule'],['hay horario fijo','schedule'],
+['en cuanto tiempo hablo ingles','howLong'],['tienen italiano','onlyEnglish'],
+['no se que nivel tengo','level'],['hay examen de nivel','level'],
+['soy nuevo que hago','start'],['quiero empezar desde cero','start'],
+['me preparo para el ielts aqui?','exams'],
+['eres una ia?','risoInfo'],['riso es chatgpt?','risoInfo'],
+['como los contacto','contact'],['tienen correo de soporte','contact'],['quiero hablar con un humano','contact'],
+['no se oye nada','audioIssue'],['los audios no funcionan','audioIssue'],
+['la web se queda en blanco','reportBug'],['hay un bug','reportBug'],
+['si cierro la pagina pierdo lo que hice?','continueSession|progress'],
+['que pasa si pierdo la racha','streakInfo'],
+['como uso el juego english rush','practice'],
+['donde practico','practice'],
+['tienen tiktok','videos'],
+['me pueden ayudar con mi tarea de quimica','null'],['quien es el presidente','null'],['dime un chiste','null'],
+['buenas, me gustaria saber el costo','pricing'],['q valor tiene la membresia mensual','pricing'],['cobran en dolares?','pricing'],['puedo pagar desde peru','pricing'],
+['me llego un cobro que no hice','paymentIssue'],['pague con paypal y no me activaron','paymentIssue'],['devuelvanme mi dinero','paymentIssue'],
+['como me salgo de la suscripcion','cancel'],['quiero quitar la renovacion automatica','cancel'],
+['que me ofrece la membresia premium','members'],['para que me sirve ser miembro','members'],
+['es gratuito el curso de to be?','free'],['hay contenido free','free'],
+['cuantos ejercicios gratis al dia','limits'],['por que ya no puedo seguir practicando','limits'],
+['me pasan el link de la app','app'],['funciona en tablet','app'],['la app de android cuando sale','app'],['como la instalo en windows','app'],
+['me quiero registrar','signup'],['necesito crear mi cuenta','signup'],
+['se me olvido la clave','access'],['no me acuerdo de mi contraseña','access'],['no logro ingresar','access'],['como accedo a mi cuenta','access'],
+['quiero que borren mi cuenta','deleteAccount'],
+['cuales son los cursos','courses'],['de que trata la academia','courses'],
+['el curso da constancia?','insigniaInfo'],
+['quien es el profesor','aboutLeo'],['de donde es leo','aboutLeo'],
+['tienen tutorias','privateClasses'],['cuanto cuesta una clase particular','privateClasses|pricing'],
+['a que hora puedo estudiar','schedule'],
+['cuanto se tarda en aprender','howLong'],['enseñan portugues','onlyEnglish'],
+['como se cual es mi nivel','level'],['quiero hacer el test','level'],
+['es para principiantes?','level|start'],['por donde arranco','start'],
+['preparan toeic','exams'],
+['tu eres humano?','risoInfo'],['eres inteligencia artificial','risoInfo'],
+['tienen numero de telefono','contact'],['necesito ayuda de un humano','contact'],
+['el sonido no sale','audioIssue'],
+['me sale un error raro','reportBug'],['la pagina se congela','reportBug'],
+['se guarda mi progreso?','progress|continueSession'],
+['que es la racha','streakInfo'],
+['tienen juegos?','practice'],
+['quiero practicar listening','practice'],
+['tienen instagram','videos'],
+['es seguro dar mi tarjeta','safe'],
+['me ayudas a hacer un ensayo de historia','null'],['cuanto es 15 x 4','null'],
+['cuanto pago por mes','pricing'],['sale caro?','pricing'],['tienen precio para estudiantes','pricing'],['se paga una sola vez?','pricing'],
+['no me reconoce el pago','paymentIssue'],['me cobraron pero no puedo entrar','paymentIssue'],
+['como dejo de pagar','cancel'],['me quiero desuscribir','cancel'],
+['que gano si me hago miembro','members'],['diferencia entre gratis y premium','free|members|null'],
+['sin cuenta puedo practicar?','free|limits'],['me dice que llegue al limite diario','limits'],
+['tienen aplicacion para el telefono','app'],['se puede descargar?','app'],['como agrego el icono al celular','app'],
+['quiero registrarme gratis','signup'],['abrir cuenta','signup'],
+['restablecer contraseña','access'],['el link para cambiar la contraseña no llega','access'],['como cierro sesion','access'],
+['borrar todos mis datos','deleteAccount'],
+['que aprendo en el curso de presente simple','courses'],['los cursos tienen examen?','courses|insigniaInfo'],
+['me dan algo al terminar el curso','insigniaInfo|courses'],
+['leo da clases?','privateClasses|aboutLeo'],['puedo tomar clase con el profe por videollamada','privateClasses'],
+['estudio a la hora que quiera?','schedule'],
+['en cuanto tiempo veo resultados','howLong'],
+['tienen ingles britanico?','null|onlyEnglish'],
+['en que nivel empiezo','level|start'],
+['soy principiante total','level|start'],
+['quiero prepararme para un examen internacional','exams'],
+['tu quien eres','risoInfo|null'],['como te llamas','risoInfo|null'],
+['donde escribo para soporte','contact'],
+['no escucho los audios','audioIssue'],
+['el boton no funciona','reportBug'],
+['si salgo de la leccion pierdo todo?','continueSession'],
+['mis errores donde los veo','diagnosis'],
+['me recomiendas una guia de verbos irregulares','articles|null'],
+['holi, el plan anual cuanto sale?','pricing'],['aceptan visa?','pricing'],['el precio incluye todos los cursos?','pricing|members'],
+['ya pague, por que no puedo ver los cursos','paymentIssue'],['cobro duplicado','paymentIssue'],
+['cancelacion de membresia','cancel'],['puedo cancelar en cualquier momento?','cancel'],
+['que trae la suscripcion','members'],['beneficios premium','members'],
+['es de gracia?','free|null'],['hay version gratuita','free'],
+['me bloqueo la practica','limits'],
+['bajar la app','app'],['tienen app para ios','app'],['instalar en android','app'],
+['crear usuario','signup'],['como me uno','signup'],
+['perdi mi contraseña','access'],['no puedo loguearme','access'],
+['dar de baja mi cuenta y borrar todo','deleteAccount|cancel'],
+['que cursos son gratis','free|courses'],['cuantas lecciones tiene cada curso','courses'],
+['entregan certificado oficial','insigniaInfo'],
+['tienen profesores','aboutLeo|privateClasses|null'],['clases privadas con leo','privateClasses'],
+['hay fecha de inicio?','schedule'],
+['en cuanto tiempo llego a b1','howLong|level'],
+['tambien enseñan japones','onlyEnglish'],
+['examen para saber mi nivel','level'],
+['quiero aprender desde cero','start'],
+['tienen preparacion para cambridge','exams'],
+['eres un bot?','risoInfo'],
+['necesito contactar a alguien','contact'],
+['el audio se corta','audioIssue'],
+['me aparece pantalla blanca','reportBug'],
+['quiero seguir donde me quede','continueSession'],
+['mi racha se perdio','streakInfo']
+];
+const NO = [ 'cual es el pasado de buy','como se usa el present perfect','que significa awesome','como digo me gusta el cafe','is it correct to say i am agree','diferencia entre in on at','dame ejemplos con will','como pronuncio the','que hora es en ingles las 5','como se escribe 100 en ingles','explicame el verbo to be','conjugame have','que es un phrasal verb','I need help with my homework','tell me a story' ];
+let ok = 0, fail = 0;
+const t = (n, f) => { try { f(); ok++; } catch (e) { fail++; console.log('  FAIL ' + n + ': ' + e.message); } };
+for (const [q, e] of C) t(q, () => { const r = S.responder(q), d = r ? r.nodo : 'null'; assert.ok(e.split('|').includes(d), q + ' -> ' + d + ' (esperado ' + e + ')'); });
+for (const q of NO) t('ingles: ' + q, () => assert.strictEqual(S.responder(q), null, q));
+t('cada intención apunta a un nodo real de chatbot.js', () => {
+  const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8');
+  S._int.INTENCIONES.forEach(i => assert.ok(new RegExp('\\n    ' + i.nodo + ': ?\\{').test(bot), 'falta el nodo ' + i.nodo));
+});
+t('la respuesta «courses» nombra los mismos cursos que academia-data.js', () => {
+  const src = fs.readFileSync(path.join(root, 'academia-data.js'), 'utf8'), ruta = src.slice(src.indexOf('route:'), src.indexOf('courses: {'));
+  const ids = (ruta.match(/\{ id: '([a-z-]+)'/g) || []).length;
+  const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8'), m = /con (\d+) cursos cortos: ([^<]+)\.<br>/.exec(bot);
+  assert.ok(m, 'texto de cursos'); assert.strictEqual(+m[1], ids, 'número de cursos'); assert.strictEqual(m[2].split(', ').length + 1, ids, 'cursos listados');
+});
+t('el diccionario se generó con el data.js actual', () => {
+  global.window = global; delete global.RISO_DICCIONARIO; require(path.join(root, 'riso', 'tutor', 'diccionario.js'));
+  assert.ok(Array.isArray(global.RISO_DICCIONARIO) && global.RISO_DICCIONARIO.length > 150);
+  assert.ok(S.traducir('como se dice gato en ingles').texto.indexOf('cat') > 0);
+  assert.strictEqual(S.traducir('como se dice tengo hambre en ingles'), null);
+});
+t('normalización: tildes, letras repetidas y abreviaturas', () => { assert.strictEqual(S._int.norm('¿Cuántooo CUESTA q?'), 'cuanto cuesta que'); });
+console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261204a';
+  var d = document, V = '20261216a';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -174,8 +174,10 @@
   var P = null; // { raiz, msgs, chips, q, ctxTxt, tutor, ejercicio, payload, explicado, ocupado, lote }
   function cargar(src) { return new Promise(function (ok, mal) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; d.body.appendChild(s); }); }
   function motorListo() {
-    if (root.RisoTutor && root.RISO_CONOCIMIENTO) return Promise.resolve();
-    return cargar(BASE + 'tutor/conocimiento.js?v=' + V).then(function () { return cargar(BASE + 'tutor/riso-tutor.js?v=' + V); });
+    var saber = root.RisoSaber ? Promise.resolve() : cargar(BASE + 'riso-saber.js?v=' + V).catch(function () {});   // opcional: si falla, todo sigue igual
+    if (!root.RISO_DICCIONARIO) saber = Promise.all([saber, cargar(BASE + 'tutor/diccionario.js?v=' + V).catch(function () {})]);
+    if (root.RisoTutor && root.RISO_CONOCIMIENTO) return saber;
+    return Promise.all([saber, cargar(BASE + 'tutor/conocimiento.js?v=' + V).then(function () { return cargar(BASE + 'tutor/riso-tutor.js?v=' + V); })]);
   }
 
   function prefijo(c) {
@@ -424,6 +426,25 @@
     var conc = P.insistir ? { texto: '¿Por qué? Explícamelo de otra forma.', sinContexto: false } : concretar(t);
     function conRiso(texto, sinCtx) {
       return P.tutor.preguntar(texto, sinCtx || !P.ejercicio ? null : { itemId: P.ejercicio.itemId, fuente: 'academia', tema: P.ejercicio.tema, enunciado: P.ejercicio.enunciado, respuestaAlumno: P.ejercicio.respuestaAlumno, respuestaCorrecta: P.ejercicio.respuestaCorrecta });
+    }
+    // Preguntas de la academia (precios, cuenta, app, cursos...), escritas como sea: la respuesta oficial, sin IA (0 tokens).
+    // Solo en la conversación libre y sin datos personales (esos los frena el motor con su aviso de siempre).
+    var R0 = root.RisoTutor && root.RisoTutor._int;
+    var sab = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t)) ? root.RisoSaber.responder(t) : null;
+    if (sab) {
+      clearTimeout(timer); pensando.remove(); reposo();
+      return cargarAyuda().then(function (ok) {
+        if (ok && root.LeoBotAPI.nodo(sab.nodo)) mostrarNodo(sab.nodo);
+        else msgRiso({ capa: 1, texto: 'No pude abrir esa respuesta ahora. Inténtalo de nuevo en un momento.' });
+      }).then(function () { P.ocupado = false; ajustar(); });
+    }
+    // «¿Cómo se dice gato?»: si la palabra está en el vocabulario del sitio, se responde sin IA.
+    var trad = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t)) ? root.RisoSaber.traducir(t) : null;
+    if (trad) {
+      clearTimeout(timer); pensando.remove(); reposo();
+      msgRiso({ capa: 2, texto: trad.texto, ej: trad.ej });
+      if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, trad.texto);
+      P.ocupado = false; ajustar(); return Promise.resolve();
     }
     var porque = P.insistir ? null : explicarPorQue(t);
     // Si la explicación de Leo AI falló por algo pasajero, la misma pregunta la responde Riso (recuperación).
