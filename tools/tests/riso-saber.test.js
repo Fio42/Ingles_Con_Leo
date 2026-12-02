@@ -47,7 +47,7 @@ const C = [
 ['me quiero registrar','signup'],['necesito crear mi cuenta','signup'],
 ['se me olvido la clave','access'],['no me acuerdo de mi contraseña','access'],['no logro ingresar','access'],['como accedo a mi cuenta','access'],
 ['quiero que borren mi cuenta','deleteAccount'],
-['cuales son los cursos','courses'],['de que trata la academia','courses'],
+['cuales son los cursos','courses'],['de que trata la academia','courses|aboutSite'],
 ['el curso da constancia?','insigniaInfo'],
 ['quien es el profesor','aboutLeo'],['de donde es leo','aboutLeo'],
 ['tienen tutorias','privateClasses'],['cuanto cuesta una clase particular','privateClasses|pricing'],
@@ -63,7 +63,7 @@ const C = [
 ['se guarda mi progreso?','progress|continueSession'],
 ['que es la racha','streakInfo'],
 ['tienen juegos?','practice'],
-['quiero practicar listening','practice'],
+['quiero practicar listening','practice|practice_listening'],
 ['tienen instagram','videos'],
 ['es seguro dar mi tarjeta','safe'],
 ['me ayudas a hacer un ensayo de historia','null'],['cuanto es 15 x 4','null'],
@@ -125,7 +125,7 @@ for (const [q, e] of C) t(q, () => { const r = S.responder(q), d = r ? r.nodo : 
 for (const q of NO) t('ingles: ' + q, () => assert.strictEqual(S.responder(q), null, q));
 t('cada intención apunta a un nodo real de chatbot.js', () => {
   const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8');
-  S._int.INTENCIONES.forEach(i => assert.ok(new RegExp('\\n    ' + i.nodo + ': ?\\{').test(bot), 'falta el nodo ' + i.nodo));
+  S._int.INTENCIONES.filter(i => i.nodo !== 'goal' && i.nodo !== 'skill').forEach(i => assert.ok(new RegExp('\\n    ' + i.nodo + ': ?\\{').test(bot), 'falta el nodo ' + i.nodo));
 });
 t('la respuesta «courses» nombra los mismos cursos que academia-data.js', () => {
   const src = fs.readFileSync(path.join(root, 'academia-data.js'), 'utf8'), ruta = src.slice(src.indexOf('route:'), src.indexOf('courses: {'));
@@ -167,5 +167,12 @@ for (const [ctx, q, e] of SEG) t('seguimiento: ' + q, () => assert.deepStrictEqu
 t('saludos y gracias coloquiales', () => { for (const q of ['holi', 'q onda', 'buenas', 'wenas riso']) assert.strictEqual(S.social(q), 'saludo', q); for (const q of ['grax', 'mil gracias', 'chido', 'ok']) assert.strictEqual(S.social(q), 'gracias', q); assert.strictEqual(S.social('hola cuanto cuesta'), null); });
 t('diccionario: dos traducciones y dos ejemplos', () => { const r = S.traducir('como se dice aunque'); assert.ok(/although/.test(r.texto) && /though/.test(r.texto) && r.ej.length === 1 && r.mas.length === 1, JSON.stringify(r)); });
 t('precio coloquial', () => { for (const q of ['cuanta plata cuesta', 'cuanta lana es', 'que vale la membresia']) assert.strictEqual((S.responder(q) || {}).nodo, 'pricing', q); });
+const SITIO = [['que es ingles con leo', 'aboutSite'], ['ke es ingles con leo', 'aboutSite'], ['ingles con leo', 'aboutSite'], ['que es esto', 'explainPage'], ['que hago aqui', 'explainPage'],
+  ['q es esta pagina', 'explainPage'], ['de que se trata esta pagina', 'explainPage'], ['para que sirve esta web', 'aboutSite'], ['como funciona la pagina', 'aboutSite'], ['que ofrecen', 'aboutSite'],
+  ['que hago', 'explainPage'], ['quien es leo', 'aboutLeo'], ['quien es el profe de ingles con leo', 'aboutLeo'], ['quiero ingles para el trabajo', 'goalWork'], ['tengo una entrevista en ingles', 'goalWork'],
+  ['necesito ingles para viajar', 'goalTravel'], ['me voy de vacaciones', 'goalTravel'], ['quiero perder el miedo a hablar', 'goalTalk'], ['quiero aprender a hablar ingles', 'goalTalk'],
+  ['quiero hablar con un humano', 'contact'], ['practicar sin cuenta gramatica', 'practice_grammar'], ['quiero practicar listening', 'practice_listening'], ['ejercicios de vocabulario gratis', 'practice_vocab'], ['como se dice entrevista en ingles', 'null'], ['que es un phrasal verb', 'null'], ['que hago si olvide mi contrasena', 'access']];
+for (const [q, e] of SITIO) t('sitio y metas: ' + q, () => { const r = S.responder(q); assert.strictEqual(r ? r.nodo : 'null', e, q); });
+t('metas: los nodos existen', () => { const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8'); ['goalWork', 'goalTravel', 'goalTalk', 'aboutSite', 'explainPage'].forEach(n => assert.ok(new RegExp('\\n    ' + n + ': ?\\{').test(bot), n)); });
 t('normalización: tildes, letras repetidas y abreviaturas', () => { assert.strictEqual(S._int.norm('¿Cuántooo CUESTA q?'), 'cuanto cuesta que'); });
 console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

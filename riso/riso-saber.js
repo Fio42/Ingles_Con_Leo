@@ -75,7 +75,12 @@
     particular: { w: 'particular particulares privada privadas privado individual personalizada personalizadas videollamada zoom tutor tutoria tutorias', f: ['clases en vivo', 'clase en vivo', 'en vivo', 'uno a uno', '1 a 1', 'profesor personal', 'clase con leo', 'clases con leo', 'clases con el profe'] },
     riso: { w: 'riso ia inteligencia artificial chatbot bot robot asistente gpt chatgpt', f: ['inteligencia artificial', 'eres humano', 'eres una persona', 'eres real', 'eres persona'] },
     leo: { w: 'leo profe profesor maestro creador', f: ['profe leo', 'quien es leo', 'sobre leo'] },
-    metodo: { w: 'metodo', f: ['metodo leo', 'como funciona la academia', 'como funciona la pagina', 'como funciona esto', 'como funciona el sitio', 'como se usa la pagina'] },
+    metodo: { w: 'metodo', f: ['metodo leo'] },
+    sitio: { w: 'web', f: ['ingles con leo', 'inglesconleo', 'esta pagina', 'esta web', 'este sitio', 'esta app', 'esta aplicacion', 'esta academia', 'la academia', 'la pagina', 'el sitio', 'este lugar'] },
+    queEs: { w: '', f: ['que es', 'de que se trata', 'de que trata', 'para que sirve', 'que ofrecen', 'que ofrece', 'como funciona', 'que hay en', 'que tienen', 'que puedo hacer', 'que se hace', 'como se usa', 'en que consiste', 'que me ofrece', 'quienes son'] },
+    aqui: { w: '', f: ['que hago aqui', 'que hago aca', 'que hago en esta pagina', 'que es esto', 'que es esta pagina', 'para que sirve esto', 'para que sirve esta pagina', 'donde estoy', 'que hay aqui', 'que puedo hacer aqui', 'que hago ahora', 'no entiendo esta pagina', 'como funciona esto', 'que es esta seccion', 'explicame esta pagina', 'que sigue', 'de que se trata esta pagina', 'de que trata esta pagina', 'que hay en esta pagina', 'que es esta seccion', 'que hago', 'que debo hacer', 'que tengo que hacer aqui'] },
+    oferta: { w: '', f: ['que ofrecen', 'que ofrece', 'que tienen', 'que me ofrecen', 'que hay', 'que dan', 'que puedo aprender', 'que enseñan', 'que ensenan'] },
+    meta: { w: 'trabajo chamba empleo entrevista entrevistas oficina reunion reuniones viajar viaje viajes vacaciones turismo aeropuerto conversar fluido fluidez', f: ['para el trabajo', 'para mi trabajo', 'para viajar', 'para conversar', 'hablar ingles', 'quiero hablar ingles', 'aprender a hablar', 'perder el miedo', 'soltarme', 'hablar con fluidez'] },
     contacto: { w: 'soporte contacto contactar contactarlos whatsapp correo email mail humano persona telefono atencion', f: ['hablar con alguien', 'hablar con una persona', 'hablar con leo', 'servicio al cliente', 'atencion al cliente'] },
     audio: { w: 'audio audios sonido volumen', f: ['no suena', 'no se escucha', 'no oigo', 'sin sonido', 'no se oye', 'no escucho nada', 'no se oye nada'] },
     practicar: { w: 'practicar practica ejercicios ejercicio ejercitar', f: [] },
@@ -90,7 +95,8 @@
     articulos: { w: 'articulos articulo guias guia blog', f: [] },
     diagnostico: { w: 'diagnostico', f: ['hoy te conviene', 'plan de estudio', 'mis errores'] },
     continuar: { w: '', f: ['pierdo todo', 'se pierde todo', 'si salgo', 'pierdo lo que hice', 'se pierde lo que hice', 'si cierro la pagina', 'pierdo mi progreso', 'donde me quede', 'donde quede', 'continuar donde', 'seguir donde', 'perdi mi avance', 'se borro mi avance'] },
-    juego: { w: 'juego juegos rush', f: ['english rush'] }
+    juego: { w: 'juego juegos rush', f: ['english rush'] },
+    habilidad: { w: 'gramatica grammar vocabulario vocabulary listening escuchar escucha speaking pronunciar writing escribir escritura lectura leer reading', f: [] }
   };
   // Índices: palabra exacta → conceptos; lista para búsqueda aproximada.
   var EXACTA = {}, LISTA = [];
@@ -103,6 +109,7 @@
 
   function conceptos(n) {
     var hall = {}, toks = n.split(' ').filter(Boolean), sp = ' ' + n + ' ';
+    var marca = sp.indexOf(' ingles con leo ') >= 0 || sp.indexOf(' inglesconleo ') >= 0;   // el nombre del sitio no es una pregunta por Leo
     Object.keys(C).forEach(function (k) { C[k].f.forEach(function (f) { if (f && sp.indexOf(' ' + f + ' ') >= 0) hall[k] = 2; }); });
     toks.forEach(function (t) {
       if (EXACTA[t]) { EXACTA[t].forEach(function (k) { hall[k] = Math.max(hall[k] || 0, 2); }); return; }
@@ -113,6 +120,7 @@
         if (dist(t, w, tol) <= tol) hall[LISTA[i][1]] = Math.max(hall[LISTA[i][1]] || 0, 1);
       }
     });
+    if (marca && !/\b(profe|profesor|quien es leo|sobre leo)\b/.test(n)) delete hall.leo;
     return hall;
   }
 
@@ -139,6 +147,7 @@
     { id: 'audio_problema', req: [['audio'], ['problema']], nodo: 'audioIssue' },
     { id: 'reporte_algo', req: [['problema'], ['practicar', 'curso']], nodo: 'reportBug' },
     { id: 'reporte', req: [['problema']], nodo: 'reportBug', peso: -2 },
+    { id: 'habilidad', req: [['habilidad'], ['practicar', 'gratis', 'empezar']], nodo: 'skill' },
     { id: 'limite_gratis', req: [['limite'], ['gratis', 'practicar']], nodo: 'limits' },
     { id: 'precio_gratis', req: [['gratis'], ['precio', 'membresia', 'curso', 'app', 'practicar', 'certificado', 'pago']], nodo: 'free' },
     { id: 'limite', req: [['limite']], nodo: 'limits' },
@@ -159,6 +168,12 @@
     { id: 'nivel', req: [['nivel']], nodo: 'level' },
     { id: 'cursos', req: [['curso']], nodo: 'courses' },
     { id: 'empezar', req: [['empezar']], nodo: 'start' },
+    { id: 'esta_pagina', req: [['aqui']], nodo: 'explainPage' },
+    { id: 'aqui_sitio', req: [['aqui'], ['queEs', 'sitio']], nodo: 'explainPage' },
+    { id: 'que_es_sitio', req: [['queEs'], ['sitio']], nodo: 'aboutSite' },
+    { id: 'oferta', req: [['oferta']], nodo: 'aboutSite', peso: -2 },
+    { id: 'sitio', req: [['sitio']], nodo: 'aboutSite', peso: -2 },
+    { id: 'meta', req: [['meta']], nodo: 'goal', peso: -1 },
     { id: 'riso', req: [['riso']], nodo: 'risoInfo' },
     { id: 'quien_leo', req: [['leo']], nodo: 'aboutLeo' },
     { id: 'metodo', req: [['metodo']], nodo: 'aboutLeo', peso: -1 },
@@ -170,6 +185,7 @@
     { id: 'juego', req: [['juego']], nodo: 'practice', peso: -1 },
     { id: 'videos', req: [['videos']], nodo: 'videos', peso: -1 },
     { id: 'articulos', req: [['articulos']], nodo: 'articles', peso: -1 },
+    { id: 'habilidad_sola', req: [['habilidad']], nodo: 'skill', peso: -2 },
     { id: 'practicar', req: [['practicar']], nodo: 'practice', peso: -1 }
   ];
 
@@ -181,7 +197,8 @@
   function responder(q) {
     var n = norm(q);
     if (!n || n.length > 400) return null;
-    if (LENGUA.test(n) || AMBIGUA.test(n)) return null;
+    var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia)/.test(n);
+    if ((LENGUA.test(n) && !meta) || AMBIGUA.test(n)) return null;
     var hall = conceptos(n), mejor = null, mejorS = -99;
     I.forEach(function (it, orden) {
       var s = 0;
@@ -194,6 +211,14 @@
       if (s > mejorS) { mejorS = s; mejor = it; }
     });
     if (!mejor) return null;
+    if (mejor.nodo === 'skill') {
+      var hs = ' ' + n + ' ';
+      mejor = { id: mejor.id, nodo: /(gramatica|grammar)/.test(hs) ? 'practice_grammar' : /(vocabular)/.test(hs) ? 'practice_vocab' : /(listening|escuch)/.test(hs) ? 'practice_listening' : /(speaking|pronunciar)/.test(hs) ? 'practice_speaking' : /(writing|escribir|escritura)/.test(hs) ? 'practice_writing' : 'practice_reading' };
+    }
+    if (mejor.nodo === 'goal') {
+      var mn = ' ' + n + ' ';
+      mejor = { id: 'meta', nodo: /\b(trabaj|chamba|empleo|entrevist|oficina|reunion|correo)/.test(mn) ? 'goalWork' : /\b(viaj|vacacion|turismo|aeropuerto|hotel)/.test(mn) ? 'goalTravel' : 'goalTalk' };
+    }
     // Una coincidencia débil (solo por corrección ortográfica) en una frase larga no basta: mejor reconocer que no se sabe.
     var exactas = Object.keys(hall).filter(function (k) { return hall[k] === 2; }).length;
     if (!exactas && n.split(' ').length > 6) return null;

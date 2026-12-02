@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216b';
+  var RISO_V = '20261216d';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -86,6 +86,24 @@
         memberStatusCache = !!(profile && profile.is_member);
       }).catch(function(){});
     }catch(e){}
+  }
+  /* Páginas que solo abren los miembros (guardMemberPage): a quien no es miembro, cada enlace lo lleva a su versión
+     gratuita o a la información correspondiente, nunca a una pantalla que lo devuelve a Miembros. */
+  var SOLO_MIEMBROS = {
+    'gramatica.html':'practica.html?skill=grammar', 'vocabulario.html':'practica.html?skill=vocabulary', 'listening.html':'practica.html?skill=listening',
+    'writing.html':'practica.html?skill=writing', 'speaking.html':'practica.html?skill=speaking', 'mixto.html':'practica.html?skill=mix',
+    'practica-miembros.html':'practica.html', 'lectura.html':'practica.html', 'plan-estudio.html':'practica.html', 'errores.html':'practica.html',
+    'progreso.html':'practica.html', 'clases.html':'academia-de-ingles.html', 'examenes.html':'articulo-examen-toefl.html',
+    'toefl.html':'articulo-examen-toefl.html', 'ielts.html':'articulo-examen-ielts.html', 'toeic.html':'articulo-examen-toeic.html', 'cambridge.html':'miembros.html'
+  };
+  function destinoPara(href){
+    try{
+      if(isMember()) return href;
+      var base = String(href).split(/[?#]/)[0], libre = SOLO_MIEMBROS[base];
+      if(!libre) return href;
+      if(sessionCache && /^(progreso|plan-estudio|errores)\.html$/.test(base)) return 'miembros.html';   // cuenta gratis: su panel
+      return libre;
+    }catch(e){ return href; }
   }
   /* Dentro de la app (PWA instalada o app de Android). */
   function appMode(){ return /\bicl-app\b/.test(document.documentElement.className || ''); }
@@ -179,13 +197,20 @@
     'sobre-leo.html': { explain:'Esta página cuenta quién es Leo y por qué existe Inglés con Leo.', cta:null },
     'privacidad.html': { explain:'Aquí está la política de privacidad del sitio: qué datos se guardan y cómo se usan.', cta:null },
     'baja.html': { explain:'Aquí puedes administrar qué correos automáticos de Inglés con Leo quieres seguir recibiendo.', cta:null },
-    'encuesta.html': { explain:'Es una encuesta corta para contarnos tu experiencia con Inglés con Leo.', cta:null }
+    'encuesta.html': { explain:'Es una encuesta corta para contarnos tu experiencia con Inglés con Leo.', cta:null },
+    'academia.html': { explain:'Esta es la academia del Profe Leo: cursos cortos por etapas, cada uno con lecciones, práctica corregida y una evaluación con insignia. Si ya empezaste un curso, aquí lo continúas donde lo dejaste. TO BE y Pasado simple son gratis con tu cuenta.', cta:{ label:'¿Con qué curso empiezo?', to:'pasoCurso' } },
+    'academia-de-ingles.html': { explain:'Aquí conoces la academia del Profe Leo: qué cursos hay, qué aprendes en cada uno y cuáles son gratis. Con una cuenta gratis haces completos TO BE y Pasado simple; los demás cursos son parte de la membresía.', cta:{ label:'Crear mi cuenta gratis →', href:'miembros.html' } },
+    'app.html': { explain:'Aquí ves cómo instalar Inglés con Leo como app en tu celular o tu computadora, gratis y en segundos. La versión para Google Play está en proceso.', cta:{ label:'¿Cómo la instalo?', to:'app' } },
+    'test-rapido.html': { explain:'Es un test rápido de 5 preguntas: te dice por dónde empezar y qué curso o práctica te conviene.', cta:{ label:'Prefiero el test completo →', href:'test-de-nivel-de-ingles.html' } },
+    'riso-demo.html': { explain:'Aquí ves ejemplos de cómo Riso AI te explica tus errores. Son ejemplos preparados para que lo conozcas.', cta:{ label:'¿Qué es Riso AI?', to:'leoAi' } },
+    'libro-100-errores-comunes-ingles.html': { explain:'Esta página presenta el libro «100 errores comunes en inglés» del Profe Leo: qué trae y cómo conseguirlo.', cta:null },
+    'eliminar-cuenta.html': { explain:'Aquí puedes pedir que se elimine tu cuenta. Si solo quieres dejar de pagar, no hace falta eliminarla: basta con cancelar la membresía.', cta:{ label:'¿Cómo cancelo?', to:'cancel' } }
   };
 
   function articleExplain(){
     var h1 = document.querySelector('h1');
     var topic = h1 ? h1.textContent.trim() : document.title;
-    return 'Este artículo trata sobre "' + escapeHtmlLite(topic) + '". Puedes leerlo completo, y si quieres practicar lo que aprendiste, busca el enlace de práctica relacionado que aparece en la página. Si no encuentras algo, usa el buscador de Aprende inglés.';
+    return 'Esta es una clase del Profe Leo: «' + escapeHtmlLite(topic) + '». Léela con calma, escucha los audios y al final haz los ejercicios. Si algo no te queda claro, pregúntame aquí, o pídeme «practicar este tema».';
   }
 
   function pageContextFor(page){
@@ -196,7 +221,7 @@
 
   function buildExplainText(){
     var ctx = pageContextFor(currentPage());
-    var text = ctx ? ctx.explain : 'Puedo ayudarte a orientarte en esta página. Si tienes una duda específica, usa "Tengo una duda" abajo.';
+    var text = ctx ? ctx.explain : 'Estás en Inglés con Leo, la academia del Profe Leo para aprender inglés explicado en español. Escríbeme qué quieres hacer (practicar, seguir un curso, saber tu nivel) y te llevo.';
     var practice = readPracticeContext();
     if(practice && practice.levelSkillText){
       text += '<br><br>Ahora mismo estás en: <strong>' + escapeHtmlLite(practice.levelSkillText) + '</strong>' + (practice.progressText ? ' (' + escapeHtmlLite(practice.progressText) + ')' : '') + '.';
@@ -538,6 +563,7 @@
       options: function(){
         var opts = [];
         if(risoActivo()) opts.push({ label:'Tengo una duda de inglés', fn:function(){ window.RisoAcademia.abrir(); } });
+        if(!isMember()) opts.push({ label:'¿Qué es Inglés con Leo?', to:'aboutSite' });
         opts.push(
           { label:'Explícame esta página', to:'explainPage' },
           { label:'Tengo una duda', to:'faq' },
@@ -570,8 +596,54 @@
         var ctx = pageContextFor(currentPage());
         var opts = [];
         if(ctx && ctx.cta) opts.push(ctx.cta);
+        opts.push({ label:'¿Qué es Inglés con Leo?', to:'aboutSite' }, { label:'¿Por dónde empiezo?', to:'start' });
         return opts;
       }
+    },
+
+    /* Qué es Inglés con Leo (dic 2026): la presentación del sitio y a dónde ir según la cuenta. */
+    aboutSite: {
+      text: function(){
+        var plan = accountPlan();
+        var base = 'Inglés con Leo es una academia online para aprender inglés explicado en español, creada por el Profe Leo con su Método Leo: explicaciones sencillas, ejemplos que de verdad vas a usar y práctica corta todos los días.<br><br>Aquí puedes:<br>• Practicar gratis gramática, vocabulario, listening, speaking y writing, con la corrección del Profe Leo en cada respuesta.<br>• Seguir los cursos de la academia, paso a paso, con evaluación e insignia.<br>• Leer las guías de Aprende inglés y hacer el test de nivel.<br>• Preguntarme a mí, Riso, lo que necesites.';
+        if(plan === 'miembro') return base + '<br><br>Como miembro tienes todo: los 12 cursos, práctica sin límite, Riso AI y preparación de exámenes.';
+        if(plan === 'visitante') return base + '<br><br>Puedes empezar ya, sin cuenta. Con una cuenta gratis guardas tu progreso y tienes completos los cursos TO BE y Pasado simple.';
+        return base + '<br><br>Con tu cuenta gratis tienes completos los cursos TO BE y Pasado simple y tu progreso guardado. La membresía desbloquea el resto.';
+      },
+      options: function(){
+        var plan = accountPlan();
+        if(plan === 'miembro') return [{ label:'Ir a mi panel →', href:'miembros.html' }, { label:'Ir a la academia →', href:'academia.html' }, { label:'Practicar →', href:'practica-miembros.html' }];
+        if(plan === 'visitante') return [{ label:'Practicar gratis →', href:'practica.html' }, { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' }, { label:'Ver los cursos →', href:'academia-de-ingles.html' }, { label:'Crear mi cuenta gratis →', href:'miembros.html' }];
+        return [{ label:'Practicar →', href:'practica.html' }, { label:'Mis cursos →', href:'academia.html' }, { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' }];
+      }
+    },
+
+    /* Metas: a qué contenido del sitio ir según para qué quiere aprender inglés. */
+    goalWork: {
+      text:'Para usar el inglés en el trabajo, el Profe Leo tiene guías prácticas con frases reales: entrevistas, reuniones y correos. Empieza por la que más necesites ahora.',
+      options:[
+        { label:'Entrevista de trabajo en inglés →', href:'articulo-entrevista-trabajo-ingles.html' },
+        { label:'Reuniones de trabajo →', href:'articulo-ingles-reuniones-de-trabajo.html' },
+        { label:'Correo formal en inglés →', href:'articulo-correo-formal-en-ingles.html' },
+        { label:'Preséntate: Tell me about yourself →', href:'articulo-tell-me-about-yourself-ingles.html' }
+      ]
+    },
+    goalTravel: {
+      text:'Para viajar, lo que más te sirve son las frases de cada situación: el aeropuerto, el hotel y el restaurante. Las guías tienen audios para escuchar cómo se dicen.',
+      options:[
+        { label:'Inglés en el aeropuerto →', href:'articulo-ingles-aeropuerto.html' },
+        { label:'Problemas en el hotel →', href:'articulo-problemas-hotel-ingles.html' },
+        { label:'Inglés en el restaurante →', href:'articulo-ingles-restaurante.html' },
+        { label:'Preguntas de migración →', href:'articulo-preguntas-migracion-ingles.html' }
+      ]
+    },
+    goalTalk: {
+      text:'Para animarte a hablar, practica poco pero todos los días: preguntas y respuestas para conversar, la pronunciación de los sonidos difíciles y Speaking, donde te grabas y te comparas con el audio.',
+      options:[
+        { label:'Preguntas y respuestas para conversar →', href:'articulo-preguntas-respuestas-conversar-ingles.html' },
+        { label:'Pronunciación en inglés →', href:'articulo-pronunciacion-ingles.html' },
+        { label:'Practicar Speaking →', href:'speaking.html' }
+      ]
     },
 
     faq: {
@@ -706,11 +778,11 @@
 
     practice_reading: {
       text: function(){
-        return 'En Lectura lees un texto corto y respondes preguntas sobre lo que entendiste. Es ideal para ganar vocabulario en contexto.' + leoAiExerciseNote();
+        return 'En Lectura lees un texto corto y respondes preguntas sobre lo que entendiste. Es ideal para ganar vocabulario en contexto.' + (isMember() ? leoAiExerciseNote() : '<br><br>Lectura es parte de la membresía. Mientras, en la práctica gratis tienes gramática, vocabulario, listening, speaking y writing.');
       },
-      options:[
-        { label:'Practicar Lectura →', href:'lectura.html' }
-      ]
+      options: function(){
+        return isMember() ? [{ label:'Practicar Lectura →', href:'lectura.html' }] : [{ label:'Practicar gratis →', href:'practica.html' }, { label:'¿Qué incluye la membresía?', to:'members' }];
+      }
     },
 
     practice_writing: {
@@ -1241,6 +1313,7 @@
         if(n.form.rich) renderRichForm(id, n.form); else renderForm(id, n.form);
         return true;
       },
+      ids: function(){ return Object.keys(NODES); },
       nodo: function(id){
         var n = NODES[id]; if(!n) return null;
         var texto = typeof n.text === 'function' ? n.text() : n.text;
@@ -1286,11 +1359,12 @@
 
     function resolveOptions(node){
       var opts = typeof node.options === 'function' ? node.options() : (node.options || []);
-      return opts.slice();
+      return opts.map(function(o){ return o && o.href ? Object.assign({}, o, { href: destinoPara(o.href) }) : o; });
     }
 
     function renderOptions(nodeId, opts){
       optionsEl.innerHTML = '';
+      opts = (opts || []).map(function(o){ return o && o.href ? Object.assign({}, o, { href: destinoPara(o.href) }) : o; });
       opts.forEach(function(opt){
         var btn = document.createElement('button');
         btn.type = 'button';

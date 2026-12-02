@@ -40,7 +40,7 @@ const ACADEMIA = [
   ['no me llego el correo de confirmacion', 'access'], ['quiero cambiar mi password', 'access'], ['como entro con google', 'access'],
   ['quiero borrar mi cuenta', 'deleteAccount'], ['eliminar mis datos', 'deleteAccount'],
   // academia y método
-  ['que cursos tienen', 'courses'], ['cuantos cursos hay', 'courses'], ['que temas enseñan', 'courses'], ['como funciona la academia', 'courses'], ['temario', 'courses'],
+  ['que cursos tienen', 'courses'], ['cuantos cursos hay', 'courses'], ['que temas enseñan', 'courses'], ['como funciona la academia', 'courses|aboutSite'], ['temario', 'courses'],
   ['dan certificado?', 'insigniaInfo'], ['tienen diploma', 'insigniaInfo'], ['que es una insignia', 'insigniaInfo'],
   ['quien es el profe leo', 'aboutLeo'], ['que es el metodo leo', 'aboutLeo'], ['quien creo esto', 'nose'],
   ['clases particulares', 'privateClasses'], ['dan clases en vivo?', 'privateClasses'], ['quiero clases 1 a 1 con leo', 'privateClasses'], ['clases por zoom', 'privateClasses'],
@@ -251,6 +251,32 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     ];
     for (const [q, ok] of pasos) { const r = await preguntar(page, q); assert.ok(ok(r), q + ' -> ' + r.destino + ': ' + r.texto.slice(0, 120) + ' | ' + r.opciones.join(' / ')); }
     assert.strictEqual(red.filter(x => x.path.endsWith('/leo-ai')).length, 0); assert.deepStrictEqual(errores, []);
+    await ctx.close();
+  });
+  const SOLO_MIEMBROS = ['gramatica.html', 'vocabulario.html', 'listening.html', 'writing.html', 'speaking.html', 'mixto.html', 'practica-miembros.html', 'lectura.html', 'plan-estudio.html', 'errores.html', 'progreso.html', 'clases.html', 'examenes.html', 'toefl.html', 'ielts.html', 'toeic.html', 'cambridge.html'];
+  for (const perfil of ['visitante', 'gratis', 'miembro']) {
+    await test(perfil + ': todos los enlaces de todas las respuestas existen' + (perfil === 'miembro' ? '' : ' y ninguno lleva a una página solo de miembros'), async () => {
+      const { ctx, page } = await abrir(perfil); await page.waitForTimeout(400);
+      const malos = await page.evaluate(() => { const out = []; window.LeoBotAPI.ids().forEach(id => { const n = window.LeoBotAPI.nodo(id); (n.opciones || []).forEach(o => { if (o.href && !o.external) out.push(id + ' -> ' + o.href); }); }); return out; });
+      const fallas = malos.filter(x => { const href = x.split(' -> ')[1], f = href.split(/[?#]/)[0]; if (/^https?:/.test(href)) return false; if (!fs.existsSync(path.join(root, f.endsWith('/') ? f + 'index.html' : f))) return true; return perfil !== 'miembro' && SOLO_MIEMBROS.includes(f); });
+      assert.deepStrictEqual(fallas, []); await ctx.close();
+    });
+  }
+  await test('visitante: «practicar gramática» lleva a la práctica GRATIS de gramática (no a Miembros)', async () => {
+    const { ctx, page } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    const r = await preguntar(page, 'practicar sin cuenta gramatica'); assert.strictEqual(r.destino, 'practice_grammar');
+    const hrefs = await page.evaluate(() => window.LeoBotAPI.nodo('practice_grammar').opciones.map(o => o.href));
+    assert.deepStrictEqual(hrefs, ['practica.html?skill=grammar']);
+    await preguntar(page, 'quiero practicar'); await page.click('#leobotOptions .leobot-opt-btn:has-text("Vocabulario")'); await page.waitForTimeout(700);
+    const btn = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()));
+    assert.ok(btn.some(b => /Practicar Vocabulario/.test(b)), btn.join(' / '));
+    await ctx.close();
+  });
+  await test('qué es esto / qué es Inglés con Leo: presentación del sitio y guía según la cuenta', async () => {
+    const { ctx, page } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    let r = await preguntar(page, 'que es ingles con leo'); assert.ok(r.destino === 'aboutSite' && /academia online/.test(r.texto) && r.opciones.some(o => /Practicar gratis/.test(o)), r.texto);
+    r = await preguntar(page, 'que es esto'); assert.strictEqual(r.destino, 'explainPage');
+    r = await preguntar(page, 'quiero ingles para el trabajo'); assert.ok(r.destino === 'goalWork' && r.opciones.some(o => /Entrevista/.test(o)));
     await ctx.close();
   });
   for (const w of [320, 360, 375]) {

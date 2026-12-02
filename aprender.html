@@ -24,9 +24,9 @@
 <!-- Ingles con Leo 2.0: solo se descarga con sesion iniciada (barra del alumno). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
 <script src="v2/v2-init.js?v=20261215a"></script>
 <link rel="stylesheet" href="aprender.css?v=20261021c">
-<link rel="preload" as="style" href="chatbot.css?v=20261216c">
-<link rel="stylesheet" href="chatbot.css?v=20261216c" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="chatbot.css?v=20261216c"></noscript>
+<link rel="preload" as="style" href="chatbot.css?v=20261216d">
+<link rel="stylesheet" href="chatbot.css?v=20261216d" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="chatbot.css?v=20261216d"></noscript>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DRL810MYR"></script>
 <script src="meta-pixel.js"></script>
@@ -211,13 +211,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261216c';
+    s.src = 'chatbot.js?v=20261216d';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261216c&r=1';
+        r.src = 'chatbot.js?v=20261216d&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
