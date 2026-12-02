@@ -323,3 +323,10 @@ body:has(.leobot-panel.open) .hm-riso-inv{display:none}
   .hm-leo-wrap{grid-template-columns:clamp(112px,36vw,150px) minmax(0,1fr);gap:8px}
   .hm-hero-leo{width:100%}
 }
+
+/* Tarjeta del Profe Leo: cada dato en su propia línea, sin cortes feos en celulares chicos */
+.hm-leo-badge small{white-space:nowrap}
+.hm-leo-badge .hm-leo-badge__dato{color:var(--v2-brand-text);font-weight:700}
+.hm-leo-badge{border-radius:24px}
+@media(max-width:360px){.hm-leo-badge small{font-size:.78rem}.hm-leo-badge img{width:42px;height:42px}}
+@media(max-width:340px){.hm-leo-badge{padding-right:10px;gap:9px}.hm-leo-badge small{font-size:.72rem}.hm-leo-badge b{font-size:.95rem}}
