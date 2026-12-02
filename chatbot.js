@@ -78,14 +78,20 @@
     if(sessionCache) return 'gratis';
     return hasSession() ? 'cuenta' : 'visitante';
   }
+  /* Estado de la cuenta (con sesión / miembro). Al cargar la página la sesión puede no estar lista todavía, así que se
+     vuelve a preguntar al abrir el panel y antes de responder (como mucho una vez por minuto). */
+  var cuentaPromesa = null, cuentaHora = 0;
   function refreshMemberStatus(){
     try{
-      if(typeof LeoBackend === 'undefined' || !LeoBackend.isConfigured()) return;
-      LeoBackend.getSession().then(function(s){ sessionCache = !!(s && s.access_token); }).catch(function(){});
-      LeoBackend.getMemberProfile().then(function(profile){
-        memberStatusCache = !!(profile && profile.is_member);
-      }).catch(function(){});
-    }catch(e){}
+      if(typeof LeoBackend === 'undefined' || !LeoBackend.isConfigured()) return Promise.resolve();
+      if(cuentaPromesa && Date.now() - cuentaHora < 60000) return cuentaPromesa;
+      cuentaHora = Date.now();
+      cuentaPromesa = Promise.all([
+        Promise.resolve().then(function(){ return LeoBackend.getSession(); }).then(function(s){ sessionCache = !!(s && s.access_token); }, function(){}),
+        Promise.resolve().then(function(){ return LeoBackend.getMemberProfile(); }).then(function(profile){ memberStatusCache = !!(profile && profile.is_member); }, function(){})
+      ]).then(function(){}, function(){});
+      return cuentaPromesa;
+    }catch(e){ return Promise.resolve(); }
   }
   /* Páginas que solo abren los miembros (guardMemberPage): a quien no es miembro, cada enlace lo lleva a su versión
      gratuita o a la información correspondiente, nunca a una pantalla que lo devuelve a Miembros. */
@@ -1259,6 +1265,7 @@
       }
       isOpen = true;
       hideGreet();
+      refreshMemberStatus();
       try{ sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){}
       panel.classList.add('open');
       if(backdrop) backdrop.classList.add('open');
@@ -1779,7 +1786,7 @@
       return res;
     }
     function responderLocal(q0){
-      return cargarMotor().then(function(ok){
+      return Promise.all([cargarMotor(), Promise.race([refreshMemberStatus(), new Promise(function(r){ setTimeout(r, 1500); })])]).then(function(x){ return x[0]; }).then(function(ok){
         var plan = accountPlan();
         if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
         var R = window.RisoTutor._int, S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
