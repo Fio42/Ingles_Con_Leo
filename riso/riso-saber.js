@@ -50,7 +50,7 @@
 
   // ---------- 2. Conceptos: palabras sueltas (con tolerancia a errores) y frases ----------
   var C = {
-    precio: { w: 'precio precios cuesta cuestan costo costos cuestas valor tarifa tarifas cobran cobra mensualidad barato caro caros baratos descuento descuentos cupon cupones promocion oferta ofertas dolares pesos moneda', f: ['cuanto sale', 'cuanto vale', 'cuanto cobran', 'cuanto pago', 'cuanto hay que pagar', 'cuanto tengo que pagar', 'cuanto me cuesta', 'cuanto me sale', 'cuanto seria', 'how much', 'una sola vez', 'pago unico', 'se paga cada'] },
+    precio: { w: 'precio precios cuesta cuestan costo costos cuestas valor tarifa tarifas cobran cobra mensualidad barato caro caros baratos descuento descuentos cupon cupones promocion oferta ofertas dolares pesos moneda', f: ['cuanto sale', 'cuanto vale', 'cuanto cobran', 'cuanto pago', 'cuanto hay que pagar', 'cuanto tengo que pagar', 'cuanto me cuesta', 'cuanto me sale', 'cuanto seria', 'how much', 'cuanta plata', 'cuanta lana', 'cuanto varo', 'cuanto dinero', 'cuanto billete', 'que vale', 'una sola vez', 'pago unico', 'se paga cada'] },
     pago: { w: 'pago pagos pagar pague pagando tarjeta tarjetas credito debito visa mastercard amex paypal stripe transferencia efectivo oxxo cobro cobros cargo cargos', f: ['mercado pago', 'metodo de pago', 'metodos de pago', 'formas de pago', 'forma de pago'] },
     membresia: { w: 'membresia membresias suscripcion suscripciones subscripcion premium miembro miembros planes mensual anual pro vip', f: ['ser miembro', 'hacerme miembro', 'el plan anual', 'el plan mensual', 'que plan', 'tipos de plan'] },
     cancelar: { w: 'cancelar cancelo cancele cancelacion anular desuscribir desuscribirme', f: ['dar de baja', 'darme de baja', 'dejo de pagar', 'dejar de pagar', 'me salgo de', 'salirme de', 'quitar la renovacion', 'renovacion automatica', 'no renovar', 'que no se renueve', 'dejar de pagar', 'no me cobren', 'dejen de cobrarme', 'parar los cobros', 'que no me sigan cobrando', 'no quiero pagar mas', 'quitar la suscripcion', 'ya no quiero la membresia'] },
@@ -211,13 +211,108 @@
     if (!m) return null;
     var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis)\s+/, '').trim();
     if (!obj || obj.split(' ').length > 3) return null;
+    return buscarPalabra(obj, dic);
+  }
+  function minus(w) { return w === 'I' || /^[A-Z][a-z]+day$|^(January|February|March|April|May|June|July|August|September|October|November|December|English)$/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
+  function buscarPalabra(obj, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     for (var i = 0; i < dic.length; i++) {
-      var d = dic[i]; if (d[0] !== obj && d[0] !== obj.replace(/s$/, '')) continue;
-      var en = d[1] === 'I' ? 'I' : d[1].charAt(0).toLowerCase() + d[1].slice(1);
-      return { texto: '«' + d[2] + '» en inglés se dice «' + en + '».', ej: d[3] ? [[d[3], d[4]]] : [], tipo: 'diccionario' };
+      var d = dic[i]; if (d[0] !== obj && d[0] !== obj.replace(/e?s$/, '')) continue;
+      var ens = String(d[1]).split('|').map(minus), ejs = Array.isArray(d[3]) ? d[3] : (d[3] ? [[d[3], d[4] || '']] : []);
+      var texto = '«' + d[2] + '» en inglés se dice «' + ens[0] + '»' + (ens[1] ? ' (también «' + ens[1] + '»)' : '') + '.';
+      return { texto: texto, ej: ejs.slice(0, 1), mas: ejs.slice(1), tipo: 'diccionario', palabra: { es: d[2], en: ens[0] } };
     }
     return null;
   }
+
+  // ---------- 4c. Temas de la academia (temas.js vía conocimiento.js): clase, ficha, curso y práctica concretos ----------
+  var VACIAS_T = ' y e o de del la el los las en con vs versus a the to un una para que como cuando uso usar se frases frase preguntas pregunta respuestas sujetos ejercicios verbo verbos tiempo ingles sobre mi me es son elegir bien depende algo cosas ';
+  function tokensTema(s) { return norm(String(s).replace(/'/g, '')).split(' ').filter(function (t) { return t.length > 1 && VACIAS_T.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/s$/, '') : t; }).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
+  var INDICE_T = null;
+  // Cada tema se reconoce por su nombre (sin lo que va entre paréntesis) y por los nombres de sus ejercicios. Las palabras
+  // que aparecen en muchos temas («presente», «simple») pesan poco; las que distinguen («perfecto», «much») pesan mucho.
+  function indiceTemas(K) {
+    if (INDICE_T && INDICE_T.K === K) return INDICE_T;
+    var frases = [], df = {};
+    ((K && K.temas) || []).forEach(function (t) {
+      [t.l].concat(t.k || []).forEach(function (f, i) {
+        var tk = tokensTema(String(f).replace(/\([^)]*\)/g, ' '));
+        if (tk.length) frases.push({ t: t, tk: tk, principal: i === 0 });
+      });
+    });
+    frases.forEach(function (f) { f.tk.forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+    var N = frases.length || 1, idf = function (w) { return Math.log(1 + N / (df[w] || 1)); };
+    INDICE_T = { K: K, frases: frases, idf: idf };
+    return INDICE_T;
+  }
+  // Nombres con que la gente pide un tema y que no están en el nombre del tema.
+  var ALIAS_T = [[/\b(presente perfecto|present perfect|have \+ participio|he comido)\b/, 'present-perfect-vs-past'], [/\b(futuro|future)\b/, 'will-going-to'],
+    [/\b(hacer preguntas|hago preguntas|formar preguntas|como pregunto|como preguntar|wh questions?|palabras interrogativas)\b/, 'question-words'], [/\b(dias de la semana|los colores|plural)\b/, 'basicos-ingles'],
+    [/\b(pasado perfecto|past perfect|had \+ participio)\b/, 'past-perfect'], [/\b(pasado de los verbos|verbos irregulares)\b/, 'verbos-irregulares'], [/\b(adjetivos posesivos|posesivos)\b/, 'posesivos'],
+    [/\b(reported speech|estilo indirecto|discurso indirecto)\b/, 'estilo-indirecto'], [/\b(voz pasiva|passive voice)\b/, 'voz-pasiva'], [/\b(verbos modales|modales|modal verbs)\b/, 'modales-obligacion']];
+  function temaDe(q, K) {
+    K = K || root.RISO_CONOCIMIENTO; if (!K || !K.temas) return null;
+    var na = norm(q);
+    for (var ai = 0; ai < ALIAS_T.length; ai++) if (ALIAS_T[ai][0].test(na)) { var ta = K.temas.filter(function (t) { return t.id === ALIAS_T[ai][1]; })[0]; if (ta) return ta; }
+    // Una frase en inglés para corregir («is this correct: she dont...») no es una pregunta por un tema.
+    if (/\b(is (this|it) correct|esta bien dicho|es correcto|corrige|corrigeme)\b/.test(na) || (na.match(/\b(i|you|he|she|it|we|they|is|are|was|dont|doesnt|my|the|this)\b/g) || []).length >= 3) return null;
+    var ix = indiceTemas(K), qt = tokensTema(q), mejor = null, mejorS = 0;
+    if (!qt.length) return null;
+    ix.frases.forEach(function (f) {
+      var tot = 0, hit = 0, largo = false;
+      f.tk.forEach(function (w) { var v = ix.idf(w); tot += v; if (qt.indexOf(w) >= 0) { hit += v; if (w.length >= 4) largo = true; } });
+      if (!hit || (!largo && !f.principal)) return;   // «this is», «as»: palabras cortas solo cuentan con el nombre del tema
+      var sc = hit / tot + (f.principal ? 0.02 : 0);
+      if (sc >= 0.6 && sc > mejorS) { mejorS = sc; mejor = f.t; }
+    });
+    return mejor;
+  }
+  // Enlaces concretos del tema. plan: 'visitante' | 'gratis' | 'miembro' | 'cuenta'.
+  function enlacesTema(t, plan) {
+    if (!t) return [];
+    var l = [];
+    if (t.art) l.push({ label: 'Clase: ' + t.l, href: t.art });
+    if (t.glo) l.push({ label: 'Explicación rápida', href: 'glosario/' + t.glo + '/' });
+    if (t.f) l.push({ label: 'Practicar este tema', href: 'practica.html?skill=grammar&tema=' + encodeURIComponent(t.id) });
+    if (t.c) l.push(t.c[2] || plan === 'miembro' ? { label: 'Curso: ' + t.c[1], href: 'academia.html#/curso/' + t.c[0] } : { label: 'Ver el curso (completo con la membresía)', href: 'academia-de-ingles.html' });
+    return l;
+  }
+  function recomendar(t, plan) {
+    if (!t) return null;
+    var l = enlacesTema(t, plan); if (!l.length) return null;
+    var curso = t.c ? (t.c[2] ? ' Además tienes el curso del Profe Leo, gratis con tu cuenta.' : plan === 'miembro' ? ' Y en tu academia está el curso completo del Profe Leo.' : ' La academia tiene un curso completo de este tema en la membresía.') : '';
+    return { texto: 'Sobre «' + t.l + '» el Profe Leo ya tiene esto para ti, explicado paso a paso y con ejemplos.' + curso, links: l, tipo: 'tema', tema: t.id };
+  }
+
+  // ---------- 4d. Contexto: preguntas de seguimiento («¿y para Android?», «¿y el participio?», «otro ejemplo») ----------
+  // ctx (lo guarda la página): { nodo, tema, palabra: {es, en}, verbo, pide }. Devuelve { texto } (pregunta completa) o
+  // { accion: 'ejemplo' | 'aclarar' | 'tema' } o null si la pregunta se entiende sola.
+  var DISP = { android: 'android', celular: 'android', iphone: 'iphone', ios: 'iphone', ipad: 'iphone', computadora: 'computadora', laptop: 'computadora', windows: 'computadora', mac: 'computadora', pc: 'computadora' };
+  function dispositivo(q) { var t = norm(q).split(' '); for (var i = 0; i < t.length; i++) if (DISP[t[i]]) return DISP[t[i]] === 'computadora' ? 'pc' : DISP[t[i]] === 'iphone' ? 'ios' : 'android'; return null; }
+  function seguimiento(q, ctx) {
+    if (!ctx) return null;
+    var n = norm(q), corta = n.split(' ').length <= 7, sigue = /^(y|e|entonces|pero|tambien|ok y|vale y|bueno y)\b/.test(n);
+    if (!corta) return null;
+    if (/^(dame |me das |quiero |pon(me)? )?(otro|otra|mas|un|una) (ejemplo|ejemplos|frase|oracion)s?\b|^otro$|^mas ejemplos$/.test(n)) return { accion: 'ejemplo' };
+    if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
+    if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
+    if (ctx.verbo && /\b(pasado|participio|gerundio|ing|tercera persona)\b/.test(n) && !/\b(de|del)\b\s+\w+\s*$/.test(n)) {
+      var pide = (/(pasado|participio|gerundio|tercera persona)/.exec(n) || ['', 'pasado'])[1] || (/\bing\b/.test(n) ? 'gerundio' : 'pasado');
+      return { texto: pide + ' de ' + ctx.verbo };
+    }
+    if (ctx.palabra && /\b(como se pronuncia|pronunciacion|como suena|como se lee|como lo digo)\b/.test(n) && n.split(' ').length <= 5) return { texto: 'como se pronuncia ' + ctx.palabra.en };
+    if (ctx.tema && /\b(curso|clase|practicar|practica|ejercicios|leccion|donde lo estudio|donde aprendo|mas sobre eso)\b/.test(n) && /\b(eso|esto|ese tema|del tema|sobre eso|lo|hay|tienen)\b/.test(n)) return { accion: 'tema' };
+    // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
+    var m = /^(?:y|e|y que tal|y como se dice|y el|y la)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
+    if (m && ctx.palabra) return { texto: 'como se dice ' + m[1] };
+    if (m && ctx.verbo && ctx.pide) return { texto: ctx.pide + ' de ' + m[1] };
+    return null;
+  }
+
+  // ---------- 4e. Formas coloquiales de saludar y agradecer ----------
+  var HOLA = /^(ola|holi|holis|holaa*|q onda|que onda|que hubo|quiubo|wena|wenas|buenas|saludos|hey|hi|hello|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas|como vas)( riso| amigo| profe)?$/;
+  var GRACIAS = /^(gracias|grax|mil gracias|muchas gracias|thanks|thank you|thank u|ty|genial|perfecto|excelente|ok gracias|listo|vale|ok|okey|okay|dale|entendido|super|bien|muy bien|chevere|chido|bacano)( riso| amigo| profe)?$/;
+  function social(q) { var n = norm(q); if (HOLA.test(n)) return 'saludo'; if (GRACIAS.test(n)) return 'gracias'; return null; }
 
   // ---------- 4. Cuando Riso no sabe: respuestas naturales, sin aparentar capacidades ----------
   var NO_SE = [
@@ -273,7 +368,7 @@
     } catch (e) { return false; }
   }
 
-  var api = { responder: responder, traducir: traducir, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { responder: responder, traducir: traducir, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

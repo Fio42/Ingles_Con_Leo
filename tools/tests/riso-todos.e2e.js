@@ -239,6 +239,20 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.strictEqual(red.filter(x => /"mode":"chat"/.test(x.body)).length, 0, 'con el cupo agotado no se llama al modelo');
     assert.deepStrictEqual(errores, []); await ctx.close();
   });
+  await test('conversación con contexto: seguimientos, ejemplos y temas concretos, sin IA', async () => {
+    const { ctx, page, red, errores } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    const pasos = [
+      ['tienen app?', r => r.destino === 'app'], ['y para iphone?', r => r.destino === 'app' && /Safari/.test(r.texto)],
+      ['pasado de go', r => /went/.test(r.texto)], ['y el participio?', r => /gone/.test(r.texto)],
+      ['como se dice abuela', r => /grandmother/.test(r.texto) && r.opciones.includes('Otro ejemplo')], ['otro ejemplo', r => /Sundays|grandmother/.test(r.texto) && /otro ejemplo/i.test(r.texto)],
+      ['explicame el presente continuo', r => r.opciones.some(o => /Clase: Presente continuo/.test(o))], ['no entendí', r => r.destino === 'tema' && /paso a paso/.test(r.texto)],
+      ['tienen curso de pasado simple', r => r.opciones.some(o => /Curso: Pasado simple/.test(o))],
+      ['cuanta plata cuesta', r => r.destino === 'pricing'], ['holi', r => /Hola/.test(r.texto)], ['grax', r => /gusto/.test(r.texto)]
+    ];
+    for (const [q, ok] of pasos) { const r = await preguntar(page, q); assert.ok(ok(r), q + ' -> ' + r.destino + ': ' + r.texto.slice(0, 120) + ' | ' + r.opciones.join(' / ')); }
+    assert.strictEqual(red.filter(x => x.path.endsWith('/leo-ai')).length, 0); assert.deepStrictEqual(errores, []);
+    await ctx.close();
+  });
   for (const w of [320, 360, 375]) {
     await test('teléfono ' + w + ' px: panel sin desbordes y el campo de texto visible', async () => {
       const { ctx, page } = await abrir('visitante', { width: w, height: 700 });

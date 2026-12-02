@@ -1,26 +1,43 @@
 #!/usr/bin/env node
-/* Genera riso/tutor/diccionario.js: «¿Cómo se dice X en inglés?» sin IA, con las palabras del vocabulario del sitio
-   (VOCAB_BANK de data.js, el mismo de la práctica gratis). Solo traducciones claras: una palabra en español de 4 letras
-   o más con UNA traducción (las que dicen «Por / cerca de» o similares se dejan fuera para no dar respuestas a medias).
+/* Genera riso/tutor/diccionario.js: «¿Cómo se dice X en inglés?» sin IA, con palabras que el sitio ya enseña:
+   - VOCAB_BANK de data.js (el vocabulario de la práctica): una palabra en español de 4 letras o más con UNA traducción;
+   - el glosario (tools/glosario/terminos.js, fichas de tipo «palabra»): la traducción corta del inicio de la ficha,
+     solo si es una o dos palabras claras (nada de «Conseguir, recibir, llegar o ponerse»).
+   Si dos fuentes dan palabras distintas para lo mismo (aunque: although / though), se guardan las dos (máximo 2).
+   Formato: [clave normalizada, inglés (1 o 2 separados por |), español como se muestra, [[ej_en, ej_es], ...]]
    Uso (desde la carpeta inglesconLeo): node tools/tutor/generar_diccionario.js */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const ctx = { console, document: { addEventListener() {}, querySelector() { return null; } } }; ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';this.__V = VOCAB_BANK;', ctx);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
-const mapa = new Map();
+const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/_/g, '').replace(/\s+/g, ' ').trim();
+const mapa = new Map(), malas = new Set();
+function poner(es, en, ejemplos) {
+  const w = en.toLowerCase(); ejemplos = ejemplos.filter(x => (' ' + x[0].toLowerCase() + ' ').replace(/[^a-z' ]/g, ' ').indexOf(' ' + w) >= 0);   // el ejemplo debe usar la palabra
+  const k = norm(es); if (k.length < 3 || k.split(' ').length > 3 || norm(en) === k) return;
+  const e = mapa.get(k);
+  if (!e) { mapa.set(k, { k, en: [en], es: es.charAt(0).toUpperCase() + es.slice(1), ej: ejemplos.slice(0, 2) }); return; }
+  if (e.en.some(x => x.toLowerCase() === en.toLowerCase())) { if (e.ej.length < 2) e.ej = e.ej.concat(ejemplos).slice(0, 2); return; }
+  if (e.en.length >= 2) { malas.add(k); return; }
+  e.en.push(en); if (e.ej.length < 2 && ejemplos[0]) e.ej.push(ejemplos[0]);
+}
 for (const lv of Object.keys(ctx.__V)) for (const variante of ctx.__V[lv]) for (const it of variante) {
   const es = String(it.translation || '').split('·')[0].trim();
-  if (!es || /[\/,;()]/.test(es)) continue;                       // varias traducciones: fuera
-  const k = norm(es); if (k.length < 4 || k.split(' ').length > 3) continue;
-  const en = String(it.word || '').trim(); if (!en || norm(en) === k) continue;   // traducción en inglés por error: fuera
-  const ej = (it.examples || [])[0] || {};
-  const prev = mapa.get(k);
-  if (prev && prev[1].toLowerCase() !== en.toLowerCase()) { prev.ambigua = true; continue; }
-  if (!prev) mapa.set(k, [k, en, es, ej.en || '', ej.es || '']);
+  if (!es || /[\/,;()]/.test(es) || norm(es).length < 4) continue;
+  poner(es, String(it.word || '').trim(), (it.examples || []).filter(x => x && x.en).map(x => [x.en, x.es || '']));
 }
-const lista = [...mapa.values()].filter(x => !x.ambigua).map(x => x.slice(0, 5)).sort((a, b) => a[0] < b[0] ? -1 : 1);
-const out = '/* Generado por tools/tutor/generar_diccionario.js desde VOCAB_BANK (data.js). No editar a mano. */\n' +
+for (const t of require(path.join(root, 'tools', 'glosario', 'terminos.js'))) {
+  if (t.tipo !== 'palabra') continue;
+  const cabeza = strip(t.resp).split('.')[0];
+  if (!cabeza || /\(| o |"|:/.test(cabeza)) continue;
+  const partes = cabeza.split(', ').map(x => x.trim()).filter(Boolean);
+  if (partes.length > 2 || partes.some(p => p.split(' ').length > 3)) continue;
+  const ej = (t.ej || []).map(x => [strip(x[0]), strip(x[1])]);
+  partes.forEach(p => poner(p.toLowerCase(), t.t, ej));
+}
+const lista = [...mapa.values()].filter(x => !malas.has(x.k)).map(x => [x.k, x.en.join('|'), x.es, x.ej]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+const out = '/* Generado por tools/tutor/generar_diccionario.js desde VOCAB_BANK (data.js) y el glosario. No editar a mano. */\n' +
   '(function(r){ r.RISO_DICCIONARIO = ' + JSON.stringify(lista) + '; })(typeof window !== \'undefined\' ? window : globalThis);\n';
 fs.writeFileSync(path.join(root, 'riso', 'tutor', 'diccionario.js'), out);
 console.log('diccionario.js: ' + lista.length + ' palabras, ' + Math.round(out.length / 1024) + ' KB');

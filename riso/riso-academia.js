@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261216a';
+  var d = document, V = '20261216b';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -430,11 +430,15 @@
     // Preguntas de la academia (precios, cuenta, app, cursos...), escritas como sea: la respuesta oficial, sin IA (0 tokens).
     // Solo en la conversación libre y sin datos personales (esos los frena el motor con su aviso de siempre).
     var R0 = root.RisoTutor && root.RisoTutor._int;
-    var sab = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t)) ? root.RisoSaber.responder(t) : null;
+    // «¿y para Android?» justo después de una respuesta de la academia: se completa con ese contexto (sin IA).
+    var sg = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t) && P.saberCtx) ? root.RisoSaber.seguimiento(t, P.saberCtx) : null;
+    var tq = sg && sg.texto ? sg.texto : t;
+    var sab = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t)) ? root.RisoSaber.responder(tq) : null;
+    P.saberCtx = sab ? { nodo: sab.nodo } : null;
     if (sab) {
       clearTimeout(timer); pensando.remove(); reposo();
       return cargarAyuda().then(function (ok) {
-        if (ok && root.LeoBotAPI.nodo(sab.nodo)) mostrarNodo(sab.nodo);
+        if (ok && root.LeoBotAPI.nodo(sab.nodo)) { if (root.LeoBotAPI.dispositivo) root.LeoBotAPI.dispositivo(root.RisoSaber.dispositivo(tq)); mostrarNodo(sab.nodo); }
         else msgRiso({ capa: 1, texto: 'No pude abrir esa respuesta ahora. Inténtalo de nuevo en un momento.' });
       }).then(function () { P.ocupado = false; ajustar(); });
     }

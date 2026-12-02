@@ -139,5 +139,33 @@ t('el diccionario se generó con el data.js actual', () => {
   assert.ok(S.traducir('como se dice gato en ingles').texto.indexOf('cat') > 0);
   assert.strictEqual(S.traducir('como se dice tengo hambre en ingles'), null);
 });
+global.window = global; require(path.join(root, 'riso', 'tutor', 'conocimiento.js'));
+const TEMAS = [['explicame el presente continuo', 'presente-continuo'], ['cuando uso much y many', 'much-many'], ['tienen curso de pasado simple', 'pasado-regulares'],
+  ['will o going to', 'will-going-to'], ['como uso there is', 'there-is-are'], ['el verbo to be', 'to-be-presente'], ['a o an', 'a-an'], ['since y for', 'since-for'],
+  ['me cuesta el presente perfecto', 'present-perfect-vs-past'], ['que es un phrasal verb', 'phrasal-verbs'], ['como hago preguntas', 'question-words'], ['que es el futuro', 'will-going-to'],
+  ['los verbos modales', 'modales-obligacion'], ['cuando uso do y does', 'do-does'], ['quiero aprender colores', 'basicos-ingles'], ['say o tell', 'say-vs-tell'],
+  ['voy a la tienda', null], ['cuanto cuesta la membresia', null], ['tienen app', null], ['hola como estas', null], ['como se dice gato', null], ['pasado de go', null]];
+for (const [q, e] of TEMAS) t('tema: ' + q, () => { const x = S.temaDe(q); assert.strictEqual(x ? x.id : null, e, q + ' -> ' + (x && x.id)); });
+t('cada tema recomienda solo páginas que existen', () => {
+  global.RISO_CONOCIMIENTO.temas.forEach(x => S.enlacesTema(x, 'miembro').forEach(l => { const f = l.href.split(/[?#]/)[0]; if (f) assert.ok(fs.existsSync(path.join(root, f.endsWith('/') ? f + 'index.html' : f)), l.href); }));
+});
+t('curso gratis o de miembros: el enlace correcto según la cuenta', () => {
+  const pc = global.RISO_CONOCIMIENTO.temas.find(x => x.c && !x.c[2]), ps = global.RISO_CONOCIMIENTO.temas.find(x => x.c && x.c[2]);
+  assert.ok(S.enlacesTema(pc, 'visitante').some(l => l.href === 'academia-de-ingles.html'));
+  assert.ok(S.enlacesTema(pc, 'miembro').some(l => /academia\.html#\/curso\//.test(l.href)));
+  assert.ok(S.enlacesTema(ps, 'gratis').some(l => /academia\.html#\/curso\//.test(l.href)));
+});
+const SEG = [
+  [{ nodo: 'app' }, '¿y para iphone?', { texto: 'como instalo la app en ios' }], [{ nodo: 'app' }, 'y en android', { texto: 'como instalo la app en android' }],
+  [{ verbo: 'go', pide: 'pasado' }, '¿y el participio?', { texto: 'participio de go' }], [{ verbo: 'go', pide: 'pasado' }, 'y eat?', { texto: 'pasado de eat' }],
+  [{ palabra: { en: 'grandmother' } }, '¿y cómo se pronuncia?', { texto: 'como se pronuncia grandmother' }], [{ palabra: { en: 'grandmother' } }, 'y abuelo?', { texto: 'como se dice abuelo' }],
+  [{}, 'otro ejemplo', { accion: 'ejemplo' }], [{}, 'dame más ejemplos', { accion: 'ejemplo' }], [{}, 'no entendí', { accion: 'aclarar' }],
+  [{ temaObj: {}, tema: 'x' }, '¿hay curso de eso?', { accion: 'tema' }],
+  [{ nodo: 'app' }, '¿cuánto cuesta la membresía?', null], [{ verbo: 'go' }, 'cual es la capital de francia', null], [{ nodo: 'pricing' }, 'y para iphone', null]
+];
+for (const [ctx, q, e] of SEG) t('seguimiento: ' + q, () => assert.deepStrictEqual(S.seguimiento(q, ctx), e));
+t('saludos y gracias coloquiales', () => { for (const q of ['holi', 'q onda', 'buenas', 'wenas riso']) assert.strictEqual(S.social(q), 'saludo', q); for (const q of ['grax', 'mil gracias', 'chido', 'ok']) assert.strictEqual(S.social(q), 'gracias', q); assert.strictEqual(S.social('hola cuanto cuesta'), null); });
+t('diccionario: dos traducciones y dos ejemplos', () => { const r = S.traducir('como se dice aunque'); assert.ok(/although/.test(r.texto) && /though/.test(r.texto) && r.ej.length === 1 && r.mas.length === 1, JSON.stringify(r)); });
+t('precio coloquial', () => { for (const q of ['cuanta plata cuesta', 'cuanta lana es', 'que vale la membresia']) assert.strictEqual((S.responder(q) || {}).nodo, 'pricing', q); });
 t('normalización: tildes, letras repetidas y abreviaturas', () => { assert.strictEqual(S._int.norm('¿Cuántooo CUESTA q?'), 'cuanto cuesta que'); });
 console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

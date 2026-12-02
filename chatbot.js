@@ -33,13 +33,15 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216a';
+  var RISO_V = '20261216b';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
      nueva, así el saludo aparece "cuando alguien entra a la página" en cada
      visita, sin repetirse varias veces dentro de la misma sesión. */
   var GREET_SESSION_KEY = 'leobot_greeted_session_v1';
+  var PORTADA_CERRADO_KEY = 'leobot_portada_cerrado_v1';
+  function esPortada(){ var p = location.pathname.split('/').pop(); return !p || p === 'index.html'; }
 
   function currentPage(){
     var path = location.pathname.split('/').pop();
@@ -87,7 +89,9 @@
   }
   /* Dentro de la app (PWA instalada o app de Android). */
   function appMode(){ return /\bicl-app\b/.test(document.documentElement.className || ''); }
+  var dispositivoPedido = null;
   function deviceKind(){
+    if(dispositivoPedido) return dispositivoPedido;
     var ua = navigator.userAgent || '';
     if(/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
     if(/Android/i.test(ua)) return 'android';
@@ -1180,6 +1184,7 @@
       }
       isOpen = true;
       hideGreet();
+      try{ sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){}
       panel.classList.add('open');
       if(backdrop) backdrop.classList.add('open');
       fab.setAttribute('aria-expanded', 'true');
@@ -1687,31 +1692,66 @@
     var SEGURIDAD = { vacio:1, largo:1, dato_personal:1, sensible:1, inyeccion:1, abuso:1 };
     var EN_WORDS = /\b(the|is|are|was|were|i|you|what|how|do|does|did|my|your|this|that|can|have|has|want|learn|english|please)\b/g;
     function pareceIngles(q){ var m = String(q).toLowerCase().match(EN_WORDS); return !!(m && m.length >= 2); }
-    function responderLocal(q){
+    /* Contexto de la conversación (solo en esta pestaña, nunca se envía): lo último que se habló, para entender
+       «¿y para Android?», «¿y el participio?», «otro ejemplo» o «no entendí». */
+    var ctxChat = {};
+    var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1 };
+    function conTema(res, t, plan){
+      var S = window.RisoSaber, rec = t ? S.recomendar(t, plan) : null;
+      if(rec){ res.links = (res.links || []).concat(rec.links); res.temaObj = t; }
+      return res;
+    }
+    function responderLocal(q0){
       return cargarMotor().then(function(ok){
         var plan = accountPlan();
         if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
-        var R = window.RisoTutor._int, S = window.RisoSaber, n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
+        var R = window.RisoTutor._int, S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
+        // 0) Seguimiento: la pregunta corta se completa con lo último que se habló.
+        var q = q0, sg = R.tienePII(q0) ? null : S.seguimiento(q0, ctxChat);
+        if(sg && sg.accion === 'ejemplo'){
+          if(ctxChat.mas && ctxChat.mas.length) return { tipo:'tutor', r:{ texto:'Aquí tienes otro ejemplo:', ej:[ctxChat.mas.shift()], tipo:'ejemplo' }, mantener:true };
+          if(ctxChat.temaObj){ var rx = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'No tengo otro ejemplo guardado aquí, pero en estas lecciones del Profe Leo hay muchos más:', links:rx.links, temaObj:ctxChat.temaObj }; }
+          return { tipo:'texto', texto:'No tengo más ejemplos de eso aquí. Pregúntame por otra palabra, un verbo o un tema y te doy uno.', mantener:true };
+        }
+        if(sg && sg.accion === 'aclarar'){
+          if(ctxChat.temaObj){ var ra = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'Perdón si no quedó claro. El Profe Leo lo explica paso a paso, con ejemplos, en estas lecciones:', links:ra.links, temaObj:ctxChat.temaObj }; }
+          return { tipo:'texto', texto:'Perdón si no quedó claro. Cuéntame con otras palabras qué parte te confundió, o escríbele al equipo de Soporte y te ayudan personalmente.', opciones:[{ label:'Hablar con Soporte', to:'contact' }], mantener:true };
+        }
+        if(sg && sg.accion === 'tema' && ctxChat.temaObj){ var rt = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:rt.texto, links:rt.links, temaObj:ctxChat.temaObj }; }
+        if(sg && sg.texto) q = sg.texto;
+        var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        var soc = S.social(q);
+        if(soc === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
+        if(soc === 'gracias') return { tipo:'texto', texto:'¡Con gusto! Si te surge otra duda, aquí estoy. Poco a poco y todos los días: así se aprende.', mantener:true };
         var s = R.tienePII(q) ? null : S.responder(q);
-        if(s && NODES[s.nodo]) return { tipo:'nodo', nodo:s.nodo, intencion:s.intencion };
+        if(s && NODES[s.nodo]){
+          var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
+          if(t0){ var r0 = S.recomendar(t0, plan); return { tipo:'tema', texto:r0.texto, links:r0.links, temaObj:t0, intencion:s.intencion }; }
+          return { tipo:'nodo', nodo:s.nodo, intencion:s.intencion, dispositivo:S.dispositivo(q) };
+        }
         if(f){
           if(f.tipo === 'identidad') return { tipo:'nodo', nodo:'risoInfo', intencion:'identidad' };
           if(f.tipo === 'soporte' && NODES[f.soporte]) return { tipo:'nodo', nodo:f.soporte, intencion:'soporte' };
-          if(f.tipo === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y responder dudas comunes de inglés.' };
+          if(f.tipo === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
           if(f.tipo === 'aclarar') return { tipo:'texto', texto:f.texto, opciones:(f.opciones || []).map(function(o){ return o.nodo ? { label:o.label, to:o.nodo } : { label:o.label, enviar:o.enviar }; }) };
           return { tipo:'texto', texto:f.texto, filtro:f.tipo };
         }
         if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
         return tutorLocal.preguntar(q).then(function(r){
-          if(r && (r.capa === 2 || r.capa === 3)) return { tipo:'tutor', r:r };
+          var t = S.temaDe(q, K);
+          if(r && (r.capa === 2 || r.capa === 3)){
+            var verbo = it.tipo === 'conjugacion' ? it.objeto : null;
+            return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? (it.pide === 'todo' ? 'pasado' : it.pide) : null, palabra:r.termino ? { en:r.termino } : null }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
+          }
           var tr = S.traducir(q);
-          if(tr) return { tipo:'tutor', r:tr };
+          if(tr) return { tipo:'tutor', r:tr, palabra:tr.palabra, mas:tr.mas };
+          if(t){ var rec = S.recomendar(t, plan); return { tipo:'tema', texto:rec.texto, links:rec.links, temaObj:t }; }
           var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
-          var guia = null; try{ guia = R.capaBusqueda(q, window.RISO_CONOCIMIENTO); }catch(e){}
+          var guia = null; try{ guia = R.capaBusqueda(q, K); }catch(e){}
           var ofrecer = ingles && plan === 'gratis' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
           var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
-          S.registrarSinRespuesta(q, plan, ingles ? 'ingles' : 'academia');
+          S.registrarSinRespuesta(q0, plan, ingles ? 'ingles' : 'academia');
           return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
         });
       });
@@ -1725,21 +1765,32 @@
       return h;
     }
     function medir(res){
-      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
     }
+    function recordar(res){
+      if(res.mantener) return;
+      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice() };
+    }
+    function enlaces(links){ return (links || []).map(function(l){ return { label:l.label + ' →', href:l.href }; }); }
     function mostrar(res){
-      medir(res);
-      if(res.tipo === 'nodo'){ goTo(res.nodo, false); return; }
+      medir(res); recordar(res);
+      if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
       if(res.tipo === 'tutor'){
         addBotBubble(htmlTutor(res.r));
-        var op = [];
-        if(res.r.ref) op.push({ label:'Ver la guía →', href:res.r.ref });
+        var op = enlaces(res.links);
+        if(!op.length && res.r.ref) op.push({ label:'Ver la guía →', href:res.r.ref });
+        if(res.mas && res.mas.length) op.push({ label:'Otro ejemplo', enviar:'otro ejemplo' });
         renderOptions('chat', op.concat(sugerencias()).slice(0, 4));
+        return;
+      }
+      if(res.tipo === 'tema'){
+        addBotBubble(escapeHtmlLite(res.texto));
+        renderOptions('chat', enlaces(res.links).slice(0, 4));
         return;
       }
       if(res.tipo === 'nose'){
         addBotBubble(escapeHtmlLite(res.texto));
-        var ops = (res.links || []).map(function(l){ return { label:l.label + ' →', href:l.href }; });
+        var ops = enlaces(res.links);
         if(res.soporte) ops.push({ label:'Hablar con Soporte', to:'contact' });
         renderOptions('chat', ops.slice(0, 4));
         return;
@@ -1772,6 +1823,7 @@
     inputEl.addEventListener('input', ajustarCampo);
     inputEl.addEventListener('focus', function(){ cargarMotor(); }, { once:true });   // se descarga solo cuando alguien va a escribir
     window.LeoBotAPI.preguntar = function(q){ if(!isOpen) open(false); preguntar(q); };
+    window.LeoBotAPI.dispositivo = function(d){ dispositivoPedido = d || null; };
 
     function restart(){
       body.innerHTML = '';
@@ -1802,7 +1854,7 @@
       greetClose.addEventListener('click', function(e){
         e.stopPropagation();
         hideGreet();
-        try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}
+        try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){}
       });
     }
     if(greet){
@@ -1827,7 +1879,7 @@
         greet.classList.add('show');
         if(fabDot) fabDot.hidden = false;
         setAvatarState(fabAvatar, 'wink', 900);
-        window.setTimeout(hideGreet, duration || 8000);
+        if(duration !== -1) window.setTimeout(hideGreet, duration || 8000);   // -1: se queda hasta que la persona lo cierre o abra a Riso
       }
     }
 
@@ -1867,7 +1919,21 @@
        no en cada página que visite dentro de esa sesión): una burbuja
        pequeña junto al ícono invita a pedir ayuda, sin abrir el panel
        completo — nunca competimos por la atención con el onboarding. */
-    if(!sessionGreeted){
+    /* Portada (decisión de Leo, dic 2026): Riso siempre visible y con su invitación a pedir ayuda, que se queda hasta
+       que la persona la cierre (con la x o abriendo a Riso). Cerrada, no vuelve en esa visita. «Ocultar este asistente»
+       lo esconde del todo, como siempre. El botón de ayuda de la cabecera sigue ahí como segundo acceso. */
+    if(esPortada()){
+      var htmlEl = document.documentElement;
+      htmlEl.classList.remove('leobot-docked');
+      htmlEl.classList.add('leobot-portada');
+      window.setTimeout(function(){ htmlEl.classList.remove('leobot-docked'); }, 0);
+      var portadaCerrada = false; try{ portadaCerrada = sessionStorage.getItem(PORTADA_CERRADO_KEY) === '1'; }catch(e){}
+      if(!portadaCerrada) afterWelcomeGap(function(){
+        if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return;
+        try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}
+        promptGreet('¿Necesitas ayuda? Pregúntame lo que quieras 👋', null, -1);
+      }, 1600, 1200);
+    } else if(!sessionGreeted){
       afterWelcomeGap(function(){
         if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return;
         try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}

@@ -469,3 +469,10 @@ html:not([data-theme="light"]) .leobot-composer-input{background-color:var(--v2-
   .leobot-options{padding:8px 12px 4px;}
   .leobot-opt-btn{min-height:40px;}
 }
+
+/* Portada (dic 2026, decisión de Leo): en el celular también se ve la invitación de Riso a pedir ayuda, junto al
+   lanzador y por encima de la barra inferior. Se cierra con la x y no vuelve en esa visita. */
+@media (max-width:767px){
+  html.leobot-portada .leobot-greet{display:block!important;right:10px;bottom:calc(136px + env(safe-area-inset-bottom));max-width:min(210px, calc(100vw - 30px));font-size:0.82rem;}
+  html.leobot-portada .leobot-greet::after{right:20px;}
+}
