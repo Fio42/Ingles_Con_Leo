@@ -1,0 +1,182 @@
+# =====================================================================
+#  RESPUESTAS DEL PROFE LEO PARA RISO
+#  Aquí Leo le enseña a Riso, con sus propias palabras. No hace falta saber programar.
+#
+#  Cómo agregar una respuesta (cada bloque separado por una línea en blanco):
+#    P: una forma en que la gente lo pregunta     (pon varias líneas P: con formas distintas)
+#    R: lo que Riso responde, tal cual             (puede seguir en otra línea R:)
+#    L: texto del botón | página                   (opcional, hasta 3 botones)
+#    PARA: visitante, gratis, miembro              (opcional; si no está, la respuesta es para todos)
+#
+#  Para un botón puedes poner una página del sitio (articulo-numeros-en-ingles.html)
+#  o una respuesta de la ayuda con «nodo:» (nodo:pricing = precios, nodo:contact = Soporte).
+#  Las líneas que empiezan con # son notas y Riso no las lee.
+#  Después de editar, Claude corre: node tools/tutor/generar_respuestas_leo.js
+#  IMPORTANTE: no escribas aquí precios ni cifras que puedan cambiar; para eso usa el botón nodo:pricing.
+# =====================================================================
+
+# ---------- Pagos ----------
+P: se puede pagar con paypal
+P: aceptan paypal
+P: puedo pagar con paypal
+P: pago con paypal
+R: Sí, puedes pagar la membresía mensual con PayPal. El plan anual se paga solo con tarjeta.
+L: Ver precios y formas de pago | nodo:pricing
+
+P: se puede pagar con mercado pago
+P: aceptan mercado pago
+P: puedo pagar con mercado pago
+R: Sí, puedes pagar la membresía mensual con Mercado Pago. El plan anual se paga solo con tarjeta.
+L: Ver precios y formas de pago | nodo:pricing
+
+P: puedo pagar con tarjeta de debito
+P: aceptan tarjeta de debito
+P: se puede pagar con debito
+R: Con tarjeta el pago lo procesa Stripe, que acepta la mayoría de tarjetas de crédito y débito habilitadas para compras por internet. Si tu tarjeta no pasa, puedes probar con PayPal o Mercado Pago en el plan mensual.
+L: Ver precios y formas de pago | nodo:pricing
+L: Tengo un problema con mi pago | nodo:paymentIssue
+
+# ---------- Trabajo y entrevistas ----------
+P: tengo una entrevista en ingles
+P: tengo una entrevista de trabajo en ingles
+P: me van a hacer una entrevista en ingles
+P: preparar entrevista en ingles
+P: entrevista de trabajo
+R: ¡Qué bien! Para una entrevista en inglés, prepara tres cosas: cómo presentarte («Tell me about yourself»), por qué te deben contratar («Why should we hire you?») y las preguntas típicas de tu área. El Profe Leo tiene una guía para cada una, con frases listas y audio.
+L: Cómo presentarte en una entrevista | articulo-entrevista-trabajo-ingles.html
+L: Tell me about yourself | articulo-tell-me-about-yourself-ingles.html
+L: Why should we hire you? | articulo-why-should-we-hire-you.html
+
+P: entrevista para call center
+P: trabajo en call center
+P: examen de ingles call center
+P: quiero trabajar en un call center
+R: Para call center hay dos guías del Profe Leo: la entrevista (preguntas típicas y cómo responder) y el examen de inglés que suelen hacer, con práctica de audio.
+L: Entrevista para call center | articulo-entrevista-call-center-ingles.html
+L: Examen de inglés para call center | articulo-examen-ingles-call-center.html
+L: Inglés por teléfono en el trabajo | articulo-ingles-llamadas-telefonicas-trabajo.html
+
+P: entrevista para programador
+P: entrevista de desarrollador
+P: ingles para programadores
+P: soy programador
+R: Para programadores, la guía del Profe Leo tiene las preguntas técnicas y de experiencia que más hacen en entrevistas en inglés, con respuestas modelo.
+L: Entrevista para programador | articulo-entrevista-programador-ingles.html
+L: Reuniones de trabajo en inglés | articulo-ingles-reuniones-de-trabajo.html
+
+P: entrevista de ventas
+P: trabajo en ventas en ingles
+R: Para ventas, empieza por la guía de entrevista de ventas y luego practica las frases de atención al cliente.
+L: Entrevista para ventas | articulo-entrevista-ventas-ingles.html
+L: Inglés para atención al cliente | articulo-ingles-atencion-cliente.html
+
+P: entrevista de servicio al cliente
+P: trabajo de atencion al cliente
+P: ingles para servicio al cliente
+R: Para servicio al cliente tienes la guía de entrevista y la de frases para atender por teléfono y por chat.
+L: Entrevista de servicio al cliente | articulo-entrevista-servicio-cliente-ingles.html
+L: Inglés para atención al cliente | articulo-ingles-atencion-cliente.html
+
+P: trabajo de mesero
+P: ingles para meseros
+P: soy mesero
+P: soy camarero
+R: Para meseros y camareros, la guía del Profe Leo tiene las frases para recibir, tomar pedidos, manejar alergias y resolver problemas en sala.
+L: Inglés para meseros | articulo-ingles-meseros-camareros.html
+L: Inglés en un restaurante | articulo-ingles-restaurante.html
+
+P: trabajo de cajero
+P: ingles para cajeros
+P: trabajo en una tienda
+R: Para cajeros y tiendas tienes la guía con las frases para atender, cobrar y resolver dudas de los clientes.
+L: Inglés para cajeros y tiendas | articulo-ingles-cajeros-tiendas.html
+
+P: soy recepcionista
+P: ingles para recepcionistas
+P: trabajo en un hotel
+R: Para recepción de hotel, la guía del Profe Leo tiene el check-in, el check-out y cómo resolver quejas de los huéspedes.
+L: Inglés para recepcionistas de hotel | articulo-ingles-recepcionistas-hotel.html
+L: Problemas en un hotel | articulo-problemas-hotel-ingles.html
+
+P: como escribo un correo en ingles
+P: correo formal en ingles
+P: email en ingles
+P: escribir un email en ingles
+R: Para escribir correos en inglés, empieza por la estructura del correo formal; si ya escribiste y no te responden, mira la guía del correo de seguimiento.
+L: Correo formal en inglés | articulo-correo-formal-en-ingles.html
+L: Correo de seguimiento | articulo-correo-seguimiento-ingles.html
+
+P: llamadas en ingles
+P: hablar por telefono en ingles
+P: contestar el telefono en ingles
+R: Para el teléfono, la guía del Profe Leo tiene cómo contestar, pedir que repitan, tomar un mensaje y cerrar la llamada.
+L: Llamadas telefónicas en el trabajo | articulo-ingles-llamadas-telefonicas-trabajo.html
+
+P: reuniones en ingles
+P: juntas en ingles
+R: Para reuniones tienes frases para dar tu opinión, interrumpir con cortesía, pedir que te aclaren y cerrar acuerdos.
+L: Reuniones de trabajo en inglés | articulo-ingles-reuniones-de-trabajo.html
+
+# ---------- Habilidades ----------
+P: como mejoro mi listening
+P: no entiendo cuando me hablan
+P: no entiendo el ingles hablado
+P: mejorar mi comprension auditiva
+P: como entender el ingles
+R: El listening mejora escuchando poco pero todos los días, con audios a tu nivel: primero entiende la idea general, luego vuelve a escuchar buscando detalles y al final lee la transcripción. Empieza con los ejercicios de Listening A1 y sigue con la práctica.
+L: Listening A1 con audio | articulo-listening-a1.html
+L: Practicar listening | listening.html
+
+P: como mejoro mi pronunciacion
+P: quiero pronunciar mejor
+P: mi pronunciacion es mala
+R: Para pronunciar mejor, enfócate en los sonidos que no existen en español (como la th y las vocales cortas) y en los finales -ed y -s. Escucha, repite en voz alta y grábate para compararte.
+L: Pronunciación en inglés | articulo-pronunciacion-ingles.html
+L: Practicar speaking | speaking.html
+
+P: como aprendo vocabulario
+P: como memorizo palabras
+P: se me olvidan las palabras
+R: Las palabras se quedan cuando las usas: apréndelas en frases, no sueltas, y repásalas varios días seguidos. Empieza por el vocabulario básico y practica un poco cada día.
+L: Vocabulario básico con audio | articulo-vocabulario-basico.html
+L: Practicar vocabulario | vocabulario.html
+
+P: me da miedo hablar en ingles
+P: me da verguenza hablar
+P: no me atrevo a hablar
+P: como pierdo el miedo a hablar
+R: Es normal: casi todos sienten eso al principio. Empieza con frases cortas que ya sabes, practica en voz alta aunque sea solo, y prepara respuestas a las preguntas de siempre (quién eres, a qué te dedicas, qué te gusta). Equivocarte es parte de aprender.
+L: Preguntas y respuestas para conversar | articulo-preguntas-respuestas-conversar-ingles.html
+L: Practicar speaking | speaking.html
+
+P: no tengo tiempo para estudiar
+P: cuanto tiempo debo estudiar al dia
+P: cuantos minutos al dia
+R: No necesitas horas: un poco todos los días rinde más que muchas horas un solo día a la semana. Lo importante es la constancia. El Profe Leo propone una rutina realista de 5 minutos para empezar.
+L: Cómo crear el hábito diario | articulo-habito-diario.html
+L: Practicar ahora | practica.html
+
+P: cuales son los errores mas comunes
+P: errores comunes en ingles
+R: Los errores que más cometemos los hispanohablantes vienen de traducir del español palabra por palabra («I have 30 years», «people is»). Tienes la guía de errores comunes y el libro del Profe Leo con 100 de ellos.
+L: Errores comunes en inglés | articulo-errores-comunes.html
+L: Libro: 100 errores comunes | libro-100-errores-comunes-ingles.html
+
+P: lista de verbos irregulares
+P: tabla de verbos irregulares
+R: La guía de verbos irregulares tiene la lista con pasado, participio y traducción, ordenada por patrones, con audio y trucos para memorizarlos. Y si me escribes un verbo («pasado de go»), te digo sus formas al instante.
+L: Verbos irregulares | articulo-verbos-irregulares.html
+
+# ---------- La academia ----------
+P: tienen libro
+P: venden libro
+P: libro de ingles
+P: libro del profe leo
+R: Sí: el Profe Leo tiene el libro «100 errores comunes en inglés», en PDF, con la explicación y un truco para cada error.
+L: Ver el libro | libro-100-errores-comunes-ingles.html
+
+P: tienen glosario
+P: diccionario de ingles
+P: glosario
+R: Sí: el glosario del Profe Leo explica en español el significado, el uso y las diferencias de cientos de palabras y expresiones. También puedes preguntarme a mí «¿qué significa…?» o «¿cómo se dice…?».
+L: Abrir el glosario | glosario-ingles/

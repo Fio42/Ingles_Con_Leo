@@ -1,0 +1,61 @@
+/* Batería 4 «a ciegas» (2 dic 2026, tarde): escrita ANTES de correrla por primera vez, para medir el mapa del sitio,
+   las respuestas del Profe Leo, el vocabulario ampliado y las frases por partes. Perfil: visitante.
+   Cada línea: [pregunta, lo que debe aparecer en «destino|texto|botones»]. */
+module.exports = [
+  // Mapa: todos los enlaces juntos
+  ['dame todos los links', /^mapa\|.*Empieza aquí.*Gramática.*Inglés para viajar/],
+  ['que paginas hay', /^mapa\|/],
+  ['mapa del sitio', /^mapa\|/],
+  ['muestrame todo lo que tienen', /^mapa\|/],
+  ['quiero ver todas las guias de viajes', /^mapa\|.*aeropuerto/i],
+  ['donde estan los cursos', /^mapa\|.*TO BE|^courses/],
+  ['lista de articulos de gramatica', /^mapa\|.*Gramática/],
+  // Llévame a...
+  ['llevame al test de nivel', /Test de nivel|^level/],
+  ['donde esta el glosario', /Glosario/],
+  ['pasame el link del libro', /100 errores/],
+  ['donde encuentro lo de la hora en ingles', /hora/i],
+  ['link de los numeros en ingles', /Números|numeros/i],
+  ['donde esta la guia del aeropuerto', /aeropuerto/i],
+  ['abreme la pagina de phrasal verbs', /phrasal/i],
+  ['donde estan los terminos y condiciones', /Términos/],
+  ['donde esta lo de verbos modales', /modales/i],
+  ['donde esta el juego', /English Rush|juego/i],
+  ['llevame a la guia de entrevista para programadores', /programador/i],
+  // Lo que el Profe Leo le enseñó
+  ['puedo pagar con paypal?', /PayPal/],
+  ['aceptan mercado pago', /Mercado Pago/],
+  ['tengo una entrevista de trabajo en ingles', /entrevista/i],
+  ['trabajo en un call center', /call center/i],
+  ['como puedo mejorar mi listening', /listening/i],
+  ['me da verguenza hablar en ingles', /normal|hablar/i],
+  ['no tengo tiempo de estudiar', /constancia|minutos|todos los días/i],
+  ['como escribo un correo formal en ingles', /correo/i],
+  ['tienen un libro?', /libro/i],
+  // Vocabulario ampliado
+  ['como se dice abogado', /lawyer/],
+  ['como se dice cargador del celular', /charger|^nose\|/],
+  ['como se dice semaforo', /traffic light/],
+  ['como se dice aguacate', /avocado/],
+  ['como se dice extrañar a alguien', /miss|^nose\|/],
+  ['como se dice dolor de cabeza', /headache/],
+  ['como se dice ojala', /hope/],
+  ['como se dice me perdi', /lost/],
+  ['como se dice cajero automatico', /ATM/],
+  ['como se dice hoja de vida', /resume/i],
+  ['como se dice recursos humanos', /human resources/],
+  ['como se dice mascota', /pet/],
+  ['que significa wallet', /billetera|cartera/],
+  ['que significa headache', /dolor de cabeza/],
+  ['que significa proud', /orgulloso/],
+  // Frases que no están completas: pistas honestas o «no sé», nunca inventos
+  ['como se dice perro negro', /dog.*black|black.*dog|^nose\|/],
+  ['como se dice mi casa nueva', /house|new|^nose\|/],
+  ['como se dice fotosintesis', /^nose\|/],
+  // Que lo nuevo no rompa lo de siempre
+  ['cuanto cuesta la membresia', /^pricing/],
+  ['pasado de comer', /ate/],
+  ['como se dice 15 mil', /fifteen thousand/],
+  ['I have 30 years', /30 years old/],
+  ['que es el presente perfecto', /presente perfecto/i]
+];
