@@ -3349,8 +3349,9 @@ function leoAiAttach(host, ctx){
    Producto (el SERVIDOR lo hace cumplir; aquí solo se muestra):
      - Invitado: 3 ejercicios al día y SIN Leo AI. Si falla un ejercicio, una
        sola invitación al día a crear su cuenta gratis (no es acceso a la IA).
-     - Cuenta gratis: unas pocas explicaciones de bienvenida POR CUENTA (no por
-       día; hoy 5, las fija leo_ai_config.trial_credits), solo de ejercicios
+     - Cuenta gratis: explicaciones POR DÍA (hoy 6, una por cada ejercicio de su
+       práctica diaria; las fija leo_ai_config.trial_credits y se renuevan cada día
+       UTC; antes eran 5 en total, decisión de Leo 1-dic-2026), solo de ejercicios
        FALLADOS y siempre al tocar el botón.
      - Writing y los análisis (sesión, errores, progreso, diagnóstico): solo miembros.
      - El botón solo aparece si el servidor dice enabled (interruptor
@@ -3359,7 +3360,7 @@ function leoAiAttach(host, ctx){
      - Nunca se dice que Leo AI sea ilimitado.
    Los ejercicios y sus límites (3 de invitado, 6 con cuenta) no cambian.
    ============================================================ */
-const LEO_AI_TRIAL_CREDITS_COPY = 5;  // solo para el texto del invitado; debe coincidir con trial_credits (hay una prueba que lo vigila)
+const LEO_AI_TRIAL_CREDITS_COPY = 6;  // solo para el texto del invitado; debe coincidir con trial_credits (hay una prueba que lo vigila)
 const LEO_AI_TRIAL_KINDS = { grammar:1, vocab:1, listening:1, reading:1 };
 // Un invitado no puede preguntarle nada al servidor, asi que la invitacion que PROMETE la prueba solo sale si esto es true.
 // Activar la prueba = trial_enabled=true en la base Y poner esto en true (y publicar). Apagada por defecto a proposito.
@@ -3403,7 +3404,7 @@ function leoAiTrialLoad(){
 }
 function leoAiTrialCountText(t){
   const n = Math.max(0, Number(t && t.remaining) || 0);
-  return n === 1 ? 'Te queda 1 explicación gratis para probarlo.' : `Te quedan ${n} explicaciones gratis para probarlo.`;
+  return n === 1 ? 'Te queda 1 explicación gratis hoy.' : `Te quedan ${n} explicaciones gratis hoy.`;
 }
 function leoAiTrialRemember(t){
   if(!t || typeof t !== 'object' || typeof t.remaining !== 'number') return;
@@ -3422,13 +3423,13 @@ function leoAiTrialUpsell(parent, variant, remaining){
   a.href = leoAiMembershipHref();
   if(variant === 'done'){
     add('p', 'leo-ai-upsell-title', '¡Que tus errores sigan enseñándote!');
-    add('p', 'leo-ai-upsell-text', 'Ya conociste a Riso AI. Hazte miembro y sigue recibiendo ayuda con tus errores, además de Writing con IA y otras herramientas para miembros.');
+    add('p', 'leo-ai-upsell-text', 'Ya usaste tus explicaciones de hoy: mañana tienes ' + LEO_AI_TRIAL_CREDITS_COPY + ' más. Si no quieres esperar, la membresía te da Riso AI en todos tus ejercicios, el chat con Riso AI y Writing con IA.');
     add('p', 'leo-ai-price', '$2 USD / mes');
     a.className = 'btn btn-primary leo-ai-upsell-cta';
     a.textContent = 'Quiero seguir aprendiendo con Riso AI';
   } else {
     add('p', 'leo-ai-upsell-title', '¿Te está ayudando Riso AI?');
-    add('p', 'leo-ai-upsell-text', 'Tu prueba está por terminar. Sigue aprendiendo de tus errores con Riso AI, incluido en la membresía de $2 USD al mes.');
+    add('p', 'leo-ai-upsell-text', 'Te quedan pocas explicaciones por hoy. Con la membresía de $2 USD al mes, Riso AI te acompaña en todos tus ejercicios.');
     a.className = 'leo-ai-upsell-link';
     a.textContent = 'Conocer la membresía';
   }
@@ -3438,7 +3439,7 @@ function leoAiTrialUpsell(parent, variant, remaining){
   return wrap;
 }
 
-var _leoPitchShown = false;   // el texto largo de venta sale una vez por página; en los demás fallos solo botón + contador
+var _leoPitchShown = false, _leoSoftShown = false;   // el texto largo de venta sale una vez por página; en los demás fallos solo botón + contador
 
 function leoAiAttachTrial(host, ctx){
   const payload = buildLeoAiPayload(ctx);
@@ -3500,7 +3501,8 @@ function leoAiAttachTrial(host, ctx){
             if(typeof trackLeoEvent === 'function') trackLeoEvent('leo_ai_trial_exhausted');
             leoAiTrialUpsell(box, 'done', 0);
           } else {
-            if(left > 2){                                      // mensaje comercial discreto (con 1 o 2 quedan el aviso de fin de prueba)
+            if(left > 2 && !_leoSoftShown){                    // mensaje comercial discreto, una vez por página (con 1 o 2 quedan el aviso)
+              _leoSoftShown = true;
               const soft = document.createElement('p');
               soft.className = 'leo-ai-soft';
               soft.textContent = 'Aprende de cada error con Riso AI. Incluido en tu membresía por solo $2 USD al mes.';
@@ -3584,7 +3586,7 @@ function leoAiAttachGuestTeaser(host){
   box.className = 'leo-ai is-teaser';
   const add = (tag, cls, text)=>{ const el = document.createElement(tag); el.className = cls; el.textContent = text; box.appendChild(el); return el; };
   add('p', 'leo-ai-teaser-title', '¿Por qué te equivocaste?');
-  add('p', 'leo-ai-teaser-text', `¿Quieres entender mejor tus errores? Crea tu cuenta gratis y recibe ${LEO_AI_TRIAL_CREDITS_COPY} explicaciones personalizadas con Riso AI.`);
+  add('p', 'leo-ai-teaser-text', `¿Quieres entender mejor tus errores? Crea tu cuenta gratis y recibe ${LEO_AI_TRIAL_CREDITS_COPY} explicaciones personalizadas con Riso AI cada día.`);
   const a = document.createElement('a');
   a.className = 'btn btn-primary leo-ai-upsell-cta';
   a.href = 'miembros.html?modo=registro&volver=' + encodeURIComponent(volver);

@@ -127,7 +127,7 @@ const shot = async (page, name) => { if(SHOTS){ fs.mkdirSync(SHOTS, { recursive:
     const card = await failOne(page);
     assert.strictEqual(await page.locator('.leo-ai-btn').count(), 0, 'invitado: ningún botón de IA');
     const t = await aiText(page);
-    assert.ok(/¿Por qué te equivocaste\?/.test(t) && /¿Quieres entender mejor tus errores\? Crea tu cuenta gratis y recibe 5 explicaciones personalizadas con Riso\./.test(t) && /Crear mi cuenta gratis/.test(t), t);
+    assert.ok(/¿Por qué te equivocaste\?/.test(t) && /¿Quieres entender mejor tus errores\? Crea tu cuenta gratis y recibe 6 explicaciones personalizadas con Riso AI cada día\./.test(t) && /Crear mi cuenta gratis/.test(t), t);
     assert.ok(!/ilimitad|sin l[ií]mites?/i.test(t));
     assert.ok(!/ilimitad/i.test(t));
     assert.match(await page.locator('.leo-ai.is-teaser a').getAttribute('href'), /^miembros\.html\?modo=registro&volver=practica\.html(%3Fskill%3D[a-z]+)?$/);
@@ -164,7 +164,7 @@ const shot = async (page, name) => { if(SHOTS){ fs.mkdirSync(SHOTS, { recursive:
     const card1 = await failOne(page, { onCorrect: async () => { await page.waitForTimeout(250); assert.strictEqual(await page.locator('.leo-ai:not([hidden])').count(), 0, 'al acertar no se ofrece Leo AI'); } });
     const btn = page.locator('.leo-ai.is-trial .leo-ai-btn'); await btn.waitFor({ timeout: 4000 });
     assert.match(await btn.innerText(), /Explícame mi error con Riso/);
-    assert.match(await page.locator('.leo-ai-credits').innerText(), /Te quedan 5 explicaciones gratis para probarlo\./);
+    assert.match(await page.locator('.leo-ai-credits').innerText(), /Te quedan 6 explicaciones gratis hoy\./);
     assert.strictEqual(await page.locator('.leo-ai-pitch-title').innerText(), '¿Por qué te equivocaste?');
     assert.match(await page.locator('.leo-ai-pitch-text').innerText(), /No te quedes solo con la respuesta correcta\. Riso te ayuda a entender tu error para que aprendas de él\./);
     assert.strictEqual(explainCalls(srv).length, 0, 'ver el botón no gasta nada');
@@ -196,7 +196,7 @@ const shot = async (page, name) => { if(SHOTS){ fs.mkdirSync(SHOTS, { recursive:
       if(n === 3 || n === 4){
         const up = page.locator('.leo-ai-upsell:not(.is-done)'); await up.waitFor({ timeout: 2000 });
         const ut = await up.innerText();
-        assert.ok(/¿Te está ayudando Riso\?/.test(ut) && /Tu prueba está por terminar\. Sigue aprendiendo de tus errores con Riso, incluido en la membresía de \$2 USD al mes\./.test(ut) && /Conocer la membresía/.test(ut), ut);
+        assert.ok(/¿Te está ayudando Riso AI\?/.test(ut) && /Te quedan pocas explicaciones por hoy\./.test(ut) && /Conocer la membresía/.test(ut), ut);
         assert.strictEqual(await page.locator('.leo-ai-soft').count(), 0, 'con 1 o 2 no se duplica el mensaje discreto');
         assert.ok(/\d explicaci/.test(await page.locator('.leo-ai-credits').innerText()), 'los créditos siguen visibles');
         assert.strictEqual(await up.locator('a').getAttribute('href'), 'miembros.html#leo-ai');
@@ -205,7 +205,7 @@ const shot = async (page, name) => { if(SHOTS){ fs.mkdirSync(SHOTS, { recursive:
       if(n === 5){
         const wall = page.locator('.leo-ai-upsell.is-done'); await wall.waitFor({ timeout: 2000 });
         const wt = await wall.innerText();
-        assert.ok(/¡Que tus errores sigan enseñándote!/.test(wt) && /Ya conociste a Riso\. Hazte miembro y sigue recibiendo ayuda con tus errores, además de Writing con IA y otras herramientas para miembros\./.test(wt) && /\$2 USD \/ mes/.test(wt) && /Quiero seguir aprendiendo con Riso/.test(wt), wt);
+        assert.ok(/¡Que tus errores sigan enseñándote!/.test(wt) && /Ya usaste tus explicaciones de hoy: mañana tienes 6 más\./.test(wt) && /\$2 USD \/ mes/.test(wt) && /Quiero seguir aprendiendo con Riso AI/.test(wt), wt);
         assert.ok(!/ilimitad|sin l[ií]mites?|garantiz/i.test(wt));
         assert.strictEqual(await wall.locator('a').getAttribute('href'), 'miembros.html#leo-ai');
         assert.strictEqual(await page.locator('.leo-ai-credits').count(), 0, 'sin contador al llegar a 0');

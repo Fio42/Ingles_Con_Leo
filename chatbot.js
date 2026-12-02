@@ -99,6 +99,9 @@
   }
   /* Límites diarios de la práctica gratis: los mismos números que usa app.js (única fuente). Si esta página no carga
      app.js, el texto no da cifras en vez de arriesgar una vieja. */
+  /* Explicaciones gratis de Riso AI por día para cuentas sin membresía: el mismo número que app.js (LEO_AI_TRIAL_CREDITS_COPY,
+     igual a leo_ai_config.trial_credits; una prueba lo vigila). */
+  function explicacionesGratis(){ return typeof LEO_AI_TRIAL_CREDITS_COPY === 'number' ? LEO_AI_TRIAL_CREDITS_COPY : 6; }
   function dailyLimits(){
     var g = typeof GUEST_EXERCISE_LIMIT === 'number' ? GUEST_EXERCISE_LIMIT : null;
     var f = typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : null;
@@ -741,7 +744,7 @@
       text: function(){
         return isMember()
           ? 'Riso AI, tu asistente de inglés con inteligencia artificial, ya está incluido en tu membresía. Usa inteligencia artificial y lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso AI".<br>• Al terminar una sesión: "Analizar mi sesión con Riso".<br>• En Mis errores: "Analizar mis errores con Riso AI".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
-          : 'Riso AI es tu asistente de inglés con inteligencia artificial, incluido en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. En la práctica gratis no está disponible.';
+          : 'Riso AI es tu asistente de inglés con inteligencia artificial, incluido en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. Con una cuenta gratis también lo pruebas: te explica hasta ' + explicacionesGratis() + ' errores al día en tu práctica.';
       },
       options: function(){
         return isMember()
@@ -875,7 +878,7 @@
         var practica = l
           ? 'Sin cuenta puedes practicar ' + l.guest + ' ejercicios por día. Con una cuenta gratis (no pide tarjeta) son ' + l.free + ' por día'
           : 'Sin cuenta puedes practicar unos ejercicios por día. Con una cuenta gratis (no pide tarjeta) tienes más';
-        var base = 'Sí, hay bastante gratis. ' + practica + ', se guardan tu progreso y tu racha, y tienes completos los cursos TO BE y Pasado simple, con su evaluación e insignia. Además, las guías de Aprende inglés son libres para todos.';
+        var base = 'Sí, hay bastante gratis. ' + practica + ', se guardan tu progreso y tu racha, tienes completos los cursos TO BE y Pasado simple, con su evaluación e insignia, y Riso AI te explica hasta ' + explicacionesGratis() + ' errores al día. Además, las guías de Aprende inglés son libres para todos.';
         return isMember() ? 'Como miembro ya tienes todo: práctica sin límite y la academia completa. Para quien empieza: ' + base.charAt(0).toLowerCase() + base.slice(1) : base + '<br><br>La membresía desbloquea el resto: los demás cursos, práctica sin límite y Riso AI.';
       },
       options: function(){
@@ -945,7 +948,7 @@
         var aqui = 'Aquí te oriento sobre la academia, tu cuenta y la práctica, y respondo dudas comunes de inglés (números, horas, fechas, verbos y palabras del glosario) con respuestas ya revisadas, sin inteligencia artificial.';
         return base + aqui + (isMember()
           ? '<br><br>Como miembro también tienes Riso AI en tus ejercicios: «Explícame por qué», la revisión de tu Writing y el análisis de tu progreso.'
-          : '<br><br>Riso AI, la parte con inteligencia artificial, está en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing y analiza tu progreso.');
+          : '<br><br>Riso AI, la parte con inteligencia artificial, te explica tus errores: con una cuenta gratis, hasta ' + explicacionesGratis() + ' al día en tu práctica; con la membresía, en todos tus ejercicios, más el chat con Riso AI, la revisión de tu Writing y el análisis de tu progreso.');
       },
       options: function(){
         return isMember() ? [{ label:'¿Cómo uso Riso AI?', to:'leoAi' }] : [{ label:'Conoce Riso AI →', href:'miembros.html#leo-ai' }, { label:'¿Qué es gratis?', to:'free' }];

@@ -168,8 +168,9 @@ test('Leo AI recibe los ejemplos que la pantalla YA muestra (solo frases en ingl
 });
 
 test('prueba gratis: el numero de explicaciones que dice la pagina coincide con la base y el miembro no cambia', ()=>{
-  const mig = fs.readFileSync(path.join(root, 'supabase', 'migrations', '20261016001253_leo_ai_trial.sql'), 'utf8');
-  const m = mig.match(/trial_credits\s+integer\s+not null default (\d+)/i) || mig.match(/trial_credits[^\n]*default\s+(\d+)/i);
+  // Desde el 1-dic-2026 las explicaciones gratis son por día: el número vigente lo fija la migración más nueva.
+  const mig = fs.readFileSync(path.join(root, 'supabase', 'migrations', '20261202020000_leo_ai_trial_diario.sql'), 'utf8');
+  const m = mig.match(/^update public\.leo_ai_config set trial_credits = (\d+)/im);
   const c = appSrc.match(/LEO_AI_TRIAL_CREDITS_COPY\s*=\s*(\d+)/);
   assert.ok(m && c, 'no se encontro el numero en la migracion o en app.js');
   assert.strictEqual(Number(c[1]), Number(m[1]), 'LEO_AI_TRIAL_CREDITS_COPY debe ser igual a trial_credits');
