@@ -9,8 +9,8 @@
   position:fixed;
   right:24px;
   bottom:24px;
-  width:98px;
-  height:98px;
+  width:100px;
+  height:121px;   /* proporción de Riso (380x460): más grande sin dejar aire a los lados */
   border:0;
   border-radius:0;
   background:transparent;
@@ -26,6 +26,8 @@
 .leobot-fab:hover{transform:translateY(-4px) scale(1.035);filter:drop-shadow(0 14px 15px rgba(8,34,88,.22));}
 .leobot-fab:focus-visible{outline:3px solid var(--blue,#3554F0);outline-offset:3px;}
 .leobot-fab .leobot-avatar{width:100%;height:100%;animation:leobotFloat 3.8s ease-in-out infinite;}
+/* borde claro muy suave: en modo oscuro la gorra azul no se pierde contra el fondo */
+.leobot-fab .leobot-avatar img{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.95)) drop-shadow(0 4px 5px rgba(8,34,88,.18));}
 
 /* Mientras hay un modal de bienvenida o una sesión de práctica activa,
    escondemos el flotante para que nunca tape un botón real (ver app.js,
@@ -79,7 +81,7 @@ body.leobot-away{padding-bottom:84px;}
 .leobot-greet{
   position:fixed;
   right:24px;
-  bottom:136px;
+  bottom:156px;
   z-index:9998;
   max-width:220px;
   background:#fff;
@@ -421,9 +423,9 @@ body.leobot-away{padding-bottom:84px;}
   .leobot-panel.open{transform:translateY(0) scale(1);}
   /* El sitio tiene una barra de navegación fija abajo en mobile
      (.mobile-nav); dejamos espacio suficiente para no taparla. */
-  .leobot-fab{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:64px;height:64px;}
+  .leobot-fab{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:70px;}
   .leobot-reopen{bottom:calc(76px + env(safe-area-inset-bottom));}
-  .leobot-greet{right:14px;bottom:calc(166px + env(safe-area-inset-bottom));max-width:180px;font-size:0.82rem;}
+  .leobot-greet{right:14px;bottom:calc(156px + env(safe-area-inset-bottom));max-width:180px;font-size:0.82rem;}
   .leobot-greet::after{right:26px;}
   .leobot-header{padding:10px 16px 14px;}
   .leobot-header .leobot-avatar{width:48px;height:48px;}
@@ -438,7 +440,7 @@ body.leobot-away{padding-bottom:84px;}
   .leobot-fab{bottom:calc(76px + env(safe-area-inset-bottom));}
   .leobot-reopen{bottom:calc(76px + env(safe-area-inset-bottom));}
   .leobot-panel{bottom:calc(164px + env(safe-area-inset-bottom));}
-  .leobot-greet{bottom:calc(188px + env(safe-area-inset-bottom));}
+  .leobot-greet{bottom:calc(206px + env(safe-area-inset-bottom));}
 }
 
 /* Auditoria 2026-11-24: en una sesion de practica el boton flotante "Siguiente" vive abajo a la derecha; el lanzador reducido
@@ -446,7 +448,7 @@ body.leobot-away{padding-bottom:84px;}
    los botones principales de las tarjetas (sigue sobre la barra inferior y a la derecha). */
 body.leobot-away .leobot-fab{right:auto;left:14px;}
 @media (max-width:480px){
-  .leobot-fab{width:56px;height:56px;right:8px;}
+  .leobot-fab{width:58px;height:70px;right:8px;}
 }
 
 /* ---------- Chat abierto (dic 2026): campo para escribir a Riso, siempre visible bajo las opciones ---------- */
@@ -473,6 +475,6 @@ html:not([data-theme="light"]) .leobot-composer-input{background-color:var(--v2-
 /* Portada (dic 2026, decisión de Leo): en el celular también se ve la invitación de Riso a pedir ayuda, junto al
    lanzador y por encima de la barra inferior. Se cierra con la x y no vuelve en esa visita. */
 @media (max-width:767px){
-  html.leobot-portada .leobot-greet{display:block!important;right:10px;bottom:calc(136px + env(safe-area-inset-bottom));max-width:min(210px, calc(100vw - 30px));font-size:0.82rem;}
+  html.leobot-portada .leobot-greet{display:block!important;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));max-width:min(210px, calc(100vw - 30px));font-size:0.82rem;}
   html.leobot-portada .leobot-greet::after{right:20px;}
 }

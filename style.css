@@ -2519,11 +2519,11 @@ body:has([data-first-offer-card]:not([style*="display: none"])) .practice-member
    y espacio libre al final para que nunca tape lo ultimo de la pagina ===== */
 @media(max-width:767px){
   .leobot-greet{display:none!important}
-  .leobot-fab{width:48px!important;height:48px!important}
+  .leobot-fab{width:58px!important;height:70px!important}   /* proporción de Riso: la figura se ve más grande sin ocupar mucho más ancho */
   /* Durante una sesion de ejercicios (leobot-away) el lanzador no se muestra: tapaba botones como Reproducir.
      Leo AI sigue dentro de cada ejercicio y LeoBot vuelve al terminar la sesion. */
   body.leobot-away .leobot-fab{display:none!important}
-  main::after{content:"";display:block;height:64px}
+  main::after{content:"";display:block;height:84px}
 }
 
 /* ===== Miembros (miembros.html): barra inferior según quién mira (C6) ===== */

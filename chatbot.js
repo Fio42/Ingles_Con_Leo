@@ -2028,7 +2028,6 @@
       greetPendingNode = nodeId || null;
       if(greet){
         greet.classList.add('show');
-        if(fabDot) fabDot.hidden = false;
         setAvatarState(fabAvatar, 'wink', 900);
         if(duration !== -1) window.setTimeout(hideGreet, duration || 8000);   // -1: se queda hasta que la persona lo cierre o abra a Riso
       }

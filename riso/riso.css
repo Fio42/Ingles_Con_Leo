@@ -17,10 +17,10 @@
 
 /* Bienvenida: entra con un paso corto y saluda dos veces; luego espera y vuelve a saludar de vez en cuando */
 .riso[data-estado="bienvenida"] .riso__pose.is-on{animation:riso-entra .55s cubic-bezier(.2,.8,.2,1) both}
-.riso__pose[data-p="saludo"] .riso__mano{transform-origin:75% 69.1%;animation:riso-saluda 4.8s ease-in-out .35s infinite}
+.riso__pose[data-p="saludo"] .riso__mano{transform-origin:80.3% 65.2%;animation:riso-saluda 4.8s ease-in-out .35s infinite}
 /* Celebración: guiño + pulgar; un pequeño salto al llegar y el pulgar empuja una vez por ciclo */
 .riso[data-estado="celebracion"] .riso__pose.is-on{animation:riso-festeja .6s cubic-bezier(.2,.8,.2,1) both}
-.riso__pose[data-p="guino"] .riso__mano{transform-origin:78.9% 72.2%;animation:riso-pulgar 2.4s ease-in-out .25s infinite}
+.riso__pose[data-p="guino"] .riso__mano{transform-origin:74.7% 68%;animation:riso-pulgar 2.4s ease-in-out .25s infinite}
 /* Pensando: se balancea un poco y la burbuja muestra puntos que se encienden por turnos */
 .riso__pose[data-p="pensando"] .riso__cuerpo{animation:riso-respira 3.2s ease-in-out infinite,riso-balanceo 3.6s ease-in-out infinite}
 .riso__burbuja{position:absolute;right:-26%;top:6%;width:38%;height:auto;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -32,7 +32,7 @@
 @keyframes riso-respira{0%,100%{transform:scale(1,1)}50%{transform:scale(.996,1.011)}}
 @keyframes riso-parpadeo{0%{opacity:0}91%{opacity:1}94%{opacity:0}}
 @keyframes riso-entra{0%{opacity:0;transform:translateY(10%) scale(.9)}60%{opacity:1;transform:translateY(-2%) scale(1.02)}100%{transform:none}}
-@keyframes riso-saluda{0%,40%,100%{transform:rotate(0)}6%{transform:rotate(-9deg)}13%{transform:rotate(8deg)}20%{transform:rotate(-8deg)}27%{transform:rotate(6deg)}34%{transform:rotate(-2deg)}}
+@keyframes riso-saluda{0%,40%,100%{transform:rotate(0)}6%{transform:rotate(-9deg)}13%{transform:rotate(3deg)}20%{transform:rotate(-8deg)}27%{transform:rotate(2deg)}34%{transform:rotate(-2deg)}}
 @keyframes riso-festeja{0%{transform:scale(.92)}45%{transform:translateY(-6%) scale(1.04)}75%{transform:translateY(0) scale(.99)}100%{transform:none}}
 @keyframes riso-pulgar{0%,30%,100%{transform:rotate(0)}10%{transform:rotate(-8deg) translateY(-1.5%)}20%{transform:rotate(2deg)}}
 @keyframes riso-balanceo{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}

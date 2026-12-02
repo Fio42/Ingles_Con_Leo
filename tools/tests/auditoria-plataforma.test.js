@@ -63,7 +63,7 @@ t('aprender: las microlecciones "Proximamente" con curso completo apuntan a un c
   assert(/x\.free \? 'Gratis con tu cuenta' : 'Solo para miembros'/.test(src));
 });
 t('chatbot.css: el lanzador reducido se mueve a la izquierda y en celular se achica', () => {
-  const css = read('chatbot.css'); assert(/body\.leobot-away \.leobot-fab\{right:auto;left:14px;\}/.test(css)); assert(/@media \(max-width:480px\)\{\s*\.leobot-fab\{width:56px;height:56px;right:8px;\}/.test(css));
+  const css = read('chatbot.css'); assert(/body\.leobot-away \.leobot-fab\{right:auto;left:14px;\}/.test(css)); assert(/@media \(max-width:480px\)\{\s*\.leobot-fab\{width:58px;height:70px;right:8px;\}/.test(css));
 });
 
 /* ---- 3. Comportamiento con jsdom ---- */

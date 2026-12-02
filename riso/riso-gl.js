@@ -15,10 +15,10 @@
   var W = 380, H = 460;
   var BASE = (function () { try { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/riso-gl\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var POSES = {
-    neutro:   { cuerpo: 'riso-neutro.webp', parpados: 'riso-neutro-parpados.webp', ojos: [169, 236], llamas: 'riso-neutro-llamas.png' },
-    saludo:   { cuerpo: 'riso-saludo-cuerpo.webp', mano: 'riso-saludo-mano.webp', pivote: [285, 318], parpados: 'riso-saludo-parpados.webp', ojos: [180, 255], llamas: 'riso-saludo-llamas.png' },
-    guino:    { cuerpo: 'riso-guino-cuerpo.webp', mano: 'riso-guino-mano.webp', pivote: [300, 332], llamas: 'riso-guino-llamas.png' },
-    pensando: { cuerpo: 'riso-pensando.webp', parpados: 'riso-pensando-parpados.webp', ojos: [168, 243], llamas: 'riso-pensando-llamas.png' }
+    neutro:   { cuerpo: 'riso-neutro.webp', parpados: 'riso-neutro-parpados.webp', ojos: [187, 244], llamas: 'riso-neutro-llamas.png' },
+    saludo:   { cuerpo: 'riso-saludo-cuerpo.webp', mano: 'riso-saludo-mano.webp', pivote: [305, 300], parpados: 'riso-saludo-parpados.webp', ojos: [180, 243], llamas: 'riso-saludo-llamas.png' },
+    guino:    { cuerpo: 'riso-guino-cuerpo.webp', mano: 'riso-guino-mano.webp', pivote: [284, 313], llamas: 'riso-guino-llamas.png' },
+    pensando: { cuerpo: 'riso-pensando.webp', parpados: 'riso-pensando-parpados.webp', ojos: [178, 244], llamas: 'riso-pensando-llamas.png' }
   };
   var ESTADO_POSE = { neutro: 'neutro', bienvenida: 'saludo', celebracion: 'guino', pensando: 'pensando' };
   var CUELLO = 292 / H, PECHO = 330 / H, PIES = 452 / H;
@@ -155,7 +155,7 @@
       if (estado === 'neutro') { v.cabeza = Math.sin(t * 0.7) * 0.012; }
       if (estado === 'bienvenida') {
         var ciclo = e < 2.2 ? e : (e - 2.2) % 5;            // saluda al entrar y luego cada 5 s
-        var seq = [0, -0.21, 0.17, -0.17, 0.12, -0.05, 0];   // radianes: anticipación, vaivén y reposo
+        var seq = [0, -0.21, 0.05, -0.17, 0.04, -0.05, 0];   // radianes: anticipación, vaivén y reposo
         if (ciclo < 1.5) { var x = ciclo / 1.5 * (seq.length - 1), i = Math.floor(x), f = x - i; f = f * f * (3 - 2 * f); v.mano = seq[i] + (seq[Math.min(i + 1, seq.length - 1)] - seq[i]) * f; }
         v.cabeza = -0.035 * Math.min(1, e / 0.6) + Math.sin(t * 0.8) * 0.008;
       }
