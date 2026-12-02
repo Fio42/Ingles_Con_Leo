@@ -10,6 +10,11 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:w<500,hasTouch:w<500}); await ctx.route(/supabase\.co|googletagmanager|facebook|jsdelivr|unpkg|google\.com/,r=>r.abort());
   const pg=await ctx.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(base+'/index.html'); await pg.waitForTimeout(6500); 
+  if(w<768){ // en el teléfono la invitación espera a que la tarjeta «Conoce a Riso AI» salga de la pantalla
+    const antes=await pg.evaluate(()=>document.getElementById('leobotGreet').classList.contains('show'));
+    if(antes){fallas++; console.log('  FAIL portada '+w+': la invitación tapa la tarjeta de Riso AI');}
+    await pg.evaluate(()=>{const t=document.querySelector('.hm-riso-pitch');window.scrollTo(0,t.getBoundingClientRect().bottom+scrollY+40);}); await pg.waitForTimeout(800);
+  }
   const m=await pg.evaluate(()=>{const f=document.getElementById('leobotFab'),g=document.getElementById('leobotGreet');const rf=f&&f.getBoundingClientRect(),rg=g&&g.getBoundingClientRect();return {docked:document.documentElement.classList.contains('leobot-docked'),fabVisible:!!f&&getComputedStyle(f).display!=='none'&&rf.width>0,greet:g&&g.classList.contains('show')&&getComputedStyle(g).display!=='none',greetText:g&&g.textContent.trim(),fab:rf&&[Math.round(rf.left),Math.round(rf.top),Math.round(rf.right),Math.round(rf.bottom)],gr:rg&&[Math.round(rg.left),Math.round(rg.top),Math.round(rg.right)],sw:document.documentElement.scrollWidth,vw:document.documentElement.clientWidth}});
   if(!m.greet){fallas++; console.log('  FAIL portada '+w+': sin invitación'); await ctx.close(); continue;}
   await pg.waitForTimeout(9000); const sigue=await pg.evaluate(()=>document.getElementById('leobotGreet').classList.contains('show'));

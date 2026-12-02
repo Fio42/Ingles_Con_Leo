@@ -294,3 +294,32 @@ body:has(.leobot-panel.open) .hm-riso-inv{display:none}
 .hm-plan-member{scroll-margin-top:92px}
 .hm-plan-member .hm-plan-cta{margin:14px 0 4px}
 .hm-plan-member .hm-plan-note-top{margin:0 0 14px}
+
+/* Portada simplificada (dic 2026, pedido de Leo): dos caminos claros (practicar o academia), Riso AI en la portada
+   y sin la franja de cifras. El botón de la academia es tan visible como el de practicar, con el color del fuego de Riso. */
+.hm .hm-btn-academia{background:linear-gradient(135deg,#FF9A3C,#FFC23A);color:#2A1702;box-shadow:0 var(--v2-lip) 0 #C9701D}
+.hm .hm-btn-academia:hover{filter:brightness(1.05)}
+.hm .hm-btn-academia:active{transform:translateY(var(--v2-lip));box-shadow:0 0 0 #C9701D}
+.hm-riso-pitch{display:flex;align-items:center;gap:12px;margin-top:22px;max-width:520px;padding:10px 16px 10px 10px;border-radius:18px;text-decoration:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--v2-brand) 14%,var(--v2-surface)),var(--v2-surface));border:1px solid color-mix(in srgb,var(--v2-brand) 35%,var(--v2-line));transition:border-color .15s ease,transform .15s ease}
+.hm-riso-pitch:hover{border-color:var(--v2-brand);transform:translateY(-2px)}
+.hm-riso-pitch img{flex:none;width:46px;height:auto}
+.hm-riso-pitch b{display:block;color:var(--v2-text);font-size:1rem;line-height:1.25}
+.hm-riso-pitch small{display:block;color:var(--v2-text-2);font-size:.88rem;line-height:1.4;margin-top:2px}
+.hm-riso-pitch__go{margin-left:auto;flex:none;font-weight:800;font-size:1.2rem;color:var(--v2-brand-text)}
+.hm-hero-riso{position:absolute;z-index:3;right:0;bottom:2%;width:clamp(110px,13vw,150px);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));animation:hm-float 5s ease-in-out -1.5s infinite}
+@media(max-width:520px){.hm-hero-riso{display:none}.hm-riso-pitch{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.hm-hero-riso{animation:none}}
+
+/* El Profe Leo es lo principal: su foto y su nombre abren la portada (antes era una etiqueta pequeña) */
+.hm-leo-badge{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:6px 16px 6px 6px;border-radius:999px;background:var(--v2-surface);border:1px solid var(--v2-line)}
+.hm-leo-badge:hover{border-color:var(--v2-brand)}
+.hm-leo-badge img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--v2-surface),0 0 0 4px var(--v2-brand)}
+.hm-leo-badge b{display:block;color:var(--v2-text);font-size:1.02rem;line-height:1.2}
+.hm-leo-badge small{display:block;color:var(--v2-text-2);font-size:.84rem;line-height:1.3}
+.hm-hero-riso{width:clamp(96px,10.5vw,126px)}
+/* Celular: el Profe Leo más grande señalando el refuerzo (antes 84 px) */
+@media(max-width:520px){
+  .hm-leo-wrap{grid-template-columns:clamp(112px,36vw,150px) minmax(0,1fr);gap:8px}
+  .hm-hero-leo{width:100%}
+}

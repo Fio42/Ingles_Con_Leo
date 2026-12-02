@@ -30,7 +30,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="academia-lanzamiento.js?v=20261026b"></script>
 <link rel="stylesheet" href="style.css?v=20261218a">
-<link rel="stylesheet" href="inicio.css?v=20261206h2">
+<link rel="stylesheet" href="inicio.css?v=20261218b">
 <link rel="preload" as="style" href="chatbot.css?v=20261218a">
 <link rel="stylesheet" href="chatbot.css?v=20261218a" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="chatbot.css?v=20261218a"></noscript>
@@ -135,7 +135,7 @@
   <section class="hm-hero">
     <div class="wrap hm-hero-grid">
       <div class="hm-hero-copy">
-        <span class="hm-eyebrow"><img src="leo-real.webp" alt="" width="24" height="24">Con el método del Profe Leo · +12 años enseñando inglés</span>
+        <a class="hm-leo-badge" href="sobre-leo.html"><img src="leo-real.webp" alt="Profe Leo" width="48" height="48"><span><b>Profe Leo</b><small>Tu profesor de inglés · +12 años enseñando</small></span></a>
         <h1>Aprende inglés y habla sin miedo a equivocarte.</h1>
         <p class="hm-hero-sub">Practica desde tu nivel y convierte cada error en progreso real.</p>
         <div class="hero-v2-actions hm-actions ac-pre">
@@ -143,17 +143,14 @@
         </div>
         <div class="hero-v2-actions hm-actions ac-live-only">
           <a href="practica.html" class="hm-btn hm-btn-primary hero-cta-main">Empieza a practicar gratis <span aria-hidden="true">→</span></a>
-          <a href="academia.html" class="hm-btn hm-btn-ghost btn-ghost" id="heroAcademiaCta">Explorar la academia</a>
+          <a href="academia.html" class="hm-btn hm-btn-academia" id="heroAcademiaCta">Explorar la academia <span aria-hidden="true">→</span></a>
         </div>
         <p class="hm-hero-note">Sin registro para empezar. ¿No sabes tu nivel? <a href="test-de-nivel-de-ingles.html">Haz el test gratis</a></p>
-        <p class="hm-hero-note hm-hero-plan">¿Quieres la academia completa? <a href="miembros.html?pagar=1">Hazte miembro: $2 USD al mes</a></p>
-        <ul class="hm-hero-points">
-          <li><span class="hm-ic hm-ic-blue"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5c2 0 4.5.5 6 1.8v12C8.5 17.5 6 17 4 17V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 5c-2 0-4.5.5-6 1.8v12c1.5-1.3 4-1.8 6-1.8V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Detecta tus errores</li>
-          <li><span class="hm-ic hm-ic-green"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3" height="7" rx="1" fill="currentColor"/><rect x="10.5" y="9" width="3" height="11" rx="1" fill="currentColor"/><rect x="17" y="5" width="3" height="15" rx="1" fill="currentColor"/></svg></span>Te dice qué practicar</li>
-          <li><span class="hm-ic hm-ic-amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg></span>Método del Profe Leo</li>
-          <li><a href="#planes"><span class="hm-ic hm-ic-violet"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" fill="currentColor"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor"/></svg></span>Riso AI te explica si lo necesitas</a></li>
-        </ul>
-        <div class="leo-voz is-compact" data-leo-voz="bienvenida" data-leo-voz-avatar="photo" data-leo-voz-label="Un mensaje del Profe Leo" hidden></div>
+        <a class="hm-riso-pitch" href="riso-demo.html?origen=portada" data-riso-demo-link="portada">
+          <img src="riso/img/riso-neutro.webp" alt="" width="46" height="56" decoding="async">
+          <span><b>Conoce a Riso AI, el asistente del Profe Leo</b><small>Te explica cada error en español, paso a paso, como lo haría el Profe Leo.</small></span>
+          <span class="hm-riso-pitch__go" aria-hidden="true">→</span>
+        </a>
       </div>
       <div class="hm-hero-media">
         <div class="hm-hero-glow" aria-hidden="true"></div>
@@ -172,15 +169,8 @@
           <div class="hm-demo-opts"><span>in</span><span>at</span><span class="is-ok">on</span></div>
           <div class="hm-demo-fb"><b>¡Correcto!</b> Con días usamos “on”.</div>
         </div>
+        <img src="riso/img/riso-guino.webp" alt="Riso, el tutor de Inglés con Leo" class="hm-hero-riso" width="148" height="220" decoding="async">
       </div>
-    </div>
-    <div class="wrap">
-      <ul class="hm-facts">
-        <li><b>5</b> habilidades: gramática, vocabulario, listening, writing y speaking</li>
-        <li><b>4</b> niveles, de cero (A0) a avanzado (C1+)</li>
-        <li><b>Cursos</b> con evaluación e insignia</li>
-        <li><b>Gratis</b> para empezar, sin tarjeta</li>
-      </ul>
     </div>
   </section>
 
@@ -228,6 +218,7 @@
           <h2>Detrás del sistema está el Profe Leo 👋</h2>
           <p>Con más de 12 años de experiencia, yo diseño el método, creo las clases, preparo y mejoro los ejercicios y decido cómo se enseña, con explicaciones sencillas y ejemplos que sí vas a usar. La tecnología se adapta a ti; la forma de enseñar es mía.</p>
           <ul class="hm-chips"><li>+12 años enseñando inglés</li><li>Método creado por Leo</li></ul>
+          <div class="leo-voz is-compact" data-leo-voz="bienvenida" data-leo-voz-avatar="photo" data-leo-voz-label="Un mensaje del Profe Leo" hidden></div>
           <p><a href="sobre-leo.html" class="hm-link">Conoce al Profe Leo →</a></p>
         </div>
       </div>
@@ -659,13 +650,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261218a';
+    s.src = 'chatbot.js?v=20261218b';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261218a&r=1';
+        r.src = 'chatbot.js?v=20261218b&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

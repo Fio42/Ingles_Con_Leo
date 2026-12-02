@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261217a';
+  var RISO_V = '20261219a';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -572,6 +572,7 @@
         if(!isMember()) opts.push({ label:'¿Qué es Inglés con Leo?', to:'aboutSite' });
         opts.push(
           { label:'Explícame esta página', to:'explainPage' },
+          { label:'Todo lo que hay en el sitio', enviar:'Todo lo que hay en el sitio' },
           { label:'Tengo una duda', to:'faq' },
           { label:'Reportar un problema', to:'reportBug' }
         );
@@ -1772,6 +1773,8 @@
         window.RISO_DICCIONARIO ? true : cargarScript(b + 'tutor/diccionario.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional
         window.RISO_ERRORES ? true : cargarScript(b + 'tutor/errores.js?v=' + RISO_V).catch(function(){ return true; }),          // opcional
         window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
+        window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
+        window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),                  // opcional: respuestas escritas por el Profe Leo
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
       return MOTOR;
@@ -1800,6 +1803,13 @@
           if(ctxChat.temaObj){ var rx = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'No tengo otro ejemplo guardado aquí, pero en estas lecciones del Profe Leo hay muchos más:', links:rx.links, temaObj:ctxChat.temaObj }; }
           return { tipo:'texto', texto:'No tengo más ejemplos de eso aquí. Pregúntame por otra palabra, un verbo o un tema y te doy uno.', mantener:true };
         }
+        if(sg && sg.accion === 'aclarar' && ctxChat.libro && !ctxChat.aclarado){
+          var L0 = ctxChat.libro, E0 = (window.RISO_ERRORES || []).filter(function(e){ return e[0] === L0.n; })[0];
+          if(E0){
+            ctxChat.aclarado = true;
+            return { tipo:'tutor', r:{ texto:'Te lo explico de otra forma. En español decimos «' + E0[4].replace(/\.$/, '') + '», pero en inglés eso no se traduce palabra por palabra: no se dice «' + E0[2] + '», se dice «' + E0[3] + '». ' + E0[5] + (E0[6] ? ' Para recordarlo: ' + E0[6] : '') + ' Si quieres, escríbeme tu propia frase y te digo si está bien.', ej:[[E0[3], E0[4]]], tipo:'libro2' }, hablar:E0[3], mantener:true };
+          }
+        }
         if(sg && sg.accion === 'aclarar'){
           if(ctxChat.temaObj){ var ra = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'Perdón si no quedó claro. El Profe Leo lo explica paso a paso, con ejemplos, en estas lecciones:', links:ra.links, temaObj:ctxChat.temaObj }; }
           return { tipo:'texto', texto:'Perdón si no quedó claro. Cuéntame con otras palabras qué parte te confundió, o escríbele al equipo de Soporte y te ayudan personalmente.', opciones:[{ label:'Hablar con Soporte', to:'contact' }], mantener:true };
@@ -1812,6 +1822,13 @@
         var soc = S.social(q);
         if(soc === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
         if(soc === 'gracias') return { tipo:'texto', texto:'¡Con gusto! Si te surge otra duda, aquí estoy. Poco a poco y todos los días: así se aprende.', mantener:true };
+        // Lo que el Profe Leo le enseñó a Riso (tools/tutor/respuestas-leo.txt) y el mapa completo del sitio («todos los links», «llévame a...»).
+        var sinDatos = !R.tienePII(q);
+        var rl = sinDatos && S.respuestaLeo ? S.respuestaLeo(q, plan) : null;
+        if(rl) return { tipo:'tema', texto:rl.texto, links:rl.links, intencion:'leo' };
+        var mp = sinDatos && S.mapa ? S.mapa(q, plan) : null;
+        if(mp && mp.tipo === 'mapa') return { tipo:'mapa', texto:mp.texto, html:mp.html, grupo:mp.grupo, intencion:'mapa' };
+        if(mp && mp.tipo === 'ir') return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
         var s = R.tienePII(q) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
           var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
@@ -1849,6 +1866,8 @@
           if(tr) return { tipo:'tutor', r:tr, palabra:tr.palabra, mas:tr.mas };
           var lb = pii ? null : S.errorLibro(q);
           if(lb) return conLibro(lb, S, K, plan);
+          var pp = pii || !S.porPartes ? null : S.porPartes(q);
+          if(pp){ S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'tutor', r:pp }; }   // pista honesta; la frase completa se anota para aprenderla
           // Pronunciación y explicaciones: las fichas revisadas de Riso con un umbral más flexible (sin IA).
           var fq = pii || !/^(pronunciacion|explicacion|otra)$/.test(it.tipo) ? null : R.capaFaq(q, K, 0.45);
           if(fq) return conTema({ tipo:'tutor', r:fq }, t, plan);
@@ -1863,6 +1882,11 @@
             return { tipo:'tutor', r:{ texto:'Todavía no tengo explicada con sonidos la pronunciación de «' + it.objeto + '». Mientras, puedes escucharla con la voz de tu navegador (no es la voz del Profe Leo).', tipo:'pron' }, hablar: it.objeto };
           var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
           var guia = null; try{ guia = R.capaBusqueda(q, K); }catch(e){}
+          var pg = !ingles && !pii && S.buscarPaginas ? S.buscarPaginas(q, plan, 0.75, 3) : [];
+          if(pg.length){
+            S.registrarSinRespuesta(q0, plan, 'academia');
+            return { tipo:'tema', texto:'No tengo una respuesta exacta para eso, pero esto del sitio te puede servir:', links:pg.map(function(d){ return { label:d.t + (d.nota ? ' (' + d.nota + ')' : ''), href:d.u }; }), intencion:'buscar' };
+          }
           var ofrecer = ingles && plan === 'gratis' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
           var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
           S.registrarSinRespuesta(q0, plan, ingles ? 'ingles' : 'academia');
@@ -1889,7 +1913,7 @@
     }
     function recordar(res){
       if(res.mantener) return;
-      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice(), numero: !!(res.r && res.r.tipo === 'numero') };
+      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice(), numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null };
     }
     /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
        (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */
@@ -1915,7 +1939,7 @@
         window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
       }catch(e){}
     }
-    function enlaces(links){ return (links || []).map(function(l){ return { label:l.label + ' →', href:l.href }; }); }
+    function enlaces(links){ return (links || []).map(function(l){ return l.to ? { label:l.label, to:l.to } : { label:l.label + ' →', href:l.href }; }); }
     function mostrar(res){
       medir(res); recordar(res);
       if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
@@ -1936,6 +1960,11 @@
         var opt = enlaces(res.links);
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); opt.unshift(inv.op); }
         renderOptions('chat', opt.slice(0, 4));
+        return;
+      }
+      if(res.tipo === 'mapa'){
+        addBotBubble(escapeHtmlLite(res.texto) + '<div class="riso-mapa">' + res.html + '</div>');
+        renderOptions('chat', res.grupo ? [{ label:'Ver todo el sitio', enviar:'Todo lo que hay en el sitio' }, { label:'¿Por dónde empiezo?', to:'start' }] : [{ label:'¿Por dónde empiezo?', to:'start' }, { label:'¿Qué es gratis?', to:'free' }]);
         return;
       }
       if(res.tipo === 'nose'){
@@ -2081,7 +2110,15 @@
       if(!portadaCerrada) afterWelcomeGap(function(){
         if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return;
         try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}
-        promptGreet('¿Necesitas ayuda? Pregúntame lo que quieras 👋', null, -1);
+        var invitar = function(){ if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return; promptGreet('¿Necesitas ayuda? Pregúntame lo que quieras 👋', null, -1); };
+        /* En el teléfono la portada ya presenta a Riso (tarjeta «Conoce a Riso AI»): la burbuja espera a que esa tarjeta
+           salga de la pantalla para no taparla. En computadora no se cruzan y aparece como siempre. */
+        var tarjeta = document.querySelector('.hm-riso-pitch');
+        var movil = window.matchMedia && window.matchMedia('(max-width:767px)').matches;
+        if(tarjeta && movil && 'IntersectionObserver' in window){
+          var io = new IntersectionObserver(function(es){ if(!es[0].isIntersecting && es[0].boundingClientRect.top < 0){ io.disconnect(); invitar(); } });
+          io.observe(tarjeta);
+        } else invitar();
       }, 1600, 1200);
     } else if(!sessionGreeted){
       afterWelcomeGap(function(){
