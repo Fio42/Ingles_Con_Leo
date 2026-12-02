@@ -13,11 +13,12 @@ vm.runInContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';this.__V
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
 const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/_/g, '').replace(/\s+/g, ' ').trim();
 const mapa = new Map(), malas = new Set();
-function poner(es, en, ejemplos) {
+function poner(es, en, ejemplos, verbo) {
   const w = en.toLowerCase(); ejemplos = ejemplos.filter(x => (' ' + x[0].toLowerCase() + ' ').replace(/[^a-z' ]/g, ' ').indexOf(' ' + w) >= 0);   // el ejemplo debe usar la palabra
-  const k = norm(es); if (k.length < 3 || k.split(' ').length > 3 || norm(en) === k) return;
+  const k = norm(es); if (k.length < 2 || k.split(' ').length > 4 || norm(en) === k) return;
   const e = mapa.get(k);
-  if (!e) { mapa.set(k, { k, en: [en], es: es.charAt(0).toUpperCase() + es.slice(1), ej: ejemplos.slice(0, 2) }); return; }
+  if (!e) { mapa.set(k, { k, en: [en], es: es.charAt(0).toUpperCase() + es.slice(1), ej: ejemplos.slice(0, 2), v: verbo ? 1 : 0 }); return; }
+  if (verbo) e.v = 1;
   if (e.en.some(x => x.toLowerCase() === en.toLowerCase())) { if (e.ej.length < 2) e.ej = e.ej.concat(ejemplos).slice(0, 2); return; }
   if (e.en.length >= 2) { malas.add(k); return; }
   e.en.push(en); if (e.ej.length < 2 && ejemplos[0]) e.ej.push(ejemplos[0]);
@@ -36,7 +37,15 @@ for (const t of require(path.join(root, 'tools', 'glosario', 'terminos.js'))) {
   const ej = (t.ej || []).map(x => [strip(x[0]), strip(x[1])]);
   partes.forEach(p => poner(p.toLowerCase(), t.t, ej));
 }
-const lista = [...mapa.values()].filter(x => !malas.has(x.k)).map(x => [x.k, x.en.join('|'), x.es, x.ej]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+// Vocabulario base (tools/tutor/vocabulario-base.js): completa lo que el sitio todavía no enseña. Nunca pisa lo anterior.
+for (const linea of require('./vocabulario-base.js').split('\n')) {
+  const l = linea.trim(); if (!l || l[0] === '#') continue;
+  const m = /^(v:\s*)?(.+?)\s*=\s*(.+)$/.exec(l); if (!m) continue;
+  const es = m[2].trim(), ens = m[3].split('/').map(x => x.trim()).filter(Boolean).slice(0, 2), k = norm(es);
+  if (mapa.has(k) || malas.has(k)) { if (m[1] && mapa.has(k)) mapa.get(k).v = 1; continue; }
+  mapa.set(k, { k, en: ens, es: es.charAt(0).toUpperCase() + es.slice(1), ej: [], v: m[1] ? 1 : 0 });
+}
+const lista = [...mapa.values()].filter(x => !malas.has(x.k)).map(x => { const r = [x.k, x.en.join('|'), x.es, x.ej]; if (x.v) r.push(1); return r; }).sort((a, b) => a[0] < b[0] ? -1 : 1);
 const out = '/* Generado por tools/tutor/generar_diccionario.js desde VOCAB_BANK (data.js) y el glosario. No editar a mano. */\n' +
   '(function(r){ r.RISO_DICCIONARIO = ' + JSON.stringify(lista) + '; })(typeof window !== \'undefined\' ? window : globalThis);\n';
 fs.writeFileSync(path.join(root, 'riso', 'tutor', 'diccionario.js'), out);

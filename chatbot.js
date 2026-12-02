@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216d';
+  var RISO_V = '20261217a';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1722,6 +1722,7 @@
     function handleChoice(opt){
       if(typeof opt.fn === 'function'){ close(); try{ opt.fn(); }catch(e){} return; }
       if(opt.enviar){ preguntar(opt.enviar); return; }
+      if(opt.hablar){ hablar(opt.hablar); return; }
       addUserBubble(opt.label.replace(/→/g,'').trim());
       optionsEl.innerHTML = '';
       if(opt.href){
@@ -1769,6 +1770,8 @@
       MOTOR = Promise.all([
         window.RisoSaber ? true : cargarScript(b + 'riso-saber.js?v=' + RISO_V),
         window.RISO_DICCIONARIO ? true : cargarScript(b + 'tutor/diccionario.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional
+        window.RISO_ERRORES ? true : cargarScript(b + 'tutor/errores.js?v=' + RISO_V).catch(function(){ return true; }),          // opcional
+        window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
       return MOTOR;
@@ -1803,6 +1806,7 @@
         }
         if(sg && sg.accion === 'tema' && ctxChat.temaObj){ var rt = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:rt.texto, links:rt.links, temaObj:ctxChat.temaObj }; }
         if(sg && sg.texto) q = sg.texto;
+        else if(/^(y|e)\s+(el\s+|la\s+)?(pasado|participio|gerundio|tercera persona|como|que|cual|cuando|conjuga)\b/i.test(q)) q = q.replace(/^(y|e)\s+(el\s+|la\s+)?/i, '');   // «y el gerundio de swim»: se entiende sola
         var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
         var soc = S.social(q);
@@ -1822,15 +1826,41 @@
           return { tipo:'texto', texto:f.texto, filtro:f.tipo };
         }
         if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
-        return tutorLocal.preguntar(q).then(function(r){
+        var pii = R.tienePII(q);
+        // Una frase en inglés para revisar: primero el libro del Profe Leo (100 errores comunes).
+        var libro = !pii && (it.tipo === 'correccion' || pareceIngles(q)) ? S.errorLibro(q) : null;
+        if(libro) return conLibro(libro, S, K, plan);
+        // Números como los escribe la gente («15 mil», «quince mil», «$20», «25%», «3/4», «primero»).
+        var num = pii ? null : S.numeros(q);
+        if(num) return { tipo:'tutor', r:num };
+        // Verbos en español: «pasado de comer», «conjuga dormir».
+        var ve = pii ? null : S.verboEspanol(q), qt = ve ? ve.pregunta : q;
+        return tutorLocal.preguntar(qt).then(function(r){
           var t = S.temaDe(q, K);
           if(r && (r.capa === 2 || r.capa === 3)){
-            var verbo = it.tipo === 'conjugacion' ? it.objeto : null;
-            return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? (it.pide === 'todo' ? 'pasado' : it.pide) : null, palabra:r.termino ? { en:r.termino } : null }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
+            var verbo = ve ? ve.en.split(' ')[0] : (it.tipo === 'conjugacion' ? it.objeto : null);
+            if(ve) r = Object.assign({}, r, { texto: '«' + ve.es + '» en inglés es «' + ve.en + '». ' + r.texto });
+            return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? ((ve ? ve.pide : it.pide) === 'todo' ? 'pasado' : (ve ? ve.pide : it.pide)) : null, palabra:r.termino ? { en:r.termino } : null }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
           }
-          var tr = S.traducir(q);
+          if(ve) return { tipo:'tutor', r:{ texto:'«' + ve.es + '» en inglés es «' + ve.en + '».', tipo:'verbo' } };
+          var sg2 = pii ? null : S.significado(q);
+          if(sg2) return { tipo:'tutor', r:sg2, palabra:sg2.palabra, mas:sg2.mas };
+          var tr = pii ? null : S.traducir(q);
           if(tr) return { tipo:'tutor', r:tr, palabra:tr.palabra, mas:tr.mas };
-          if(t){ var rec = S.recomendar(t, plan); return { tipo:'tema', texto:rec.texto, links:rec.links, temaObj:t }; }
+          var lb = pii ? null : S.errorLibro(q);
+          if(lb) return conLibro(lb, S, K, plan);
+          // Pronunciación y explicaciones: las fichas revisadas de Riso con un umbral más flexible (sin IA).
+          var fq = pii || !/^(pronunciacion|explicacion|otra)$/.test(it.tipo) ? null : R.capaFaq(q, K, 0.45);
+          if(fq) return conTema({ tipo:'tutor', r:fq }, t, plan);
+          var cl = pii ? null : S.clases(q);
+          if(cl) return conTema({ tipo:'tutor', r:cl, clase:true }, t, plan);
+          if(t){
+            var ct = S.claseDeTema(t, q);   // explica con la clase de ese tema y después da los enlaces
+            if(ct) return conTema({ tipo:'tutor', r:ct, clase:true }, t, plan);
+            var rec = S.recomendar(t, plan); return { tipo:'tema', texto:rec.texto, links:rec.links, temaObj:t };
+          }
+          if(it.tipo === 'pronunciacion' && it.objeto && /^[a-z' -]{1,40}$/i.test(it.objeto) && puedeHablar())
+            return { tipo:'tutor', r:{ texto:'Todavía no tengo explicada con sonidos la pronunciación de «' + it.objeto + '». Mientras, puedes escucharla con la voz de tu navegador (no es la voz del Profe Leo).', tipo:'pron' }, hablar: it.objeto };
           var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
           var guia = null; try{ guia = R.capaBusqueda(q, K); }catch(e){}
           var ofrecer = ingles && plan === 'gratis' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
@@ -1839,6 +1869,12 @@
           return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
         });
       });
+    }
+    /* Respuesta del libro «100 errores comunes en inglés»: la corrección, la clase del tema si existe y el libro. */
+    function conLibro(lb, S, K, plan){
+      var res = conTema({ tipo:'tutor', r:lb, libro:lb.n }, S.temaDe(lb.correcta, K), plan);
+      if(!appMode()) res.links = (res.links || []).slice(0, 2).concat([{ label:'Libro: 100 errores comunes', href:'libro-100-errores-comunes-ingles.html' }]);
+      return res;
     }
     function sugerencias(){
       return [{ label:'¿Cuánto cuesta?', enviar:'¿Cuánto cuesta la membresía?' }, { label:'¿Qué es gratis?', to:'free' }, { label:'Instalar la app', to:'app' }, { label:'Reportar un problema', to:'reportBug' }];
@@ -1853,23 +1889,53 @@
     }
     function recordar(res){
       if(res.mantener) return;
-      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice() };
+      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice(), numero: !!(res.r && res.r.tipo === 'numero') };
+    }
+    /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
+       (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */
+    var utiles = 0;
+    function invitacion(res){
+      if(res.tipo !== 'tutor' && res.tipo !== 'tema') return null;
+      utiles++;
+      var plan = accountPlan(), k = 'riso_invitacion_v1';
+      try{ if(sessionStorage.getItem(k) === '1') return null; }catch(e){}
+      var r = null;
+      if(plan === 'visitante' && utiles === 3) r = { texto:'Por cierto: con una cuenta gratis guardas tu progreso, haces completos los cursos TO BE y Pasado simple y Riso AI te explica hasta ' + explicacionesGratis() + ' errores al día. No pide tarjeta.', op:{ label:'Crear mi cuenta gratis →', href:'miembros.html' } };
+      else if(plan === 'gratis' && utiles === 4 && !appMode()) r = { texto:'Si quieres avanzar más rápido, la membresía te da los 12 cursos, práctica sin límite y el chat de Riso AI para cualquier duda de inglés.', op:{ label:'¿Qué incluye la membresía?', to:'members' } };
+      if(r){ try{ sessionStorage.setItem(k, '1'); }catch(e){} }
+      return r;
+    }
+    /* Escuchar en inglés con la voz del navegador (gratis, sin servidores). No es la voz del Profe Leo ni la del sitio. */
+    function puedeHablar(){ try{ return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){ return false; } }
+    function hablar(t){
+      try{
+        var u = new SpeechSynthesisUtterance(String(t).slice(0, 200)); u.lang = 'en-US'; u.rate = 0.9;
+        var vs = window.speechSynthesis.getVoices() || [], v = vs.filter(function(x){ return /^en(-|_)US/i.test(x.lang); })[0] || vs.filter(function(x){ return /^en/i.test(x.lang); })[0];
+        if(v) u.voice = v;
+        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      }catch(e){}
     }
     function enlaces(links){ return (links || []).map(function(l){ return { label:l.label + ' →', href:l.href }; }); }
     function mostrar(res){
       medir(res); recordar(res);
       if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
+      var inv = invitacion(res);
       if(res.tipo === 'tutor'){
         addBotBubble(htmlTutor(res.r));
         var op = enlaces(res.links);
-        if(!op.length && res.r.ref) op.push({ label:'Ver la guía →', href:res.r.ref });
+        var dicho = res.hablar || (res.palabra && res.palabra.en) || (/se dice «([^»]{1,60})»/.exec(res.r.texto || '') || [])[1] || (res.r.tipo === 'libro' ? res.r.correcta : null);
+        if(dicho && /^[A-Za-z0-9 ,.'’?!$%-]+$/.test(dicho) && puedeHablar()) op.unshift({ label:'🔊 Escuchar', hablar:dicho });
+        if(res.r.ref && !op.some(function(o){ return o.href === res.r.ref; })) op.unshift({ label:(res.r.refTexto || 'Ver la guía') + ' →', href:res.r.ref });
         if(res.mas && res.mas.length) op.push({ label:'Otro ejemplo', enviar:'otro ejemplo' });
+        if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); op.unshift(inv.op); }
         renderOptions('chat', op.concat(sugerencias()).slice(0, 4));
         return;
       }
       if(res.tipo === 'tema'){
         addBotBubble(escapeHtmlLite(res.texto));
-        renderOptions('chat', enlaces(res.links).slice(0, 4));
+        var opt = enlaces(res.links);
+        if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); opt.unshift(inv.op); }
+        renderOptions('chat', opt.slice(0, 4));
         return;
       }
       if(res.tipo === 'nose'){
@@ -1910,6 +1976,7 @@
     window.LeoBotAPI.dispositivo = function(d){ dispositivoPedido = d || null; };
 
     function restart(){
+      ctxChat = {};
       body.innerHTML = '';
       history = [];
       goTo('root', true);

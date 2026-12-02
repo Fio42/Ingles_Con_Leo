@@ -137,7 +137,8 @@ t('el diccionario se generó con el data.js actual', () => {
   global.window = global; delete global.RISO_DICCIONARIO; require(path.join(root, 'riso', 'tutor', 'diccionario.js'));
   assert.ok(Array.isArray(global.RISO_DICCIONARIO) && global.RISO_DICCIONARIO.length > 150);
   assert.ok(S.traducir('como se dice gato en ingles').texto.indexOf('cat') > 0);
-  assert.strictEqual(S.traducir('como se dice tengo hambre en ingles'), null);
+  assert.ok(/I'm hungry/.test(S.traducir('como se dice tengo hambre en ingles').texto));
+  assert.strictEqual(S.traducir('como se dice desarrollador de software'), null);
 });
 global.window = global; require(path.join(root, 'riso', 'tutor', 'conocimiento.js'));
 const TEMAS = [['explicame el presente continuo', 'presente-continuo'], ['cuando uso much y many', 'much-many'], ['tienen curso de pasado simple', 'pasado-regulares'],
@@ -174,5 +175,20 @@ const SITIO = [['que es ingles con leo', 'aboutSite'], ['ke es ingles con leo', 
   ['quiero hablar con un humano', 'contact'], ['practicar sin cuenta gramatica', 'practice_grammar'], ['quiero practicar listening', 'practice_listening'], ['ejercicios de vocabulario gratis', 'practice_vocab'], ['como se dice entrevista en ingles', 'null'], ['que es un phrasal verb', 'null'], ['que hago si olvide mi contrasena', 'access']];
 for (const [q, e] of SITIO) t('sitio y metas: ' + q, () => { const r = S.responder(q); assert.strictEqual(r ? r.nodo : 'null', e, q); });
 t('metas: los nodos existen', () => { const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8'); ['goalWork', 'goalTravel', 'goalTalk', 'aboutSite', 'explainPage'].forEach(n => assert.ok(new RegExp('\\n    ' + n + ': ?\\{').test(bot), n)); });
+// ---- herramientas sin IA (dic 2026): números, verbos en español, significado, libro y clases ----
+require(path.join(root, 'riso', 'tutor', 'riso-tutor.js')); require(path.join(root, 'riso', 'tutor', 'errores.js')); require(path.join(root, 'riso', 'tutor', 'clases.js'));
+const NUM = [['¿Cómo se dice 15 mil en inglés?', 'fifteen thousand'], ['como se dice 15mil', 'fifteen thousand'], ['15k', 'fifteen thousand'], ['quince mil en ingles', 'fifteen thousand'],
+  ['como se dice 1 millon 200 mil', 'one million two hundred thousand'], ['doscientos treinta y cinco', 'two hundred thirty-five'], ['como se dice 25%', 'twenty-five percent'],
+  ['como se dice $20', 'twenty dollars'], ['60 mil pesos', 'sixty thousand pesos'], ['como se dice 3/4', 'three quarters'], ['como se dice 21st', 'twenty-first'], ['como se dice 1999', 'nineteen ninety-nine'], ['kmo se dise 18 en ingles', 'eighteen']];
+for (const [q, e] of NUM) t('número: ' + q, () => { const r = S.numeros(q); assert.ok(r && r.texto.indexOf(e) >= 0, q + ' -> ' + (r && r.texto)); });
+t('número: frases que no son números no se tocan', () => { for (const q of ['como se dice perro', 'que hora es', 'como se dice 15.000']) assert.strictEqual(S.numeros(q), null, q); });
+t('verbos en español', () => { assert.strictEqual(S.verboEspanol('pasado de comer').pregunta, 'pasado de eat'); assert.strictEqual(S.verboEspanol('correr en pasado').pregunta, 'pasado de run'); assert.strictEqual(S.verboEspanol('pasado de go'), null); });
+t('significado (inglés → español) y «qué significa gato»', () => { assert.ok(/perro/.test(S.significado('que significa dog').texto)); assert.ok(/sin embargo/.test(S.significado('que significa however').texto)); assert.ok(/cat/.test(S.significado('que significa gato').texto)); });
+const LIB = [['I have 30 years', 1, /30 years old/], ['esta bien decir "I have 18 years"', 1, /18 years old/], ['como se dice tengo 45 años', 1, /45 years old/], ['she have a car', 13, /she has/],
+  ['he is doctor, esta bien?', 5, /a doctor/], ['my father dont speak english', 65, /doesn't/], ['people is happy', 4, /people are/], ['I am agree', 11, /I agree/], ['how many years do you have?', 1, /How old/], ['can you give me an advice?', 94, /advice/]];
+for (const [q, n, re] of LIB) t('libro: ' + q, () => { const r = S.errorLibro(q); assert.ok(r && r.n === n && re.test(r.texto), q + ' -> ' + (r && r.n + ' ' + r.texto)); });
+t('libro: frases correctas o ajenas no se «corrigen»', () => { for (const q of ['I have a car', 'I have two cats', 'como se dice gato', 'hola', 'she has a dog']) assert.strictEqual(S.errorLibro(q), null, q); });
+t('clases: preguntas frecuentes del Profe Leo', () => { assert.ok(/26/.test(S.clases('cuantas letras tiene el abecedario').texto)); assert.ok(/for|since/i.test(S.clases('cuando uso for y since').texto)); assert.strictEqual(S.clases('cuanto cuesta'), null); assert.strictEqual(S.clases('que significa however'), null); });
+t('clases: del tema a su explicación', () => { for (const [q, re] of [['para que sirve will', /will/i], ['cuando se pone the', /the/i], ['cuando uso much', /much/i]]) { const r = S.claseDeTema(S.temaDe(q), q); assert.ok(r && re.test(r.texto), q); } });
 t('normalización: tildes, letras repetidas y abreviaturas', () => { assert.strictEqual(S._int.norm('¿Cuántooo CUESTA q?'), 'cuanto cuesta que'); });
 console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

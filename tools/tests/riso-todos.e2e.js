@@ -241,6 +241,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
   });
   await test('conversación con contexto: seguimientos, ejemplos y temas concretos, sin IA', async () => {
     const { ctx, page, red, errores } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    await page.evaluate(() => { try { sessionStorage.setItem('riso_invitacion_v1', '1'); } catch (e) {} });   // la invitación se prueba aparte
     const pasos = [
       ['tienen app?', r => r.destino === 'app'], ['y para iphone?', r => r.destino === 'app' && /Safari/.test(r.texto)],
       ['pasado de go', r => /went/.test(r.texto)], ['y el participio?', r => /gone/.test(r.texto)],

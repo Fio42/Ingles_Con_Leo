@@ -16,7 +16,7 @@
     pls: 'por favor', plis: 'por favor', xfa: 'por favor', tqm: '', ntp: '', bn: 'bien', msj: 'mensaje', grax: 'gracias', grs: 'gracias', ps: 'pues',
     aplicasion: 'aplicacion', aplicacio: 'aplicacion', aplicaion: 'aplicacion', apk: 'app', apps: 'app', aplicaciones: 'aplicacion', playstore: 'play store',
     googleplay: 'google play', iphon: 'iphone', ipone: 'iphone', aifon: 'iphone', androi: 'android', mercadopago: 'mercado pago', paipal: 'paypal', paypa: 'paypal',
-    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme' };
+    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles' };
 
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -54,7 +54,7 @@
     pago: { w: 'pago pagos pagar pague pagando tarjeta tarjetas credito debito visa mastercard amex paypal stripe transferencia efectivo oxxo cobro cobros cargo cargos', f: ['mercado pago', 'metodo de pago', 'metodos de pago', 'formas de pago', 'forma de pago'] },
     membresia: { w: 'membresia membresias suscripcion suscripciones subscripcion premium miembro miembros planes mensual anual pro vip', f: ['ser miembro', 'hacerme miembro', 'el plan anual', 'el plan mensual', 'que plan', 'tipos de plan'] },
     cancelar: { w: 'cancelar cancelo cancele cancelacion anular desuscribir desuscribirme', f: ['dar de baja', 'darme de baja', 'dejo de pagar', 'dejar de pagar', 'me salgo de', 'salirme de', 'quitar la renovacion', 'renovacion automatica', 'no renovar', 'que no se renueve', 'dejar de pagar', 'no me cobren', 'dejen de cobrarme', 'parar los cobros', 'que no me sigan cobrando', 'no quiero pagar mas', 'quitar la suscripcion', 'ya no quiero la membresia'] },
-    reembolso: { w: 'reembolso reembolsos devolucion devoluciones devuelvan devuelvanme reintegro cobraron descontaron factura facturas recibo comprobante', f: ['cobro duplicado', 'pago duplicado', 'me cobraron', 'me cobran', 'que no hice', 'que no reconozco', 'no me activaron', 'no la activaron', 'no aparece mi membresia', 'no tengo mi membresia', 'cobro doble', 'doble cobro', 'cobraron dos veces', 'me descontaron', 'no reconozco'] },
+    reembolso: { w: 'reembolso reembolsos devolucion devoluciones devuelvan devuelvanme reintegro cobraron descontaron factura facturas recibo comprobante', f: ['devolver el dinero', 'devolver mi dinero', 'devuelvan el dinero', 'devuelvan mi dinero', 'regresar mi dinero', 'cobro duplicado', 'pago duplicado', 'me cobraron', 'me cobran', 'que no hice', 'que no reconozco', 'no me activaron', 'no la activaron', 'no aparece mi membresia', 'no tengo mi membresia', 'cobro doble', 'doble cobro', 'cobraron dos veces', 'me descontaron', 'no reconozco'] },
     problema: { w: 'problema problemas error errores falla fallo bug rechazada rechazado rechazo', f: ['no funciona', 'no funcionan', 'no sirve', 'no carga', 'no abre', 'no se abre', 'no paso', 'no pasa', 'no se proceso', 'no se activo', 'no se activa', 'no me reconoce', 'no reconoce', 'sigo sin', 'sin acceso', 'no tengo acceso', 'no me dio acceso', 'en blanco', 'pantalla blanca', 'se queda cargando', 'no responde', 'no aparece', 'no me deja', 'no puedo', 'se traba', 'se congela', 'se cierra', 'no me llego', 'no llega'] },
     gratis: { w: 'gratis gratuito gratuita gratuitos free regalado', f: ['sin cuenta', 'sin pagar', 'sin costo', 'no pagar', 'sin tarjeta', 'es pago', 'todo es de pago', 'todo es pago', 'es de pago', 'todo se paga', 'es pagado', 'prueba gratis'] },
     beneficio: { w: 'ventaja ventajas beneficio beneficios incluye incluyen', f: ['vale la pena', 'que obtengo', 'que gano', 'que me da', 'que me dan', 'para que sirve pagar'] },
@@ -72,7 +72,7 @@
     certificado: { w: 'certificado certificados certificacion diploma constancia insignia insignias medalla titulo', f: [] },
     nivel: { w: 'nivel niveles test a1 a2 b1 b2 c1 c2 principiante principiantes intermedio avanzado', f: ['test de nivel', 'examen de nivel', 'prueba de nivel', 'que nivel', 'mi nivel'] },
     examenes: { w: 'toefl ielts toeic cambridge', f: ['examen internacional', 'examenes internacionales', 'first certificate', 'b2 first'] },
-    particular: { w: 'particular particulares privada privadas privado individual personalizada personalizadas videollamada zoom tutor tutoria tutorias', f: ['clases en vivo', 'clase en vivo', 'en vivo', 'uno a uno', '1 a 1', 'profesor personal', 'clase con leo', 'clases con leo', 'clases con el profe'] },
+    particular: { w: 'particular particulares privada privadas privado individual personalizada personalizadas videollamada zoom tutor tutoria tutorias', f: ['clases con profesor', 'clase con profesor', 'con un profesor', 'profesor particular', 'clases en vivo', 'clase en vivo', 'en vivo', 'uno a uno', '1 a 1', 'profesor personal', 'clase con leo', 'clases con leo', 'clases con el profe'] },
     riso: { w: 'riso ia inteligencia artificial chatbot bot robot asistente gpt chatgpt', f: ['inteligencia artificial', 'eres humano', 'eres una persona', 'eres real', 'eres persona'] },
     leo: { w: 'leo profe profesor maestro creador', f: ['profe leo', 'quien es leo', 'sobre leo'] },
     metodo: { w: 'metodo', f: ['metodo leo'] },
@@ -80,7 +80,7 @@
     queEs: { w: '', f: ['que es', 'de que se trata', 'de que trata', 'para que sirve', 'que ofrecen', 'que ofrece', 'como funciona', 'que hay en', 'que tienen', 'que puedo hacer', 'que se hace', 'como se usa', 'en que consiste', 'que me ofrece', 'quienes son'] },
     aqui: { w: '', f: ['que hago aqui', 'que hago aca', 'que hago en esta pagina', 'que es esto', 'que es esta pagina', 'para que sirve esto', 'para que sirve esta pagina', 'donde estoy', 'que hay aqui', 'que puedo hacer aqui', 'que hago ahora', 'no entiendo esta pagina', 'como funciona esto', 'que es esta seccion', 'explicame esta pagina', 'que sigue', 'de que se trata esta pagina', 'de que trata esta pagina', 'que hay en esta pagina', 'que es esta seccion', 'que hago', 'que debo hacer', 'que tengo que hacer aqui'] },
     oferta: { w: '', f: ['que ofrecen', 'que ofrece', 'que tienen', 'que me ofrecen', 'que hay', 'que dan', 'que puedo aprender', 'que enseñan', 'que ensenan'] },
-    meta: { w: 'trabajo chamba empleo entrevista entrevistas oficina reunion reuniones viajar viaje viajes vacaciones turismo aeropuerto conversar fluido fluidez', f: ['para el trabajo', 'para mi trabajo', 'para viajar', 'para conversar', 'hablar ingles', 'quiero hablar ingles', 'aprender a hablar', 'perder el miedo', 'soltarme', 'hablar con fluidez'] },
+    meta: { w: 'trabajo chamba empleo entrevista entrevistas oficina reunion reuniones viajar viaje viajes vacaciones turismo aeropuerto conversar fluido fluidez acento', f: ['para el trabajo', 'para mi trabajo', 'para viajar', 'para conversar', 'hablar ingles', 'quiero hablar ingles', 'aprender a hablar', 'perder el miedo', 'soltarme', 'hablar con fluidez', 'mejorar mi pronunciacion', 'mejorar la pronunciacion', 'mi pronunciacion', 'mejorar mi acento'] },
     contacto: { w: 'soporte contacto contactar contactarlos whatsapp correo email mail humano persona telefono atencion', f: ['hablar con alguien', 'hablar con una persona', 'hablar con leo', 'servicio al cliente', 'atencion al cliente'] },
     audio: { w: 'audio audios sonido volumen', f: ['no suena', 'no se escucha', 'no oigo', 'sin sonido', 'no se oye', 'no escucho nada', 'no se oye nada'] },
     practicar: { w: 'practicar practica ejercicios ejercicio ejercitar', f: [] },
@@ -157,6 +157,7 @@
     { id: 'precio', req: [['precio']], nodo: 'pricing' },
     { id: 'seguro', req: [['seguro'], ['pago', 'membresia', 'precio', 'tarjeta', 'pagina', 'metodo', 'curso']], nodo: 'safe' },
     { id: 'beneficio_pago', req: [['beneficio'], ['pago', 'membresia', 'precio']], nodo: 'members' },
+    { id: 'seguro_solo', req: [['seguro']], nodo: 'safe', peso: -3 },
     { id: 'membresia', req: [['membresia']], nodo: 'members' },
     { id: 'beneficio', req: [['beneficio']], nodo: 'members', peso: -2 },
     { id: 'certificado', req: [['certificado']], nodo: 'insigniaInfo' },
@@ -190,7 +191,7 @@
   ];
 
   // Preguntas de INGLÉS: no son de la academia aunque nombren una palabra de la lista («¿cómo se dice precio?»).
-  var LENGUA = /\b(como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
+  var LENGUA = /\b(como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
   // Una sola palabra ambigua: la decide el motor de Riso (pregunta si es cuenta o vocabulario).
   var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|membresia|suscripcion|factura|cuenta|cancelar|cancelacion|reembolso)$/;
 
@@ -238,7 +239,7 @@
     if (!obj || obj.split(' ').length > 3) return null;
     return buscarPalabra(obj, dic);
   }
-  function minus(w) { return w === 'I' || /^[A-Z][a-z]+day$|^(January|February|March|April|May|June|July|August|September|October|November|December|English)$/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
+  function minus(w) { return /^I(?=$|[ '’])/.test(w) || /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|Spanish|Christmas|New Year)\b/.test(w) || /\b(Christmas|New Year|Spanish|English)\b/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
   function buscarPalabra(obj, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     for (var i = 0; i < dic.length; i++) {
@@ -282,6 +283,12 @@
     // Una frase en inglés para corregir («is this correct: she dont...») no es una pregunta por un tema.
     if (/\b(is (this|it) correct|esta bien dicho|es correcto|corrige|corrigeme)\b/.test(na) || (na.match(/\b(i|you|he|she|it|we|they|is|are|was|dont|doesnt|my|the|this)\b/g) || []).length >= 3) return null;
     var ix = indiceTemas(K), qt = tokensTema(q), mejor = null, mejorS = 0;
+    // «¿para qué sirve will?», «¿cuándo se pone the?»: la palabra en inglés por la que pregunta lleva a su tema.
+    if (/\b(cuando uso|cuando se usa|cuando se pone|como se usa|como uso|para que sirve|para que se usa|explicame|que es|que significa|uso de)\b/.test(na)) {
+      var CLAVE_T = { will: 'will-going-to', 'going to': 'will-going-to', can: 'can-cant', could: 'modales-posibilidad', might: 'modales-posibilidad', may: 'modales-posibilidad', must: 'modales-obligacion', should: 'modales-obligacion', the: 'a-an', an: 'a-an', some: 'some-any', any: 'some-any', much: 'much-many', many: 'much-many', since: 'since-for', for: 'since-for', there: 'there-is-are', this: 'this-that', that: 'this-that', these: 'this-that', those: 'this-that', do: 'do-does', does: 'do-does', did: 'pasado-regulares', was: 'pasado-continuo', were: 'pasado-continuo', wish: 'wish', although: 'conectores-contraste', however: 'conectores-avanzados', than: 'then-vs-than', then: 'then-vs-than', its: 'its-vs-its', your: 'your-vs-youre', too: 'to-too-two', lose: 'lose-vs-loose', say: 'say-vs-tell', tell: 'say-vs-tell', borrow: 'borrow-vs-lend', lend: 'borrow-vs-lend', bring: 'bring-vs-take', good: 'good-vs-well', well: 'good-vs-well', if: 'condicionales', used: 'used-to' };
+      var pal = na.match(/\b(going to|[a-z]+)\b/g) || [];
+      for (var pi = pal.length - 1; pi >= 0; pi--) { var idc = CLAVE_T[pal[pi]]; if (idc) { var tc = K.temas.filter(function (t) { return t.id === idc; })[0]; if (tc) return tc; } }
+    }
     if (!qt.length) return null;
     ix.frases.forEach(function (f) {
       var tot = 0, hit = 0, largo = false;
@@ -321,12 +328,16 @@
     if (/^(dame |me das |quiero |pon(me)? )?(otro|otra|mas|un|una) (ejemplo|ejemplos|frase|oracion)s?\b|^otro$|^mas ejemplos$/.test(n)) return { accion: 'ejemplo' };
     if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
     if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
-    if (ctx.verbo && /\b(pasado|participio|gerundio|ing|tercera persona)\b/.test(n) && !/\b(de|del)\b\s+\w+\s*$/.test(n)) {
+    var resto = n.replace(/\b(y|e|el|la|en|su|sus|de|cual|es|como|seria|entonces|pasado|participio|gerundio|ing|tercera|persona|forma|simple)\b/g, '').trim();
+    if (ctx.verbo && /\b(pasado|participio|gerundio|ing|tercera persona)\b/.test(n) && !resto) {
       var pide = (/(pasado|participio|gerundio|tercera persona)/.exec(n) || ['', 'pasado'])[1] || (/\bing\b/.test(n) ? 'gerundio' : 'pasado');
       return { texto: pide + ' de ' + ctx.verbo };
     }
     if (ctx.palabra && /\b(como se pronuncia|pronunciacion|como suena|como se lee|como lo digo)\b/.test(n) && n.split(' ').length <= 5) return { texto: 'como se pronuncia ' + ctx.palabra.en };
-    if (ctx.tema && /\b(curso|clase|practicar|practica|ejercicios|leccion|donde lo estudio|donde aprendo|mas sobre eso)\b/.test(n) && /\b(eso|esto|ese tema|del tema|sobre eso|lo|hay|tienen)\b/.test(n)) return { accion: 'tema' };
+    if ((ctx.tema || ctx.temaObj) && /\b(curso|clase|practicar|practica|ejercicios|leccion|donde lo estudio|donde aprendo|mas sobre eso)\b/.test(n) && /\b(eso|esto|ese tema|del tema|sobre eso|lo|hay|tienen)\b/.test(n) && !temaDe(q)) return { accion: 'tema' };   // «tienen curso de pasado simple» nombra su propio tema: no es un seguimiento
+    var mn = /^(?:y|e|y el|y la)\s+(.+)$/.exec(n);
+    if (mn && ctx.numero && /^(\$?\d[\d .,]*\s*(mil|millones|millon|k|%|dolares|pesos)?|[a-z ]*(mil|cien|ientos|millon)[a-z ]*)$/.test(mn[1])) return { texto: 'como se dice ' + mn[1] };
+    if (/\b(pagar|pago|nada|todo)?\s*(es|sera)?\s*(seguro|confiable)\b/.test(n) && /^(pricing|members|paymentIssue|free)$/.test(ctx.nodo || '')) return { texto: 'es seguro pagar' };
     // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
     var m = /^(?:y|e|y que tal|y como se dice|y el|y la)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
     if (m && ctx.palabra) return { texto: 'como se dice ' + m[1] };
@@ -338,6 +349,273 @@
   var HOLA = /^(ola|holi|holis|holaa*|q onda|que onda|que hubo|quiubo|wena|wenas|buenas|saludos|hey|hi|hello|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas|como vas)( riso| amigo| profe)?$/;
   var GRACIAS = /^(gracias|grax|mil gracias|muchas gracias|thanks|thank you|thank u|ty|genial|perfecto|excelente|ok gracias|listo|vale|ok|okey|okay|dale|entendido|super|bien|muy bien|chevere|chido|bacano)( riso| amigo| profe)?$/;
   function social(q) { var n = norm(q); if (HOLA.test(n)) return 'saludo'; if (GRACIAS.test(n)) return 'gracias'; return null; }
+
+
+  // ---------- 4f. Números escritos como los escribe la gente (sin IA) ----------
+  // «15 mil», «15mil», «15k», «15 000», «quince mil», «doscientos treinta y cinco», «un millón y medio», «25%», «$20»,
+  // «20 dólares», «1/2», «tres cuartos», «primero», «3er», «21st», «el año 1999». Las cifras limpias con punto o coma
+  // («15.000», «2,5») las sigue resolviendo el motor de Riso, que ya explica las dos lecturas posibles.
+  var NUM_ES = { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13,
+    catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21, veintidos: 22,
+    veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50,
+    sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, doscientas: 200, trescientos: 300, trescientas: 300,
+    cuatrocientos: 400, cuatrocientas: 400, quinientos: 500, quinientas: 500, seiscientos: 600, seiscientas: 600, setecientos: 700, setecientas: 700,
+    ochocientos: 800, ochocientas: 800, novecientos: 900, novecientas: 900 };
+  var ORD_ES = { primero: 1, primer: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercer: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5, sexto: 6, sexta: 6,
+    septimo: 7, septima: 7, octavo: 8, octava: 8, noveno: 9, novena: 9, decimo: 10, decima: 10, undecimo: 11, duodecimo: 12, vigesimo: 20, trigesimo: 30, centesimo: 100 };
+  var FRAC_ES = { medio: 2, media: 2, mitad: 2, tercio: 3, tercios: 3, cuarto: 4, cuartos: 4, quinto: 5, quintos: 5, sexto: 6, sextos: 6, septimo: 7, septimos: 7, octavo: 8, octavos: 8, noveno: 9, novenos: 9, decimo: 10, decimos: 10 };
+  function palabrasANumero(t) {
+    var w = t.split(' ').filter(function (x) { return x && x !== 'y'; }), res = 0, grupo = 0, cur = 0, alguno = false;
+    for (var i = 0; i < w.length; i++) {
+      var x = w[i];
+      if (NUM_ES.hasOwnProperty(x)) { cur += NUM_ES[x]; alguno = true; }
+      else if (x === 'mil') { grupo += (cur || 1) * 1000; cur = 0; alguno = true; }
+      else if (x === 'millon' || x === 'millones') { res += (grupo + cur || 1) * 1e6; grupo = 0; cur = 0; alguno = true; }
+      else if (/^\d+$/.test(x)) { cur += +x; alguno = true; }
+      else return null;
+    }
+    return alguno ? res + grupo + cur : null;
+  }
+  var PIDE_NUM = /^(?:(?:oye|hola|riso|una pregunta)\s+)*(?:como se dice|como digo|como se escribe|como escribo|como se lee|como leo|como se pronuncia|como pronuncio|como se dice el numero|traduce|traduceme|cuanto es|como es)?\s*(?:el numero |la cifra |la cantidad |el |la |los |las )?(.+?)(?:\s+en ingles|\s+in english)?$/;
+  function numeros(q) {
+    var R = root.RisoTutor && root.RisoTutor._int; if (!R) return null;
+    var raw = String(q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!"«»“”]/g, ' ').replace(/\s+/g, ' ').trim()
+      .split(' ').map(function (t) { return Object.prototype.hasOwnProperty.call(ABREV, t) && !/^\d/.test(t) ? ABREV[t] : t; }).join(' ');
+    var m = PIDE_NUM.exec(raw); if (!m) return null;
+    var o = m[1].trim(), en = R.numeroEn, fmt = function (n) { return n.toLocaleString('en-US'); }, ref = 'articulo-numeros-en-ingles.html';
+    var mm;
+    // porcentaje
+    if ((mm = /^(\d+(?:[.,]\d+)?)\s*(?:%|por ciento|porciento)$/.exec(o))) {
+      var pv = mm[1].replace(',', '.'), pw = /\./.test(pv) ? en(+pv.split('.')[0]) + ' point ' + pv.split('.')[1].split('').map(function (d) { return en(+d); }).join(' ') : en(+pv);
+      return { texto: pv + '% se dice «' + pw + ' percent». En inglés «percent» va siempre en singular y sin artículo: «' + pw + ' percent of the students».', ej: [['Prices went up ' + pw + ' percent.', 'Los precios subieron un ' + pv + ' %.']], ref: ref, tipo: 'numero' };
+    }
+    // dinero
+    if ((mm = /^(?:\$|us\$|usd\s*)\s*(\d[\d.,]*)$/.exec(o)) || (mm = /^(\d[\d.,]*(?: (?:mil|millones|millon))?|[a-z0-9 ]+?)\s+(dolares|dolar|pesos|peso|euros|euro|soles|sol|libras|libra)$/.exec(o))) {
+      var cant = /^\d[\d.,]*$/.test(mm[1]) ? +mm[1].replace(/[.,](?=\d{3}\b)/g, '').replace(',', '.') : palabrasANumero(mm[1]);
+      if (cant == null || isNaN(cant) || cant > 1e12) return null;
+      var mon = mm[2] ? mm[2] : 'dolares', mEn = { dolares: 'dollars', dolar: 'dollar', pesos: 'pesos', peso: 'peso', euros: 'euros', euro: 'euro', soles: 'soles', sol: 'sol', libras: 'pounds', libra: 'pound' }[mon];
+      if (cant === 1) mEn = mEn.replace(/s$/, '');
+      var entero = Math.floor(cant), cents = Math.round((cant - entero) * 100);
+      var dicho = en(entero) + ' ' + mEn + (cents ? ' and ' + en(cents) + ' cents' : '');
+      return { texto: (mon.indexOf('dolar') === 0 ? '$' + fmt(cant) : fmt(cant) + ' ' + mon) + ' se dice «' + dicho + '».' + (mon.indexOf('dolar') === 0 ? ' Ojo: el símbolo $ se escribe antes del número, pero «dollars» se dice después.' : ''), ej: [['It costs ' + dicho + '.', 'Cuesta ' + fmt(cant) + ' ' + (mon.indexOf('dolar') === 0 ? 'dólares' : mon) + '.']], ref: ref, tipo: 'numero' };
+    }
+    // fracción
+    if ((mm = /^(\d+)\s*\/\s*(\d+)$/.exec(o)) || (mm = /^(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\s+(medio|media|tercio|tercios|cuarto|cuartos|quinto|quintos|sexto|sextos|septimo|septimos|octavo|octavos|noveno|novenos|decimo|decimos)$/.exec(o))) {
+      var nu = /^\d/.test(mm[1]) ? +mm[1] : NUM_ES[mm[1]], de = /^\d/.test(mm[2]) ? +mm[2] : FRAC_ES[mm[2]];
+      if (!nu || !de || de > 100) return null;
+      var fw = de === 2 ? (nu === 1 ? 'one half' : en(nu) + ' halves') : de === 4 ? (nu === 1 ? 'one quarter' : en(nu) + ' quarters') : en(nu) + ' ' + R.ordinalEn(de) + (nu > 1 ? 's' : '');
+      return { texto: nu + '/' + de + ' se dice «' + fw + '».' + (de === 4 ? ' También se oye «' + (nu === 1 ? 'one fourth' : en(nu) + ' fourths') + '», sobre todo en Estados Unidos.' : '') + (de === 2 && nu === 1 ? ' En la vida diaria se dice simplemente «half»: half an hour (media hora).' : ''), ref: ref, tipo: 'numero' };
+    }
+    // ordinal
+    if ((mm = /^(\d+)\s*(?:o|º|°|er|ero|era|ra|ro|do|da|to|ta|vo|va|no|na|st|nd|rd|th)$/.exec(o)) || ORD_ES.hasOwnProperty(o)) {
+      var ov = mm ? +mm[1] : ORD_ES[o]; if (!ov || ov > 10000) return null;
+      var suf = (ov % 100 >= 11 && ov % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[ov % 10] || 'th';
+      return { texto: 'El ordinal ' + ov + 'º se dice «' + R.ordinalEn(ov) + '» y se abrevia ' + ov + suf + '. Los ordinales se usan para fechas y posiciones: «the ' + R.ordinalEn(ov) + ' floor», «May ' + ov + suf + '».', ref: ref, tipo: 'numero' };
+    }
+    // «15 mil», «15mil», «15k», «15 000», «1.5 millones», palabras
+    var v = null, oc = o.replace(/^(numero|cifra)\s+/, '');
+    if ((mm = /^(\d+(?:[.,]\d+)?)\s*(mil millones|millones|millon|mil|k|m)$/.exec(oc))) {
+      var base = +mm[1].replace(',', '.'), mult = { 'mil millones': 1e9, millones: 1e6, millon: 1e6, mil: 1e3, k: 1e3, m: 1e6 }[mm[2]];
+      v = Math.round(base * mult);
+    } else if (/^\d{1,3}(?: \d{3})+$/.test(oc)) v = +oc.replace(/ /g, '');
+    else if (/^\d{1,12}$/.test(oc)) v = +oc;
+    else if (/^[a-z0-9 ]+$/.test(oc) && (!/\d/.test(oc) || /\b(mil|millon|millones)\b/.test(oc)) && /(cero|un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci|veint|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ientos|ientas|quinient|mil|millon)/.test(oc)) {
+      var mediom = /^(.+?) y medio$/.exec(oc);
+      if (mediom && /(millon|millones|mil)$/.test(mediom[1])) { var b0 = palabrasANumero(mediom[1]); v = b0 == null ? null : b0 + (/mil$/.test(mediom[1]) ? 500 : 500000); }
+      else v = palabrasANumero(oc);
+    }
+    if (v == null || isNaN(v) || v > 999999999999) return null;
+    var w = en(v), notas = [], uk = w.replace(/hundred (?!thousand|million|billion)(?=[a-z])/g, 'hundred and ');
+    if (v >= 1100 && v <= 2099 && v % 1000 !== 0) notas.push('Si es un año, se lee en dos bloques: «' + R.anioEn(v) + '».');
+    if (v % 1e6 === 500000 && v < 1e10) notas.push('También se dice «' + en(Math.floor(v / 1e6)) + ' point five million» o «' + en(Math.floor(v / 1e6)) + ' and a half million».');
+    if (v >= 2000 && /thousand|million/.test(w)) notas.push('Ojo: «thousand» y «million» no llevan -s después de un número.');
+    if (uk !== w) notas.push('En inglés británico se agrega «and»: «' + uk + '».');
+    if (v >= 1000) notas.push('Los miles se separan con coma: ' + fmt(v) + '.');
+    var extra = notas.length ? ' ' + notas.slice(0, 2).join(' ') : '';
+    return { texto: fmt(v) + ' se dice «' + w + '».' + extra, ref: ref, tipo: 'numero' };
+  }
+
+
+  // ---------- 4g. Verbos en español («pasado de comer», «conjuga dormir») y significado de palabras en inglés ----------
+  var PIDE_VERBO = /^(?:(?:oye|hola|riso)\s+)*(?:(?:cual es |como es |dime )?(?:el )?(pasado|participio|gerundio|presente|tercera persona)(?: simple| perfecto| pasado)? (?:de|del verbo) |(?:conjuga(?:me)?|conjugacion de|como se conjuga|como conjugo|formas de) (?:el verbo )?)([a-z]+(?: [a-z]+)?)(?: en ingles)?$|^([a-z]+(?: [a-z]+)?) en (pasado|participio|gerundio)(?: en ingles)?$/;
+  function verboEspanol(q, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    var n = norm(q), m = PIDE_VERBO.exec(n); if (!m) return null;
+    var pide = m[1] || m[4] || 'todo', es = (m[2] || m[3] || '').trim();
+    if (!/(ar|er|ir|arse|erse|irse)$/.test(es.split(' ')[0])) return null;   // solo infinitivos en español
+    for (var i = 0; i < dic.length; i++) {
+      var d = dic[i]; if (d[0] !== es || !d[4]) continue;
+      var en = String(d[1]).split('|')[0].toLowerCase();
+      return { es: d[2], en: en, pide: pide, pregunta: (pide === 'todo' ? 'conjuga ' : (pide === 'tercera persona' ? 'tercera persona de ' : pide + ' de ')) + en.split(' ')[0] };
+    }
+    return null;
+  }
+  var REV = null;
+  function inverso(dic) {
+    if (REV && REV.d === dic) return REV.m;
+    var m = {};
+    (dic || []).forEach(function (d) { String(d[1]).split('|').forEach(function (en) { var k = norm(en.replace(/^to /, '')); if (!k) return; (m[k] = m[k] || []); if (m[k].length < 3 && m[k].indexOf(d[2]) < 0) m[k].push(d[2]); }); });
+    REV = { d: dic, m: m }; return m;
+  }
+  var PIDE_SIGNIF = /^(?:(?:oye|hola|riso)\s+)*(?:que significa|que quiere decir|significado de|que es|what does|what is|como se dice|como se traduce|traduce|traduceme)\s+(?:la palabra\s+)?['"]?([a-z' -]{1,40}?)['"]?(?:\s+mean)?(?:\s+en espanol|\s+in spanish|\s+al espanol)?$|^['"]?([a-z' -]{1,40}?)['"]?\s+(?:que significa|que quiere decir|en espanol|significado)$/;
+  function significado(q, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    var n = norm(q), m = PIDE_SIGNIF.exec(n); if (!m) return null;
+    var w = (m[1] || m[2] || '').replace(/^(the|a|an|to)\s+/, '').trim(); if (!w) return null;
+    // «¿qué significa gato?» o «¿cómo se dice gato?» son preguntas en español: no se responden como inglés
+    var esEs = dic.some(function (d) { return d[0] === w; });
+    if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
+    var lista = inverso(dic)[w];
+    if (!lista) return null;
+    return { texto: '«' + w + '» significa «' + lista.join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: w } };
+  }
+
+
+  // ---------- 4h. El libro del Profe Leo «100 errores comunes en inglés» (riso/tutor/errores.js) ----------
+  // Tres formas de llegar a un error del libro, sin IA:
+  //   1) el alumno escribe una frase en inglés (con o sin «¿está bien?»): se compara con la frase incorrecta y la correcta;
+  //   2) pregunta por la diferencia entre dos palabras que el libro corrige (pretend / intend, make / do, say / tell...);
+  //   3) pregunta cómo se dice una frase en español que el libro traduce («¿cómo se dice tengo 30 años?»).
+  var CONTR = { dont: "don't", doesnt: "doesn't", didnt: "didn't", cant: "can't", wont: "won't", isnt: "isn't", arent: "aren't", wasnt: "wasn't", werent: "weren't", havent: "haven't", hasnt: "hasn't", im: "i'm", youre: "you're", hes: "he's", shes: "she's", theyre: "they're", thats: "that's", whats: "what's" };
+  function tokEn(s) { return String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).map(function (t) { return CONTR[t] || t; }); }
+  function bigramas(t) { var b = []; for (var i = 0; i < t.length - 1; i++) b.push(t[i] + ' ' + t[i + 1]); return b.length ? b : t.slice(); }
+  function parecido(a, b) {   // parte de b que aparece en a (bigramas), de 0 a 1
+    var A = bigramas(a), B = bigramas(b); if (!B.length) return 0;
+    return B.filter(function (x) { return A.indexOf(x) >= 0; }).length / B.length;
+  }
+  var CORRIGE = /\b(esta bien|esta correcto|esta correcta|es correcto|es correcta|se dice|se puede decir|puedo decir|is it correct|is this correct|correct|corrige|corrigeme|revisa|esta mal|o se dice|cual es correcto|cual esta bien)\b/;
+  var IDX_ERR = null;
+  function indiceErrores(E) {
+    if (IDX_ERR && IDX_ERR.E === E) return IDX_ERR;
+    var l = E.map(function (e) {
+      var no = tokEn(e[2]), si = tokEn(e[3]);
+      var dif = no.filter(function (w) { return si.indexOf(w) < 0 && w.length > 1; }).concat(si.filter(function (w) { return no.indexOf(w) < 0 && w.length > 1; }));
+      var malas = no.filter(function (w) { return si.indexOf(w) < 0 && w.length > 1; });
+      var bMalos = bigramas(no).filter(function (b) { return malas.some(function (w) { return (' ' + b + ' ').indexOf(' ' + w + ' ') >= 0; }); });
+      return { e: e, no: no, si: si, dif: dif, malas: malas, bMalos: bMalos, es: norm(e[4]).replace(/\d+/g, '#').split(' ') };
+    });
+    IDX_ERR = { E: E, l: l }; return IDX_ERR;
+  }
+  function errorLibro(q, E) {
+    E = E || root.RISO_ERRORES; if (!E) return null;
+    var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
+    var cita = /[«"“']([^»"”']{6,140})[»"”']/.exec(raw), en = tokEn(cita ? cita[1] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
+    var mejor = null, ms = 0, modo = '', numU = null;
+    var esIngles = en.length >= 2 && (en.join(' ').match(/\b(i|you|he|she|it|we|they|is|are|am|do|does|did|the|a|an|my|have|has|can|to|of|in|on|at|for|people|this|that|was|were|me)\b/g) || []).length >= 1;
+    // 1) frase en inglés
+    var ben = bigramas(en);
+    // Reglas que el libro explica con otra frase: profesión sin a/an y la pregunta por la edad con «years».
+    if (esIngles) {
+      var fr = en.join(' '), r1 = /\b(he|she|i|you|my \w+)\s*(?:is|am|are|'s|'m)\s+(doctor|engineer|teacher|nurse|student|lawyer|architect|dentist|accountant|programmer|developer|waiter|waitress|chef|cook|pilot|police officer|journalist|designer|manager|actor|actress|artist|singer|farmer|mechanic|electrician|plumber|secretary|scientist|writer)\b/.exec(fr);
+      var r3 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+(have|do|go|like|want|work|live|need|play|watch|study|speak|eat|drink|know|think|say|make|take|get|come|read|write|teach)\b/.exec(fr);
+      if (r3 && !/\b(does|doesn't|did|didn't|can|will|would|should|must|to)\s+\w*\s*$/.test(fr.slice(0, r3.index))) {
+        var x13 = ix.l.filter(function (x) { return x.e[0] === 13; })[0], v0 = r3[2];
+        var v3 = v0 === 'have' ? 'has' : v0 === 'do' ? 'does' : v0 === 'go' ? 'goes' : /(ch|sh|s|x|o)$/.test(v0) ? v0 + 'es' : /[^aeiou]y$/.test(v0) ? v0.slice(0, -1) + 'ies' : v0 + 's';
+        if (x13) return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». ' + x13.e[5] + (x13.e[6] ? ' Truco: ' + x13.e[6] : ''), ej: [[x13.e[3], x13.e[4]]], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: x13.e[3] };
+      }
+      var r5 = /\bpeople (is|was|has)\b/.exec(fr);
+      if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
+      var r4 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+don't\b/.exec(fr);
+      if (r4) { var x65 = ix.l.filter(function (x) { return x.e[0] === 65; })[0]; if (x65) return { texto: 'Casi. Con he, she o it se usa «doesn\'t»: «' + r4[1] + ' doesn\'t», no «' + r4[1] + ' don\'t». Y después de doesn\'t el verbo va sin -s: «' + fr.slice(r4.index).replace(/don't/, "doesn't").replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x65.e[5], ej: [[x65.e[3], x65.e[4]]], tipo: 'libro', n: 65, capitulo: x65.e[1], correcta: x65.e[3] }; }
+      if (r1) { var x5 = ix.l.filter(function (x) { return x.e[0] === 5; })[0]; if (x5) { var art = /^[aeiou]/.test(r1[2]) ? 'an' : 'a'; return { texto: 'Casi. Con profesiones se necesita a o an: «' + r1[0].replace(r1[2], art + ' ' + r1[2]).replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x5.e[5] + ' Se usa «an» cuando la profesión empieza con sonido de vocal (an engineer, an architect).', ej: [[x5.e[3], x5.e[4]]], tipo: 'libro', n: 5, capitulo: x5.e[1], correcta: x5.e[3] }; } }
+      if (/\bhow many years\b/.test(fr) && /\b(have|has)\b/.test(fr)) { var x1 = ix.l.filter(function (x) { return x.e[0] === 1; })[0]; if (x1) return { texto: 'Para preguntar la edad se dice «How old are you?» (o «How old is he?»), no «How many years do you have?». ' + x1.e[5] + ' Y se responde igual: «I\'m 30 years old.»', ej: [['How old are you? I\'m 25.', '¿Cuántos años tienes? Tengo 25.']], tipo: 'libro', n: 1, capitulo: x1.e[1], correcta: 'How old are you?' }; }
+    }
+    if (esIngles) ix.l.forEach(function (x) {
+      var pNo = parecido(en, x.no), pSi = parecido(en, x.si);
+      var p = Math.max(pNo, pSi);
+      // La misma equivocación en otra frase («she have a car» ~ «She have two cats»): están las palabras incorrectas y
+      // al menos una de sus combinaciones.
+      if (p < 0.9 && en[0] !== (pNo >= pSi ? x.no[0] : x.si[0])) return;   // parecida pero con otro sujeto: no es el mismo error
+      if (p > ms && p >= 0.6 && (x.no.length <= en.length + 3)) { ms = p; mejor = x; modo = pNo >= pSi ? 'no' : 'si'; mejor.exacta = p >= 0.9; }
+    });
+    // 2) diferencia entre dos palabras corregidas por el libro
+    if (!mejor && /\b(diferencia|diferencias|vs|versus|o|cual uso|cuando uso|se usa)\b/.test(n)) {
+      var w = n.split(' ');
+      ix.l.forEach(function (x) { var h = x.dif.filter(function (d) { return w.indexOf(d) >= 0; }).length; if (h >= 2 && h > ms) { ms = h; mejor = x; modo = 'par'; } });
+    }
+    // 3) frase en español del libro
+    if (!mejor && /\b(como se dice|como digo|como le digo|traduce|traduceme|en ingles)\b/.test(n)) {
+      var obj = n.replace(/^.*?(como se dice|como digo|como le digo|traduceme|traduce)\s+/, '').replace(/\s+en ingles$/, '').replace(/\d+/g, '#').split(' ').filter(Boolean);
+      if (obj.length >= 2) ix.l.forEach(function (x) {
+        var hit = obj.filter(function (t) { return x.es.indexOf(t) >= 0; }).length, cov = hit / Math.max(x.es.length, obj.length);
+        if (cov >= 0.75 && cov > ms) { ms = cov; mejor = x; modo = 'es'; }
+      });
+    }
+    if (!mejor) return null;
+    var e = mejor.e.slice(), txt;
+    var numQ = (/\d+/.exec(raw) || [])[0];
+    if (numQ && /\d/.test(e[3])) { numU = numQ; }
+    if (numU && /\d/.test(e[3])) { var nb = (/\d+/.exec(e[4]) || [])[0]; if (nb) { e[3] = e[3].replace(nb, numU); e[4] = e[4].replace(nb, numU); e[2] = e[2].replace(nb, numU); } }
+    if (modo === 'si') txt = 'Sí, «' + e[3] + '» está bien dicho. Ojo con el error más común aquí: decir «' + e[2] + '». ' + e[5];
+    else if (modo === 'es') txt = '«' + e[4] + '» se dice «' + e[3] + '». Un error muy común es decir «' + e[2] + '». ' + e[5];
+    else if (modo === 'par') txt = 'El Profe Leo lo explica con este ejemplo: se dice «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
+    else if (mejor.exacta) txt = 'Casi. Lo correcto es «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
+    else txt = 'Tu frase tiene un error muy común. Mira el ejemplo del Profe Leo: se dice «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
+    if (e[6]) txt += ' Truco: ' + e[6];
+    return { texto: txt, ej: [[e[3], e[4]]], tipo: 'libro', n: e[0], capitulo: e[1], correcta: e[3] };
+  }
+
+
+  // ---------- 4i. Las clases del Profe Leo (riso/tutor/clases.js): sus preguntas frecuentes y sus secciones ----------
+  var VACIAS_C = ' que como cual cuales cuando donde por porque para con sin del las los una uno unos unas el la lo le les se es son esta estan mi tu su en de y o a al un ingles english hay tiene tienen puedo puede debo hago hacer decir dice usar uso usa usan the to of and is are diferencia entre explicame explica sobre ';
+  function tokC(s) { return norm(s).split(' ').filter(function (t) { return t.length > 1 && VACIAS_C.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/(es|s)$/, '') : t; }); }
+  var IDX_C = null;
+  function indiceClases(C) {
+    if (IDX_C && IDX_C.C === C) return IDX_C;
+    var docs = [], df = {};
+    (C.faq || []).forEach(function (f) { docs.push({ tipo: 'faq', d: f, tk: tokC(f[0]) }); });
+    (C.sec || []).forEach(function (s0) { docs.push({ tipo: 'sec', d: s0, tk: tokC(s0[0] + ' ' + s0[2].replace(/^articulo-|\.html.*$/g, '').replace(/-/g, ' ')) }); });
+    docs.forEach(function (x) { x.tk = x.tk.filter(function (t, i, a) { return a.indexOf(t) === i; }); x.tk.forEach(function (t) { df[t] = (df[t] || 0) + 1; }); });
+    var N = docs.length || 1;
+    IDX_C = { C: C, docs: docs, idf: function (t) { return Math.log(1 + N / (df[t] || 0.5)); } };
+    return IDX_C;
+  }
+  // Devuelve la pregunta frecuente o la sección que mejor responde, solo si la coincidencia es clara.
+  function clases(q, C) {
+    C = C || root.RISO_CLASES; if (!C) return null;
+    var ix = indiceClases(C), qt = tokC(q).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    if (!qt.length) return null;
+    var mejor = null, ms = 0;
+    ix.docs.forEach(function (x) {
+      var tot = 0, hit = 0, nh = 0;
+      x.tk.forEach(function (t) { var v = ix.idf(t); tot += v; if (qt.indexOf(t) >= 0) { hit += v; nh++; } });
+      if (!nh) return;
+      var qtot = qt.reduce(function (a, t) { return a + ix.idf(t); }, 0);
+      var sc = 0.6 * (hit / tot) + 0.4 * (hit / qtot);   // cubre la pregunta del documento y lo que escribió la persona
+      if (x.tipo === 'faq') sc += 0.05;
+      var clave = x.tk.reduce(function (b, t) { return !b || ix.idf(t) > ix.idf(b) ? t : b; }, null);   // la palabra que distingue a este documento
+      if (qt.indexOf(clave) < 0) return;
+      if (x.tk.length === 1 && qt.length > 1) return;
+      if ((nh >= 2 || x.tk.length <= 2) && sc > ms) { ms = sc; mejor = x; }
+    });
+    if (!mejor || ms < 0.62) return null;
+    var d = mejor.d;
+    if (mejor.tipo === 'faq') return { texto: d[1], ref: d[2], refTexto: 'Ver la clase completa', tipo: 'clase-faq', pregunta: d[0], puntaje: +ms.toFixed(2) };
+    return { texto: 'En la clase del Profe Leo, «' + d[0] + '»: ' + d[1], ej: d[3] ? [[d[3], d[4]]] : [], ref: d[2], refTexto: 'Seguir leyendo en la clase', tipo: 'clase-seccion', puntaje: +ms.toFixed(2) };
+  }
+
+
+  // Del tema a la parte de su clase que responde: la pregunta frecuente o la sección de ESA clase que mejor coincide
+  // (o la primera sección), para explicar algo de verdad y no solo dar enlaces.
+  function claseDeTema(t, q, C) {
+    C = C || root.RISO_CLASES;
+    if (t && !t.art && t.glo) {   // sin clase larga: la explicación rápida del glosario
+      var K = root.RISO_CONOCIMIENTO, g = K && (K.glosario || []).filter(function (x) { return x.s === t.glo; })[0];
+      return g ? { texto: g.r, ej: g.ej ? [g.ej] : [], ref: 'glosario/' + g.s + '/', refTexto: 'Ver la explicación rápida', tipo: 'glosario-tema' } : null;
+    }
+    if (!C || !t || !t.art) return null;
+    var qt = tokC(q), pal = (norm(q).match(/\b[a-z]{2,}\b/g) || []), mejor = null, ms = -1;
+    (C.faq || []).concat(C.sec || []).forEach(function (d) {
+      var url = d.length === 3 ? d[2] : d[2]; if (url.split('#')[0] !== t.art) return;
+      var titulo = d[0], tk = tokC(titulo), h = tk.filter(function (x) { return qt.indexOf(x) >= 0; }).length;
+      var crudas = norm(titulo).split(' '); h += pal.filter(function (w) { return w.length <= 5 && crudas.indexOf(w) >= 0 && VACIAS_C.indexOf(' ' + w + ' ') >= 0 && /^[a-z]+$/.test(w) && ['the', 'an', 'a', 'to', 'of', 'is', 'are'].indexOf(w) >= 0; }).length * 0.5;
+      var sc = h + (d.length === 3 ? 0.3 : 0);
+      if (sc > ms) { ms = sc; mejor = d; }
+    });
+    if (!mejor) return null;
+    if (mejor.length === 3) return { texto: mejor[1], ref: mejor[2], refTexto: 'Ver la clase completa', tipo: 'clase-faq', pregunta: mejor[0] };
+    return { texto: 'En la clase del Profe Leo, «' + mejor[0] + '»: ' + mejor[1], ej: mejor[3] ? [[mejor[3], mejor[4]]] : [], ref: mejor[2], refTexto: 'Seguir leyendo en la clase', tipo: 'clase-seccion' };
+  }
 
   // ---------- 4. Cuando Riso no sabe: respuestas naturales, sin aparentar capacidades ----------
   var NO_SE = [
@@ -393,7 +671,7 @@
     } catch (e) { return false; }
   }
 
-  var api = { responder: responder, traducir: traducir, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
