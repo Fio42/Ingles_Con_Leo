@@ -192,4 +192,9 @@ t('libro: frases correctas o ajenas no se «corrigen»', () => { for (const q of
 t('clases: preguntas frecuentes del Profe Leo', () => { assert.ok(/26/.test(S.clases('cuantas letras tiene el abecedario').texto)); assert.ok(/for|since/i.test(S.clases('cuando uso for y since').texto)); assert.strictEqual(S.clases('cuanto cuesta'), null); assert.strictEqual(S.clases('que significa however'), null); });
 t('clases: del tema a su explicación', () => { for (const [q, re] of [['para que sirve will', /will/i], ['cuando se pone the', /the/i], ['cuando uso much', /much/i]]) { const r = S.claseDeTema(S.temaDe(q), q); assert.ok(r && re.test(r.texto), q); } });
 t('normalización: tildes, letras repetidas y abreviaturas', () => { assert.strictEqual(S._int.norm('¿Cuántooo CUESTA q?'), 'cuanto cuesta que'); });
+t('traducir: formas reales de preguntar (3 dic 2026: «Cómo dices vaso» quedaba sin respuesta)', () => {
+  for (const q of ['Cómo dices vaso', 'cmo se dice vaso', '¿Cómo le dicen al vaso en inglés?', 'como diria vaso', 'komo se dise vaso', 'traduccion vaso', 'how to say vaso']) assert.ok(/glass/.test((S.traducir(q) || {}).texto || ''), q);
+  assert.ok(/perro/.test(S.traducir('como se dice dog en español').texto));
+  assert.strictEqual(S.traducir('¿cómo estás?'), null);   // una pregunta normal no es una traducción
+});
 console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

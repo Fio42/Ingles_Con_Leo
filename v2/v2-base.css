@@ -83,7 +83,9 @@ html.v2 [tabindex="-1"]:focus{outline:none}
 
 /* C9 · LeoBot en zona segura: en el área del alumno se abre desde el botón de ayuda de la barra superior.
    El robot flotante, su globo y la píldora "Asistente" no se muestran, así no tapan contenido en ningún tamaño. */
-html.v2.v2-help-docked .leobot-fab,html.v2.v2-help-docked .leobot-greet,html.v2.v2-help-docked .leobot-reopen{display:none!important}
+/* 3 dic 2026 (pedido de Leo): Riso vuelve a acompañar abajo en las pantallas del alumno. Se sigue ocultando durante
+   lecciones y ejercicios (v2-focus, icl-ex), así nunca tapa el botón principal. El globo y la píldora siguen ocultos. */
+html.v2.v2-help-docked .leobot-greet,html.v2.v2-help-docked .leobot-reopen{display:none!important}
 @media (min-width:481px){
   html.v2.v2-help-docked .leobot-panel{top:calc(var(--v2-top-h,64px) + 8px)!important;bottom:auto!important;max-height:min(650px,calc(100vh - var(--v2-top-h,64px) - 24px))!important;transform-origin:top right}
 }

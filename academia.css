@@ -542,3 +542,17 @@ html.v2.v2-app .ac-wrap h1.ac-eyebrow,html.v2.v2-app .ac-wrap h1.ac-cover-crumb{
 .ac-hub-topmem{display:inline-flex;align-items:center;gap:6px;margin-top:16px;min-height:44px;padding:10px 18px;border-radius:14px;font-weight:800;text-decoration:none;color:#2A1702;background:linear-gradient(135deg,#FF9A3C,#FFC23A);box-shadow:0 3px 0 #C9701D}
 .ac-hub-topmem:hover{filter:brightness(1.05)}
 @media (max-width:480px){.ac-hub-topmem{display:flex;justify-content:center;width:100%}}
+/* Portada de la academia, 3 dic 2026: empezar arriba, cifras en una linea y Riso acompanando */
+.ac-hub-start{margin-top:18px;font-size:1.08rem}
+.ac-hub-alt{margin:10px 0 0;font-size:.95rem;color:var(--ink-soft)}
+@media (min-width:720px){.ac-hub-start{max-width:440px}.ac-hub-riso{max-width:640px}}
+.ac-hub-alt a{font-weight:800}
+.ac-hub-riso{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:10px 12px;border-radius:14px;background:rgba(99,125,255,.08)}
+.ac-hub-riso img{width:34px;height:auto;flex:none}
+.ac-hub-riso p{margin:0;font-size:.95rem;line-height:1.35;color:var(--ink)}
+.ac-hub-mini{margin:12px 0 0;font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+.ac-hub-mini strong{color:var(--ink)}
+.ac-hub-topmem-link{font-weight:800;white-space:nowrap}
+html[data-theme="dark"] .ac-hub-riso{background:rgba(99,125,255,.14)}
+html[data-theme="dark"] .ac-hub-riso p,html[data-theme="dark"] .ac-hub-mini strong{color:#F3F5FB}
+html[data-theme="dark"] .ac-hub-mini,html[data-theme="dark"] .ac-hub-alt{color:#B9C0D4}

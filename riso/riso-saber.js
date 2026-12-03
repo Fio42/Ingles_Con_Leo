@@ -228,18 +228,29 @@
 
 
   // ---------- 4b. «¿Cómo se dice X en inglés?» con el vocabulario del sitio (riso/tutor/diccionario.js), sin IA ----------
-  var PIDE_TRAD = /^(?:(?:oye|hola|riso|disculpa|una pregunta|pregunta)\s+)*(?:como se dice|como digo|como le digo|como se escribe|como escribo|traduce|traduceme|traducir|traduccion de|how do you say)\s+(?:la palabra\s+|el verbo\s+)?(.+?)(?:\s+en ingles|\s+in english)?(?:\s+por favor)?$/;
+  var PIDE_TRAD = /^(?:(?:oye|hola|riso|disculpa|una pregunta|pregunta)\s+)*(?:(?:como|cmo|komo|cono)\s+(?:se\s+|le\s+|lo\s+|la\s+)?(?:dice|dices|dise|dicen|digo|decir|diria|dirias|diria|escribe|escribo|escribir|pronuncia)|como se llama en ingles|traduce|traduceme|traducir|traduccion de|traduccion|how do you say|how to say)\s+(?:la palabra\s+|el verbo\s+)?(.+?)(?:\s+en ingles|\s+in english)?(?:\s+por favor)?$/;
   var SOLA = /^(.+?)\s+(?:en ingles|in english)$/;
   function traducir(q, dic) {
     dic = dic || root.RISO_DICCIONARIO;
     if (!dic) return null;
     var n = norm(q), m = PIDE_TRAD.exec(n) || SOLA.exec(n);
     if (!m) return null;
-    var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis)\s+/, '').trim();
+    var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis|al|del|a la|a el)\s+/, '').replace(/\s+en espanol$/, '').trim();
     if (!obj || obj.split(' ').length > 3) return null;
+    // «¿Cómo se dice dog en español?»: si piden el español, se busca por el inglés (3 dic 2026).
+    if (/\ben espanol\b/.test(n)) return buscarIngles(obj, dic);
     return buscarPalabra(obj, dic);
   }
   function minus(w) { return /^I(?=$|[ '’])/.test(w) || /^[A-Z]{2}|^Wi-Fi|^(Mr|Mrs|Ms)\./.test(w) || /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|Spanish|Christmas|New Year)\b/.test(w) || /\b(Christmas|New Year|Spanish|English)\b/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
+  function buscarIngles(obj, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    for (var i = 0; i < dic.length; i++) {
+      var d = dic[i], ens = String(d[1]).split('|');
+      if (!ens.some(function (e) { return norm(e) === obj; })) continue;
+      return { texto: '«' + ens.filter(function (e) { return norm(e) === obj; })[0] + '» en español es «' + String(d[2]).toLowerCase() + '».', ej: [], mas: [], tipo: 'diccionario', palabra: { es: d[2], en: obj } };
+    }
+    return null;
+  }
   function buscarPalabra(obj, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     for (var i = 0; i < dic.length; i++) {

@@ -2225,15 +2225,22 @@
     wrap.appendChild(el('div', { class: 'ac-hub-hero' }, [
       el('p', { class: 'ac-hub-eyebrow', text: 'Cursos de inglés paso a paso' }),
       el('h1', { class: 'ac-hub-h1', 'data-focus': '', text: 'Academia Inglés con Leo' }),
-      el('p', { class: 'ac-hub-lead', text: 'Aprende inglés con cursos cortos y ordenados: el Profe Leo te explica cada tema paso a paso, practicas con ejercicios que se corrigen al momento y, al final, apruebas una evaluación y ganas tu insignia.' }),
-      el('ul', { class: 'ac-hub-stats', 'aria-label': 'La academia en números' }, [
-        el('li', null, [el('strong', { text: String(lista.length) }), el('span', { text: 'cursos en 3 etapas' })]),
-        el('li', null, [el('strong', { text: String(lecciones) }), el('span', { text: 'lecciones interactivas' })]),
-        el('li', null, [el('strong', { text: String(lista.length) }), el('span', { text: 'evaluaciones con insignia' })]),
-        el('li', null, [el('strong', { text: String(gratis.length) }), el('span', { text: gratis.length === 1 ? 'curso gratis completo' : 'cursos gratis completos' })])
+      el('p', { class: 'ac-hub-lead', text: 'Cursos cortos y ordenados: el Profe Leo te explica, practicas con ejercicios que se corrigen al momento y ganas tu insignia.' }),
+      /* 3 dic 2026 (pedido de Leo): el botón para empezar va ARRIBA, sin tener que bajar. Las cifras pasan a una línea corta
+         debajo y el atajo a la membresía queda como enlace discreto (antes era el primer botón, naranja). */
+      gratis[0] ? el('a', { href: '#/curso/' + gratis[0].id, class: 'ac-btn ac-btn-primary ac-btn-wide ac-hub-start', onclick: function(){ track('inicio_gratis', { curso: gratis[0].id, origen: 'portada_arriba' }); } },
+        ['Empieza gratis con ' + gratis[0].name + ' ', el('span', { 'aria-hidden': 'true', text: '→' })]) : null,
+      gratis[1] ? el('p', { class: 'ac-hub-alt' }, ['¿Ya sabes lo básico? ', el('a', { href: '#/curso/' + gratis[1].id, onclick: function(){ track('inicio_gratis', { curso: gratis[1].id, origen: 'portada_arriba' }); }, text: 'Empieza con ' + gratis[1].name })]) : null,
+      mode === 'anon' ? el('p', { class: 'ac-hub-alt' }, ['¿Ya tienes cuenta? ', el('a', { href: 'miembros.html?volver=' + encodeURIComponent('academia.html'), text: 'Inicia sesión' })]) : null,
+      el('div', { class: 'ac-hub-riso' }, [
+        el('img', { src: 'riso/img/riso-neutro.webp', alt: '', width: '40', height: '48', loading: 'lazy' }),
+        el('p', null, ['Riso, el asistente del Profe Leo, te acompaña en cada lección.'])
       ]),
-      /* Atajo a la membresía arriba (antes solo estaba al final, después de los 12 cursos). No es una barra flotante. */
-      el('a', { href: PAY_URL, class: 'ac-hub-topmem' }, ['Todos los ' + lista.length + ' cursos por US$2 al mes ', el('span', { 'aria-hidden': 'true', text: '→' })])
+      el('p', { class: 'ac-hub-mini', 'aria-label': 'La academia en números' }, [
+        el('strong', { text: String(lista.length) }), ' cursos en 3 etapas · ', el('strong', { text: String(lecciones) }), ' lecciones · ',
+        el('strong', { text: String(gratis.length) }), gratis.length === 1 ? ' curso gratis' : ' cursos gratis', ' · ',
+        el('a', { href: PAY_URL, class: 'ac-hub-topmem-link', text: 'todos por US$2 al mes' })
+      ])
     ]));
 
     /* 2. Empieza gratis: los cursos gratis con el mismo protagonismo */
@@ -2266,7 +2273,7 @@
       ]));
     });
     free.appendChild(grid);
-    if(mode === 'anon') free.appendChild(el('p', { class: 'ac-hub-login' }, ['¿Ya tienes cuenta? ', el('a', { href: 'miembros.html?volver=' + encodeURIComponent('academia.html'), text: 'Inicia sesión' })]));
+    /* (el enlace para iniciar sesión ahora está arriba, junto al botón de empezar) */
     wrap.appendChild(free);
 
     /* 3. La ruta completa, en el orden pedagógico de siempre */
