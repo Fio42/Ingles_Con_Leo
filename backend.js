@@ -368,6 +368,12 @@ const LeoBackend = (function(){
     // del navegador ni hacer una llamada adicional.
     // Otro dispositivo de la misma cuenta pudo practicar hoy: el servidor suma sobre SU conteo (nunca lo baja) y devolvemos el valor
     // real para que esta página también pare en el límite global. Sin cambios de esquema: lee y escribe las mismas columnas de siempre.
+    // Contador en el SERVIDOR (3 dic 2026): free_count_bump suma de a 1, nunca baja y marca las fechas que usan los correos.
+    // Si la funcion todavia no existe (o falla la red), sigue el camino anterior de siempre.
+    try{
+      const rb = await sb.rpc('free_count_bump', { p_today: dateStr });
+      if(rb && !rb.error && typeof rb.data === 'number') return Math.max(count, rb.data);
+    }catch(e){}
     try{
       const cur = await sb.from('profiles').select('free_daily_count, free_daily_date').eq('id', session.user.id).maybeSingle();
       const row = cur && cur.data;
