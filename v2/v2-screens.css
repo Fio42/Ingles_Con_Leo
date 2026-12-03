@@ -363,3 +363,13 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
   .k-scope .v2-free-card{grid-template-columns:1fr;grid-template-areas:"em" "t" "go";align-content:start}
   .k-scope .v2-free-card__go{align-self:end}
 }
+/* Fase 2 del sistema diario (3 dic 2026): meta de hoy de la cuenta gratis */
+.k-scope .v2-hoy__dots{display:flex;gap:6px;margin:10px 0 8px}
+.k-scope .v2-hoy__dots i{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.28)}
+.k-scope .v2-hoy__dots i.k-is-on{background:#2FD08A}
+.k-scope .v2-hoy__why{margin:0 0 12px;color:rgba(255,255,255,.92);font-size:.95rem}
+.k-scope .v2-hoy__sem{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
+.k-scope .v2-hoy__sem .k-week{flex:1;margin:0}
+.k-scope .v2-hoy__sem .k-week span{color:rgba(255,255,255,.8)}
+.k-scope .v2-hoy__racha{display:inline-flex;align-items:center;gap:4px;color:#fff;font-weight:var(--k-fw-black)}
+.k-scope .v2-hoy h2,.k-scope .v2-hoy .v2-hoy__why{max-width:none}

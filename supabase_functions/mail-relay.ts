@@ -9,9 +9,10 @@
 // Asi, si Resend pausa los envios, el cambio es UN solo secreto
 // (ver docs en DEVLOG 2026-11-15), sin tocar codigo.
 //
-// Hoy NO esta en uso: los correos siguen saliendo directo por Resend.
-// Solo se usa cuando se configura MAIL_API_URL (apuntando a esta
-// funcion) en las funciones criticas.
+// Uso (3 dic 2026): los correos de MARKETING (racha, encuesta, empujones de
+// cuenta gratis y reactivacion) llegan aqui cuando existe el secreto
+// MARKETING_MAIL_URL, y salen por Brevo con cupo diario. Contrasena, pagos y
+// bienvenida siguen directo por Resend.
 //
 // Autenticacion: Authorization: Bearer <RESEND_API_KEY> (la misma llave
 // que ya usan las demas funciones; no hay secretos nuevos para llamarla).
@@ -67,7 +68,17 @@ Deno.serve(async (req: Request) => {
       if (!allowed.length) return json({ ok: true, skipped: true, reason: 'direccion_bloqueada' }, 200)
     }
 
-    // 2) Entrega por el proveedor activo.
+    // 2) Cupo diario del proveedor (3 dic 2026): Brevo gratis permite 300 correos al dia. Los correos de marketing
+    //    se detienen al llegar a BREVO_DAILY_LIMIT (280 por defecto, con margen) y quien llama los reintenta otro dia.
+    //    Los criticos y transaccionales NUNCA se frenan por cupo.
+    if (MAIL_PROVIDER === 'brevo' && flow !== 'critical' && flow !== 'transactional') {
+      const limit = Math.max(1, parseInt(Deno.env.get('BREVO_DAILY_LIMIT') ?? '280', 10) || 280)
+      const { data: okCupo, error: cupoErr } = await supabase.rpc('mail_quota_take', { p_provider: 'brevo', p_n: allowed.length, p_limit: limit })
+      if (cupoErr) return json({ error: 'base de datos' }, 500) // quien llama reintenta; no se manda a ciegas
+      if (okCupo !== true) return json({ error: 'cupo_diario', provider: 'brevo' }, 429)
+    }
+
+    // 3) Entrega por el proveedor activo.
     const out = { ...mail, to: allowed.map((r) => r.raw) }
     if (MAIL_PROVIDER === 'brevo') return await sendBrevo(out, allowed)
     const res = await fetch('https://api.resend.com/emails', {

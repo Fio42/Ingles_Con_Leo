@@ -54,7 +54,7 @@ function evalTerm(row, t){
 }
 function makeSupabase(extra){
   return {
-    rpc: async (name, args) => name === 'internal_secret_ok' ? { data: args.p_secret === 'ok', error: null } : { data: null, error: null },
+    rpc: async (name, args) => name === 'internal_secret_ok' ? { data: args.p_secret === 'ok', error: null } : name === 'learning_profile' ? { data: state.lp || null, error: null } : { data: null, error: null },
     auth: { getUser: async tok => tok === 'tok' ? { data: { user: { id: (extra && extra.userId) || 'u1', email: 'a@x.com' } }, error: null } : { data: null, error: { message: 'bad' } } },
     from(table){
       const rows = state.db[table] || (state.db[table] = []);
@@ -97,6 +97,13 @@ function loadTs(file, extra){
     const names = [...core.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
     src = src.replace(/^import \* as RC .*$/m, '');
     src = 'const RC = (() => {\n' + core.replace(/^export /gm, '') + '\nreturn { ' + names.join(', ') + ' };\n})();\n' + src;
+  // Seguimiento educativo (3 dic 2026): learning-email-core.mjs se inyecta igual, como objeto LC.
+  if(/^import \* as LC /m.test(src)){
+    const lc = read('supabase_functions/learning-email-core.mjs');
+    const lcNames = [...lc.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
+    src = src.replace(/^import \* as LC .*$/m, '');
+    src = 'const LC = (() => {\n' + lc.replace(/^export /gm, '') + '\nreturn { ' + lcNames.join(', ') + ' };\n})();\n' + src;
+  }
   }
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const served = [];
@@ -154,7 +161,7 @@ function user(over, life){
     last_marketing_email_at: null, email_invalid: false, email_opt_out_at: null, display_name: 'Ana',
   }, over || {});
 }
-function reset(mk){ state.now = Date.parse('2026-11-17T18:00:00.000Z'); state.db.profiles = mk ? mk() : []; state.db.progress_sessions = []; state.mails = []; state.resendFail = false; }
+function reset(mk){ state.now = Date.parse('2026-11-17T18:00:00.000Z'); state.db.profiles = mk ? mk() : []; state.db.progress_sessions = []; state.mails = []; state.resendFail = false; state.lp = null; }
 const P = () => state.db.profiles[0];
 const PREVIEW_DIR = process.env.PREVIEW_DIR || '';
 const previews = [];
@@ -187,6 +194,17 @@ for(let i = 0; i < 7; i++){
     previews[i] = state.mails[0];
   });
 }
+test('SEGUIMIENTO EDUCATIVO: con una dificultad real el correo la menciona y su boton lleva a ESA practica; sin perfil, el correo de siempre', async () => {
+  reset(() => [user({}, { long_term_count: '0' })]);
+  state.lp = { member: false, level: 'facil', practiced_today: false, difficulties: [{ tema: 'do-does', label: 'DO y DOES', fails: 3, answers: 5, free_practice: true }], strengths: [], recent: [], courses: [] };
+  await callCron(NUDGE);
+  assert.strictEqual(state.mails.length, 1);
+  assert(/DO y DOES<\/strong> te costó un poquito/.test(state.mails[0].html), 'menciona la dificultad');
+  assert(state.mails[0].html.includes('practica.html?skill=grammar&amp;tema=do-does') || state.mails[0].html.includes('practica.html?skill=grammar&tema=do-does'), 'boton a la practica del tema');
+  reset(() => [user({}, { long_term_count: '0' })]);
+  await callCron(NUDGE);
+  assert.strictEqual(state.mails.length, 1); assert(!/te costó/.test(state.mails[0].html), 'sin perfil: correo general');
+});
 test('Despues del correo 7 la secuencia se detiene sola (no da la vuelta)', async () => {
   reset(() => [user({}, { long_term_count: '7', long_term: ago(24 * 20) })]); await callCron(NUDGE); assert.strictEqual(state.mails.length, 0);
 });

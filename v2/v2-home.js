@@ -183,6 +183,32 @@
   var PASADO_SIMPLE_PUBLICO = true;   // Pasado simple lanzado el 30-nov (segundo curso gratis)
   var pvScreen = null;
   function guiaCerrada(){ try{ return localStorage.getItem('icl.riso.guia') === 'cerrada'; }catch(e){ return false; } }
+  /* FASE 2 del sistema diario (3 dic 2026): Inicio de la cuenta gratis = su meta de hoy (los 6 ejercicios) con UN boton principal.
+     Orden del boton: practica de hoy (con el repaso de lo que le costo, si hay ejercicios nuevos de ese tema) mientras le queden
+     ejercicios; con la meta cumplida, el curso empezado ocupa el lugar principal (tarjeta de abajo). Todo sale de datos reales
+     (contador del dia, sesiones y errores de su cuenta). Interruptor: HOY_GRATIS_V1 = false vuelve al Inicio anterior. */
+  var HOY_GRATIS_V1 = true, hoyPrimario = false;
+  var hoyUsed = 0;
+  function hoyGratis(nEj, remoto){
+    var used = 0, p = null, plan = null;
+    try{ used = Math.max(0, Math.min(nEj, Math.max(typeof getFreeAcctExerciseCount === 'function' ? getFreeAcctExerciseCount() : 0, remoto || 0))); }catch(e){}
+    hoyUsed = used;
+    try{ p = V2D.practice(); }catch(e){}
+    try{ plan = typeof dailyTomorrowPlan === 'function' ? dailyTomorrowPlan() : null; }catch(e){}
+    var done = used >= nEj, dots = '';
+    hoyPrimario = !done;
+    for(var i = 0; i < nEj; i++) dots += '<i class="' + (i < used ? 'is-on' : '') + '"></i>';
+    var href = (plan && plan.href) ? plan.href : 'practica.html?empezar=1';
+    var why = done ? 'Meta cumplida. Mañana te esperan ' + nEj + ' ejercicios nuevos' + (plan ? ', con el repaso de ' + esc(plan.label) : '') + '.'
+      : plan ? 'Hoy incluye ejercicios nuevos de <b>' + esc(plan.label) + '</b>, el tema que te costó.'
+      : 'Unos 5 minutos, con la explicación del Profe Leo.';
+    var racha = p && p.any ? '<div class="v2-hoy__sem">' + weekHTML(p) + (p.streak ? '<span class="v2-hoy__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b>' + p.streak + (p.streak === 1 ? ' día' : ' días') + '</b></span>' : '') + '</div>' : '';
+    return '<section class="v2-next v2-hoy" aria-labelledby="v2HoyGT"><span class="v2-next__eyebrow">Tu meta de hoy</span>' +
+      '<h2 id="v2HoyGT">' + used + ' de ' + nEj + ' ejercicios</h2><div class="v2-hoy__dots" aria-hidden="true">' + dots + '</div>' +
+      '<p class="v2-hoy__why">' + why + '</p>' +
+      (done ? '' : '<a class="btn btn--lg btn--block btn--hero" href="' + href + '" data-v2-free data-hoy-continuar>' + (used ? 'Continuar mi práctica' : 'Empezar mi práctica') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>') +
+      racha + '</section>';
+  }
   function renderPreview(){
     var pv = d.getElementById('memberPreview'); if(!pv || pvScreen) return;
     var lapsed = pv.classList.contains('is-lapsed'), name = V2D.name();
@@ -195,9 +221,9 @@
     if(vis('previewAcademia')){ FREE.push({ id: 'to-be', name: 'TO BE', sub: '5 lecciones, evaluación e insignia' }); if(PASADO_SIMPLE_PUBLICO) FREE.push({ id: 'pasado-simple', name: 'Pasado simple', sub: '5 lecciones, evaluación e insignia' }); }
     var shapeOf = function(id){ try{ var i = V2D.courseOrder().indexOf(id); for(var k = 0; k < K.STAGES.length; k++){ if(i >= K.STAGES[k].from && i < K.STAGES[k].to) return K.STAGES[k].shape; } }catch(e){} return 'circle'; };
     var nEj = (typeof FREE_USER_DAILY_LIMIT === 'number' ? FREE_USER_DAILY_LIMIT : 6);
-    var freeGrid = '<section class="v2-stack-sm" aria-labelledby="v2FreeT"><h2 class="v2-eyebrow" id="v2FreeT">Gratis con tu cuenta</h2><div class="v2-free-grid">' +
-      '<a class="v2-free-card v2-free-card--practica" href="practica.html?empezar=1" data-v2-free><span class="v2-free-card__em v2-free-card__ic" aria-hidden="true">' + ((A.HERO && A.HERO.practicar) || (A.NAV_ICO || {}).practicar || '') + '</span>' +
-        '<span class="v2-free-card__t"><small>Tu práctica de hoy</small><b>' + nEj + ' ejercicios al día</b><em>Con la explicación del Profe Leo</em></span><span class="btn btn--sm v2-free-card__go">Practicar ahora</span></a>' +
+    var freeGrid = '<section class="v2-stack-sm" aria-labelledby="v2FreeT"><h2 class="v2-eyebrow" id="v2FreeT">' + (HOY_GRATIS_V1 && !lapsed ? 'Cursos gratis con tu cuenta' : 'Gratis con tu cuenta') + '</h2><div class="v2-free-grid">' +
+      (HOY_GRATIS_V1 && !lapsed ? '' : '<a class="v2-free-card v2-free-card--practica" href="practica.html?empezar=1" data-v2-free><span class="v2-free-card__em v2-free-card__ic" aria-hidden="true">' + ((A.HERO && A.HERO.practicar) || (A.NAV_ICO || {}).practicar || '') + '</span>' +
+        '<span class="v2-free-card__t"><small>Tu práctica de hoy</small><b>' + nEj + ' ejercicios al día</b><em>Con la explicación del Profe Leo</em></span><span class="btn btn--sm v2-free-card__go">Practicar ahora</span></a>') +
       FREE.map(function(c){ return '<a class="v2-free-card" href="academia.html#/curso/' + c.id + '" data-free-go="' + c.id + '"><span class="v2-free-card__em" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 56 }) + '</span>' +
         '<span class="v2-free-card__t"><small>Curso completo gratis</small><b>' + esc(c.name) + '</b><em data-free-st="' + c.id + '">' + c.sub + '</em></span><span class="btn btn--sm btn--secondary v2-free-card__go" data-free-btn="' + c.id + '">Ver el curso</span></a>'; }).join('') +
       '</div></section>';
@@ -206,8 +232,9 @@
     var act = d.getElementById('previewActivateBtn');
     var html = '<div class="v2-screen v2-home v2-stack v2-preview-home">' +
       '<header><h1 class="v2-h1">Hola' + (name ? ', ' + esc(name) : '') + '</h1><p class="v2-sub">' + (lapsed ? 'Tu membresía no está activa. Tu progreso y tus insignias siguen aquí.' : 'Tu cuenta gratis está lista.') + '</p></header>' +
+      (HOY_GRATIS_V1 && !lapsed ? hoyGratis(nEj) : '') +
       '<div data-free-mision></div>' +
-      (FREE.length ? freeGrid :
+      (FREE.length ? freeGrid : HOY_GRATIS_V1 && !lapsed ? '' :
       '<section class="v2-next" aria-labelledby="v2PvT"><span class="v2-next__eyebrow">' + (lapsed ? 'Mientras tanto, gratis' : 'Tu práctica de hoy') + '</span>' +
         '<h2 id="v2PvT">' + nEj + ' ejercicios gratis al día</h2><p>Con la explicación del Profe Leo. Tu racha y tu progreso quedan guardados.</p><div class="v2-next__meta"></div>' +
         '<a class="btn btn--lg btn--block" href="practica.html?empezar=1" data-v2-free>Practicar ahora</a></section>') +
@@ -230,6 +257,14 @@
     if(grid && slot) slot.appendChild(grid);
     pv.classList.add('v2-pv-on');
     pvScreen = el;
+    /* El contador del día también viaja con la cuenta (otro dispositivo): si el servidor sabe de más ejercicios, se corrige la meta. */
+    if(HOY_GRATIS_V1 && !lapsed && typeof LeoBackend !== 'undefined' && LeoBackend.getMemberProfile) Promise.resolve(LeoBackend.getMemberProfile()).then(function(pf){
+      try{
+        var hoy = typeof todayStr === 'function' ? todayStr() : '';
+        if(!pf || pvScreen !== el || pf.free_daily_date !== hoy || !(pf.free_daily_count > hoyUsed)) return;
+        var old = el.querySelector('.v2-hoy'); if(old) old.replaceWith(K.h(hoyGratis(nEj, pf.free_daily_count)));
+      }catch(e){}
+    }, function(){});
     /* Avance real de los cursos gratis: estado de cada tarjeta y, si hay uno empezado, «Tu clase de hoy» arriba */
     if(FREE.length) Promise.resolve(V2D.academy()).then(function(courses){
       if(!courses || pvScreen !== el) return;
@@ -244,7 +279,7 @@
         var n = Math.min(pk.done + 1, pk.total);
         slot.outerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(pk.id, { shape: shapeOf(pk.id), size: 112 }) + '</div>' +
           '<span class="v2-next__eyebrow">Tu clase de hoy</span><h2 id="v2MissionT">' + esc(pk.title) + '</h2>' + profe('Lección ' + n + ' de ' + pk.total) + segs(pk, n) +
-          '<a class="btn btn--lg btn--block btn--hero" href="academia.html#/curso/' + pk.id + '/leccion/' + n + '" data-free-continuar>Continuar lección <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
+          '<a class="btn btn--lg btn--block ' + (hoyPrimario ? 'btn--secondary' : 'btn--hero') + '" href="academia.html#/curso/' + pk.id + '/leccion/' + n + '" data-free-continuar>Continuar lección <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
       }
     }, function(){});
     el.addEventListener('click', function(e){

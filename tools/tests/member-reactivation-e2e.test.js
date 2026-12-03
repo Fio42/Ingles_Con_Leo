@@ -105,6 +105,13 @@ function loadTs(file){
   const names = [...core.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
   src = src.replace(/^import \* as RC .*$/m, '');
   src = 'const RC = (() => {\n' + core.replace(/^export /gm, '') + '\nreturn { ' + names.join(', ') + ' };\n})();\n' + src;
+  // Seguimiento educativo (3 dic 2026): learning-email-core.mjs se inyecta igual, como objeto LC.
+  if(/^import \* as LC /m.test(src)){
+    const lc = read('supabase_functions/learning-email-core.mjs');
+    const lcNames = [...lc.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
+    src = src.replace(/^import \* as LC .*$/m, '');
+    src = 'const LC = (() => {\n' + lc.replace(/^export /gm, '') + '\nreturn { ' + lcNames.join(', ') + ' };\n})();\n' + src;
+  }
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const served = [];
   const sb = makeSupabase();

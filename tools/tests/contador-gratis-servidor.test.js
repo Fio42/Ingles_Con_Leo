@@ -3,7 +3,7 @@
    Corre con: LEO_PGLITE_DIR=<carpeta con @electric-sql/pglite> node tools/tests/contador-gratis-servidor.test.js */
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const H = require('./academia-pg-helpers.js');
-const MIG = process.env.LEO_MIG_DIR || path.join(H.root, 'private', 'migraciones_pendientes');
+const MIG = process.env.LEO_MIG_DIR || path.join(H.root, 'private', 'migraciones_aplicadas');
 let ok = 0, bad = 0;
 async function test(n, f){ try{ await f(); ok++; console.log('  ok  ' + n); }catch(e){ bad++; console.log('FALLA ' + n + '\n  ' + (e.stack || e).toString().split('\n').slice(0, 3).join('\n  ')); } }
 (async () => {

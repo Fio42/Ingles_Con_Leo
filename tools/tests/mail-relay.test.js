@@ -14,7 +14,9 @@ function load(env, supp, opts){
   const src = fs.readFileSync(path.join(root, 'supabase_functions', 'mail-relay.ts'), 'utf8').replace(/^import .*createClient.*$/m, '');
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const calls = []; let served;
-  const sb = { from(){ return { select(){ return { async in(c, vals){ if(opts.dbError) return { data: null, error: { message: 'x' } }; return { data: supp.filter(r => vals.includes(r.email)), error: null }; } }; } }; } };
+  const quota = opts.quota || { n: 0 }; const rpcs = [];
+  const sb = { async rpc(fn, a){ rpcs.push({ fn, a }); if(opts.rpcError) return { data: null, error: { message: 'x' } }; if(quota.n + a.p_n > a.p_limit) return { data: false, error: null }; quota.n += a.p_n; return { data: true, error: null }; },
+    from(){ return { select(){ return { async in(c, vals){ if(opts.dbError) return { data: null, error: { message: 'x' } }; return { data: supp.filter(r => vals.includes(r.email)), error: null }; } }; } }; } };
   const fakeFetch = async (url, init) => {
     calls.push({ url, init, body: JSON.parse(init.body) });
     if(url.includes('brevo')) return new Response(JSON.stringify(opts.brevoFail ? { message: 'bad' } : { messageId: '<b1@brevo>' }), { status: opts.brevoFail ? 400 : 201 });
@@ -23,7 +25,7 @@ function load(env, supp, opts){
   const ctx = { exports: {}, console: { log(){}, error(){}, warn(){} }, TextEncoder, Request, Response, URL, JSON, Promise, Set, Map, Math, Number, String, Array, Object, Date, fetch: fakeFetch,
     Deno: { env: { get: k => Object.prototype.hasOwnProperty.call(env, k) ? env[k] : undefined }, serve: h => { served = h; } }, createClient: () => sb };
   vm.createContext(ctx); vm.runInContext(js, ctx);
-  return { handler: served, calls };
+  return { handler: served, calls, rpcs, quota };
 }
 const MAIL = { from: 'Inglés con Leo <hola@inglesconleo.com>', to: ['ana@x.com'], subject: 'Hola', html: '<p>hi</p>', reply_to: 'leo@inglesconleo.com', tags: [{ name: 'flow', value: 'access' }] };
 const post = (h, mail, o) => { o = o || {}; const headers = { 'Content-Type': 'application/json' }; if(o.auth !== null) headers.Authorization = o.auth || 'Bearer ' + KEY; if(o.flow) headers['x-mail-flow'] = o.flow;
@@ -53,6 +55,22 @@ test('proveedor brevo: formato de la API de Brevo (sender, to, htmlContent, repl
   const c = h.calls[0]; assert.strictEqual(c.url, 'https://api.brevo.com/v3/smtp/email'); assert.strictEqual(c.init.headers['api-key'], 'xkeysib-test'); assert(!/Authorization/i.test(Object.keys(c.init.headers).join()));
   assert.deepStrictEqual(c.body.sender, { email: 'hola@inglesconleo.com', name: 'Inglés con Leo' }); assert.deepStrictEqual(c.body.to, [{ email: 'ana@x.com' }]); assert.strictEqual(c.body.htmlContent, '<p>hi</p>');
   assert.deepStrictEqual(c.body.replyTo, { email: 'leo@inglesconleo.com', name: 'Inglés con Leo' }) /* Brevo exige name en replyTo */; assert.deepStrictEqual(c.body.tags, ['flow:access']); assert.strictEqual(c.body.subject, 'Hola');
+});
+test('CUPO Brevo: el marketing se frena al llegar al limite (429, no sale nada); critico y transaccional nunca se frenan', async () => {
+  const env = ENV({ MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', BREVO_DAILY_LIMIT: '2' });
+  const h = load(env, [], { quota: { n: 0 } });
+  assert.strictEqual((await post(h, MAIL, { flow: 'marketing' })).status, 200);
+  assert.strictEqual((await post(h, MAIL, { flow: 'marketing' })).status, 200);
+  const r = await post(h, MAIL, { flow: 'marketing' }); assert.strictEqual(r.status, 429); assert.strictEqual((await r.json()).error, 'cupo_diario');
+  assert.strictEqual(h.calls.length, 2, 'el tercero no sale');
+  assert.strictEqual((await post(h, MAIL, { flow: 'critical' })).status, 200);
+  assert.strictEqual((await post(h, MAIL, { flow: 'transactional' })).status, 200);
+  assert.strictEqual(h.calls.length, 4); assert.strictEqual(h.rpcs.length, 3, 'solo el marketing consulta el cupo');
+});
+test('CUPO: si la base falla, el marketing NO sale a ciegas (500, quien llama reintenta); con Resend no se usa cupo', async () => {
+  const h = load(ENV({ MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k' }), [], { rpcError: true });
+  assert.strictEqual((await post(h, MAIL, { flow: 'marketing' })).status, 500); assert.strictEqual(h.calls.length, 0);
+  const h2 = load(ENV(), []); assert.strictEqual((await post(h2, MAIL, { flow: 'marketing' })).status, 200); assert.strictEqual(h2.rpcs.length, 0);
 });
 test('brevo sin BREVO_API_KEY: 500 y no sale nada; error de Brevo: se devuelve el error (quien llama reintenta)', async () => {
   const h = load(ENV({ MAIL_PROVIDER: 'brevo' }), []); assert.strictEqual((await post(h, MAIL, { flow: 'critical' })).status, 500); assert.strictEqual(h.calls.length, 0);

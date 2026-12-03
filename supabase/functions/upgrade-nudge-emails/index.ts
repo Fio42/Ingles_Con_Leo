@@ -227,6 +227,9 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import * as RC from './member-reactivation-core.mjs'
+// Seguimiento educativo (3 dic 2026): bloque personalizado con el perfil de aprendizaje del servidor. Lógica pura y probada
+// en learning-email-core.mjs (tools/tests/correo-seguimiento-educativo.test.js).
+import * as LC from './learning-email-core.mjs'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -1351,6 +1354,15 @@ async function sendIfStillEligible(
     content = EMAIL_CONTENT[key]
   }
 
+  // Seguimiento educativo (3 dic 2026): con lo que el sitio sabe de este alumno (public.learning_profile, la misma
+  // fuente que usarán la pantalla Hoy, Mi ruta y Riso). Si ya practicó hoy, el recordatorio de volver no se manda.
+  // Si el perfil no responde, el correo sale igual que siempre (nunca se bloquea un envío por esto).
+  if (!expectedIsMember && LC.PERSONAL_KEYS.has(key)) {
+    const lp = await learningProfile(userId)
+    if (!manual && LC.shouldSkipReminder(key, lp)) return false
+    content = LC.applyLearning(content, LC.learningBlock(lp, P))
+  }
+
   // Bienvenida: reserva atómica antes de mandar (welcome_claimed_at con
   // lease de WELCOME_CLAIM_LEASE_MINUTES). Si el trigger llega dos veces
   // o coincide con el Cron, solo quien gana la reserva la manda.
@@ -1510,6 +1522,19 @@ function cleanFirstName(raw: string | null | undefined): string {
 
 // Pone el nombre en el saludo ("¡Hola, Ana! 👋") y, si el correo tiene
 // titleWithName, también en el título. Sin nombre, devuelve el correo tal cual.
+// Perfil de aprendizaje del alumno (solo lectura, máx. 4 s). null si falla: el correo sale con su texto general.
+async function learningProfile(userId: string): Promise<any> {
+  try {
+    const r = await Promise.race([
+      supabase.rpc('learning_profile', { p_uid: userId }),
+      new Promise((res) => setTimeout(() => res({ data: null, error: 'timeout' }), 4000)),
+    ]) as any
+    return r && !r.error && r.data && typeof r.data === 'object' ? r.data : null
+  } catch (_) {
+    return null
+  }
+}
+
 function personalize(c: EmailContent, rawName: string | null | undefined): EmailContent {
   const name = cleanFirstName(rawName)
   if (!name) return c
