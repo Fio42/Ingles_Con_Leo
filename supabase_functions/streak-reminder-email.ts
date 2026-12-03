@@ -43,6 +43,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
+// Correos de marketing (no criticos): si existe el secreto MARKETING_MAIL_URL (la funcion mail-relay),
+// salen por ese relevo (hoy Brevo) y NO gastan el cupo diario de Resend (100 al dia en el plan gratis),
+// que queda reservado para contrasena, pagos y bienvenida de miembros. Sin el secreto, todo sigue igual.
+// Revertir: borrar el secreto MARKETING_MAIL_URL en Supabase.
+const MARKETING_MAIL_URL = (Deno.env.get('MARKETING_MAIL_URL') ?? '').startsWith('https://') ? Deno.env.get('MARKETING_MAIL_URL')! : 'https://api.resend.com/emails'
 
 const FROM_EMAIL = 'Inglés con Leo <hola@inglesconleo.com>'
 const REPLY_TO_EMAIL = 'inglesconleoreal@gmail.com'
@@ -291,11 +296,12 @@ async function computeCurrentStreak(userId: string): Promise<number> {
 async function sendEmail(destinatario: string, streakCount: number, userId: string): Promise<boolean> {
   try {
     const links = await unsubLinks(userId)
-    const doFetch = () => fetch('https://api.resend.com/emails', {
+    const doFetch = () => fetch(MARKETING_MAIL_URL, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json',
+        'x-mail-flow': 'marketing',
       },
       body: JSON.stringify({
         from: FROM_EMAIL,

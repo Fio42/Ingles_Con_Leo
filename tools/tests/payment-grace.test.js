@@ -131,7 +131,7 @@ function stripe(opts){
   const row = () => db.rows.find(r => r.id === 'u1');
   async function send(type, obj, created){
     const body = JSON.stringify({ id: 'evt_' + Math.random(), type, created, data: { object: obj } });
-    const t = '1700000000', sig = nodeCrypto.createHmac('sha256', WH_SECRET).update(t + '.' + body).digest('hex');
+    const t = String(Math.floor(Date.now() / 1000)), sig = nodeCrypto.createHmac('sha256', WH_SECRET).update(t + '.' + body).digest('hex');
     return handler(new Request('https://x/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': `t=${t},v1=${sig}` }, body }));
   }
   const sub = (status, extra) => Object.assign({ id: 'sub_1', customer: 'cus_1', status, latest_invoice: 'in_1', items: { data: [{ current_period_end: H(24 * 30) }] } }, extra);

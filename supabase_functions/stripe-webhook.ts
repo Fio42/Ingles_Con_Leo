@@ -473,10 +473,17 @@ Deno.serve(async (req: Request) => {
   try {
     const rawBody = await req.text()
     const signatureHeader = req.headers.get('Stripe-Signature') || ''
-    const isValid = await verifyStripeSignature(rawBody, signatureHeader, STRIPE_WEBHOOK_SECRET)
-    if (!isValid) {
-      console.error('Firma de Stripe inválida, aviso ignorado.')
-      await reportServerError('webhook', 'stripe-webhook', 'Firma de Stripe invalida', 'bad_signature', 'warning')
+    const check = await verifyStripeSignature(rawBody, signatureHeader, STRIPE_WEBHOOK_SECRET)
+    if (check !== 'ok') {
+      // Mismo rechazo de siempre (400, no se procesa nada). Solo cambia el aviso, para saber de dónde vino:
+      //   sin_firma  -> no viene de Stripe (robots o pruebas): informativo
+      //   vencida    -> firma real pero vieja (más de 5 min): posible reenvío malicioso
+      //   no_coincide/mal_formada -> revisar el secreto STRIPE_WEBHOOK_SECRET si se repite
+      console.error('Firma de Stripe rechazada (' + check + '), aviso ignorado.')
+      const msg = check === 'sin_firma' ? 'Llamada sin firma de Stripe (no viene de Stripe)'
+        : check === 'vencida' ? 'Firma de Stripe vencida (mas de 5 minutos)'
+        : 'Firma de Stripe no coincide'
+      await reportServerError('webhook', 'stripe-webhook', msg, 'firma_' + check, check === 'sin_firma' ? 'info' : 'warning')
       return new Response('invalid signature', { status: 400 })
     }
 
@@ -587,17 +594,20 @@ Deno.serve(async (req: Request) => {
 // mismo cuerpo con el "signing secret" y comparándolo. Así nos
 // asegura que el aviso viene de Stripe y no de cualquiera que le
 // pegue a esta URL.
-async function verifyStripeSignature(payload: string, signatureHeader: string, secret: string): Promise<boolean> {
-  if (!signatureHeader || !secret) return false
-  const parts = Object.fromEntries(
-    signatureHeader.split(',').map((p) => {
-      const [k, v] = p.split('=')
-      return [k, v]
-    })
-  )
-  const timestamp = parts['t']
-  const expectedSig = parts['v1']
-  if (!timestamp || !expectedSig) return false
+async function verifyStripeSignature(payload: string, signatureHeader: string, secret: string): Promise<'ok' | 'sin_firma' | 'mal_formada' | 'vencida' | 'no_coincide'> {
+  if (!signatureHeader) return 'sin_firma'
+  if (!secret) return 'no_coincide'
+  // Stripe puede mandar VARIAS firmas v1 (cuando se rota el secreto): vale si coincide cualquiera.
+  let timestamp = ''
+  const firmas: string[] = []
+  for (const p of signatureHeader.split(',')) {
+    const i = p.indexOf('=')
+    if (i < 0) continue
+    const k = p.slice(0, i).trim(), v = p.slice(i + 1).trim()
+    if (k === 't') timestamp = v
+    else if (k === 'v1' && v) firmas.push(v)
+  }
+  if (!/^\d+$/.test(timestamp) || !firmas.length) return 'mal_formada'
 
   const signedPayload = `${timestamp}.${payload}`
   const key = await crypto.subtle.importKey(
@@ -612,7 +622,18 @@ async function verifyStripeSignature(payload: string, signatureHeader: string, s
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('')
 
-  return computedSig === expectedSig
+  if (!firmas.some((f) => timingSafeEqualHex(f, computedSig))) return 'no_coincide'
+  // Tolerancia recomendada por Stripe: 5 minutos. Cada reintento de Stripe trae fecha nueva, así que no afecta entregas reales.
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return 'vencida'
+  return 'ok'
+}
+
+// Comparación en tiempo constante (no revela cuántos caracteres coinciden).
+function timingSafeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let d = 0
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return d === 0
 }
 
 // ---- Plan comprado (2026-11-15) ----

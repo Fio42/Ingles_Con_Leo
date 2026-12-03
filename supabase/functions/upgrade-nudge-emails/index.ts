@@ -231,6 +231,11 @@ import * as RC from './member-reactivation-core.mjs'
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
+// Correos de marketing (no criticos): si existe el secreto MARKETING_MAIL_URL (la funcion mail-relay),
+// salen por ese relevo (hoy Brevo) y NO gastan el cupo diario de Resend (100 al dia en el plan gratis),
+// que queda reservado para contrasena, pagos y bienvenida de miembros. Sin el secreto, todo sigue igual.
+// Revertir: borrar el secreto MARKETING_MAIL_URL en Supabase.
+const MARKETING_MAIL_URL = (Deno.env.get('MARKETING_MAIL_URL') ?? '').startsWith('https://') ? Deno.env.get('MARKETING_MAIL_URL')! : 'https://api.resend.com/emails'
 
 const FROM_EMAIL = 'Inglés con Leo <hola@inglesconleo.com>'
 const REPLY_TO_EMAIL = 'inglesconleoreal@gmail.com'
@@ -1424,11 +1429,12 @@ async function sendEmailFor(key: EmailKey, to: string, userId: string, override?
 
 async function sendViaResend(to: string, subject: string, html: string, oneClickUnsubUrl: string): Promise<boolean> {
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const res = await fetch(MARKETING_MAIL_URL, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json',
+        'x-mail-flow': 'marketing',
       },
       body: JSON.stringify({
         from: FROM_EMAIL,
@@ -2458,9 +2464,9 @@ async function sendReactivationViaResend(
   step: number
 ): Promise<{ ok: boolean; id: string | null }> {
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const res = await fetch(MARKETING_MAIL_URL, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json', 'x-mail-flow': 'marketing' },
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [to],

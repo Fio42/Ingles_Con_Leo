@@ -655,7 +655,8 @@ test('pagos: activar miembro fallido = critical; firma inválida = solo warning;
     assert(/reportServerError\('payment', '[a-z-]+', 'Error activando miembro tras un pago', 'activate_' \+ \(error\.code \|\| 'db'\), 'critical'\)/.test(s), f);
     assert(/reportServerError\('payment', '[a-z-]+', 'Excepcion no controlada: ' \+ String\(\(e as Error\)\?\.message \?\? e\)\.slice\(0, 150\), 'exception', 'critical'\)\s+return new Response\('ok', \{ status: 200 \}\)/.test(s), f + ' catch externo');
   }
-  assert(/'bad_signature', 'warning'\)\s+return new Response\('invalid signature', \{ status: 400 \}\)/.test(read('supabase_functions/stripe-webhook.ts')));
+  // Stripe (3 dic 2026): el aviso distingue sin_firma (info) de vencida / no_coincide (warning); la respuesta sigue siendo 400.
+  assert(/'firma_' \+ check, check === 'sin_firma' \? 'info' : 'warning'\)\s+return new Response\('invalid signature', \{ status: 400 \}\)/.test(read('supabase_functions/stripe-webhook.ts')));
   assert(/'bad_signature', 'warning'\)\s+return new Response\('invalid signature', \{ status: 400 \}\)/.test(read('supabase_functions/paypal-webhook.ts')));
 });
 
