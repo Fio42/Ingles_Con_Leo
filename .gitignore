@@ -74,3 +74,5 @@ signing-key-info*.txt
 # Archivos internos: nunca al repositorio publico (2 dic 2026)
 _revision_commit/
 _push.patch
+_vista_previa_correos/
+docs/

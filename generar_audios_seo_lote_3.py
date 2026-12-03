@@ -1,3 +1,4 @@
+import sys as _sys; _sys.exit('Edge TTS retirado el 2 dic 2026 (decision de Leo): ya no se generan audios nuevos con Microsoft Edge. Usa el sistema central tools/audio (ver private/AUDIOS_PLAN.md).')  # BLOQUEO-EDGE
 """Genera los audios del Lote SEO 3 sin sobrescribir archivos existentes.
 
 Requiere edge-tts (ya usado por generar_audios_miembros.py). Los diálogos se
