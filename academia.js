@@ -2234,7 +2234,7 @@
       mode === 'anon' ? el('p', { class: 'ac-hub-alt' }, ['¿Ya tienes cuenta? ', el('a', { href: 'miembros.html?volver=' + encodeURIComponent('academia.html'), text: 'Inicia sesión' })]) : null,
       el('div', { class: 'ac-hub-riso' }, [
         el('img', { src: 'riso/img/riso-neutro.webp', alt: '', width: '40', height: '48', loading: 'lazy' }),
-        el('p', null, ['Riso, el asistente del Profe Leo, te acompaña en cada lección.'])
+        el('p', null, ['Riso AI, el asistente del Profe Leo, te acompaña en cada lección.'])
       ]),
       el('p', { class: 'ac-hub-mini', 'aria-label': 'La academia en números' }, [
         el('strong', { text: String(lista.length) }), ' cursos en 3 etapas · ', el('strong', { text: String(lecciones) }), ' lecciones · ',
