@@ -556,6 +556,12 @@ Deno.serve(async (req: Request) => {
       if (body && body.billing_sync === true) {
         return json(await billingSync(body.apply === true), 200)
       }
+      // Vista previa de los correos v2 con datos REALES de una cuenta de prueba del Profe Leo (funciona aunque
+      // EMAILS_PERSONAL_V2 esté apagado). Solo a correos propios (fiocchetta / inglesconleo / spanishbyleo), con
+      // «[Prueba]» en el asunto. No escribe nada: ni lifecycle_emails, ni el freno de 24 h, ni el grupo de control.
+      if (body && body.v2_preview === true) {
+        return json(await sendV2Preview(String(body.email || ''), String(body.group || '').toUpperCase()), 200)
+      }
       if (body && Array.isArray(body.manual_emails) && body.manual_emails.length && body.which) {
         const which = String(body.which) as EmailKey
         if (!PRIORITY_ORDER.includes(which)) {
@@ -718,6 +724,18 @@ Deno.serve(async (req: Request) => {
       }
       // 2) Reactivación 14/35/56. Primero se cierran ciclos de quien ya volvió.
       await closeReturnedCycles(p as unknown as Record<string, any>)
+      // Grupo E (v2) también para miembros: practicó en las últimas 48 h, sin otro correo en 7 días y sin
+      // otro E en 21. Que practicó 3+ días distintos en la semana se confirma al enviar (sendIfStillEligible).
+      if (PERSONAL_V2 && p.last_practice_at && hoursSince(p.last_practice_at, now) <= PV.V2.PROGRESS_RECENT_HOURS) {
+        const lcm = p.lifecycle_emails || {}
+        const gapOk = !lcm['progress_week'] || daysSince(lcm['progress_week'], now) >= PV.V2.PROGRESS_GAP_DAYS
+        const quietOk = !p.last_marketing_email_at || daysSince(p.last_marketing_email_at, now) >= PV.V2.PROGRESS_QUIET_DAYS
+        if (gapOk && quietOk && isGoodSendHour(now)) {
+          const didSend = await sendIfStillEligible(p.id, p.email, 'progress_week', true)
+          if (didSend) counts['progress_week'] = (counts['progress_week'] || 0) + 1
+        }
+        continue
+      }
       if (!reactEnabled || reactSent >= MAX_REACTIVATION_PER_RUN) continue
       // Filtro barato y seguro: quien practicó hace menos de 14 días sigue activo.
       const lp = p.last_practice_at ? new Date(p.last_practice_at).getTime() : null
@@ -826,7 +844,7 @@ const HTML_MEMBER_WELCOME = `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 <tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/icon-192.png" width="44" height="44" alt="Inglés con Leo" style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#FFFFFF; width:44px; height:44px; border:0; border-radius:10px;"></td>
 <td valign="middle" style="padding-left:12px; font-family:Arial, Helvetica, sans-serif;"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Inglés sin miedo</span></td>
 </tr></table></td></tr>
 <tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
@@ -1476,6 +1494,39 @@ async function sendIfStillEligible(
   return true
 }
 
+// ---------------- Vista previa v2 (cuentas de prueba del Profe Leo) ----------------
+const V2_PREVIEW_ALLOWED = /@(?:[a-z0-9-]+\.)*(?:inglesconleo|spanishbyleo)\.com$|fiocchetta/i
+async function sendV2Preview(email: string, group: string): Promise<Record<string, unknown>> {
+  if (!email || !V2_PREVIEW_ALLOWED.test(email)) return { ok: false, error: 'solo cuentas de prueba propias' }
+  if (!['A', 'B', 'E', 'F'].includes(group)) return { ok: false, error: 'group debe ser A, B, E o F' }
+  const { data: prof } = await supabase.from('profiles').select('id, is_member, display_name, email_opt_out_at, email_invalid').eq('email', email).maybeSingle()
+  if (!prof) return { ok: false, error: 'no existe esa cuenta' }
+  if (prof.email_opt_out_at || prof.email_invalid) return { ok: false, error: 'la cuenta está dada de baja o su correo es inválido: no se envía' }
+  const member = prof.is_member === true
+  const lp = (await learningProfile(prof.id)) || {}
+  let content: any = null
+  let note = ''
+  if (group === 'A') content = PV.contentA(member, P)
+  if (group === 'B') { content = PV.contentB(lp, P); if (!content) note = 'B no aplica: el perfil no muestra exactamente 1 día de práctica en 30 (active_days_30=' + (lp as any).active_days_30 + ')' }
+  if (group === 'E') {
+    const since = new Date(Date.now() - 7 * 86400000).toISOString()
+    const { data: ss } = await supabase.from('progress_sessions').select('created_at').eq('user_id', prof.id).gt('created_at', since).limit(500)
+    const days7 = PV.distinctDays((ss || []).map((r: any) => r.created_at))
+    content = PV.contentE(lp, days7, P)
+    if (!content) note = 'E no aplica: ' + days7 + ' días con práctica en los últimos 7 (se necesitan 3)'
+  }
+  if (group === 'F') {
+    if (!member) return { ok: false, error: 'F es para miembros' }
+    const never = !(lp as any).last_practice_at
+    content = PV.contentF(lp, never, P, await leoAiAvailable())
+  }
+  if (!content) return { ok: true, sent: false, note }
+  content = Object.assign({}, content, { subject: '[Prueba] ' + content.subject })
+  const links = await unsubLinks(prof.id)
+  const ok = await sendViaResend(email, content.subject, emailShell(personalize(content, prof.display_name), links.page), links.oneClick)
+  return { ok, sent: ok, group, member, kind: content.kind || null, cta: content.ctaUrl }
+}
+
 async function sendEmailFor(key: EmailKey, to: string, userId: string, override?: EmailContent): Promise<boolean> {
   const content = override || EMAIL_CONTENT[key]
   const links = await unsubLinks(userId)
@@ -1612,7 +1663,7 @@ function emailShell(c: EmailContent, unsubUrl: string): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 <tr><td bgcolor="#0B0F19" style="background-color:#0B0F19; border-radius:14px 14px 0 0; padding:18px 28px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle" width="44"><img src="https://inglesconleo.com/logo.png" width="44" height="44" alt="Leo" style="display:block; font-family:${FONT}; font-size:11px; color:#0B0F19; width:44px; height:44px; border:0; border-radius:22px; background-color:#FFFFFF;"></td>
+<td valign="middle" width="44"><img src="https://inglesconleo.com/icon-192.png" width="44" height="44" alt="Inglés con Leo" style="display:block; font-family:${FONT}; font-size:11px; color:#FFFFFF; width:44px; height:44px; border:0; border-radius:10px;"></td>
 <td valign="middle" style="padding-left:12px; font-family:${FONT};"><span style="font-size:17px; font-weight:bold; color:#FFFFFF;">Inglés con Leo</span><br><span style="font-size:12px; color:#9DB0FF;">Academia de inglés &middot; Inglés sin miedo</span></td>
 </tr></table></td></tr>
 <tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>

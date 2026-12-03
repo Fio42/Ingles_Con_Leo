@@ -392,6 +392,94 @@ test('E apagado: nunca sale', async () => {
   assert.strictEqual(mailsTo('eoff').length, 0);
 });
 
+
+test('E miembros: un miembro que practicó 3 días esta semana recibe su felicitación con botón a su sesión de hoy', async () => {
+  reset(); state.lp = {}; const id = pick('em', 'progress_week', false);
+  add(id, { last_practice_at: ago(0.3), last_marketing_email_at: ago(10) });
+  for(const d of [0.3, 1.5, 3]) state.db.progress_sessions.push({ user_id: id, created_at: ago(d), skill: 'grammar' });
+  lp(id, { member: true, active_days_30: 9, strengths: [{ tema: 'pasado-regulares', label: 'Pasado simple regular', pct: 88 }] });
+  await run();
+  const m = mailsTo(id)[0];
+  assert.ok(m, 'debió salir');
+  assert.match(m.subject, /Se nota tu avance/);
+  assert.match(m.html, /Pasado simple regular<\/strong> llevas 88 %/);
+  assert.match(m.html, /plan-estudio\.html\?empezar=1"/);
+  commonClosing(m.html);
+  assert.ok(row(id).lifecycle_emails.progress_week_v2);
+  assert.strictEqual(logs('sent', id).length, 0, 'no es una reactivación');
+});
+
+test('E miembros grupo de control: no recibe nada y queda marcado', async () => {
+  reset(); state.lp = {}; const id = pick('emc', 'progress_week', true);
+  add(id, { last_practice_at: ago(0.3), last_marketing_email_at: ago(10) });
+  for(const d of [0.3, 1.5, 3]) state.db.progress_sessions.push({ user_id: id, created_at: ago(d), skill: 'grammar' });
+  lp(id, { member: true, active_days_30: 9 });
+  await run();
+  assert.strictEqual(mailsTo(id).length, 0);
+  assert.ok(row(id).lifecycle_emails.progress_week_control);
+});
+
+test('BAJAS: quien se dio de baja, tiene el correo inválido o en pausa no recibe ningún correo v2', async () => {
+  reset(); state.lp = {};
+  const a = pick('ba', 'abandoned_signup', false), f2 = pick('bf', 'member_react_1', false), e = pick('be', 'progress_week', false);
+  free(a, { created_at: ago(30 / 24), lifecycle_emails: { welcome: ago(30 / 24) }, email_opt_out_at: ago(0.5) });
+  add(f2, { last_practice_at: ago(8), email_invalid: true }); lp(f2, { member: true });
+  add(e, { last_practice_at: ago(0.3), last_marketing_email_at: ago(10), email_paused_until: iso(state.now + 5 * D) });
+  for(const d of [0.3, 1.5, 3]) state.db.progress_sessions.push({ user_id: e, created_at: ago(d), skill: 'grammar' });
+  lp(e, { member: true, active_days_30: 9 });
+  await run();
+  assert.strictEqual(state.mails.length, 0, JSON.stringify(state.mails.map(m => m.to)));
+});
+
+test('SIN DUPLICADOS: tras el correo A no sale ningún otro en 24 h, y A nunca se repite', async () => {
+  reset(); state.lp = {}; const id = pick('d', 'abandoned_signup', false);
+  free(id, { created_at: ago(30 / 24), lifecycle_emails: { welcome: ago(30 / 24) } });
+  await run();
+  assert.strictEqual(mailsTo(id).length, 1);
+  for(let i = 0; i < 40; i++){ state.now += 0.5 * H; await run(); }
+  assert.strictEqual(mailsTo(id).length, 1, mailsTo(id).map(m => m.subject).join(' | '));
+  state.now += 3 * D; await run(); await run();
+  assert.strictEqual(mailsTo(id).filter(m => /3 minutos/.test(m.subject)).length, 1);
+});
+
+test('SIN DUPLICADOS en simultáneo: tres ejecuciones a la vez mandan un solo correo A', async () => {
+  reset(); state.lp = {}; const id = pick('s', 'abandoned_signup', false);
+  free(id, { created_at: ago(30 / 24), lifecycle_emails: { welcome: ago(30 / 24) } });
+  await Promise.all([call(), call(), call()]);
+  assert.strictEqual(mailsTo(id).length, 1);
+});
+
+test('VISTA PREVIA: solo a cuentas propias, con [Prueba], sin escribir nada ni contar en el freno', async () => {
+  reset(); state.lp = {};
+  free('ajeno', { created_at: ago(1) });
+  let r = await run({ v2_preview: true, email: 'ajeno@x.com', group: 'A' });
+  assert.strictEqual(r.ok, false); assert.strictEqual(state.mails.length, 0);
+  const own = free('leo', { email: 'prueba@inglesconleo.com', created_at: ago(1) });
+  const before = JSON.stringify(own);
+  r = await run({ v2_preview: true, email: 'prueba@inglesconleo.com', group: 'A' });
+  assert.strictEqual(r.sent, true);
+  assert.match(state.mails[0].subject, /^\[Prueba\] /);
+  assert.strictEqual(JSON.stringify(row('leo')), before, 'no escribe en el perfil');
+  r = await run({ v2_preview: true, email: 'prueba@inglesconleo.com', group: 'B' });
+  assert.strictEqual(r.sent, false); assert.match(r.note, /B no aplica/);
+  r = await run({ v2_preview: true, email: 'prueba@inglesconleo.com', group: 'F' });
+  assert.strictEqual(r.ok, false);
+  row('leo').email_opt_out_at = ago(0.1);
+  r = await run({ v2_preview: true, email: 'prueba@inglesconleo.com', group: 'A' });
+  assert.strictEqual(r.ok, false); assert.strictEqual(state.mails.length, 1);
+});
+
+test('PERMISOS: una cuenta gratis nunca recibe enlaces de miembros (plan de estudio, cursos de pago)', async () => {
+  reset(); state.lp = {}; const id = pick('pf', 'reactivation_3d', false);
+  free(id, { created_at: ago(5), lifecycle_emails: { welcome: ago(5), day1: ago(4), day3: ago(2) }, free_first_exercise_at: ago(4), free_last_practice_at: ago(4) });
+  lp(id, { active_days_30: 1, last_practice_at: ago(4), courses: [{ course: 'pronombres', title: 'Pronombres', free: false, lessons_done: 2 }] });
+  await run();
+  const m = mailsTo(id)[0];
+  assert.ok(m);
+  assert.doesNotMatch(m.html, /plan-estudio\.html|curso=pronombres|miembros\.html/);
+  assert.match(m.html, /practica\.html\?empezar=1/);
+});
+
 (async () => {
   for(const t of queue){
     try { await t.fn(); passed++; console.log('  ok   ' + t.name); }
