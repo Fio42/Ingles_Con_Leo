@@ -9,9 +9,11 @@ const H = require('./academia-pg-helpers.js');
 const SEED = require('../academia_seed_examen.js');
 
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(root, 'academia-data.js'), 'utf8') + ';this.A=ACADEMIA;this.S=academiaSentence;this.TX=academiaAudioTexts;', ctx);
+/* Pronombres es un curso PROTEGIDO desde el 2 dic 2026: su contenido vive en private/contenido (fuera de git) y se une aqui con academia_fuente. */
+{ const FU = require('../academia_fuente.js').load(); ctx.A = FU.A; ctx.S = FU.S; ctx.TX = FU.TX; }
 const A = ctx.A, C = A.courses['pronombres'], TB = A.courses['to-be'];
-const MAN = (() => { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, 'academia-audio.js'), 'utf8') + ';this.M=ACADEMIA_AUDIO;', c); return c.M; })();
+let MANPUB = null;
+const MAN = (() => { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, 'academia-audio.js'), 'utf8') + ';this.M=ACADEMIA_AUDIO;', c); const M = Object.assign({}, c.M); MANPUB = c.M; const pa = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pronombres.audio.json'), 'utf8')); Object.keys(pa).forEach(t => { M[t] = { f: 'private/audio/' + pa[t] }; }); return M; })();
 
 async function loadPglite(){
   const { createRequire } = require('module'), { pathToFileURL } = require('url');
@@ -154,11 +156,11 @@ function englishTexts(c){
     const T = ctx.TX(C);
     assert.ok(T.length >= 60, 'textos de audio: ' + T.length);
     T.forEach(x => { const m = MAN[x.t]; assert.ok(m, 'sin audio: ' + x.t); assert.ok(fs.existsSync(path.join(root, m.f)), m.f); assert.ok(!x.t.includes('___')); assert.ok(!/[áéíóúñ¿¡]/.test(x.t), 'espanol en un audio: ' + x.t); assert.ok(!/:\s/.test(x.t), 'instruccion dentro del audio: ' + x.t); });
-    const folder = fs.readdirSync(path.join(root, 'audio/academia/pronombres')).filter(f => f.endsWith('.mp3'));
+    const folder = fs.readdirSync(path.join(root, 'private/audio/pronombres')).filter(f => f.endsWith('.mp3'));
     const used = new Set(T.filter(x => MAN[x.t].f.indexOf('/pronombres/') !== -1).map(x => path.basename(MAN[x.t].f)));
     assert.strictEqual(folder.length, used.size, 'mp3 sobrantes en la carpeta del curso');
     // los audios de TO BE no cambiaron de archivo
-    ctx.TX(TB).forEach(x => assert.ok(MAN[x.t] && MAN[x.t].f.indexOf('/to-be/') !== -1, 'to-be: ' + x.t));
+    ctx.TX(TB).forEach(x => assert.ok(MANPUB[x.t] && MANPUB[x.t].f.indexOf('/to-be/') !== -1, 'to-be: ' + x.t));
     // frases clave bien dichas
     ['I am Ana.', 'You are my friends.', 'It is cold today.', 'They are my grandparents.'].forEach(t => assert.ok(MAN[t], t));
   });

@@ -182,7 +182,9 @@ const contentFile = path.join(FU.privDir, 'contenido', 'articulos.json'), audioF
     const A = fu().A, c = A.courses.articulos;
     c.lessons.forEach(l => { assert.ok(Array.isArray(l.activityIds) && l.activityIds.length > 0, l.id); assert.ok(!('activities' in l)); });
     assert.ok(Array.isArray(c.exam.practiceIds) && c.exam.practiceIds.length > 0);
-    ['to-be', 'pronombres'].forEach(id => { const x = A.courses[id]; assert.ok(!x.protected); x.lessons.forEach(l => assert.ok(l.screens.length && l.activities.length, id + ' ' + l.id)); });
+    ['to-be'].forEach(id => { const x = A.courses[id]; assert.ok(!x.protected); x.lessons.forEach(l => assert.ok(l.screens.length && l.activities.length, id + ' ' + l.id)); });
+    /* Pronombres (curso de miembros) quedo protegido el 2 dic 2026: solo esqueleto, como el Curso 3. */
+    const pr = A.courses.pronombres; assert.ok(pr.protected); pr.lessons.forEach(l => { assert.ok(l.activityIds.length > 0 && !('activities' in l) && !('screens' in l), 'pronombres ' + l.id); }); assert.strictEqual(pr.exam.bank.length, 0);
   });
 
   await test('el cargador del navegador pide el contenido SOLO a miembros y solo para cursos protegidos (TO BE y Pronombres no hacen ninguna llamada nueva)', () => {
