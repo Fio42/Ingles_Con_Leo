@@ -373,3 +373,5 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
 .k-scope .v2-hoy__sem .k-week span{color:rgba(255,255,255,.8)}
 .k-scope .v2-hoy__racha{display:inline-flex;align-items:center;gap:4px;color:#fff;font-weight:var(--k-fw-black)}
 .k-scope .v2-hoy h2,.k-scope .v2-hoy .v2-hoy__why{max-width:none}
+/* 3 dic 2026: cuando la acción principal es una lección, la práctica de hoy queda secundaria: botón con borde blanco (contraste AA sobre el azul) */
+.k-scope .v2-hoy .k-btn--secondary{--k-b-bg:transparent;--k-b-lip:transparent;--k-b-fg:#fff;--k-b-glow:transparent;--k-b-hi:transparent;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:none}

@@ -166,12 +166,22 @@ await test('calidad: reglas del modelo con los matices revisados', async () => {
   for (const re of [/ACERTÓ o FALLÓ es la verdad/, /normalmente/, /Will no expresa certeza/, /periodos no terminados/, /IPA/, /sordo \/θ\//, /sonoro \/ð\//, /No recomiendes audios/, /otra situación y otras palabras/]) assert.ok(re.test(RISO_REGLAS), String(re))
   assert.ok(!/—/.test(RISO_REGLAS)); assert.ok(estimarNeuronas(construirMensajes('¿Cuándo uso the?', [], null)) < 60)
 })
+await test('Método Leo completo en las dos instrucciones de Riso AI (BASE_RULES de index.ts y reglas del chat), sin guion largo', async () => {
+  const idx = fs.readFileSync(new URL('../../supabase/functions/leo-ai/index.ts', import.meta.url), 'utf8')
+  const base = idx.slice(idx.indexOf('const BASE_RULES'), idx.indexOf('const EXPLAIN_RULES'))
+  for (const txt of [base, RISO_REGLAS]) {
+    assert.ok(/Método Leo \(principio permanente\): inglés sencillo, práctico y preciso/.test(txt), 'principio')
+    assert.ok(/10 años.{0,20}sin (que suene|sonar) infantil/.test(txt) && /La precisión( gramatical)? es obligatoria; la complejidad no/.test(txt), 'sencillo y preciso')
+    assert.ok(/Que entienda cómo funciona y pueda usarlo/.test(txt), 'para usarlo, no memorizar')
+    assert.ok(/Eres Riso AI/.test(txt) && !/—/.test(txt), 'nombre y sin guion largo')
+  }
+})
 await test('identidad: la IA es la asistente de Profe Leo y no se presenta como profesor ni tutor', async () => {
-  assert.ok(/Eres Riso, la mascota y el asistente inteligente de Inglés con Leo/.test(RISO_REGLAS) && /Profe Leo es el profesor, el creador del método/.test(RISO_REGLAS) && /Nunca te presentes como profesor, tutor ni maestro/.test(RISO_REGLAS))
+  assert.ok(/Eres Riso AI, la mascota y el asistente inteligente de Inglés con Leo/.test(RISO_REGLAS) && /Profe Leo es el profesor, el creador del método/.test(RISO_REGLAS) && /Nunca te presentes como profesor, tutor ni maestro/.test(RISO_REGLAS))
   assert.ok(/personalidad propia/.test(RISO_REGLAS) && /No menciones a Profe Leo salvo/.test(RISO_REGLAS))
   // Solo se corrige la autoatribución del papel; las explicaciones y traducciones legítimas no cambian.
   const cambia = [['Soy tu tutor de inglés.', 'Soy el asistente inteligente de Inglés con Leo.'], ['Como tu profesor, te recomiendo practicar.', 'Como asistente de Inglés con Leo, te recomiendo practicar.'],
-    ['Tu profesor Riso te explica: since marca el inicio.', 'Riso te explica: since marca el inicio.'], ['Soy un tutor.', 'Soy el asistente inteligente de Inglés con Leo.']]
+    ['Tu profesor Riso te explica: since marca el inicio.', 'Riso AI te explica: since marca el inicio.'], ['Soy un tutor.', 'Soy el asistente inteligente de Inglés con Leo.']]
   for (const [a, b] of cambia) assert.strictEqual(corregirIdentidad(a), b)
   for (const t of ['Para decir «Soy profesor» usa I am a teacher.', 'Trabajo como profesor de matemáticas se dice I work as a math teacher.', 'Tu profesor de la escuela tiene razón.',
     'Profe Leo es el profesor de la academia.', 'Si dices "I am your teacher" significa "soy tu profesor".', 'Soy un maestro de los phrasal verbs, ¡ja!', 'El tutor de mi hermano es muy paciente.'])

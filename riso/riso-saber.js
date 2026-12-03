@@ -16,7 +16,8 @@
     pls: 'por favor', plis: 'por favor', xfa: 'por favor', tqm: '', ntp: '', bn: 'bien', msj: 'mensaje', grax: 'gracias', grs: 'gracias', ps: 'pues',
     aplicasion: 'aplicacion', aplicacio: 'aplicacion', aplicaion: 'aplicacion', apk: 'app', apps: 'app', aplicaciones: 'aplicacion', playstore: 'play store',
     googleplay: 'google play', iphon: 'iphone', ipone: 'iphone', aifon: 'iphone', androi: 'android', mercadopago: 'mercado pago', paipal: 'paypal', paypa: 'paypal',
-    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles' };
+    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles',
+    kuando: 'cuando', cuamdo: 'cuando', kual: 'cual', kuales: 'cuales', tobe: 'to be', diferensia: 'diferencia', esplicame: 'explicame', xplicame: 'explicame', explicme: 'explicame' };
 
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -24,6 +25,7 @@
       .replace(/([a-z])\1{2,}/g, '$1')            // «holaaa», «cuantooo»
       .replace(/\s+/g, ' ').trim()
       .split(' ').map(function (t) { return Object.prototype.hasOwnProperty.call(ABREV, t) ? ABREV[t] : t; }).join(' ')
+      .replace(/\b(como|que|cual) s (dice|dicen|escribe|pronuncia|traduce|usa|lee)\b/g, '$1 se $2')   // «cmo s dice vaso»
       .replace(/\s+/g, ' ').trim();
   }
 
@@ -200,6 +202,8 @@
     if (!n || n.length > 400) return null;
     var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia)/.test(n);
     if ((LENGUA.test(n) && !meta) || AMBIGUA.test(n)) return null;
+    // «me cuesta el do y el does», «se me dificulta el pasado»: es una dificultad de inglés, no una pregunta de precios.
+    if (/\b(me|se me|nos|le|les|te) (cuesta|cuestan|cueste|costo|costaba|dificulta|dificultan|complica|complican|confunde|confunden)\b/.test(n) && !/\b(membresia|precio|precios|pagar|pago|plan|suscripcion|dolares|pesos|mensual|anual|cuanto)\b/.test(n) && temaDe(q)) return null;
     var hall = conceptos(n), mejor = null, mejorS = -99;
     I.forEach(function (it, orden) {
       var s = 0;
@@ -293,16 +297,59 @@
     [/\b(hacer preguntas|hago preguntas|formar preguntas|como pregunto|como preguntar|wh questions?|palabras interrogativas)\b/, 'question-words'], [/\b(dias de la semana|los colores|plural)\b/, 'basicos-ingles'],
     [/\b(pasado perfecto|past perfect|had \+ participio)\b/, 'past-perfect'], [/\b(pasado de los verbos|verbos irregulares)\b/, 'verbos-irregulares'], [/\b(adjetivos posesivos|posesivos)\b/, 'posesivos'],
     [/\b(reported speech|estilo indirecto|discurso indirecto)\b/, 'estilo-indirecto'], [/\b(voz pasiva|passive voice)\b/, 'voz-pasiva'], [/\b(verbos modales|modales|modal verbs)\b/, 'modales-obligacion']];
+  // Formas de preguntar por un tema sin nombrarlo (3 dic 2026). Van después del filtro de frases en inglés. [regla, tema, excepción]
+  var ALIAS_T2 = [
+    [/\b(doesnt|doesn t|dont|don t)\b/, 'do-does', /\b(didnt|didn t)\b/],
+    [/\b(pregunta|preguntas|preguntar|negar|niego|negativo|negativa|negacion|negaciones)\b.*\b(do|does)\b|\b(do|does)\b.*\b(pregunta|preguntas|preguntar|negar|negativo|negativa|negacion)\b/, 'do-does'],
+    [/\b(am|is|are)\b.*\b(am|is|are)\b/, 'to-be-presente', /\b(there|was|were|ing)\b/],
+    [/\b(cuando|como) (uso|se usa|pongo|se pone|va|utilizo) (el |la )?(am|is|are)\b/, 'to-be-presente', /\bthere\b/],
+    [/\bwas\b.*\bwere\b|\bwere\b.*\bwas\b/, 'was-were', /\b(continuo|progresivo|ing)\b/],
+    [/\b(pone|pongo|agrega|agrego|lleva|llevan|va|van|se le pone|se les pone)\b.*\b(la )?(s|es)\b.*\bverbos?\b|\bla (s|es) (de|en|a) (los )?verbos?\b/, 'presente-simple'],
+    [/\b(niego|negar|negativo|negativa|negacion|pregunto|preguntar|preguntas?) (en|del|de) (el )?presente\b(?! (continuo|perfecto|progresivo))/, 'presente-simple'],
+    [/\bpreposicion(es)?\b/, 'in-on-at', /\b(movimiento|into|from|beside|besides)\b/],
+    [/\b(comparo|comparar|comparacion|comparaciones|comparativo|comparativos|superlativo|superlativos)\b/, 'comparativos'],
+    [/\bphrasal(es)?\b/, 'phrasal-verbs']
+  ];
+  // El tema nombrado con una de esas formas claras (para preferir su clase a una coincidencia suelta de palabras).
+  function temaAlias(q, K) {
+    K = K || root.RISO_CONOCIMIENTO; if (!K || !K.temas) return null;
+    var na = corregirTema(norm(q), K);
+    for (var i = 0; i < ALIAS_T2.length; i++) if (ALIAS_T2[i][0].test(na) && !(ALIAS_T2[i][2] && ALIAS_T2[i][2].test(na))) { var id = ALIAS_T2[i][1], t = K.temas.filter(function (x) { return x.id === id; })[0]; if (t) return t; }
+    return null;
+  }
+  // Vocabulario de los nombres de los temas: una palabra larga mal escrita se corrige hacia la más parecida (como mucho
+  // 1 letra en palabras de 5 a 7 letras y 2 en las de 8 o más). Solo cambia palabras que no existen en ese vocabulario.
+  var VOCAB_T = null;
+  function vocabTemas(K) {
+    if (VOCAB_T && VOCAB_T.K === K) return VOCAB_T;
+    var v = {};
+    ((K && K.temas) || []).forEach(function (t) { [t.l].concat(t.k || []).forEach(function (f) { norm(String(f).replace(/'/g, '')).split(' ').forEach(function (w) { if (w.length >= 5) v[w] = 1; }); }); });
+    'presente perfecto pasado simple continuo futuro condicional condicionales preposiciones comparativos superlativos modales pasiva plural irregulares regulares interrogativa negativa afirmativa'.split(' ').forEach(function (w) { v[w] = 1; });
+    VOCAB_T = { K: K, v: v, l: Object.keys(v) };
+    return VOCAB_T;
+  }
+  var NO_CORREGIR = ' cuesta cuestan cuanto cuantos quiero quieres tienes tienen puedo puedes donde cuando porque gracias hola explicame entiendo entender ayuda estas ';
+  function corregirTema(na, K) {
+    var V = vocabTemas(K);
+    return na.split(' ').map(function (w) {
+      if (w.length < 5 || V.v[w] || NO_CORREGIR.indexOf(' ' + w + ' ') >= 0) return w;
+      var tol = tolerancia(w.length), mejor = null, md = tol + 1;
+      for (var i = 0; i < V.l.length; i++) { var d0 = dist(w, V.l[i], tol); if (d0 < md) { md = d0; mejor = V.l[i]; } }
+      return mejor && md <= tol ? mejor : w;
+    }).join(' ');
+  }
   function temaDe(q, K) {
     K = K || root.RISO_CONOCIMIENTO; if (!K || !K.temas) return null;
-    var na = norm(q);
+    var na = corregirTema(norm(q), K);
+    q = na;   // las palabras mal escritas («perfeto», «simpel», «trhere») ya van corregidas
     for (var ai = 0; ai < ALIAS_T.length; ai++) if (ALIAS_T[ai][0].test(na)) { var ta = K.temas.filter(function (t) { return t.id === ALIAS_T[ai][1]; })[0]; if (ta) return ta; }
     // Una frase en inglés para corregir («is this correct: she dont...») no es una pregunta por un tema.
     if (/\b(is (this|it) correct|esta bien dicho|es correcto|corrige|corrigeme)\b/.test(na) || (na.match(/\b(i|you|he|she|it|we|they|is|are|was|dont|doesnt|my|the|this)\b/g) || []).length >= 3) return null;
+    for (var a2 = 0; a2 < ALIAS_T2.length; a2++) if (ALIAS_T2[a2][0].test(na) && !(ALIAS_T2[a2][2] && ALIAS_T2[a2][2].test(na))) { var tb = K.temas.filter(function (t) { return t.id === ALIAS_T2[a2][1]; })[0]; if (tb) return tb; }
     var ix = indiceTemas(K), qt = tokensTema(q), mejor = null, mejorS = 0;
     // «¿para qué sirve will?», «¿cuándo se pone the?»: la palabra en inglés por la que pregunta lleva a su tema.
     if (/\b(cuando uso|cuando se usa|cuando se pone|como se usa|como uso|para que sirve|para que se usa|explicame|que es|que significa|uso de)\b/.test(na)) {
-      var CLAVE_T = { will: 'will-going-to', 'going to': 'will-going-to', can: 'can-cant', could: 'modales-posibilidad', might: 'modales-posibilidad', may: 'modales-posibilidad', must: 'modales-obligacion', should: 'modales-obligacion', the: 'a-an', an: 'a-an', some: 'some-any', any: 'some-any', much: 'much-many', many: 'much-many', since: 'since-for', for: 'since-for', there: 'there-is-are', this: 'this-that', that: 'this-that', these: 'this-that', those: 'this-that', do: 'do-does', does: 'do-does', did: 'pasado-regulares', was: 'pasado-continuo', were: 'pasado-continuo', wish: 'wish', although: 'conectores-contraste', however: 'conectores-avanzados', than: 'then-vs-than', then: 'then-vs-than', its: 'its-vs-its', your: 'your-vs-youre', too: 'to-too-two', lose: 'lose-vs-loose', say: 'say-vs-tell', tell: 'say-vs-tell', borrow: 'borrow-vs-lend', lend: 'borrow-vs-lend', bring: 'bring-vs-take', good: 'good-vs-well', well: 'good-vs-well', if: 'condicionales', used: 'used-to' };
+      var CLAVE_T = { will: 'will-going-to', 'going to': 'will-going-to', can: 'can-cant', could: 'modales-posibilidad', might: 'modales-posibilidad', may: 'modales-posibilidad', must: 'modales-obligacion', should: 'modales-obligacion', the: 'a-an', an: 'a-an', some: 'some-any', any: 'some-any', much: 'much-many', many: 'much-many', since: 'since-for', for: 'since-for', there: 'there-is-are', this: 'this-that', that: 'this-that', these: 'this-that', those: 'this-that', do: 'do-does', does: 'do-does', did: 'pasado-regulares', was: 'was-were', were: 'was-were', wish: 'wish', although: 'conectores-contraste', however: 'conectores-avanzados', than: 'then-vs-than', then: 'then-vs-than', its: 'its-vs-its', your: 'your-vs-youre', too: 'to-too-two', lose: 'lose-vs-loose', say: 'say-vs-tell', tell: 'say-vs-tell', borrow: 'borrow-vs-lend', lend: 'borrow-vs-lend', bring: 'bring-vs-take', good: 'good-vs-well', well: 'good-vs-well', if: 'condicionales', used: 'used-to' };
       var pal = na.match(/\b(going to|[a-z]+)\b/g) || [];
       for (var pi = pal.length - 1; pi >= 0; pi--) { var idc = CLAVE_T[pal[pi]]; if (idc) { var tc = K.temas.filter(function (t) { return t.id === idc; })[0]; if (tc) return tc; } }
     }
@@ -338,11 +385,20 @@
   // { accion: 'ejemplo' | 'aclarar' | 'tema' } o null si la pregunta se entiende sola.
   var DISP = { android: 'android', celular: 'android', iphone: 'iphone', ios: 'iphone', ipad: 'iphone', computadora: 'computadora', laptop: 'computadora', windows: 'computadora', mac: 'computadora', pc: 'computadora' };
   function dispositivo(q) { var t = norm(q).split(' '); for (var i = 0; i < t.length; i++) if (DISP[t[i]]) return DISP[t[i]] === 'computadora' ? 'pc' : DISP[t[i]] === 'iphone' ? 'ios' : 'android'; return null; }
+  // «¿y en negativo?», «¿y para preguntar?», «¿y en pasado?»: la forma que pide del tema del que se venía hablando.
+  function formaPedida(n) {
+    var r = n.replace(/^(y|e|pero|entonces|ok y|vale y|bueno y|y si|y si es|y si quiero|y cuando es)\s+/, '');
+    if (/\b(negativ[oa]s?|negacion(es)?|negar|niego|con not)\b/.test(r)) return 'negativa';
+    if (/\b(pregunta(s|r)?|interrogativ[oa]s?|pregunto)\b/.test(r)) return 'pregunta';
+    if (/\b(afirmativ[oa]s?|afirmar)\b/.test(r)) return 'afirmativa';
+    if (/^(en |el |y en |para el )?pasado$|\b(en pasado|para el pasado)\b/.test(r)) return 'pasado';
+    return null;
+  }
   function seguimiento(q, ctx) {
     if (!ctx) return null;
     var n = norm(q), corta = n.split(' ').length <= 7, sigue = /^(y|e|entonces|pero|tambien|ok y|vale y|bueno y)\b/.test(n);
     if (!corta) return null;
-    if (/^(dame |me das |quiero |pon(me)? )?(otro|otra|mas|un|una) (ejemplo|ejemplos|frase|oracion)s?\b|^otro$|^mas ejemplos$/.test(n)) return { accion: 'ejemplo' };
+    if (/^(dame |me das |me puedes dar |puedes darme |quiero |pon(me)? |y )?(otro|otra|mas|un|una|algun|algunos|unos) (ejemplo|ejemplos|frase|frases|oracion|oraciones)s?\b|^otro$|^otra$|^(mas )?ejemplos?( por favor)?$|^mas ejemplos$|^(dame|quiero) (otro|mas)$/.test(n)) return { accion: 'ejemplo' };
     if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
     if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
     var resto = n.replace(/\b(y|e|el|la|en|su|sus|de|cual|es|como|seria|entonces|pasado|participio|gerundio|ing|tercera|persona|forma|simple)\b/g, '').trim();
@@ -350,6 +406,10 @@
       var pide = (/(pasado|participio|gerundio|tercera persona)/.exec(n) || ['', 'pasado'])[1] || (/\bing\b/.test(n) ? 'gerundio' : 'pasado');
       return { texto: pide + ' de ' + ctx.verbo };
     }
+    var fm = formaPedida(n);
+    if (fm && ctx.temaObj && n.split(' ').length <= 7) { var tn = temaDe(q); if (!tn || tn.id === ctx.temaObj.id) return { accion: 'forma', forma: fm }; }
+    // después de un verbo («pasado de go»): «¿y en negativo?» -> I didn't go (salvo be y los modales, que no usan do/did)
+    if (fm && fm !== 'afirmativa' && fm !== 'pasado' && ctx.verbo && !ctx.temaObj && n.split(' ').length <= 6 && /^[a-z]+$/.test(ctx.verbo) && !/^(be|can|could|must|should|will|would|may|might|shall|ought)$/.test(ctx.verbo)) return { accion: 'forma-verbo', forma: fm, verbo: ctx.verbo, pasado: ctx.pide === 'pasado' };
     if (ctx.palabra && /\b(como se pronuncia|pronunciacion|como suena|como se lee|como lo digo)\b/.test(n) && n.split(' ').length <= 5) return { texto: 'como se pronuncia ' + ctx.palabra.en };
     if ((ctx.tema || ctx.temaObj) && /\b(curso|clase|practicar|practica|ejercicios|leccion|donde lo estudio|donde aprendo|mas sobre eso)\b/.test(n) && /\b(eso|esto|ese tema|del tema|sobre eso|lo|hay|tienen)\b/.test(n) && !temaDe(q)) return { accion: 'tema' };   // «tienen curso de pasado simple» nombra su propio tema: no es un seguimiento
     var mn = /^(?:y|e|y el|y la)\s+(.+)$/.exec(n);
@@ -358,7 +418,7 @@
     // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
     var m = /^(?:y|e|y que tal|y como se dice|y el|y la)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
     if (m && ctx.palabra) return { texto: 'como se dice ' + m[1] };
-    if (m && ctx.verbo && ctx.pide) return { texto: ctx.pide + ' de ' + m[1] };
+    if (m && ctx.verbo && ctx.pide && !fm && !/^(en|el|la|para|con|si) /.test(m[1])) return { texto: ctx.pide + ' de ' + m[1] };
     return null;
   }
 
@@ -655,19 +715,23 @@
   var NUCLEO = [
     { re: /\b(is|es)\b.*\bare\b|\bare\b.*\bis\b|\bam\b.*\b(is|are)\b/, pide: /(cuando|diferencia|uso|usa|como|explica|regla)/, no: /\bthere\b|\bwas\b|\bwere\b/,
       texto: 'Am va solo con I: I am. Is va con he, she, it y con una sola persona o cosa: she is, the car is. Are va con you, we, they y con varias personas o cosas: they are, the cars are.',
-      ej: ['My sister is a nurse and my brothers are doctors.', 'Mi hermana es enfermera y mis hermanos son médicos.'], ref: 'articulo-verbo-to-be.html', refTexto: 'Guía del verbo to be' },
+      ej: ['My sister is a nurse and my brothers are doctors.', 'Mi hermana es enfermera y mis hermanos son médicos.'], ref: 'articulo-verbo-to-be.html', refTexto: 'Guía del verbo to be', tema: 'to-be-presente' },
     { re: /\b(a )?few\b.*\blittle\b|\blittle\b.*\bfew\b/, pide: /./,
       texto: 'Few y a few van con cosas que se cuentan, en plural: a few friends. Little y a little van con lo que no se cuenta: a little water. Con «a» la idea es positiva (un poco, algo): a few friends = unos amigos. Sin «a» es negativa (casi nada): few friends = casi ningún amigo.',
-      ej: ['I have a few friends here and a little money.', 'Tengo unos amigos aquí y un poco de dinero.'], ref: 'articulo-sustantivos-contables-incontables.html', refTexto: 'Contables e incontables' },
+      ej: ['I have a few friends here and a little money.', 'Tengo unos amigos aquí y un poco de dinero.'], ref: 'articulo-sustantivos-contables-incontables.html', refTexto: 'Contables e incontables', tema: 'little-few' },
     { re: /\bpasado\b/, pide: /^(?:(?:oye|hola|riso|profe)\s+)*(?:como|cmo)\s+(?:se\s+)?(?:forma|hace|hago|armo|construye|usa|uso)\s+(?:el\s+)?(?:tiempo\s+)?pasado(?:\s+simple)?(?:\s+en ingles)?$|^(?:que|cual) es (?:el )?(?:tiempo )?pasado(?: simple)?(?: en ingles)?$|^(?:explicame|explica) el pasado(?: simple)?$/,
       texto: 'El pasado simple habla de acciones que ya terminaron (yesterday, last week). Los verbos regulares agregan -ed: work, worked. Los irregulares cambian: go, went; eat, ate. Para negar y preguntar se usa did y el verbo vuelve a su forma base: I didn\'t go. Did you go?',
-      ej: ['Yesterday I worked and then I went home.', 'Ayer trabajé y luego me fui a casa.'], ref: 'articulo-pasado-simple.html', refTexto: 'Guía del pasado simple' }
+      ej: ['Yesterday I worked and then I went home.', 'Ayer trabajé y luego me fui a casa.'], ref: 'articulo-pasado-simple.html', refTexto: 'Guía del pasado simple', tema: 'pasado-regulares' },
+    // «¿cuándo va la s en los verbos?» (3 dic 2026): la -s de he, she, it en presente simple.
+    { re: /\b(la|una) (s|es)\b.*\bverbos?\b|\b(s|es) (a|en|de) (los |el |un )?verbos?\b/, pide: /\b(cuando|como|por que|porque|regla|explica|explicame|pone|pongo|ponen|va|van|lleva|llevan|agrega|agrego|uso|usa|se usa)\b/, no: /\b(pasado|plural|plurales|sustantivos?)\b/,
+      texto: 'En presente simple, con he, she e it (o con una sola persona o cosa) el verbo lleva -s: I work, she works. Con I, you, we y they no se agrega nada. Si el verbo termina en -o, -s, -sh, -ch o -x, se agrega -es: go, goes; watch, watches. Si termina en consonante + y, cambia a -ies: study, studies. Have cambia a has. Ojo: al negar o preguntar con does, el verbo vuelve a su forma base: She doesn\'t work. Does she work?',
+      ej: ['My brother works in a bank and watches TV at night.', 'Mi hermano trabaja en un banco y ve televisión en la noche.'], ref: 'articulo-presente-simple.html', refTexto: 'Guía del presente simple', tema: 'presente-simple' }
   ];
   function nucleo(q) {
     var n = norm(q);
     for (var i = 0; i < NUCLEO.length; i++) {
       var x = NUCLEO[i];
-      if (x.re.test(n) && x.pide.test(n) && !(x.no && x.no.test(n))) return { texto: x.texto, ej: [x.ej], ref: x.ref, refTexto: x.refTexto, tipo: 'nucleo' };
+      if (x.re.test(n) && x.pide.test(n) && !(x.no && x.no.test(n))) return { texto: x.texto, ej: [x.ej], ref: x.ref, refTexto: x.refTexto, tipo: 'nucleo', tema: x.tema || null };
     }
     return null;
   }
@@ -857,7 +921,134 @@
     return { texto: 'No tengo «' + obj + '» como frase completa, pero estas son sus palabras: ' + partes.join('; ') + '. Ojo: en inglés el orden suele cambiar (la palabra que describe va antes: «a red car», no «a car red»), así que tómalo como pista, no como traducción final.', tipo: 'partes' };
   }
 
-  var api = { nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+
+  // ---------- 6. Riso AI conoce al alumno (3 dic 2026) ----------
+  // Perfil de aprendizaje del servidor (public.my_learning_profile: una sola lógica, la misma de los correos). Se pide UNA vez
+  // y se guarda en la sesión del navegador (15 min). Si no hay sesión, no hay backend o falla: null, en silencio.
+  // Reglas del servidor: dificultad = tema con 2 o más fallos, 40 % o más de fallos en 30 días y sus 2 últimas respuestas
+  // no son aciertos. Aquí se vuelve a exigir la evidencia mínima (2 fallos y 40 %) antes de decir nada.
+  var PERFIL_KEY = 'riso.perfil.v1', PERFIL_TTL = 15 * 60e3, perfilProm = null, perfilHora = 0;
+  function backend() { try { return typeof LeoBackend !== 'undefined' ? LeoBackend : root.LeoBackend; } catch (e) { return root.LeoBackend; } }   // eslint-disable-line no-undef
+  function resumenPerfil(p) {
+    if (!p || typeof p !== 'object') return null;
+    return { level: p.level || null, member: p.member === true, days_since_practice: p.days_since_practice,
+      difficulties: (Array.isArray(p.difficulties) ? p.difficulties : []).slice(0, 12).map(function (x) { return { tema: x.tema, label: x.label, fails: +x.fails || 0, answers: +x.answers || 0, free_practice: x.free_practice !== false }; }) };
+  }
+  function perfilAlumno(o) {
+    o = o || {};
+    try {
+      var LB = backend();
+      if (!LB || typeof LB.getClient !== 'function' || typeof LB.getSession !== 'function') return Promise.resolve(null);
+      if (perfilProm && !o.fresco && Date.now() - perfilHora < PERFIL_TTL) return perfilProm;
+      perfilHora = Date.now();
+      perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
+        var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}
+        var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
+        return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
+          var pr = r && !r.error ? resumenPerfil(r.data) : null;
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), p: pr })); } catch (e) {} }
+          return pr;
+        });
+      }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min
+      return perfilProm;
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function dificultadDe(perfil, temaId) {
+    if (!perfil || !temaId || !Array.isArray(perfil.difficulties)) return null;
+    var d0 = perfil.difficulties.filter(function (x) { return x && x.tema === temaId; })[0];
+    if (!d0 || !(d0.answers > 0) || d0.fails < 2 || d0.fails / d0.answers < 0.4) return null;   // sin evidencia suficiente no se dice nada
+    return d0;
+  }
+  function nombreTema(t) { return String(t.l || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function skillTema(id) { return /^vocab-/.test(id) ? 'vocabulary' : /^listening-/.test(id) ? 'listening' : 'grammar'; }
+  // ¿Ya se acabaron los ejercicios gratis de hoy? Solo se sabe con certeza en el navegador del visitante (contador global de
+  // app.js) o en una cuenta gratis cuando app.js ya tiene su contador; si no se sabe, no se supone nada.
+  function limiteGratisHoy(plan) {
+    try {
+      if (plan === 'miembro') return false;
+      if (plan === 'gratis' && typeof root.getFreeAcctExerciseCount === 'function' && root._leoAccessTier === 'free') return root.getFreeAcctExerciseCount() >= (root.FREE_USER_DAILY_LIMIT || 6);
+      if (plan !== 'visitante') return false;
+      var d0 = new Date(), hoy = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0');
+      return (parseInt(root.localStorage.getItem('leoLocalDailyCount:' + hoy), 10) || 0) >= (root.GUEST_EXERCISE_LIMIT || 3);
+    } catch (e) { return false; }
+  }
+  // UNA práctica del tema según la cuenta. practica.html ya aplica los límites gratis y lleva al miembro a su Plan enfocado
+  // en ese tema. Cursos: TO BE y Pasado simple son gratis con cuenta; los demás, solo miembros.
+  function practicaTema(t, plan, o) {
+    if (!t) return null; o = o || {};
+    var nom = nombreTema(t), hayPractica = t.f || /^(vocab|listening)-/.test(t.id);
+    if (hayPractica && !o.limite) return { label: 'Practicar ' + nom + (plan === 'miembro' ? '' : ' gratis'), href: 'practica.html?skill=' + skillTema(t.id) + '&tema=' + encodeURIComponent(t.id), tipo: 'practica' };
+    if (t.c && (plan === 'miembro' || (t.c[2] && plan !== 'visitante'))) return { label: 'Curso: ' + t.c[1], href: 'academia.html#/curso/' + t.c[0], tipo: 'curso' };
+    if (t.art) return { label: 'Repasar la clase: ' + nom, href: t.art, tipo: 'clase' };
+    if (t.glo) return { label: 'Explicación rápida: ' + nom, href: 'glosario/' + t.glo + '/', tipo: 'clase' };
+    return null;
+  }
+  // La frase final de una explicación: una sola sugerencia. Si el perfil muestra (con evidencia) que ese tema le cuesta, lo dice.
+  function cierreTema(t, plan, perfil, o) {
+    o = o || {};
+    if (!t) return null;
+    var limite = o.limite != null ? !!o.limite : limiteGratisHoy(plan), link = practicaTema(t, plan, { limite: limite });
+    if (!link) return null;
+    var dif = plan === 'visitante' ? null : dificultadDe(perfil, t.id), nom = '«' + nombreTema(t) + '»', texto = '';
+    if (dif) texto = 'Vi en tus ejercicios de los últimos 30 días que ' + nom + ' te está costando: ' + dif.fails + ' de tus ' + dif.answers + ' respuestas tuvieron error. ';
+    if (link.tipo === 'practica') texto += dif ? 'Te dejo una práctica corta solo de este tema para que lo afiances.' : 'Para fijarlo, te dejo una práctica corta de ' + nom + '.';
+    else if (limite) texto += 'Hoy ya usaste tus ejercicios gratis; mañana puedes practicarlo. Mientras, ' + (link.tipo === 'curso' ? 'puedes seguir con el curso.' : 'puedes repasar la clase.');
+    else texto += link.tipo === 'curso' ? 'Si quieres verlo paso a paso, aquí está el curso del Profe Leo.' : 'Si quieres repasarlo con calma, aquí está la clase completa del Profe Leo.';
+    return { texto: texto, link: link, personal: !!dif, tema: t.id };
+  }
+
+
+  // «¿En qué estoy fallando?», «¿qué tema debo repasar?»: lo dice el perfil del servidor, nunca se inventa.
+  var PIDE_DIF = /\b(en que|que) (estoy fallando|fallo|me equivoco|me va mal|debo mejorar|tengo que mejorar|necesito mejorar|me conviene mejorar)\b|\bque (tema|temas) (debo|tengo que|me conviene|necesito) (repasar|practicar|reforzar|mejorar|estudiar)\b|\bmis (puntos debiles|dificultades|temas dificiles|debilidades)\b|\bque (es lo que )?(mas )?(se me dificulta|se me complica|me cuesta mas)\b/;
+  function pideDificultades(q) { return PIDE_DIF.test(norm(q)); }
+  function respuestaDificultades(perfil, plan, K) {
+    K = K || root.RISO_CONOCIMIENTO;
+    if (plan === 'visitante') return { texto: 'Para saberlo necesito ver tus ejercicios. Con una cuenta gratis guardo tu progreso y te digo qué tema te está costando más. No pide tarjeta.', link: { label: 'Crear mi cuenta gratis', href: 'miembros.html' } };
+    if (!perfil) return { texto: 'Ahora no pude revisar tus ejercicios. En tu panel ves tu progreso y lo que te conviene practicar hoy.', link: { label: 'Ir a mi panel', href: 'miembros.html' } };
+    var temas = (K && K.temas) || [], lista = (perfil.difficulties || []).filter(function (x) { return dificultadDe(perfil, x.tema) && temas.some(function (t) { return t.id === x.tema; }); });
+    if (!lista.length) return { texto: 'Por ahora no veo un tema que te esté costando de forma clara. Para decirlo con seguridad necesito al menos un par de errores repetidos en el mismo tema. Sigue practicando y aquí te lo digo.', link: { label: plan === 'miembro' ? 'Practicar' : 'Practicar gratis', href: 'practica.html' } };
+    var x0 = lista[0], t0 = temas.filter(function (t) { return t.id === x0.tema; })[0], nom = '«' + nombreTema(t0) + '»';
+    var texto = 'Según tus ejercicios de los últimos 30 días, lo que más te está costando es ' + nom + ': ' + x0.fails + ' de tus ' + x0.answers + ' respuestas tuvieron error.';
+    if (lista[1]) { var t1 = temas.filter(function (t) { return t.id === lista[1].tema; })[0]; texto += ' Después viene «' + nombreTema(t1) + '».'; }
+    var limite = limiteGratisHoy(plan), link = practicaTema(t0, plan, { limite: limite });
+    texto += link && link.tipo === 'practica' ? ' Te sugiero empezar por ' + nom + ' con una práctica corta.' : limite ? ' Hoy ya usaste tus ejercicios gratis; mañana puedes practicarlo. Mientras, repasa la clase.' : '';
+    return { texto: texto, link: link, temaObj: t0, personal: true };
+  }
+  // ---------- 7. Seguimientos sobre un tema: «¿y en negativo?», «otro ejemplo» (clases del Profe Leo, sin IA) ----------
+  var ART_REL = { 'do-does': ['articulo-presente-simple.html'], 'presente-simple': ['articulo-do-vs-does.html'], 'was-were': ['articulo-did-was-were.html'], 'pasado-regulares': ['articulo-did-was-were.html'], 'verbos-irregulares': ['articulo-pasado-simple.html'] };
+  var FORMA_RE = { negativa: /negativ|negaci|don't|doesn't|isn't|not\b/i, pregunta: /pregunta|interrogativ/i, afirmativa: /afirmativ/i, pasado: /pasado|\bwas\b|\bdid\b/i };
+  var PASADO_DE = { 'presente-simple': 'pasado-regulares', 'do-does': 'pasado-regulares', 'presente-continuo': 'pasado-continuo', 'to-be-presente': 'was-were', 'there-is-are': 'was-were' };
+  function formaTema(t, forma, C, K) {
+    C = C || root.RISO_CLASES; K = K || root.RISO_CONOCIMIENTO;
+    if (!t || !FORMA_RE[forma]) return null;
+    if (forma === 'pasado' && PASADO_DE[t.id] && K && K.temas) {
+      var tp = K.temas.filter(function (x) { return x.id === PASADO_DE[t.id]; })[0];
+      if (tp) return { temaNuevo: tp };
+    }
+    if (!C || !t.art) return null;
+    var arts = [t.art].concat(ART_REL[t.id] || []), re = FORMA_RE[forma], mejor = null, ms = -1, claves = norm(nombreTema(t)).split(' ').filter(function (w) { return w.length > 1 && VACIAS_T.indexOf(' ' + w + ' ') < 0; });
+    (C.faq || []).concat(C.sec || []).forEach(function (d0) {
+      var a = String(d0[2]).split('#')[0], ia = arts.indexOf(a); if (ia < 0 || !re.test(d0[0])) return;
+      var txt = String(d0[1] || ''); if (txt.length < 40) return;
+      var sc = (d0.length === 3 ? 2 : 0) + (/\bforma\b/i.test(d0[0]) ? 1.5 : 0) + (ia === 0 ? 1 : 0) + (claves.some(function (w) { return new RegExp('\\b' + w + '\\b', 'i').test(d0[0]); }) ? 0.5 : 0) + (d0[3] ? 0.5 : 0)
+        - (/:\s*$/.test(txt) ? 3 : 0) - (/\b(revisa|consulta|si quieres ver|tenemos un art|mira c[oó]mo)\b/i.test(txt) ? 3 : 0);   // sin tablas cortadas ni textos que solo mandan a otra página
+      if (sc > ms) { ms = sc; mejor = d0; }
+    });
+    if (!mejor || ms < 0) return null;
+    if (mejor.length === 3) return { texto: mejor[1], ref: String(mejor[2]), refTexto: 'Ver la clase completa', tipo: 'clase-forma' };
+    return { texto: mejor[1], ej: mejor[3] ? [[mejor[3], mejor[4]]] : [], ref: String(mejor[2]), refTexto: 'Seguir leyendo en la clase', tipo: 'clase-forma' };
+  }
+  // Ejemplos revisados del tema (las clases del Profe Leo y la regla exacta), para «dame otro ejemplo».
+  function ejemplosTema(t, C) {
+    C = C || root.RISO_CLASES; if (!t) return [];
+    var out = [], visto = {};
+    NUCLEO.forEach(function (x) { if (x.tema === t.id && x.ej && !visto[x.ej[0]]) { visto[x.ej[0]] = 1; out.push(x.ej); } });
+    if (C && t.art) (C.sec || []).forEach(function (d0) { if (String(d0[2]).split('#')[0] === t.art && d0[3] && !visto[d0[3]]) { visto[d0[3]] = 1; out.push([d0[3], d0[4] || '']); } });
+    return out;
+  }
+
+  var api = { temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

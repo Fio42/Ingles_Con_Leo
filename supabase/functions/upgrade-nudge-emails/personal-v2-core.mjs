@@ -1,0 +1,204 @@
+// ============================================================
+// Inglés con Leo - Correos personalizados v2 (3 dic 2026)
+// Lógica PURA (sin red, sin base de datos, sin Date.now): la usa la Edge Function upgrade-nudge-emails y la
+// prueba tools/tests/correos-personal-v2.test.js. APAGADO salvo que el secreto EMAILS_PERSONAL_V2 valga 'on'.
+// Apagado, todos los correos salen exactamente como antes.
+//
+// Grupos (ver la propuesta "Correos personalizados", aprobada por Leo el 3 dic 2026):
+//   A  Se registró y nunca practicó     -> texto nuevo en abandoned_signup (24-72 h)
+//   B  Practicó un solo día             -> texto nuevo en reactivation_3d (3 días sin practicar, 1 cada 10 días)
+//   C  Curso empezado / D Tema difícil  -> bloques de learning-email-core.mjs (ya activos)
+//   E  Va progresando (3+ días en 7)    -> correo nuevo progress_week, máx. 1 cada 21 días, sin otro correo en 7 días
+//   F  Miembro sin practicar            -> member_react_1 a los 7 días (antes 14) con su lección pendiente
+// Reglas: solo datos reales; si un dato no existe, la frase no aparece. Un solo botón que lleva directo a la
+// actividad. Grupo de control: 1 de cada 10 (hash fijo por persona y correo) no recibe el correo.
+// ============================================================
+
+export const SITE = 'https://inglesconleo.com'
+export const V2 = Object.freeze({
+  CONTROL_PCT: 10,
+  PROGRESS_MIN_DAYS: 3, // días distintos con práctica en los últimos 7
+  PROGRESS_GAP_DAYS: 21, // entre dos correos E
+  PROGRESS_QUIET_DAYS: 7, // sin ningún otro correo de marketing en estos días
+  PROGRESS_RECENT_HOURS: 48, // practicó hace poco (va en racha)
+  MEMBER_FIRST_INACTIVE_DAYS: 7,
+})
+const COURSE_LESSONS = 5
+const SIGNOFF = 'Un abrazo,'
+
+export function isOn(v) {
+  return String(v || '').trim().toLowerCase() === 'on'
+}
+
+// FNV-1a de 32 bits: estable entre ejecuciones y entre Deno y Node.
+function fnv(s) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h >>> 0
+}
+// Grupo de control: la misma persona cae siempre en el mismo grupo para el mismo correo.
+export function isControl(userId, campaign) {
+  if (!userId) return false
+  return fnv(String(userId) + ':' + String(campaign)) % 100 < V2.CONTROL_PCT
+}
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+}
+const SAFE_ID = /^[a-z0-9-]{1,60}$/
+
+// ---------------- Enlaces (comprobados el 3 dic 2026; al pedir inicio de sesión vuelven al mismo destino) ----------------
+export const LINKS = Object.freeze({
+  firstMember: `${SITE}/plan-estudio.html?empezar=1&duracion=rapida`,
+  firstFree: `${SITE}/practica.html?empezar=1`,
+  todayMember: `${SITE}/plan-estudio.html?empezar=1`,
+  todayFree: `${SITE}/practica.html?empezar=1`,
+  academy: `${SITE}/miembros.html`,
+})
+export function courseResumeUrl(course) {
+  return SAFE_ID.test(course || '') ? `${SITE}/academia.html?curso=${course}&empezar=1` : null
+}
+
+// Curso empezado y sin terminar que la cuenta puede abrir (el más reciente). null si no hay.
+export function pendingCourse(profile) {
+  const member = !!(profile && profile.member === true)
+  for (const c of (profile && profile.courses) || []) {
+    if (!c || !c.course || !c.title) continue
+    const done = Number(c.lessons_done) || 0
+    if (done < 1 || done >= COURSE_LESSONS) continue
+    if (!member && !c.free) continue
+    const url = courseResumeUrl(c.course)
+    if (!url) continue
+    return { course: c.course, title: String(c.title), done, next: done + 1, url }
+  }
+  return null
+}
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+// Día de la semana en hora de Bogotá/Cancún (UTC-5), igual que el perfil de aprendizaje.
+export function weekdayEs(iso) {
+  const t = Date.parse(iso || '')
+  if (!Number.isFinite(t)) return null
+  return DIAS[new Date(t - 5 * 3600000).getUTCDay()]
+}
+
+// Días distintos (hora UTC-5) con práctica, a partir de una lista de fechas ISO.
+export function distinctDays(isoList) {
+  const s = new Set()
+  for (const iso of isoList || []) {
+    const t = Date.parse(iso || '')
+    if (Number.isFinite(t)) s.add(new Date(t - 5 * 3600000).toISOString().slice(0, 10))
+  }
+  return s.size
+}
+
+function base(P, extra) {
+  return Object.assign(
+    {
+      greeting: '¡Hola!',
+      footerNote: 'Si tienes alguna duda, responde este correo. Leeré personalmente tu mensaje.',
+      signoff: SIGNOFF,
+      slogan: true,
+      ctaStyle: 'button',
+    },
+    extra
+  )
+}
+const p = (P, txt) => `<p class="icl-text" style="${P}">${txt}</p>`
+
+// ---------------- A. Se registró y nunca practicó ----------------
+export function contentA(member, P) {
+  return base(P, {
+    subject: 'Tu primera práctica dura 3 minutos',
+    preheader: 'Una práctica corta para empezar, sin exámenes y sin presión.',
+    title: 'Empezar es más fácil de lo que parece',
+    titleWithName: '{name}, empezar es más fácil de lo que parece',
+    bodyHtml:
+      p(P, 'Ya tienes tu cuenta en Inglés con Leo. Te preparé una práctica corta para empezar, de unos 3 minutos.') +
+      p(P, 'Sin exámenes y sin presión: si te equivocas, te explico por qué. Y si te queda muy fácil o muy difícil, cambias el nivel con un toque.'),
+    ctaText: 'Empezar mi primera práctica',
+    ctaUrl: member ? LINKS.firstMember : LINKS.firstFree,
+  })
+}
+
+// ---------------- B. Practicó un solo día ----------------
+// Solo aplica si el perfil muestra exactamente 1 día con práctica en 30 días. Si no, null (sale el correo de siempre).
+export function contentB(profile, P) {
+  if (!profile || Number(profile.active_days_30) !== 1) return null
+  const day = weekdayEs(profile.last_practice_at)
+  const r = (profile.recent || []).find((x) => x && x.label)
+  const course = pendingCourse(profile)
+  const what = r ? `<strong>${esc(r.label)}</strong>` : 'tu primera sesión'
+  const first = day ? `El ${day} practicaste ${what}.` : `Ya hiciste ${what}.`
+  const body =
+    p(P, `${first} Lo más difícil ya lo hiciste: empezar.`) +
+    (course
+      ? p(P, `En <strong>${esc(course.title)}</strong> vas en la lección ${course.next} de ${COURSE_LESSONS}. Retomas justo donde te quedaste.`)
+      : p(P, 'Hoy te toca un repaso corto para que lo que aprendiste no se olvide.'))
+  return base(P, {
+    subject: 'Ya diste el primer paso',
+    preheader: 'Lo más difícil ya lo hiciste. Hoy, un repaso corto.',
+    title: 'Ya diste el primer paso',
+    titleWithName: '{name}, ya diste el primer paso',
+    bodyHtml: body,
+    ctaText: 'Continuar donde me quedé',
+    ctaUrl: course ? course.url : LINKS.todayFree,
+    kind: course ? 'B:curso:' + course.course : 'B:practica',
+  })
+}
+
+// ---------------- E. Va progresando ----------------
+// days7: días distintos con práctica en los últimos 7. null si no cumple.
+export function contentE(profile, days7, P) {
+  if (!(Number(days7) >= V2.PROGRESS_MIN_DAYS)) return null
+  const member = !!(profile && profile.member === true)
+  const s = ((profile && profile.strengths) || []).find((x) => x && x.label && Number(x.pct) >= 85)
+  const course = pendingCourse(profile)
+  let txt = `Esta semana practicaste ${Number(days7)} días`
+  txt += s ? ` y en <strong>${esc(s.label)}</strong> llevas ${Number(s.pct)} % de aciertos.` : '.'
+  txt += ' Ese avance es tuyo. ¿Seguimos con lo siguiente?'
+  return base(P, {
+    subject: 'Se nota tu avance',
+    titleWithName: 'Se nota tu avance, {name}',
+    preheader: `Esta semana practicaste ${Number(days7)} días.`,
+    title: 'Se nota tu avance',
+    bodyHtml:
+      p(P, txt) +
+      (course ? p(P, `Tu siguiente paso: la lección ${course.next} de <strong>${esc(course.title)}</strong>.`) : ''),
+    ctaText: 'Seguir aprendiendo',
+    ctaUrl: course ? course.url : member ? LINKS.todayMember : LINKS.todayFree,
+    kind: course ? 'E:curso:' + course.course : 'E:sesion',
+  })
+}
+
+// ---------------- F. Miembro que dejó de practicar (paso 1 de la reactivación) ----------------
+// never_started: pagó y aún no practica (no se le dice que su avance está guardado).
+export function contentF(profile, never, P, risoOn) {
+  if (never) {
+    const c = contentA(true, P)
+    return Object.assign(c, {
+      subject: 'Tu academia te espera',
+      bodyHtml:
+        p(P, 'Tu membresía está activa y solo falta la parte más fácil: tu primera práctica, de unos 3 minutos.') +
+        p(P, 'Sin exámenes y sin presión: si te equivocas, te explico por qué.'),
+      kind: 'F:primera',
+    })
+  }
+  const course = pendingCourse(profile)
+  let txt = 'Tu membresía sigue activa y todo tu avance está guardado'
+  txt += course ? `: vas en la lección ${course.next} de <strong>${esc(course.title)}</strong>.` : '.'
+  txt += ' Una sesión corta hoy ya cuenta.'
+  return base(P, {
+    subject: 'Tu academia te espera',
+    preheader: 'Tu avance está guardado. Una sesión corta hoy ya cuenta.',
+    title: 'Tu academia te espera',
+    titleWithName: '{name}, tu academia te espera',
+    bodyHtml: p(P, txt) + (risoOn ? p(P, 'Si te surge una duda, Riso AI está listo para ayudarte.') : ''),
+    ctaText: course ? 'Continuar mi lección' : 'Volver a mi academia',
+    ctaUrl: course ? course.url : LINKS.academy,
+    kind: course ? 'F:curso:' + course.course : 'F:academia',
+  })
+}

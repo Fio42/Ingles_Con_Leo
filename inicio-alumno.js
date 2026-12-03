@@ -21,9 +21,12 @@
     Object.keys(lessons).forEach(function(k){ if(lessons[k] && lessons[k].done) done++; });
     var days = (state && state.days) || [];
     /* Un dia practicado solo por la evaluacion (0 lecciones, nada a medias) no cuenta como curso empezado: si no, decia "Continuar curso" sin haber empezado. */
-    var started = done > 0 || Object.keys((state && state.resume) || {}).length > 0;
+    var resume = (state && state.resume) || {};
+    var started = done > 0 || Object.keys(resume).length > 0;
+    /* Lección a medias (3 dic 2026): una lección sin terminar con avance guardado (misma regla que hasProgress de academia.js). */
+    var inLesson = Object.keys(resume).some(function(k){ var r = resume[k]; return !!r && typeof r === 'object' && !(lessons[k] && lessons[k].done) && (r.stage === 'practice' || (r.idx | 0) > 0 || r.seen === true); });
     return { id: id, title: meta.title, total: total, done: Math.min(done, total || done), started: started,
-             finished: total > 0 && done >= total, lastDay: days.length ? String(days[days.length - 1]) : '' };
+             finished: total > 0 && done >= total, inLesson: inLesson && !(total > 0 && done >= total), lastDay: days.length ? String(days[days.length - 1]) : '' };
   }
   /* stateOf(id) -> estado del curso o null; enabledSet (opcional) -> ids que la base tiene encendidos. */
   function listWith(motor, stateOf, enabledSet){

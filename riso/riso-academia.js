@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261219c';
+  var d = document, V = '20261219d';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -270,6 +270,34 @@
     }
     if (r.reintentar) { var b2 = el('button', 'rsa-voto', 'Reintentar'); b2.type = 'button'; b2.onclick = function () { m.remove(); enviar(P.ultimo, true); }; m.appendChild(b2); }
     P.msgs.appendChild(m); bajar();
+    return m;
+  }
+  // ---------- Riso AI conoce al alumno (3 dic 2026) ----------
+  // Perfil de aprendizaje del servidor (my_learning_profile, una sola llamada guardada en la sesión, vía RisoSaber). Al final
+  // de una explicación de un tema: UNA práctica de ese tema y, si el perfil lo muestra con evidencia, que ese tema le cuesta.
+  // Sin IA y sin tokens: se agrega debajo de la respuesta cuando llega el perfil; si falla, la respuesta queda igual.
+  function planRiso() { return ESTADO && ESTADO.member ? 'miembro' : 'gratis'; }
+  function perfilRiso() { try { return root.RisoSaber && root.RisoSaber.perfilAlumno ? root.RisoSaber.perfilAlumno() : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+  function practicaTrasExplicar(m, pregunta, r) {
+    try {
+      var S = root.RisoSaber, R = root.RisoTutor && root.RisoTutor._int, K = root.RISO_CONOCIMIENTO;
+      if (!m || !S || !S.cierreTema || !R || !K || P.ejercicio || !r || r.tipo === 'error' || r.capa === 0 || R.tienePII(pregunta)) return;
+      var tipo = R.intencion(R.norm(pregunta), false).tipo;
+      if (!/^(explicacion|otra|seguimiento|correccion)$/.test(tipo)) return;   // traducir, conjugar o pronunciar no es «explicar un tema»
+      var t = S.temaDe(pregunta, K); if (!t) return;
+      P.practicaVista = P.practicaVista || {};
+      var conv = P.conv;
+      Promise.race([perfilRiso(), new Promise(function (ok) { setTimeout(function () { ok(null); }, 2500); })]).then(function (perfil) {
+        if (conv !== P.conv || !m.isConnected) return;
+        var c = S.cierreTema(t, planRiso(), perfil);
+        if (!c || (P.practicaVista[t.id] && !(c.personal && !P.practicaVista[t.id + '|p']))) return;   // una sola vez por tema (y lo personal, una vez)
+        P.practicaVista[t.id] = 1; if (c.personal) P.practicaVista[t.id + '|p'] = 1;
+        m.appendChild(el('div', 'rsa-pasos__intro', c.texto));
+        var a = el('a', 'rsa-ref rsa-paso', c.link.label); a.href = c.link.href; a.setAttribute('data-ai-next', 'practica-tema'); m.appendChild(a);
+        a.addEventListener('click', function () { try { trackLeoEvent('leo_ai_next_clicked', { tipo: 'practica-tema', personal: c.personal ? 1 : 0 }); } catch (e) {} });
+        bajar();
+      });
+    } catch (e) {}
   }
   // ---------- Ayuda oficial dentro de la conversación (chatbot.js: NODES, sin IA) ----------
   // Precios, membresía, cancelación, problemas de pago o de audio, «Explícame esta página»: el texto y las opciones oficiales
@@ -430,6 +458,15 @@
     // Preguntas de la academia (precios, cuenta, app, cursos...), escritas como sea: la respuesta oficial, sin IA (0 tokens).
     // Solo en la conversación libre y sin datos personales (esos los frena el motor con su aviso de siempre).
     var R0 = root.RisoTutor && root.RisoTutor._int;
+    // «¿En qué estoy fallando?», «¿qué tema debo repasar?»: lo dice el perfil del servidor (sin IA, nunca inventado).
+    if (!P.ejercicio && !reintento && root.RisoSaber && root.RisoSaber.pideDificultades && R0 && !R0.tienePII(t) && root.RisoSaber.pideDificultades(t)) {
+      return Promise.race([perfilRiso(), new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })]).then(function (perfil) {
+        clearTimeout(timer); pensando.remove(); reposo();
+        var rd = root.RisoSaber.respuestaDificultades(perfil, planRiso(), root.RISO_CONOCIMIENTO);
+        msgRiso({ capa: 1, texto: rd.texto, pasos: rd.link ? { intro: '', links: [{ text: rd.link.label, href: rd.link.href, key: 'practica-tema' }], note: '' } : null });
+        if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, rd.texto);
+      }).catch(function () {}).then(function () { P.ocupado = false; ajustar(); });
+    }
     // «¿y para Android?» justo después de una respuesta de la academia: se completa con ese contexto (sin IA).
     var sg = (!P.ejercicio && !reintento && root.RisoSaber && R0 && !R0.tienePII(t) && P.saberCtx) ? root.RisoSaber.seguimiento(t, P.saberCtx) : null;
     var tq = sg && sg.texto ? sg.texto : t;
@@ -462,7 +499,8 @@
       // Respuesta breve de respaldo (no había nada nuevo sin repetir): se ofrece la clase del tema, el mismo enlace de la corrección.
       if (kq && r.capa === 5 && !porque && P.ultimoBreve) { var cl = pasosClase(); if (cl) r = Object.assign({}, r, { pasos: cl }); }
       if (P.ejercicio && PORQUE.test(t) && r.capa === 5 && !r.pasos) { var ps = pasosSiguientes(); if (ps) r = Object.assign({}, r, { pasos: ps }); }
-      msgRiso(r);
+      var mr = msgRiso(r);
+      if (!P.ejercicio && !r.pasos) practicaTrasExplicar(mr, t, r);
     }).catch(function () { clearTimeout(timer); pensando.remove(); reposo(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
       .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
   }
@@ -556,6 +594,7 @@
     if (P.riso) { P.riso.estado('bienvenida'); clearTimeout(P.tRep); P.tRep = setTimeout(function () { if (P.riso && !P.ocupado) P.riso.estado('neutro'); }, 2600); }
     if (!P.hola && !P.msgs.childNodes.length) { P.hola = el('div', 'rsa-hola'); P.hola.setAttribute('aria-hidden', 'true'); P.msgs.appendChild(P.hola); animar(P.hola, 128, 'bienvenida').then(function (api) { P.holaApi = api; setTimeout(function () { api.estado('neutro'); }, 3200); }, function () { P.hola.remove(); }); }
     return motorListo().then(function () {
+      perfilRiso();   // se pide una vez al abrir (queda guardado en la sesión); nunca retrasa la conversación
       // El saludo solo abre una conversación general; en la de un ejercicio, Riso va directo al grano.
       if (!P.tutor) { nuevoTutor(); P.clave = 'general'; if (!opts.ejercicio && !(ULTIMO && ULTIMO.host && ULTIMO.host.isConnected)) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo }); }
       // Desde la barra superior o Inicio: si en pantalla sigue la corrección de un ejercicio, la conversación es sobre ese

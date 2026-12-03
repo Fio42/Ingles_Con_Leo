@@ -10,6 +10,8 @@ const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 't
 const srv = http.createServer((req, rsp) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0])); if(!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()){ rsp.writeHead(404); return rsp.end(); } rsp.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(rsp); });
 let passed = 0, failed = 0;
 async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' + name); }catch(e){ failed++; console.log('  FAIL ' + name + '\n       ' + String(e.message).split('\n').slice(0, 4).join('\n       ')); } }
+/* Día de actividad relativo a hoy: con una fecha fija, a los 3 días el Inicio (con razón) propone «retomar» en vez de la lección. */
+const AYER = (() => { const d = new Date(Date.now() - 86400000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
 const st = (done, days) => { const l = {}; for(let i = 1; i <= done; i++) l['l' + i] = { done: true }; return { v: 1, lessons: l, resume: {}, days: days || [] }; };
 (async()=>{
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
@@ -36,19 +38,23 @@ const st = (done, days) => { const l = {}; for(let i = 1; i <= done; i++) l['l' 
   const visibles = (page, sel) => page.$$eval(sel, els => els.filter(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden').map(e => (e.innerText || '').trim()));
   console.log('Inicio 2.0 del alumno (miembro simulado)');
 
-  await test('Sin avance: el Inicio 2.0 propone la primera clase (TO BE) con un solo botón principal, sin errores de JS', async()=>{
+  /* 3 dic 2026 («Continuar mi aprendizaje», siguiente-paso.js): un alumno nuevo empieza por su primera práctica corta de su nivel;
+     la Academia queda a un toque («Ver todos los cursos»). Antes proponía la lección 1 de TO BE. */
+  await test('Sin avance: el Inicio 2.0 propone la primera práctica corta con un solo botón principal (y la Academia a un toque), sin errores de JS', async()=>{
     const { page, ctx, errs } = await inicio(390);
     assert(await page.evaluate(() => document.documentElement.classList.contains('v2')), 'el Inicio 2.0 está activo');
     const t = await page.innerText('body');
-    assert(/Domina el verbo TO BE/.test(t) && /Lección 1 de 5/.test(t), 'propone el primer curso');
-    assert(/Empezar mi clase/.test(t), 'botón para empezar');
+    assert(/Tu primera práctica/.test(t) && /Empezar mi primera práctica/.test(t), 'propone la primera práctica');
+    assert.strictEqual(await page.$$eval('[data-v2-principal]', e => e.length), 1, 'un solo botón principal');
+    assert.strictEqual(await page.$eval('[data-v2-principal]', a => a.getAttribute('href')), 'plan-estudio.html?empezar=1&duracion=rapida');
+    assert(/Ver todos los cursos/.test(t), 'la Academia sigue a un toque');
     assert(!/undefined|NaN|\[object Object\]/.test(t), 'sin textos rotos');
     assert.deepStrictEqual(errs, []);
     await ctx.close();
   });
 
   await test('Con TO BE a medias: retoma el curso en la lección siguiente', async()=>{
-    const { page, ctx, errs } = await inicio(390, { prog: { 'to-be': st(2, ['2026-12-01']) } });
+    const { page, ctx, errs } = await inicio(390, { prog: { 'to-be': st(2, [AYER]) } });
     const t = await page.innerText('body');
     assert(/TO BE/.test(t) && /Lección 3 de 5/.test(t), 'sigue en la lección 3: ' + t.slice(0, 300).replace(/\n+/g, ' | '));
     assert.deepStrictEqual(errs, []);
@@ -57,7 +63,7 @@ const st = (done, days) => { const l = {}; for(let i = 1; i <= done; i++) l['l' 
 
   for(const w of [320, 360, 375, 390, 430, 768, 1024, 1440]){
     await test('A ' + w + ' px: sin desplazamiento horizontal, sin errores y botones visibles de 32 px o más', async()=>{
-      const { page, ctx, errs } = await inicio(w, { prog: { 'to-be': st(2, ['2026-12-01']) } });
+      const { page, ctx, errs } = await inicio(w, { prog: { 'to-be': st(2, [AYER]) } });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'hay scroll horizontal');
       const chicos = await page.$$eval('main a, main button, nav a, .k-nav a, .k-nav button', els => els.filter(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return { t: (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 30), h: Math.round(r.height) }; }).filter(x => x.h > 0 && x.h < 32));
       assert.deepStrictEqual(chicos, [], 'objetivos táctiles chicos');
@@ -89,7 +95,7 @@ const st = (done, days) => { const l = {}; for(let i = 1; i <= done; i++) l['l' 
   });
 
   await test('Los destinos del Inicio existen (todos los enlaces internos visibles)', async()=>{
-    const { page, ctx } = await inicio(390, { prog: { 'to-be': st(2, ['2026-12-01']) } });
+    const { page, ctx } = await inicio(390, { prog: { 'to-be': st(2, [AYER]) } });
     const hrefs = await page.$$eval('a[href]', as => as.filter(a => a.offsetParent !== null).map(a => a.getAttribute('href')).filter(h => h && !/^(https?:|mailto:|tel:|#|javascript:)/.test(h)));
     assert(hrefs.length >= 5, 'enlaces visibles: ' + hrefs.length);
     const malos = [...new Set(hrefs)].filter(h => !fs.existsSync(path.join(root, h.split(/[?#]/)[0] || 'index.html')));

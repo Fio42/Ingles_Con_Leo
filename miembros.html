@@ -53,7 +53,7 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261219c"></script>
+<script src="v2/v2-init.js?v=20261219d"></script>
 <!-- /Ingles con Leo 2.0 -->
 <!-- Paso de pago en el celular: el botón de Riso no tapa «Crear cuenta» ni el botón de pagar -->
 <style>@media(max-width:767px){html.icl-pagando .leobot-fab,html.icl-pagando .leobot-greet{display:none!important}}</style>
@@ -668,9 +668,10 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
 <script src="academia-cursos.js?v=20261211c"></script>
-<script src="inicio-alumno.js?v=20261124a"></script>
+<script src="inicio-alumno.js?v=20261219d"></script>
+<script src="siguiente-paso.js?v=20261219d"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261219c"></script>
+<script src="app.js?v=20261219d"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -685,13 +686,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219c';
+    s.src = 'chatbot.js?v=20261219d';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219c&r=1';
+        r.src = 'chatbot.js?v=20261219d&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -1729,9 +1730,19 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   function maybeOnboard(){
     if(window.__leoOnboardingAsked) return;
     window.__leoOnboardingAsked = true;
-    initOnboarding(()=>{
+    /* 3 dic 2026 (activación): la bienvenida solo aparece a una cuenta sin práctica guardada. Su botón principal ya no
+       solo cierra: lleva a la acción principal del Inicio («Continuar mi aprendizaje»), que para un alumno nuevo es su
+       primera práctica corta en el nivel que acaba de elegir. «Saltar por ahora» cierra y deja el Inicio como siempre. */
+    initOnboarding((p, eligio, guardado)=>{
       if(memberContent.style.display === 'block') startDashboard();
-    });
+      if(!eligio) return;
+      const esMiembro = memberContent.style.display === 'block';
+      const btn = document.querySelector('[data-v2-principal]');
+      const href = (btn && btn.getAttribute('href')) || (esMiembro ? 'plan-estudio.html?empezar=1&duracion=rapida' : 'practica.html?empezar=1');
+      try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('onboarding_primera_accion', { level: p && p.level, destino: href.split('?')[0] }); }catch(e){}
+      // Se espera (como máximo 1,5 s) a que la nube guarde el nivel y la bienvenida, para no perderlos al cambiar de página.
+      Promise.race([Promise.resolve(guardado).catch(()=>{}), new Promise(r => setTimeout(r, 1500))]).then(()=>{ window.location.href = href; });
+    }, { cta: 'Empezar mi primera práctica' });
   }
 </script>
 

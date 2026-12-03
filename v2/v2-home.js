@@ -56,22 +56,63 @@
     var pct = Math.min(1, p.todayMin / Math.max(1, p.goal)), R = 26, C = 2 * Math.PI * R;
     return '<svg class="v5-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + R + '" class="v5-ring__t"/><circle cx="32" cy="32" r="' + R + '" class="v5-ring__f" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - pct)).toFixed(1) + '"/></svg>';
   }
+  function familyOf(id){ try{ var t = TEMA_BY_ID[id]; return t && t.family && typeof DIAG_FAMILY_BY_ID !== 'undefined' && DIAG_FAMILY_BY_ID[t.family] ? t.family : null; }catch(e){ return null; } }
+  function memberStep(data){
+    if(!window.SiguientePaso) return null;
+    try{
+      return SiguientePaso.decide({ member: true, courses: data.acad || [], badges: Array.isArray(data.bad) ? data.bad.map(function(b){ return b.course_id; }) : null,
+        profile: data.prof || null, hasPractice: !!data.p.any, awayDays: lastPracticeDays(), today: V2D.ymd(new Date()), levelLabel: levelLabel(), familyOf: familyOf });
+    }catch(e){ return null; }
+  }
+  function goBtn(step, cls){ return '<a class="btn btn--lg btn--block ' + (cls || 'btn--hero') + '" data-v2-principal href="' + esc(step.href) + '">' + esc(step.cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a>'; }
+  function evalHTML(c, why, href, cta){
+    return '<section class="v2-next v5-mision v5-mision--eval" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: 'hex', size: 112 }) + '</div><span class="v2-next__eyebrow">Tu próxima insignia</span>' +
+      '<h2 id="v2MissionT">' + esc(c.title) + '</h2>' + profe('Lecciones completas · falta la evaluación') +
+      '<p class="v2-next__why">' + esc(why) + '</p>' +
+      '<a class="btn btn--lg btn--block btn--award" data-v2-principal href="' + esc(href) + '">' + esc(cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
+  }
+  function routeDoneHTML(won){
+    var shelf = '<div class="v5-shelf" aria-hidden="true">' + won.slice(-5).map(function(id){ return K.emblem(id, { shape: 'hex', size: 56, ribbon: true }); }).join('') + '</div>';
+    return '<section class="v2-next v5-mision v5-mision--done" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Ruta completa</span>' +
+      '<h2 id="v2MissionT">Aprobaste todos los cursos abiertos</h2>' + shelf + '<p class="v2-next__why">Tienes ' + won.length + (won.length === 1 ? ' insignia' : ' insignias') + '. Practicar unos minutos mantiene fresco lo que aprendiste.</p>' +
+      '<a class="btn btn--lg btn--block" data-v2-principal href="plan-estudio.html?empezar=1">Empezar mi práctica de hoy <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
+  }
+  /* Tarjeta principal según el paso elegido. Cursos: emblema, lección y camino; prácticas: título y porqué. */
+  function missionHTML(step, acad, won, routeDone, mis){
+    if(step.kind === 'eval') return evalHTML(step.course, step.pending > 1 ? step.why + ' Tienes ' + step.pending + ' evaluaciones pendientes: empieza por esta.' : step.why, step.href, step.cta);
+    if(routeDone && won.length) return routeDoneHTML(won);
+    if(step.course){
+      var c = step.course, n = step.n || 1;
+      return '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" data-paso="' + step.kind + '" aria-labelledby="v2MissionT">' +
+        '<div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: 'hex', size: 112 }) + '</div>' +
+        '<span class="v2-next__eyebrow">' + esc(step.eyebrow) + '</span><h2 id="v2MissionT">' + esc(c.title) + '</h2>' +
+        profe('Lección ' + n + ' de ' + c.total) + segs(c, n) + whyLine(step.why) + goBtn(step) + '</section>';
+    }
+    return '<section class="v2-next v5-mision" id="v2Mission" data-paso="' + step.kind + '" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">' + esc(step.eyebrow) + '</span>' +
+      '<h2 id="v2MissionT">' + esc(step.title) + '</h2>' + whyLine(step.kind === 'practice' && V2D.whyPlan ? V2D.whyPlan(mis, levelLabel()) : step.why) + goBtn(step, step.kind === 'practice' ? '' : 'btn--hero') +
+      (step.kind === 'first' ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
+  }
   function render(data){
     var p = data.p, acad = data.acad, mis = data.mis;
     var name = V2D.name();
     var metDone = p.todayMin >= p.goal;
-    var nx = nextFrom(acad);
+    /* 3 dic 2026 · «Continuar mi aprendizaje»: UNA acción principal elegida por SiguientePaso (siguiente-paso.js) con datos reales
+       (sesiones, academia_progress, insignias y el perfil del servidor si llegó a tiempo). Sin ese archivo, la regla anterior. */
+    var step = memberStep(data);
+    var nx = step ? null : nextFrom(acad);
     var away = lastPracticeDays(), back = away != null && away >= 3 && !p.practicedToday;
-    var fresh = !p.any && (!nx || nx.state === 'start');
+    var routeDone = step ? (step.kind === 'practice' && !!(acad && acad.length) && acad.every(function(c){ return c.finished; })) : !!(nx && nx.state === 'done');
+    var fresh = step ? step.kind === 'first' : (!p.any && (!nx || nx.state === 'start'));
     var lessonsDone = (acad || []).reduce(function(t, c){ return t + (c.done || 0); }, 0);
     var won = (data.bad || []).map(function(b){ return b.course_id; });
     var line = back ? (lessonsDone ? 'Todo lo que aprendiste sigue aquí: ' + lessonsDone + (lessonsDone === 1 ? ' lección completada.' : ' lecciones completadas.') : 'Todo lo que aprendiste sigue aquí.')
-      : fresh ? 'Tu membresía está activa. Tu primera clase te espera.'
-      : nx && nx.state === 'done' ? 'Tu ruta está al día. Practicar mantiene fresco lo que aprendiste.'
+      : fresh ? 'Tu membresía está activa. Tu primera práctica te espera.'
+      : routeDone ? 'Tu ruta está al día. Practicar mantiene fresco lo que aprendiste.'
       : metDone ? 'Hoy ya cumpliste tu meta. Lo que sumes es extra.'
       : p.practicedToday ? 'Buen ritmo hoy. Sigue donde lo dejaste.' : 'Una clase corta ya cuenta para hoy.';
     var mission;
-    if(nx && nx.state !== 'done'){
+    if(step) mission = missionHTML(step, acad, won, routeDone, mis);
+    else if(nx && nx.state !== 'done'){
       var href = 'academia.html#/curso/' + nx.c.id + '/leccion/' + nx.n;
       var eyebrow = nx.state === 'start' ? (fresh ? 'Tu primera clase' : 'Empieza aquí') : (back ? 'Retoma donde lo dejaste' : 'Tu clase de hoy');
       mission = '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" aria-labelledby="v2MissionT">' +
@@ -81,23 +122,16 @@
         profe('Lección ' + nx.n + ' de ' + nx.c.total) +
         segs(nx.c, nx.n) +
         (V2D.whyCourse ? whyLine(V2D.whyCourse(nx, acad)) : '') +
-        '<a class="btn btn--lg btn--block btn--hero" href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn--lg btn--block btn--hero" data-v2-principal href="' + href + '">' + (nx.state === 'start' ? (fresh ? 'Empezar mi clase' : 'Empezar lección') : 'Continuar lección') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>' +
         (fresh ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
     } else if(nx && nx.state === 'done'){
       var sinEval = acad.filter(function(c){ return c.finished && won.indexOf(c.id) < 0; });
-      var shelf = '<div class="v5-shelf" aria-hidden="true">' + won.slice(-5).map(function(id){ return K.emblem(id, { shape: 'hex', size: 56, ribbon: true }); }).join('') + '</div>';
-      mission = sinEval.length
-        ? '<section class="v2-next v5-mision v5-mision--eval" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(sinEval[0].id, { shape: 'hex', size: 112 }) + '</div><span class="v2-next__eyebrow">Tu próxima insignia</span>' +
-          '<h2 id="v2MissionT">' + esc(sinEval[0].title) + '</h2>' + profe('Lecciones completas · falta la evaluación') +
-          '<p class="v2-next__why">' + (sinEval.length === 1 ? 'Apruébala y gana su insignia.' : 'Tienes ' + sinEval.length + ' evaluaciones pendientes. Empieza por esta.') + '</p>' +
-          '<a class="btn btn--lg btn--block btn--award" href="academia.html#/curso/' + sinEval[0].id + '">Hacer la evaluación <span class="k-btn__go" aria-hidden="true">→</span></a></section>'
-        : '<section class="v2-next v5-mision v5-mision--done" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Ruta completa</span>' +
-          '<h2 id="v2MissionT">Aprobaste todos los cursos abiertos</h2>' + shelf + '<p class="v2-next__why">Tienes ' + won.length + (won.length === 1 ? ' insignia' : ' insignias') + '. Practicar unos minutos mantiene fresco lo que aprendiste.</p>' +
-          '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar mi práctica de hoy <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
+      mission = sinEval.length ? evalHTML(sinEval[0], sinEval.length === 1 ? 'Apruébala y gana su insignia.' : 'Tienes ' + sinEval.length + ' evaluaciones pendientes. Empieza por esta.', 'academia.html#/curso/' + sinEval[0].id, 'Hacer la evaluación')
+        : routeDoneHTML(won);
     } else {
       mission = '<section class="v2-next v5-mision" id="v2Mission" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">Tu práctica de hoy</span>' +
         '<h2 id="v2MissionT">' + (p.practicedToday ? 'Sigue con tu práctica' : 'Empezar mi práctica de hoy') + '</h2>' + (V2D.whyPlan ? whyLine(V2D.whyPlan(mis, levelLabel())) : '') +
-        '<a class="btn btn--lg btn--block" href="plan-estudio.html?empezar=1">Empezar <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
+        '<a class="btn btn--lg btn--block" data-v2-principal href="plan-estudio.html?empezar=1">Empezar <span class="k-btn__go" aria-hidden="true">→</span></a></section>';
     }
     /* El día: meta con anillo (toca para cambiarla), semana y racha. Un alumno nuevo solo ve su meta. */
     var day = '<section class="v5-dia" aria-labelledby="v5DiaT"><h2 class="v2-sr" id="v5DiaT">Tu día</h2>' +
@@ -173,7 +207,7 @@
 
   function refresh(){
     var p = V2D.practice();
-    Promise.all([V2D.academy(), V2D.mistakes(), V2D.badges()]).then(function(r){ mount({ p: p, acad: r[0], mis: r[1], bad: r[2] }); });
+    Promise.all([V2D.academy(), V2D.mistakes(), V2D.badges(), V2D.learningProfile ? V2D.learningProfile() : null]).then(function(r){ mount({ p: p, acad: r[0], mis: r[1], bad: r[2], prof: r[3] }); });
     if(window.V2SHELL) V2SHELL.paintTop();
   }
   /* Arranca con el shell (que solo existe si el área de miembro ya está visible) */
@@ -188,25 +222,31 @@
      ejercicios; con la meta cumplida, el curso empezado ocupa el lugar principal (tarjeta de abajo). Todo sale de datos reales
      (contador del dia, sesiones y errores de su cuenta). Interruptor: HOY_GRATIS_V1 = false vuelve al Inicio anterior. */
   var HOY_GRATIS_V1 = true, hoyPrimario = false;
-  var hoyUsed = 0;
+  var hoyUsed = 0, hoyRemoto = 0, freeStep = null;   /* freeStep: paso de «Continuar mi aprendizaje» (siguiente-paso.js) cuando ya se conoce */
+  var CURSO_PASO = { lesson: 1, finish: 1, eval: 1, next: 1, first: 1 };
+  function freeStepIsCourse(){ return !!(freeStep && freeStep.course && CURSO_PASO[freeStep.kind]); }
   function hoyGratis(nEj, remoto){
+    hoyRemoto = Math.max(hoyRemoto, remoto || 0);
     var used = 0, p = null, plan = null;
     try{ used = Math.max(0, Math.min(nEj, Math.max(typeof getFreeAcctExerciseCount === 'function' ? getFreeAcctExerciseCount() : 0, remoto || 0))); }catch(e){}
     hoyUsed = used;
     try{ p = V2D.practice(); }catch(e){}
     try{ plan = typeof dailyTomorrowPlan === 'function' ? dailyTomorrowPlan() : null; }catch(e){}
     var done = used >= nEj, dots = '';
-    hoyPrimario = !done;
     for(var i = 0; i < nEj; i++) dots += '<i class="' + (i < used ? 'is-on' : '') + '"></i>';
-    var href = (plan && plan.href) ? plan.href : 'practica.html?empezar=1';
+    var href = (freeStep && !freeStepIsCourse() && freeStep.href && freeStep.kind !== 'practice') ? freeStep.href : (plan && plan.href) ? plan.href : 'practica.html?empezar=1';
     var why = done ? 'Meta cumplida. Mañana te esperan ' + nEj + ' ejercicios nuevos' + (plan ? ', con el repaso de ' + esc(plan.label) : '') + '.'
+      : (freeStep && !freeStepIsCourse() && (freeStep.kind === 'first' || freeStep.kind === 'reinforce' || freeStep.kind === 'retomar')) ? esc(freeStep.why)
       : plan ? 'Hoy incluye ejercicios nuevos de <b>' + esc(plan.label) + '</b>, el tema que te costó.'
       : 'Unos 5 minutos, con la explicación del Profe Leo.';
+    /* El curso gratis gana el lugar principal cuando el paso elegido es una lección (a medias, casi terminado o la siguiente). */
+    var secundario = freeStepIsCourse();
+    hoyPrimario = !done && !secundario;
     var racha = p && p.any ? '<div class="v2-hoy__sem">' + weekHTML(p) + (p.streak ? '<span class="v2-hoy__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b>' + p.streak + (p.streak === 1 ? ' día' : ' días') + '</b></span>' : '') + '</div>' : '';
     return '<section class="v2-next v2-hoy" aria-labelledby="v2HoyGT"><span class="v2-next__eyebrow">Tu meta de hoy</span>' +
       '<h2 id="v2HoyGT">' + used + ' de ' + nEj + ' ejercicios</h2><div class="v2-hoy__dots" aria-hidden="true">' + dots + '</div>' +
       '<p class="v2-hoy__why">' + why + '</p>' +
-      (done ? '' : '<a class="btn btn--lg btn--block btn--hero" href="' + href + '" data-v2-free data-hoy-continuar>' + (used ? 'Continuar mi práctica' : 'Empezar mi práctica') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>') +
+      (done ? '' : '<a class="btn btn--lg btn--block ' + (secundario ? 'btn--secondary' : 'btn--hero') + '" href="' + href + '" data-v2-free data-hoy-continuar' + (secundario ? '' : ' data-v2-principal') + '>' + (used ? 'Continuar mi práctica' : freeStep && freeStep.kind === 'first' ? 'Empezar mi primera práctica' : freeStep && freeStep.kind === 'retomar' ? 'Retomar con 5 minutos' : 'Empezar mi práctica') + ' <span class="k-btn__go" aria-hidden="true">→</span></a>') +
       racha + '</section>';
   }
   function renderPreview(){
@@ -263,24 +303,51 @@
         var hoy = typeof todayStr === 'function' ? todayStr() : '';
         if(!pf || pvScreen !== el || pf.free_daily_date !== hoy || !(pf.free_daily_count > hoyUsed)) return;
         var old = el.querySelector('.v2-hoy'); if(old) old.replaceWith(K.h(hoyGratis(nEj, pf.free_daily_count)));
+        if(typeof decideFree === 'function') decideFree();   /* con menos ejercicios disponibles el paso puede cambiar */
       }catch(e){}
     }, function(){});
-    /* Avance real de los cursos gratis: estado de cada tarjeta y, si hay uno empezado, «Tu clase de hoy» arriba */
-    if(FREE.length) Promise.resolve(V2D.academy()).then(function(courses){
-      if(!courses || pvScreen !== el) return;
-      var mine = courses.filter(function(c){ return FREE.some(function(f){ return f.id === c.id; }); });
+    /* Avance real de los cursos gratis: estado de cada tarjeta y «Continuar mi aprendizaje» (3 dic 2026): SiguientePaso elige la
+       acción principal con el avance (academia_progress), las insignias, los ejercicios que le quedan hoy y el perfil del servidor.
+       Si el paso es una lección de un curso gratis, esa tarjeta va arriba como acción principal y la práctica queda secundaria. */
+    var freeData = null, decideFree = null;
+    if(FREE.length || HOY_GRATIS_V1) Promise.all([V2D.academy(), V2D.badges(), V2D.learningProfile ? V2D.learningProfile() : null]).then(function(r){
+      var courses = r[0];
+      if(pvScreen !== el) return;
+      freeData = { courses: courses || [], badges: Array.isArray(r[1]) ? r[1].map(function(b){ return b.course_id; }) : null, prof: r[2] || null };
+      var mine = (courses || []).filter(function(c){ return FREE.some(function(f){ return f.id === c.id; }); });
       mine.forEach(function(c){
         var st = el.querySelector('[data-free-st="' + c.id + '"]'), bt = el.querySelector('[data-free-btn="' + c.id + '"]'), go = el.querySelector('[data-free-go="' + c.id + '"]');
         if(c.finished){ if(st) st.textContent = 'Lecciones completas · ' + c.done + ' de ' + c.total; if(bt) bt.textContent = 'Ver el curso'; }
         else if(c.started){ if(st) st.textContent = 'Lección ' + Math.min(c.done + 1, c.total) + ' de ' + c.total; if(bt) bt.textContent = 'Continuar'; if(go) go.setAttribute('href', 'academia.html#/curso/' + c.id + '/leccion/' + Math.min(c.done + 1, c.total)); }
       });
-      var pk = window.InicioAlumno ? InicioAlumno.pick(mine) : null, slot = el.querySelector('[data-free-mision]');
-      if(pk && slot){
-        var n = Math.min(pk.done + 1, pk.total);
-        slot.outerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(pk.id, { shape: shapeOf(pk.id), size: 112 }) + '</div>' +
-          '<span class="v2-next__eyebrow">Tu clase de hoy</span><h2 id="v2MissionT">' + esc(pk.title) + '</h2>' + profe('Lección ' + n + ' de ' + pk.total) + segs(pk, n) +
-          '<a class="btn btn--lg btn--block ' + (hoyPrimario ? 'btn--secondary' : 'btn--hero') + '" href="academia.html#/curso/' + pk.id + '/leccion/' + n + '" data-free-continuar>Continuar lección <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
-      }
+      decideFree = function(){
+        var p = null; try{ p = V2D.practice(); }catch(e){}
+        var used = Math.max(hoyUsed, hoyRemoto);
+        try{
+          freeStep = window.SiguientePaso ? SiguientePaso.decide({ member: false, courses: courses || [], freeCourses: FREE.map(function(f){ return f.id; }), badges: freeData.badges,
+            profile: freeData.prof, hasPractice: !!(p && p.any) || used > 0, awayDays: lastPracticeDays(), today: V2D.ymd(new Date()), levelLabel: levelLabel(), freeLeft: nEj - used }) : null;
+        }catch(e){ freeStep = null; }
+        /* La tarjeta de la meta de hoy se repinta con el paso (botón principal o secundario y su porqué) */
+        var old = el.querySelector('.v2-hoy'); if(old && HOY_GRATIS_V1 && !lapsed) old.replaceWith(K.h(hoyGratis(nEj, hoyRemoto)));
+        var slot = el.querySelector('[data-free-mision]');
+        var pk = freeStepIsCourse() ? freeStep : null;
+        if(!pk){ var started = window.InicioAlumno ? InicioAlumno.pick(mine) : null; if(started){ var sn = Math.min(started.done + 1, started.total); pk = { kind: 'next', course: started, n: sn, href: 'academia.html#/curso/' + started.id + '/leccion/' + sn, eyebrow: 'Tu clase de hoy', cta: 'Continuar lección', why: '' }; } }
+        if(slot){
+          if(pk){
+            var c = pk.course, n = pk.n || Math.min(c.done + 1, c.total), principal = freeStepIsCourse() || !hoyPrimario;
+            var btnCls = pk.kind === 'eval' ? 'btn--award' : principal ? 'btn--hero' : 'btn--secondary';
+            slot.innerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" data-paso="' + pk.kind + '" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 112 }) + '</div>' +
+              '<span class="v2-next__eyebrow">' + esc(pk.eyebrow) + '</span><h2 id="v2MissionT">' + esc(c.title) + '</h2>' + profe(pk.kind === 'eval' ? 'Lecciones completas · falta la evaluación' : 'Lección ' + n + ' de ' + c.total) + (pk.kind === 'eval' ? '' : segs(c, n)) +
+              (pk.why ? whyLine(pk.why) : '') +
+              '<a class="btn btn--lg btn--block ' + btnCls + '" href="' + esc(pk.href) + '" data-free-continuar' + (principal ? ' data-v2-principal' : '') + '>' + esc(pk.cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
+          } else slot.innerHTML = '';
+        }
+        /* El curso elegido como paso principal sube antes que la meta de hoy (sin cambiar nada más de la pantalla) */
+        var hoyEl = el.querySelector('.v2-hoy');
+        if(slot && hoyEl && freeStepIsCourse() && hoyEl.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING) hoyEl.parentNode.insertBefore(slot, hoyEl);
+        if(slot && hoyEl && !freeStepIsCourse() && slot.compareDocumentPosition(hoyEl) & Node.DOCUMENT_POSITION_FOLLOWING) hoyEl.parentNode.insertBefore(hoyEl, slot);
+      };
+      decideFree();
     }, function(){});
     el.addEventListener('click', function(e){
       if(e.target.closest('[data-v2-activate]')){ SND.play('tap'); if(act) act.click(); return; }

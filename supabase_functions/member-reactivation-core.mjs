@@ -108,11 +108,14 @@ export function staleCycleEmails(lifecycle, anchorMs) {
   return out
 }
 
-export function stepDue(n, lastSentMs, anchorMs, nowMs) {
+// firstInactiveDays (opcional): días sin practicar para el primer correo. Por defecto REACT.FIRST_INACTIVE_DAYS (14);
+// los correos personalizados v2 (EMAILS_PERSONAL_V2='on') usan 7.
+export function stepDue(n, lastSentMs, anchorMs, nowMs, firstInactiveDays) {
   if (n >= REACT.MAX_PER_CYCLE) return { step: null, reason: 'cycle_complete' }
   if (n === 0) {
     const inactiveDays = (nowMs - anchorMs) / DAY
-    return inactiveDays >= REACT.FIRST_INACTIVE_DAYS
+    const first = Number.isFinite(firstInactiveDays) && firstInactiveDays > 0 ? firstInactiveDays : REACT.FIRST_INACTIVE_DAYS
+    return inactiveDays >= first
       ? { step: 1 }
       : { step: null, reason: 'not_inactive_long_enough' }
   }
@@ -170,7 +173,7 @@ export function precheck(input) {
   if (!cls.kind) return { ok: false, reason: cls.reason, loggable: true }
 
   const { n, lastSentMs } = cycleState(p.lifecycle_emails, cls.anchorMs)
-  const due = stepDue(n, lastSentMs, cls.anchorMs, nowMs)
+  const due = stepDue(n, lastSentMs, cls.anchorMs, nowMs, input.firstInactiveDays)
   const inactiveDays = (nowMs - cls.anchorMs) / DAY
   if (!due.step) {
     return { ok: false, reason: due.reason, loggable: false, kind: cls.kind }
@@ -359,7 +362,7 @@ export function buildContent(ctx) {
     }
     if (ctx.leoAi) {
       items.push(
-        `<li style="${LI}"><strong>Riso:</strong> el asistente de la academia complementa mi método. Si un ejercicio no te queda claro, el botón «Explícame por qué» te da una explicación adicional en español.</li>`
+        `<li style="${LI}"><strong>Riso AI:</strong> el asistente de la academia complementa mi método. Si un ejercicio no te queda claro, el botón «Explícame por qué» te da una explicación adicional en español.</li>`
       )
     } else {
       items.push(

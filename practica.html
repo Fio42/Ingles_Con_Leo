@@ -51,7 +51,7 @@
 <!-- Google tag (gtag.js) -->
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0: con sesion iniciada, la practica conserva la barra de la app. Visitantes y buscadores: sin cambios. -->
-<script src="v2/v2-init.js?v=20261219c"></script>
+<script src="v2/v2-init.js?v=20261219d"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DRL810MYR"></script>
 <script src="meta-pixel.js"></script>
 <script>
@@ -339,7 +339,7 @@ setTimeout(window.leoShowLate,6000);
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
 <script src="leo-visual.js?v=20261210b"></script>
-<script src="app.js?v=20261202n"></script>
+<script src="app.js?v=20261219d"></script>
 <!-- 2.0 en la práctica gratis: mismas piezas de presentación que miembros (sonidos, combos, Profe Leo, resultados). Sin cambios de límites. -->
 <script src="v2/v3-art.js?v=20261218c" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
@@ -364,13 +364,13 @@ setTimeout(window.leoShowLate,6000);
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219c';
+    s.src = 'chatbot.js?v=20261219d';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219c&r=1';
+        r.src = 'chatbot.js?v=20261219d&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

@@ -599,8 +599,10 @@ async function initMemberHeader(){
   block.style.display = 'flex';
 }
 
-function initOnboarding(onSaved){
+/* onbOpts.cta (3 dic 2026): texto del botón principal. En miembros.html el botón lleva directo a la primera práctica (ver maybeOnboard). */
+function initOnboarding(onSaved, onbOpts){
   if(getProfile()) return;
+  const ctaText = (onbOpts && onbOpts.cta) || 'Empezar';
   if(PROFILE_SYNC_UNCERTAIN) return;   // no se pudo confirmar en la nube si ya lo hizo: mejor no preguntar que preguntar de nuevo
 
   const overlay = document.createElement('div');
@@ -614,7 +616,7 @@ function initOnboarding(onSaved){
         <input type="text" id="onbName" placeholder="Tu nombre" maxlength="30" autocomplete="off">
       </div>
       <div class="onb-field">
-        <label>¿Cuál es tu nivel de inglés?</label>
+        <label>¿Cuál es tu nivel de inglés? <span style="font-weight:500;color:var(--ink-faint);">Puedes cambiarlo cuando quieras.</span></label>
         <div class="onb-levels" id="onbLevels">
           <label class="onb-level-opt">
             <input type="radio" name="onbLevel" value="principiante">
@@ -634,7 +636,7 @@ function initOnboarding(onSaved){
           </label>
         </div>
       </div>
-      <button class="btn btn-primary btn-block" id="onbSubmit">Empezar</button>
+      <button class="btn btn-primary btn-block" id="onbSubmit">${ctaText}</button>
       <p class="gate-hint" style="margin-top:14px;"><a href="#" id="onbSkip" style="color:var(--ink-faint);font-weight:600;">Saltar por ahora</a></p>
     </div>`;
   document.body.appendChild(overlay);
@@ -651,9 +653,9 @@ function initOnboarding(onSaved){
     saveProfile(profile);
     if(profile.name) saveNameToCloud(profile.name);
     // Completar O saltar cuenta como onboarding hecho: la nube lo recuerda (onboarded_at) y otros navegadores no lo repiten.
-    pushProfileToCloud({ level: profile.level, onboarded_at: new Date().toISOString(), level_source: profile.src }, explicitLevel ? profile.level : null);
+    const saved = pushProfileToCloud({ level: profile.level, onboarded_at: new Date().toISOString(), level_source: profile.src }, explicitLevel ? profile.level : null);
     overlay.remove();
-    if(typeof onSaved === 'function') onSaved(profile);
+    if(typeof onSaved === 'function') onSaved(profile, !!explicitLevel, saved);
   }
   overlay.querySelector('#onbSubmit').addEventListener('click', ()=>{
     const name = overlay.querySelector('#onbName').value.trim();
@@ -3540,8 +3542,8 @@ const LEO_VOLVER_LEVELS = ['principiante', 'facil', 'medio', 'avanzado'];
 // Paginas que pueden llevar parametros al volver (y en que orden). practica.html es publica; las otras son de Miembros: si alguien sin sesion
 // las abre con un tema (Plan enfocado, vocabulario o listening de un tema), el tema viaja en ?volver= para no perderse al iniciar sesion.
 const LEO_VOLVER_PARAMS = {
-  'practica.html': ['skill', 'tema', 'level'],
-  'plan-estudio.html': ['foco', 'tema', 'micro', 'habilidad', 'empezar'],
+  'practica.html': ['skill', 'tema', 'level', 'empezar'],   // empezar=1 (3 dic 2026): enlaces de correo «tu primera práctica» llegan a la práctica tras iniciar sesión
+  'plan-estudio.html': ['foco', 'tema', 'micro', 'habilidad', 'empezar', 'duracion'],   // duracion=rapida|normal|completa: la sesión corta de «retomar» sobrevive al inicio de sesión
   'vocabulario.html': ['tema'],
   'listening.html': ['tema'],
   'academia.html': ['curso', 'empezar']   // vuelve al curso exacto (p. ej. TO BE desde su artículo); con empezar=1 abre su lección (la primera o la que va)
@@ -3564,6 +3566,7 @@ function leoSafeVolver(raw){
     else if((k === 'tema' || k === 'foco' || k === 'micro' || k === 'curso') && /^[a-z0-9-]{1,60}$/.test(v)) keep[k] = v;
     else if(k === 'habilidad' && v === 'writing') keep.habilidad = v;
     else if(k === 'empezar' && v === '1') keep.empezar = v;
+    else if(k === 'duracion' && /^(rapida|normal|completa)$/.test(v)) keep.duracion = v;
   });
   const q = allowed.filter(function(k){ return keep[k]; }).map(function(k){ return k + '=' + keep[k]; }).join('&');
   return q ? m[1] + '?' + q : m[1];
@@ -5477,7 +5480,28 @@ function computePlanSelection(level, targetCount, opts){
     }
   }catch(e){ focus = null; }
 
-  return { mistakeCount, bySkill, focus };
+  /* Lo que ya domina (3 dic 2026): 1 ejercicio (2 en la sesión completa) de una familia de gramática que el diagnóstico da
+     por dominada, distinta del refuerzo. Así la sesión mezcla lo que domina, lo que necesita reforzar (solo con evidencia)
+     y ejercicios nuevos del banco de su nivel. Sin diagnóstico listo o sin familia dominada, todo sigue igual. */
+  let strong = null;
+  try{
+    if(diag && diag.ready && Array.isArray(diag.mastered) && diag.mastered.length && remaining >= 5){
+      const fam = diag.mastered.find(u => u.type === 'family' && (!focus || u.id !== focus.familyId) && planStrongCandidates(level, u.id, null).length > 0);
+      if(fam){
+        const want = targetCount >= 12 ? 2 : 1;
+        const focusInGram = (focus && (focus.skill || 'gramatica') === 'gramatica') ? focus.count : 0;
+        while((bySkill.gramatica || 0) - focusInGram < want){
+          const donor = skills.filter(sk => sk !== 'gramatica' && (!focus || sk !== focus.skill)).sort((a,b)=> (bySkill[b]||0) - (bySkill[a]||0))[0];
+          if(!donor || !bySkill[donor]) break;
+          bySkill[donor]--; bySkill.gramatica = (bySkill.gramatica || 0) + 1;
+        }
+        const count = Math.min(want, (bySkill.gramatica || 0) - focusInGram);
+        if(count > 0) strong = { familyId: fam.id, label: fam.label, count };
+      }
+    }
+  }catch(e){ strong = null; }
+
+  return { mistakeCount, bySkill, focus, strong };
 }
 
 // % de aciertos que usa el Plan para repartir cupos: el "ahora" del
@@ -5496,6 +5520,20 @@ function planSkillAccuracy(p, skill, diag){
 // paginas normales (con su misma memoria de "no repetir variante"), asi
 // que esta funcion debe llamarse una sola vez por sesion real, no en
 // cada repintado de la vista previa.
+/* Ejercicios de gramática de una familia que la cuenta NUNCA ha resuelto (lo que domina se consolida con ejercicios nuevos,
+   nunca repitiendo uno ya visto mientras haya otros sin ver). */
+function planStrongCandidates(level, familyId, excludeIds){
+  if(!familyId || typeof GRAMMAR_BANK === 'undefined' || !GRAMMAR_BANK[level]) return [];
+  const seen = new Set();
+  (loadProgress().sessions || []).forEach(ss => (ss.results || []).forEach(r => { if(r && r.itemId) seen.add(r.itemId); }));
+  const out = [];
+  GRAMMAR_BANK[level].forEach(variant => variant.forEach(group => {
+    const fam = diagFamilyForTopic(group.topic);
+    if(!fam || fam.id !== familyId) return;
+    group.items.forEach(item => { if(!seen.has(item.id) && !(excludeIds && excludeIds.has(item.id))) out.push(item); });
+  }));
+  return out;
+}
 function buildPlanPool(level, selection){
   const entries = (selection.mistakeCount > 0 ? buildMistakePool(selection.mistakeCount) : [])
     .map(e => Object.assign({ reviewOrigin:true }, e));
@@ -5528,9 +5566,13 @@ function buildPlanPool(level, selection){
     }
     entries.push(e); alreadyIn.add(e.item.id);
   });
+  // Lo que ya domina: ejercicios de esa familia (no cuentan como refuerzo ni como foco de la sesión).
+  const strongEntries = selection.strong ? shuffleArray(planStrongCandidates(level, selection.strong.familyId, alreadyIn)).slice(0, selection.strong.count).map(item => ({ kind:'grammar', item, strongReview:true })) : [];
+  strongEntries.forEach(e=>{ entries.push(e); alreadyIn.add(e.item.id); });
   DASH_SKILLS.forEach(sk=>{
     let count = selection.bySkill[sk] || 0;
     if(sk === focusSkill) count -= focusEntries.length;
+    if(sk === 'gramatica') count -= strongEntries.length;
     if(count <= 0) return;
     // Mazo barajado del banco del nivel (el mismo de las sesiones de Miembros): primero los
     // ejercicios que la cuenta todavia no ha resuelto en el ciclo actual, y solo cuando el
@@ -5556,9 +5598,11 @@ function summarizePlanSelection(selection){
   const groups = [];
   if(selection.mistakeCount > 0) groups.push({ label:'Repaso de errores', count: selection.mistakeCount });
   if(selection.focus) groups.push({ label: selection.focus.startRoute ? 'Gramática esencial de tu nivel' : 'Refuerzo: ' + selection.focus.label, count: selection.focus.count });
+  if(selection.strong) groups.push({ label: 'Lo que ya dominas: ' + selection.strong.label, count: selection.strong.count });
   DASH_SKILLS.forEach(sk=>{
     let count = selection.bySkill[sk] || 0;
     if(selection.focus && sk === (selection.focus.skill || 'gramatica')) count -= selection.focus.count;
+    if(selection.strong && sk === 'gramatica') count -= selection.strong.count;
     if(count > 0) groups.push({ label: SKILL_LABELS[sk], count });
   });
   return groups;
@@ -5671,7 +5715,8 @@ function renderPlanIntro(container, opts){
   if(pageParams.comprobar && microIsActive(pageParams.comprobar)){ renderMicroCheck(container, pageParams.comprobar); return; }
   if(!opts.focusMicro && pageParams.micro) opts.focusMicro = pageParams.micro;
   const level = getUserLevel();
-  let currentLen = getPlanLength();
+  // ?duracion= (desde «Continuar mi aprendizaje» del Inicio): duración de ESTA sesión; la preferencia guardada no cambia.
+  let currentLen = (opts.length && PLAN_LENGTHS[opts.length]) ? opts.length : getPlanLength();
   let currentDiff = getPlanDifficulty();
   const selOpts = { focusFamily: opts.focusFamily, focusTema: opts.focusTema, focusSkill: opts.focusSkill, focusMicro: opts.focusMicro };
   // Ruta inicial: solo en el Plan normal (sin foco), con dificultad "A tu nivel" y con el historial de la nube confirmado.
@@ -5764,6 +5809,10 @@ function renderPlanIntro(container, opts){
    renderSessionSummary (session-summary/summary-score/summary-topics),
    pero con el texto propio que pidió Leo para esta funcion. */
 function renderPlanSessionSummary({ correct, graded, total, topics }){
+  // Qué le espera mañana (3 dic 2026): solo lo que el Plan de verdad hace (repaso de errores, hasta un 30 % de la sesión, y banco del nivel).
+  const tomorrow = graded > correct
+    ? 'Mañana te espera un repaso de lo que fallaste hoy, junto con ejercicios nuevos de tu nivel.'
+    : 'Mañana te espera una sesión nueva de tu nivel, armada con tu progreso.';
   const scoreText = graded
     ? `${correct} / ${graded} correctas · ${nPal(total,'ejercicio completado','ejercicios completados')} · ${Math.round(correct/graded*100)}% de aciertos`
     : `${nPal(total,'ejercicio completado','ejercicios completados')}`;
@@ -5778,9 +5827,9 @@ function renderPlanSessionSummary({ correct, graded, total, topics }){
       <p class="summary-score">${scoreText}</p>
       <div class="summary-actions">
         <button type="button" class="btn btn-primary" id="planAnotherBtn">Hacer otra sesión</button>
-        <a href="miembros.html" class="btn btn-ghost">Volver al dashboard</a>
+        <a href="miembros.html" class="btn btn-ghost" data-continuar-aprendizaje>Continuar mi aprendizaje</a>
       </div>
-      <p style="color:var(--ink-faint);font-size:0.85rem;margin-top:14px;">Mañana tendrás una nueva recomendación basada en tu progreso.</p>
+      <p style="color:var(--ink-faint);font-size:0.85rem;margin-top:14px;" data-plan-manana>${tomorrow}</p>
     </div>`;
 }
 
@@ -9909,6 +9958,23 @@ function dailyTomorrowPlan(){
     return { label: TEMA_BY_ID[w.temaId].label, n: w.ids.length, href: href };
   }catch(e){ return null; }
 }
+// Curso gratis del siguiente paso: el último que la cuenta usó (lo guarda academia.js, 30 días) o, si no hay, TO BE (el primero de la ruta).
+/* 3 dic 2026: se lee el avance de la Academia de ESTA cuenta (LS_P, mismas claves que academia.js) y no una marca del
+   dispositivo, para que en un equipo compartido no salga el curso de otra persona. Gana el curso gratis sin terminar con
+   actividad más reciente; sin actividad, TO BE (o Pasado simple si TO BE ya está completo). */
+function dailyNextFreeCourse(){
+  try{
+    const info = ['to-be', 'pasado-simple'].map(id => {
+      let st = null; try{ st = JSON.parse(LS_P.getItem(id === 'to-be' ? 'leo_academia_piloto_v1' : 'leo_academia_v1_' + id) || 'null'); }catch(e){}
+      const lessons = (st && st.lessons) || {}, days = (st && Array.isArray(st.days)) ? st.days : [];
+      const total = (window.ACADEMIA_CURSOS && ACADEMIA_CURSOS.courses && ACADEMIA_CURSOS.courses[id] && +ACADEMIA_CURSOS.courses[id].lessons) || 5;
+      return { id, finished: Object.keys(lessons).filter(k => lessons[k] && lessons[k].done).length >= total, last: days.length ? String(days[days.length - 1]) : '' };
+    });
+    const open = info.filter(c => !c.finished).sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0));
+    if(open.length) return open[0].last ? open[0].id : (info[0].finished ? 'pasado-simple' : 'to-be');
+  }catch(e){}
+  return 'to-be';
+}
 function dailyGoalDoneHtml(opts){
   const o = opts || {};
   const results = Array.isArray(o.results) ? o.results.filter(r => r && typeof r.isCorrect === 'boolean') : [];
@@ -9928,9 +9994,14 @@ function dailyGoalDoneHtml(opts){
     ('<div class="dg-card dg-offer"><p class="dg-offer-t">¿Quieres seguir hoy?</p>'
     + '<p class="dg-small">Con la membresía practicas sin límite, repasas todos tus errores y tienes los cursos de la Academia. <strong>$2 USD al mes.</strong></p>'
     + '<a href="miembros.html?pagar=1" class="dg-link" onclick="trackLeoEvent(\'membership_cta_clicked\', { origen: \'meta_diaria\' })">Ver la membresía</a></div>');
-  const courses = window.ACADEMIA_LIVE ? '<div class="dg-card"><p class="dg-small"><strong>¿Quieres seguir aprendiendo hoy gratis?</strong> Tus cursos gratis no gastan tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios:</p>'
-    + '<div class="dg-row"><a href="academia.html?curso=to-be&amp;empezar=1" class="btn btn-ghost btn-sm" onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'to-be\' })">Curso TO BE</a>'
-    + '<a href="academia.html?curso=pasado-simple&amp;empezar=1" class="btn btn-ghost btn-sm" onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'pasado-simple\' })">Curso Pasado simple</a></div></div>' : '';
+  /* 3 dic 2026 (volver mañana): en la misma tarjeta, UN botón «Continuar mi aprendizaje» con su siguiente paso de hoy (la siguiente
+     lección de su curso gratis, que la Academia abre sola con ?empezar=1 y no gasta ejercicios) y el otro curso como enlace. */
+  const nextFree = dailyNextFreeCourse();
+  const otherFree = nextFree === 'to-be' ? 'pasado-simple' : 'to-be';
+  const freeName = { 'to-be': 'TO BE', 'pasado-simple': 'Pasado simple' };
+  const courses = window.ACADEMIA_LIVE ? '<div class="dg-card"><p class="dg-small"><strong>¿Quieres seguir aprendiendo hoy gratis?</strong> Tu siguiente paso es una lección del curso ' + freeName[nextFree] + '. Tus cursos gratis no gastan tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios.</p>'
+    + '<div class="dg-row"><a href="academia.html?curso=' + nextFree + '&amp;empezar=1" class="btn btn-primary btn-sm" data-continuar-aprendizaje onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'' + nextFree + '\', origen: \'continuar\' })">Continuar mi aprendizaje</a>'
+    + '<a href="academia.html?curso=' + otherFree + '&amp;empezar=1" class="btn btn-ghost btn-sm" onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'' + otherFree + '\' })">Curso ' + freeName[otherFree] + '</a></div></div>' : '';
   // Al volver con la meta ya cumplida (sin ejercicios en esta sesión) lleva .free-wall: v2-fx no le pinta una tarjeta de resultados en cero.
   return '<div class="session-summary daily-goal' + (o.revisit ? ' free-wall' : '') + '" data-daily-goal>'
     + '<img class="dg-riso" src="riso/img/riso-guino.webp" alt="" width="96" height="96" loading="lazy">'

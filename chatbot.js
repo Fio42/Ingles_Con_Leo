@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261219c';
+  var RISO_V = '20261219d';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1724,6 +1724,7 @@
       if(typeof opt.fn === 'function'){ close(); try{ opt.fn(); }catch(e){} return; }
       if(opt.enviar){ preguntar(opt.enviar); return; }
       if(opt.hablar){ hablar(opt.hablar); return; }
+      if(opt.pronunciar){ addUserBubble(opt.label.replace(/^🎤\s*/, '')); practicarPronunciacion(opt.pronunciar); return; }
       addUserBubble(opt.label.replace(/→/g,'').trim());
       optionsEl.innerHTML = '';
       if(opt.href){
@@ -1792,7 +1793,46 @@
       if(rec){ res.links = (res.links || []).concat(rec.links); res.temaObj = t; }
       return res;
     }
+    /* Riso AI conoce al alumno (3 dic 2026): el perfil de aprendizaje del servidor (my_learning_profile), pedido UNA vez y
+       guardado en la sesión por RisoSaber.perfilAlumno. Solo con sesión; si falla o tarda, Riso responde igual que siempre. */
+    var perfilRiso = null, practicaOfrecida = {}, personalDicho = {};
+    function pedirPerfil(){
+      try{
+        if(accountPlan() === 'visitante' || !window.RisoSaber || !window.RisoSaber.perfilAlumno) return Promise.resolve(null);
+        return window.RisoSaber.perfilAlumno().then(function(p){ perfilRiso = p || null; return perfilRiso; }, function(){ return null; });
+      }catch(e){ return Promise.resolve(null); }
+    }
+    function perfilPronto(ms){ return Promise.race([pedirPerfil(), new Promise(function(r){ setTimeout(function(){ r(perfilRiso); }, ms); })]); }
     function responderLocal(q0){
+      return responderBase(q0).then(function(res){ return conPractica(res, q0); });
+    }
+    /* Al final de una explicación de un tema: UNA práctica de ese tema (la que permite la cuenta) y, si el perfil muestra con
+       evidencia que ese tema le cuesta, se lo dice. Una sola vez por tema en la conversación; nunca en respuestas de la
+       academia, traducciones o filtros. */
+    function conPractica(res, q0){
+      try{
+        var S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
+        if(!res || !S || !S.cierreTema || !K || (res.tipo !== 'tutor' && res.tipo !== 'tema') || res.filtro || res.mantener || res.intencion === 'ir' || res.intencion === 'buscar' || res.dificultades) return res;
+        var t = res.temaObj || null;
+        if(!t && res.r && res.r.tema) t = K.temas.filter(function(x){ return x.id === res.r.tema; })[0] || null;   // regla exacta (núcleo)
+        if(!t && res.intencion === 'leo' && !window.RisoTutor._int.tienePII(q0)) t = S.temaDe(q0, K);          // respuesta escrita por el Profe Leo sobre un tema
+        if(!t) return res;
+        var explica = res.tipo === 'tutor' || res.intencion === 'leo';
+        return perfilPronto(1200).then(function(perfil){
+          var plan = accountPlan(), c = S.cierreTema(t, plan, perfil);
+          if(!c) return res;
+          res.temaObj = res.temaObj || t;
+          res.links = (res.links || []).filter(function(l){ return !/^practica\.html\?skill=/.test(l.href || '') && l.href !== c.link.href; });
+          res.links.unshift({ label:c.link.label, href:c.link.href, practica:true });
+          var nueva = !practicaOfrecida[t.id], personal = c.personal && !personalDicho[t.id];
+          if((explica && nueva) || personal) res.cierre = c.texto;
+          practicaOfrecida[t.id] = 1; if(c.personal) personalDicho[t.id] = 1;
+          if(c.personal) res.personal = true;
+          return res;
+        });
+      }catch(e){ return res; }
+    }
+    function responderBase(q0){
       return Promise.all([cargarMotor(), Promise.race([refreshMemberStatus(), new Promise(function(r){ setTimeout(r, 1500); })])]).then(function(x){ return x[0]; }).then(function(ok){
         var plan = accountPlan();
         if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
@@ -1800,7 +1840,7 @@
         // 0) Seguimiento: la pregunta corta se completa con lo último que se habló.
         var q = q0, sg = R.tienePII(q0) ? null : S.seguimiento(q0, ctxChat);
         if(sg && sg.accion === 'ejemplo'){
-          if(ctxChat.mas && ctxChat.mas.length) return { tipo:'tutor', r:{ texto:'Aquí tienes otro ejemplo:', ej:[ctxChat.mas.shift()], tipo:'ejemplo' }, mantener:true };
+          if(ctxChat.mas && ctxChat.mas.length){ var ejx = ctxChat.mas.shift(); return { tipo:'tutor', r:{ texto:'Aquí tienes otro ejemplo:', ej:[ejx], tipo:'ejemplo' }, mantener:true, mas:ctxChat.mas, palabra:ctxChat.palabra }; }
           if(ctxChat.temaObj){ var rx = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'No tengo otro ejemplo guardado aquí, pero en estas lecciones del Profe Leo hay muchos más:', links:rx.links, temaObj:ctxChat.temaObj }; }
           return { tipo:'texto', texto:'No tengo más ejemplos de eso aquí. Pregúntame por otra palabra, un verbo o un tema y te doy uno.', mantener:true };
         }
@@ -1815,11 +1855,37 @@
           if(ctxChat.temaObj){ var ra = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'Perdón si no quedó claro. El Profe Leo lo explica paso a paso, con ejemplos, en estas lecciones:', links:ra.links, temaObj:ctxChat.temaObj }; }
           return { tipo:'texto', texto:'Perdón si no quedó claro. Cuéntame con otras palabras qué parte te confundió, o escríbele al equipo de Soporte y te ayudan personalmente.', opciones:[{ label:'Hablar con Soporte', to:'contact' }], mantener:true };
         }
+        // «¿y en negativo?», «¿y para preguntar?», «¿y en pasado?» sobre el tema del que se venía hablando (clases del Profe Leo).
+        if(sg && sg.accion === 'forma' && ctxChat.temaObj && S.formaTema){
+          var ft = S.formaTema(ctxChat.temaObj, sg.forma);
+          if(ft && ft.temaNuevo){
+            var tn = ft.temaNuevo, ctn = S.claseDeTema(tn, tn.l);
+            if(ctn) return conTema({ tipo:'tutor', r:ctn, clase:true }, tn, plan);
+            var rn = S.recomendar(tn, plan); if(rn) return { tipo:'tema', texto:rn.texto, links:rn.links, temaObj:tn };
+          }
+          if(ft && ft.texto) return conTema({ tipo:'tutor', r:ft, clase:true }, ctxChat.temaObj, plan);
+          var rf = S.recomendar(ctxChat.temaObj, plan);
+          if(rf) return { tipo:'tema', texto:'Eso no lo tengo explicado aquí por separado, pero el Profe Leo lo explica paso a paso, con ejemplos, en estas lecciones:', links:rf.links, temaObj:ctxChat.temaObj };
+        }
+        if(sg && sg.accion === 'forma-verbo'){
+          var vb = sg.verbo, neg = sg.forma === 'negativa';
+          var tx = sg.pasado
+            ? (neg ? 'En pasado se niega con didn\'t y el verbo vuelve a su forma base: «I didn\'t ' + vb + '». Con todas las personas es igual.' : 'En pasado se pregunta con did al inicio y el verbo en su forma base: «Did you ' + vb + '?». Con todas las personas es igual.')
+            : (neg ? 'En presente se niega con don\'t (I, you, we, they) o doesn\'t (he, she, it), y el verbo va en su forma base: «I don\'t ' + vb + '», «She doesn\'t ' + vb + '».' : 'En presente se pregunta con do (I, you, we, they) o does (he, she, it) al inicio, y el verbo va en su forma base: «Do you ' + vb + '?», «Does she ' + vb + '?».');
+          var tv = K.temas.filter(function(x){ return x.id === (sg.pasado ? 'pasado-regulares' : 'do-does'); })[0] || null;
+          return conTema({ tipo:'tutor', r:{ texto:tx, tipo:'forma-verbo' }, verbo:vb, pide:ctxChat.pide }, tv, plan);
+        }
         if(sg && sg.accion === 'tema' && ctxChat.temaObj){ var rt = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:rt.texto, links:rt.links, temaObj:ctxChat.temaObj }; }
         if(sg && sg.texto) q = sg.texto;
         else if(/^(y|e)\s+(el\s+|la\s+)?(pasado|participio|gerundio|tercera persona|como|que|cual|cuando|conjuga)\b/i.test(q)) q = q.replace(/^(y|e)\s+(el\s+|la\s+)?/i, '');   // «y el gerundio de swim»: se entiende sola
         var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        if(S.pideDificultades && !R.tienePII(q) && S.pideDificultades(q)){
+          return perfilPronto(2500).then(function(perfil){
+            var rd = S.respuestaDificultades(perfil, accountPlan(), K);
+            return { tipo:'tema', texto:rd.texto, links:rd.link ? [{ label:rd.link.label, href:rd.link.href, practica:true }] : [], temaObj:rd.temaObj || null, intencion:'dificultades', dificultades:true, personal:!!rd.personal };
+          });
+        }
         var soc = S.social(q);
         if(soc === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
         if(soc === 'gracias') return { tipo:'texto', texto:'¡Con gusto! Si te surge otra duda, aquí estoy. Poco a poco y todos los días: así se aprende.', mantener:true };
@@ -1847,7 +1913,7 @@
         }
         // Dudas básicas con la regla exacta (is/are, few/little, pasado simple): antes que cualquier búsqueda aproximada.
         var nc = R.tienePII(q) || !S.nucleo ? null : S.nucleo(q);
-        if(nc) return conTema({ tipo:'tutor', r:nc }, null, plan);
+        if(nc) return { tipo:'tutor', r:nc };   // su práctica (una sola) la agrega conPractica con nc.tema
         if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
         var pii = R.tienePII(q);
         // Una frase en inglés para revisar: primero el libro del Profe Leo (100 errores comunes).
@@ -1878,7 +1944,11 @@
           var fq = pii || !/^(pronunciacion|explicacion|otra)$/.test(it.tipo) ? null : R.capaFaq(q, K, 0.45);
           if(fq) return conTema({ tipo:'tutor', r:fq }, t, plan);
           var cl = pii ? null : S.clases(q);
+          // «¿cuándo va la s en los verbos?»: si el tema se nombró con claridad y la coincidencia suelta es de otra clase, manda el tema.
+          if(cl && t && t.art && S.temaAlias && S.temaAlias(q, K) === t && String(cl.ref || '').split('#')[0] !== t.art) cl = null;
           if(cl) return conTema({ tipo:'tutor', r:cl, clase:true }, t, plan);
+          var fpq = t && S.formaPedida ? S.formaPedida(S._int.norm(q)) : null, fq2 = fpq && fpq !== 'pasado' ? S.formaTema(t, fpq) : null;
+          if(fq2 && fq2.texto) return conTema({ tipo:'tutor', r:fq2, clase:true }, t, plan);
           if(t){
             var ct = S.claseDeTema(t, q);   // explica con la clase de ese tema y después da los enlaces
             if(ct) return conTema({ tipo:'tutor', r:ct, clase:true }, t, plan);
@@ -1915,11 +1985,16 @@
       return h;
     }
     function medir(res){
-      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { personal: res.personal ? 1 : 0, practica: (res.links || []).some(function(l){ return l.practica; }) ? 1 : 0, resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
     }
     function recordar(res){
       if(res.mantener) return;
-      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: (res.mas || []).slice(), numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null };
+      var masT = (res.mas || []).slice();
+      if(!masT.length && res.temaObj && window.RisoSaber && window.RisoSaber.ejemplosTema){
+        var vistosE = ((res.r && res.r.ej) || []).map(function(e){ return e && e[0]; });
+        masT = window.RisoSaber.ejemplosTema(res.temaObj).filter(function(e){ return vistosE.indexOf(e[0]) < 0; }).slice(0, 6);
+      }
+      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null };
     }
     /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
        (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */
@@ -1945,26 +2020,57 @@
         window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
       }catch(e){}
     }
+    /* «Dilo tú» (pronunciación con el reconocimiento de voz del navegador, costo 0). INTERRUPTOR APAGADO: con false no se
+       muestra el botón ni se descarga riso/riso-pronunciar.js. Para probarlo en privado: localStorage «riso.pronunciar» = «1». */
+    var RISO_PRONUNCIAR = false;
+    function pronunciarActivo(){ try{ return RISO_PRONUNCIAR || window.localStorage.getItem('riso.pronunciar') === '1'; }catch(e){ return RISO_PRONUNCIAR; } }
+    var PRON = null;
+    function cargarPronunciar(){ if(!PRON) PRON = (window.RisoPronunciar ? Promise.resolve() : cargarScript(SCRIPT_BASE + 'riso/riso-pronunciar.js?v=' + RISO_V)).then(function(){ return window.RisoPronunciar || null; }, function(){ PRON = null; return null; }); return PRON; }
+    function practicarPronunciacion(frase){
+      optionsEl.innerHTML = '';
+      var otra = [{ label:'🔊 Escuchar', hablar:frase }, { label:'🎤 Intentar otra vez', pronunciar:frase }];
+      cargarPronunciar().then(function(P){
+        if(!P){ addBotBubble('Ahora no pude preparar la práctica de pronunciación. Inténtalo en un momento.'); renderOptions('chat', [otra[0]]); return; }
+        if(!P.soportado()){ addBotBubble(escapeHtmlLite(P.NO_SOPORTE)); renderOptions('chat', [otra[0]].concat(sugerencias()).slice(0, 4)); return; }
+        try{ if(!sessionStorage.getItem('riso_pron_aviso')){ sessionStorage.setItem('riso_pron_aviso', '1'); addBotBubble(escapeHtmlLite(P.AVISO)); } }catch(e){}
+        addBotBubble('Te escucho: di «' + escapeHtmlLite(frase) + '».');
+        P.escuchar(function(dicho){
+          var ev = P.evaluar(dicho, frase);
+          try{ if(typeof gtag === 'function') gtag('event', 'riso_pronunciar', { estado: ev.estado, pct: ev.pct || 0 }); }catch(e){}
+          addBotBubble(escapeHtmlLite(ev.texto));
+          renderOptions('chat', otra.concat(sugerencias()).slice(0, 4));
+        });
+      });
+    }
+    /* La práctica del tema va como primer botón: es la única sugerencia de práctica de la respuesta. */
+    function primeroPractica(op, res){
+      var pl = (res.links || []).filter(function(l){ return l.practica; })[0]; if(!pl) return op;
+      var i = -1; op.forEach(function(o, k){ if(i < 0 && o.href === pl.href) i = k; });
+      if(i > 0){ var x = op.splice(i, 1)[0]; op.unshift(x); }
+      return op;
+    }
     function enlaces(links){ return (links || []).map(function(l){ return l.to ? { label:l.label, to:l.to } : { label:l.label + ' →', href:l.href }; }); }
     function mostrar(res){
       medir(res); recordar(res);
       if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
-        addBotBubble(htmlTutor(res.r));
+        addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
         var op = enlaces(res.links);
         var dicho = res.hablar || (res.palabra && res.palabra.en) || (/se dice «([^»]{1,60})»/.exec(res.r.texto || '') || [])[1] || (res.r.tipo === 'libro' ? res.r.correcta : null);
         if(dicho && /^[A-Za-z0-9 ,.'’?!$%-]+$/.test(dicho) && puedeHablar()) op.unshift({ label:'🔊 Escuchar', hablar:dicho });
+        if(dicho && /^[A-Za-z0-9 ,.'’?!-]+$/.test(dicho) && dicho.split(' ').length <= 12 && pronunciarActivo()) op.splice(puedeHablar() ? 1 : 0, 0, { label:'🎤 Dilo tú', pronunciar:dicho });
         if(res.r.ref && !op.some(function(o){ return o.href === res.r.ref; })) op.unshift({ label:(res.r.refTexto || 'Ver la guía') + ' →', href:res.r.ref });
         if(res.mas && res.mas.length) op.push({ label:'Otro ejemplo', enviar:'otro ejemplo' });
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); op.unshift(inv.op); }
         if(res.palabra && (res.r.tipo === 'diccionario' || res.r.tipo === 'significado')) op.push({ label:'Practicar vocabulario gratis →', href:'practica.html?skill=vocabulary' });
+        op = primeroPractica(op, res);
         renderOptions('chat', op.concat(sugerencias()).slice(0, 4));
         return;
       }
       if(res.tipo === 'tema'){
-        addBotBubble(escapeHtmlLite(res.texto));
-        var opt = enlaces(res.links);
+        addBotBubble(escapeHtmlLite(res.texto) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
+        var opt = primeroPractica(enlaces(res.links), res);
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); opt.unshift(inv.op); }
         renderOptions('chat', opt.slice(0, 4));
         return;
@@ -2008,12 +2114,12 @@
     composer.addEventListener('submit', function(e){ e.preventDefault(); preguntar(inputEl.value); });
     inputEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); preguntar(inputEl.value); } });
     inputEl.addEventListener('input', ajustarCampo);
-    inputEl.addEventListener('focus', function(){ cargarMotor(); }, { once:true });   // se descarga solo cuando alguien va a escribir
+    inputEl.addEventListener('focus', function(){ cargarMotor().then(function(ok){ if(ok) pedirPerfil(); }); }, { once:true });   // se descarga solo cuando alguien va a escribir
     window.LeoBotAPI.preguntar = function(q){ if(!isOpen) open(false); preguntar(q); };
     window.LeoBotAPI.dispositivo = function(d){ dispositivoPedido = d || null; };
 
     function restart(){
-      ctxChat = {};
+      ctxChat = {}; practicaOfrecida = {}; personalDicho = {};   // conversación nueva: la sugerencia de práctica vuelve a valer
       body.innerHTML = '';
       history = [];
       goTo('root', true);

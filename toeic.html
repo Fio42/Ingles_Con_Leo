@@ -22,12 +22,12 @@
 <link rel="stylesheet" href="style.css?v=20261218c">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0 (paginas privadas). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261219c"></script>
+<script src="v2/v2-init.js?v=20261219d"></script>
 <link rel="stylesheet" href="v2/v2-tokens.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-base.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-dark-auto.css?v=20261201a">
 <link rel="stylesheet" href="v2/v3-ui.css?v=20261201a">
-<link rel="stylesheet" href="v2/v2-screens.css?v=20261213a">
+<link rel="stylesheet" href="v2/v2-screens.css?v=20261219d">
 <link rel="stylesheet" href="v2/v2-lecciones.css?v=20261201b">
 <link rel="stylesheet" href="v2/v4-ui.css?v=20261202a"><link rel="stylesheet" href="v2/v2-botones.css?v=20261207d4">
 <link rel="stylesheet" href="v2/v2-paginas.css?v=20261201a"><link rel="stylesheet" href="v2/v5-ui.css?v=20261213c">
@@ -178,7 +178,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
-<script src="app.js?v=20261219c"></script>
+<script src="app.js?v=20261219d"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script src="toeic-data.js?v=20261121d"></script>
 <script src="toeic.js?v=20261129ap"></script>
@@ -195,13 +195,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219c';
+    s.src = 'chatbot.js?v=20261219d';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219c&r=1';
+        r.src = 'chatbot.js?v=20261219d&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -239,8 +239,8 @@
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261219c" defer></script>
-<script src="v2/v2-data.js?v=20261201a" defer></script>
-<script src="v2/v2-shell.js?v=20261219c" defer></script>
+<script src="v2/v2-data.js?v=20261219d" defer></script>
+<script src="v2/v2-shell.js?v=20261219d" defer></script>
 <script src="v2/v2-fx.js?v=20261218c" defer></script>
 </body>
 </html>

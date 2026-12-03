@@ -230,6 +230,9 @@ import * as RC from './member-reactivation-core.mjs'
 // Seguimiento educativo (3 dic 2026): bloque personalizado con el perfil de aprendizaje del servidor. Lógica pura y probada
 // en learning-email-core.mjs (tools/tests/correo-seguimiento-educativo.test.js).
 import * as LC from './learning-email-core.mjs'
+// Correos personalizados v2 (grupos A, B, E y F, con grupo de control). APAGADO salvo EMAILS_PERSONAL_V2='on'.
+import * as PV from './personal-v2-core.mjs'
+const PERSONAL_V2 = PV.isOn(Deno.env.get('EMAILS_PERSONAL_V2'))
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -475,6 +478,8 @@ const PRIORITY_ORDER = [
   'reactivation_day14',
   'final_onboarding',
   'long_term',
+  // Grupo E (correos personalizados v2): va progresando. Solo con EMAILS_PERSONAL_V2='on'.
+  'progress_week',
   'active_free_pitch',
   // El siguiente es para MIEMBROS (is_member=true), no para
   // cuentas gratis: viven en esta misma lista solo para que el modo
@@ -716,7 +721,7 @@ Deno.serve(async (req: Request) => {
       if (!reactEnabled || reactSent >= MAX_REACTIVATION_PER_RUN) continue
       // Filtro barato y seguro: quien practicó hace menos de 14 días sigue activo.
       const lp = p.last_practice_at ? new Date(p.last_practice_at).getTime() : null
-      if (lp !== null && (now - lp) / 86400000 < RC.REACT.FIRST_INACTIVE_DAYS) continue
+      if (lp !== null && (now - lp) / 86400000 < (PERSONAL_V2 ? PV.V2.MEMBER_FIRST_INACTIVE_DAYS : RC.REACT.FIRST_INACTIVE_DAYS)) continue
       const r = await runReactivationFor(p.id, false)
       if (r.decision === 'sent') {
         reactSent++
@@ -826,7 +831,7 @@ const HTML_MEMBER_WELCOME = `
 </tr></table></td></tr>
 <tr><td height="4" bgcolor="#3554F0" style="background-color:#3554F0; height:4px; font-size:0; line-height:0;">&nbsp;</td></tr>
 <tr><td class="icl-card" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:34px 34px 30px; border:1px solid #E4E6EB; border-top:0; border-radius:0 0 14px 14px;">
-<h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">¡Te doy la bienvenida a la Academia Inglés con Leo!</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333; margin-bottom:6px;"><strong>Tu membresía incluye:</strong></p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;"><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Cursos paso a paso con evaluaciones e insignias.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Práctica ilimitada de ejercicios.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Plan de estudio personalizado.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Repaso de errores y seguimiento de tu progreso.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Clases interactivas y mucho más.</td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">También quiero presentarte a Riso, el asistente de la academia.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr><td class="icl-box" bgcolor="#EEF1FE" style="background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:16px 18px; font-family:Arial, Helvetica, sans-serif;"><p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso, el asistente de la academia</p><p class="icl-text" style="margin:0; font-size:15px; line-height:1.6; color:#1B2333;">Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.</p></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="https://inglesconleo.com/miembros.html" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Comenzar mi aprendizaje &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Gracias por confiar en mi método y formar parte de esta comunidad.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;"><strong>¡Seguimos aprendiendo!</strong></p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+<h1 class="icl-h1" style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.3; color:#0B0F19;">¡Te doy la bienvenida a la Academia Inglés con Leo!</h1><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">He creado esta academia basándome en más de 12 años de experiencia enseñando inglés, con un método probado que da resultados y que te permite aprender de manera sencilla, práctica y efectiva.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333; margin-bottom:6px;"><strong>Tu membresía incluye:</strong></p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;"><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Cursos paso a paso con evaluaciones e insignias.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Práctica ilimitada de ejercicios.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Plan de estudio personalizado.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Repaso de errores y seguimiento de tu progreso.</td></tr><tr><td valign="top" style="padding:5px 10px 5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#3554F0; font-weight:bold;">&#10003;</td><td class="icl-text" style="padding:5px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B2333;">Clases interactivas y mucho más.</td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">También quiero presentarte a Riso AI, el asistente de la academia.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr><td class="icl-box" bgcolor="#EEF1FE" style="background-color:#EEF1FE; border-left:4px solid #3554F0; border-radius:10px; padding:16px 18px; font-family:Arial, Helvetica, sans-serif;"><p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso AI, el asistente de la academia</p><p class="icl-text" style="margin:0; font-size:15px; line-height:1.6; color:#1B2333;">Potenciado por inteligencia artificial, Riso AI complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.</p></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:10px auto 26px;"><tr><td align="center" bgcolor="#3554F0" style="background-color:#3554F0; border-radius:10px;"><a href="https://inglesconleo.com/miembros.html" style="display:inline-block; padding:15px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; line-height:1.2; color:#FFFFFF; text-decoration:none; border-radius:10px;">Comenzar mi aprendizaje &rarr;</a></td></tr></table><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Quiero que sepas que estamos aquí para ayudarte. Tu opinión es fundamental para que Inglés con Leo siga creciendo y mejorando.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Si tienes alguna duda, sugerencia o necesitas ayuda, responde directamente a este correo. Leeré personalmente tus comentarios.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;">Gracias por confiar en mi método y formar parte de esta comunidad.</p><p class="icl-text" style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.65; color:#1B2333;"><strong>¡Seguimos aprendiendo!</strong></p><p class="icl-text" style="margin:22px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
 </td></tr>
 <tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#8A909C;">Recibes este correo porque activaste tu membresía en Inglés con Leo.<br>inglesconleo.com</td></tr>
 </table></td></tr></table>
@@ -845,9 +850,9 @@ Tu membresía incluye:
 - Repaso de errores y seguimiento de tu progreso.
 - Clases interactivas y mucho más.
 
-También quiero presentarte a Riso, el asistente de la academia.
+También quiero presentarte a Riso AI, el asistente de la academia.
 
-Potenciado por inteligencia artificial, Riso complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.
+Potenciado por inteligencia artificial, Riso AI complementa mi método de enseñanza, ayudándote a comprender mejor tus errores, aclarar tus dudas y reforzar lo aprendido.
 
 Comenzar mi aprendizaje: https://inglesconleo.com/miembros.html
 
@@ -1108,6 +1113,15 @@ function decideEmail(p: Profile, now: number): EmailKey | null {
     }
   }
 
+  // 3c) Grupo E (correos personalizados v2): practicó en las últimas 48 h, no recibió el E en 21 días y no
+  // recibió ningún otro correo en 7. Que de verdad practicó 3+ días esta semana se confirma al enviar.
+  if (PERSONAL_V2 && p.free_last_practice_at && hoursSince(p.free_last_practice_at, now) <= PV.V2.PROGRESS_RECENT_HOURS) {
+    const lastE = lifecycle['progress_week']
+    const gapOk = !lastE || daysSince(lastE, now) >= PV.V2.PROGRESS_GAP_DAYS
+    const quietOk = !p.last_marketing_email_at || daysSince(p.last_marketing_email_at, now) >= PV.V2.PROGRESS_QUIET_DAYS
+    if (gapOk && quietOk) return 'progress_week'
+  }
+
   // 4) Promoción de membresía "porque sí" (prioridad más baja: solo
   // se manda si nada de lo anterior aplicó).
   // Desactivado por ahora (ver ACTIVE_FREE_PITCH_ENABLED arriba):
@@ -1357,10 +1371,37 @@ async function sendIfStillEligible(
   // Seguimiento educativo (3 dic 2026): con lo que el sitio sabe de este alumno (public.learning_profile, la misma
   // fuente que usarán la pantalla Hoy, Mi ruta y Riso). Si ya practicó hoy, el recordatorio de volver no se manda.
   // Si el perfil no responde, el correo sale igual que siempre (nunca se bloquea un envío por esto).
+  let v2Campaign: string | null = null
   if (!expectedIsMember && LC.PERSONAL_KEYS.has(key)) {
     const lp = await learningProfile(userId)
     if (!manual && LC.shouldSkipReminder(key, lp)) return false
-    content = LC.applyLearning(content, LC.learningBlock(lp, P))
+    // Grupo B (v2): si solo practicó un día, texto propio con su tema y un botón a continuar. Si no, lo de siempre.
+    const b = PERSONAL_V2 && key === 'reactivation_3d' ? PV.contentB(lp, P) : null
+    if (b) { content = b as EmailContent; v2Campaign = 'B' }
+    else content = LC.applyLearning(content, LC.learningBlock(lp, P))
+  }
+  // Grupo A (v2): se registró y nunca practicó. Un botón directo a la primera práctica.
+  if (PERSONAL_V2 && key === 'abandoned_signup') { content = PV.contentA(false, P) as EmailContent; v2Campaign = 'A' }
+  // Grupo E (v2): confirma con sus sesiones reales que practicó 3+ días distintos en los últimos 7.
+  if (key === 'progress_week') {
+    if (!PERSONAL_V2) return false
+    const since = new Date(Date.now() - 7 * 86400000).toISOString()
+    const { data: ss, error: ssErr } = await supabase.from('progress_sessions').select('created_at').eq('user_id', userId).gt('created_at', since).limit(500)
+    if (ssErr) return false
+    const lp = await learningProfile(userId)
+    const e = PV.contentE(lp || {}, PV.distinctDays((ss || []).map((r: any) => r.created_at)), P)
+    if (!e) return false
+    content = e as EmailContent
+    v2Campaign = 'E'
+  }
+  // Grupo de control (v2): 1 de cada 10, fijo por persona. Se registra como si hubiera salido (para que siga el
+  // mismo calendario que quien sí lo recibe) con la marca <clave>_control, pero NO se manda nada.
+  if (v2Campaign && !manual && PV.isControl(userId, key)) {
+    const nowIso = new Date().toISOString()
+    const merged = Object.assign({}, freshLifecycle, { [key]: nowIso, [`${key}_control`]: nowIso })
+    const { error: cErr } = await supabase.from('profiles').update({ lifecycle_emails: merged }).eq('id', userId)
+    if (cErr) console.error(`Error registrando el grupo de control de "${key}" para ${userId}:`, cErr)
+    return false
   }
 
   // Bienvenida: reserva atómica antes de mandar (welcome_claimed_at con
@@ -1417,6 +1458,8 @@ async function sendIfStillEligible(
   const extra: Record<string, string> = { [key]: nowIso }
   if (key === 'long_term') extra['long_term_count'] = String(longTermIdx + 1)
   if (variantIdx >= 0) extra[`${key}_count`] = String(variantIdx + 1)
+  // Marca de que salió la versión v2 (para medir contra el grupo de control).
+  if (v2Campaign) extra[`${key}_v2`] = nowIso
   const mergedLifecycle = Object.assign({}, freshLifecycle, extra)
   const updatePayload: Record<string, unknown> = { lifecycle_emails: mergedLifecycle }
   if (key === 'welcome') updatePayload.welcome_claimed_at = null
@@ -1504,6 +1547,8 @@ type EmailContent = {
   footerNote: string
   // Frase de cierre antes de la firma de Profe Leo. Por defecto «¡Seguimos aprendiendo!»; '' la omite.
   signoff?: string
+  // true: debajo de «Profe Leo» va el lema «Inglés con Leo. Inglés sin miedo.» (correos personalizados v2).
+  slogan?: boolean
 }
 
 // ---------------- Nombre de la persona (profiles.display_name) ----------------
@@ -1577,7 +1622,7 @@ function emailShell(c: EmailContent, unsubUrl: string): string {
 ${c.bodyHtml}
 ${ctaHtml}
 ${signoff ? `<p class="icl-text" style="margin:26px 0 0; font-size:15px; line-height:1.6; color:#1B2333;"><strong>${signoff}</strong></p>` : ''}
-<p class="icl-text" style="margin:14px 0 0; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">Fundador de Inglés con Leo</span></p>
+<p class="icl-text" style="margin:14px 0 0; font-size:15px; line-height:1.4; color:#1B2333;"><strong>Profe Leo</strong><br><span class="icl-muted" style="font-size:13px; color:#6B7280;">${c.slogan ? 'Inglés con Leo. Inglés sin miedo.' : 'Fundador de Inglés con Leo'}</span></p>
 <p class="icl-muted" style="margin:18px 0 0; font-size:13px; line-height:1.6; color:#6B7280;">${c.footerNote}</p>
 </td></tr>
 <tr><td align="center" class="icl-muted" style="padding:16px 18px 0; font-family:${FONT}; font-size:12px; line-height:1.6; color:#8A909C;">
@@ -1611,7 +1656,7 @@ function checkList(items: string[]): string {
 // miembros y en membership_intro; en los demás correos se menciona con una frase
 // distinta en cada uno, para que ningún correo se sienta repetido.
 function risoNote(text: string): string {
-  return `<div class="icl-box" style="${BOX}"><span style="display:block; margin:0 0 4px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso, el asistente de la academia</span>${text}</div>`
+  return `<div class="icl-box" style="${BOX}"><span style="display:block; margin:0 0 4px; font-size:12px; font-weight:bold; letter-spacing:0.6px; text-transform:uppercase; color:#3554F0;">Riso AI, el asistente de la academia</span>${text}</div>`
 }
 
 const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
@@ -1619,6 +1664,9 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
   // LONG_TERM_EMAILS según long_term_count (ver sendIfStillEligible).
   // Se deja un getter para cumplir con el tipo sin duplicar texto.
   get long_term() { return LONG_TERM_EMAILS[0] },
+  // progress_week (grupo E) arma su texto con datos reales en sendIfStillEligible (PV.contentE). Esta entrada
+  // solo cumple con el tipo; nunca se manda tal cual.
+  get progress_week() { return PV.contentE({}, PV.V2.PROGRESS_MIN_DAYS, P) as EmailContent },
   welcome: {
     subject: 'Tu cuenta está lista: empieza hoy, inglés sin miedo',
     preheader: 'Practica gratis y descubre tu nivel de inglés en unos minutos.',
@@ -1769,7 +1817,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       'Repaso de errores y seguimiento de tu progreso',
       'Clases interactivas y mucho más',
     ])}
-    ${risoNote('Riso complementa mi método con inteligencia artificial: cuando un ejercicio no te queda claro, te ayuda a entender qué pasó y a reforzarlo.')}
+    ${risoNote('Riso AI complementa mi método con inteligencia artificial: cuando un ejercicio no te queda claro, te ayuda a entender qué pasó y a reforzarlo.')}
     <p class="icl-text" style="${P}">
       Todo por <strong>$2 USD al mes</strong>, o <strong>$20 USD al año</strong>
       (equivale a 2 meses gratis). Puedes cancelar cuando quieras.
@@ -1819,7 +1867,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     <p class="icl-text" style="${P}">
       Y si quieres avanzar con una guía completa, la membresía te da los cursos paso a
       paso del Profe Leo, práctica sin límite y un plan de estudio que se ajusta a tus
-      errores. Cuando necesitas una explicación adicional, Riso te acompaña. $2 USD al mes.
+      errores. Cuando necesitas una explicación adicional, Riso AI te acompaña. $2 USD al mes.
     </p>
     <p class="icl-text" style="${P}">
       <a href="${SITE}/miembros.html" style="${LINK}">Ver lo que incluye la membresía</a>
@@ -1846,7 +1894,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     </div>
     <p class="icl-text" style="${P}">
       Además, la membresía te abre los cursos paso a paso del Profe Leo y tu plan de
-      estudio. Si un ejercicio te deja con dudas, Riso te ayuda a entender el porqué.
+      estudio. Si un ejercicio te deja con dudas, Riso AI te ayuda a entender el porqué.
     </p>`,
     ctaText: 'Seguir practicando hoy',
     ctaUrl: `${SITE}/miembros.html`,
@@ -1934,7 +1982,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       Leo, tu plan de estudio, el repaso de tus errores y las clases interactivas.
     </p>
     <p class="icl-text" style="${P}">
-      También tendrás a Riso a tu lado, para aclarar lo que un ejercicio te deje en duda.
+      También tendrás a Riso AI a tu lado, para aclarar lo que un ejercicio te deje en duda.
     </p>
     <div class="icl-box" style="${BOX}">
       <strong>$2 USD al mes</strong> o <strong>$20 USD al año</strong>. Puedes cancelar cuando quieras.
@@ -1960,7 +2008,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       avanzar a tu ritmo.
     </div>
     <p class="icl-text" style="${P}">
-      Si en algún ejercicio necesitas una explicación adicional, Riso complementa mi
+      Si en algún ejercicio necesitas una explicación adicional, Riso AI complementa mi
       método y te ayuda a entender qué pasó.
     </p>
     <p class="icl-text" style="${P}">
@@ -2306,7 +2354,7 @@ const LONG_TERM_EMAILS: EmailContent[] = [
     </p>
     <p class="icl-text" style="${P}">
       En la membresía, cada ejercicio lo diseñó el Profe Leo, y si te equivocas,
-      Riso, el asistente de la academia, te explica en español qué pasó con un
+      Riso AI, el asistente de la academia, te explica en español qué pasó con un
       ejemplo para que lo intentes otra vez.
     </p>
     <p class="icl-text" style="${P}">
@@ -2540,7 +2588,11 @@ async function runReactivationFor(userId: string, dryRun: boolean): Promise<Reac
   const sess = await lastSessionInfo(userId)
   if (sess === null) return { id: id8, decision: 'skip', reason: 'activity_unreliable' }
 
-  const pre: any = RC.precheck({ profile: p, lastSessionAt: sess.at, nowMs: Date.now(), ignoreHours: dryRun })
+  const pre: any = RC.precheck({
+    profile: p, lastSessionAt: sess.at, nowMs: Date.now(), ignoreHours: dryRun,
+    // Grupo F (v2): el primer correo sale a los 7 días sin practicar (antes 14).
+    firstInactiveDays: PERSONAL_V2 ? PV.V2.MEMBER_FIRST_INACTIVE_DAYS : undefined,
+  })
   if (!pre.ok) {
     if (!dryRun && pre.loggable) {
       await logReactivation(userId, 'skipped', pre.step ?? null, pre.kind ?? null, pre.reason, {}, `skipped:${pre.reason}:${cancunDay()}`)
@@ -2574,7 +2626,25 @@ async function runReactivationFor(userId: string, dryRun: boolean): Promise<Reac
     leoAiAvailable(),
     pre.step === 2 ? activeMistakesCount(userId) : Promise.resolve(null),
   ])
-  const content = RC.buildContent({ site: SITE, kind: pre.kind, step: pre.step, skill: sess.skill, mistakes, leoAi })
+  let content = RC.buildContent({ site: SITE, kind: pre.kind, step: pre.step, skill: sess.skill, mistakes, leoAi })
+  // Grupo F (v2): el primer correo usa su lección pendiente real y un botón directo a ella.
+  const v2F = PERSONAL_V2 && pre.step === 1
+  if (v2F) {
+    const lpf = await learningProfile(userId)
+    content = PV.contentF(lpf || {}, pre.kind === 'never_started', P, leoAi)
+    // Grupo de control: se registra el paso 1 (sigue el mismo calendario) sin mandar nada.
+    if (PV.isControl(userId, 'member_react_1')) {
+      const cIso = new Date().toISOString()
+      const { data: fr } = await supabase.from('profiles').select('lifecycle_emails').eq('id', userId).maybeSingle()
+      const merged: Record<string, string> = Object.assign({}, (fr && fr.lifecycle_emails) || {})
+      merged[RC.STEP_KEYS[0]] = cIso
+      merged['member_react_1_control'] = cIso
+      for (let i = 1; i < RC.STEP_KEYS.length; i++) delete merged[RC.STEP_KEYS[i]]
+      await supabase.from('profiles').update({ lifecycle_emails: merged }).eq('id', userId)
+      await logReactivation(userId, 'skipped', 1, pre.kind, 'control_group', { billing: summary }, `skipped:control_group:${cancunDay()}`)
+      return Object.assign({ decision: 'skip' as const, reason: 'control_group' }, base)
+    }
+  }
 
   // Lugar en el freno global (14 días), reservado de forma atómica: si otro
   // proceso mandó algo entre la lectura y este momento, se cancela.
@@ -2614,6 +2684,7 @@ async function runReactivationFor(userId: string, dryRun: boolean): Promise<Reac
     const { data: fresh } = await supabase.from('profiles').select('lifecycle_emails').eq('id', userId).maybeSingle()
     const merged: Record<string, string> = Object.assign({}, (fresh && fresh.lifecycle_emails) || {})
     merged[RC.STEP_KEYS[pre.step - 1]] = nowIso
+    if (v2F) merged['member_react_1_v2'] = nowIso
     for (let i = pre.step; i < RC.STEP_KEYS.length; i++) delete merged[RC.STEP_KEYS[i]]
     const { error: upErr } = await supabase
       .from('profiles')

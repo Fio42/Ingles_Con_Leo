@@ -110,6 +110,18 @@
       return lb.getClient().from('academia_badges').select('course_id,awarded_at,score_pct').eq('user_id', s.user.id).then(function(r){ return r.error ? null : (r.data || []); });
     }).catch(function(){ return null; });
   }
+  /* Perfil de aprendizaje del servidor (my_learning_profile: SOLO el de la cuenta con sesión; reglas de dificultad y fortaleza en la base).
+     Máximo 1,5 s: si tarda o falla, null y el Inicio decide con los datos locales (nunca queda vacío ni lento). Una lectura por carga. */
+  var profP = null;
+  function learningProfile(){
+    if(profP) return profP;
+    var lb = LB(); if(!lb || !lb.getClient || !lb.getClient()) return Promise.resolve(null);
+    var q = Promise.resolve().then(function(){ return lb.getClient().rpc('my_learning_profile'); })
+      .then(function(r){ return r && !r.error && r.data && typeof r.data === 'object' ? r.data : null; }, function(){ return null; });
+    profP = Promise.race([q, new Promise(function(res){ setTimeout(function(){ res(null); }, 1500); })]);
+    profP.then(function(v){ if(!v) profP = null; });   // sin dato: se reintenta en el siguiente repintado
+    return profP;
+  }
   function name(){
     try{
       var p = typeof getProfile === 'function' ? getProfile() : null;
@@ -175,5 +187,5 @@
     }
     return '';
   }
-  window.V2D = { whyPlan: whyPlan, whyCourse: whyCourse, quickReview: quickReview, practice: practice, mistakes: mistakes, academy: academy, badges: badges, name: name, goal: goal, setGoal: setGoal, courseOrder: courseOrder, itemLabel: itemLabel, ymd: ymd };
+  window.V2D = { whyPlan: whyPlan, whyCourse: whyCourse, quickReview: quickReview, practice: practice, mistakes: mistakes, academy: academy, badges: badges, learningProfile: learningProfile, name: name, goal: goal, setGoal: setGoal, courseOrder: courseOrder, itemLabel: itemLabel, ymd: ymd };
 })();
