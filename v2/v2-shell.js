@@ -60,7 +60,7 @@
     var shell = K.h('<div class="v2-shell">' +
       '<header class="topbar" id="v2Top"><span class="v2-slot" data-slot="cuenta"></span><span class="topbar__spacer"></span>' +
         '<a class="stat stat--streak is-off" id="v2Streak" href="progreso.html" aria-label="Racha"></a>' +
-        '<button type="button" class="icon-btn" id="v2Help" aria-label="Ayuda: abrir a Riso" title="Ayuda"></button>' +
+        '<button type="button" class="icon-btn" id="v2Help" aria-label="Ayuda: abrir a Riso AI" title="Ayuda"></button>' +
         '<button type="button" class="icon-btn" id="v2Sound"></button>' +
         '<button type="button" class="icon-btn" id="v2Theme"></button>' +
         '<span class="v2-slot" data-slot="avisos"></span></header>' +
@@ -121,7 +121,7 @@
     hb.addEventListener('click', function(){ SND.play('tap'); openLeoBot(); });
     /* Riso (asistente de la academia): se carga en las páginas de la academia; solo se muestra si el servidor lo habilita
        para la cuenta (hoy, solo el piloto). Sin eso no cambia nada. */
-    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261219a'; rj.async = true; d.body.appendChild(rj); }
+    if(!nonMember && !d.getElementById('risoAcademiaJs')){ var rj = d.createElement('script'); rj.id = 'risoAcademiaJs'; rj.src = 'riso/riso-academia.js?v=20261219c'; rj.async = true; d.body.appendChild(rj); }
     window.addEventListener('v2:sound', paintTop);
     d.getElementById('v2Theme').addEventListener('click', function(){ SND.play('tap'); setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
     addEventListener('scroll', function(){ d.getElementById('v2Top').classList.toggle('k-is-scrolled', scrollY > 4); }, { passive: true });
@@ -225,7 +225,7 @@
         (nonMember ? '' : '<div class="row">' + U.clockLine + '<span class="row__label">Meta diaria<small>Minutos de práctica al día</small></span><div class="seg" role="group" aria-label="Meta diaria">' +
           [5, 10, 15, 20].map(function(g){ return '<button type="button" data-goal="' + g + '" aria-pressed="' + (goal === g) + '">' + g + '</button>'; }).join('') + '</div></div>') +
       '</div>' +
-      '<h4 class="v2-perfil__h">Ayuda</h4><div class="more">' + act('bot', U.chat, 'Riso', 'Ayuda con la academia, pagos o cómo usarla') + '</div>' +
+      '<h4 class="v2-perfil__h">Ayuda</h4><div class="more">' + act('bot', U.chat, 'Riso AI', 'Ayuda con la academia, pagos o cómo usarla') + '</div>' +
       /* Fase 6: «Más secciones» y «Ajustes avanzados» en un solo desplegable; nada se quita */
       '<details class="v2-details v2-advanced"><summary>Más opciones</summary><div class="more">' +
         (nonMember ? '' : row('plan-estudio.html', I4.plan || A.ICO.days, 'Plan de estudio', 'Lo que te toca hoy según tus errores') + row('errores.html', I4.mend || A.ICO.mend, 'Mis errores', 'Recupera y domina tus errores')) +

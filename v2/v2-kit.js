@@ -175,7 +175,7 @@
       var base = 'riso/', l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'riso.css?v=20261218a'; document.head.appendChild(l);
       var sc = document.createElement('script'); sc.src = base + 'riso.js?v=20261218a'; sc.async = true; sc.onload = function(){ ok(window.Riso || null); }; sc.onerror = function(){ ok(null); }; document.head.appendChild(sc);
     });
-    return risoP.then(function(R){ if(!R || !host || !host.isConnected) return null; return R.montar(host, { estado: estado || 'neutro', alto: alto || 96, etiqueta: 'Riso' }); });
+    return risoP.then(function(R){ if(!R || !host || !host.isConnected) return null; return R.montar(host, { estado: estado || 'neutro', alto: alto || 96, etiqueta: 'Riso AI' }); });
   }
   window.K = { h: h, px: pfx, $: $, $$: $$, esc: esc, fmt: fmt, root: root, countTo: countTo, bump: bump, toast: toast, sheet: sheet, modal: modal, confetti: confetti,
     ring: ring, steps: steps, MEND: MEND, barChart: barChart, lineChart: lineChart, wireCharts: wireCharts, greeting: greeting, STAGES: STAGES, emblem: emblem,

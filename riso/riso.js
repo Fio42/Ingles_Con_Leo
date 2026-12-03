@@ -11,7 +11,7 @@
    ========================================================= */
 (function(root){
   var CFG = root.RISO_CONFIG = root.RISO_CONFIG || {};
-  if(!CFG.nombre) CFG.nombre = 'Riso';
+  if(!CFG.nombre) CFG.nombre = 'Riso AI';
   if(!CFG.base) CFG.base = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/riso\.js(\?.*)?$/, '') : 'riso/'; }catch(e){ return 'riso/'; } })();
   var POSES = {
     neutro:   { capas: ['riso-neutro.webp'], parpados: 'riso-neutro-parpados.webp', llamas: 'riso-neutro-llamas.png' },

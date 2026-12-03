@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script src="error-monitor.js?v=20261007e"></script>
 <script>/* C6: sin sesión guardada, barra pública desde el primer pintado */(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return;}}catch(e){}document.documentElement.classList.add('icl-visitante');})();</script>
-<script src="tema.js?v=20261201r"></script>
+<script src="tema.js?v=20261219c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -53,7 +53,7 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261215a"></script>
+<script src="v2/v2-init.js?v=20261219c"></script>
 <!-- /Ingles con Leo 2.0 -->
 <!-- Paso de pago en el celular: el botón de Riso no tapa «Crear cuenta» ni el botón de pagar -->
 <style>@media(max-width:767px){html.icl-pagando .leobot-fab,html.icl-pagando .leobot-greet{display:none!important}}</style>
@@ -365,7 +365,7 @@
     <div class="ai-pitch" id="leo-ai" style="margin-top:14px;">
       <span class="ai-pitch-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" fill="currentColor"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor"/></svg>IA incluida en la membresía</span>
       <h3>Riso AI, tu asistente de inglés con inteligencia artificial</h3>
-      <p>Entiende tus errores y recibe explicaciones personalizadas con la ayuda de Riso. El Profe Leo te enseña; Riso complementa sus explicaciones en español sencillo, sin cambiar tu calificación.</p>
+      <p>Entiende tus errores y recibe explicaciones personalizadas con la ayuda de Riso AI. El Profe Leo te enseña; Riso AI complementa sus explicaciones en español sencillo, sin cambiar tu calificación.</p>
       <ul class="ai-pitch-points">
         <li>Te explica cada error cuando lo necesitas</li>
         <li>Revisa tus frases de Writing</li>
@@ -670,7 +670,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="academia-cursos.js?v=20261211c"></script>
 <script src="inicio-alumno.js?v=20261124a"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261218d"></script>
+<script src="app.js?v=20261219c"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -685,13 +685,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219b';
+    s.src = 'chatbot.js?v=20261219c';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219b&r=1';
+        r.src = 'chatbot.js?v=20261219c&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

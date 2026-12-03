@@ -45,7 +45,7 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
 
   await test('un solo asistente: el botón de ayuda abre el panel de Riso, no un menú aparte', async () => {
     const { page, ctx } = await abrirPagina('/con.html', true);
-    assert.strictEqual(await page.getAttribute('#v2Help', 'aria-label'), 'Ayuda: abrir a Riso');
+    assert.strictEqual(await page.getAttribute('#v2Help', 'aria-label'), 'Ayuda: abrir a Riso AI');
     assert.strictEqual(await page.$('#risoTop'), null);
     await page.click('#v2Help'); await page.waitForTimeout(600);
     assert.strictEqual(await abierto(page, '.rsa'), true, 'panel de Riso');

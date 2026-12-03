@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script src="tema.js?v=20261201r"></script>
+<script src="tema.js?v=20261219c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css?v=20261218c">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0 (paginas privadas). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261215a"></script>
+<script src="v2/v2-init.js?v=20261219c"></script>
 <link rel="stylesheet" href="v2/v2-tokens.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-base.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-dark-auto.css?v=20261201a">
@@ -182,7 +182,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
-<script src="app.js?v=20261218d"></script>
+<script src="app.js?v=20261219c"></script>
 <script src="backend.js?v=20261206h2"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -197,13 +197,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219b';
+    s.src = 'chatbot.js?v=20261219c';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219b&r=1';
+        r.src = 'chatbot.js?v=20261219c&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -235,9 +235,9 @@
 <script src="v2/v3-art.js?v=20261218c" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
-<script src="v2/v2-kit.js?v=20261218a" defer></script>
+<script src="v2/v2-kit.js?v=20261219c" defer></script>
 <script src="v2/v2-data.js?v=20261201a" defer></script>
-<script src="v2/v2-shell.js?v=20261218c" defer></script>
+<script src="v2/v2-shell.js?v=20261219c" defer></script>
 <script src="v2/v2-fx.js?v=20261218c" defer></script>
 </body>
 </html>

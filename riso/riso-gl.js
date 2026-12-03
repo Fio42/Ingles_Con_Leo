@@ -87,7 +87,7 @@
 
     var alto = opts.alto || 120, ancho = Math.round(alto * W / H);
     var envol = document.createElement('div');
-    envol.className = 'risogl'; envol.setAttribute('role', 'img'); envol.setAttribute('aria-label', opts.etiqueta != null ? opts.etiqueta : 'Riso');
+    envol.className = 'risogl'; envol.setAttribute('role', 'img'); envol.setAttribute('aria-label', opts.etiqueta != null ? opts.etiqueta : 'Riso AI');
     envol.style.cssText = 'position:relative;display:inline-block;width:' + ancho + 'px;height:' + alto + 'px';
     var dpr = Math.min(root.devicePixelRatio || 1, 2);
     canvas.width = Math.round(ancho * dpr); canvas.height = Math.round(alto * dpr);

@@ -14,9 +14,9 @@
 (function (root) {
   'use strict';
   var CONFIG = {
-    nombre: 'Riso',
+    nombre: 'Riso AI',
     presentacion: 'El asistente inteligente de Inglés con Leo',
-    saludo: '¡Hola! Soy Riso, el asistente de la academia Inglés con Leo 👋 Estoy aquí para ayudarte con tus dudas de inglés, explicarte tus errores y acompañarte mientras practicas. ¿Qué necesitas?', // identidad permanente: Profe Leo es el profesor y creador del método; Riso, la mascota y el asistente inteligente de la academia
+    saludo: '¡Hola! Soy Riso AI, el asistente de la academia Inglés con Leo 👋 Estoy aquí para ayudarte con tus dudas de inglés, explicarte tus errores y acompañarte mientras practicas. ¿Qué necesitas?', // identidad permanente: Profe Leo es el profesor y creador del método; Riso, la mascota y el asistente inteligente de la academia
     maxCaracteres: 400,
     maxHistorial: 6,                 // mensajes (no turnos) enviables al modelo
     maxCampoContexto: 200,
@@ -614,7 +614,7 @@
       }
       var lim = limiteFrecuencia();
       if (lim) { estado.metricas.limite++; return Promise.resolve(resp(0, lim, { tipo: 'frecuencia' })); }
-      if (!presupuesto.disponible()) { estado.metricas.limite++; return Promise.resolve(resp(0, 'Riso está descansando un rato. Vuelve a intentarlo más tarde; mientras, las guías del sitio tienen la respuesta a casi todo.', { tipo: 'presupuesto' })); }
+      if (!presupuesto.disponible()) { estado.metricas.limite++; return Promise.resolve(resp(0, 'Riso AI está descansando un rato. Vuelve a intentarlo más tarde; mientras, las guías del sitio tienen la respuesta a casi todo.', { tipo: 'presupuesto' })); }
       var guia = c ? guiaDelTema(c.tema, K) : capaBusqueda(q, K);
       var payload = { pregunta: limpiarPII(String(q).slice(0, CONFIG.maxCaracteres)), intencion: it.tipo, historial: estado.enviable.slice(-CONFIG.maxHistorial), contexto: c, guia: guia && guia.u };
       var generar = opts.generar || function () { return Promise.reject(new Error('sin_modelo')); };
@@ -631,7 +631,7 @@
         estado.reservadas--; estado.enCurso = false; estado.metricas.errores++;
         var motivo = err && err.message;
         var FINAL = { daily_limit: 'Llegaste a tu límite de respuestas con IA de hoy. ' + renovacion(ahora()) + ' Las respuestas revisadas (números, verbos, glosario y dudas frecuentes) siguen disponibles.',
-          busy: 'Riso está descansando un rato. Vuelve a intentarlo más tarde; mientras, las guías del sitio tienen la respuesta a casi todo.',
+          busy: 'Riso AI está descansando un rato. Vuelve a intentarlo más tarde; mientras, las guías del sitio tienen la respuesta a casi todo.',
           not_allowed: 'Riso todavía no está disponible para tu cuenta.', disabled: 'Riso todavía no está disponible.', unverified: 'Confirma tu correo para poder preguntarle a Riso.' };
         if (FINAL[motivo]) return resp(0, FINAL[motivo], { tipo: 'limite_servidor', motivo: motivo });
         return resp(0, 'No pude responder ahora. Toca «Reintentar» en unos segundos.', { tipo: 'error', reintentar: true });

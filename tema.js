@@ -42,7 +42,7 @@
        no tapa el contenido en ningún tamaño. Los artículos y el glosario quedan como están. */
     var pg = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     if(pg === 'index.html' || pg === 'practica.html'){
-      var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'tema-btn leobot-dock-btn'; hb.setAttribute('aria-label', 'Ayuda: abrir a Riso'); hb.title = 'Ayuda';
+      var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'tema-btn leobot-dock-btn'; hb.setAttribute('aria-label', 'Ayuda: abrir a Riso AI'); hb.title = 'Ayuda';
       hb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12c0 4.1-3.8 7.3-8.5 7.3-1.3 0-2.5-.2-3.6-.7L3.5 20l1.3-3.7C4 15.1 3.5 13.6 3.5 12c0-4 3.8-7.3 8.5-7.3s8.5 3.3 8.5 7.3Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-linecap="round" stroke-width="2.6"/></svg>';
       nav.insertBefore(hb, wrap);
       r.classList.add('leobot-docked');

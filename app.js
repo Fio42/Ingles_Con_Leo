@@ -3231,13 +3231,13 @@ const LEO_AI_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><pa
 const LEO_AI_WRITING_VERDICT = { correct:'Tu frase está bien escrita', minor:'Casi perfecta: un detalle por pulir', incorrect:'Hay algo que corregir' };
 const LEO_AI_FAIL_TEXT = {
   daily_limit: 'Ya usaste tus explicaciones de Riso AI de hoy. Mañana tendrás más.',
-  trial_pool: 'Riso está muy solicitado ahora mismo. Inténtalo de nuevo en un rato: esta explicación no se te descontó.',
-  trial_busy: 'Riso sigue con tu pedido anterior. Espera un momento y vuelve a tocar el botón.',
+  trial_pool: 'Riso AI está muy solicitado ahora mismo. Inténtalo de nuevo en un rato: esta explicación no se te descontó.',
+  trial_busy: 'Riso AI sigue con tu pedido anterior. Espera un momento y vuelve a tocar el botón.',
   trial_noverify: 'Confirma tu correo para usar Riso AI. Revisa tu bandeja de entrada.',
   members_only: 'Riso AI es solo para miembros.',
-  default: 'Riso no pudo responder ahora. Revisa tu conexión e inténtalo de nuevo en un momento. La explicación de arriba sigue siendo válida.'
+  default: 'Riso AI no pudo responder ahora. Revisa tu conexión e inténtalo de nuevo en un momento. La explicación de arriba sigue siendo válida.'
 };
-function leoAiFailText(reason){ var t = LEO_AI_FAIL_TEXT[reason] || LEO_AI_FAIL_TEXT.default; return risoActivo() ? t.replace(/Leo AI/g, 'Riso') : t; }
+function leoAiFailText(reason){ var t = LEO_AI_FAIL_TEXT[reason] || LEO_AI_FAIL_TEXT.default; return risoActivo() ? t.replace(/Leo AI/g, 'Riso AI') : t; }
 const _leoAiCache = new Map();
 // Los análisis (modo "insight") se guardan también en el navegador: si el
 // alumno vuelve a abrir su progreso o sus errores y los datos no
@@ -3481,7 +3481,7 @@ function leoAiAttachTrial(host, ctx){
       const out = document.createElement('div');
       out.className = 'leo-ai-answer';
       out.setAttribute('aria-live', 'polite');
-      out.innerHTML = '<p class="leo-ai-loading">Riso está pensando…</p>';
+      out.innerHTML = '<p class="leo-ai-loading">Riso AI está pensando…</p>';
       box.appendChild(out);
       const cached = _leoAiCache.has(key);                     // el mismo error en la misma página no gasta otra explicación
       const request = cached ? Promise.resolve(_leoAiCache.get(key))

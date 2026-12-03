@@ -84,10 +84,10 @@ button,textarea{font:inherit;color:inherit}
   <section class="tutor" id="tutor" aria-labelledby="tT">
     <header class="t-cab"><div class="avatar" id="avatar" aria-hidden="true"></div><div><h1 id="tT">Pregúntale a Riso AI</h1><p>Tu asistente de inglés con inteligencia artificial</p></div></header>
     <div class="t-ctx" id="ctx"><span id="ctxTxt"></span><button type="button" id="ctxQuitar">Quitar</button></div>
-    <div class="t-msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversación con Riso"></div>
+    <div class="t-msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversación con Riso AI"></div>
     <div class="t-sug" id="sug" aria-label="Sugerencias"></div>
     <form class="t-form" id="form" autocomplete="off">
-      <label for="q" class="sr">Escribe tu pregunta para Riso</label>
+      <label for="q" class="sr">Escribe tu pregunta para Riso AI</label>
       <textarea id="q" rows="1" maxlength="400" placeholder="Escribe tu duda de inglés" enterkeyhint="send"></textarea>
       <button class="enviar" id="enviar" type="submit" aria-label="Enviar pregunta" disabled><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
@@ -101,7 +101,7 @@ button,textarea{font:inherit;color:inherit}
 <script src="riso/riso.js?v=20261218a"></script>
 <script src="riso/riso-gl.js?v=20261218a"></script>
 <script src="riso/tutor/conocimiento.js?v=20261128b"></script>
-<script src="riso/tutor/riso-tutor.js?v=20261128b"></script>
+<script src="riso/tutor/riso-tutor.js?v=20261219c"></script>
 <script src="riso/tutor/riso-cliente.js?v=20261128a"></script>
 <script>
 (function(){
@@ -121,9 +121,9 @@ button,textarea{font:inherit;color:inherit}
   async function iniciar(){
     var session = null;
     try{ session = await LeoBackend.getSession(); }catch(e){}
-    if(!session){ aviso('<p>Para hablar con Riso, entra a tu cuenta.</p><p><a class="btn" href="miembros.html">Entrar</a></p>'); return; }
+    if(!session){ aviso('<p>Para hablar con Riso AI, entra a tu cuenta.</p><p><a class="btn" href="miembros.html">Entrar</a></p>'); return; }
     var st = await estado(session);
-    if(!st.enabled){ aviso(st.red ? '<p>No pude conectarme. Revisa tu conexión y vuelve a intentar.</p>' : '<p>Riso todavía no está disponible para tu cuenta.</p>'); return; }
+    if(!st.enabled){ aviso(st.red ? '<p>No pude conectarme. Revisa tu conexión y vuelve a intentar.</p>' : '<p>Riso AI todavía no está disponible para tu cuenta.</p>'); return; }
     raiz.innerHTML = ''; raiz.appendChild($('tplApp').content.cloneNode(true));
     app(st, session);
   }
@@ -176,7 +176,7 @@ button,textarea{font:inherit;color:inherit}
       ultima = t; ocupado = true; $('enviar').disabled = true;
       if(!reintento) alumno(t);
       $('q').value = ''; ajustar();
-      var p = el('div', 'pensando', 'Riso está pensando…'), timer = setTimeout(function(){ $('msgs').appendChild(p); bajar(); despierta('pensando'); }, 250);
+      var p = el('div', 'pensando', 'Riso AI está pensando…'), timer = setTimeout(function(){ $('msgs').appendChild(p); bajar(); despierta('pensando'); }, 250);
       var t0 = performance.now();
       var r = await tutor.preguntar(t, ctx);
       var ms = Math.round(performance.now() - t0);

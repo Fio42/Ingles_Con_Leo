@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261219a';
+  var d = document, V = '20261219c';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -37,7 +37,7 @@
     return VIVO;
   }
   function animar(host, alto, estado, fijo) {
-    return vivo().then(function (R) { var api = R.montar(host, { estado: estado || 'neutro', alto: alto, etiqueta: 'Riso' }); if (fijo) fijo.remove(); return api; });
+    return vivo().then(function (R) { var api = R.montar(host, { estado: estado || 'neutro', alto: alto, etiqueta: 'Riso AI' }); if (fijo) fijo.remove(); return api; });
   }
   function texto(html) { var t = d.createElement('div'); t.innerHTML = String(html == null ? '' : html); return (t.textContent || '').replace(/\s+/g, ' ').trim(); }
 
@@ -143,7 +143,7 @@
   function presentar(box) {
     if (!ESTADO || !box || box.querySelector('.rsa-intro')) return;
     var p = el('div', 'rsa-intro'); p.appendChild(avatar('rsa-intro__av', 'neutro'));
-    var t = el('span', 'rsa-intro__t'); t.appendChild(el('b', null, 'Riso')); t.appendChild(el('span', null, 'El asistente de Inglés con Leo'));
+    var t = el('span', 'rsa-intro__t'); t.appendChild(el('b', null, 'Riso AI')); t.appendChild(el('span', null, 'El asistente de Inglés con Leo'));
     p.appendChild(t); box.classList.add('rsa-flujo'); box.insertBefore(p, box.firstChild);
   }
   function textoDeRespuesta(payload, a) {
@@ -162,7 +162,7 @@
       // Con el chat abierto en ESTE ejercicio (llegó con el panel abierto), la explicación entra a la conversación.
       if (P && !P.raiz.hidden && P.ejercicio === c && P.tutor) sembrar(c, explicacion);
       var s = el('div', 'rsa-sigue'); s.appendChild(el('span', 'rsa-sigue__t', '¿Todavía tienes dudas?'));
-      var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso' : 'Pregúntale a Riso AI'); b.type = 'button';
+      var b = el('button', 'leo-ai-btn rsa-sigue__btn', explicacion ? 'Seguir conversando con Riso AI' : 'Pregúntale a Riso AI'); b.type = 'button';
       b.addEventListener('click', function () { abrir({ ejercicio: c, payload: payload, ctx: ctx, explicacion: explicacion }); });
       s.appendChild(b); box.appendChild(s);
     } catch (e) {}
@@ -217,7 +217,7 @@
   function crearPanel() {
     var raiz = el('div', 'rsa k-scope'); raiz.hidden = true; raiz.setAttribute('role', 'dialog'); raiz.setAttribute('aria-modal', 'true'); raiz.setAttribute('aria-labelledby', 'rsaT');
     raiz.innerHTML = '<div class="rsa__fondo" data-cerrar></div><div class="rsa__panel">' +
-      '<div class="rsa__cab"><span class="rsa__cab-av"></span><div class="rsa__cab-t"><div class="rsa__titulo" id="rsaT">Riso</div><div class="rsa__sub">El asistente de Inglés con Leo</div></div>' +
+      '<div class="rsa__cab"><span class="rsa__cab-av"></span><div class="rsa__cab-t"><div class="rsa__titulo" id="rsaT">Riso AI</div><div class="rsa__sub">El asistente de Inglés con Leo</div></div>' +
       '<button type="button" class="rsa__cerrar" data-cerrar aria-label="Cerrar">×</button></div>' +
       '<div class="rsa__ctx" hidden><span class="rsa__ctx-t"></span><button type="button" class="rsa__ctx-q">Quitar</button></div>' +
       '<div class="rsa__msgs" aria-live="polite"></div><div class="rsa__chips"></div>' +
@@ -415,7 +415,7 @@
     }
     if (!reintento) msgAlumno(t);
     P.q.value = ''; ajustar();
-    var pensando = el('div', 'rsa-pensando', 'Riso está pensando…'), timer = setTimeout(function () { P.msgs.appendChild(pensando); bajar(); }, 250);
+    var pensando = el('div', 'rsa-pensando', 'Riso AI está pensando…'), timer = setTimeout(function () { P.msgs.appendChild(pensando); bajar(); }, 250);
     if (P.riso) P.riso.estado('pensando');
     var reposo = function () { if (P.riso) P.riso.estado('neutro'); };
     // «¿Por qué?» otra vez sobre el mismo ejercicio: el alumno insiste porque todavía no lo entiende. No se supone que la
@@ -599,7 +599,7 @@
     }
     // Un solo asistente visible: la ayuda de la barra (la de siempre, con el árbol oficial y los reportes) se presenta como
     // Riso y desde ella se abre también el chat de inglés. No se agrega un segundo botón.
-    help.setAttribute('aria-label', 'Ayuda: abrir a Riso'); help.title = 'Riso';
+    help.setAttribute('aria-label', 'Ayuda: abrir a Riso AI'); help.title = 'Riso AI';
     if (!help.querySelector('.rsa-top__av')) { help.innerHTML = ''; help.appendChild(avatar('rsa-top__av', 'neutro')); help.classList.add('rsa-top'); }
   }
   function tarjetaInicio() {
@@ -624,7 +624,7 @@
     ['.mistake-patterns', 'Lo que noté en tus errores']
   ];
   function firma(caption) {
-    var f = el('div', 'rsa-rec'); f.appendChild(avatar('rsa-rec__av', 'neutro')); f.appendChild(el('b', null, 'Riso'));
+    var f = el('div', 'rsa-rec'); f.appendChild(avatar('rsa-rec__av', 'neutro')); f.appendChild(el('b', null, 'Riso AI'));
     if (caption) f.appendChild(el('span', null, caption));
     return f;
   }
