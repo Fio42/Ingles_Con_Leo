@@ -2225,7 +2225,7 @@
     wrap.appendChild(el('div', { class: 'ac-hub-hero' }, [
       el('p', { class: 'ac-hub-eyebrow', text: 'Cursos de inglés paso a paso' }),
       el('h1', { class: 'ac-hub-h1', 'data-focus': '', text: 'Academia Inglés con Leo' }),
-      el('p', { class: 'ac-hub-lead', text: 'Aprende inglés con cursos cortos y ordenados: el Profe Leo te explica cada tema con su voz, practicas con ejercicios que se corrigen al momento y, al final, apruebas una evaluación y ganas tu insignia.' }),
+      el('p', { class: 'ac-hub-lead', text: 'Aprende inglés con cursos cortos y ordenados: el Profe Leo te explica cada tema paso a paso, practicas con ejercicios que se corrigen al momento y, al final, apruebas una evaluación y ganas tu insignia.' }),
       el('ul', { class: 'ac-hub-stats', 'aria-label': 'La academia en números' }, [
         el('li', null, [el('strong', { text: String(lista.length) }), el('span', { text: 'cursos en 3 etapas' })]),
         el('li', null, [el('strong', { text: String(lecciones) }), el('span', { text: 'lecciones interactivas' })]),
