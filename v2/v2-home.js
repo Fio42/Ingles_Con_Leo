@@ -163,7 +163,7 @@
     var m = K.sheet({ label: 'Racha', cls: 'modal--streak', html:
       '<div class="modal__art streak-hero' + (p.practicedToday ? '' : ' is-pending') + '">' + (A.flame ? A.flame(!p.streak ? 'off' : p.practicedToday ? 'on' : 'pending').replace('class="ico ', 'class="ico v2-flame-xl ') : A.STK.flame) + '</div>' +
       '<h3>' + p.streak + ' ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</h3>' +
-      '<p>' + (p.practicedToday ? 'Racha protegida por hoy. Vuelve mañana para sumar otro día.' : 'Cualquier práctica de hoy suma un día. Si un día no puedes, tu racha aguanta un día de descanso.') + '</p>' +
+      '<p>' + (p.practicedToday ? 'Racha protegida por hoy. Vuelve mañana para sumar otro día.' : 'Cualquier práctica de hoy suma un día.') + '</p>' +
       '<div class="streak-week">' + weekHTML(p) + '</div>' +
       '<div class="streak-stats"><div><b>' + p.streak + '</b><span>Actual</span></div><div><b>' + p.bestStreak + '</b><span>Mejor racha</span></div><div><b>' + p.weekDaysCount + '/7</b><span>Esta semana</span></div></div>' +
       (p.practicedToday ? '<button type="button" class="btn btn--block" data-close>Genial</button>' : '<a class="btn btn--block" href="practica-miembros.html">Practicar ahora</a>') +

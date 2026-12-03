@@ -9919,7 +9919,7 @@ function dailyGoalDoneHtml(opts){
   trackLeoEventOncePerDay('tomorrow_preview_shown', { repaso: plan ? 1 : 0 });
   setTimeout(hydrateFraseDia, 0);
   const esc = commentEscapeHtml;
-  const streakLine = streak >= 2 ? 'Tu racha: <strong>' + streak + ' días</strong>. Un día de descanso no la rompe.' : streak === 1 ? 'Hoy empieza tu racha. Mañana la sigues.' : '';
+  const streakLine = streak >= 2 ? 'Tu racha: <strong>' + streak + ' días</strong>. Vuelve mañana para sumar uno más.' : streak === 1 ? 'Hoy empieza tu racha. Mañana la sigues.' : '';
   const scoreLine = o.revisit ? 'Tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios de hoy ya están hechos.' : '';   // el resultado de la sesión ya lo muestra su tarjeta de arriba
   const tomorrow = '<ul class="dg-list">'
     + (plan ? '<li><span class="dg-n dg-n--err">' + plan.n + '</span><span>Repasar lo que te costó: <strong>' + esc(plan.label) + '</strong>, con ejercicios nuevos.</span></li>' : '')
