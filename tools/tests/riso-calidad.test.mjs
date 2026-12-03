@@ -44,7 +44,12 @@ t('mini ejercicio: si Riso propone completar o traducir, la respuesta NO llega e
   assert.strictEqual(e.ejemplo_en, 'Do you like tea?', 'un ejemplo resuelto para enseñar se conserva')
 })
 t('las reglas siguen siendo cortas (costo por llamada)', () => {
-  assert.ok(m.RISO_REGLAS.length < 4700, 'reglas del chat: ' + m.RISO_REGLAS.length)
+  // Alarma de costo, no de calidad. 3 dic 2026: Leo pidió no recortar a Riso AI solo por ahorrar. Las reglas pasaron de
+  // 4575 (producción, v40) a 4936 por la línea del Método Leo (explicar sencillo y exacto), aprobada en la Fase 8:
+  // unos 90 tokens más por pregunta (de ~13 neuronas reales a ~14). El tope sube a 5100 para dejar ese principio y
+  // seguir avisando si las reglas vuelven a crecer sin querer.
+  assert.ok(m.RISO_REGLAS.length < 5100, 'reglas del chat: ' + m.RISO_REGLAS.length)
+  assert.ok(/Método Leo \(principio permanente\)/.test(m.RISO_REGLAS), 'el principio del Método Leo sigue en las reglas')
   assert.ok(EXP.length < 6200, 'reglas de explicación: ' + EXP.length)
 })
 // Batería v36 en producción: la consulta 8 empezó con «FALLÓ.» (etiqueta interna del contexto) y la 15 (Lectura) habló de

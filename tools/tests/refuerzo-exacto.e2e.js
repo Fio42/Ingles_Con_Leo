@@ -4,7 +4,7 @@
    Visitante, cuenta gratis y miembro; incluye un error de un tema que todavia no tiene refuerzo (no se ofrece nada generico).
    Correr:  NODE_PATH=<carpeta con jsdom>/node_modules node tools/tests/refuerzo-exacto.e2e.js */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('refuerzo-exacto.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('refuerzo-exacto.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

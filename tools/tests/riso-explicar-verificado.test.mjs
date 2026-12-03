@@ -68,7 +68,7 @@ await test('espacios dobles en la frase de Writing no rompen la comprobación', 
 })
 await test('index.ts solo verifica cuando llega el campo riso (sin Riso, Leo AI igual que siempre)', async () => {
   const ix = fs.readFileSync(new URL('supabase/functions/leo-ai/index.ts', R), 'utf8')
-  assert.ok(/if \(mode && body && body\.riso !== undefined\) \{\n\s+const v: \{ ok: boolean, reason\?: string \} = await risoVerificarExplicacion\(user\.id, body,/.test(ix))
+  assert.ok(/if \(mode && body && body\.riso !== undefined\) \{\r?\n\s+const v: \{ ok: boolean, reason\?: string \} = await risoVerificarExplicacion\(user\.id, body,/.test(ix))
   assert.ok(ix.indexOf('risoVerificarExplicacion(user.id') < ix.indexOf('const prompt = mode ? buildPrompt(mode, body) : null'), 'antes de armar el prompt y de reservar')
 })
 console.log('\n' + p + ' ok, ' + f + ' fallos'); process.exit(f ? 1 : 0)

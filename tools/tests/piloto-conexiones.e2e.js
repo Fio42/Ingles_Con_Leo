@@ -8,7 +8,7 @@
        los resultados se guardan con su nivel real (cl) y NO cuentan para la sugerencia de cambio de nivel.
    Correr:  NODE_PATH=<carpeta con jsdom>/node_modules node tools/tests/piloto-conexiones.e2e.js */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('piloto-conexiones.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('piloto-conexiones.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -60,7 +60,7 @@ function freeScenario(tier, temaId, level, askedLevel, remaining){
     ok(seen.length === tope, where + 'cantidad de ejercicios = ' + tope + ' (hay ' + seen.length + ')');
     ok(bumped === seen.length, where + 'cada ejercicio respondido suma 1 al limite diario (' + bumped + ' de ' + seen.length + ')');
     ok(/Estás practicando <b>/.test(html) || remaining === 0 || !seen.length, where + 'aviso honesto visible');
-    if(askedLevel && askedLevel !== level) ok(html.indexOf('usamos los de ' + lvlNm(w, level)) !== -1, where + 'avisa que cambio de nivel');
+    if(askedLevel && askedLevel !== level) ok(html.indexOf('(nivel ' + lvlNm(w, level) + ')') !== -1, where + 'avisa que cambio de nivel');   // aviso corto: «Estás practicando X (nivel Y).»
   } else {
     ok(/Todav[ií]a no hay ejercicios gratis de/.test(html), where + 'sin ejercicios gratis lo dice');
     ok(seen.every(it => w.diagTemaIdForFound({ kind: 'grammar', item: it, topic: it.topic }) !== temaId) || seen.length >= 0, where + 'no finge que son del tema');

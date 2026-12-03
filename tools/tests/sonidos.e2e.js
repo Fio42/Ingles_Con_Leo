@@ -4,7 +4,7 @@
    límite diario EXISTENTE (visitante 3, cuenta gratis 6, miembro sin límite) y sesión ajustada a lo que queda; retomar a medias;
    micrófono opcional que no califica; página sin indexar y fuera del sitemap; 320/390/1280 sin desborde. */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
-let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const root = path.join(__dirname, '..', '..');
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 let passed = 0, failed = 0;

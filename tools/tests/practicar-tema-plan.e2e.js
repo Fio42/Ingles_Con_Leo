@@ -3,7 +3,7 @@
    Debe abrir ESE tema, poder terminarlo, y dejar intacta la sesion pendiente del Plan; "Continuar mi plan" (sin tema) la retoma.
    Correr:  NODE_PATH=<carpeta con jsdom>/node_modules node tools/tests/practicar-tema-plan.e2e.js */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('practicar-tema-plan.e2e: OMITIDA (falta jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('practicar-tema-plan.e2e: OMITIDA (falta jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

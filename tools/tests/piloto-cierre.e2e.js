@@ -7,7 +7,7 @@
      - Cuenta gratis: sesion corta de un tema con pocos ejercicios gratis: cuenta justo esos ejercicios en el limite diario.
    Correr:  NODE_PATH=<carpeta con jsdom>/node_modules node tools/tests/piloto-cierre.e2e.js */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('piloto-cierre.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('piloto-cierre.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

@@ -89,7 +89,8 @@ await test('entrada: pregunta larga, request_id inválido y cuerpo vacío', () =
 })
 await test('estimación antes de llamar: una pregunta normal cuesta menos de 20 neuronas estimadas', () => {
   const m = construirMensajes('¿Cómo pido la cuenta en un restaurante?', [], null); const e = estimarNeuronas(m)
-  assert.ok(e > 5 && e < 20, String(e))
+  // Estimación prudente (las reales rondan 13 neuronas). Tope 23 desde el 3 dic 2026 por la línea del Método Leo (ver riso-calidad).
+  assert.ok(e > 5 && e < 23, String(e))
 })
 await test('llamada a Cloudflare: sin credenciales no llama a nada', async () => {
   let llamado = false; const r = await llamarCloudflare([], { fetchImpl: () => { llamado = true }, env: () => '' })

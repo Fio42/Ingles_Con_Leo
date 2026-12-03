@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
-let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 function serve(){ return new Promise(res => { const srv = http.createServer((req, rsp) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
   if(!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()){ rsp.writeHead(404); return rsp.end(); }
@@ -30,7 +30,7 @@ let passed = 0, failed = 0;
 async function test(n, f){ try{ await f(); passed++; console.log('  ok  ' + n); }catch(e){ failed++; console.log('  FAIL ' + n + '\n       ' + String(e.stack || e.message).split('\n').slice(0, 9).join('\n       ')); } }
 const CAP = process.env.CAP;
 (async()=>{
-  const PGlite = await H.loadPglite(); if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  const PGlite = await H.loadPglite(); if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('TO BE completo para cuentas registradas (navegador + PGlite)');
   const exam = []; ['forma', 'afirm', 'neg', 'preg', 'vida'].forEach(t => { for(let i = 1; i <= 6; i++) exam.push({ id: 'e-' + t + i, topic: t, type: 'choice', public: { q: 'Pregunta ' + t + i + ': She ___ here.', options: ['is', 'are'] }, answer: { correct: 'is', why: 'She va con is.' } }); });
   const db = await H.freshDb(PGlite, exam);

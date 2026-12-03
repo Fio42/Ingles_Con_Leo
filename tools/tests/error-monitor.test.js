@@ -353,10 +353,18 @@ test('LeoErrors.report: API para errores controlados, también limpia y respeta 
   assert.doesNotThrow(() => env.ctx.LeoErrors.report());
 });
 
+test('offline.html (pantalla sin conexión de la app) no carga scripts externos ni datos: solo HTML y un botón de reintentar', () => {
+  const h = read('offline.html');
+  assert(!/<script\b[^>]*\bsrc=/.test(h), 'sin scripts externos');
+  assert(!/supabase|gtag|fbq|stripe/i.test(h), 'sin servicios externos');
+  assert(/location\.reload\(\)/.test(h) && /href="\/"/.test(h), 'reintentar e ir al inicio');
+});
+
 /* ---------------- 4. todas las páginas cargan el monitor primero ---------------- */
 section('páginas HTML');
 test('todas las páginas cargan error-monitor.js UNA vez, en el <head> y como el PRIMER script ejecutable (antes de gtag, meta-pixel, inline, app.js, backend.js, supabase-js, Stripe)', () => {
-  const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
+  // offline.html (PWA, 1 dic 2026) solo se muestra SIN internet: el monitor no podría reportar nada. Se revisa aparte abajo.
+  const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== 'offline.html');
   assert(pages.length >= 60, "faltan paginas: " + pages.length);   // el sitio crece; lo que importa es que TODAS cumplan la regla
   for(const p of pages){
     const h = read(p);

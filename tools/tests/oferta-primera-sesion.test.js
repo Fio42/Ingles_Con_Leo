@@ -146,11 +146,13 @@ test('las 6 sesiones gratis (gramática, vocabulario, listening, writing, speaki
 test('resumen al usar el último ejercicio, primera sesión: reconoce la práctica, UNA sola oferta, sin muro ni pitch duplicado', ()=>{
   const c = mk('s1', { count:6 }); c.localStorage.setItem('leo_first_session_evt@@u:s1', '1');
   const h = c.__t.renderFreeSessionSummary({ title:'¡Listo!', score:'3 / 6 correctas', topics:['X'], results:[{ isCorrect:true }, { isCorrect:false }, { isCorrect:true }] });
-  assert(/Completaste tu práctica gratis de hoy: 6 de 6/.test(h));
+  // Meta diaria (2 dic 2026, aprobada por Leo): al usar el último ejercicio se celebra la meta cumplida, en positivo.
+  assert(/¡Meta de hoy cumplida!/.test(h) && /6 de 6 ejercicios/.test(h));
   assert.strictEqual((h.match(/\$2 USD/g) || []).length, 1, 'un solo mensaje de precio');
   assert(/data-first-offer-card/.test(h) && !/summary-unlock/.test(h) && !/leo-ai-pitch|leoAiPitch/i.test(h));
-  assert(h.indexOf('free-limit-note') < h.indexOf('data-first-offer-card'), 'primero se reconoce la práctica');
-  assert(/freeAgainBtn/.test(h) && /freeOtherSkillBtn/.test(h) && /reinforce|summary-actions/.test(h));
+  assert(h.indexOf('data-daily-goal') < h.indexOf('data-first-offer-card'), 'primero se reconoce la práctica');
+  assert(/Mañana te espera/.test(h) && /se renuevan mañana/.test(h), 'una razón para volver mañana');
+  assert(/curso=to-be/.test(h) && /curso=pasado-simple/.test(h), 'para seguir hoy gratis: los cursos que no gastan ejercicios (no "practicar otra vez", ya sin ejercicios)');
   const names = c.__events.map(e => e[0]);
   assert.strictEqual(names.filter(n => n === 'free_daily_limit_reached').length, 1, 'límite alcanzado se registra desde el resumen');
   assert.strictEqual(names.filter(n => n === 'first_session_offer_viewed').length, 1);
@@ -158,8 +160,9 @@ test('resumen al usar el último ejercicio, primera sesión: reconoce la prácti
 test('resumen al límite sin ser la primera sesión: aviso de práctica completa + el bloque comercial de siempre (uno solo)', ()=>{
   const c = mk('s2', { count:6 });
   const h = c.__t.renderFreeSessionSummary({ title:'¡Listo!', score:'5 / 6', topics:[], results:[{ isCorrect:true }] });
-  assert(/Completaste tu práctica gratis de hoy/.test(h) && !/data-first-offer-card/.test(h));
-  assert(/summary-unlock|leo-ai-pitch|Leo AI/i.test(h));
+  assert(/¡Meta de hoy cumplida!/.test(h) && !/data-first-offer-card/.test(h));
+  assert(/dg-offer/.test(h) && /miembros\.html\?pagar=1/.test(h), 'el bloque comercial de la meta diaria');
+  assert.strictEqual((h.match(/\$2 USD/g) || []).length, 1, 'un solo mensaje de precio');
 });
 test('resumen sin llegar al límite: sin aviso de límite ni evento de límite; la oferta va después del resumen', ()=>{
   const c = mk('s3', { count:2 }); c.localStorage.setItem('leo_first_session_evt@@u:s3', '1');

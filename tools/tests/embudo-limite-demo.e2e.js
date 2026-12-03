@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
-let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const serve = () => new Promise(res => { const s = http.createServer((req, rsp) => {
   const p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -20,7 +20,7 @@ let passed = 0, failed = 0;
 async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' + name); }catch(e){ failed++; console.log('  FAIL ' + name + '\n       ' + String(e.stack || e.message).split('\n').slice(0, 4).join('\n       ')); } }
 
 (async()=>{
-  const PGlite = await H.loadPglite(); if(!PGlite){ console.log('omitida: falta pglite'); return; }
+  const PGlite = await H.loadPglite(); if(!PGlite){ require('./omitir.js')('omitida: falta pglite'); return; }
   console.log('Embudo: aviso del limite gratis + invitacion a la prueba de TO BE');
   const db = await H.freshDb(PGlite, []);
   const F = H.U.free, M = H.U.a;

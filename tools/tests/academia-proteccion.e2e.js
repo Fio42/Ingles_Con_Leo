@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
-let pw; try{ pw = require('playwright'); }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let pw; try{ pw = require('playwright'); }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const log = { urls: [] };
 function serve(){
@@ -41,13 +41,18 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
 async function until(fn, ms, what){ const t0 = Date.now(); for(;;){ const v = await fn(); if(v) return v; if(Date.now() - t0 > (ms || 9000)) throw new Error('tiempo agotado: ' + what); await new Promise(r => setTimeout(r, 100)); } }
 
 (async()=>{
-  const PGlite = await H.loadPglite(); if(!PGlite){ console.log('omitida: falta pglite'); return; }
-  const cf = path.join(root, 'private', 'contenido', 'articulos.json'); if(!fs.existsSync(cf)){ console.log('omitida: falta private/contenido'); return; }
+  const PGlite = await H.loadPglite(); if(!PGlite){ require('./omitir.js')('omitida: falta pglite'); return; }
+  const cf = path.join(root, 'private', 'contenido', 'articulos.json'); if(!fs.existsSync(cf)){ require('./omitir.js')('omitida: falta private/contenido'); return; }
   console.log('Protección en el navegador (PGlite + moviles emulados)');
   const db = await H.freshDb(PGlite, []);
   for(const m of ['20261027120000_academia_curso_pronombres', '20261028120000_academia_curso_articulos', '20261028180000_academia_contenido_protegido']) await db.exec(H.read('supabase/migrations/' + m + '.sql'));
+  // Estado de produccion desde el 29-nov-2026: members_only decide el acceso y academia_access devuelve open/free_course.
+  await db.exec(H.read('supabase/migrations/20261129120000_academia_to_be_gratis.sql'));
   const cj = JSON.parse(fs.readFileSync(cf, 'utf8')); cj.audio = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'articulos.audio.json'), 'utf8'));
   await db.query('insert into public.academia_content (course_id, version, content) values ($1,$2,$3)', ['articulos', 1, JSON.stringify(cj)]);
+  // Pronombres también es contenido protegido desde el commit 134bdc4 (contenido y audio solo para miembros).
+  { const pj = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pronombres.json'), 'utf8')); pj.audio = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pronombres.audio.json'), 'utf8'));
+    await db.query('insert into public.academia_content (course_id, version, content) values ($1,$2,$3)', ['pronombres', 1, JSON.stringify(pj)]); }
   await db.exec(`update public.academia_courses set enabled = true where course_id in ('pronombres','articulos')`);
   await db.exec(`insert into auth.users values ('${H.U.b}') on conflict do nothing`);
   const srv = await serve(), base = 'http://127.0.0.1:' + srv.address().port;
@@ -65,7 +70,7 @@ async function until(fn, ms, what){ const t0 = Date.now(); for(;;){ const v = aw
     await page.exposeFunction('__pushSession', () => Promise.resolve());
     // misma regla que la politica del bucket: academia_audio_allowed(name) calculada por el servidor para ESTE usuario
     await page.exposeFunction('__sign', async names => { if(!uid) return []; const ok = []; for(const n of names){ const r = await H.asUser(db, uid, () => db.query('select public.academia_audio_allowed($1) a', [n])); if(r.rows[0].a) ok.push(n); } return ok; });
-    await page.addInitScript(a => { window.__UID = a.uid; try{ localStorage.setItem('leo_academia_canary', '1'); }catch(e){}
+    await page.addInitScript(a => { window.__UID = a.uid; try{ if(a.uid) localStorage.setItem('sb-test-auth-token', JSON.stringify({ user: { id: a.uid } })); }catch(e){} try{ localStorage.setItem('leo_academia_canary', '1'); }catch(e){}
       var P = HTMLMediaElement.prototype.play; window.__plays = []; HTMLMediaElement.prototype.play = function(){ window.__plays.push(this.src); return P.apply(this, arguments); }; }, { uid });
     page.on('pageerror', e => errors.push(label + ' ' + e.message));
     return { ctx, page, label };
@@ -165,18 +170,33 @@ async function until(fn, ms, what){ const t0 = Date.now(); for(;;){ const v = aw
     await d.ctx.close(); await db.exec(`update public.academia_courses set enabled = true where course_id = 'articulos'`);
   });
 
-  await test('TO BE y PRONOMBRES: su leccion carga como siempre, con audio publico, sin ninguna llamada nueva (ni contenido ni firmas)', async()=>{
-    const d = await device('cursos-viejos', H.U.a);
-    for(const [c, folder] of [['to-be', 'to-be'], ['pronombres', 'pronombres']]){
-      const before = log.urls.length;
-      await openLesson(d.page, c, 1);
-      const btn = await findAudioBtn(d.page);
-      if(process.env.DBG) console.log(c, !!btn, btn && await btn.evaluate(e => e.className + '|' + e.innerText));
-      if(btn){ await btn.click(); if(process.env.DBG){ await d.page.waitForTimeout(1500); console.log(await d.page.evaluate(() => window.__plays), log.urls.slice(before).filter(u => /mp3|audio/.test(u))); } await until(() => log.urls.slice(before).some(u => /^\/audio\/(academia|aprender)\/.+\.mp3$/.test(u) && u.indexOf('articulos') === -1), 6000, 'audio publico de ' + c); }
-    }
-    assert.ok(!(await calls(d.page)).includes('academia_get_content'));
+  await test('TO BE (curso abierto): su leccion carga con audio publico, sin pedir contenido protegido ni firmas', async()=>{
+    const d = await device('to-be', H.U.a);
+    const before = log.urls.length;
+    await openLesson(d.page, 'to-be', 1);
+    const btn = await findAudioBtn(d.page); assert.ok(btn, 'boton de audio en TO BE');
+    await btn.click(); await until(() => log.urls.slice(before).some(u => /^\/audio\/(academia|aprender)\/.+\.mp3$/.test(u)), 6000, 'audio publico de TO BE');
+    assert.ok(!(await calls(d.page)).includes('academia_get_content'), 'TO BE no pide contenido protegido');
     assert.deepStrictEqual(await signed(d.page), []);
     await d.ctx.close();
+  });
+  await test('PRONOMBRES (protegido desde el commit 134bdc4): el miembro recibe el contenido del servidor y su audio sale firmado de la carpeta privada', async()=>{
+    const d = await device('pronombres', H.U.a);
+    const before = log.urls.length;
+    await openLesson(d.page, 'pronombres', 1);
+    assert.ok((await calls(d.page)).includes('academia_get_content'), 'pide el contenido al servidor');
+    const btn = await findAudioBtn(d.page); assert.ok(btn, 'boton de audio en Pronombres');
+    await btn.click();
+    await until(() => log.urls.slice(before).some(u => /^\/private-audio\/pronombres\/.+\.mp3$/.test(u)), 6000, 'descarga del mp3 firmado de Pronombres');
+    assert.ok(!log.urls.slice(before).some(u => u.startsWith('/audio/academia/pronombres')), 'se pidio una ruta publica de Pronombres');
+    await d.ctx.close();
+    // una cuenta gratis NO recibe el contenido ni firmas de Pronombres
+    const g = await device('pronombres-gratis', H.U.free);
+    await g.page.goto(base + '/academia.html?nube=1#/curso/pronombres/leccion/1'); await g.page.reload(); await new Promise(r => setTimeout(r, 2500));
+    assert.strictEqual(await g.page.$('.ac-card-act'), null, 'la cuenta gratis no practica Pronombres');
+    assert.ok(!(await g.page.evaluate(() => ACADEMIA.courses.pronombres.lessons.some(l => !!(l.screens || l.activities)))), 'contenido de Pronombres en el navegador de una cuenta gratis');
+    assert.deepStrictEqual(await signed(g.page), [], 'firmas de audio para una cuenta gratis');
+    await g.ctx.close();
   });
 
   await browser.close(); srv.close();

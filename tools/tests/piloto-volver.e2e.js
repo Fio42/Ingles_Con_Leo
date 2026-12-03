@@ -7,7 +7,7 @@
      - Visitante -> registro -> su tema (con ?cuenta=nueva); visitante -> entrar (cuenta gratis y miembro) -> su tema; Google (destino guardado en la pestana).
      - Enlaces antiguos y accesos sin parametros: igual que antes. */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('piloto-volver.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('piloto-volver.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

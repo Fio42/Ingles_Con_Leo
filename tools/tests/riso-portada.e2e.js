@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Portada: Riso siempre visible (también en el celular) con su invitación «¿Necesitas ayuda?», que se queda hasta que la
    persona la cierra y no vuelve en esa visita. Uso: node tools/tests/riso-portada.e2e.js */
-let chromium; try { chromium = require('playwright').chromium; } catch (e) { console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..','..'); let fallas=0; const MIME={'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json'};
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const p=path.join(root,u==='/'?'/index.html':u);if(!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':MIME[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(r);}).listen(0,async()=>{

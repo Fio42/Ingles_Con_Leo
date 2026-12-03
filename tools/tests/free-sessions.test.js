@@ -169,7 +169,9 @@ test('guarda la memoria en SU progreso local, pero no toca mistake_stats, microt
   assert.strictEqual(mem.length, 1, 'memoria de aprendizaje: una sola sesión local, marcada como gratis');
   assert.strictEqual(mem[0].tier, 'free'); assert.strictEqual(mem[0].results.length, 3);
   assert.strictEqual(B.store[B.pk('leo_micro_stats_v1')], undefined, 'sin señales de microtemas');
-  assert.strictEqual(CLOUD.rpc.length, 0, 'no se llama a apply_mistake_results');
+  assert.strictEqual(CLOUD.rpc.indexOf('apply_mistake_results'), -1, 'no se llama a apply_mistake_results');
+  // Desde el 3 dic 2026 el contador gratis vive en el servidor (free_count_bump, uno por ejercicio): es la única llamada.
+  assert.deepStrictEqual(CLOUD.rpc, ['free_count_bump', 'free_count_bump', 'free_count_bump'], 'solo el contador del servidor, una vez por ejercicio');
   assert.ok(!CLOUD.profileUpdates.some(u => /(^|,)last_practice_at(,|$)/.test(u)), 'last_practice_at es solo de miembros');
   assert.ok(CLOUD.profileUpdates.some(u => /free_last_practice_at/.test(u)), 'la práctica gratis autenticada deja timestamp UTC en la misma actualización del contador');
 });

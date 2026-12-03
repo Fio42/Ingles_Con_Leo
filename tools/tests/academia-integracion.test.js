@@ -25,7 +25,12 @@ async function partA(){
   console.log('A. Apagado por defecto');
   await test('academia.html no carga Supabase ni backend.js de forma fija; el interruptor viene apagado', async()=>{
     const html = read('academia.html'), boot = read('academia-boot.js');
-    assert(!/supabase|backend\.js|app\.js|meta-pixel|chatbot/i.test(html.replace(/<!--[\s\S]*?-->/g, '')), 'la pagina no debe cargar sistemas reales');
+    const sinComentarios = html.replace(/<!--[\s\S]*?-->/g, '');
+    assert(!/supabase|backend\.js|app\.js|meta-pixel/i.test(sinComentarios), 'la pagina no debe cargar sistemas reales');
+    // 3 dic 2026 (pedido de Leo: Riso AI acompaña también en la academia): el chat se carga SOLO al primer toque o tecla,
+    // nunca como <script src> fijo, para no pesar en la primera carga.
+    assert(!/<script[^>]+src=["'][^"']*chatbot\.js/i.test(sinComentarios), 'chatbot.js no va como script fijo');
+    if (/chatbot\.js/.test(sinComentarios)) assert(/addEventListener\('pointerdown', loadChatbot, true\)/.test(sinComentarios) && /addEventListener\('keydown', loadChatbot, true\)/.test(sinComentarios), 'Riso AI se carga con la primera interacción');
     assert(/var CLOUD_ON = (true|false);/.test(boot), 'CLOUD_ON debe ser un literal true/false');
     assert.strictEqual(/var CLOUD_ON = true;/.test(boot), /var PUBLIC = true;/.test(read('academia-lanzamiento.js')), 'CLOUD_ON y PUBLIC deben ir juntos');
     assert(/localhost\|127\\\.0\\\.0\\\.1/.test(boot), 'el modo de prueba solo vale en localhost');
@@ -113,7 +118,7 @@ async function partB(){
 /* ---------------- C. cliente + base ---------------- */
 async function partC(PGlite){
   console.log('C. Cliente de la nube contra la base real (PGlite)');
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
   const exam = [];
   ['forma', 'afirm'].forEach(t => {
     exam.push({ id: 'e-' + t[0] + '1', topic: t, type: 'choice', public: { q: 'P ' + t, options: ['a', 'b'] }, answer: { correct: 'a', why: 'por que a' } });

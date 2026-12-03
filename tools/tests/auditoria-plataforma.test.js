@@ -67,7 +67,7 @@ t('chatbot.css: el lanzador reducido se mueve a la izquierda y en celular se ach
 });
 
 /* ---- 3. Comportamiento con jsdom ---- */
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('auditoria-plataforma: pruebas con jsdom OMITIDAS (falta jsdom: npm i jsdom)'); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('auditoria-plataforma: pruebas con jsdom OMITIDAS (falta jsdom: npm i jsdom)'); }
 if(JSDOM){
   const page = () => {
     const dom = new JSDOM('<!doctype html><body></body>', { url: 'https://inglesconleo.com/practica.html', runScripts: 'outside-only', pretendToBeVisual: true });

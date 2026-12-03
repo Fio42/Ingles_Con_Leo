@@ -167,7 +167,7 @@ function englishTexts(c){
 
   await test('audio: duracion acorde al texto (sin cortes ni silencios)', () => {
     let ffprobe = true; try{ execFileSync('ffprobe', ['-version'], { stdio: 'ignore' }); }catch(e){ ffprobe = false; }
-    if(!ffprobe){ console.log('       (sin ffprobe: omitida)'); return; }
+    if(!ffprobe){ require('./omitir.js')('       (sin ffprobe: omitida)'); return; }
     ctx.TX(C).forEach(x => {
       const f = path.join(root, MAN[x.t].f);
       const dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
@@ -202,7 +202,7 @@ function englishTexts(c){
 
   const realFile = path.join(root, 'private', 'academia-examen-pronombres.json');
   const bank = fs.existsSync(realFile) ? JSON.parse(fs.readFileSync(realFile, 'utf8')) : null;
-  if(!bank) console.log('  (sin private/academia-examen-pronombres.json: se omiten las pruebas del banco privado)');
+  if(!bank) require('./omitir.js')('  (sin private/academia-examen-pronombres.json: se omiten las pruebas del banco privado)');
   if(bank) await test('banco oficial privado: 50 preguntas, 10 por tema, validas, sin repetir las de la practica, con respuestas unicas', () => {
     assert.strictEqual(bank.course, 'pronombres'); assert.strictEqual(bank.items.length, 50);
     const pub = new Set(); allActivities(C).forEach(a => pub.add(a.q + '|' + (a.source || '') + '|' + (a.options || a.tokens || []).join()));
@@ -226,7 +226,7 @@ function englishTexts(c){
   });
 
   const PGlite = await loadPglite();
-  if(!PGlite) console.log('  (sin @electric-sql/pglite: se omiten las pruebas del servidor)');
+  if(!PGlite) require('./omitir.js')('  (sin @electric-sql/pglite: se omiten las pruebas del servidor)');
   if(PGlite) await test('servidor: gratis NO tiene prueba ni progreso ni evaluacion de este curso; miembro si; TO BE intacto', async () => {
     const items = bank ? bank.items : null;
     const db = await H.freshDb(PGlite, []);

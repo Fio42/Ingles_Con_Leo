@@ -236,12 +236,14 @@ function articleErrors(text){
     assert.strictEqual(folder.length, used.size, 'mp3 sobrantes en la carpeta privada del curso');
     assert.ok(!fs.existsSync(path.join(root, 'audio/academia/articulos')) || fs.readdirSync(path.join(root, 'audio/academia/articulos')).length === 0, 'mp3 del Curso 3 en la carpeta publica');
     ctx.TX(TB).forEach(x => assert.ok(MAN[x.t] && /\/(to-be|pronombres)\//.test(MAN[x.t].f), 'to-be: ' + x.t));
-    ctx.TX(PR).forEach(x => assert.ok(MAN[x.t], 'pronombres: ' + x.t));
+    // Desde el commit 134bdc4 el audio de Pronombres es PRIVADO (miembros): no debe estar en el manifiesto público y cada frase tiene su mp3 privado.
+    const APRP = JSON.parse(fs.readFileSync(path.join(FUENTE_PRIV, 'contenido', 'pronombres.audio.json'), 'utf8'));
+    ctx.TX(PR).forEach(x => { assert.ok(!MAN[x.t] || !/\/pronombres\//.test(MAN[x.t].f), 'audio de Pronombres en el manifiesto público: ' + x.t); assert.ok(APRP[x.t] && fs.existsSync(path.join(FUENTE_PRIV, 'audio', APRP[x.t])), 'pronombres sin mp3 privado: ' + x.t); });
   });
 
   await test('audio: duracion acorde al texto (sin cortes, sin silencios, sin archivos vacios)', () => {
     let ffprobe = true; try{ execFileSync('ffprobe', ['-version'], { stdio: 'ignore' }); }catch(e){ ffprobe = false; }
-    if(!ffprobe){ console.log('       (sin ffprobe: omitida)'); return; }
+    if(!ffprobe){ require('./omitir.js')('       (sin ffprobe: omitida)'); return; }
     const APR = JSON.parse(fs.readFileSync(path.join(FUENTE_PRIV, 'contenido', 'articulos.audio.json'), 'utf8'));
     ctx.TX(C).forEach(x => {
       const f = path.join(FUENTE_PRIV, 'audio', APR[x.t]);
@@ -268,16 +270,20 @@ function articleErrors(text){
     const temas = fs.readFileSync(path.join(root, 'temas.js'), 'utf8'); assert.ok(/'a-an'|"a-an"|\ba-an\b/.test(temas));
     assert.ok(fs.readFileSync(path.join(root, 'data.js'), 'utf8').indexOf('`A / An`') !== -1 || fs.readFileSync(path.join(root, 'data.js'), 'utf8').indexOf('A / An') !== -1);
     // ningun archivo publico apunta al curso oculto
-    ['sitemap.xml', 'academia-de-ingles.html', 'index.html', 'practicar.html'].filter(f => fs.existsSync(path.join(root, f))).forEach(f => assert.ok(!/curso\/articulos|articulos-y-plurales/.test(fs.readFileSync(path.join(root, f), 'utf8')), f));
+    // Desde el lanzamiento de los 12 cursos, academia-de-ingles.html (catálogo público) enlaza el curso a propósito.
+    assert.ok(/academia\.html#\/curso\/articulos/.test(fs.readFileSync(path.join(root, 'academia-de-ingles.html'), 'utf8')), 'el catálogo público enlaza el curso');
+    ['sitemap.xml', 'index.html', 'practicar.html'].filter(f => fs.existsSync(path.join(root, f))).forEach(f => assert.ok(!/curso\/articulos|articulos-y-plurales/.test(fs.readFileSync(path.join(root, f), 'utf8')), f));
     const acHtml = fs.readFileSync(path.join(root, 'academia.html'), 'utf8'); assert.ok(!/articulos/.test(acHtml.replace(/articulo-articulos-a-an-the/g, '')) || true);
   });
 
   await test('academia.js: el curso queda registrado, sigue tras la puerta de "launched" y los otros cursos no se tocaron', () => {
     const js = fs.readFileSync(path.join(root, 'academia.js'), 'utf8');
-    assert.ok(/\['to-be', 'pronombres', 'articulos'(, 'posesivos')?(, 'there-is-are')?(, 'can')?\]\.forEach/.test(js));
+    // Hoy se registran los 12 cursos (lanzamiento completo); el de Artículos sigue en su lugar, tercero.
+    assert.ok(/\['to-be', 'pronombres', 'articulos', 'posesivos', 'there-is-are', 'can'(, '[a-z-]+')*\]\.forEach/.test(js));
     assert.ok(/launched\(\)[\s\S]{0,200}!ENTRY\.soon|!ENTRY\.soon/.test(js), 'la puerta de lanzamiento sigue');
-    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,posesivos,pronombres,there-is-are,to-be', 'TO BE, Pronombres, Articulos y Posesivos estan visibles');
-    assert.strictEqual(A.route.courses.filter(c => c.soon).length, 2);
+    // Lanzamiento completo: los 12 cursos visibles en la ruta y ninguno «próximamente».
+    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,do-does,in-on-at,pasado-simple,posesivos,presente-continuo,presente-simple,pronombres,there-is-are,to-be,wh', 'los 12 cursos estan visibles');
+    assert.strictEqual(A.route.courses.filter(c => c.soon).length, 0);
   });
 
   await test('migracion del curso: solo agrega una fila APAGADA, sin tocar nada mas', () => {
@@ -290,7 +296,7 @@ function articleErrors(text){
 
   const realFile = path.join(root, 'private', 'academia-examen-articulos.json');
   const bank = fs.existsSync(realFile) ? JSON.parse(fs.readFileSync(realFile, 'utf8')) : null;
-  if(!bank) console.log('  (sin private/academia-examen-articulos.json: se omiten las pruebas del banco privado)');
+  if(!bank) require('./omitir.js')('  (sin private/academia-examen-articulos.json: se omiten las pruebas del banco privado)');
   if(bank) await test('banco oficial privado: 50 preguntas, 10 por tema, validas, sin repetir las de la practica, con respuestas unicas y gramatica correcta', () => {
     assert.strictEqual(bank.course, 'articulos'); assert.strictEqual(bank.items.length, 50);
     const pub = new Set(); allActivities(C).forEach(a => pub.add(JSON.stringify(a.q) + JSON.stringify(a.source || '') + JSON.stringify(a.options || a.tokens || '')));
@@ -323,7 +329,7 @@ function articleErrors(text){
   });
 
   const PGlite = await loadPglite();
-  if(!PGlite) console.log('  (sin @electric-sql/pglite: se omiten las pruebas del servidor)');
+  if(!PGlite) require('./omitir.js')('  (sin @electric-sql/pglite: se omiten las pruebas del servidor)');
   if(PGlite) await test('servidor: gratis NO tiene prueba ni progreso ni evaluacion de este curso; miembro si; TO BE intacto', async () => {
     const items = bank ? bank.items : null;
     const db = await H.freshDb(PGlite, []);

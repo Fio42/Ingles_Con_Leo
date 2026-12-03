@@ -5,7 +5,7 @@
    Para correrla:  npm install --no-save @electric-sql/pglite  y luego  node tools/tests/member-feedback-sql.test.js */
 const fs = require('fs'), path = require('path'), assert = require('assert');
 let PGlite;
-try { ({ PGlite } = require('@electric-sql/pglite')); } catch (e) { console.log('OMITIDA: falta @electric-sql/pglite (npm install --no-save @electric-sql/pglite)'); process.exit(0); }
+try { ({ PGlite } = require('@electric-sql/pglite')); } catch (e) { require('./omitir.js')('OMITIDA: falta @electric-sql/pglite (npm install --no-save @electric-sql/pglite)'); process.exit(0); }
 const sql = fs.readFileSync(path.join(__dirname, '..', '..', 'supabase', 'migrations', '20261008190000_member_feedback.sql'), 'utf8');
 
 const U = { member: '00000000-0000-0000-0000-000000000001', other: '00000000-0000-0000-0000-000000000002', free: '00000000-0000-0000-0000-000000000003',

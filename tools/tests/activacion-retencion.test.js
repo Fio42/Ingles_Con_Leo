@@ -2,7 +2,7 @@
 /* PRUEBA de activacion y retencion (jsdom; si falta jsdom se omite): first_practice_started para visitantes, practice_return_* por tramo de dias,
    sin datos personales, una vez por dia, y el boton "Empezar ahora" de practica.html (solo con ejercicio gratis disponible y sin tema/nivel pedido). */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('activacion-retencion: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('activacion-retencion: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

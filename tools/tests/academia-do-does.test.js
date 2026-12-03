@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const root = path.join(__dirname, '..', '..');
 const FUENTE = require('../academia_fuente.js').load();
 const A = FUENTE.A, C = A.courses['do-does'], TX = FUENTE.TX;
-if(!C || !C.hydrated){ console.log('omitida: falta private/contenido/do-does.json (contenido privado, no esta en git)'); process.exit(0); }
+if(!C || !C.hydrated){ require('./omitir.js')('omitida: falta private/contenido/do-does.json (contenido privado, no esta en git)'); process.exit(0); }
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const priv = f => path.join(root, 'private', f);
 let passed = 0, failed = 0;

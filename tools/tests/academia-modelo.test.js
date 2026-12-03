@@ -33,7 +33,7 @@ const demoSession = t0 => ({ date: today(), startedAt: t0 || T0 + 5, durationMs:
 (async()=>{
   console.log('Academia (modelo gratis / miembros en el servidor)');
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite o define LEO_PGLITE_DIR'); return; }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite o define LEO_PGLITE_DIR'); return; }
   const q = async (db, sql, p) => (await db.query(sql, p)).rows;
   async function fresh(){
     const db = await H.freshDb(PGlite, BANK);

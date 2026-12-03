@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
 const priv = f => path.join(root, 'private', f);
-if(!fs.existsSync(priv('contenido/presente-continuo.json')) || !fs.existsSync(priv('academia-examen-presente-continuo.json'))){ console.log('omitida: falta private/contenido/presente-continuo.json (contenido privado, no esta en git)'); process.exit(0); }
+if(!fs.existsSync(priv('contenido/presente-continuo.json')) || !fs.existsSync(priv('academia-examen-presente-continuo.json'))){ require('./omitir.js')('omitida: falta private/contenido/presente-continuo.json (contenido privado, no esta en git)'); process.exit(0); }
 const C = JSON.parse(fs.readFileSync(priv('contenido/presente-continuo.json'), 'utf8'));
 const EXAM = JSON.parse(fs.readFileSync(priv('academia-examen-presente-continuo.json'), 'utf8')).items;
 /* Funciones de audio reales (academiaSentence / academiaAudioTexts) cargadas desde academia-data.js sin modificarlo. */

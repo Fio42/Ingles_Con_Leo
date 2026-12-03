@@ -62,7 +62,7 @@ function answersFor(items, bank, mode){
 (async()=>{
   const PGlite = await loadPglite();
   console.log('Academia (base de datos)');
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
   const MIG = read('supabase/migrations/20261026120000_academia_integracion.sql');
   const schema = read('supabase_schema.sql');
   const a0 = schema.indexOf('create table if not exists public.mistake_stats');
@@ -296,7 +296,7 @@ function answersFor(items, bank, mode){
     assert.deepStrictEqual(seedLib.validate({ course:'x', items:syntheticBank() }, { perTopic:3 }), []);
   });
   const realFile = path.join(root, 'private', 'academia-examen-to-be.json');
-  if(!fs.existsSync(realFile)){ console.log('  (omitida) banco real: no hay private/academia-examen-to-be.json en este equipo (por diseno no esta en el repo)'); }
+  if(!fs.existsSync(realFile)){ require('./omitir.js')('  (omitida) banco real: no hay private/academia-examen-to-be.json en este equipo (por diseno no esta en el repo)'); }
   else await test('banco REAL (private/): valido, sin repetir el banco publico, y el servidor califica 100% con las respuestas correctas y 0% al reves', async()=>{
     const real = JSON.parse(fs.readFileSync(realFile, 'utf8'));
     assert.deepStrictEqual(seedLib.validate(real, { perTopic:3 }), []);

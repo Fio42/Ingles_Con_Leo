@@ -5,7 +5,7 @@
    Corre con:  node tools/tests/riso-contexto.e2e.js     Necesita playwright (y Chrome). */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
-let chromium; try { chromium = require('playwright').chromium; } catch (e) { console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.json': 'application/json' };
 const PAGINA = `<!doctype html><html><head><meta charset="utf-8"></head><body><main id="m"></main>
 <script>

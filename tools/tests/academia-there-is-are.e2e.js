@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), assert
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
-try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
+try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
 
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 function serve(){
@@ -51,16 +51,18 @@ async function until(fn, ms, what){
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Curso THERE IS / THERE ARE en el navegador (PGlite)');
   const realFile = path.join(root, 'private', 'academia-examen-there-is-are.json');
-  if(!fs.existsSync(realFile)){ console.log('omitida: falta private/academia-examen-there-is-are.json'); return; }
+  if(!fs.existsSync(realFile)){ require('./omitir.js')('omitida: falta private/academia-examen-there-is-are.json'); return; }
   const exam = JSON.parse(fs.readFileSync(realFile, 'utf8')).items;
   const byId = {}; exam.forEach(b => byId[b.id] = b);
 
   const db = await H.freshDb(PGlite, []);
   await db.exec(H.read('supabase/migrations/20261029130000_academia_curso_there_is_are.sql'));
   await db.exec(H.read('supabase/migrations/20261028180000_academia_contenido_protegido.sql'));
+  // Estado de produccion desde el 29-nov-2026: members_only decide el acceso y academia_access devuelve open/free_course.
+  await db.exec(H.read('supabase/migrations/20261129120000_academia_to_be_gratis.sql'));
   { const cj = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'there-is-are.json'), 'utf8')); cj.audio = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'there-is-are.audio.json'), 'utf8'));
     await db.query('insert into public.academia_content (course_id, version, content) values ($1,$2,$3)', ['there-is-are', cj.version || 1, JSON.stringify(cj)]); }
   for(const b of exam) await db.query('insert into public.academia_exam_items (course_id, id, topic, type, public, answer) values ($1,$2,$3,$4,$5,$6)', ['there-is-are', b.id, b.topic, b.type, JSON.stringify(b.public), JSON.stringify(b.answer)]);
@@ -80,7 +82,7 @@ async function until(fn, ms, what){
     const page = await ctx.newPage();
     await page.exposeFunction('__rpc', (fn, args) => client.rpc(fn, args));
     await page.exposeFunction('__select', (table, cols, eq) => { let b = client.from(table).select(cols); Object.keys(eq).forEach(k => { b = b.eq(k, eq[k]); }); return b.maybeSingle(); });
-    await page.addInitScript(a => { window.__UID = a.uid; if(a.canary){ try{ localStorage.setItem('leo_academia_canary', '1'); }catch(e){} } }, { uid, canary });
+    await page.addInitScript(a => { window.__UID = a.uid; try{ if(a.uid) localStorage.setItem('sb-test-auth-token', JSON.stringify({ user: { id: a.uid } })); }catch(e){} if(a.canary){ try{ localStorage.setItem('leo_academia_canary', '1'); }catch(e){} } }, { uid, canary });
     page.on('console', m => { if(m.type() === 'error' && !/ERR_FAILED|fonts|ERR_BLOCKED|404/.test(m.text())) errors.push(label + ' ' + m.text()); });
     page.on('pageerror', e => errors.push(label + ' PAGEERR ' + e.message));
     return { ctx, page, label };
@@ -190,14 +192,17 @@ async function until(fn, ms, what){
   });
   await test('inicio y logros: "5 de 5 lecciones" del curso nuevo en telefono, 320 px y escritorio, sin desborde', async()=>{
     for(const dev of [A, S, D]){
-      await dev.page.goto(base + '/academia.html?nube=1#/'); await dev.page.reload(); await dev.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
-      await until(async () => /Lecciones completadas: 5 de 5/.test(await dev.page.innerText('#acRoot')), 8000, 'avance 5 de 5 en ' + dev.label);
+      await dev.page.goto(base + '/academia.html?nube=1#/'); await dev.page.reload(); await dev.page.waitForFunction(() => /Tu ruta de inglés|Tus insignias/.test(document.body.innerText), null, { timeout: 9000 });
+      // Desde la interfaz 2.0 el inicio y Mis logros los dibuja el panel nuevo (no #acRoot): se revisa lo que ve el alumno.
+      await until(async () => /Lecciones completas · falta la evaluación/.test(await dev.page.innerText('body')), 8000, 'avance 5 de 5 en ' + dev.label);
+      assert(/EVALUACIÓN DISPONIBLE/.test(await dev.page.innerText('body')), 'la evaluacion aparece como siguiente paso en ' + dev.label);
       await until(async () => /Gana tu insignia al aprobar la evaluación/.test(await dev.page.innerText('#acRoot')), 8000, 'indicacion discreta de insignia (aun sin aprobar) en ' + dev.label);
       assert(!/Insignia conseguida/.test(await dev.page.innerText('#acRoot')), 'no dice conseguida sin haber aprobado');
       await until(async () => /Ahora puedes hacer la evaluación del curso y ganar tu insignia/.test(await dev.page.innerText('#acRoot')), 8000, 'curso terminado sin insignia: invita a la evaluacion en ' + dev.label);
       assert(await dev.page.$('a.ac-btn[href="#/curso/there-is-are/evaluacion"]'), 'el boton lleva a la evaluacion');
       assert(await overflow(dev.page) <= 0, 'desborde inicio ' + dev.label);
-      await dev.page.goto(base + '/academia.html?nube=1#/logros'); await dev.page.reload(); await dev.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
+      await dev.page.goto(base + '/academia.html?nube=1#/logros'); await dev.page.reload(); await dev.page.waitForFunction(() => /Tu ruta de inglés|Tus insignias/.test(document.body.innerText), null, { timeout: 9000 });
+      await until(async () => /Ya terminaste las lecciones: haz la evaluación/.test(await dev.page.innerText('body')), 8000, 'logros: evaluacion lista en ' + dev.label);
       assert(await overflow(dev.page) <= 0, 'desborde logros ' + dev.label);
     }
   });
@@ -221,14 +226,16 @@ async function until(fn, ms, what){
     assert.strictEqual(evx.filter(e => e === 'academia_evaluacion_oficial_aprobada').length, 1, 'un evento de aprobada');
     assert.deepStrictEqual(await q('select course_id, score_pct from public.academia_badges where user_id = $1', [UID]), [{ course_id: 'there-is-are', score_pct: 100 }]);
     for(const dev of [A, D]){
-      await dev.page.goto(base + '/academia.html?nube=1#/logros'); await dev.page.reload(); await dev.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
-      await until(async () => /Conseguida: THERE IS \/ THERE ARE, con 100 %/.test(await dev.page.innerText('#acRoot')), 8000, 'insignia visible en ' + dev.label);
-      await until(async () => /Tus insignias: .*There is \/ There are/.test(await dev.page.innerText('#acRoot')), 8000, 'resumen de insignias en Mis logros en ' + dev.label);
-      await dev.page.goto(base + '/academia.html?nube=1#/'); await dev.page.reload(); await until(async () => /Insignia conseguida/.test(await dev.page.innerText('#acRoot')), 8000, 'tarjeta del curso dice Insignia conseguida en ' + dev.label);
-      await until(async () => /Ya conseguiste tu insignia/.test(await dev.page.innerText('#acRoot')), 8000, 'curso terminado con insignia: mensaje de insignia en ' + dev.label);
-      assert(!/probar la evaluación de práctica|Ahora puedes hacer la evaluación/.test(await dev.page.innerText('#acRoot')), 'ya no invita a la evaluacion');
-      assert(await dev.page.$('a.ac-btn[href="#/curso/there-is-are"]'), 'Repasar curso enlaza a la pagina del curso');
-      assert(/Repasar curso/.test(await dev.page.innerText('#acRoot')), 'boton Repasar curso');
+      await dev.page.goto(base + '/academia.html?nube=1#/logros'); await dev.page.reload(); await dev.page.waitForFunction(() => /Tu ruta de inglés|Tus insignias/.test(document.body.innerText), null, { timeout: 9000 });
+      await until(async () => { const t = await dev.page.innerText('body'); return /La más reciente/.test(t) && /\b1 de \d+ insignias/.test(t) && t.indexOf(await dev.page.evaluate(id => ACADEMIA.courses[id].name, 'there-is-are')) !== -1; }, 8000, 'insignia visible en ' + dev.label);
+      // Interfaz 2.0: el inicio lo dibuja el panel nuevo; el estado «con insignia» se ve en la tarjeta del curso y en su página.
+      await dev.page.goto(base + '/academia.html?nube=1#/'); await dev.page.reload(); await until(async () => /There is \/ There are\s*Aprobado · insignia ganada/.test(await dev.page.innerText('body')), 8000, 'tarjeta del curso dice Aprobado en ' + dev.label);
+      assert(await overflow(dev.page) <= 0, 'desborde inicio con insignia ' + dev.label);
+      await dev.page.goto(base + '/academia.html?nube=1#/curso/there-is-are'); await dev.page.reload(); await until(async () => /Insignia conseguida/.test(await dev.page.innerText('#acRoot')), 8000, 'pagina del curso dice Insignia conseguida en ' + dev.label);
+      const ct = await dev.page.innerText('#acRoot');
+      assert(/Ya tienes la insignia/.test(ct) && /Lecciones completadas: 5 de 5/.test(ct), 'curso terminado con insignia: mensaje de insignia en ' + dev.label);
+      assert(!/probar la evaluación de práctica|Ahora puedes hacer la evaluación/.test(ct), 'ya no invita a la evaluacion como siguiente paso');
+      assert(/Repasar el curso/.test(ct), 'boton Repasar el curso');
       assert(await overflow(dev.page) <= 0, 'desborde con insignia ' + dev.label);
     }
   });
@@ -290,7 +297,7 @@ async function until(fn, ms, what){
     await until(async () => /Este curso es para miembros/.test(await G.page.innerText('#acRoot')), 9000, 'aviso de miembros');
     const txt = await G.page.innerText('#acRoot');
     assert(/There is/.test(txt) && /Hay y dónde está/.test(txt), 'se ve el temario: ' + txt.slice(0, 400));
-    assert(/no tiene prueba gratis/.test(txt));
+    assert(/Desbloquear mi academia/.test(txt), 'invita a la membresia');
     for(const w of WIDTHS){ await G.page.setViewportSize({ width: w, height: w >= 768 ? 900 : 780 }); await new Promise(r => setTimeout(r, 250)); assert(await overflow(G.page) <= 0, 'temario gratis a ' + w); await shot(G.page, 'gratis-w' + w); }
     await G.page.setViewportSize({ width: 390, height: 800 });
     assert.strictEqual(await G.page.$('a[href="#/curso/there-is-are/demo"]'), null, 'sin boton de demo');
@@ -303,9 +310,13 @@ async function until(fn, ms, what){
     assert.strictEqual((await q("select count(*)::int n from public.mistake_stats where user_id = $1", [F]))[0].n, 0);
     assert.strictEqual((await q("select coalesce(free_daily_count,0)::int n from public.profiles where id = $1", [F]))[0].n, 0, 'no se gasto el limite gratis');
   });
-  await test('cuenta gratis: la prueba gratis de TO BE sigue ahí, con su costo de 3 ejercicios', async()=>{
-    await G.page.goto(base + '/academia.html?nube=1#/'); await G.page.reload(); await G.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
-    await until(async () => /Prueba TO BE gratis|Probar TO BE gratis/.test(await G.page.innerText('#acRoot')), 9000, 'demo de TO BE');
+  // Desde el 29-nov-2026 TO BE es un curso completo gratis para toda cuenta registrada (ya no hay demo de 3 ejercicios).
+  await test('cuenta gratis: TO BE sigue abierto completo para su cuenta y el curso nuevo aparece con la membresía', async()=>{
+    await G.page.goto(base + '/academia.html?nube=1#/'); await G.page.reload(); await G.page.waitForFunction(() => /Tu ruta de inglés/.test(document.body.innerText), null, { timeout: 9000 });
+    await until(async () => /Curso gratis con tu cuenta/.test(await G.page.innerText('body')), 9000, 'TO BE gratis');
+    const t = await G.page.innerText('body');
+    assert(/Con la membresía/.test(t), 'el curso nuevo se ofrece con la membresia');
+    assert(!/Prueba TO BE gratis|Probar TO BE gratis/.test(t), 'sin la demo antigua');
   });
   await G.ctx.close();
 
@@ -314,10 +325,11 @@ async function until(fn, ms, what){
   await db.exec(`update public.academia_courses set enabled = false where course_id = 'there-is-are'`);
   const K = await newDevice('apagado', { width: 390, height: 800 }, UID, true);
   await test('apagar el curso en el servidor lo oculta aunque haya canario, y TO BE sigue funcionando', async()=>{
-    await K.page.goto(base + '/academia.html?nube=1#/'); await K.page.waitForFunction(() => { var r = document.getElementById('acRoot'); return r && r.innerText.length > 80; }, null, { timeout: 9000 });
+    await K.page.goto(base + '/academia.html?nube=1#/'); await K.page.waitForFunction(() => /Tu ruta de inglés/.test(document.body.innerText), null, { timeout: 9000 });
     await new Promise(r => setTimeout(r, 700));
     assert.strictEqual(await K.page.$('a[href="#/curso/there-is-are"]'), null);
-    await K.page.goto(base + '/academia.html?nube=1#/curso/there-is-are/leccion/1'); await K.page.reload(); await K.page.waitForSelector('#acRoot');
+    assert((await K.page.innerText('body')).indexOf(await K.page.evaluate(id => ACADEMIA.courses[id].name, 'there-is-are')) === -1, 'el curso apagado no aparece en el inicio');
+    await K.page.goto(base + '/academia.html?nube=1#/curso/there-is-are/leccion/1'); await K.page.reload(); await K.page.waitForSelector('#acRoot', { state: 'attached' });   // curso apagado: la interfaz 2.0 puede ocultar #acRoot
     await new Promise(r => setTimeout(r, 900));
     assert.strictEqual(await K.page.$('.ac-card-act'), null);
     await K.page.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1'); await K.page.reload(); await K.page.waitForSelector('.ac-card');

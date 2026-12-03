@@ -28,7 +28,7 @@ const contentFile = path.join(FU.privDir, 'contenido', 'articulos.json'), audioF
   const asAuth = async (db, uid, sql) => { try{ const r = await H.asUser(db, uid, () => db.query(sql)); return { rows: r.rows }; }catch(e){ return { error: String(e.message) }; } };
   const get = (db, uid, course) => rpc(db, uid, 'academia_get_content', { p_course: course }).then(r => r.data || { ok: false, error: 'rpc:' + (r.error && r.error.message) });
 
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); }
   else {
     await test('SIN SESION: anon no ejecuta academia_get_content ni academia_audio_allowed, ni lee la tabla de contenido', async()=>{
       const db = await setup();
@@ -147,7 +147,7 @@ const contentFile = path.join(FU.privDir, 'contenido', 'articulos.json'), audioF
   }
 
   /* ---- Lo que se PUBLICA (archivos que git sigue y el sitio sirve) ---- */
-  const tracked = execFileSync('git', ['ls-files'], { cwd: root }).toString().split('\n').filter(Boolean);
+  const tracked = execFileSync('git', ['ls-files'], { cwd: root }).toString().split('\n').filter(Boolean).filter(f => fs.existsSync(path.join(root, f)));   // movidos o borrados sin commit todavía: ya no se publican
   await test('git NO sigue ningun archivo de private/ ni audio del Curso 3; private/ esta ignorado', () => {
     assert.deepStrictEqual(tracked.filter(f => /^private\//.test(f) || /seed-academia|academia-examen-/.test(f)), []);
     assert.deepStrictEqual(tracked.filter(f => /^audio\/academia\/articulos\//.test(f)), []);
@@ -155,7 +155,7 @@ const contentFile = path.join(FU.privDir, 'contenido', 'articulos.json'), audioF
   });
 
   await test('ARCHIVOS PUBLICOS: ningun texto, ejercicio, opcion, respuesta ni frase de audio del Curso 3 aparece en lo que se publica', () => {
-    if(!havePriv){ console.log('       (sin private/contenido: omitida)'); return; }
+    if(!havePriv){ require('./omitir.js')('       (sin private/contenido: omitida)'); return; }
     const pub = tracked.filter(f => /\.(js|html|json|css|xml|txt|md|sql|py)$/.test(f) && f !== 'tools/tests/academia-proteccion.test.js').map(f => [f, fs.readFileSync(path.join(root, f), 'utf8')]);
     // frases propias del curso: las de sus lecciones y practica que NO existen en ningun otro lado publico (TO BE / Pronombres / resto del sitio)
     const strings = new Set();

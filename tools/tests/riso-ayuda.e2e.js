@@ -5,7 +5,7 @@
    Navegador real (Playwright) con los archivos reales; el servidor se simula. */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
-let chromium; try { chromium = require('playwright').chromium; } catch (e) { console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const pagina = (conChatbot) => `<!doctype html><html><head><meta charset="utf-8"></head><body>
 <header><button type="button" id="v2Help" aria-label="Ayuda: abrir LeoBot">?</button></header><main id="m"></main>
@@ -162,10 +162,10 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
     assert.strictEqual(await abierto(page, '#leobotPanel'), false);
     await ctx.close();
   });
-  await test('cuentas sin el chat de Riso: la misma ayuda de siempre, con la identidad Riso y sin la opción de chat', async () => {
+  await test('cuentas sin el chat de Riso: la misma ayuda de siempre, con la identidad Riso AI y sin la opción de chat', async () => {
     const { page, ctx } = await abrirPagina('/con.html', false);
     await page.click('#v2Help'); await page.waitForTimeout(600);
-    assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso');
+    assert.strictEqual(await page.textContent('.leobot-header-name'), 'Riso AI');   // 3 dic 2026: «para todo es Riso AI» (Leo)
     assert.ok(/Explícame esta página/.test(await page.textContent('#leobotOptions')), 'el árbol de siempre');
     assert.strictEqual(await page.$('text=Tengo una duda de inglés'), null);
     await ctx.close();

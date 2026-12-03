@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
 const priv = f => path.join(root, 'private', f);
-if(!fs.existsSync(priv('contenido/wh.json')) || !fs.existsSync(priv('academia-examen-wh.json'))){ console.log('omitida: falta private/contenido/wh.json (contenido privado, no esta en git)'); process.exit(0); }
+if(!fs.existsSync(priv('contenido/wh.json')) || !fs.existsSync(priv('academia-examen-wh.json'))){ require('./omitir.js')('omitida: falta private/contenido/wh.json (contenido privado, no esta en git)'); process.exit(0); }
 const FUENTE = require('../academia_fuente.js'); const ctx = FUENTE.loadData(); const TX = ctx.TX;
 const content = JSON.parse(fs.readFileSync(priv('contenido/wh.json'), 'utf8'));
 const EXAM = JSON.parse(fs.readFileSync(priv('academia-examen-wh.json'), 'utf8')).items;

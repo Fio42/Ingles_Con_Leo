@@ -30,7 +30,7 @@ const U = { free1:'00000000-0000-4000-8000-000000000001', free2:'00000000-0000-4
 (async()=>{
   const PGlite = await loadPglite();
   console.log('Leo AI prueba gratis (base de datos)');
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); return; }
 
   async function fresh(){
     const db = new PGlite();

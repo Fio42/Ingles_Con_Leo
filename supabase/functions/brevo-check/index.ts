@@ -20,7 +20,7 @@
 //
 // Nunca envia a alumnos. Variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
 // RESEND_API_KEY, BREVO_API_KEY, LEOBOT_NOTIFY_EMAIL (por defecto
-// inglesconleoreal@gmail.com).
+// inglesconleoreal@gmail.com), BREVO_TEST_ALLOWED (opcional: buzones extra para "test").
 // ============================================================
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
@@ -29,7 +29,10 @@ const env = (k: string) => Deno.env.get(k) ?? ''
 const supabase = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
 const NOTIFY = env('LEOBOT_NOTIFY_EMAIL') || 'inglesconleoreal@gmail.com'
 const FROM = 'Inglés con Leo <hola@inglesconleo.com>'
-const TEST_ALLOWED = new Set([NOTIFY.toLowerCase(), 'inglesconleoreal@gmail.com', 'correo-retirado@example.invalid', 'spanishbyleo@gmail.com'])
+// Buzones extra para el modo "test" (separados por coma) en el secreto BREVO_TEST_ALLOWED: asi ningun correo personal
+// queda escrito en el repositorio publico. Sin el secreto, solo se permiten los buzones del sitio.
+const EXTRA_ALLOWED = env('BREVO_TEST_ALLOWED').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+const TEST_ALLOWED = new Set([NOTIFY.toLowerCase(), 'inglesconleoreal@gmail.com', ...EXTRA_ALLOWED])
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 

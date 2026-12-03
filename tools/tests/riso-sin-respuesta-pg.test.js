@@ -2,7 +2,7 @@
 /* Registro anónimo de preguntas sin respuesta (supabase/migrations/20261202010000_riso_sin_respuesta.sql) en un Postgres real
    (PGlite): limpieza de datos personales, agrupación, tope diario y permisos (anon solo puede registrar, nunca leer). */
 const fs = require('fs'), path = require('path'), assert = require('assert');
-let PGlite; try { ({ PGlite } = require('@electric-sql/pglite')); } catch (e) { try { ({ PGlite } = require('/tmp/pg/node_modules/@electric-sql/pglite')); } catch (e2) { console.log('omitida: falta @electric-sql/pglite'); process.exit(0); } }
+let PGlite; try { ({ PGlite } = require('@electric-sql/pglite')); } catch (e) { try { ({ PGlite } = require('/tmp/pg/node_modules/@electric-sql/pglite')); } catch (e2) { require('./omitir.js')('omitida: falta @electric-sql/pglite'); process.exit(0); } }
 const sql = fs.readFileSync(path.join(__dirname, '..', '..', 'supabase', 'migrations', '20261202010000_riso_sin_respuesta.sql'), 'utf8');
 let ok = 0, fail = 0;
 async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n); } catch (e) { fail++; console.log('  FAIL ' + n + '\n       ' + e.message); } }

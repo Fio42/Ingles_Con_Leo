@@ -37,7 +37,7 @@ test('público: la etapa 3 admite 4 cursos y el contenido protegido no está en 
 
 const P = path.join(root, 'private');
 if(!fs.existsSync(path.join(P, 'contenido', 'pasado-simple.json')) || !fs.existsSync(path.join(P, 'academia-examen-pasado-simple.json'))){
-  console.log('  (contenido privado ausente: se omiten las pruebas de contenido)');
+  require('./omitir.js')('  (contenido privado ausente: se omiten las pruebas de contenido)');
 } else {
   const C = JSON.parse(fs.readFileSync(path.join(P, 'contenido', 'pasado-simple.json'), 'utf8'));
   const E = JSON.parse(fs.readFileSync(path.join(P, 'academia-examen-pasado-simple.json'), 'utf8')).items;

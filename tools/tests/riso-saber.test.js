@@ -197,4 +197,27 @@ t('traducir: formas reales de preguntar (3 dic 2026: «Cómo dices vaso» quedab
   assert.ok(/perro/.test(S.traducir('como se dice dog en español').texto));
   assert.strictEqual(S.traducir('¿cómo estás?'), null);   // una pregunta normal no es una traducción
 });
+// ---- Regresión 3 dic 2026 (batería 5 «a ciegas» de principiante y auditoría) ----
+t('núcleo: «cómo se forma el pasado» es el pasado SIMPLE (antes respondía con el pasado continuo)', () => {
+  const r = S.nucleo('como se forma el pasado'); assert.ok(r && /pasado simple/i.test(r.texto) && /-ed/.test(r.texto) && /did/.test(r.texto), r && r.texto);
+  assert.strictEqual(S.nucleo('como se forma el pasado continuo'), null, 'el continuo sigue yendo a su clase');
+  const c = S.clases('como se forma el pasado'); assert.ok(!c || !/was o were/.test(c.texto), 'clases no debe responder con el continuo');
+});
+t('núcleo: is/are, few/little con la regla completa; «there is/are» no entra', () => {
+  assert.ok(/Am va solo con I/.test(S.nucleo('cuando se usa is y cuando are').texto));
+  const f = S.nucleo('cuando uso a little y a few').texto; assert.ok(/se cuentan/.test(f) && /no se cuenta/.test(f) && /casi nada/.test(f));
+  assert.strictEqual(S.nucleo('como uso there is y there are'), null);
+  assert.strictEqual(S.nucleo('cuando uso was y were'), null);
+});
+t('traducir: más formas («como es X en ingles», «ingles de X») y variantes regionales («parada de bus»)', () => {
+  assert.ok(/spoon/.test(S.traducir('como es cuchara en ingles').texto));
+  assert.ok(/pillow/.test(S.traducir('ingles de almohada').texto));
+  assert.ok(/bus stop/.test(S.traducir('como se dice parada de bus').texto));
+});
+t('libro: «look forward to» corrige la frase del alumno y no marca como error las frases correctas', () => {
+  assert.ok(/I look forward to hearing from you\./.test(S.errorLibro('I look forward to hear from you').texto));
+  assert.ok(/She looks forward to making it\./.test(S.errorLibro('she look forward to make it').texto));
+  for (const q of ['I look forward to hearing from you', 'I look forward to the weekend', 'We are looking forward to meeting you']) assert.strictEqual(S.errorLibro(q), null, q);
+});
+
 console.log(ok + ' ok, ' + fail + ' fallan'); process.exit(fail ? 1 : 0);

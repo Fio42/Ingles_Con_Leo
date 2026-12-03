@@ -674,7 +674,7 @@ function sweepJs(row, nowSec, hours){
     return null;
   }
   const PGlite = await loadPglite();
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite (npm i --no-save @electric-sql/pglite) o define LEO_PGLITE_DIR'); }
   else {
     const mig = read('supabase/migrations/20261020160000_payment_grace.sql');
     async function freshSql(){

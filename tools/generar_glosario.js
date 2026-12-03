@@ -20,7 +20,7 @@ const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://inglesconleo.com';
-const CSS_V = '20261005b';
+const CSS_V = '20261218c';   // igual a lo publicado (subido a mano el 2 dic 2026); al cambiar style.css, cambiar aqui y regenerar
 const GL_V = '20261002a';
 const TODAY = new Date().toISOString().slice(0, 10);
 const VOICE_A = 'en-US-AvaMultilingualNeural';

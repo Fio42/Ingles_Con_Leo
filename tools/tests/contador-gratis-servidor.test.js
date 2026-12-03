@@ -7,7 +7,7 @@ const MIG = process.env.LEO_MIG_DIR || path.join(H.root, 'private', 'migraciones
 let ok = 0, bad = 0;
 async function test(n, f){ try{ await f(); ok++; console.log('  ok  ' + n); }catch(e){ bad++; console.log('FALLA ' + n + '\n  ' + (e.stack || e).toString().split('\n').slice(0, 3).join('\n  ')); } }
 (async () => {
-  const PG = await H.loadPglite(); if(!PG){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  const PG = await H.loadPglite(); if(!PG){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   const db = await H.freshDb(PG, []);
   await db.exec(fs.readFileSync(path.join(MIG, '20261203_contador_gratis_servidor.sql'), 'utf8'));
   const bump = (uid, d) => H.asUser(db, uid, () => db.query('select public.free_count_bump($1::date) n', [d || null])).then(r => r.rows[0].n);

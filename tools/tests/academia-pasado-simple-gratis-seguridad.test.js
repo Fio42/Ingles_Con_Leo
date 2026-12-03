@@ -19,7 +19,7 @@ const fnSrc = async (db) => JSON.stringify((await db.query(`select p.proname, md
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Pasado simple gratis para cuentas registradas: seguridad en el servidor');
   const db = await H.freshDb(PGlite, []);
   const migs = fs.readdirSync(path.join(H.root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f) && f < '20261130130000').sort();

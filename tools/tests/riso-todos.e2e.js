@@ -11,7 +11,7 @@
    Uso: node tools/tests/riso-todos.e2e.js [--informe archivo.json] */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
-let chromium; try { chromium = require('playwright').chromium; } catch (e) { console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const informe = process.argv.indexOf('--informe') > 0 ? process.argv[process.argv.indexOf('--informe') + 1] : null;
 

@@ -12,7 +12,7 @@
    5. Volver al paso 1 despues de avanzar sigue contando como a medias.
    6. El tiempo de la leccion cuenta desde que se abrio, no desde el segundo paso. */
 'use strict';
-let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ console.log('academia-lecciones-a-medias.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
+let JSDOM; try{ ({ JSDOM } = require('jsdom')); }catch(e){ require('./omitir.js')('academia-lecciones-a-medias.e2e: OMITIDA (falta jsdom: npm i jsdom)'); process.exit(0); }
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.resolve(root, f), 'utf8');

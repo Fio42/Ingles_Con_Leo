@@ -76,3 +76,19 @@ _revision_commit/
 _push.patch
 _vista_previa_correos/
 docs/
+
+# Simulador local de pruebas (datos ficticios): nunca al repositorio (se habia colado el 2 dic 2026)
+tools/v2-preview/
+
+# Documentos internos (3-dic-2026): se quitan del repositorio público y no se vuelven a subir por accidente.
+# Siguen en la computadora y las pruebas los siguen usando. SITE_HEALTH_REPORT.md NO va aquí: lo sube el workflow de Site Health.
+MAPA_CONEXIONES.md
+PLAN_*.md
+REFUERZOS_FALTANTES.md
+INVENTARIO_*.csv
+DEVLOG.txt
+supabase/RESPALDO_CORREO.md
+supabase/verify/
+tools/informe_*.sql
+_tmp_sync/
+_video_index/

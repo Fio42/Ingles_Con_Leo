@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), assert
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
-try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
+try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
 
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 function serve(){
@@ -51,10 +51,10 @@ async function until(fn, ms, what){
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log("Curso Pasado simple en el navegador (PGlite)");
   const realFile = path.join(root, 'private', 'academia-examen-pasado-simple.json');
-  if(!fs.existsSync(realFile)){ console.log('omitida: falta private/academia-examen-pasado-simple.json'); return; }
+  if(!fs.existsSync(realFile)){ require('./omitir.js')('omitida: falta private/academia-examen-pasado-simple.json'); return; }
   const exam = JSON.parse(fs.readFileSync(realFile, 'utf8')).items;
   const byId = {}; exam.forEach(b => byId[b.id] = b);
 

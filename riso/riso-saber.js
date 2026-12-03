@@ -228,12 +228,15 @@
 
 
   // ---------- 4b. «¿Cómo se dice X en inglés?» con el vocabulario del sitio (riso/tutor/diccionario.js), sin IA ----------
-  var PIDE_TRAD = /^(?:(?:oye|hola|riso|disculpa|una pregunta|pregunta)\s+)*(?:(?:como|cmo|komo|cono)\s+(?:se\s+|le\s+|lo\s+|la\s+)?(?:dice|dices|dise|dicen|digo|decir|diria|dirias|diria|escribe|escribo|escribir|pronuncia)|como se llama en ingles|traduce|traduceme|traducir|traduccion de|traduccion|how do you say|how to say)\s+(?:la palabra\s+|el verbo\s+)?(.+?)(?:\s+en ingles|\s+in english)?(?:\s+por favor)?$/;
+  var PIDE_TRAD = /^(?:(?:oye|hola|riso|disculpa|una pregunta|pregunta)\s+)*(?:(?:como|cmo|komo|cono)\s+(?:se\s+|le\s+|lo\s+|la\s+)?(?:dice|dices|dise|dicen|digo|decir|diria|dirias|diria|escribe|escribo|escribir|pronuncia)|(?:como|cual) es|como seria|como se llama en ingles|traduce|traduceme|traducir|traduccion de|traduccion|how do you say|how to say)\s+(?:la palabra\s+|el verbo\s+)?(.+?)(?:\s+en ingles|\s+in english)?(?:\s+por favor)?$/;
   var SOLA = /^(.+?)\s+(?:en ingles|in english)$/;
+  // «ingles de almohada», «en ingles almohada», «palabra en ingles para almohada» (3 dic 2026)
+  var PREVIA = /^(?:(?:la\s+)?palabra\s+)?(?:en\s+)?ingles\s+(?:de|para)?\s*(.+)$|^(?:cual es la |la )?palabra en ingles (?:de|para) (.+)$/;
   function traducir(q, dic) {
     dic = dic || root.RISO_DICCIONARIO;
     if (!dic) return null;
     var n = norm(q), m = PIDE_TRAD.exec(n) || SOLA.exec(n);
+    if (!m) { var mp = PREVIA.exec(n); if (mp) m = [n, mp[1] || mp[2]]; }
     if (!m) return null;
     var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis|al|del|a la|a el)\s+/, '').replace(/\s+en espanol$/, '').trim();
     if (!obj || obj.split(' ').length > 3) return null;
@@ -251,10 +254,13 @@
     }
     return null;
   }
+  // Cómo se dice lo mismo en otros países: «parada de bus» = «parada de autobús», «celular» = «móvil» (3 dic 2026).
+  var SINON = [['bus', 'autobus'], ['bus', 'camion'], ['celular', 'movil'], ['carro', 'coche'], ['carro', 'auto'], ['computador', 'computadora'], ['nevera', 'refrigerador'], ['plata', 'dinero'], ['lentes', 'gafas'], ['anteojos', 'gafas']];
+  function VARIANTES(obj) { var out = []; SINON.forEach(function (p) { [[p[0], p[1]], [p[1], p[0]]].forEach(function (ab) { var re = new RegExp('(^| )' + ab[0] + '( |$)'); if (re.test(obj)) out.push(obj.replace(re, '$1' + ab[1] + '$2')); }); }); return out; }
   function buscarPalabra(obj, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     for (var i = 0; i < dic.length; i++) {
-      var d = dic[i]; if (d[0] !== obj && d[0] !== obj.replace(/e?s$/, '')) continue;
+      var d = dic[i]; if (d[0] !== obj && d[0] !== obj.replace(/e?s$/, '') && VARIANTES(obj).indexOf(d[0]) < 0) continue;
       var ens = String(d[1]).split('|').map(minus), ejs = Array.isArray(d[3]) ? d[3] : (d[3] ? [[d[3], d[4] || '']] : []);
       var texto = '«' + d[2] + '» en inglés se dice «' + ens[0] + '»' + (ens[1] ? ' (también «' + ens[1] + '»)' : '') + '.';
       return { texto: texto, ej: ejs.slice(0, 1), mas: ejs.slice(1), tipo: 'diccionario', palabra: { es: d[2], en: ens[0] } };
@@ -518,6 +524,16 @@
     // Reglas que el libro explica con otra frase: profesión sin a/an y la pregunta por la edad con «years».
     if (esIngles) {
       var fr = en.join(' '), r1 = /\b(he|she|i|you|my \w+)\s*(?:is|am|are|'s|'m)\s+(doctor|engineer|teacher|nurse|student|lawyer|architect|dentist|accountant|programmer|developer|waiter|waitress|chef|cook|pilot|police officer|journalist|designer|manager|actor|actress|artist|singer|farmer|mechanic|electrician|plumber|secretary|scientist|writer)\b/.exec(fr);
+      // «I look forward to hear from you»: la corrección con SU verbo en -ing (3 dic 2026), con la explicación del libro (n.º 17).
+      var rlf = /\blook(?:ing)? forward to (?!\w+ing\b)([a-z]+)\b/.exec(fr), x17 = rlf && ix.l.filter(function (x) { return x.e[0] === 17; })[0];
+      if (rlf && x17 && !/^(the|a|an|my|your|his|her|our|their|it|this|that|you|him|them|us|me|class|school|dinner|lunch|vacation|holidays|weekend|summer|christmas|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(rlf[1])) {
+        var vb = rlf[1], ing = vb === 'be' ? 'being' : vb === 'see' ? 'seeing' : /ie$/.test(vb) ? vb.slice(0, -2) + 'ying' : /[^aeo]e$/.test(vb) ? vb.slice(0, -1) + 'ing' : /^(get|put|run|sit|stop|swim|begin|plan|shop|chat|win)$/.test(vb) ? vb + vb.slice(-1) + 'ing' : vb + 'ing';
+        var bien = fr.slice(rlf.index).replace(new RegExp('\\b' + vb + '\\b'), ing).replace(/^./, function (c) { return c.toUpperCase(); });
+        var antes = fr.slice(0, rlf.index).replace(/\b(he|she|it)\s+$/, function (m) { return m; });
+        if (/\b(he|she|it|my \w+)\s+$/.test(antes) && /^look /.test(fr.slice(rlf.index))) bien = bien.replace(/^Look /, 'Looks ').replace(/^look /, 'looks ');
+        bien = (fr.slice(0, rlf.index) ? fr.slice(0, rlf.index).replace(/^./, function (c) { return c.toUpperCase(); }) + bien.charAt(0).toLowerCase() + bien.slice(1) : bien).replace(/\bi\b/g, 'I') + '.';
+        return { texto: 'Casi. Se dice «' + bien + '», no «' + vb + '». ' + x17.e[5] + (x17.e[6] ? ' Truco: ' + x17.e[6] : ''), ej: [[x17.e[3], x17.e[4]]], tipo: 'libro', n: 17, capitulo: x17.e[1], correcta: bien };
+      }
       var r3 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+(have|do|go|like|want|work|live|need|play|watch|study|speak|eat|drink|know|think|say|make|take|get|come|read|write|teach)\b/.exec(fr);
       if (r3 && !/\b(does|doesn't|did|didn't|can|will|would|should|must|to)\s+\w*\s*$/.test(fr.slice(0, r3.index))) {
         var x13 = ix.l.filter(function (x) { return x.e[0] === 13; })[0], v0 = r3[2];
@@ -537,6 +553,10 @@
       // La misma equivocación en otra frase («she have a car» ~ «She have two cats»): están las palabras incorrectas y
       // al menos una de sus combinaciones.
       if (p < 0.9 && en[0] !== (pNo >= pSi ? x.no[0] : x.si[0])) return;   // parecida pero con otro sujeto: no es el mismo error
+      // 3 dic 2026: para decir «tu frase tiene un error» tiene que aparecer la palabra equivocada del libro. Sin esto,
+      // «I look forward to hearing from you» (correcta) se parecía a «I look forward to see you» y Riso la marcaba mal.
+      var soloMal = x.no.filter(function (t) { return x.si.indexOf(t) < 0; });
+      if (p < 0.9 && pNo >= pSi && soloMal.length && !soloMal.some(function (t) { return en.indexOf(t) >= 0; })) return;
       if (p > ms && p >= 0.6 && (x.no.length <= en.length + 3)) { ms = p; mejor = x; modo = pNo >= pSi ? 'no' : 'si'; mejor.exacta = p >= 0.9; }
     });
     // 2) diferencia entre dos palabras corregidas por el libro
@@ -570,7 +590,7 @@
   // ---------- 4i. Las clases del Profe Leo (riso/tutor/clases.js): sus preguntas frecuentes y sus secciones ----------
   var VACIAS_C = ' que como cual cuales cuando donde por porque para con sin del las los una uno unos unas el la lo le les se es son esta estan mi tu su en de y o a al un ingles english hay tiene tienen puedo puede debo hago hacer decir dice usar uso usa usan the to of and is are diferencia entre explicame explica sobre ';
   function tokC(s) { return norm(s).split(' ').filter(function (t) { return t.length > 1 && VACIAS_C.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/(es|s)$/, '') : t; }); }
-  var IDX_C = null;
+  var IDX_C = null, CALIF = ['continuo', 'progresivo', 'perfecto', 'participio', 'pluscuamperfecto'];
   function indiceClases(C) {
     if (IDX_C && IDX_C.C === C) return IDX_C;
     var docs = [], df = {};
@@ -596,6 +616,7 @@
       if (x.tipo === 'faq') sc += 0.05;
       var clave = x.tk.reduce(function (b, t) { return !b || ix.idf(t) > ix.idf(b) ? t : b; }, null);   // la palabra que distingue a este documento
       if (qt.indexOf(clave) < 0) return;
+      if (CALIF.some(function (c) { return x.tk.indexOf(c) >= 0 && qt.indexOf(c) < 0; })) return;   // «el pasado» no es «el pasado continuo»
       if (x.tk.length === 1 && qt.length > 1) return;
       if ((nh >= 2 || x.tk.length <= 2) && sc > ms) { ms = sc; mejor = x; }
     });
@@ -626,6 +647,29 @@
     if (!mejor) return null;
     if (mejor.length === 3) return { texto: mejor[1], ref: mejor[2], refTexto: 'Ver la clase completa', tipo: 'clase-faq', pregunta: mejor[0] };
     return { texto: 'En la clase del Profe Leo, «' + mejor[0] + '»: ' + mejor[1], ej: mejor[3] ? [[mejor[3], mejor[4]]] : [], ref: mejor[2], refTexto: 'Seguir leyendo en la clase', tipo: 'clase-seccion' };
+  }
+
+  // ---------- 3c. Dudas básicas con respuesta exacta (3 dic 2026) ----------
+  // Las preguntas de gramática que más hace un principiante, con la regla completa y un ejemplo, antes que cualquier
+  // búsqueda aproximada (la batería 5 mostró «cómo se forma el pasado» respondido con el pasado continuo).
+  var NUCLEO = [
+    { re: /\b(is|es)\b.*\bare\b|\bare\b.*\bis\b|\bam\b.*\b(is|are)\b/, pide: /(cuando|diferencia|uso|usa|como|explica|regla)/, no: /\bthere\b|\bwas\b|\bwere\b/,
+      texto: 'Am va solo con I: I am. Is va con he, she, it y con una sola persona o cosa: she is, the car is. Are va con you, we, they y con varias personas o cosas: they are, the cars are.',
+      ej: ['My sister is a nurse and my brothers are doctors.', 'Mi hermana es enfermera y mis hermanos son médicos.'], ref: 'articulo-verbo-to-be.html', refTexto: 'Guía del verbo to be' },
+    { re: /\b(a )?few\b.*\blittle\b|\blittle\b.*\bfew\b/, pide: /./,
+      texto: 'Few y a few van con cosas que se cuentan, en plural: a few friends. Little y a little van con lo que no se cuenta: a little water. Con «a» la idea es positiva (un poco, algo): a few friends = unos amigos. Sin «a» es negativa (casi nada): few friends = casi ningún amigo.',
+      ej: ['I have a few friends here and a little money.', 'Tengo unos amigos aquí y un poco de dinero.'], ref: 'articulo-sustantivos-contables-incontables.html', refTexto: 'Contables e incontables' },
+    { re: /\bpasado\b/, pide: /^(?:(?:oye|hola|riso|profe)\s+)*(?:como|cmo)\s+(?:se\s+)?(?:forma|hace|hago|armo|construye|usa|uso)\s+(?:el\s+)?(?:tiempo\s+)?pasado(?:\s+simple)?(?:\s+en ingles)?$|^(?:que|cual) es (?:el )?(?:tiempo )?pasado(?: simple)?(?: en ingles)?$|^(?:explicame|explica) el pasado(?: simple)?$/,
+      texto: 'El pasado simple habla de acciones que ya terminaron (yesterday, last week). Los verbos regulares agregan -ed: work, worked. Los irregulares cambian: go, went; eat, ate. Para negar y preguntar se usa did y el verbo vuelve a su forma base: I didn\'t go. Did you go?',
+      ej: ['Yesterday I worked and then I went home.', 'Ayer trabajé y luego me fui a casa.'], ref: 'articulo-pasado-simple.html', refTexto: 'Guía del pasado simple' }
+  ];
+  function nucleo(q) {
+    var n = norm(q);
+    for (var i = 0; i < NUCLEO.length; i++) {
+      var x = NUCLEO[i];
+      if (x.re.test(n) && x.pide.test(n) && !(x.no && x.no.test(n))) return { texto: x.texto, ej: [x.ej], ref: x.ref, refTexto: x.refTexto, tipo: 'nucleo' };
+    }
+    return null;
   }
 
   // ---------- 4. Cuando Riso no sabe: respuestas naturales, sin aparentar capacidades ----------
@@ -813,7 +857,7 @@
     return { texto: 'No tengo «' + obj + '» como frase completa, pero estas son sus palabras: ' + partes.join('; ') + '. Ojo: en inglés el orden suele cambiar (la palabra que describe va antes: «a red car», no «a car red»), así que tómalo como pista, no como traducción final.', tipo: 'partes' };
   }
 
-  var api = { responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

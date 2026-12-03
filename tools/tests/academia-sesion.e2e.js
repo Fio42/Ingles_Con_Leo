@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), assert
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
-try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MODO = process.env.MODO || 'verificar';
 
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -53,7 +53,7 @@ async function test(name, fn){
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Academia: sesion invalida, fallos del servidor y recuperacion (' + MODO + ')');
   const exam = []; ['forma', 'afirm', 'neg', 'preg', 'vida'].forEach(t => { for(let i = 1; i <= 4; i++) exam.push({ id: 'e-' + t[0] + i, topic: t, type: 'choice', public: { q: 'Pregunta ' + t + i, options: ['uno', 'dos', 'tres'] }, answer: { correct: 'dos', why: 'porque dos' } }); });
   const db = await H.freshDb(PGlite, exam);

@@ -2926,6 +2926,8 @@ html:not([data-theme="light"]) .cp-btn-wa{background:#138A50!important}
 /* 30-nov · Navegación pública para visitantes (app.js, leoVisitorPublicNav): «Iniciar sesión», «Crear cuenta gratis» y «Membresía» por separado */
 .nav .nav-login{display:none;align-items:center;font-weight:700;font-size:0.95rem;color:var(--ink-soft);margin-right:10px;white-space:nowrap;}
 .nav .nav-login:hover{color:var(--ink);}
+/* Portada (3 dic 2026): sin el dock de Riso AI, «Entrar» quedaba pegado a «Contacto» («ContactoEntrar») desde 1200 px. */
+.nav .nav-links + .nav-login{margin-left:12px;}@media(min-width:1600px){.nav .nav-links + .nav-login{margin-left:24px;}}
 .nav-links .nav-acc{display:none;}
 @media(max-width:899px){
   .nav-links.mnav-open .nav-acc{display:block;}

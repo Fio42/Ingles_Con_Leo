@@ -5,7 +5,7 @@
    que usa la cuenta de prueba) se ve la version de lanzamiento. No hace pagos ni llama a Supabase. */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
-let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((req, rsp) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0])); if(!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()){ rsp.writeHead(404); return rsp.end(); } rsp.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(rsp); });
 let passed = 0, failed = 0;
@@ -44,18 +44,19 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     assert.strictEqual(await page.$$eval('h1', h => h.length), 1, 'un solo H1 con la academia apagada');
     await ctx.close();
   });
-  await test('CON la bandera: portada con el mensaje nuevo, boton principal "Explorar la academia" y secundario "Practicar gratis"', async()=>{
+  await test('CON la bandera: portada con el mensaje nuevo, boton principal "Empieza a practicar gratis" y al lado "Explorar la academia"', async()=>{
     const { page, ctx, errs } = await open('index.html', true);
     assert.strictEqual(await page.$$eval('h1', h => h.length), 1, 'un solo H1 con la academia encendida');
-    assert.strictEqual((await page.innerText('h1')).replace(/\s+/g, ' '), 'Aprende inglés paso a paso con Inglés con Leo.');
-    assert(/Cursos interactivos, explicaciones sencillas, ejercicios y un sistema que detecta tus errores/.test(await text(page)));
+    // Portada 2.0 y lema «Inglés sin miedo» (2 dic 2026, aprobados por Leo).
+    assert.strictEqual((await page.innerText('h1')).replace(/\s+/g, ' '), 'Aprende inglés y habla sin miedo a equivocarte.');
     const main = await page.$('#heroAcademiaCta'); assert.strictEqual(await main.getAttribute('href'), 'academia.html'); assert((await main.innerText()).startsWith('Explorar la academia'));
-    assert(await vis(page, '.hero-v2-actions.ac-live-only a.btn-ghost'));
+    // Portada 2.0: el principal es practicar gratis (sin registro) y la academia va al lado, ambos visibles.
+    assert(await vis(page, '.hero-v2-actions.ac-live-only a.hero-cta-main[href="practica.html"]'));
+    assert(await vis(page, '#heroAcademiaCta'));
     const t = await text(page);
-    assert(!/Modo aprender/.test(t), 'queda "Modo aprender" visible en la portada');
     assert(/\$2 USD/.test(t) && /\$20 USD al año/.test(t) && !/1\.99/.test(t), 'el precio debe seguir siendo $2 / $20');
     assert(!/certificado de Fundamentos/i.test(t), 'no se promete el certificado');
-    const plans = await page.innerText('#planes'); assert(/Academia: los cursos publicados \(hoy TO BE\)/.test(plans) && /demostración gratis/.test(plans));
+    const plans = await page.innerText('#planes'); assert(/Academia: los cursos TO BE y Pasado simple completos, gratis con tu cuenta/.test(plans), 'los cursos gratis con cuenta (29 nov 2026)');
     assert.notStrictEqual(await page.$eval('.nav-links a[href="academia.html"]', e => getComputedStyle(e).display), 'none');
     assert.deepStrictEqual(errs, []);
     await ctx.close();
@@ -87,7 +88,7 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
   });
   await test('muro de limite de la practica: con la bandera ofrece la academia en el listado de beneficios (y sin ella no cambia)', async()=>{
     const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-    assert(/window\.ACADEMIA_LIVE \? '<li><strong>Academia Inglés con Leo<\/strong>/.test(src));
+    assert(/window\.ACADEMIA_LIVE \? '<strong>Academia Inglés con Leo<\/strong>/.test(src));
     assert(/<a href="miembros\.html\?pagar=1" class="btn btn-primary" onclick="trackLeoEvent\('membership_cta_clicked'\)">Seguir practicando sin límite<\/a>/.test(src), 'el boton de pago actual no cambio');
   });
   await test('sin horizontal overflow en 320 px con la bandera: portada, miembros, academia', async()=>{
@@ -102,7 +103,10 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     assert(a.includes("gtag('config', 'G-0DRL810MYR')") && a.includes("fbq('init', '2182739922655837')"));
     assert.strictEqual((a.match(/fbq\('track', 'PageView'\)/g) || []).length, 1);
     const m = fs.readFileSync(path.join(root, 'miembros.html'), 'utf8');
-    assert.strictEqual((m.match(/trackLeoEvent\('membership_purchase_completed'/g) || []).length, 2, 'los dos disparos de compra originales (con y sin respuesta del servidor)');
+    // Desde el 9 nov 2026 la compra se registra en UN lugar (trackPurchaseOnce, una vez por compra) llamado desde las tres rutas de regreso del pago.
+    assert.strictEqual((m.match(/trackLeoEvent\('membership_purchase_completed'/g) || []).length, 1, 'un solo disparo, dentro de trackPurchaseOnce');
+    assert((m.match(/trackPurchaseOnce\(profile\)/g) || []).length >= 3, 'las tres rutas de regreso del pago registran la compra');
+    assert(/leoPurchaseTracked:/.test(m), 'una sola vez por compra');
     assert(/getPurchaseParams/.test(m));
   });
   await browser.close(); srv.close();

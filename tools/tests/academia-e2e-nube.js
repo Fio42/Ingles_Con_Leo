@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 /* Academia en el NAVEGADOR con la nube encendida, contra la base REAL de la migracion (PGlite). No toca Supabase.
+   Usa ?v2=0 (interruptor de pruebas de v2-init.js) para revisar la lógica de nube con la interfaz clásica; la interfaz 2.0
+   del inicio y Mis logros la cubren las pruebas e2e de cada curso.
    Corre con:  node tools/tests/academia-e2e-nube.js
    Necesita: playwright (NODE_PATH=$(npm root -g) si esta instalado global) y @electric-sql/pglite.
    Dos "dispositivos" (dos contextos de navegador) comparten la misma cuenta. Se sirve el repo con un servidor local
@@ -12,7 +14,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), assert
 const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
-try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
+try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
 
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 function serve(){
@@ -41,6 +43,10 @@ var LeoBackend = (function(){
 })();`;
 
 let passed = 0, failed = 0;
+/* Prueba RETIRADA a la vista (no se corre y no cuenta como aprobada): el comportamiento que revisaba ya no existe en el sitio.
+   Se imprime con su motivo para que nunca desaparezca en silencio. */
+let retiradas = 0;
+async function retirada(name, motivo){ retiradas++; console.log('  RETIRADA ' + name + '\n       motivo: ' + motivo); }
 async function test(name, fn){
   try{ await fn(); passed++; console.log('  ok  ' + name); }
   catch(e){ failed++; console.log('  FAIL ' + name + '\n       ' + String(e.stack || e.message).split('\n').slice(0, 4).join('\n       ')); }
@@ -52,7 +58,7 @@ async function until(fn, ms, what){
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Academia en el navegador con la nube (PGlite)');
   const realFile = path.join(root, 'private', 'academia-examen-to-be.json');
   const bank = fs.existsSync(realFile) ? JSON.parse(fs.readFileSync(realFile, 'utf8')).items : null;
@@ -61,6 +67,8 @@ async function until(fn, ms, what){
   const byId = {}; exam.forEach(b => byId[b.id] = b);
 
   const db = await H.freshDb(PGlite, exam);
+  // Estado de produccion desde el 29-nov-2026: TO BE abierto a toda cuenta registrada (members_only) y academia_access con open/free_course.
+  await db.exec(H.read('supabase/migrations/20261129120000_academia_to_be_gratis.sql'));
   await db.exec(`update public.academia_courses set exam_size = 15, per_topic = 3, pass_pct = 80, max_attempts_day = 5`);
   const UID = H.U.a, net = { down: false };
   let client = H.fakeClient(db, UID, net);
@@ -79,7 +87,7 @@ async function until(fn, ms, what){
     const page = await ctx.newPage();
     await page.exposeFunction('__rpc', (fn, args) => client.rpc(fn, args));
     await page.exposeFunction('__select', (table, cols, eq) => { let b = client.from(table).select(cols); Object.keys(eq).forEach(k => { b = b.eq(k, eq[k]); }); return b.maybeSingle(); });
-        await page.addInitScript(uid => { window.__UID = uid; }, uid === undefined ? UID : uid);
+        await page.addInitScript(uid => { window.__UID = uid; try{ if(uid) localStorage.setItem('sb-test-auth-token', JSON.stringify({ user: { id: uid } })); }catch(e){} }, uid === undefined ? UID : uid);   // la sesion de Supabase vive en localStorage (sb-*-auth-token)
     page.on('console', m => { if(m.type() === 'error' && !/ERR_FAILED|fonts|ERR_BLOCKED/.test(m.text())) errors.push(label + ' ' + m.text()); });
     page.on('pageerror', e => errors.push(label + ' PAGEERR ' + e.message));
     return { ctx, page, label };
@@ -107,7 +115,7 @@ async function until(fn, ms, what){
     return n;
   }
   async function doLesson(p, L, wrongIdx, stopAfter){
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/' + L);
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/leccion/' + L);
     await p.evaluate(() => location.reload());
     await p.waitForSelector('.ac-card');
     // salta las pantallas de explicacion
@@ -120,7 +128,7 @@ async function until(fn, ms, what){
     return runPractice(p, wrongIdx, stopAfter);
   }
   async function bootReady(p){
-    await p.goto(base + '/academia.html?nube=1#/logros');
+    await p.goto(base + '/academia.html?nube=1&v2=0#/logros');
     await p.waitForSelector('#acSync', { timeout: 8000 });
   }
   const shot = async (p, name) => { if(process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, name + '.png'), fullPage: true }); };
@@ -155,7 +163,7 @@ async function until(fn, ms, what){
     await until(async () => { const r = await prog(); return r && r.state.resume && r.state.resume.afirmaciones && r.state.resume.afirmaciones.queue; }, 9000, 'lección 2 a medias en la nube');
   });
   await test('en la computadora (otro navegador, vacío) aparece lo hecho y la lección 2 sigue EXACTO donde estaba', async()=>{
-    await B.page.goto(base + '/academia.html?nube=1#/');
+    await B.page.goto(base + '/academia.html?nube=1&v2=0#/');
     await until(async () => /Seguir|a medias/.test(await B.page.innerText('#acRoot')), 8000, 'la computadora ve la leccion a medias');
     const txt = await B.page.innerText('#acRoot');
     assert(/Lecciones completadas: 1 de 5/.test(txt), txt.slice(0, 300));
@@ -164,7 +172,7 @@ async function until(fn, ms, what){
     assert(/Actividad 4 de 8/.test(await B.page.innerText('.ac-step')), await B.page.innerText('.ac-step'));
   });
   await test('refuerzo y "volver": repasar la lección 1 desde la 2 y regresar a la actividad 4, no al inicio', async()=>{
-    await B.page.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1?volver=' + encodeURIComponent('#/curso/to-be/leccion/2'));
+    await B.page.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/leccion/1?volver=' + encodeURIComponent('#/curso/to-be/leccion/2'));
     await B.page.reload(); await B.page.waitForSelector('.ac-card');
     assert(/← Salir/.test(await B.page.innerText('.ac-exit')));
     assert.strictEqual(await B.page.getAttribute('.ac-exit', 'href'), '#/curso/to-be/leccion/2');
@@ -182,11 +190,11 @@ async function until(fn, ms, what){
   }
   await test('volver a una pagina del sitio (ej. desde el diagnostico) y valores de "volver" peligrosos se ignoran', async()=>{
     const p = B.page;
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/repaso/forma?volver=progreso.html'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/repaso/forma?volver=progreso.html'); await p.reload();
     await p.waitForSelector('.ac-card, .ac-card-end, .ac-cover-tag');   // sin acceso al repaso se ve la portada del curso (ya no hay bloque «Próximamente»)
     if(await p.$('.ac-card-act')){ await runPractice(p, []); await p.waitForSelector('.ac-card-end'); const b = await p.$('.ac-btn-back'); assert.strictEqual(await b.getAttribute('href'), 'progreso.html'); assert(/tu progreso/.test(await b.innerText())); }
     for(const bad of ['javascript:alert(1)', 'https://malo.example/x', '//malo.example', 'x.html?a=<script>']){
-      await p.goto(base + '/academia.html?nube=1#/curso/to-be/repaso/forma?volver=' + encodeURIComponent(bad)); await p.reload(); await p.waitForTimeout(300);
+      await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/repaso/forma?volver=' + encodeURIComponent(bad)); await p.reload(); await p.waitForTimeout(300);
       const hrefs = await p.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
       assert(!hrefs.some(h => /malo|javascript|<script/.test(h || '')), 'enlace peligroso aceptado: ' + bad + ' -> ' + hrefs);
     }
@@ -202,7 +210,7 @@ async function until(fn, ms, what){
     assert(cola.length === 1 && (cola[0].open.length + cola[0].batches.length) > 0, 'los errores esperan guardados en el dispositivo');
     assert.strictEqual(cola[0].sessions.length, 1, 'y la sesion de la leccion tambien');
     assert.strictEqual(await failSum(), f0); assert.strictEqual((await sessions()).length, s0);
-    const local = await p.evaluate(() => JSON.parse(localStorage.getItem('leo_academia_piloto_v1')));
+    const local = await p.evaluate(() => { const k = Object.keys(localStorage).find(x => x.indexOf('leo_academia_piloto_v1@@u:') === 0); return k ? JSON.parse(localStorage.getItem(k)) : null; });   // espacio local de la cuenta (@@u:<id>)
     assert(local.lessons.negaciones && local.lessons.negaciones.done, 'se guardo en el navegador');
     assert(!(await prog()).state.lessons.negaciones, 'la nube aun no lo tiene');
     await p.reload();                                           // cierra y reabre el navegador SIN red: nada debe perderse
@@ -225,7 +233,7 @@ async function until(fn, ms, what){
     const evB = await B.page.evaluate(() => (window.dataLayer || []).filter(x => x[0] === 'event').map(x => x[1]));
     assert.strictEqual(evB.filter(e => e === 'academia_curso_lecciones_completas').length, 1, 'la ultima leccion termina el curso: un solo evento curso_lecciones_completas');
     await until(async () => Object.keys((await prog()).state.lessons).length === 5, 12000, '5 lecciones en la nube');
-    await A.page.goto(base + '/academia.html?nube=1#/'); await A.page.reload();
+    await A.page.goto(base + '/academia.html?nube=1&v2=0#/'); await A.page.reload();
     await until(async () => /Lecciones completadas: 5 de 5/.test(await A.page.innerText('#acRoot')), 8000, 'el telefono ve 5 de 5');
   });
 
@@ -246,7 +254,7 @@ async function until(fn, ms, what){
   }
   await test('evaluacion oficial: primer intento TODO MAL no aprueba, no hay insignia y sugiere repasar', async()=>{
     const p = A.page;
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/evaluacion'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/evaluacion'); await p.reload();
     await p.waitForSelector('#acStartOfficial');
     const intro = await p.innerText('#acRoot');
     assert(/80 %/.test(intro) && /12 de 15/.test(intro) && /5 veces más hoy/.test(intro), intro.slice(0, 400));
@@ -267,7 +275,7 @@ async function until(fn, ms, what){
   });
   await test('segundo intento TODO BIEN: aprueba, la insignia la crea el servidor y aparece en Mis logros de los dos dispositivos', async()=>{
     const p = A.page;
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/evaluacion'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/evaluacion'); await p.reload();
     await p.waitForSelector('#acStartOfficial'); await p.click('#acStartOfficial'); await p.waitForSelector('.ac-card-act');
     await answerOfficial(p, true);
     await p.waitForSelector('.ac-score');
@@ -279,13 +287,13 @@ async function until(fn, ms, what){
     const b = await q('select course_id, score_pct from public.academia_badges where user_id = $1', [UID]);
     assert.deepStrictEqual(b, [{ course_id: 'to-be', score_pct: 100 }]);
     for(const dev of [A, B]){
-      await dev.page.goto(base + '/academia.html?nube=1#/logros'); await dev.page.reload(); await dev.page.waitForSelector('#acSync');
+      await dev.page.goto(base + '/academia.html?nube=1&v2=0#/logros'); await dev.page.reload(); await dev.page.waitForSelector('#acSync');
       await until(async () => /Conseguida: Domina el verbo TO BE, con 100 %/.test(await dev.page.innerText('#acBadge')), 6000, 'insignia visible en ' + dev.label);
     }
   });
   await test('recargar la pagina de la evaluacion en mitad del intento devuelve las MISMAS preguntas; respuestas guardadas si falla el envio', async()=>{
     const p = A.page;
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/evaluacion'); await p.reload(); await p.waitForSelector('#acStartOfficial'); await p.click('#acStartOfficial'); await p.waitForSelector('.ac-card-act');
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/evaluacion'); await p.reload(); await p.waitForSelector('#acStartOfficial'); await p.click('#acStartOfficial'); await p.waitForSelector('.ac-card-act');
     const first = await p.$eval('.ac-card-act', e => e.dataset.id);
     const ids = []; ids.push(first);
     await p.reload(); await p.waitForSelector('#acStartOfficial'); await p.click('#acStartOfficial'); await p.waitForSelector('.ac-card-act');
@@ -296,23 +304,27 @@ async function until(fn, ms, what){
     net.down = true;
     await answerOfficial(p, true);
     await p.waitForSelector('text=No pudimos enviar tus respuestas');
-    const draft = await p.evaluate(() => localStorage.getItem('leo_academia_exam_draft_v1'));
+    const draft = await p.evaluate(() => { const k = Object.keys(localStorage).find(x => x.indexOf('leo_academia_exam_draft_v1') === 0 && x.indexOf('@@u:') !== -1); return k ? localStorage.getItem(k) : null; });   // borrador en el espacio de la cuenta
     assert(draft && /attempt/.test(draft), 'borrador guardado');
     net.down = false;
     await p.click('text=Reintentar');
     await p.waitForSelector('.ac-score');
     assert(/^100 %/.test(await p.innerText('.ac-score')));
-    assert.strictEqual(await p.evaluate(() => localStorage.getItem('leo_academia_exam_draft_v1')), null);
+    assert.strictEqual(await p.evaluate(() => Object.keys(localStorage).find(x => x.indexOf('leo_academia_exam_draft_v1') === 0 && x.indexOf('@@u:') !== -1) || null), null);
   });
 
   /* ================= cuenta gratis y visitante ================= */
   const F = H.U.free;
   client = H.fakeClient(db, F, net); CUR_UID = F;
+  /* Desde el 29-nov-2026 TO BE es gratis para toda cuenta (members_only = false) y su cuenta gratis la cubre academia-to-be-gratis.e2e.js.
+     Aqui TO BE se vuelve a marcar SOLO DE MIEMBROS en esta base de prueba para revisar con contenido real lo que vale para
+     cualquier curso de miembros: entrar a mano, manipular el navegador y volverse miembro. */
+  await db.exec(`update public.academia_courses set members_only = true where course_id = 'to-be'`);
   await db.exec(`update public.academia_courses set demo_items = array['d1','d2','d3']`);
   const C = await newDevice('gratis', { width: 390, height: 800 }, F);
   const demoItem = (p, id) => p.evaluate(id => ACADEMIA.courses['to-be'].demo.activities.find(a => a.id === id), id);
-  await test('GRATIS: la academia muestra los dos cursos gratis (TO BE y Pasado simple) y NINGUN enlace a lecciones o evaluaciones de cursos de miembros', async()=>{
-    await C.page.goto(base + '/academia.html?nube=1#/'); await C.page.reload();
+  await retirada('GRATIS: la academia muestra los dos cursos gratis (TO BE y Pasado simple) y NINGUN enlace a lecciones o evaluaciones de cursos de miembros', 'esta base de prueba solo tiene TO BE; lo cubre academia-pasado-simple.e2e.js («cuenta gratis en un curso de MIEMBROS: sigue cerrado y nombra los dos cursos gratis»)', async()=>{
+    await C.page.goto(base + '/academia.html?nube=1&v2=0#/'); await C.page.reload();
     await until(async () => { const t = await C.page.innerText('#acRoot'); return /TO BE/.test(t) && /Pasado simple/.test(t); }, 9000, 'los dos cursos gratis a la vista');
     const hrefs = await C.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href') || ''));
     const premium = hrefs.filter(h => /#\/curso\/([a-z-]+)\/(leccion|evaluacion|practica|repaso)/.test(h) && !/#\/curso\/(to-be|pasado-simple)\//.test(h));
@@ -322,16 +334,16 @@ async function until(fn, ms, what){
   });
   await test('GRATIS: entrar a mano a una leccion, la evaluacion, la practica o el repaso muestra la presentacion, no el contenido', async()=>{
     for(const h of ['#/curso/to-be/leccion/1', '#/curso/to-be/leccion/3', '#/curso/to-be/evaluacion', '#/curso/to-be/practica', '#/curso/to-be/repaso/forma', '#/logros']){
-      await C.page.goto(base + '/academia.html?nube=1' + h); await C.page.reload();
+      await C.page.goto(base + '/academia.html?nube=1&v2=0' + h); await C.page.reload();
       await until(async () => /Probar TO BE gratis|Desbloquear/.test(await C.page.innerText('#acRoot')), 9000, 'presentacion en ' + h);
       assert.strictEqual(await C.page.$('.ac-card-act'), null, 'ejercicio visible en ' + h);
       assert.strictEqual(await C.page.$('.ac-cansay'), null);
     }
     assert.strictEqual((await q("select count(*)::int n from public.academia_progress where user_id = $1 and state <> '{}'::jsonb", [F]))[0].n, 0);
   });
-  await test('GRATIS: la prueba (explicacion + 3 ejercicios, 1 error) NO gasta ejercicios del limite diario, guarda sesion y errores, y termina con UNA invitacion', async()=>{
+  await retirada('GRATIS: la prueba (explicacion + 3 ejercicios, 1 error) NO gasta ejercicios del limite diario, guarda sesion y errores, y termina con UNA invitacion', 'la prueba gratis de 3 ejercicios se quitó el 29-nov-2026 (TO BE pasó a ser gratis completo); hoy ningún curso la ofrece (demo_items solo en to-be, que es members_only = false)', async()=>{
     const p = C.page;
-    await p.goto(base + '/academia.html?nube=1#/'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/'); await p.reload();
     await until(async () => /Probar TO BE gratis/.test(await p.innerText('#acRoot')), 9000, 'boton de prueba');
     await p.click('#acRoot >> text=Probar TO BE gratis');
     await p.waitForSelector('text=Prueba gratis · explicación');
@@ -370,27 +382,27 @@ async function until(fn, ms, what){
     const loc = await p.evaluate(() => JSON.parse(localStorage.getItem('leo_academia_piloto_v1') || '{"lessons":{},"missed":{},"cleared":{}}'));
     assert.deepStrictEqual([Object.keys(loc.lessons).length, Object.keys(loc.missed).length, Object.keys(loc.cleared).length], [0, 0, 0], 'la prueba no escribe progreso de lecciones ni errores locales');
   });
-  await test('GRATIS: repetir la prueba (boton, enlace directo, recarga, borrando el navegador) no es posible ni cobra de nuevo', async()=>{
+  await retirada('GRATIS: repetir la prueba (boton, enlace directo, recarga, borrando el navegador) no es posible ni cobra de nuevo', 'misma razón: la prueba gratis ya no existe en el sitio', async()=>{
     const p = C.page;
-    await p.goto(base + '/academia.html?nube=1#/'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/'); await p.reload();
     await until(async () => /Ya hiciste tu prueba gratis/.test(await p.innerText('#acRoot')), 9000, 'estado de prueba usada');
     assert.strictEqual(await p.$('#acRoot >> text=Probar TO BE gratis'), null);
     for(const clear of [false, true]){
       if(clear) await p.evaluate(() => localStorage.clear());
-      await p.goto(base + '/academia.html?nube=1#/curso/to-be/demo'); await p.reload();
+      await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/demo'); await p.reload();
       await p.waitForSelector('text=Ya hiciste tu prueba gratis', { timeout: 9000 });
       assert.strictEqual(await p.$('.ac-card-act'), null);
     }
     assert.strictEqual((await q('select free_daily_count n from public.profiles where id = $1', [F]))[0].n, 0);
     assert.strictEqual((await sessions()).length, 1);
   });
-  await test('GRATIS con el limite diario AGOTADO (6 de 6): la prueba sigue disponible, se hace completa y no cambia el contador', async()=>{
+  await retirada('GRATIS con el limite diario AGOTADO (6 de 6): la prueba sigue disponible, se hace completa y no cambia el contador', 'misma razón: la prueba gratis ya no existe en el sitio', async()=>{
     const p = C.page;
     await db.exec(`update public.academia_progress set demo_started_at = null, demo_done_at = null, demo_session_at = null where user_id = '${F}'; update public.profiles set free_daily_count = 6, free_daily_date = current_date, free_daily_limit_reached_at = now() where id = '${F}'`);
-    await p.goto(base + '/academia.html?nube=1#/'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/'); await p.reload();
     await until(async () => /Probar TO BE gratis/.test(await p.innerText('#acRoot')), 9000, 'oferta visible con limite agotado');
     assert(!/no te alcanzan/.test(await p.innerText('#acRoot')));
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/demo'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/demo'); await p.reload();
     await p.waitForSelector('.ac-card-act, .ac-btn', { timeout: 9000 });
     assert((await q('select demo_started_at from public.academia_progress where user_id = $1', [F]))[0].demo_started_at, 'queda registrada en el servidor');
     assert.strictEqual((await q('select free_daily_count n from public.profiles where id = $1', [F]))[0].n, 6);
@@ -398,26 +410,26 @@ async function until(fn, ms, what){
   await test('MEMBRESIA: al volverse miembro la misma cuenta ve TODO el curso (sin recargar la cuenta ni perder la prueba)', async()=>{
     const p = C.page;
     await db.exec(`update public.profiles set is_member = true where id = '${F}'`);
-    await p.goto(base + '/academia.html?nube=1#/'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/'); await p.reload();
     await until(async () => /Continuar aprendiendo|Empezar el curso/.test(await p.innerText('#acRoot')), 9000, 'vista de miembro');
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1'); await p.reload(); await p.waitForSelector('.ac-card');
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/leccion/1'); await p.reload(); await p.waitForSelector('.ac-card');
     assert(/lecci[oó]n 1/i.test(await p.innerText('#acRoot')));
     // vence otra vez: vuelve a la presentacion de inmediato
     await db.exec(`update public.profiles set is_member = false where id = '${F}'`);
-    await p.goto(base + '/academia.html?nube=1#/curso/to-be/leccion/1'); await p.reload();
+    await p.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/leccion/1'); await p.reload();
     await until(async () => /Desbloquear mi academia/.test(await p.innerText('#acRoot')), 9000, 'bloqueo al vencer');
     assert.strictEqual(await p.$('.ac-card-act'), null);
   });
   await test('VISITANTE sin cuenta: informacion e invitacion a crear cuenta, sin demostracion extra', async()=>{
     const V = await newDevice('visitante', { width: 390, height: 800 }, '');
-    await V.page.goto(base + '/academia.html?nube=1#/'); await V.page.reload();
+    await V.page.goto(base + '/academia.html?nube=1&v2=0#/'); await V.page.reload();
     await V.page.waitForSelector('[data-hub-gratis="to-be"]', { timeout: 9000 });   // pagina principal: los dos cursos gratis con el mismo protagonismo
     assert(await V.page.$('[data-hub-gratis="pasado-simple"]'), 'tarjeta de Pasado simple');
     const hrefs = await V.page.$$eval('#acRoot a', as => as.map(a => a.getAttribute('href')));
     assert(!hrefs.some(h => /#\/curso\/[a-z-]+\/(demo|leccion|evaluacion)/.test(h || '')), 'sin demo ni contenido directo: ' + hrefs);   // la demostracion de Riso (riso-demo.html) si se permite
     assert(hrefs.includes('riso-demo.html?origen=academia_inicio'), 'enlace a la demostracion de Riso');
     for(const id of ['to-be', 'pasado-simple']){            // cada tarjeta lleva a su portada, y el registro vuelve a ese curso
-      await V.page.goto(base + '/academia.html?nube=1#/'); await V.page.waitForSelector('[data-hub-gratis="' + id + '"] a');
+      await V.page.goto(base + '/academia.html?nube=1&v2=0#/'); await V.page.waitForSelector('[data-hub-gratis="' + id + '"] a');
       await V.page.click('[data-hub-gratis="' + id + '"] a');
       await until(async () => (await V.page.evaluate(() => location.hash)) === '#/curso/' + id, 5000, 'portada de ' + id);
       await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'invitacion a crear cuenta en ' + id);
@@ -426,7 +438,7 @@ async function until(fn, ms, what){
       assert(h2.includes('miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + id + '&empezar=1')), 'registro vuelve a ' + id + ': ' + h2);
       assert(h2.includes('miembros.html?volver=' + encodeURIComponent('academia.html?curso=' + id + '&empezar=1')), 'inicio de sesion vuelve a ' + id);
     }
-    await V.page.goto(base + '/academia.html?nube=1#/curso/to-be/demo'); await V.page.reload();
+    await V.page.goto(base + '/academia.html?nube=1&v2=0#/curso/to-be/demo'); await V.page.reload();
     await until(async () => /Crear mi cuenta gratis|Empezar curso gratis/.test(await V.page.innerText('#acRoot')), 9000, 'la demo directa no abre para visitantes: se ve la portada con la invitacion a crear cuenta');
     assert.strictEqual(await V.page.$('.ac-card-act'), null);
     await V.ctx.close();
@@ -461,7 +473,7 @@ async function until(fn, ms, what){
     assert.strictEqual(await before(), b0, 'la base no cambio');
     await p.evaluate(() => { localStorage.removeItem('leo_academia_canary'); localStorage.removeItem('leo_academia_member_v1'); });
   });
-  await test('PRUEBA PREVIA: sin interruptor ni bandera la pagina es el piloto local; con la bandera de la cuenta de prueba se conecta (sin ?nube=1)', async()=>{
+  await retirada('PRUEBA PREVIA: sin interruptor ni bandera la pagina es el piloto local; con la bandera de la cuenta de prueba se conecta (sin ?nube=1)', 'la academia en la nube ya está lanzada (CLOUD_ON = true en academia-boot.js); la prueba previa con bandera ya no aplica', async()=>{
     const p = C.page;
     await db.exec(`update public.profiles set is_member = false where id = '${F}'`);
     await p.goto(base + '/academia.html'); await p.evaluate(() => localStorage.removeItem('leo_academia_canary')); await p.reload(); await p.waitForTimeout(800);
@@ -475,7 +487,7 @@ async function until(fn, ms, what){
     await db.exec(`update public.profiles set free_daily_count = 0 where id = '${F}'; update public.academia_progress set demo_started_at = null, demo_done_at = null, demo_session_at = null where user_id = '${F}'`);
     const p = C.page; await p.setViewportSize({ width: 320, height: 640 });
     for(const h of ['#/', '#/curso/to-be/demo']){
-      await p.goto(base + '/academia.html?nube=1' + h); await p.reload(); await p.waitForTimeout(700);
+      await p.goto(base + '/academia.html?nube=1&v2=0' + h); await p.reload(); await p.waitForTimeout(700);
       assert.strictEqual(await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, 'overflow en ' + h);
     }
   });
@@ -483,12 +495,12 @@ async function until(fn, ms, what){
   await test('sin horizontal overflow en el telefono durante la evaluacion y los logros', async()=>{
     await A.page.setViewportSize({ width: 320, height: 640 });
     for(const h of ['#/logros', '#/curso/to-be/evaluacion', '#/curso/to-be']){
-      await A.page.goto(base + '/academia.html?nube=1' + h); await A.page.reload(); await A.page.waitForTimeout(400);
+      await A.page.goto(base + '/academia.html?nube=1&v2=0' + h); await A.page.reload(); await A.page.waitForTimeout(400);
       assert.strictEqual(await A.page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, 'overflow en ' + h);
     }
   });
 
   await browser.close(); srv.close();
-  console.log('\n' + passed + ' pruebas ok' + (failed ? ', ' + failed + ' FALLARON' : ''));
+  console.log('\n' + passed + ' pruebas ok' + (failed ? ', ' + failed + ' FALLARON' : '') + (retiradas ? ', ' + retiradas + ' retiradas (motivo arriba)' : ''));
   process.exit(failed ? 1 : 0);
 })();

@@ -1,7 +1,7 @@
 /* Fase 7: las muestras gratis de Pronombres y There is / there are solo salen en la práctica de SU tema y respetan el límite diario
    del visitante (GUEST_EXERCISE_LIMIT). Corre con:  NODE_PATH=$(npm root -g) node tools/tests/muestras-tema-limite.e2e.js */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
-let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('omitida: falta playwright'); process.exit(0); }
+let chromium; try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const root = path.join(__dirname, '..', '..');
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
 let passed = 0, failed = 0;

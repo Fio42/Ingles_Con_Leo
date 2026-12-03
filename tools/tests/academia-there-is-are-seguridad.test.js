@@ -10,7 +10,7 @@ async function test(n, f){ try{ await f(); passed++; console.log('  ok  ' + n); 
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Curso THERE IS / THERE ARE: seguridad de membresía en el servidor');
   const realFile = path.join(root, 'private', 'academia-examen-there-is-are.json');
   const items = fs.existsSync(realFile) ? JSON.parse(fs.readFileSync(realFile, 'utf8')).items : [];

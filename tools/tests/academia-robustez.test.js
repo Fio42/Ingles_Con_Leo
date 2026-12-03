@@ -30,7 +30,7 @@ const BANK = [];
 (async()=>{
   console.log('Academia (robustez de la sincronizacion)');
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('  omitida: instala @electric-sql/pglite o define LEO_PGLITE_DIR'); return; }
+  if(!PGlite){ require('./omitir.js')('  omitida: instala @electric-sql/pglite o define LEO_PGLITE_DIR'); return; }
   const q = async (db, sql, p) => (await db.query(sql, p)).rows;
   async function fresh(){
     const db = await H.freshDb(PGlite, BANK);

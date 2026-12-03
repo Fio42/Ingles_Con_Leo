@@ -39,7 +39,7 @@ const uuid = i => '00000000-0000-4000-8000-' + String(i).padStart(12, '0');
 
 (async()=>{
   const PGlite = await H.loadPglite();
-  if(!PGlite){ console.log('omitida: falta @electric-sql/pglite'); return; }
+  if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('TO BE completo para cuentas registradas: seguridad en el servidor');
   const db = await dbBase(PGlite);
   const antes = await fingerprint(db);
