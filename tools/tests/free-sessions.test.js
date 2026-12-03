@@ -185,7 +185,7 @@ test('LÍMITE DIARIO: al llegar a 6 la sesión se corta y se guarda lo respondid
   answer(B, 'listening', 'facil', 'l-facil6-2', false);
   assert.strictEqual(B.freeDailyLimitReached(), true, 'a los 6 llega al límite');
   const html = B.renderFreeDailyLimitReachedBlock();     // lo que pinta cada sesión gratis al toparse con el límite
-  assert.ok(/6 ejercicios gratis de hoy/.test(html));
+  assert.ok(/6 de 6 ejercicios/.test(html) && /se renuevan mañana/.test(html) && /data-daily-goal/.test(html), 'meta diaria cumplida (Fase 1)');   // antes: muro "6 ejercicios gratis de hoy"
   await B.settle();
   assert.strictEqual(CLOUD.sessions.length, 2);
   assert.deepStrictEqual(CLOUD.sessions.map(s => s.skill + ':' + s.results.length), ['vocabulario:4', 'listening:2']);

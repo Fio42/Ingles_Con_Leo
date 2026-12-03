@@ -59,7 +59,7 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     const box = await page.$('[data-academia-offer]'); assert(box && await box.isVisible(), 'invitacion visible');
     const t = await box.innerText(); assert(t.includes(COPY) && t.includes(COPY2) && t.includes('Probar la Academia gratis'), t);
     assert.strictEqual(await page.$eval('[data-academia-offer] a', a => a.getAttribute('href')), 'academia.html#/curso/to-be/demo');
-    const w = await page.innerText('.upgrade-block'); assert(/\$2 USD al mes/.test(w) && /Seguir practicando sin límite/.test(w));
+    const w = await page.innerText('[data-daily-goal]'); assert(/\$2 USD al mes/.test(w) && /(Ver|Conocer) la membresía/.test(w));   // Fase 1: meta diaria cumplida (antes .upgrade-block)
     assert.strictEqual(await page.evaluate(() => !![...document.querySelectorAll('.modal, [role=dialog], dialog[open]')].some(e => e.offsetParent !== null)), false, 'sin ventanas emergentes');
     const order = await page.evaluate(() => { const a = document.querySelector('a[href^="miembros.html?pagar=1"]'), b = document.querySelector('[data-academia-offer]'); return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); });
     assert(order, 'la membresia va antes que la invitacion');
@@ -86,7 +86,7 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     await H.fakeClient(db, F).rpc('academia_demo_finish', { p_course: 'to-be' });
     const { page } = await open(F); await wall(page, 'free');
     assert.strictEqual(await page.$eval('[data-academia-offer]', e => e.hidden), true);
-    assert(/\$2 USD al mes/.test(await page.innerText('.upgrade-block')));
+    assert(/\$2 USD al mes/.test(await page.innerText('[data-daily-goal]')));
     assert.strictEqual((await events(page)).filter(e => e === 'academia_demo_oferta_vista').length, 0);
     await shot(page, 'limite-demo-usada-390');
   });
@@ -122,7 +122,7 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
   await test('si el servidor falla, el aviso sigue funcionando sin invitacion y sin errores', async()=>{
     const { page } = await open(F); FAIL = true; await wall(page, 'free'); FAIL = false;
     assert.strictEqual(await page.$eval('[data-academia-offer]', e => e.hidden), true);
-    assert(/Seguir practicando sin límite/.test(await page.innerText('.upgrade-block')));
+    assert(/(Ver|Conocer) la membresía/.test(await page.innerText('[data-daily-goal]')));
   });
   await test('sin errores de consola', async()=>{ assert.deepStrictEqual(errors, []); });
   await browser.close(); srv.close();

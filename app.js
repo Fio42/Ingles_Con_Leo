@@ -4977,6 +4977,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
     freeSessionEnd();   // el límite cortó la sesión: se guarda lo respondido hasta aquí
     trackLeoEventOncePerDay('free_daily_limit_reached');
     setTimeout(hydrateAcademiaDemoOffer, 0);
+    if(DAILY_GOAL_V1) return dailyGoalDoneHtml({ results: sessionResults, revisit: !(Array.isArray(sessionResults) && sessionResults.length) });
     const fg = Array.isArray(sessionResults) ? sessionResults.filter(r => r && typeof r.isCorrect === 'boolean') : [];
     const fok = fg.filter(r => r.isCorrect).length;
     /* Fase 0: invitación con lo que la persona YA tiene en su cuenta (datos reales de su progreso) y los beneficios principales
@@ -9887,6 +9888,101 @@ document.addEventListener('click', e => {
     }
   }catch(err){}
 });
+/* ============================================================
+   META DIARIA CUMPLIDA (Fase 1 del sistema diario, 2 dic 2026)
+   ------------------------------------------------------------
+   Para una cuenta gratis, sus 6 ejercicios del día SON la meta del día. Al llegar a 6 ya no ve un muro de venta: celebra,
+   recibe la frase del día (del glosario, con su audio ya existente), ve qué le espera mañana (sus errores reales, sin
+   inventar nada) y una sola invitación a la membresía. Reutiliza: computeStreak, freeMemoryWeakSpots/freeMemoryHasNew,
+   freeFirstOfferHtml, los cursos gratis y los eventos de siempre.
+   Interruptor: DAILY_GOAL_V1 = false vuelve exactamente a la pantalla anterior.
+   ============================================================ */
+const DAILY_GOAL_V1 = true;
+function bogotaDayIndex(){ try{ return Math.floor((Date.now() - 5 * 3600000) / 86400000); }catch(e){ return 0; } }
+function dailyTomorrowPlan(){
+  try{
+    const weak = freeMemoryWeakSpots();
+    const lvl = (typeof getUserLevel === 'function') ? getUserLevel() : 'facil';
+    const w = weak.find(x => freeMemoryHasNew(x, lvl));
+    if(!w || !TEMA_BY_ID[w.temaId]) return null;
+    const href = (w.kind === 'grammar' && freeGrammarItemsOfTema(lvl, w.temaId).length) ? 'practica.html?tema=' + encodeURIComponent(w.temaId) : null;
+    return { label: TEMA_BY_ID[w.temaId].label, n: w.ids.length, href: href };
+  }catch(e){ return null; }
+}
+function dailyGoalDoneHtml(opts){
+  const o = opts || {};
+  const results = Array.isArray(o.results) ? o.results.filter(r => r && typeof r.isCorrect === 'boolean') : [];
+  const ok = results.filter(r => r.isCorrect).length;
+  let streak = 0; try{ streak = computeStreak() || 0; }catch(e){}
+  const plan = dailyTomorrowPlan();
+  trackLeoEventOncePerDay('daily_goal_completed', { tier: 'free', streak: streak });
+  trackLeoEventOncePerDay('tomorrow_preview_shown', { repaso: plan ? 1 : 0 });
+  setTimeout(hydrateFraseDia, 0);
+  const esc = commentEscapeHtml;
+  const streakLine = streak >= 2 ? 'Tu racha: <strong>' + streak + ' días</strong>. Un día de descanso no la rompe.' : streak === 1 ? 'Hoy empieza tu racha. Mañana la sigues.' : '';
+  const scoreLine = o.revisit ? 'Tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios de hoy ya están hechos.' : '';   // el resultado de la sesión ya lo muestra su tarjeta de arriba
+  const tomorrow = '<ul class="dg-list">'
+    + (plan ? '<li><span class="dg-n dg-n--err">' + plan.n + '</span><span>Repasar lo que te costó: <strong>' + esc(plan.label) + '</strong>, con ejercicios nuevos.</span></li>' : '')
+    + '<li><span class="dg-n">' + FREE_USER_DAILY_LIMIT + '</span><span>' + (plan ? 'Tu práctica de mañana, con ese repaso incluido.' : 'Ejercicios nuevos de tu nivel.') + '</span></li></ul>';
+  const offer = o.firstOffer ||   // la invitación de la primera sesión (si toca hoy) ya la calculó el resumen: se muestra ESA, una sola vez
+    ('<div class="dg-card dg-offer"><p class="dg-offer-t">¿Quieres seguir hoy?</p>'
+    + '<p class="dg-small">Con la membresía practicas sin límite, repasas todos tus errores y tienes los cursos de la Academia. <strong>$2 USD al mes.</strong></p>'
+    + '<a href="miembros.html?pagar=1" class="dg-link" onclick="trackLeoEvent(\'membership_cta_clicked\', { origen: \'meta_diaria\' })">Ver la membresía</a></div>');
+  const courses = window.ACADEMIA_LIVE ? '<div class="dg-card"><p class="dg-small"><strong>¿Quieres seguir aprendiendo hoy gratis?</strong> Tus cursos gratis no gastan tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios:</p>'
+    + '<div class="dg-row"><a href="academia.html?curso=to-be&amp;empezar=1" class="btn btn-ghost btn-sm" onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'to-be\' })">Curso TO BE</a>'
+    + '<a href="academia.html?curso=pasado-simple&amp;empezar=1" class="btn btn-ghost btn-sm" onclick="trackLeoEvent(\'free_wall_course_clicked\', { curso: \'pasado-simple\' })">Curso Pasado simple</a></div></div>' : '';
+  // Al volver con la meta ya cumplida (sin ejercicios en esta sesión) lleva .free-wall: v2-fx no le pinta una tarjeta de resultados en cero.
+  return '<div class="session-summary daily-goal' + (o.revisit ? ' free-wall' : '') + '" data-daily-goal>'
+    + '<img class="dg-riso" src="riso/img/riso-guino.webp" alt="" width="96" height="96" loading="lazy">'
+    + '<p class="dg-eyebrow">' + (o.revisit ? 'Meta de hoy cumplida' : '¡Meta de hoy cumplida!') + '</p>'
+    + '<h2>' + FREE_USER_DAILY_LIMIT + ' de ' + FREE_USER_DAILY_LIMIT + ' ejercicios</h2>'
+    + (scoreLine ? '<p class="dg-streak">' + scoreLine + '</p>' : '')
+    + (streakLine ? '<p class="dg-streak">' + streakLine + '</p>' : '')
+    + '<div class="dg-card dg-reward" data-frase-dia hidden></div>'
+    + '<div class="dg-card"><h3>Mañana te espera</h3>' + tomorrow + '<p class="dg-small">Tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios gratis se renuevan mañana.</p></div>'
+    + (o.extra || '')
+    + offer + courses
+    + '<div class="academia-demo-offer" data-academia-offer hidden></div>'
+    + '</div>';
+}
+/* Frase del día: se carga solo al cumplir la meta (frase-dia.js, ~15 KB). La misma para todos ese día (hora de Bogotá). */
+let _fraseDiaP = null;
+function loadFraseDia(){
+  if(typeof FRASE_DIA !== 'undefined') return Promise.resolve(FRASE_DIA);
+  if(_fraseDiaP) return _fraseDiaP;
+  _fraseDiaP = new Promise(res => {
+    const s = document.createElement('script'); s.src = 'frase-dia.js?v=20261202a'; s.async = true;
+    s.onload = () => res(typeof FRASE_DIA !== 'undefined' ? FRASE_DIA : null); s.onerror = () => { _fraseDiaP = null; res(null); };
+    document.head.appendChild(s);
+  });
+  return _fraseDiaP;
+}
+function hydrateFraseDia(){
+  const box = document.querySelector('[data-frase-dia]');
+  if(!box || box.dataset.ready) return;
+  box.dataset.ready = '1';
+  loadFraseDia().then(list => {
+    if(!list || !list.length || !box.isConnected) return;
+    const f = list[((bogotaDayIndex() % list.length) + list.length) % list.length];
+    const esc = commentEscapeHtml;
+    box.innerHTML = '<span class="dg-tag">Tu premio de hoy</span><h3>Frase del día: ' + esc(f.t) + '</h3>'
+      + '<p class="dg-phrase">' + esc(f.e) + '</p><p class="dg-small">' + esc(f.es) + '</p><p class="dg-small">' + esc(f.r) + '</p>'
+      + '<div class="dg-row"><button type="button" class="btn btn-ghost btn-sm" data-frase-play>▶ Escuchar ejemplos</button>'
+      + '<a class="dg-link" href="glosario/' + encodeURIComponent(f.s) + '/">Ver la ficha completa</a></div>';
+    box.hidden = false;
+    const b = box.querySelector('[data-frase-play]');
+    let a = null;
+    b.addEventListener('click', () => {
+      try{
+        if(typeof stopActiveAudioFile === 'function') stopActiveAudioFile();
+        if(!a) a = new Audio('audio/glosario/' + encodeURIComponent(f.s) + '.mp3');
+        if(!a.paused){ a.pause(); a.currentTime = 0; return; }
+        a.play().catch(() => {});
+        trackLeoEventOncePerDay('daily_reward_played', { frase: f.s });
+      }catch(e){}
+    });
+  });
+}
 /* ---------- Resumen de sesión gratis (independiente del de Miembros) ---------- */
 function renderFreeSessionSummary({ title, score, topics, results }){
   const wrong = Array.isArray(results) ? results.filter(r => r && r.isCorrect === false).length : 0;
@@ -9909,6 +10005,8 @@ function renderFreeSessionSummary({ title, score, topics, results }){
     vozId = pct >= 0.8 ? 'buen-trabajo' : pct >= 0.5 ? 'sigue-tema' : 'puedes-mejorar';
   }
   if(vozId) leoVozActivate();
+  // Fase 1 del sistema diario: al completar los 6, la meta cumplida reemplaza el bloque comercial (mismo refuerzo educativo dentro).
+  if(DAILY_GOAL_V1 && atLimit && acct) return dailyGoalDoneHtml({ results, firstOffer, extra: (reinforce ? '<div class="dg-reinforce">' + reinforce + '</div>' : '') + leoVozHtml(vozId) });
   return `
     <div class="session-summary">
       <h2>${title}</h2>

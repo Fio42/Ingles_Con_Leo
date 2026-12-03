@@ -80,3 +80,26 @@ html.icl-ex #practicaAcademia,html.icl-ex #practicaModoAprender,html.icl-ex #fre
 html.icl-fin #practicaAcademia,html.icl-fin #practicaModoAprender,html.icl-fin #freeAccountHint{display:none!important}
 /* "Esto es una muestra del sistema" queda como información, no como segunda llamada principal */
 #practicaMain .practice-members-cta .btn-primary{background:transparent!important;color:var(--v2-brand-text,#9AABFF)!important;border:2px solid var(--v2-line-strong,#323C58)!important;box-shadow:none!important}
+
+/* Meta diaria cumplida (Fase 1 del sistema diario, 2 dic 2026): reemplaza el muro de los 6 ejercicios gratis. */
+.daily-goal{text-align:center}
+.daily-goal .dg-riso{display:block;width:96px;height:auto;margin:0 auto 4px}
+.daily-goal .dg-eyebrow{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--v2-ok-text,#0A7444)}
+.daily-goal h2{margin:4px 0 6px}
+.daily-goal .dg-streak{margin:4px 0 0;font-size:.95rem}
+.daily-goal .dg-card{margin:14px 0 0;padding:16px;border-radius:16px;text-align:left;background:var(--v2-surface-2,#F6F7FB);border:1px solid var(--v2-line,#E6E8EF)}
+.daily-goal .dg-card h3{margin:0 0 8px;font-size:1.08rem}
+.daily-goal .dg-tag{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--v2-xp-tint,#FFF3D1);color:var(--v2-xp-text,#8A5A00)}
+.daily-goal .dg-phrase{margin:0 0 4px;font-size:1.2rem;font-weight:800}
+.daily-goal .dg-small{margin:4px 0 0;font-size:.9rem;opacity:.85}
+.daily-goal .dg-list{list-style:none;margin:0;padding:0}
+.daily-goal .dg-list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--v2-line,#E6E8EF)}
+.daily-goal .dg-list li:first-child{border-top:0}
+.daily-goal .dg-n{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--v2-brand-tint,#E8ECFF);color:var(--v2-brand-text,#1F37C9)}
+.daily-goal .dg-n--err{background:var(--v2-bad-tint,#FDE7E3);color:var(--v2-bad-text,#AE2C1E)}
+.daily-goal .dg-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
+.daily-goal .dg-link{font-weight:800;text-decoration:underline}
+.daily-goal .dg-offer-t{margin:0;font-weight:800}
+.daily-goal .dg-reinforce{text-align:left}
+.daily-goal .first-offer{margin-top:14px}
+#practicaMain .daily-goal.free-wall{text-align:center}
