@@ -250,7 +250,7 @@
   // Cada turno: Riso dice una línea (en/es); el alumno elige (opciones con «por» = por qué no) o escribe (acepta / errores).
   // Ninguna oración en inglés se repite entre turnos, opciones ni guiones (lo comprueba tools/tests/riso-guia.test.js).
   var GUIONES = [
-    { id: 'cafeteria', titulo: 'En la cafetería', nivel: 'A1', gratis: true, rol: 'Riso (cafetería)', articulo: 'articulo-ingles-restaurante.html', articuloTitulo: 'Inglés en el restaurante',
+    { id: 'cafeteria', titulo: 'En la cafetería', nivel: 'A1', gratis: true, rol: 'Riso AI (cafetería)', articulo: 'articulo-ingles-restaurante.html', articuloTitulo: 'Inglés en el restaurante',
       intro: 'Vamos a la cafetería. Yo atiendo y tú pides. Responde tocando una opción o escribiendo en inglés.',
       frases: ['Can I have...? (¿Me das...?)', 'to go (para llevar)', 'by card (con tarjeta)'],
       turnos: [
@@ -276,7 +276,7 @@
           bien: '«By card» es con tarjeta. En efectivo sería «in cash».' }
       ],
       fin: ['Here you go. Have a great day!', 'Aquí tienes. ¡Que tengas un gran día!'] },
-    { id: 'entrevista', titulo: 'Preséntate en una entrevista', nivel: 'A2', gratis: false, rol: 'Riso (entrevista)', articulo: 'articulo-entrevista-trabajo-ingles.html', articuloTitulo: 'Entrevista de trabajo en inglés',
+    { id: 'entrevista', titulo: 'Preséntate en una entrevista', nivel: 'A2', gratis: false, rol: 'Riso AI (entrevista)', articulo: 'articulo-entrevista-trabajo-ingles.html', articuloTitulo: 'Entrevista de trabajo en inglés',
       intro: 'Ahora es una entrevista de trabajo. Yo hago las preguntas y tú te presentas. Responde tocando una opción o escribiendo en inglés.',
       frases: ['I\'m a... with three years of experience', 'I want to learn and grow', 'I worked at...'],
       turnos: [
@@ -302,7 +302,7 @@
           bien: 'Hacer una pregunta muestra interés. «What are the working hours?» es preguntar por el horario.' }
       ],
       fin: ['Thank you for coming. We will call you next week.', 'Gracias por venir. Te llamaremos la próxima semana.'] },
-    { id: 'aeropuerto', titulo: 'En el aeropuerto (migración)', nivel: 'A1-A2', gratis: false, rol: 'Riso (migración)', articulo: 'articulo-preguntas-migracion-ingles.html', articuloTitulo: 'Preguntas de migración en inglés',
+    { id: 'aeropuerto', titulo: 'En el aeropuerto (migración)', nivel: 'A1-A2', gratis: false, rol: 'Riso AI (migración)', articulo: 'articulo-preguntas-migracion-ingles.html', articuloTitulo: 'Preguntas de migración en inglés',
       intro: 'Llegaste al aeropuerto y estás en migración. Yo reviso tu pasaporte y tú respondes. Toca una opción o escribe en inglés.',
       frases: ['Here you are (aquí tiene)', 'I\'m here on vacation', 'for two weeks (durante dos semanas)'],
       turnos: [

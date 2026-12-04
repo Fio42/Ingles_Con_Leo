@@ -179,7 +179,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     await page.locator('#leobotOptions .leobot-opt-btn', { hasText: 'Dilo tú' }).click();
     await page.waitForFunction((n) => /Te entendí/.test(Array.from(document.querySelectorAll('.leobot-msg.bot')).slice(n).map(x => x.textContent).join(' ')), n, { timeout: 8000 });
     const t = await page.evaluate((n) => Array.from(document.querySelectorAll('.leobot-msg.bot')).slice(n).map(x => x.textContent).join(' || '), n);
-    assert.ok(/Riso no guarda tu voz/.test(t) && /«thank»/.test(t) && /entre los dientes/.test(t) && !/perfect/i.test(t) && !/—/.test(t), t);
+    assert.ok(/Riso AI no guarda tu voz/.test(t) && /«thank»/.test(t) && /entre los dientes/.test(t) && !/perfect/i.test(t) && !/—/.test(t), t);
     await ctx.close();
   });
   await browser.close(); srv.close();

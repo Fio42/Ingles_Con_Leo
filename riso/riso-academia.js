@@ -676,7 +676,7 @@
       }
       if (!opts.ejercicio && !P.ejercicio) acompanar();
       setTimeout(function () { try { P.q.focus({ preventScroll: true }); } catch (e) {} }, 60);
-    }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso. Revisa tu conexión e inténtalo de nuevo.' }); });
+    }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso AI. Revisa tu conexión e inténtalo de nuevo.' }); });
   }
   function cerrar() { if (!P) return; P.raiz.hidden = true; d.documentElement.classList.remove('rsa-abierto'); enviarLote(); try { if (foco && foco.focus) foco.focus({ preventScroll: true }); } catch (e) {} }
 

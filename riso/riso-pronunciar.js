@@ -67,7 +67,7 @@
     try { r.start(); } catch (e) { terminar(null); return null; }
     return r;
   }
-  var AVISO = 'Para entenderte uso el reconocimiento de voz de tu navegador (en Chrome, el audio lo procesa Google). Riso no guarda tu voz. Di la frase cuando aparezca «Te escucho».';
+  var AVISO = 'Para entenderte uso el reconocimiento de voz de tu navegador (en Chrome, el audio lo procesa Google). Riso AI no guarda tu voz. Di la frase cuando aparezca «Te escucho».';
   var NO_SOPORTE = 'Tu navegador no puede escucharte todavía. Funciona en Chrome o Edge (computadora y Android) y en Safari de iPhone con Siri activado. Mientras, toca «Escuchar» y repítelo en voz alta.';
   var api = { comparar: comparar, evaluar: evaluar, consejo: consejo, soportado: soportado, escuchar: escuchar, AVISO: AVISO, NO_SOPORTE: NO_SOPORTE, palabras: palabras };
   root.RisoPronunciar = api;
