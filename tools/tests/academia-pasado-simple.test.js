@@ -29,8 +29,8 @@ test('público: lanzado, el motor lo recomienda (open=true) y el catálogo tiene
   assert.strictEqual(m.C.courses['pasado-simple'].open, true);
   assert.strictEqual(Object.keys(m.C.courses).filter(k => m.C.courses[k].open).length, 14, '14 cursos abiertos');
 });
-test('público: la etapa 3 admite 4 cursos y el contenido protegido no está en el repositorio', () => {
-  assert(/n: 'Etapa 3'[^\n]*from: 8, to: 12/.test(read('v2/v2-kit.js')));
+test('público: la etapa 3 admite 6 cursos y el contenido protegido no está en el repositorio', () => {
+  assert(/n: 'Etapa 3'[^\n]*from: 8, to: 14/.test(read('v2/v2-kit.js')));
   assert(!fs.readdirSync(root).some(f => /pasado-simple.*\.json$/.test(f)));
   assert(/^private\/$/m.test(read('.gitignore')));
 });
