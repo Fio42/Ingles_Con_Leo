@@ -1,9 +1,9 @@
-# SITE HEALTH — 2026-12-03
+# SITE HEALTH — 2026-12-04
 
 🔴 Críticos: 0
 🟠 Importantes: 1
 🟡 Mejoras: 1
-🟢 Páginas sin problemas: 81 de 83
+🟢 Páginas sin problemas: 84 de 86
 
 ## Las 3 cosas que más conviene revisar
 
@@ -44,55 +44,55 @@ Acción: Nada que hacer, salvo que algún día se quite el pixel.
 
 | Página | Performance | SEO | Accesibilidad | Best Practices | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Home | 95/100 | 100/100 | 97/100 | 100/100 | 1235ms | 0.010 | 241ms |
-| Práctica (gratis) | 92/100 | 100/100 | 91/100 | 100/100 | 1422ms | 0.002 | 333ms |
-| Artículos (índice) | 93/100 | 100/100 | 92/100 | 100/100 | 1231ms | 0.003 | 318ms |
-| Artículo: verbo to be | 86/100 | 100/100 | 97/100 | 95/100 | 1383ms | 0.004 | 546ms |
-| Artículo: presente simple | 95/100 | 100/100 | 97/100 | 100/100 | 1082ms | 0.022 | 267ms |
-| Artículo: cómo aprender desde cero | 95/100 | 100/100 | 97/100 | 100/100 | 1079ms | 0.002 | 258ms |
-| Miembros (landing de pago) | 80/100 | 100/100 | 97/100 | 77/100 | 1243ms | 0.175 | 463ms |
+| Home | 96/100 | 100/100 | 97/100 | 100/100 | 1119ms | 0.010 | 226ms |
+| Práctica (gratis) | 98/100 | 100/100 | 91/100 | 100/100 | 1520ms | 0.000 | 157ms |
+| Artículos (índice) | 98/100 | 100/100 | 92/100 | 100/100 | 1270ms | 0.002 | 165ms |
+| Artículo: verbo to be | 94/100 | 100/100 | 97/100 | 95/100 | 1111ms | 0.004 | 286ms |
+| Artículo: presente simple | 96/100 | 100/100 | 97/100 | 100/100 | 1106ms | 0.022 | 211ms |
+| Artículo: cómo aprender desde cero | 97/100 | 100/100 | 97/100 | 100/100 | 1146ms | 0.002 | 181ms |
+| Miembros (landing de pago) | 81/100 | 100/100 | 97/100 | 77/100 | 1393ms | 0.175 | 448ms |
 
 ### Detalle de rendimiento (qué retrasa cada página)
 
-- home: LCP 1235ms en `section.hm-hero > div.wrap > div.hm-hero-copy > h1` (timeToFirstByte 26ms, elementRenderDelay 151ms)
-  - Bloquean el render: inglesconleo.com/error-monitor.js (155ms); inglesconleo.com/style.css (310ms); inglesconleo.com/academia-lanzamiento.js (nullms)
-  - Peticiones más lentas: www.googletagmanager.com/gtag/js 95ms (tercero); connect.facebook.net/en_US/fbevents.js 57ms (tercero); inglesconleo.com/video/promo-ingles-con-leo-2-poster.webp 48ms
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3069, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 46 y 98 (mediana 89); este valor (95) ya se había visto.
-- practica: LCP 1422ms en `main#practicaMain > section.page-hero > div.wrap > p#practicaLead` (timeToFirstByte 107ms, elementRenderDelay 174ms)
-  - Bloquean el render: inglesconleo.com/style.css (311ms); inglesconleo.com/v2/v2-lecciones.css (nullms); inglesconleo.com/meta-pixel.js (nullms)
-  - Peticiones más lentas: inglesconleo.com/riso/img/riso-neutro.webp 109ms; inglesconleo.com/practica.html 106ms; www.googletagmanager.com/gtag/js 90ms (tercero)
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3075, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 60 y 98 (mediana 88); este valor (92) ya se había visto.
-- articulos: LCP 1231ms en `div.wrap > a.article-featured > div.article-featured-body > p` (timeToFirstByte 25ms, elementRenderDelay 143ms)
-  - Bloquean el render: inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/error-monitor.js (nullms); inglesconleo.com/tema.js (nullms)
-  - Peticiones más lentas: www.googletagmanager.com/gtag/js 92ms (tercero); connect.facebook.net/en_US/fbevents.js 68ms (tercero); img.youtube.com/vi/QqTghI1S9Ec/hqdefault.jpg 45ms (tercero)
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 2894, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 65 y 98 (mediana 92); este valor (93) ya se había visto.
-- articulo-verbo-to-be: LCP 1383ms en `body > main > article.article-body > p` (timeToFirstByte 111ms, elementRenderDelay 171ms)
-  - Bloquean el render: inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/video-guia.css (nullms); inglesconleo.com/meta-pixel.js (nullms)
-  - Peticiones más lentas: googleads.g.doubleclick.net/pagead/id 362ms (tercero); iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 361ms (tercero); www.youtube.com/embed/HBq0uVtB4VA 163ms (tercero)
+- home: LCP 1119ms en `section.hm-hero > div.wrap > div.hm-hero-copy > h1` (timeToFirstByte 49ms, elementRenderDelay 131ms)
+  - Bloquean el render: inglesconleo.com/style.css (327ms); inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/error-monitor.js (nullms)
+  - Peticiones más lentas: www.googletagmanager.com/gtag/js 152ms (tercero); xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events 120ms (tercero); cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js 97ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4285, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 46 y 98 (mediana 89.5); este valor (96) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- practica: LCP 1520ms en `main#practicaMain > section.page-hero > div.wrap > p#practicaLead` (timeToFirstByte 135ms, elementRenderDelay 166ms)
+  - Bloquean el render: inglesconleo.com/error-monitor.js (nullms); inglesconleo.com/v2/v2-gratis.css (nullms); inglesconleo.com/v2/v4-ui.css (nullms)
+  - Peticiones más lentas: fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 239ms (tercero); inglesconleo.com/data.js 151ms; www.googletagmanager.com/gtag/js 145ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4246, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 62 y 98 (mediana 88); este valor (98) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- articulos: LCP 1270ms en `div.wrap > a.article-featured > div.article-featured-body > p` (timeToFirstByte 46ms, elementRenderDelay 121ms)
+  - Bloquean el render: inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/tema.js (nullms); inglesconleo.com/academia-lanzamiento.js (nullms)
+  - Peticiones más lentas: img.youtube.com/vi/VjH45nwgf38/hqdefault.jpg 169ms (tercero); img.youtube.com/vi/JPq1KBBsbtI/hqdefault.jpg 165ms (tercero); fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 153ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4275, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 65 y 98 (mediana 92.5); este valor (98) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- articulo-verbo-to-be: LCP 1111ms en `body > main > article.article-body > p` (timeToFirstByte 52ms, elementRenderDelay 119ms)
+  - Bloquean el render: inglesconleo.com/style.css (330ms); inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/video-guia.css (nullms)
+  - Peticiones más lentas: iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 273ms (tercero); www.youtube.com/embed/HBq0uVtB4VA 163ms (tercero); www.googletagmanager.com/gtag/js 159ms (tercero)
   - Best Practices no pasa: Uses third-party cookies (1); Missing source maps for large first-party JavaScript (1); Issues were logged in the `Issues` panel in Chrome Devtools (1)
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3111, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 79 y 98 (mediana 89); este valor (86) ya se había visto.
-- articulo-presente-simple: LCP 1082ms en `body > main > article.article-body > p` (timeToFirstByte 90ms, elementRenderDelay 134ms)
-  - Bloquean el render: inglesconleo.com/style.css (312ms); inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/academia-lanzamiento.js (nullms)
-  - Peticiones más lentas: iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 344ms (tercero); www.googletagmanager.com/gtag/js 95ms (tercero); inglesconleo.com/articulo-presente-simple.html 89ms
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3091, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 82 y 98 (mediana 90.5); este valor (95) ya se había visto.
-- articulo-como-aprender-desde-cero: LCP 1079ms en `body > main > article.article-body > p` (timeToFirstByte 26ms, elementRenderDelay 86ms)
-  - Bloquean el render: inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/tema.js (nullms)
-  - Peticiones más lentas: iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 344ms (tercero); www.googletagmanager.com/gtag/js 93ms (tercero); connect.facebook.net/en_US/fbevents.js 56ms (tercero)
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3020, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 79 y 98 (mediana 89.5); este valor (95) ya se había visto.
-- miembros: LCP 1243ms en `main > div#gate > div > h1` (timeToFirstByte 91ms, elementRenderDelay 154ms)
-  - Bloquean el render: inglesconleo.com/v2/v2-init.js (nullms); inglesconleo.com/academia-lanzamiento.js (nullms); inglesconleo.com/meta-pixel.js (nullms)
-  - Peticiones más lentas: m.stripe.com/6 246ms (tercero); accounts.google.com/gsi/client 163ms (tercero); iviksyhzhiygkuaojply.supabase.co/functions/v1/stripe-checkout 147ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4348, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 79 y 98 (mediana 89); este valor (94) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- articulo-presente-simple: LCP 1106ms en `body > main > article.article-body > p` (timeToFirstByte 42ms, elementRenderDelay 140ms)
+  - Bloquean el render: inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/style.css (322ms); inglesconleo.com/error-monitor.js (nullms)
+  - Peticiones más lentas: iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 281ms (tercero); www.googletagmanager.com/gtag/js 158ms (tercero); xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events 114ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 3976, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 82 y 98 (mediana 91.5); este valor (96) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- articulo-como-aprender-desde-cero: LCP 1146ms en `body > main > article.article-body > p` (timeToFirstByte 106ms, elementRenderDelay 107ms)
+  - Bloquean el render: inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/style.css (328ms); inglesconleo.com/error-monitor.js (nullms)
+  - Peticiones más lentas: iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments 274ms (tercero); fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 238ms (tercero); www.googletagmanager.com/gtag/js 141ms (tercero)
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4092, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 79 y 98 (mediana 90.5); este valor (97) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
+- miembros: LCP 1393ms en `main > div#gate > div > h1` (timeToFirstByte 103ms, elementRenderDelay 201ms)
+  - Bloquean el render: inglesconleo.com/v2/v2-init.js (nullms); inglesconleo.com/meta-pixel.js (nullms); inglesconleo.com/tema.js (nullms)
+  - Peticiones más lentas: m.stripe.com/6 166ms (tercero); accounts.google.com/gsi/button 158ms (tercero); www.googletagmanager.com/gtag/js 155ms (tercero)
   - Best Practices no pasa: Uses third-party cookies (2); Missing source maps for large first-party JavaScript (2); Issues were logged in the `Issues` panel in Chrome Devtools (1)
-  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 2893, Lighthouse 13.7.0
-  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 69 y 93 (mediana 81.5); este valor (80) ya se había visto.
+  - Condiciones: mobile, simulate, CPU x4, RTT 150ms, benchmark 4245, Lighthouse 13.7.0
+  - Variación: Probable ruido de medición: en las últimas 40 corridas osciló entre 69 y 93 (mediana 81.5); este valor (81) ya se había visto. La máquina de medición fue distinta a la habitual (benchmarkIndex).
 
 El historial completo está en tools/site-health/lighthouse-history.json.
 
 ---
-Auditado: 160 URLs visitadas, 83 páginas públicas conocidas. Generado automáticamente por tools/site-health/audit.js, no editar a mano (se sobreescribe en cada corrida).
+Auditado: 160 URLs visitadas, 86 páginas públicas conocidas. Generado automáticamente por tools/site-health/audit.js, no editar a mano (se sobreescribe en cada corrida).
