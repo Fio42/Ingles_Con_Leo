@@ -202,3 +202,67 @@ export function contentF(profile, never, P, risoOn) {
     kind: course ? 'F:curso:' + course.course : 'F:academia',
   })
 }
+
+// ---------------- G. Recordatorio del día siguiente («ayer practicaste, hoy sigue») ----------------
+// Cuentas gratis y miembros. Interruptor propio: EMAILS_DAY_AFTER='on'. Reglas:
+//   - practicó AYER (día de Bogotá/Cancún, UTC-5) y todavía no hoy;
+//   - sale entre las 18:00 y las 20:59 (UTC-5), para darle el día para entrar por su cuenta;
+//   - máximo 2 en 7 días y nunca dos días seguidos; además el freno general de 1 correo cada 24 h.
+export const G = Object.freeze({ HOUR_START: 18, HOUR_END: 21, MIN_GAP_DAYS: 2, WINDOW_DAYS: 7 })
+const DAYMS = 86400000
+export function localDay(ms) {
+  return new Date(ms - 5 * 3600000).toISOString().slice(0, 10)
+}
+export function inDayAfterHour(nowMs) {
+  const h = new Date(nowMs - 5 * 3600000).getUTCHours()
+  return h >= G.HOUR_START && h < G.HOUR_END
+}
+// lastPracticeIso: última práctica real. lifecycle: lifecycle_emails (usa day_after y day_after_prev).
+export function dayAfterDue(lastPracticeIso, lifecycle, nowMs) {
+  const t = Date.parse(lastPracticeIso || '')
+  if (!Number.isFinite(t)) return false
+  if (localDay(t) !== localDay(nowMs - DAYMS)) return false // practicó ayer (y por lo tanto aún no hoy)
+  if (!inDayAfterHour(nowMs)) return false
+  const lc = lifecycle || {}
+  const last = Date.parse(lc.day_after || '')
+  if (Number.isFinite(last) && nowMs - last < G.MIN_GAP_DAYS * DAYMS - 3 * 3600000) return false // nunca dos días seguidos
+  const prev = Date.parse(lc.day_after_prev || '')
+  if (Number.isFinite(prev) && nowMs - prev < G.WINDOW_DAYS * DAYMS) return false // máx. 2 en 7 días
+  return true
+}
+export function contentG(profile, P) {
+  const lp = profile || {}
+  const member = lp.member === true
+  const r = (lp.recent || []).find((x) => x && x.label)
+  const d = (lp.difficulties || []).find((x) => x && x.label && (member || x.free_practice))
+  const course = pendingCourse(lp)
+  const first = r ? `Ayer practicaste <strong>${esc(r.label)}</strong>. ¡Bien hecho!` : 'Ayer diste un paso más con tu inglés. ¡Bien hecho!'
+  let second, ctaText, ctaUrl, kind
+  if (d) {
+    second = `Hoy te preparé un repaso corto, con un poco de <strong>${esc(d.label)}</strong>, para que lo que te costó se quede contigo.`
+    ctaText = 'Hacer mi repaso de hoy'
+    ctaUrl = member ? `${SITE}/plan-estudio.html?foco=${encodeURIComponent(d.tema)}&empezar=1&duracion=rapida` : `${SITE}/practica.html?tema=${encodeURIComponent(d.tema)}`
+    kind = 'G:refuerzo:' + d.tema
+  } else if (course) {
+    second = `Hoy te toca la lección ${course.next} de <strong>${esc(course.title)}</strong>. Son unos minutos y retomas justo donde te quedaste.`
+    ctaText = 'Continuar mi lección'
+    ctaUrl = course.url
+    kind = 'G:curso:' + course.course
+  } else {
+    second = 'Hoy te espera una sesión corta, de unos 5 minutos, para seguir con el ritmo.'
+    ctaText = 'Hacer mi práctica de hoy'
+    ctaUrl = member ? `${SITE}/plan-estudio.html?empezar=1&duracion=rapida` : LINKS.todayFree
+    kind = 'G:sesion'
+  }
+  if (d && !SAFE_ID.test(d.tema || '')) return null
+  return base(P, {
+    subject: 'Tu práctica de hoy te espera',
+    preheader: 'Unos minutos hoy y lo de ayer se queda contigo.',
+    title: 'Hoy sigue con unos minutos',
+    titleWithName: '{name}, hoy sigue con unos minutos',
+    bodyHtml: p(P, first) + p(P, second),
+    ctaText,
+    ctaUrl,
+    kind,
+  })
+}

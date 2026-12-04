@@ -233,6 +233,8 @@ import * as LC from './learning-email-core.mjs'
 // Correos personalizados v2 (grupos A, B, E y F, con grupo de control). APAGADO salvo EMAILS_PERSONAL_V2='on'.
 import * as PV from './personal-v2-core.mjs'
 const PERSONAL_V2 = PV.isOn(Deno.env.get('EMAILS_PERSONAL_V2'))
+// Grupo G: recordatorio del día siguiente («ayer practicaste, hoy sigue»), gratis y miembros. APAGADO salvo EMAILS_DAY_AFTER='on'.
+const DAY_AFTER = PV.isOn(Deno.env.get('EMAILS_DAY_AFTER'))
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -470,6 +472,8 @@ const PRIORITY_ORDER = [
   'limit_reset',
   'abandoned_signup',
   'reactivation_3d',
+  // Grupo G (v2): recordatorio del día siguiente. Solo con EMAILS_DAY_AFTER='on'.
+  'day_after',
   'welcome',
   'day1',
   'day3',
@@ -691,7 +695,7 @@ Deno.serve(async (req: Request) => {
     for (let page = 0; page < 20; page++) {
       const { data: chunk, error: e } = await supabase
         .from('profiles')
-        .select('id, email, is_member, last_seen_at, lifecycle_emails, last_marketing_email_at, next_renewal_at, member_since, last_practice_at')
+        .select('id, email, is_member, last_seen_at, lifecycle_emails, last_marketing_email_at, next_renewal_at, member_since, last_practice_at, streak_reminder_last_sent')
         .eq('is_member', true)
         .not('email', 'is', null)
         .is('email_opt_out_at', null)
@@ -724,6 +728,15 @@ Deno.serve(async (req: Request) => {
       }
       // 2) Reactivación 14/35/56. Primero se cierran ciclos de quien ya volvió.
       await closeReturnedCycles(p as unknown as Record<string, any>)
+      // Grupo G (v2) para miembros: practicó ayer y aún no hoy (18:00-20:59, máx. 2 en 7 días). Si esta mañana ya le
+      // llegó el recordatorio de racha (streak-reminder-email), hoy no se le manda este: se alternan, nunca los dos el mismo día.
+      if (DAY_AFTER && p.last_practice_at && PV.dayAfterDue(p.last_practice_at, p.lifecycle_emails || {}, now)) {
+        const streakToday = (p as any).streak_reminder_last_sent === PV.localDay(now) || (p as any).streak_reminder_last_sent === new Date(now - 6 * 3600000).toISOString().slice(0, 10)
+        if (!streakToday) {
+          const didSend = await sendIfStillEligible(p.id, p.email, 'day_after', true)
+          if (didSend) { counts['day_after'] = (counts['day_after'] || 0) + 1; continue }
+        }
+      }
       // Grupo E (v2) también para miembros: practicó en las últimas 48 h, sin otro correo en 7 días y sin
       // otro E en 21. Que practicó 3+ días distintos en la semana se confirma al enviar (sendIfStillEligible).
       if (PERSONAL_V2 && p.last_practice_at && hoursSince(p.last_practice_at, now) <= PV.V2.PROGRESS_RECENT_HOURS) {
@@ -1052,6 +1065,12 @@ function decideEmail(p: Profile, now: number): EmailKey | null {
     if (inactiveDays >= INACTIVE_USER_DAYS && cooldownOk && cameBackSince) {
       return 'reactivation_3d'
     }
+  }
+
+  // 2c) Grupo G (v2): practicó ayer y aún no hoy; entre 18:00 y 20:59 (UTC-5); máx. 2 en 7 días, nunca seguidos.
+  // Solo después de day1 (que ya cumple ese papel el primer día).
+  if (DAY_AFTER && lifecycle['day1'] && p.free_last_practice_at && PV.dayAfterDue(p.free_last_practice_at, lifecycle, now)) {
+    return 'day_after'
   }
 
   // 3) Secuencia de onboarding por calendario. "welcome" ya se
@@ -1400,6 +1419,16 @@ async function sendIfStillEligible(
   }
   // Grupo A (v2): se registró y nunca practicó. Un botón directo a la primera práctica.
   if (PERSONAL_V2 && key === 'abandoned_signup') { content = PV.contentA(false, P) as EmailContent; v2Campaign = 'A' }
+  // Grupo G (v2): recordatorio del día siguiente con su perfil real. Si ya practicó hoy, no sale.
+  if (key === 'day_after') {
+    if (!DAY_AFTER) return false
+    const lp = await learningProfile(userId)
+    if (!lp || (!manual && lp.practiced_today === true)) return false
+    const g = PV.contentG(lp, P)
+    if (!g) return false
+    content = g as EmailContent
+    v2Campaign = 'G'
+  }
   // Grupo E (v2): confirma con sus sesiones reales que practicó 3+ días distintos en los últimos 7.
   if (key === 'progress_week') {
     if (!PERSONAL_V2) return false
@@ -1416,7 +1445,8 @@ async function sendIfStillEligible(
   // mismo calendario que quien sí lo recibe) con la marca <clave>_control, pero NO se manda nada.
   if (v2Campaign && !manual && PV.isControl(userId, key)) {
     const nowIso = new Date().toISOString()
-    const merged = Object.assign({}, freshLifecycle, { [key]: nowIso, [`${key}_control`]: nowIso })
+    const merged: Record<string, string> = Object.assign({}, freshLifecycle, { [key]: nowIso, [`${key}_control`]: nowIso })
+    if (key === 'day_after') { if (freshLifecycle['day_after']) merged['day_after_prev'] = freshLifecycle['day_after']; else delete merged['day_after_prev'] }
     const { error: cErr } = await supabase.from('profiles').update({ lifecycle_emails: merged }).eq('id', userId)
     if (cErr) console.error(`Error registrando el grupo de control de "${key}" para ${userId}:`, cErr)
     return false
@@ -1478,6 +1508,7 @@ async function sendIfStillEligible(
   if (variantIdx >= 0) extra[`${key}_count`] = String(variantIdx + 1)
   // Marca de que salió la versión v2 (para medir contra el grupo de control).
   if (v2Campaign) extra[`${key}_v2`] = nowIso
+  if (key === 'day_after' && freshLifecycle['day_after']) extra['day_after_prev'] = freshLifecycle['day_after']
   const mergedLifecycle = Object.assign({}, freshLifecycle, extra)
   const updatePayload: Record<string, unknown> = { lifecycle_emails: mergedLifecycle }
   if (key === 'welcome') updatePayload.welcome_claimed_at = null
@@ -1717,6 +1748,8 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
   get long_term() { return LONG_TERM_EMAILS[0] },
   // progress_week (grupo E) arma su texto con datos reales en sendIfStillEligible (PV.contentE). Esta entrada
   // solo cumple con el tipo; nunca se manda tal cual.
+  // day_after (grupo G) arma su texto con el perfil real en sendIfStillEligible (PV.contentG).
+  get day_after() { return PV.contentG({}, P) as EmailContent },
   get progress_week() { return PV.contentE({}, PV.V2.PROGRESS_MIN_DAYS, P) as EmailContent },
   welcome: {
     subject: 'Tu cuenta está lista: empieza hoy, inglés sin miedo',

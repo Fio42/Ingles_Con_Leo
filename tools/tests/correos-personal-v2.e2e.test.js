@@ -101,7 +101,7 @@ function makeSupabase(){
 }
 
 /* ---------------- carga del código real ---------------- */
-const env = { EMAILS_PERSONAL_V2: 'on' };
+const env = { EMAILS_PERSONAL_V2: 'on', EMAILS_DAY_AFTER: 'on' };
 function loadTs(file){
   let src = read('supabase_functions/' + file).replace(/^import .*createClient.*$/m, '');
   const core = read('supabase_functions/member-reactivation-core.mjs');
@@ -203,7 +203,7 @@ const mailsTo = id => state.mails.filter(m => m.to === id + '@x.com');
 function fnv(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 const inControl = (id, key) => fnv(id + ':' + key) % 100 < 10;
 const pick = (prefix, key, control) => { for(let i = 0; i < 5000; i++){ const id = prefix + i; if(inControl(id, key) === control) return id; } throw new Error('sin id'); };
-const handlerOff = (() => { env.EMAILS_PERSONAL_V2 = 'off'; const h = loadTs('upgrade-nudge-emails.ts'); env.EMAILS_PERSONAL_V2 = 'on'; return h; })();
+const handlerOff = (() => { env.EMAILS_PERSONAL_V2 = 'off'; env.EMAILS_DAY_AFTER = 'off'; const h = loadTs('upgrade-nudge-emails.ts'); env.EMAILS_PERSONAL_V2 = 'on'; env.EMAILS_DAY_AFTER = 'on'; return h; })();
 const runOff = async body => (await handlerOff(new Request('https://x/f', { method: 'POST', headers: { 'x-internal-secret': 'ok' }, body: JSON.stringify(body || {}) }))).json();
 function free(id, o){
   const p = Object.assign({
@@ -478,6 +478,75 @@ test('PERMISOS: una cuenta gratis nunca recibe enlaces de miembros (plan de estu
   assert.ok(m);
   assert.doesNotMatch(m.html, /plan-estudio\.html|curso=pronombres|miembros\.html/);
   assert.match(m.html, /practica\.html\?empezar=1/);
+});
+
+
+/* ---------------- G: recordatorio del día siguiente ---------------- */
+const EVE = Date.parse('2026-10-13T23:30:00.000Z'); // 18:30 en Cancún/Bogotá
+const yest = () => iso(state.now - D + 2 * H);
+function freeG(id, o){ return free(id, Object.assign({ created_at: ago(20), lifecycle_emails: Object.assign(DONE(), { long_term_count: '99' }), free_first_exercise_at: ago(20), free_last_practice_at: yest(), last_marketing_email_at: ago(3) }, o || {})); }
+
+test('G gratis: practicó ayer y no hoy: a las 18:30 recibe «Tu práctica de hoy» con su tema y su repaso', async () => {
+  reset(); state.lp = {}; state.now = EVE; const id = pick('g', 'day_after', false);
+  freeG(id);
+  lp(id, { active_days_30: 4, recent: [{ tema: 'to-be-presente', label: 'Verbo to be' }], difficulties: [{ tema: 'to-be-presente', label: 'Verbo to be', free_practice: true }] });
+  await run();
+  const m = mailsTo(id)[0];
+  assert.ok(m, 'debió salir');
+  assert.strictEqual(m.subject, 'Tu práctica de hoy te espera');
+  assert.match(m.html, /Ayer practicaste <strong>Verbo to be<\/strong>/);
+  assert.match(m.html, /practica\.html\?tema=to-be-presente"/);
+  commonClosing(m.html);
+  assert.ok(row(id).lifecycle_emails.day_after_v2);
+});
+
+test('G: antes de las 18:00 no sale; si ya practicó hoy tampoco', async () => {
+  reset(); state.lp = {}; state.now = EVE - 3 * H; const id = pick('gh', 'day_after', false);
+  freeG(id); lp(id, { active_days_30: 4 });
+  await run();
+  assert.strictEqual(mailsTo(id).length, 0);
+  state.now = EVE; state.lp[id].practiced_today = true;
+  await run();
+  assert.strictEqual(mailsTo(id).length, 0);
+});
+
+test('G: nunca dos días seguidos y máximo 2 en 7 días', async () => {
+  reset(); state.lp = {}; state.now = EVE; const id = pick('gf', 'day_after', false);
+  freeG(id); lp(id, { active_days_30: 9 });
+  const days = [];
+  for(let d = 0; d < 7; d++){
+    row(id).free_last_practice_at = yest();
+    const before = mailsTo(id).length; await run(); if(mailsTo(id).length > before) days.push(d);
+    state.now += D;
+  }
+  assert.ok(days.length <= 2, JSON.stringify(days));
+  assert.ok(days.length === 2 && days[1] - days[0] >= 2, JSON.stringify(days));
+});
+
+test('G miembros: alterna con la racha (si la racha salió hoy, este no) y el botón es su sesión corta', async () => {
+  reset(); state.lp = {}; state.now = EVE;
+  const a = pick('gm', 'day_after', false), b = pick('gs', 'day_after', false);
+  add(a, { last_practice_at: yest(), last_marketing_email_at: ago(3) }); lp(a, { member: true, active_days_30: 5 });
+  add(b, { last_practice_at: yest(), last_marketing_email_at: ago(3), streak_reminder_last_sent: new Date(state.now - 5 * H).toISOString().slice(0, 10) }); lp(b, { member: true, active_days_30: 5 });
+  await run();
+  const m = mailsTo(a)[0];
+  assert.ok(m, 'debió salir');
+  assert.match(m.html, /plan-estudio\.html\?empezar=1&duracion=rapida/);
+  assert.strictEqual(mailsTo(b).filter(x => /práctica de hoy/.test(x.subject)).length, 0);
+});
+
+test('G grupo de control: no recibe nada y queda marcado', async () => {
+  reset(); state.lp = {}; state.now = EVE; const id = pick('gc', 'day_after', true);
+  freeG(id); lp(id, { active_days_30: 4 });
+  await run();
+  assert.strictEqual(mailsTo(id).length, 0);
+  assert.ok(row(id).lifecycle_emails.day_after_control);
+});
+
+test('G apagado: nunca sale', async () => {
+  reset(); state.lp = {}; state.now = EVE; freeG('goff'); lp('goff', { active_days_30: 4 });
+  await runOff();
+  assert.strictEqual(mailsTo('goff').filter(x => /práctica de hoy/.test(x.subject)).length, 0);
 });
 
 (async () => {
