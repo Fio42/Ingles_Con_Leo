@@ -525,15 +525,19 @@
       fin: ['Thank you for calling. Have a nice day!', 'Gracias por llamar. ¡Que tenga un buen día!'] }
   ];
   // Audio de cada línea (rutas estables; los mp3 los genera Leo con tools/audio, ver private/despliegue/GENERAR_AUDIOS_CONVERSACIONES.md).
-  // Riso: voz exclusiva «riso» (Kokoro riso-alex-liam-v1). Respuesta modelo: voces del sitio, alternadas (academia-f = af_heart, academia-m = am_michael).
+  // Voz de Riso AI EN PAUSA (decisión de Leo, 3 dic 2026: todavía no se le da una voz propia). Su papel en inglés (mesero,
+  // recepcionista...) suena con voces genéricas del sitio, una por conversación (ejercicios-m1 = am_fenrir, ejercicios-f1 = af_bella).
+  // Respuesta modelo: voces del sitio, alternadas (academia-f = af_heart, academia-m = am_michael).
   var AUDIO_DIR = 'audio/riso/conv/';
   function modeloDe(t) { return t.tipo === 'elegir' ? t.opciones.filter(function (o) { return o.ok; })[0].en : t.modelo[0]; }
   GUIONES.forEach(function (g, k) {
     g.audioFin = AUDIO_DIR + g.id + '-fin-riso.mp3';
+    g.vozRol = k % 2 ? 'ejercicios-f1' : 'ejercicios-m1';
     g.turnos.forEach(function (t, i) {
       t.audio = AUDIO_DIR + g.id + '-' + (i + 1) + '-riso.mp3';
       t.audioModelo = AUDIO_DIR + g.id + '-' + (i + 1) + '-modelo.mp3';
       t.vozModelo = (k + i) % 2 ? 'academia-m' : 'academia-f';
+      t.vozRol = k % 2 ? 'ejercicios-f1' : 'ejercicios-m1';
     });
   });
   // El lote para tools/audio/audios.py (lo escribe tools/generar_lote_conversaciones_riso.js): una línea por audio, con su voz.
@@ -541,10 +545,10 @@
     var items = [];
     GUIONES.forEach(function (g) {
       g.turnos.forEach(function (t) {
-        items.push({ texto: t.en, voz: 'riso', destino: t.audio });
+        items.push({ texto: t.en, voz: t.vozRol, destino: t.audio });
         items.push({ texto: modeloDe(t), voz: t.vozModelo, destino: t.audioModelo });
       });
-      items.push({ texto: g.fin[0], voz: 'riso', destino: g.audioFin });
+      items.push({ texto: g.fin[0], voz: g.vozRol, destino: g.audioFin });
     });
     return { lote: 'conversaciones-riso', items: items };
   }
@@ -645,7 +649,7 @@
     }
     function turno() {
       var t = g.turnos[i];
-      ui.decir({ texto: g.rol + ' · ' + (i + 1) + ' de ' + g.turnos.length + ':', ej: [[t.en, t.es]], audio: { src: t.audio, texto: t.en, label: 'Escuchar a Riso AI', quien: 'riso' } });
+      ui.decir({ texto: g.rol + ' · ' + (i + 1) + ' de ' + g.turnos.length + ':', ej: [[t.en, t.es]], audio: { src: t.audio, texto: t.en, label: 'Escuchar', quien: 'riso' } });
       ui.escribir(function (txt) { responder(txt, true); });
       if (t.tipo === 'elegir') {
         ui.opciones(mezclar(t.opciones, ctx.rnd).map(function (o) { return { label: o.en, fn: function () { responder(o, false); } }; }).concat([opSalir()]));
@@ -657,7 +661,7 @@
     }
     function terminar() {
       vivo = false; ui.escribir(null);
-      ui.decir({ texto: g.rol + ':', ej: [g.fin], audio: { src: g.audioFin, texto: g.fin[0], label: 'Escuchar a Riso AI', quien: 'riso' } });
+      ui.decir({ texto: g.rol + ':', ej: [g.fin], audio: { src: g.audioFin, texto: g.fin[0], label: 'Escuchar', quien: 'riso' } });
       var rs = resumen(g, res, ctx.perfil, ctx.plan, ctx);
       ui.decir({ texto: rs.texto });
       var ops = rs.boton ? [rs.boton] : [], otros = guionesPara(ctx.plan, ctx.perfil).filter(function (x) { return x.id !== g.id; });

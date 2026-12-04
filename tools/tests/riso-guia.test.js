@@ -308,12 +308,12 @@ test('lote de audios para tools/audio: voz correcta por frase, textos que pasan 
   const L = G.loteAudios();
   assert.strictEqual(L.lote, 'conversaciones-riso'); assert.strictEqual(L.items.length, 110);
   const voces = {}; L.items.forEach(i => { voces[i.voz] = (voces[i.voz] || 0) + 1; });
-  assert.deepStrictEqual(voces, { riso: 60, 'academia-f': 25, 'academia-m': 25 });
+  assert.deepStrictEqual(voces, { 'ejercicios-m1': 30, 'ejercicios-f1': 30, 'academia-f': 25, 'academia-m': 25 });
   // la voz de Riso solo para Riso; las respuestas modelo, con las voces del sitio
-  L.items.forEach(i => assert.ok(/-riso\.mp3$/.test(i.destino) === (i.voz === 'riso'), i.destino + ' ' + i.voz));
+  L.items.forEach(i => assert.ok(i.voz !== 'riso' && /-riso\.mp3$/.test(i.destino) === /^ejercicios-/.test(i.voz), i.destino + ' ' + i.voz));
   // las voces existen en tools/audio/audios.py con el estilo acordado
   const py = fs.readFileSync(path.join(root, 'tools', 'audio', 'audios.py'), 'utf8');
-  assert.ok(/'riso':\s*\{'motor': 'kokoro', 'estilo': \('em_alex', 'am_liam'\)/.test(py) && /'academia-f':\s*\{'motor': 'kokoro', 'estilo': 'af_heart'/.test(py) && /'academia-m':\s*\{'motor': 'kokoro', 'estilo': 'am_michael'/.test(py));
+  assert.ok(/'ejercicios-m1':\s*\{'motor': 'kokoro', 'estilo': 'am_fenrir'/.test(py) && /'ejercicios-f1':\s*\{'motor': 'kokoro', 'estilo': 'af_bella'/.test(py) && /'academia-f':\s*\{'motor': 'kokoro', 'estilo': 'af_heart'/.test(py) && /'academia-m':\s*\{'motor': 'kokoro', 'estilo': 'am_michael'/.test(py));
   // controles de texto de tools/audio/calidad.py: sin números, siglas, símbolos ni palabras con dos pronunciaciones (pasarían a «revisar»)
   const cal = fs.readFileSync(path.join(root, 'tools', 'audio', 'calidad.py'), 'utf8');
   const het = new Set(/HETERONIMOS = \{([^}]*)\}/.exec(cal)[1].match(/'([a-z]+)'/g).map(x => x.replace(/'/g, '')));
@@ -354,13 +354,13 @@ test('el guion entrega el audio: línea de Riso, respuesta modelo (también con 
   const ui = { decir: r => { if (r.audio) audios.push(r.audio); }, alumno: () => {}, opciones: o => { log.ops = o; }, escribir: f => { log.escribir = f; }, fin: () => {} };
   const g = G.guion('farmacia');
   G.correr(ui, g, { plan: 'miembro', perfil: P({ member: true }) });
-  assert.deepStrictEqual(audios[0], { src: 'audio/riso/conv/farmacia-1-riso.mp3', texto: g.turnos[0].en, label: 'Escuchar a Riso AI', quien: 'riso' });
+  assert.deepStrictEqual(audios[0], { src: 'audio/riso/conv/farmacia-1-riso.mp3', texto: g.turnos[0].en, label: 'Escuchar', quien: 'riso' });
   log.ops.find(o => /pain of head/.test(o.label)).fn();
   assert.deepStrictEqual(audios[1], { src: 'audio/riso/conv/farmacia-1-modelo.mp3', texto: 'I have a bad headache.', label: 'Escuchar la respuesta', quien: 'modelo' });
   log.ops.find(o => /No sé/.test(o.label)).fn();
   assert.strictEqual(audios[3].src, 'audio/riso/conv/farmacia-2-modelo.mp3'); assert.strictEqual(audios[3].texto, 'Since yesterday morning.');
   log.ops.find(o => /not allergic to anything/.test(o.label)).fn(); log.escribir('How often should I take it?'); log.ops.find(o => /that is clear/.test(o.label)).fn();
-  assert.deepStrictEqual(audios[audios.length - 1], { src: 'audio/riso/conv/farmacia-fin-riso.mp3', texto: g.fin[0], label: 'Escuchar a Riso AI', quien: 'riso' });
+  assert.deepStrictEqual(audios[audios.length - 1], { src: 'audio/riso/conv/farmacia-fin-riso.mp3', texto: g.fin[0], label: 'Escuchar', quien: 'riso' });
   assert.strictEqual(audios.filter(a => a.quien === 'riso').length, 6); assert.strictEqual(audios.filter(a => a.quien === 'modelo').length, 5);
 });
 test('menú de conversaciones (ui.lista): ordenado por nivel; gratis ve 1 libre y 9 con candado; miembro, las 10', () => {

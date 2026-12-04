@@ -93,5 +93,1985 @@
    "prueba-sistema"
   ],
   "fecha": "2026-12-02"
+ },
+ "58109d6aae24a5": {
+  "texto": "Hi there! What can I get for you today?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈaɪ ðˈɛɹ! wˌʌt kæn aɪ ɡɛt fɔːɹ juː tədˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-1-riso.mp3",
+  "staging": "private/audio-staging/58109d6aae24a5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0b032426dd8ebb": {
+  "texto": "Can I have a coffee with milk, please?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kæn aɪ hæv ɐ kˈɔfi wɪð mˈɪlk, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-1-modelo.mp3",
+  "staging": "private/audio-staging/0b032426dd8ebb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "91ff23292dc5a8": {
+  "texto": "Sure. What size would you like: small, medium or large?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. wˌʌt sˈaɪz wʊd juː lˈaɪk: smˈɔːl, mˈiːdiəm ɔːɹ lˈɑːɹdʒ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-2-riso.mp3",
+  "staging": "private/audio-staging/91ff23292dc5a8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.12,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "cef0c609dc3f48": {
+  "texto": "A medium, please.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ mˈiːdiəm, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-2-modelo.mp3",
+  "staging": "private/audio-staging/cef0c609dc3f48.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.51,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "52b52c31ac1a0b": {
+  "texto": "Is that for here or to go?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɪz ðæt fɔːɹ hˈɪɹ ɔːɹ tə ɡˈoʊ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-3-riso.mp3",
+  "staging": "private/audio-staging/52b52c31ac1a0b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ef011bc88c0f78": {
+  "texto": "To go, please.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tə ɡˈoʊ, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-3-modelo.mp3",
+  "staging": "private/audio-staging/ef011bc88c0f78.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.13,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "17ce20f9059631": {
+  "texto": "Would you like anything else?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wʊd juː lˈaɪk ˈɛnɪθˌɪŋ ˈɛls?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-4-riso.mp3",
+  "staging": "private/audio-staging/17ce20f9059631.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "d1529b0dc3a93e": {
+  "texto": "No, thank you. That's all.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, θˈæŋk juː. ðæts ˈɔːl.",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-4-modelo.mp3",
+  "staging": "private/audio-staging/d1529b0dc3a93e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2e837090d4ad7c": {
+  "texto": "That's four fifty. How would you like to pay?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ðæts fˈɔːɹ fˈɪfti. hˌaʊ wʊd juː lˈaɪk tə pˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-5-riso.mp3",
+  "staging": "private/audio-staging/2e837090d4ad7c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9c6413107a2dd0": {
+  "texto": "By card, please.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "baɪ kˈɑːɹd, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-5-modelo.mp3",
+  "staging": "private/audio-staging/9c6413107a2dd0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9652254d457c8b": {
+  "texto": "Here you go. Have a great day!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈɪɹ juː ɡˈoʊ. hæv ɐ ɡɹˈeɪt dˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-fin-riso.mp3",
+  "staging": "private/audio-staging/9652254d457c8b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "6f00e921f3e913": {
+  "texto": "Good morning. Please, tell me a little about yourself.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd mˈɔːɹnɪŋ. plˈiːz, tˈɛl mˌiː ɐ lˈɪɾəl ɐbˌaʊt jɔːɹsˈɛlf.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-1-riso.mp3",
+  "staging": "private/audio-staging/6f00e921f3e913.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3730d139e78d64": {
+  "texto": "I'm a sales assistant with three years of experience.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm ɐ sˈeɪlz ɐsˈɪstənt wɪð θɹˈiː jˈɪɹz ʌv ɛkspˈiəɹɪəns.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-1-modelo.mp3",
+  "staging": "private/audio-staging/3730d139e78d64.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.5,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "cd4d13844f6392": {
+  "texto": "Why do you want to work with us?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˌaɪ dˈuː juː wˈɔnt tə wˈɜːk wɪð ˌʌs?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-2-riso.mp3",
+  "staging": "private/audio-staging/cd4d13844f6392.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4d34eb2edc3f1e": {
+  "texto": "I want to learn and grow with your company.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɔnt tə lˈɜːn ænd ɡɹˈoʊ wɪð jʊɹ kˈʌmpəni.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-2-modelo.mp3",
+  "staging": "private/audio-staging/4d34eb2edc3f1e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "cd0499c23b726a": {
+  "texto": "What is your biggest strength?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˌʌt ɪz jʊɹ bˈɪɡɪst stɹˈɛŋθ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-3-riso.mp3",
+  "staging": "private/audio-staging/cd0499c23b726a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "212181ae98a477": {
+  "texto": "I work well in a team and I learn fast.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɜːk wˈɛl ɪn ɐ tˈiːm ænd aɪ lˈɜːn fˈæst.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-3-modelo.mp3",
+  "staging": "private/audio-staging/212181ae98a477.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.71,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "91fdad6d57d58d": {
+  "texto": "Where did you work before?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˌɛɹ dˈɪd juː wˈɜːk bᵻfˈɔːɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-4-riso.mp3",
+  "staging": "private/audio-staging/91fdad6d57d58d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "fbdcafdb5d5f15": {
+  "texto": "I worked at a clothing store for two years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɜːkt æɾə klˈoʊðɪŋ stˈɔːɹ fɔːɹ tˈuː jˈɪɹz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-4-modelo.mp3",
+  "staging": "private/audio-staging/fbdcafdb5d5f15.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "96be4a29ea9038": {
+  "texto": "Do you have any questions for me?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˌɛni kwˈɛstʃənz fɔːɹ mˌiː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-5-riso.mp3",
+  "staging": "private/audio-staging/96be4a29ea9038.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3f64add5b69cea": {
+  "texto": "Yes. What are the working hours?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs. wˌʌt ɑːɹ ðə wˈɜːkɪŋ ˈaʊɚz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-5-modelo.mp3",
+  "staging": "private/audio-staging/3f64add5b69cea.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2aacc96d47b14c": {
+  "texto": "Thank you for coming. We will call you next week.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "θˈæŋk juː fɔːɹ kˈʌmɪŋ. wiː wɪl kˈɔːl juː nˈɛkst wˈiːk.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-fin-riso.mp3",
+  "staging": "private/audio-staging/2aacc96d47b14c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "279d2264caa9a6": {
+  "texto": "Good afternoon. May I see your passport, please?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˌæftɚnˈuːn. mˈeɪ aɪ sˈiː jʊɹ pˈæspɔːɹt, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-1-riso.mp3",
+  "staging": "private/audio-staging/279d2264caa9a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b668f8c9e8a565": {
+  "texto": "Of course. Here you are.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʌv kˈɔːɹs. hˈɪɹ juː ɑːɹ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-1-modelo.mp3",
+  "staging": "private/audio-staging/b668f8c9e8a565.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1f2f817885eeb2": {
+  "texto": "What is the purpose of your visit?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˌʌt ɪz ðə pˈɜːpəs ʌv jʊɹ vˈɪzɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-2-riso.mp3",
+  "staging": "private/audio-staging/1f2f817885eeb2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "21e82d2b42dd45": {
+  "texto": "I'm here on vacation.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm hˈɪɹ ˌɔn veɪkˈeɪʃən.",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-2-modelo.mp3",
+  "staging": "private/audio-staging/21e82d2b42dd45.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e1e83325e52449": {
+  "texto": "How long are you going to stay?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ ɑːɹ juː ɡˌoʊɪŋ tə stˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-3-riso.mp3",
+  "staging": "private/audio-staging/e1e83325e52449.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "8b1de3b06759c4": {
+  "texto": "For two weeks.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fɔːɹ tˈuː wˈiːks.",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-3-modelo.mp3",
+  "staging": "private/audio-staging/8b1de3b06759c4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.08,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "44799b7b54b428": {
+  "texto": "Where are you staying?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˌɛɹ ɑːɹ juː stˈeɪɪŋ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-4-riso.mp3",
+  "staging": "private/audio-staging/44799b7b54b428.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4a926150cc8cf2": {
+  "texto": "I'm staying at a hotel downtown.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm stˈeɪɪŋ æɾə hoʊtˈɛl dˈaʊntaʊn.",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-4-modelo.mp3",
+  "staging": "private/audio-staging/4a926150cc8cf2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ce1622a1add187": {
+  "texto": "Do you have anything to declare?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˈɛnɪθˌɪŋ tə dᵻklˈɛɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-5-riso.mp3",
+  "staging": "private/audio-staging/ce1622a1add187.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "44271c76f5cb9e": {
+  "texto": "No, I have nothing to declare.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, aɪ hæv nˈʌθɪŋ tə dᵻklˈɛɹ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-5-modelo.mp3",
+  "staging": "private/audio-staging/44271c76f5cb9e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b85424e7aedca8": {
+  "texto": "Welcome to the United States. Enjoy your stay!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˈɛlkʌm tə ðə juːnˈaɪɾᵻd stˈeɪts. ɛndʒˈɔɪ jʊɹ stˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-fin-riso.mp3",
+  "staging": "private/audio-staging/b85424e7aedca8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.95,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "02166a10082e5c": {
+  "texto": "Hi! Are you looking for anything in particular?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈaɪ! ɑːɹ juː lˈʊkɪŋ fɔːɹ ˈɛnɪθˌɪŋ ɪn pɚtˈɪkjʊlɚ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-1-riso.mp3",
+  "staging": "private/audio-staging/02166a10082e5c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4066681cc089bf": {
+  "texto": "Yes, I'm looking for a jacket.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪm lˈʊkɪŋ fɚɹə dʒˈækɪt.",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-1-modelo.mp3",
+  "staging": "private/audio-staging/4066681cc089bf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4401dedd25b96d": {
+  "texto": "Sure. The jackets are over here. Which size do you need?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. ðə dʒˈækɪts ɑːɹ ˌoʊvɚ hˈɪɹ. wˌɪtʃ sˈaɪz dˈuː juː nˈiːd?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-2-riso.mp3",
+  "staging": "private/audio-staging/4401dedd25b96d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1b5e599a4dc644": {
+  "texto": "I usually wear a small.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːʒuːəli wˈɛɹ ɐ smˈɔːl.",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-2-modelo.mp3",
+  "staging": "private/audio-staging/1b5e599a4dc644.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ff03d91a621a83": {
+  "texto": "This one is a small. Would you like to try it on?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ðˈɪswˌʌn ɪz ɐ smˈɔːl. wʊd juː lˈaɪk tə tɹˈaɪ ɪɾ ˈɔn?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-3-riso.mp3",
+  "staging": "private/audio-staging/ff03d91a621a83.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.62,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0dc6fe51bcec7a": {
+  "texto": "Yes, please. Where are the fitting rooms?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, plˈiːz. wˌɛɹ ɑːɹ ðə fˈɪɾɪŋ ɹˈuːmz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-3-modelo.mp3",
+  "staging": "private/audio-staging/0dc6fe51bcec7a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.47,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "030c2cb6810692": {
+  "texto": "How does it fit?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˌaʊ dˈʌz ɪt fˈɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-4-riso.mp3",
+  "staging": "private/audio-staging/030c2cb6810692.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.27,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "56be47b42538ce": {
+  "texto": "It is a little big. Do you have a smaller size?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ɐ lˈɪɾəl bˈɪɡ. dˈuː juː hæv ɐ smˈɔːlɚ sˈaɪz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-4-modelo.mp3",
+  "staging": "private/audio-staging/56be47b42538ce.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.71,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e399252aa23584": {
+  "texto": "Good news, we have it in extra small. Will you take it?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd nˈuːz, wiː hæv ɪɾ ɪn ˈɛkstɹə smˈɔːl. wɪl juː tˈeɪk ɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-5-riso.mp3",
+  "staging": "private/audio-staging/e399252aa23584.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3d2b013d6d09b4": {
+  "texto": "Yes, I'll take it. How much is this jacket?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪl tˈeɪk ɪt. hˌaʊ mˈʌtʃ ɪz ðɪs dʒˈækɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-5-modelo.mp3",
+  "staging": "private/audio-staging/3d2b013d6d09b4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e8f31d87e41ee4": {
+  "texto": "It is thirty dollars. You can pay at the register.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz θˈɜːɾi dˈɑːlɚz. juː kæn pˈeɪ æt ðə ɹˈɛdʒɪstɚ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-fin-riso.mp3",
+  "staging": "private/audio-staging/e8f31d87e41ee4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b7d9bdafa89d0e": {
+  "texto": "Good evening! How can I help you tonight?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˈiːvnɪŋ! hˌaʊ kæn aɪ hˈɛlp juː tənˈaɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-1-riso.mp3",
+  "staging": "private/audio-staging/b7d9bdafa89d0e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "016979854aed41": {
+  "texto": "Hi. I have a reservation under the name Rivera.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈaɪ. aɪ hæv ɐ ɹˌɛzɚvˈeɪʃən ˌʌndɚ ðə nˈeɪm ɹɪvˈɛɹə.",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-1-modelo.mp3",
+  "staging": "private/audio-staging/016979854aed41.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "f5b01aa12b83f1": {
+  "texto": "Perfect. How many nights are you staying with us?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "pˈɜːfɛkt. hˌaʊ mˈɛni nˈaɪts ɑːɹ juː stˈeɪɪŋ wɪð ˌʌs?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-2-riso.mp3",
+  "staging": "private/audio-staging/f5b01aa12b83f1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b951a898981e84": {
+  "texto": "For three nights, please.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fɔːɹ θɹˈiː nˈaɪts, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-2-modelo.mp3",
+  "staging": "private/audio-staging/b951a898981e84.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "df01f23f1b5a68": {
+  "texto": "Can I have your passport and a credit card, please?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "kæn aɪ hæv jʊɹ pˈæspɔːɹt ænd ɐ kɹˈɛdɪt kˈɑːɹd, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-3-riso.mp3",
+  "staging": "private/audio-staging/df01f23f1b5a68.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3b8120abed1377": {
+  "texto": "Sure. Here they are.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. hˈɪɹ ðeɪ ɑːɹ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-3-modelo.mp3",
+  "staging": "private/audio-staging/3b8120abed1377.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "874ff4421bc2e2": {
+  "texto": "Your room is four twelve, on the fourth floor. What else can I tell you?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "jʊɹ ɹˈuːm ɪz fˈɔːɹ twˈɛlv, ɔnðə fˈɔːɹθ flˈɔːɹ. wˌʌt ˈɛls kæn aɪ tˈɛl juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-4-riso.mp3",
+  "staging": "private/audio-staging/874ff4421bc2e2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.74,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "6971748b5380f8": {
+  "texto": "What time is breakfast?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt tˈaɪm ɪz bɹˈɛkfəst?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-4-modelo.mp3",
+  "staging": "private/audio-staging/6971748b5380f8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b5a9d70c49e890": {
+  "texto": "It is from seven to ten in the restaurant. Do you need help with your bags?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz fɹʌm sˈɛvən tə tˈɛn ɪnðə ɹˈɛstɹɑːnt. dˈuː juː nˈiːd hˈɛlp wɪð jʊɹ bˈæɡz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-5-riso.mp3",
+  "staging": "private/audio-staging/b5a9d70c49e890.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.03,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "bae15945e6b516": {
+  "texto": "No, thanks. I can carry them myself.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, θˈæŋks. aɪ kæn kˈæɹi ðˌɛm maɪsˈɛlf.",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-5-modelo.mp3",
+  "staging": "private/audio-staging/bae15945e6b516.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9b619b260b20ec": {
+  "texto": "Here is your key card. Have a good night!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈɪɹ ɪz jʊɹ kˈiː kˈɑːɹd. hæv ɐ ɡˈʊd nˈaɪt!",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-fin-riso.mp3",
+  "staging": "private/audio-staging/9b619b260b20ec.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "eacaaccdf3ec10": {
+  "texto": "Good evening. How many people are in your group?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˈiːvnɪŋ. hˌaʊ mˈɛni pˈiːpəl ɑːɹ ɪn jʊɹ ɡɹˈuːp?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-1-riso.mp3",
+  "staging": "private/audio-staging/eacaaccdf3ec10.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "fc5bd306e74769": {
+  "texto": "Just two of us. A table for two, please.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dʒˈʌst tˈuː ʌv ˌʌs. ɐ tˈeɪbəl fɔːɹ tˈuː, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-1-modelo.mp3",
+  "staging": "private/audio-staging/fc5bd306e74769.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.95,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "507e8cbc403a37": {
+  "texto": "Here is the menu. Are you ready to order?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈɪɹ ɪz ðə mˈɛnjuː. ɑːɹ juː ɹˈɛdi tʊ ˈɔːɹdɚ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-2-riso.mp3",
+  "staging": "private/audio-staging/507e8cbc403a37.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "efc55dc319956a": {
+  "texto": "I'll have the chicken with rice, please.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪl hæv ðə tʃˈɪkɪn wɪð ɹˈaɪs, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-2-modelo.mp3",
+  "staging": "private/audio-staging/efc55dc319956a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "025d486b6c4e07": {
+  "texto": "Great choice. And what would you like to drink?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡɹˈeɪt tʃˈɔɪs. ænd wʌt wʊd juː lˈaɪk tə dɹˈɪŋk?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-3-riso.mp3",
+  "staging": "private/audio-staging/025d486b6c4e07.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e4750418faaa8a": {
+  "texto": "Just water for me, thanks.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dʒˈʌst wˈɔːɾɚ fɔːɹ mˌiː, θˈæŋks.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-3-modelo.mp3",
+  "staging": "private/audio-staging/e4750418faaa8a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "dcb58f904ca831": {
+  "texto": "How is everything with your meal?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˌaʊ ɪz ˈɛvɹɪθˌɪŋ wɪð jʊɹ mˈiːl?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-4-riso.mp3",
+  "staging": "private/audio-staging/dcb58f904ca831.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "441d39f500cad2": {
+  "texto": "Everything is delicious, thank you.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɛvɹɪθˌɪŋ ɪz dᵻlˈɪʃəs, θˈæŋk juː.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-4-modelo.mp3",
+  "staging": "private/audio-staging/441d39f500cad2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e9ea8643254952": {
+  "texto": "I am glad you like it. Can I bring you some dessert?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "aɪɐm ɡlˈæd juː lˈaɪk ɪt. kæn aɪ bɹˈɪŋ juː sˌʌm dɪzˈɜːt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-5-riso.mp3",
+  "staging": "private/audio-staging/e9ea8643254952.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "d5bcc2daf44dac": {
+  "texto": "No dessert, thanks. Could we have the check, please?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ dɪzˈɜːt, θˈæŋks. kʊd wiː hæv ðə tʃˈɛk, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-5-modelo.mp3",
+  "staging": "private/audio-staging/d5bcc2daf44dac.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.12,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9cbee6c0aa5f10": {
+  "texto": "Sure thing. I will bring it right away.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ θˈɪŋ. aɪ wɪl bɹˈɪŋ ɪt ɹˈaɪt ɐwˈeɪ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-fin-riso.mp3",
+  "staging": "private/audio-staging/9cbee6c0aa5f10.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0de16596aeec88": {
+  "texto": "You look a little lost. Do you need some help?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "juː lˈʊk ɐ lˈɪɾəl lˈɔst. dˈuː juː nˈiːd sˌʌm hˈɛlp?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-1-riso.mp3",
+  "staging": "private/audio-staging/0de16596aeec88.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "32999abfa00e29": {
+  "texto": "Yes, please. Is there a subway station near here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, plˈiːz. ɪz ðɛɹ ɐ sˈʌbweɪ stˈeɪʃən nˌɪɹ hˈɪɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-1-modelo.mp3",
+  "staging": "private/audio-staging/32999abfa00e29.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2d4f89e4e31ab6": {
+  "texto": "Yes, there is one. Walk straight for two blocks and then turn left.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "jˈɛs, ðˈɛɹ ɪz wˌʌn. wˈɔːk stɹˈeɪt fɔːɹ tˈuː blˈɑːks ænd ðˈɛn tˈɜːn lˈɛft.",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-2-riso.mp3",
+  "staging": "private/audio-staging/2d4f89e4e31ab6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.41,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "529ec8d5e4acc6": {
+  "texto": "So, two blocks and then left?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈoʊ, tˈuː blˈɑːks ænd ðˈɛn lˈɛft?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-2-modelo.mp3",
+  "staging": "private/audio-staging/529ec8d5e4acc6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "faceebaaa26c75": {
+  "texto": "That is right. You will see it next to a big bank. Is it your first time in the city?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ðæt ɪz ɹˈaɪt. juː wɪl sˈiː ɪt nˈɛkst tʊ ɐ bˈɪɡ bˈæŋk. ɪz ɪt jʊɹ fˈɜːst tˈaɪm ɪnðə sˈɪɾi?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-3-riso.mp3",
+  "staging": "private/audio-staging/faceebaaa26c75.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.27,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "6a0cac411a9895": {
+  "texto": "Yes, I arrived here two days ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪ ɚɹˈaɪvd hˈɪɹ tˈuː dˈeɪz ɐɡˈoʊ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-3-modelo.mp3",
+  "staging": "private/audio-staging/6a0cac411a9895.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1f554021fb5078": {
+  "texto": "Nice! Do you have any other questions?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "nˈaɪs! dˈuː juː hæv ˌɛni ˈʌðɚ kwˈɛstʃənz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-4-riso.mp3",
+  "staging": "private/audio-staging/1f554021fb5078.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "97b163e236ac08": {
+  "texto": "How long does it take to walk there?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ dˈʌz ɪt tˈeɪk tə wˈɔːk ðˈɛɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-4-modelo.mp3",
+  "staging": "private/audio-staging/97b163e236ac08.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4f84073c32a2d0": {
+  "texto": "About ten minutes on foot. Anything else?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɐbˌaʊt tˈɛn mˈɪnɪts ˌɔn fˈʊt. ˈɛnɪθˌɪŋ ˈɛls?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-5-riso.mp3",
+  "staging": "private/audio-staging/4f84073c32a2d0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9fd132e478209b": {
+  "texto": "No, that is everything. You have been very kind.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, ðæt ɪz ˈɛvɹɪθˌɪŋ. juː hɐvbɪn vˈɛɹi kˈaɪnd.",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-5-modelo.mp3",
+  "staging": "private/audio-staging/9fd132e478209b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.78,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ffed9207178225": {
+  "texto": "My pleasure. Enjoy the city!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "maɪ plˈɛʒɚ. ɛndʒˈɔɪ ðə sˈɪɾi!",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-fin-riso.mp3",
+  "staging": "private/audio-staging/ffed9207178225.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "062582edcd51b9": {
+  "texto": "Hello. What seems to be the problem today?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "həlˈoʊ. wˌʌt sˈiːmz təbi ðə pɹˈɑːbləm tədˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-1-riso.mp3",
+  "staging": "private/audio-staging/062582edcd51b9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9dc3abb7091dd5": {
+  "texto": "I have a bad headache.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv ɐ bˈæd hˈɛdeɪk.",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-1-modelo.mp3",
+  "staging": "private/audio-staging/9dc3abb7091dd5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ba697db69fb8ed": {
+  "texto": "I am sorry to hear that. How long have you had it?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "aɪɐm sˈɑːɹi tə hˈɪɹ ðˈæt. hˌaʊ lˈɔŋ hˈæv juː hˌædɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-2-riso.mp3",
+  "staging": "private/audio-staging/ba697db69fb8ed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "448870e5b0a838": {
+  "texto": "Since yesterday morning.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɪns jˈɛstɚdˌeɪ mˈɔːɹnɪŋ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-2-modelo.mp3",
+  "staging": "private/audio-staging/448870e5b0a838.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "038d5cf08d8bb0": {
+  "texto": "Do you have any allergies to medicine?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˌɛni ˈælɚdʒiz tə mˈɛdəsən?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-3-riso.mp3",
+  "staging": "private/audio-staging/038d5cf08d8bb0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "eced84619a965d": {
+  "texto": "No, I am not allergic to anything.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, aɪɐm nˌɑːt ɐlˈɜːdʒɪk tʊ ˈɛnɪθˌɪŋ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-3-modelo.mp3",
+  "staging": "private/audio-staging/eced84619a965d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "27616fb173d52a": {
+  "texto": "Then I recommend this one. Do you have any questions about it?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ðˈɛn aɪ ɹˌɛkəmˈɛnd ðˈɪswˌʌn. dˈuː juː hæv ˌɛni kwˈɛstʃənz ɐbˈaʊt ɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-4-riso.mp3",
+  "staging": "private/audio-staging/27616fb173d52a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.24,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b7a20aca304562": {
+  "texto": "How often should I take it?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ ˈɔfən ʃˌʊd aɪ tˈeɪk ɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-4-modelo.mp3",
+  "staging": "private/audio-staging/b7a20aca304562.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.63,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "d6ba9366323db2": {
+  "texto": "One pill every eight hours, with some food. Is that clear?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "wˈʌn pˈɪl ˈɛvɹi ˈeɪt ˈaʊɚz, wɪð sˌʌm fˈuːd. ɪz ðæt klˈɪɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-5-riso.mp3",
+  "staging": "private/audio-staging/d6ba9366323db2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.36,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "98de6652de3729": {
+  "texto": "Yes, that is clear. Thanks for your help.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, ðæt ɪz klˈɪɹ. θˈæŋks fɔːɹ jʊɹ hˈɛlp.",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-5-modelo.mp3",
+  "staging": "private/audio-staging/98de6652de3729.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.57,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "45fe73e96e7077": {
+  "texto": "You are welcome. I hope you feel better soon!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "juː ɑːɹ wˈɛlkʌm. aɪ hˈoʊp juː fˈiːl bˈɛɾɚ sˈuːn!",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-fin-riso.mp3",
+  "staging": "private/audio-staging/45fe73e96e7077.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e7243aa405153f": {
+  "texto": "Hi, I don't think we have met. I'm Riso, and I know Maria from work.",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "hˈaɪ, aɪ dˈoʊnt θˈɪŋk wiː hæv mˈɛt. aɪm ɹˈaɪzoʊ, ænd aɪ nˈoʊ mɚɹˈiːə fɹʌm wˈɜːk.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-1-riso.mp3",
+  "staging": "private/audio-staging/e7243aa405153f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.89,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1f1b7213f8ea87": {
+  "texto": "Nice to meet you, Riso. I'm Carla.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈaɪs tə mˈiːt juː, ɹˈaɪzoʊ. aɪm kˈɑːɹlə.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-1-modelo.mp3",
+  "staging": "private/audio-staging/1f1b7213f8ea87.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "6d10ebeeaaeb6a": {
+  "texto": "So, what do you do?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "sˈoʊ, wˌʌt dˈuː juː dˈuː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-2-riso.mp3",
+  "staging": "private/audio-staging/6d10ebeeaaeb6a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "521a53e9f14dbd": {
+  "texto": "I work as a nurse at a hospital.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɜːk æz ɐ nˈɜːs æɾə hˈɑːspɪɾəl.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-2-modelo.mp3",
+  "staging": "private/audio-staging/521a53e9f14dbd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "789230d0b573b1": {
+  "texto": "Oh, that sounds interesting. How long have you been working there?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ˈoʊ, ðæt sˈaʊndz ˈɪntɹɛstɪŋ. hˌaʊ lˈɔŋ hæv juː bˌɪn wˈɜːkɪŋ ðˈɛɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-3-riso.mp3",
+  "staging": "private/audio-staging/789230d0b573b1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.19,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "82a13bfa8778de": {
+  "texto": "I have been working there for five years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hɐvbɪn wˈɜːkɪŋ ðɛɹ fɔːɹ fˈaɪv jˈɪɹz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-3-modelo.mp3",
+  "staging": "private/audio-staging/82a13bfa8778de.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ae59b55942a10d": {
+  "texto": "And what do you like to do in your free time?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ænd wʌt dˈuː juː lˈaɪk tə dˈuː ɪn jʊɹ fɹˈiː tˈaɪm?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-4-riso.mp3",
+  "staging": "private/audio-staging/ae59b55942a10d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "c0e740d662c4c3": {
+  "texto": "I like cooking and watching movies.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ lˈaɪk kˈʊkɪŋ ænd wˈɑːtʃɪŋ mˈuːvɪz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-4-modelo.mp3",
+  "staging": "private/audio-staging/c0e740d662c4c3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "bef396f40559da": {
+  "texto": "That is great. Would you like to join our cooking club on Saturday?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ðæt ɪz ɡɹˈeɪt. wʊd juː lˈaɪk tə dʒˈɔɪn ˌaʊɚ kˈʊkɪŋ klˈʌb ˌɔn sˈæɾɚdˌeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-5-riso.mp3",
+  "staging": "private/audio-staging/bef396f40559da.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.38,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e9b918c564a245": {
+  "texto": "I would love to! What time does it start?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʊd lˈʌv tuː! wˌʌt tˈaɪm dˈʌz ɪt stˈɑːɹt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-5-modelo.mp3",
+  "staging": "private/audio-staging/e9b918c564a245.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4552b430746099": {
+  "texto": "It starts at noon. See you there!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɪt stˈɑːɹts æt nˈuːn. sˈiː juː ðˈɛɹ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-fin-riso.mp3",
+  "staging": "private/audio-staging/4552b430746099.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3d43aa707fda24": {
+  "texto": "Good morning, Nova Design. Sam speaking. How may I help you?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡˈʊd mˈɔːɹnɪŋ, nˈoʊvə dɪzˈaɪn. sˈæm spˈiːkɪŋ. hˌaʊ mˈeɪ aɪ hˈɛlp juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-1-riso.mp3",
+  "staging": "private/audio-staging/3d43aa707fda24.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.46,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4e4ced1b6bbfe8": {
+  "texto": "Hi, I'm calling to schedule a meeting with Ana Torres.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈaɪ, aɪm kˈɔːlɪŋ tə skˈɛdʒuːl ɐ mˈiːɾɪŋ wɪð ˈɑːnə tˈɔɹəz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-1-modelo.mp3",
+  "staging": "private/audio-staging/4e4ced1b6bbfe8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.55,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "fe09c70dfa5d0a": {
+  "texto": "Of course. May I ask who is calling?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ʌv kˈɔːɹs. mˈeɪ aɪ ˈæsk hˌuː ɪz kˈɔːlɪŋ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-2-riso.mp3",
+  "staging": "private/audio-staging/fe09c70dfa5d0a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "72cc2b9ec6ab34": {
+  "texto": "This is Laura Gomez from Global Foods.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz lˈɔːɹə ɡˈoʊmɛz fɹʌm ɡlˈoʊbəl fˈuːdz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-2-modelo.mp3",
+  "staging": "private/audio-staging/72cc2b9ec6ab34.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9a5377df697c3c": {
+  "texto": "Thank you. Ana is free on Thursday at three or on Friday at ten. Which works better for you?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "θˈæŋk juː. ˈɑːnə ɪz fɹˈiː ˌɔn θˈɜːzdeɪ æt θɹˈiː ɔːɹ ˌɔn fɹˈaɪdeɪ æt tˈɛn. wˌɪtʃ wˈɜːks bˈɛɾɚ fɔːɹ juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-3-riso.mp3",
+  "staging": "private/audio-staging/9a5377df697c3c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.92,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "7b73286b6f58e7": {
+  "texto": "On Thursday at three, please.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˌɔn θˈɜːzdeɪ æt θɹˈiː, plˈiːz.",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-3-modelo.mp3",
+  "staging": "private/audio-staging/7b73286b6f58e7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "94e81752fec330": {
+  "texto": "Perfect. Could you spell your last name for me, please?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "pˈɜːfɛkt. kʊd juː spˈɛl jʊɹ lˈæst nˈeɪm fɔːɹ mˌiː, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-4-riso.mp3",
+  "staging": "private/audio-staging/94e81752fec330.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2a70b3a8b62497": {
+  "texto": "Sure. It is G, O, M, E, Z.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. ɪɾ ɪz dʒˈiː, ˈoʊ, ˈɛm, ˈiː, zˈiː.",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-4-modelo.mp3",
+  "staging": "private/audio-staging/2a70b3a8b62497.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "a96613d7bb7e3c": {
+  "texto": "Great. You are all set for Thursday at three. Anything else I can do?",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "ɡɹˈeɪt. juː ɑːɹ ˈɔːl sˈɛt fɔːɹ θˈɜːzdeɪ æt θɹˈiː. ˈɛnɪθˌɪŋ ˈɛls aɪ kæn dˈuː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-5-riso.mp3",
+  "staging": "private/audio-staging/a96613d7bb7e3c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.74,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "a86fe6b213a4ef": {
+  "texto": "Nothing else, thanks. I look forward to the meeting.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈʌθɪŋ ˈɛls, θˈæŋks. aɪ lˈʊk fˈɔːɹwɚd tə ðə mˈiːɾɪŋ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-5-modelo.mp3",
+  "staging": "private/audio-staging/a86fe6b213a4ef.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.14,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "b0592967577470": {
+  "texto": "Thank you for calling. Have a nice day!",
+  "voz": "riso",
+  "personaje": "riso",
+  "significado": null,
+  "fonemas": "θˈæŋk juː fɔːɹ kˈɔːlɪŋ. hæv ɐ nˈaɪs dˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-fin-riso.mp3",
+  "staging": "private/audio-staging/b0592967577470.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": false,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
  }
 }

@@ -189,7 +189,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     await sinDesborde(page, 'turno 1');
     // «Escuchar a Riso AI»: nada se descargó antes de tocarlo; el mp3 todavía no existe -> la voz del navegador
     assert.deepStrictEqual(page.__mp3 || [], [], 'sin descargas de audio antes de tocar');
-    await page.locator('.leobot-escuchar', { hasText: 'Escuchar a Riso AI' }).last().click();
+    await page.locator('.leobot-escuchar', { hasText: /Escuchar\s*$/ }).last().click();
     await page.waitForFunction(() => window.__voz.length === 1, null, { timeout: 4000 });
     assert.deepStrictEqual(await page.evaluate(() => window.__voz), ['Hi there! What can I get for you today?']);
     assert.deepStrictEqual(page.__mp3, ['audio/riso/conv/cafeteria-1-riso.mp3']);
@@ -264,9 +264,9 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
       const fin = await page.evaluate(() => [...document.querySelectorAll('.leobot-msg.bot')].slice(-3).map(x => x.textContent).join(' || '));
       assert.ok(fin.indexOf(G.fin) >= 0 && /5 a la primera/.test(fin) && /Frases para recordar/.test(fin), fin);
       // botones de escuchar: 6 de Riso y 5 de la respuesta en la conversación
-      const n = await page.evaluate(() => ({ r: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /Riso AI/.test(b.textContent)).length, m: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /respuesta/.test(b.textContent)).length }));
+      const n = await page.evaluate(() => ({ r: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /Escuchar\s*$/.test(b.textContent)).length, m: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /respuesta/.test(b.textContent)).length }));
       assert.deepStrictEqual(n, { r: 6, m: 5 });
-      await page.locator('.leobot-escuchar', { hasText: 'Escuchar a Riso AI' }).last().click();
+      await page.locator('.leobot-escuchar', { hasText: /Escuchar\s*$/ }).last().click();
       await page.waitForFunction(() => window.__voz.length === 1, null, { timeout: 4000 });
       assert.strictEqual(await page.evaluate(() => window.__voz[0]), G.fin);
       const bt = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()));
