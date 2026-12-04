@@ -106,7 +106,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.21,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -124,7 +124,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.94,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -142,7 +142,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.12,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -160,7 +160,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.51,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -178,7 +178,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.92,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -196,7 +196,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.13,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -214,7 +214,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.8,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -232,7 +232,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.68,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -250,7 +250,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -268,7 +268,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.2,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -286,7 +286,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.94,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -304,7 +304,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.74,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -322,7 +322,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.5,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -340,7 +340,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.78,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -358,7 +358,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.16,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -376,7 +376,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.78,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -394,7 +394,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.71,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -412,7 +412,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.66,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -430,7 +430,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.11,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -448,7 +448,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.94,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -466,7 +466,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.9,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -484,7 +484,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.52,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -502,7 +502,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.54,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -520,7 +520,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.46,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -538,7 +538,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.02,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -556,7 +556,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.7,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -574,7 +574,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.85,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -592,7 +592,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.08,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -610,7 +610,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.54,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -628,7 +628,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.28,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -646,7 +646,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.06,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -664,7 +664,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.9,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -682,7 +682,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.95,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -700,7 +700,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.66,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -718,7 +718,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.97,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -736,7 +736,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.93,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -754,7 +754,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.54,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -772,7 +772,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.62,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -790,7 +790,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.47,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -808,7 +808,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.27,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -826,7 +826,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.71,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -844,7 +844,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.22,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -862,7 +862,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.93,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -880,7 +880,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.83,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -898,7 +898,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.23,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -916,7 +916,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.83,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -934,7 +934,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.5,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -952,7 +952,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.68,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -970,7 +970,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.83,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -988,7 +988,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.2,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1006,7 +1006,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.74,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1024,7 +1024,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.58,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1042,7 +1042,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 4.03,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1060,7 +1060,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.33,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1078,7 +1078,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.3,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1096,7 +1096,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.42,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1114,7 +1114,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.95,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1132,7 +1132,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.3,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1150,7 +1150,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.99,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1168,7 +1168,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1186,7 +1186,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.7,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1204,7 +1204,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.06,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1222,7 +1222,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.97,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1240,7 +1240,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.9,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1258,7 +1258,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.12,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1276,7 +1276,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.26,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1294,7 +1294,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.26,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1312,7 +1312,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.9,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1330,7 +1330,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.41,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1348,7 +1348,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.97,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1366,7 +1366,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 4.27,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1384,7 +1384,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.14,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1402,7 +1402,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.18,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1420,7 +1420,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.14,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1438,7 +1438,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.4,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1456,7 +1456,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.78,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1474,7 +1474,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.09,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1492,7 +1492,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.45,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1510,7 +1510,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.58,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1528,7 +1528,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.74,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1546,7 +1546,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.49,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1564,7 +1564,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.23,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1582,7 +1582,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1600,7 +1600,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.24,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1618,7 +1618,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.63,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1636,7 +1636,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.36,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1654,7 +1654,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.57,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1672,7 +1672,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.54,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1690,7 +1690,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.89,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1708,7 +1708,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.33,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1726,7 +1726,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.46,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1744,7 +1744,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1762,7 +1762,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.19,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1780,7 +1780,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.04,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1798,7 +1798,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.28,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1816,7 +1816,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1834,7 +1834,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.38,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1852,7 +1852,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1870,7 +1870,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.09,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1888,7 +1888,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.46,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1906,7 +1906,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.55,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1924,7 +1924,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.18,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1942,7 +1942,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.35,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1960,7 +1960,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 4.92,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1978,7 +1978,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 1.99,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -1996,7 +1996,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.76,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -2014,7 +2014,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.09,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -2032,7 +2032,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.74,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -2050,7 +2050,7 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 3.14,
-  "aprobado": false,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
@@ -2068,7 +2068,1087 @@
   "estado": "ok",
   "motivos": [],
   "segundos": 2.18,
-  "aprobado": false,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "df125269bde5a7": {
+  "texto": "Hi there! What can I get for you today?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈaɪ ðˈɛɹ! wˌʌt kæn aɪ ɡɛt fɔːɹ juː tədˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-1-riso.mp3",
+  "staging": "private/audio-staging/df125269bde5a7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "43200a7f690f92": {
+  "texto": "Sure. What size would you like: small, medium or large?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. wˌʌt sˈaɪz wʊd juː lˈaɪk: smˈɔːl, mˈiːdiəm ɔːɹ lˈɑːɹdʒ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-2-riso.mp3",
+  "staging": "private/audio-staging/43200a7f690f92.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.14,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "e40fd204171520": {
+  "texto": "Is that for here or to go?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɪz ðæt fɔːɹ hˈɪɹ ɔːɹ tə ɡˈoʊ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-3-riso.mp3",
+  "staging": "private/audio-staging/e40fd204171520.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.39,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "5fbaa1b36f52fb": {
+  "texto": "Would you like anything else?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wʊd juː lˈaɪk ˈɛnɪθˌɪŋ ˈɛls?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-4-riso.mp3",
+  "staging": "private/audio-staging/5fbaa1b36f52fb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2b21b8f4c5b00a": {
+  "texto": "That's four fifty. How would you like to pay?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðæts fˈɔːɹ fˈɪfti. hˌaʊ wʊd juː lˈaɪk tə pˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-5-riso.mp3",
+  "staging": "private/audio-staging/2b21b8f4c5b00a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "d98802035f9f77": {
+  "texto": "Here you go. Have a great day!",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈɪɹ juː ɡˈoʊ. hæv ɐ ɡɹˈeɪt dˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/cafeteria-fin-riso.mp3",
+  "staging": "private/audio-staging/d98802035f9f77.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "97cc3efc33a524": {
+  "texto": "Good morning. Please, tell me a little about yourself.",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd mˈɔːɹnɪŋ. plˈiːz, tˈɛl mˌiː ɐ lˈɪɾəl ɐbˌaʊt jɔːɹsˈɛlf.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-1-riso.mp3",
+  "staging": "private/audio-staging/97cc3efc33a524.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.98,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2ed8194036f438": {
+  "texto": "Why do you want to work with us?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌaɪ dˈuː juː wˈɔnt tə wˈɜːk wɪð ˌʌs?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-2-riso.mp3",
+  "staging": "private/audio-staging/2ed8194036f438.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "dbbde35baf7971": {
+  "texto": "What is your biggest strength?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌʌt ɪz jʊɹ bˈɪɡɪst stɹˈɛŋθ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-3-riso.mp3",
+  "staging": "private/audio-staging/dbbde35baf7971.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.39,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "086e3a98c3a7c2": {
+  "texto": "Where did you work before?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌɛɹ dˈɪd juː wˈɜːk bᵻfˈɔːɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-4-riso.mp3",
+  "staging": "private/audio-staging/086e3a98c3a7c2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "739e7369d6df6f": {
+  "texto": "Do you have any questions for me?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˌɛni kwˈɛstʃənz fɔːɹ mˌiː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-5-riso.mp3",
+  "staging": "private/audio-staging/739e7369d6df6f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "d8d7f394a71d67": {
+  "texto": "Thank you for coming. We will call you next week.",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "θˈæŋk juː fɔːɹ kˈʌmɪŋ. wiː wɪl kˈɔːl juː nˈɛkst wˈiːk.",
+  "corregido": false,
+  "destino": "audio/riso/conv/entrevista-fin-riso.mp3",
+  "staging": "private/audio-staging/d8d7f394a71d67.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "252791a4361c97": {
+  "texto": "Good afternoon. May I see your passport, please?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˌæftɚnˈuːn. mˈeɪ aɪ sˈiː jʊɹ pˈæspɔːɹt, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-1-riso.mp3",
+  "staging": "private/audio-staging/252791a4361c97.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.47,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "15d564e624676b": {
+  "texto": "What is the purpose of your visit?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌʌt ɪz ðə pˈɜːpəs ʌv jʊɹ vˈɪzɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-2-riso.mp3",
+  "staging": "private/audio-staging/15d564e624676b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "08b67b433d9cf6": {
+  "texto": "How long are you going to stay?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ ɑːɹ juː ɡˌoʊɪŋ tə stˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-3-riso.mp3",
+  "staging": "private/audio-staging/08b67b433d9cf6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.51,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "70866618bdac31": {
+  "texto": "Where are you staying?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˌɛɹ ɑːɹ juː stˈeɪɪŋ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-4-riso.mp3",
+  "staging": "private/audio-staging/70866618bdac31.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.01,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3eb33c81085955": {
+  "texto": "Do you have anything to declare?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˈɛnɪθˌɪŋ tə dᵻklˈɛɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-5-riso.mp3",
+  "staging": "private/audio-staging/3eb33c81085955.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.63,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "66d6fdce97de8a": {
+  "texto": "Welcome to the United States. Enjoy your stay!",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˈɛlkʌm tə ðə juːnˈaɪɾᵻd stˈeɪts. ɛndʒˈɔɪ jʊɹ stˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/aeropuerto-fin-riso.mp3",
+  "staging": "private/audio-staging/66d6fdce97de8a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "a87156effe2424": {
+  "texto": "Hi! Are you looking for anything in particular?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈaɪ! ɑːɹ juː lˈʊkɪŋ fɔːɹ ˈɛnɪθˌɪŋ ɪn pɚtˈɪkjʊlɚ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-1-riso.mp3",
+  "staging": "private/audio-staging/a87156effe2424.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.57,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "4927dbc5a3d0e9": {
+  "texto": "Sure. The jackets are over here. Which size do you need?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ. ðə dʒˈækɪts ɑːɹ ˌoʊvɚ hˈɪɹ. wˌɪtʃ sˈaɪz dˈuː juː nˈiːd?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-2-riso.mp3",
+  "staging": "private/audio-staging/4927dbc5a3d0e9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "a4daee519b6a0d": {
+  "texto": "This one is a small. Would you like to try it on?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðˈɪswˌʌn ɪz ɐ smˈɔːl. wʊd juː lˈaɪk tə tɹˈaɪ ɪɾ ˈɔn?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-3-riso.mp3",
+  "staging": "private/audio-staging/a4daee519b6a0d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "ad638d7f6e1c99": {
+  "texto": "How does it fit?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˌaʊ dˈʌz ɪt fˈɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-4-riso.mp3",
+  "staging": "private/audio-staging/ad638d7f6e1c99.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.06,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "5080ac9b1c1d9f": {
+  "texto": "Good news, we have it in extra small. Will you take it?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd nˈuːz, wiː hæv ɪɾ ɪn ˈɛkstɹə smˈɔːl. wɪl juː tˈeɪk ɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-5-riso.mp3",
+  "staging": "private/audio-staging/5080ac9b1c1d9f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.26,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9d469b465fdd6b": {
+  "texto": "It is thirty dollars. You can pay at the register.",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz θˈɜːɾi dˈɑːlɚz. juː kæn pˈeɪ æt ðə ɹˈɛdʒɪstɚ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/compras-fin-riso.mp3",
+  "staging": "private/audio-staging/9d469b465fdd6b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3a407a94aadc1e": {
+  "texto": "Good evening! How can I help you tonight?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˈiːvnɪŋ! hˌaʊ kæn aɪ hˈɛlp juː tənˈaɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-1-riso.mp3",
+  "staging": "private/audio-staging/3a407a94aadc1e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "22fd14f606ced8": {
+  "texto": "Perfect. How many nights are you staying with us?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "pˈɜːfɛkt. hˌaʊ mˈɛni nˈaɪts ɑːɹ juː stˈeɪɪŋ wɪð ˌʌs?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-2-riso.mp3",
+  "staging": "private/audio-staging/22fd14f606ced8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "751653fa678ba7": {
+  "texto": "Can I have your passport and a credit card, please?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "kæn aɪ hæv jʊɹ pˈæspɔːɹt ænd ɐ kɹˈɛdɪt kˈɑːɹd, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-3-riso.mp3",
+  "staging": "private/audio-staging/751653fa678ba7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "32d05f5f700c28": {
+  "texto": "Your room is four twelve, on the fourth floor. What else can I tell you?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "jʊɹ ɹˈuːm ɪz fˈɔːɹ twˈɛlv, ɔnðə fˈɔːɹθ flˈɔːɹ. wˌʌt ˈɛls kæn aɪ tˈɛl juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-4-riso.mp3",
+  "staging": "private/audio-staging/32d05f5f700c28.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.89,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0134de2fdb302a": {
+  "texto": "It is from seven to ten in the restaurant. Do you need help with your bags?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz fɹʌm sˈɛvən tə tˈɛn ɪnðə ɹˈɛstɹɑːnt. dˈuː juː nˈiːd hˈɛlp wɪð jʊɹ bˈæɡz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-5-riso.mp3",
+  "staging": "private/audio-staging/0134de2fdb302a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.08,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0ddf42311faec4": {
+  "texto": "Here is your key card. Have a good night!",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈɪɹ ɪz jʊɹ kˈiː kˈɑːɹd. hæv ɐ ɡˈʊd nˈaɪt!",
+  "corregido": false,
+  "destino": "audio/riso/conv/hotel-fin-riso.mp3",
+  "staging": "private/audio-staging/0ddf42311faec4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "02def702dafbcd": {
+  "texto": "Good evening. How many people are in your group?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd ˈiːvnɪŋ. hˌaʊ mˈɛni pˈiːpəl ɑːɹ ɪn jʊɹ ɡɹˈuːp?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-1-riso.mp3",
+  "staging": "private/audio-staging/02def702dafbcd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "744213b0c95abe": {
+  "texto": "Here is the menu. Are you ready to order?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈɪɹ ɪz ðə mˈɛnjuː. ɑːɹ juː ɹˈɛdi tʊ ˈɔːɹdɚ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-2-riso.mp3",
+  "staging": "private/audio-staging/744213b0c95abe.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "eaace6a859d1e7": {
+  "texto": "Great choice. And what would you like to drink?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡɹˈeɪt tʃˈɔɪs. ænd wʌt wʊd juː lˈaɪk tə dɹˈɪŋk?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-3-riso.mp3",
+  "staging": "private/audio-staging/eaace6a859d1e7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "9aee6c7483a874": {
+  "texto": "How is everything with your meal?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˌaʊ ɪz ˈɛvɹɪθˌɪŋ wɪð jʊɹ mˈiːl?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-4-riso.mp3",
+  "staging": "private/audio-staging/9aee6c7483a874.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "55f970bf2fd948": {
+  "texto": "I am glad you like it. Can I bring you some dessert?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "aɪɐm ɡlˈæd juː lˈaɪk ɪt. kæn aɪ bɹˈɪŋ juː sˌʌm dɪzˈɜːt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-5-riso.mp3",
+  "staging": "private/audio-staging/55f970bf2fd948.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "c83a53715b7daf": {
+  "texto": "Sure thing. I will bring it right away.",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ʃˈʊɹ θˈɪŋ. aɪ wɪl bɹˈɪŋ ɪt ɹˈaɪt ɐwˈeɪ.",
+  "corregido": false,
+  "destino": "audio/riso/conv/restaurante-fin-riso.mp3",
+  "staging": "private/audio-staging/c83a53715b7daf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "458bb4230bd8fd": {
+  "texto": "You look a little lost. Do you need some help?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "juː lˈʊk ɐ lˈɪɾəl lˈɔst. dˈuː juː nˈiːd sˌʌm hˈɛlp?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-1-riso.mp3",
+  "staging": "private/audio-staging/458bb4230bd8fd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "022133947f1cf3": {
+  "texto": "Yes, there is one. Walk straight for two blocks and then turn left.",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "jˈɛs, ðˈɛɹ ɪz wˌʌn. wˈɔːk stɹˈeɪt fɔːɹ tˈuː blˈɑːks ænd ðˈɛn tˈɜːn lˈɛft.",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-2-riso.mp3",
+  "staging": "private/audio-staging/022133947f1cf3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.55,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "973a3deb3f9cfe": {
+  "texto": "That is right. You will see it next to a big bank. Is it your first time in the city?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðæt ɪz ɹˈaɪt. juː wɪl sˈiː ɪt nˈɛkst tʊ ɐ bˈɪɡ bˈæŋk. ɪz ɪt jʊɹ fˈɜːst tˈaɪm ɪnðə sˈɪɾi?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-3-riso.mp3",
+  "staging": "private/audio-staging/973a3deb3f9cfe.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.49,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0cf52b66f3cb90": {
+  "texto": "Nice! Do you have any other questions?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "nˈaɪs! dˈuː juː hæv ˌɛni ˈʌðɚ kwˈɛstʃənz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-4-riso.mp3",
+  "staging": "private/audio-staging/0cf52b66f3cb90.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2bfecc325dcf53": {
+  "texto": "About ten minutes on foot. Anything else?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɐbˌaʊt tˈɛn mˈɪnɪts ˌɔn fˈʊt. ˈɛnɪθˌɪŋ ˈɛls?",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-5-riso.mp3",
+  "staging": "private/audio-staging/2bfecc325dcf53.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "91e92b688eb669": {
+  "texto": "My pleasure. Enjoy the city!",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "maɪ plˈɛʒɚ. ɛndʒˈɔɪ ðə sˈɪɾi!",
+  "corregido": false,
+  "destino": "audio/riso/conv/direcciones-fin-riso.mp3",
+  "staging": "private/audio-staging/91e92b688eb669.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.61,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "26ffdf208420a6": {
+  "texto": "Hello. What seems to be the problem today?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "həlˈoʊ. wˌʌt sˈiːmz təbi ðə pɹˈɑːbləm tədˈeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-1-riso.mp3",
+  "staging": "private/audio-staging/26ffdf208420a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "863e15a953d4de": {
+  "texto": "I am sorry to hear that. How long have you had it?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "aɪɐm sˈɑːɹi tə hˈɪɹ ðˈæt. hˌaʊ lˈɔŋ hˈæv juː hˌædɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-2-riso.mp3",
+  "staging": "private/audio-staging/863e15a953d4de.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "f3a38f71c3cfa2": {
+  "texto": "Do you have any allergies to medicine?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ˌɛni ˈælɚdʒiz tə mˈɛdəsən?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-3-riso.mp3",
+  "staging": "private/audio-staging/f3a38f71c3cfa2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "0fea6ff4f73715": {
+  "texto": "Then I recommend this one. Do you have any questions about it?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðˈɛn aɪ ɹˌɛkəmˈɛnd ðˈɪswˌʌn. dˈuː juː hæv ˌɛni kwˈɛstʃənz ɐbˈaʊt ɪt?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-4-riso.mp3",
+  "staging": "private/audio-staging/0fea6ff4f73715.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "30e057d0d09ef7": {
+  "texto": "One pill every eight hours, with some food. Is that clear?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "wˈʌn pˈɪl ˈɛvɹi ˈeɪt ˈaʊɚz, wɪð sˌʌm fˈuːd. ɪz ðæt klˈɪɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-5-riso.mp3",
+  "staging": "private/audio-staging/30e057d0d09ef7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.43,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "cd19c465032fad": {
+  "texto": "You are welcome. I hope you feel better soon!",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "juː ɑːɹ wˈɛlkʌm. aɪ hˈoʊp juː fˈiːl bˈɛɾɚ sˈuːn!",
+  "corregido": false,
+  "destino": "audio/riso/conv/farmacia-fin-riso.mp3",
+  "staging": "private/audio-staging/cd19c465032fad.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "3b8266cc8e00d9": {
+  "texto": "Hi, I don't think we have met. I'm Riso, and I know Maria from work.",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "hˈaɪ, aɪ dˈoʊnt θˈɪŋk wiː hæv mˈɛt. aɪm ɹˈaɪzoʊ, ænd aɪ nˈoʊ mɚɹˈiːə fɹʌm wˈɜːk.",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-1-riso.mp3",
+  "staging": "private/audio-staging/3b8266cc8e00d9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.15,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "fce21dcdf3a325": {
+  "texto": "So, what do you do?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "sˈoʊ, wˌʌt dˈuː juː dˈuː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-2-riso.mp3",
+  "staging": "private/audio-staging/fce21dcdf3a325.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.1,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "36d74dec83bd23": {
+  "texto": "Oh, that sounds interesting. How long have you been working there?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ˈoʊ, ðæt sˈaʊndz ˈɪntɹɛstɪŋ. hˌaʊ lˈɔŋ hæv juː bˌɪn wˈɜːkɪŋ ðˈɛɹ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-3-riso.mp3",
+  "staging": "private/audio-staging/36d74dec83bd23.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1f517bcd5887a9": {
+  "texto": "And what do you like to do in your free time?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ænd wʌt dˈuː juː lˈaɪk tə dˈuː ɪn jʊɹ fɹˈiː tˈaɪm?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-4-riso.mp3",
+  "staging": "private/audio-staging/1f517bcd5887a9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "5804be96877699": {
+  "texto": "That is great. Would you like to join our cooking club on Saturday?",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ðæt ɪz ɡɹˈeɪt. wʊd juː lˈaɪk tə dʒˈɔɪn ˌaʊɚ kˈʊkɪŋ klˈʌb ˌɔn sˈæɾɚdˌeɪ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-5-riso.mp3",
+  "staging": "private/audio-staging/5804be96877699.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.53,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1880a97ba07dd3": {
+  "texto": "It starts at noon. See you there!",
+  "voz": "ejercicios-m1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɪt stˈɑːɹts æt nˈuːn. sˈiː juː ðˈɛɹ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/conocer-fin-riso.mp3",
+  "staging": "private/audio-staging/1880a97ba07dd3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "2220cc2c203964": {
+  "texto": "Good morning, Nova Design. Sam speaking. How may I help you?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡˈʊd mˈɔːɹnɪŋ, nˈoʊvə dɪzˈaɪn. sˈæm spˈiːkɪŋ. hˌaʊ mˈeɪ aɪ hˈɛlp juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-1-riso.mp3",
+  "staging": "private/audio-staging/2220cc2c203964.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.86,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "f0973b90d32710": {
+  "texto": "Of course. May I ask who is calling?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ʌv kˈɔːɹs. mˈeɪ aɪ ˈæsk hˌuː ɪz kˈɔːlɪŋ?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-2-riso.mp3",
+  "staging": "private/audio-staging/f0973b90d32710.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "1a9c280e4d9ff7": {
+  "texto": "Thank you. Ana is free on Thursday at three or on Friday at ten. Which works better for you?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "θˈæŋk juː. ˈɑːnə ɪz fɹˈiː ˌɔn θˈɜːzdeɪ æt θɹˈiː ɔːɹ ˌɔn fɹˈaɪdeɪ æt tˈɛn. wˌɪtʃ wˈɜːks bˈɛɾɚ fɔːɹ juː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-3-riso.mp3",
+  "staging": "private/audio-staging/1a9c280e4d9ff7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 5.74,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "45deb7ddb3c59f": {
+  "texto": "Perfect. Could you spell your last name for me, please?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "pˈɜːfɛkt. kʊd juː spˈɛl jʊɹ lˈæst nˈeɪm fɔːɹ mˌiː, plˈiːz?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-4-riso.mp3",
+  "staging": "private/audio-staging/45deb7ddb3c59f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.0,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "070153a01d1fdf": {
+  "texto": "Great. You are all set for Thursday at three. Anything else I can do?",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "ɡɹˈeɪt. juː ɑːɹ ˈɔːl sˈɛt fɔːɹ θˈɜːzdeɪ æt θɹˈiː. ˈɛnɪθˌɪŋ ˈɛls aɪ kæn dˈuː?",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-5-riso.mp3",
+  "staging": "private/audio-staging/070153a01d1fdf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.15,
+  "aprobado": true,
+  "lotes": [
+   "conversaciones-riso"
+  ],
+  "fecha": "2026-12-03"
+ },
+ "614ec98e6152ce": {
+  "texto": "Thank you for calling. Have a nice day!",
+  "voz": "ejercicios-f1",
+  "personaje": "ejercicios",
+  "significado": null,
+  "fonemas": "θˈæŋk juː fɔːɹ kˈɔːlɪŋ. hæv ɐ nˈaɪs dˈeɪ!",
+  "corregido": false,
+  "destino": "audio/riso/conv/llamada-fin-riso.mp3",
+  "staging": "private/audio-staging/614ec98e6152ce.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
   "lotes": [
    "conversaciones-riso"
   ],
