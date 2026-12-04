@@ -174,7 +174,7 @@
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261219c" defer></script>
 <script src="v2/v2-data.js?v=20261219d" defer></script>
-<script src="v2/v2-shell.js?v=20261219f" defer></script>
+<script src="v2/v2-shell.js?v=20261219g" defer></script>
 <script src="v2/v2-home.js?v=20261219d" defer></script>
 <script src="v2/v2-academia.js?v=20261213a" defer></script>
 <script src="v2/v2-progreso.js?v=20261218c" defer></script>
@@ -190,13 +190,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219f';
+    s.src = 'chatbot.js?v=20261219g';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219f&r=1';
+        r.src = 'chatbot.js?v=20261219g&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

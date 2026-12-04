@@ -3,6 +3,7 @@
 #
 #   python tools/audio/audios.py generar <lote.json>      genera lo que falte (a private/audio-staging/), con controles
 #   python tools/audio/audios.py revisar <lote> <pagina.html>   página para escuchar lo dudoso (y una muestra de lo bueno)
+#        (con --todos al final, la página trae TODOS los audios del lote: para lotes nuevos que Leo quiere oír completos)
 #   python tools/audio/audios.py estado                    resumen del registro
 #   python tools/audio/audios.py aprobar <lote>            copia a audio/ lo aprobado (SOLO con autorización de Leo)
 #
@@ -124,7 +125,7 @@ def revisar(lote, salida, muestra=0.1):
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'generar': generar(sys.argv[2])
-    elif cmd == 'revisar': revisar(sys.argv[2], sys.argv[3])
+    elif cmd == 'revisar': revisar(sys.argv[2], sys.argv[3], 1.0 if '--todos' in sys.argv else 0.1)
     elif cmd == 'estado': estado()
     elif cmd == 'aprobar': aprobar(sys.argv[2])
     else: print(__doc__ if __doc__ else 'Usa: generar <lote.json> | estado | aprobar <lote>')

@@ -632,7 +632,7 @@
         var motivo = err && err.message;
         var FINAL = { daily_limit: 'Llegaste a tu límite de respuestas con IA de hoy. ' + renovacion(ahora()) + ' Las respuestas revisadas (números, verbos, glosario y dudas frecuentes) siguen disponibles.',
           busy: 'Riso AI está descansando un rato. Vuelve a intentarlo más tarde; mientras, las guías del sitio tienen la respuesta a casi todo.',
-          not_allowed: 'Riso AI todavía no está disponible para tu cuenta.', disabled: 'Riso todavía no está disponible.', unverified: 'Confirma tu correo para poder preguntarle a Riso.' };
+          not_allowed: 'Riso AI todavía no está disponible para tu cuenta.', disabled: 'Riso AI todavía no está disponible.', unverified: 'Confirma tu correo para poder preguntarle a Riso AI.' };
         if (FINAL[motivo]) return resp(0, FINAL[motivo], { tipo: 'limite_servidor', motivo: motivo });
         return resp(0, 'No pude responder ahora. Toca «Reintentar» en unos segundos.', { tipo: 'error', reintentar: true });
       });

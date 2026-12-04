@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261219e';
+  var d = document, V = '20261219g';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -299,10 +299,25 @@
   // Conversaciones guiadas dentro de este panel: las mismas de riso-guia.js, con los mensajes y botones de Riso AI.
   function uiGuion(ctx) {
     var ui = {
-      decir: function (r) { msgRiso({ capa: 1, texto: r.texto, ej: r.ej }); },
+      decir: function (r) {
+        var m = msgRiso({ capa: 1, texto: r.texto, ej: r.ej });
+        // «Escuchar a Riso AI» / «Escuchar la respuesta»: solo al tocarlo; si el mp3 falta o falla, la voz del navegador (sin errores visibles).
+        if (r.audio && m) { var a = r.audio, b = el('button', 'rsa-ref rsa-ref--btn rsa-opcion rsa-escuchar', '🔊 ' + (a.label || 'Escuchar')); b.type = 'button'; b.setAttribute('data-audio', a.src || '');
+          b.onclick = function () { try { root.RisoGuia.escuchar(a, RAIZ); } catch (e) {} try { trackLeoEvent('riso_escuchar', { quien: a.quien || '' }); } catch (e) {} }; m.appendChild(b); }
+      },
       alumno: function (t) { msgAlumno(t); },
+      lista: function (l) {   // menú de conversaciones dentro del chat: una por fila (cabe a 320 px); las de miembros, con candado
+        var m = msgRiso({ capa: 1, texto: l.texto }), usado = false;
+        (l.items || []).forEach(function (it) {
+          var b = el('button', 'rsa-ref rsa-ref--btn rsa-opcion rsa-guion', (it.bloqueado ? '🔒 ' : '') + it.label + ' (' + (it.etiqueta || it.nivel) + ')'); b.type = 'button'; b.setAttribute('data-guion', it.id);
+          b.onclick = function () { if (usado || P.ocupado) return; usado = true; Array.prototype.forEach.call(m.querySelectorAll('.rsa-guion'), function (x) { x.disabled = true; }); it.fn(); };
+          m.appendChild(b);
+        });
+        bajar();
+      },
       opciones: function (ops) {
-        if (P.guionOps) P.guionOps.remove();
+        if (P.guionOps) { P.guionOps.remove(); P.guionOps = null; }
+        if (!ops.length) return;
         var m = el('div', 'rsa-m rsa-m--ri rsa-m--ops'); P.guionOps = m;
         ops.forEach(function (o) {
           if (o.href) { var a = el('a', 'rsa-ref rsa-paso', o.label); a.href = o.href; a.setAttribute('data-ai-next', 'riso-guia'); m.appendChild(a); return; }

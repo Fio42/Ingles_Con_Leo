@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261219f';
+  var RISO_V = '20261219g';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1852,14 +1852,45 @@
     function guionFin(){ guionEscribir = null; if(inputEl) inputEl.placeholder = 'Escribe tu pregunta'; }
     function uiGuion(ctx){
       var ui = {
-        decir: function(r){ addBotBubble(htmlTutor({ texto:r.texto, ej:r.ej })); },
+        decir: function(r){ addBotBubble(htmlTutor({ texto:r.texto, ej:r.ej })); if(r.audio) botonEscuchar(r.audio); },
         alumno: function(t){ addUserBubble(t); },
+        lista: function(l){ listaGuiones(l); },
         opciones: function(ops){ renderOptions('guion', ops.map(function(o){ return o.fn ? { label:o.label, accion:o.fn, texto:true } : o.href ? { label:o.label + ' →', href:o.href } : { label:o.label, to:o.to }; })); },
         escribir: function(fn){ guionEscribir = fn || null; inputEl.placeholder = fn ? 'Escribe tu respuesta en inglés' : 'Escribe tu pregunta'; },
         fin: function(rs){ try{ if(rs && typeof gtag === 'function') gtag('event', 'riso_conversacion_fin', { bien: rs.bien, total: rs.total, plan: ctx.plan }); }catch(e){} },
         iniciar: function(g){ try{ if(typeof gtag === 'function') gtag('event', 'riso_conversacion', { guion: g.id, plan: ctx.plan }); }catch(e){} return window.RisoGuia.correr(ui, g, ctx); }
       };
       return ui;
+    }
+    /* «Escuchar a Riso AI» / «Escuchar la respuesta»: dentro de la burbuja, suena SOLO al tocarlo (mp3 de audio/riso/conv/;
+       si falta o falla, la voz del navegador, sin errores visibles). */
+    function botonEscuchar(a){
+      try{
+        var bs = body.querySelectorAll('.leobot-msg.bot .leobot-bubble'), bub = bs[bs.length - 1]; if(!bub || !window.RisoGuia) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'leobot-opt-btn leobot-escuchar';
+        b.setAttribute('style', 'display:inline-flex;width:auto;max-width:100%;min-height:36px;margin-top:8px;padding:6px 12px;justify-content:flex-start;');
+        b.setAttribute('data-audio', a.src || '');
+        b.textContent = '🔊 ' + (a.label || 'Escuchar');
+        b.addEventListener('click', function(ev){ ev.preventDefault(); try{ window.RisoGuia.escuchar(a, SCRIPT_BASE); }catch(e){} try{ if(typeof gtag === 'function') gtag('event', 'riso_escuchar', { quien: a.quien || '' }); }catch(e){} });
+        bub.appendChild(document.createElement('br')); bub.appendChild(b);
+      }catch(e){}
+    }
+    /* Menú de conversaciones: una lista dentro del chat (no en la grilla de botones), una por fila, para que quepa a 320 px. */
+    function listaGuiones(l){
+      addBotBubble(escapeHtmlLite(l.texto));
+      var bs = body.querySelectorAll('.leobot-msg.bot .leobot-bubble'), bub = bs[bs.length - 1]; if(!bub) return;
+      var cont = document.createElement('div'); cont.className = 'leobot-guiones'; cont.setAttribute('style', 'display:flex;flex-direction:column;gap:6px;margin-top:10px;');
+      (l.items || []).forEach(function(it){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'leobot-opt-btn leobot-guion' + (it.bloqueado ? ' bloqueado' : '');
+        b.setAttribute('data-guion', it.id);
+        b.setAttribute('style', 'flex-direction:column;align-items:flex-start;gap:2px;min-height:40px;padding:7px 11px;' + (it.bloqueado ? 'opacity:.78;' : ''));
+        var t = document.createElement('span'); t.textContent = (it.bloqueado ? '🔒 ' : '') + it.label;
+        var n = document.createElement('small'); n.textContent = it.etiqueta || it.nivel || ''; n.setAttribute('style', 'font-weight:500;color:var(--ink-faint,#6B7280);');
+        b.appendChild(t); b.appendChild(n);
+        b.addEventListener('click', function(){ if(cont.getAttribute('data-usado')) return; cont.setAttribute('data-usado', '1'); Array.prototype.forEach.call(cont.querySelectorAll('button'), function(x){ x.disabled = true; }); try{ it.fn(); }catch(e){} });
+        cont.appendChild(b);
+      });
+      bub.appendChild(cont); scrollToBottom();
     }
     function conversar(pedido){
       datosGuia().then(function(d){

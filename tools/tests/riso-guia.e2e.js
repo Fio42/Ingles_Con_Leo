@@ -6,6 +6,10 @@
    - «¿cómo voy?» con datos reales y «¿en qué estoy fallando?»;
    - acompañamiento: al abrir a Riso en una práctica o justo después de terminar una sesión, UNA sugerencia por sesión;
    - una conversación guiada completa (cafetería, cuenta gratis) y otra en el panel de Riso AI (entrevista, miembro);
+   - el menú de las 10 conversaciones (gratis: 1 libre y 9 con candado) y dos conversaciones nuevas completas (hotel y
+     farmacia en la ayuda; llamada en el panel de Riso AI), también a 320 px;
+   - «Escuchar a Riso AI» / «Escuchar la respuesta»: nada se descarga hasta tocarlo; con el mp3 faltante usa la voz del
+     navegador, sin errores de JavaScript;
    - sin desborde horizontal a 360 px en cada paso y sin errores de JavaScript.
    Uso: node tools/tests/riso-guia.e2e.js */
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
@@ -51,7 +55,10 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
   const browser = await chromium.launch({ executablePath: fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined, args: ['--no-sandbox'] });
   async function abrir(cuenta, opts) {
     opts = opts || {};
-    const errores = [], ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+    const errores = [], ctx = await browser.newContext({ viewport: { width: opts.ancho || 360, height: 740 }, isMobile: true, hasTouch: true });
+    // Voz del navegador simulada: registra lo que diría (el respaldo cuando falta el mp3).
+    await ctx.addInitScript(() => { window.__voz = []; window.__audios = [];
+      try { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [], cancel: () => {}, speak: (u) => window.__voz.push(u.text) } }); } catch (e) {} });
     await ctx.route('https://x.supabase.co/**', r => {
       const req = r.request(), u = new URL(req.url()); let b = {}; try { b = JSON.parse(req.postData() || '{}'); } catch (e) {}
       if (u.pathname.endsWith('/leo-ai')) {
@@ -63,6 +70,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     });
     await ctx.route(/googletagmanager|connect\.facebook|jsdelivr|unpkg/, r => r.abort());
     const page = await ctx.newPage(); page.on('pageerror', e => errores.push(e.message));
+    page.on('request', q => { if (/\/audio\/riso\/conv\//.test(q.url())) page.__mp3 = (page.__mp3 || []).concat(q.url().replace(/^.*\/audio\//, 'audio/')); });
     await page.goto(base + '/__p/' + cuenta + '/' + (opts.pagina || 'index.html') + (opts.extra ? '?' + opts.extra : ''));
     await page.waitForSelector('#leobotFab', { timeout: 5000 });
     if (cuenta === 'ia') { await page.waitForFunction(() => window.__risoActivo === true, null, { timeout: 6000 }); }
@@ -166,14 +174,30 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
   await test('conversación guiada completa (cuenta gratis, cafetería) a 360 px: elegir, escribir, corrección, resumen y práctica', async () => {
     const { ctx, page, errores } = await abrir('gratis');
     let r = await preguntar(page, 'practicar conversacion');
-    assert.ok(/Tienes gratis la de la cafetería/.test(r.texto), r.texto);
-    assert.deepStrictEqual(r.botones.map(b => b.t).slice(0, 2), ['En la cafetería (A1)', '¿Qué incluye la membresía?']);
-    await tocar(page, 'En la cafetería');
+    assert.ok(/Tienes gratis la de la cafetería; las otras 9 son parte de la membresía/.test(r.texto), r.texto);
+    assert.deepStrictEqual(r.botones.map(b => b.t)[0], '¿Qué incluye la membresía?');
+    const menu = await page.evaluate(() => [...document.querySelectorAll('.leobot-guion')].map(b => [b.getAttribute('data-guion'), b.textContent.trim(), b.classList.contains('bloqueado')]));
+    assert.strictEqual(menu.length, 10, JSON.stringify(menu));
+    assert.deepStrictEqual(menu[0], ['cafeteria', 'En la cafeteríaA1 · Gratis', false]);
+    assert.strictEqual(menu.filter(x => x[2]).length, 9); assert.ok(menu.slice(1).every(x => /^🔒 /.test(x[1]) && /Membresía$/.test(x[1])), JSON.stringify(menu));
+    await sinDesborde(page, 'menú de conversaciones (gratis)');
+    await page.click('.leobot-guion[data-guion="cafeteria"]'); await page.waitForTimeout(80);
+    assert.ok(await page.evaluate(() => [...document.querySelectorAll('.leobot-guion')].every(b => b.disabled)), 'el menú usado queda desactivado');
     // turno 1: 3 opciones (orden aleatorio) + salir; elige una incorrecta
     let ops = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()));
     assert.ok(ops.indexOf('Can I have a coffee with milk, please?') >= 0 && ops.length >= 4, ops.join(' / '));
     await sinDesborde(page, 'turno 1');
+    // «Escuchar a Riso AI»: nada se descargó antes de tocarlo; el mp3 todavía no existe -> la voz del navegador
+    assert.deepStrictEqual(page.__mp3 || [], [], 'sin descargas de audio antes de tocar');
+    await page.locator('.leobot-escuchar', { hasText: 'Escuchar a Riso AI' }).last().click();
+    await page.waitForFunction(() => window.__voz.length === 1, null, { timeout: 4000 });
+    assert.deepStrictEqual(await page.evaluate(() => window.__voz), ['Hi there! What can I get for you today?']);
+    assert.deepStrictEqual(page.__mp3, ['audio/riso/conv/cafeteria-1-riso.mp3']);
     await tocar(page, 'Give me one coffee.');
+    await page.locator('.leobot-escuchar', { hasText: 'Escuchar la respuesta' }).last().click();
+    await page.waitForFunction(() => window.__voz.length === 2, null, { timeout: 4000 });
+    assert.strictEqual(await page.evaluate(() => window.__voz[1]), 'Can I have a coffee with milk, please?');
+    await sinDesborde(page, 'botón escuchar');
     assert.ok(/Tu turno: Pide uno mediano/.test(await ultimoBot(page)));
     assert.ok(/suena a orden/.test(await page.evaluate(() => document.getElementById('leobotBody').textContent)));
     // turno 2: escribe
@@ -215,6 +239,79 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.ok(/Después de «want» va «to»/.test(txt) && /4 de 5/.test(txt) && /We will call you next week/.test(txt), txt.slice(-600));
     const l = await page.evaluate(() => [...document.querySelectorAll('.rsa-m--ops a')].map(a => a.getAttribute('href')));
     assert.deepStrictEqual(l, ['plan-estudio.html?tema=gerundios-infinitivos&empezar=1']);
+    assert.strictEqual(opts.llamadasIA || 0, 0, 'sin IA'); sinRaya(txt);
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  // Dos conversaciones nuevas completas (miembro, ayuda de siempre): hotel a 360 px y farmacia a 320 px.
+  async function guionCompleto(page, id) {
+    const G = await page.evaluate((id) => { const g = window.RisoGuia.guion(id); return { titulo: g.titulo, turnos: g.turnos.map(t => ({ tipo: t.tipo, ok: window.RisoGuia.modeloDe(t) })), fin: g.fin[0] }; }, id);
+    await page.click('.leobot-guion[data-guion="' + id + '"]'); await page.waitForTimeout(80);
+    for (const t of G.turnos) {
+      if (t.tipo === 'elegir') await tocar(page, t.ok);
+      else { await page.fill('#leobotInput', t.ok); await page.press('#leobotInput', 'Enter'); await page.waitForTimeout(80); }
+      await sinDesborde(page, id);
+    }
+    return G;
+  }
+  for (const [id, ancho] of [['hotel', 360], ['farmacia', 320]]) {
+    await test('miembro: elige «' + id + '» en el menú y la completa a ' + ancho + ' px (5 de 5, escuchar con respaldo, sin desborde)', async () => {
+      const { ctx, page, errores } = await abrir('miembro', { ancho });
+      await preguntar(page, 'quiero practicar una conversacion');
+      const menu = await page.evaluate(() => [...document.querySelectorAll('.leobot-guion')].map(b => [b.getAttribute('data-guion'), b.classList.contains('bloqueado')]));
+      assert.strictEqual(menu.length, 10); assert.ok(menu.every(x => !x[1]), 'miembro: ninguna con candado');
+      await sinDesborde(page, 'menú miembro ' + ancho);
+      const G = await guionCompleto(page, id);
+      const fin = await page.evaluate(() => [...document.querySelectorAll('.leobot-msg.bot')].slice(-3).map(x => x.textContent).join(' || '));
+      assert.ok(fin.indexOf(G.fin) >= 0 && /5 a la primera/.test(fin) && /Frases para recordar/.test(fin), fin);
+      // botones de escuchar: 6 de Riso y 5 de la respuesta en la conversación
+      const n = await page.evaluate(() => ({ r: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /Riso AI/.test(b.textContent)).length, m: [...document.querySelectorAll('.leobot-escuchar')].filter(b => /respuesta/.test(b.textContent)).length }));
+      assert.deepStrictEqual(n, { r: 6, m: 5 });
+      await page.locator('.leobot-escuchar', { hasText: 'Escuchar a Riso AI' }).last().click();
+      await page.waitForFunction(() => window.__voz.length === 1, null, { timeout: 4000 });
+      assert.strictEqual(await page.evaluate(() => window.__voz[0]), G.fin);
+      const bt = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()));
+      assert.ok(bt.indexOf('Otra conversación') >= 0, bt.join(' / '));
+      await tocar(page, 'Otra conversación');
+      assert.strictEqual(await page.evaluate((id) => [...document.querySelectorAll('.leobot-guion:not([disabled])')].filter(b => b.getAttribute('data-guion') === id).length, id), 0, 'la recién hecha no se repite en el menú');
+      await sinDesborde(page, 'otra conversación');
+      assert.deepStrictEqual(errores, []); await ctx.close();
+    });
+  }
+  await test('cuenta gratis: tocar una conversación con candado explica la membresía y ofrece la cafetería', async () => {
+    const { ctx, page, errores } = await abrir('gratis', { ancho: 320 });
+    await preguntar(page, 'practicar conversacion');
+    await page.click('.leobot-guion[data-guion="llamada"]'); await page.waitForTimeout(80);
+    assert.ok(/«Agendar una reunión por teléfono» es parte de la membresía/.test(await ultimoBot(page)));
+    const bt = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()));
+    assert.ok(bt[0] === 'Empezar: En la cafetería' && bt.some(t => /membresía/.test(t)), bt.join(' / '));
+    await sinDesborde(page, 'candado 320');
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  await test('panel de Riso AI (miembro): menú con las 10, «llamada» completa, escuchar con respaldo y sin IA', async () => {
+    const st = { llamadasIA: 0 };
+    const { ctx, page, errores, opts } = await abrir('ia', st);
+    await page.evaluate(() => window.RisoAcademia.abrir()); await page.waitForSelector('.rsa textarea');
+    await page.fill('.rsa textarea', 'practicar conversacion'); await page.press('.rsa textarea', 'Enter');
+    await page.waitForSelector('.rsa-guion', { timeout: 8000 });
+    const items = await page.evaluate(() => [...document.querySelectorAll('.rsa-guion')].map(b => b.textContent));
+    assert.strictEqual(items.length, 10); assert.ok(items.every(t => !/🔒/.test(t)), items.join(' / '));
+    await sinDesborde(page, 'menú Riso AI');
+    await page.click('.rsa-guion[data-guion="llamada"]');
+    await page.waitForFunction(() => /1 de 5/.test(document.querySelector('.rsa__msgs').textContent), null, { timeout: 5000 });
+    const T = await page.evaluate(() => window.RisoGuia.guion('llamada').turnos.map(t => ({ tipo: t.tipo, ok: window.RisoGuia.modeloDe(t) })));
+    for (const t of T) {
+      if (t.tipo === 'elegir') { await page.locator('.rsa-m--ops button', { hasText: t.ok }).first().click(); }
+      else { await page.fill('.rsa textarea', t.ok); await page.press('.rsa textarea', 'Enter'); }
+      await page.waitForTimeout(80);
+    }
+    const txt = await page.evaluate(() => document.querySelector('.rsa__msgs').textContent);
+    assert.ok(/5 a la primera/.test(txt) && /Thank you for calling/.test(txt), txt.slice(-500));
+    assert.deepStrictEqual(page.__mp3 || [], [], 'sin descargas de audio antes de tocar');
+    await page.locator('.rsa-escuchar', { hasText: 'Escuchar la respuesta' }).last().click();
+    await page.waitForFunction(() => window.__voz.length === 1, null, { timeout: 4000 });
+    assert.strictEqual(await page.evaluate(() => window.__voz[0]), 'Nothing else, thanks. I look forward to the meeting.');
+    assert.deepStrictEqual(page.__mp3, ['audio/riso/conv/llamada-5-modelo.mp3']);
+    await sinDesborde(page, 'llamada Riso AI');
     assert.strictEqual(opts.llamadasIA || 0, 0, 'sin IA'); sinRaya(txt);
     assert.deepStrictEqual(errores, []); await ctx.close();
   });

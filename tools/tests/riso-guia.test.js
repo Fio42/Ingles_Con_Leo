@@ -11,7 +11,8 @@ global.SiguientePaso = SP;
 const CAT = { 'to-be': { title: 'Domina el verbo TO BE', lessons: 5 }, pronombres: { title: 'Pronombres personales', lessons: 5 }, can: { title: "CAN / CAN'T", lessons: 5 }, 'pasado-simple': { title: 'Pasado simple: cuenta lo que pasó', lessons: 5 } };
 const O = { catalogo: CAT, hoy: '2026-12-03' };
 let ok = 0, fail = 0;
-function test(n, fn) { try { fn(); ok++; console.log('  ok   ' + n); } catch (e) { fail++; console.log('  FAIL ' + n + '\n       ' + e.message); } }
+const PENDIENTES = [];   // se corren en orden al final (algunas pruebas esperan al audio simulado)
+function test(n, fn) { PENDIENTES.push([n, fn]); }
 const BASE = { member: false, level: 'facil', last_practice_at: '2026-12-02T10:00:00Z', days_since_practice: 1, practiced_today: false, active_days_30: 6, answers_30: 40, badges: 1,
   difficulties: [{ tema: 'do-does', label: 'Do y does', fails: 5, answers: 8, free_practice: true, article: 'articulo-do-vs-does.html' }],
   strengths: [{ tema: 'to-be-presente', label: 'To be', pct: 92 }], recent: [], courses: [{ course: 'to-be', title: 'Domina el verbo TO BE', lessons_done: 2, updated_at: '2026-12-01T10:00:00Z' }], mastered_7d: ['A y an'] };
@@ -120,12 +121,20 @@ test('acompañamiento: al terminar una sesión o en una práctica; nada a visita
 });
 
 // ---------- Conversaciones guiadas ----------
-test('guiones: 3 situaciones de 5 turnos, A1-A2, sin oraciones inglesas repetidas y sin rayas largas', () => {
-  assert.deepStrictEqual(G.GUIONES.map(g => g.id), ['cafeteria', 'entrevista', 'aeropuerto']);
+const fs = require('fs');
+const IDS = ['cafeteria', 'entrevista', 'aeropuerto', 'compras', 'hotel', 'restaurante', 'direcciones', 'farmacia', 'conocer', 'llamada'];
+// Todas las oraciones en inglés de los guiones (líneas de Riso, opciones, respuestas modelo y cierre).
+function oraciones(g) { const a = [g.fin[0]]; g.turnos.forEach(t => { a.push(t.en); (t.opciones || []).forEach(o => a.push(o.en)); if (t.modelo) a.push(t.modelo[0]); }); return a; }
+test('guiones: 10 situaciones de 5 turnos, A1 a B1, sin oraciones inglesas repetidas y sin rayas largas', () => {
+  assert.deepStrictEqual(G.GUIONES.map(g => g.id), IDS);
   const vistos = {};
   const add = (s) => { const k = G._int.normEn(s); assert.ok(!vistos[k], 'repetida: ' + s); vistos[k] = 1; };
+  // tampoco se repite una oración de 3 palabras o más DENTRO de una línea (p. ej. «Here you go.» en dos lugares)
+  const partes = {};
+  G.GUIONES.forEach(g => oraciones(g).forEach(o => o.split(/(?<=[.!?])\s+/).forEach(p => { const k = G._int.normEn(p); if (k.split(' ').length < 3) return; assert.ok(!partes[k], 'oración repetida: «' + p + '» (' + g.id + ' y ' + partes[k] + ')'); partes[k] = g.id; })));
   G.GUIONES.forEach(g => {
-    assert.strictEqual(g.turnos.length, 5); assert.ok(/^A[12]/.test(g.nivel));
+    assert.strictEqual(g.turnos.length, 5); assert.ok(/^(A1|A2|B1|A1-A2|A2-B1)$/.test(g.nivel), g.nivel);
+    assert.strictEqual(g.turnos.filter(t => t.tipo === 'escribir').length, 2, g.id + ': 2 turnos para escribir');
     [g.intro, g.titulo, g.fin[1]].concat(g.frases).forEach(sinRaya);
     add(g.fin[0]);
     g.turnos.forEach(t => {
@@ -162,11 +171,13 @@ test('corrección amable: aciertos escritos, errores típicos con explicación e
   const op = aer.turnos[2].opciones.find(o => !o.ok), ev = G.evaluar(aer.turnos[2], op);
   assert.ok(!ev.ok && /Casi\./.test(ev.texto) && /For two weeks/.test(ev.texto));
 });
-test('permisos: miembros las 3; cuenta gratis y visitantes solo la cafetería', () => {
-  assert.deepStrictEqual(G.guionesPara('miembro').map(g => g.id), ['cafeteria', 'entrevista', 'aeropuerto']);
+test('permisos: miembros las 10; cuenta gratis y visitantes solo la cafetería', () => {
+  assert.deepStrictEqual(G.guionesPara('miembro').map(g => g.id), IDS);
   assert.deepStrictEqual(G.guionesPara('gratis').map(g => g.id), ['cafeteria']);
   assert.deepStrictEqual(G.guionesPara('visitante').map(g => g.id), ['cafeteria']);
-  assert.deepStrictEqual(G.guionesPara('cuenta', { member: true }).map(g => g.id).length, 3);
+  assert.deepStrictEqual(G.guionesPara('cuenta', { member: true }).map(g => g.id).length, 10);
+  assert.deepStrictEqual(G.guionesPara('cuenta').map(g => g.id), ['cafeteria'], 'cuenta sin perfil de miembro: como gratis');
+  assert.deepStrictEqual(G.GUIONES.filter(g => g.gratis).map(g => g.id), ['cafeteria'], 'la cafetería sigue siendo la única gratis');
 });
 function uiFalsa() {
   const log = { dichos: [], alumno: [], ops: [], escribir: null, fin: null };
@@ -216,5 +227,181 @@ test('pedir una conversación de miembros con cuenta gratis: lo explica y ofrece
   log.ops[0].fn(); assert.ok(/En la cafetería/.test(log.dichos.join(' ')));
 });
 
-console.log('\n' + ok + ' ok, ' + fail + ' fallan');
-process.exit(fail ? 1 : 0);
+test('conversaciones nuevas: se piden por su nombre (también con faltas de ortografía)', () => {
+  const casos = { 'practicar conversacion en el hotel': 'hotel', 'practicar check in': 'hotel', 'simular una llamada': 'llamada', 'quiero practicar small talk': 'conocer',
+    'conversacion en la farmacia': 'farmacia', 'practicar compras': 'compras', 'conversacion de restaurante': 'restaurante', 'practicar direcciones': 'direcciones',
+    'practicar una combersacion en el restaurante': 'restaurante', 'conversacion para conocer gente': 'conocer', 'practicar conversacion': null };
+  Object.keys(casos).forEach(q => { const r = G.intencion(q); assert.ok(r && r.tipo === 'conversacion' && r.guion === casos[q], q + ' -> ' + JSON.stringify(r)); });
+});
+test('cada guion: artículo que EXISTE en el sitio, temas de práctica reales y textos completos', () => {
+  const vm = require('vm'), c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, 'temas.js'), 'utf8') + ';this.T = TEMAS', c);
+  G.GUIONES.forEach(g => {
+    assert.ok(fs.existsSync(path.join(root, g.articulo)), g.id + ': no existe ' + g.articulo);
+    const h1 = (/<h1[^>]*>([^<]*)/.exec(fs.readFileSync(path.join(root, g.articulo), 'utf8')) || [])[1] || '';
+    assert.ok(h1.toLowerCase().indexOf(g.articuloTitulo.toLowerCase().split(':')[0].slice(0, 12)) >= 0, g.id + ': el título «' + g.articuloTitulo + '» no corresponde a «' + h1 + '»');
+    assert.strictEqual(g.frases.length, 3); assert.ok(g.intro && g.rol && /^Riso AI/.test(g.rol) && g.fin[1]);
+    g.turnos.forEach((t, i) => {
+      assert.ok(t.en && t.es && t.bien && t.acepta && t.acepta.length, g.id + ' turno ' + (i + 1));
+      if (t.tema) { const tm = c.T.find(x => x.id === t.tema[0]); assert.ok(tm, g.id + ': tema inexistente ' + t.tema[0]); }
+      if (t.tipo === 'escribir') assert.ok(t.pide && t.pista && t.modelo && t.modelo.length === 2, g.id + ' turno ' + (i + 1));
+    });
+    assert.ok(g.turnos.some(t => t.tema), g.id + ': al menos un turno con tema para recomendar práctica');
+  });
+});
+test('ninguna oración de los guiones se repite en los ejercicios de data.js', () => {
+  const vm = require('vm'), c = { window: {}, console }; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';this.__b = [GRAMMAR_BANK, VOCAB_BANK, LISTENING_BANK, SPEAKING_BANK, WRITING_BANK]', c);
+  const data = new Set();
+  (function w(x) { if (typeof x === 'string') x.split(/(?<=[.!?])\s+|\n/).forEach(p => { const k = G._int.normEn(p.replace(/^—\s*/, '')); if (k) data.add(k); }); else if (x && typeof x === 'object') Object.values(x).forEach(w); })(c.__b);
+  assert.ok(data.size > 5000, 'data.js leído: ' + data.size);
+  G.GUIONES.forEach(g => oraciones(g).forEach(o => {
+    assert.ok(!data.has(G._int.normEn(o)), g.id + ': ya está en data.js: ' + o);
+    o.split(/(?<=[.!?])\s+/).forEach(p => { const k = G._int.normEn(p); if (k.split(' ').length >= 3) assert.ok(!data.has(k), g.id + ': oración ya usada en data.js: ' + p); });
+  }));
+});
+test('respuestas: la correcta y el modelo se aceptan escritos; ningún error típico marca la respuesta modelo; las opciones malas no pasan', () => {
+  G.GUIONES.forEach(g => g.turnos.forEach((t, i) => {
+    const mod = G.modeloDe(t), n = G._int.normEn(mod), donde = g.id + ' turno ' + (i + 1);
+    assert.ok(G.evaluar(t, mod).ok, donde + ': el modelo no se acepta: ' + mod);
+    (t.errores || []).forEach(e => assert.ok(!e[0].test(n), donde + ': un error típico marca el modelo: ' + e[0]));
+    if (t.tipo === 'elegir') t.opciones.filter(o => !o.ok).forEach(o => {
+      assert.ok(o.por && !G.evaluar(t, o).ok, donde + ': ' + o.en);
+      assert.ok(!G.evaluar(t, o.en).ok, donde + ': la opción mala escrita pasa: ' + o.en);
+      sinRaya(o.por);
+    });
+  }));
+});
+test('corrección de las nuevas: explica el porqué en español', () => {
+  const g = id => G.guion(id);
+  assert.ok(/plural/.test(G.evaluar(g('hotel').turnos[1], 'three night').texto));
+  assert.ok(/What time/.test(G.evaluar(g('hotel').turnos[3], 'what hour is breakfast').texto));
+  assert.ok(G.evaluar(g('hotel').turnos[3], 'When is breakfast?').ok);
+  assert.ok(/very/.test(G.evaluar(g('restaurante').turnos[3], 'it is very delicious').texto));
+  assert.ok(/«to»/.test(G.evaluar(g('restaurante').turnos[1], 'I will to have the fish').texto));
+  assert.ok(/since/.test(G.evaluar(g('farmacia').turnos[1], 'from yesterday').texto));
+  assert.ok(/«for»/.test(G.evaluar(g('farmacia').turnos[1], 'since two days').texto));
+  assert.ok(/should/.test(G.evaluar(g('farmacia').turnos[3], 'how often i should take it').texto));
+  assert.ok(/smaller/.test(G.evaluar(g('compras').turnos[3], 'it is more small').texto));
+  assert.ok(G.evaluar(g('compras').turnos[3], "It's too big, do you have a smaller one?").ok);
+  assert.ok(/does/.test(G.evaluar(g('direcciones').turnos[3], 'how long it takes').texto));
+  assert.ok(/left/.test(G.evaluar(g('direcciones').turnos[1], 'two blocks and then right').texto));
+  assert.ok(/-ing/.test(G.evaluar(g('conocer').turnos[3], 'I like cook').texto));
+  assert.ok(/«a»/.test(G.evaluar(g('conocer').turnos[1], "I'm nurse").texto));
+  assert.ok(/This is/.test(G.evaluar(g('llamada').turnos[1], 'Here is Laura').texto));
+  assert.ok(G.evaluar(g('llamada').turnos[3], 'G-O-M-E-Z').ok);
+  assert.ok(/letra/.test(G.evaluar(g('llamada').turnos[3], 'Gomez').texto));
+});
+test('audio: cada línea de Riso, cada respuesta modelo y cada cierre tienen su mp3 con ruta estable, sin repetir', () => {
+  const rutas = {};
+  const ver = (r, re) => { assert.ok(re.test(r), r); assert.ok(!rutas[r], 'ruta repetida ' + r); rutas[r] = 1; };
+  G.GUIONES.forEach(g => {
+    ver(g.audioFin, new RegExp('^audio/riso/conv/' + g.id + '-fin-riso\\.mp3$'));
+    g.turnos.forEach((t, i) => {
+      ver(t.audio, new RegExp('^audio/riso/conv/' + g.id + '-' + (i + 1) + '-riso\\.mp3$'));
+      ver(t.audioModelo, new RegExp('^audio/riso/conv/' + g.id + '-' + (i + 1) + '-modelo\\.mp3$'));
+      assert.ok(/^academia-[fm]$/.test(t.vozModelo));
+    });
+  });
+  assert.strictEqual(Object.keys(rutas).length, 110);
+});
+test('lote de audios para tools/audio: voz correcta por frase, textos que pasan los controles y archivo al día', () => {
+  const L = G.loteAudios();
+  assert.strictEqual(L.lote, 'conversaciones-riso'); assert.strictEqual(L.items.length, 110);
+  const voces = {}; L.items.forEach(i => { voces[i.voz] = (voces[i.voz] || 0) + 1; });
+  assert.deepStrictEqual(voces, { riso: 60, 'academia-f': 25, 'academia-m': 25 });
+  // la voz de Riso solo para Riso; las respuestas modelo, con las voces del sitio
+  L.items.forEach(i => assert.ok(/-riso\.mp3$/.test(i.destino) === (i.voz === 'riso'), i.destino + ' ' + i.voz));
+  // las voces existen en tools/audio/audios.py con el estilo acordado
+  const py = fs.readFileSync(path.join(root, 'tools', 'audio', 'audios.py'), 'utf8');
+  assert.ok(/'riso':\s*\{'motor': 'kokoro', 'estilo': \('em_alex', 'am_liam'\)/.test(py) && /'academia-f':\s*\{'motor': 'kokoro', 'estilo': 'af_heart'/.test(py) && /'academia-m':\s*\{'motor': 'kokoro', 'estilo': 'am_michael'/.test(py));
+  // controles de texto de tools/audio/calidad.py: sin números, siglas, símbolos ni palabras con dos pronunciaciones (pasarían a «revisar»)
+  const cal = fs.readFileSync(path.join(root, 'tools', 'audio', 'calidad.py'), 'utf8');
+  const het = new Set(/HETERONIMOS = \{([^}]*)\}/.exec(cal)[1].match(/'([a-z]+)'/g).map(x => x.replace(/'/g, '')));
+  assert.ok(het.size > 20);
+  L.items.forEach(i => {
+    assert.ok(!/\d/.test(i.texto) && !/[$%&@#/]/.test(i.texto) && !/\b[A-Z]{2,}\b/.test(i.texto), 'pasaría a revisión: ' + i.texto);
+    (i.texto.match(/[A-Za-z']+/g) || []).forEach(w => assert.ok(!het.has(w.toLowerCase()), 'palabra con dos pronunciaciones «' + w + '»: ' + i.texto));
+  });
+  // textos únicos: el registro de tools/audio usa voz+texto como clave
+  assert.strictEqual(new Set(L.items.map(i => i.voz + '|' + i.texto)).size, 110);
+  const f = path.join(root, 'private', 'audio-lotes', 'conversaciones-riso.json');
+  if (fs.existsSync(f)) assert.deepStrictEqual(JSON.parse(fs.readFileSync(f, 'utf8')), L, 'lote desactualizado: correr node tools/generar_lote_conversaciones_riso.js');
+});
+test('«Escuchar»: reproduce el mp3 al tocar; si falta o falla, la voz del navegador (una sola vez y sin errores)', async () => {
+  const dichos = [], creados = [];
+  global.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  global.speechSynthesis = { getVoices: () => [{ lang: 'en-US', name: 'x' }], cancel: () => {}, speak: u => dichos.push(u.text) };
+  function FakeAudio(modo) { return function (src) { const ls = {}; creados.push(src); this.addEventListener = (e, f) => { ls[e] = f; }; this.pause = () => {};
+    this.play = () => { if (modo === 'ok') return Promise.resolve(); if (modo === 'error') { setTimeout(() => ls.error && ls.error(), 0); return Promise.reject(Object.assign(new Error('x'), { name: 'NotSupportedError' })); } if (modo === 'abort') return Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })); throw new Error('no'); }; }; }
+  const espera = () => new Promise(r => setTimeout(r, 5));
+  const a = { src: 'audio/riso/conv/hotel-1-riso.mp3', texto: 'Good evening! How can I help you tonight?' };
+  global.Audio = FakeAudio('ok');
+  assert.strictEqual(G.escuchar(a, '/'), 'archivo'); await espera();
+  assert.deepStrictEqual(creados, ['/audio/riso/conv/hotel-1-riso.mp3']); assert.deepStrictEqual(dichos, [], 'con el archivo no habla el navegador');
+  global.Audio = FakeAudio('abort'); G.escuchar(a, ''); await espera(); assert.deepStrictEqual(dichos, [], 'interrumpido por otro botón: sin respaldo');
+  global.Audio = FakeAudio('error'); const b = { src: 'audio/riso/conv/no-existe.mp3', texto: 'For three nights, please.' };
+  G.escuchar(b, ''); await espera(); await espera();
+  assert.deepStrictEqual(dichos, ['For three nights, please.'], 'archivo que falla: voz del navegador UNA vez (error + promesa rechazada)');
+  const n = creados.length; assert.strictEqual(G.escuchar(b, ''), 'navegador'); assert.strictEqual(creados.length, n, 'ya sabe que falta: no lo vuelve a pedir');
+  assert.strictEqual(dichos.length, 2);
+  global.Audio = FakeAudio('lanza'); G.escuchar({ src: 'audio/riso/conv/x.mp3', texto: 'Hola' }, ''); await espera(); assert.strictEqual(dichos[2], 'Hola');
+  delete global.Audio; assert.strictEqual(G.escuchar({ src: 'audio/riso/conv/y.mp3', texto: 'Sin Audio' }, ''), 'navegador'); assert.strictEqual(dichos[3], 'Sin Audio');
+  delete global.speechSynthesis; delete global.SpeechSynthesisUtterance;
+  G.escuchar({ src: 'audio/riso/conv/z.mp3', texto: 'nada' }, ''); G.escuchar(null);   // sin Audio ni voz del navegador: no lanza
+});
+test('el guion entrega el audio: línea de Riso, respuesta modelo (también con «No sé») y cierre', () => {
+  const audios = [], log = { ops: [], escribir: null };
+  const ui = { decir: r => { if (r.audio) audios.push(r.audio); }, alumno: () => {}, opciones: o => { log.ops = o; }, escribir: f => { log.escribir = f; }, fin: () => {} };
+  const g = G.guion('farmacia');
+  G.correr(ui, g, { plan: 'miembro', perfil: P({ member: true }) });
+  assert.deepStrictEqual(audios[0], { src: 'audio/riso/conv/farmacia-1-riso.mp3', texto: g.turnos[0].en, label: 'Escuchar a Riso AI', quien: 'riso' });
+  log.ops.find(o => /pain of head/.test(o.label)).fn();
+  assert.deepStrictEqual(audios[1], { src: 'audio/riso/conv/farmacia-1-modelo.mp3', texto: 'I have a bad headache.', label: 'Escuchar la respuesta', quien: 'modelo' });
+  log.ops.find(o => /No sé/.test(o.label)).fn();
+  assert.strictEqual(audios[3].src, 'audio/riso/conv/farmacia-2-modelo.mp3'); assert.strictEqual(audios[3].texto, 'Since yesterday morning.');
+  log.ops.find(o => /not allergic to anything/.test(o.label)).fn(); log.escribir('How often should I take it?'); log.ops.find(o => /that is clear/.test(o.label)).fn();
+  assert.deepStrictEqual(audios[audios.length - 1], { src: 'audio/riso/conv/farmacia-fin-riso.mp3', texto: g.fin[0], label: 'Escuchar a Riso AI', quien: 'riso' });
+  assert.strictEqual(audios.filter(a => a.quien === 'riso').length, 6); assert.strictEqual(audios.filter(a => a.quien === 'modelo').length, 5);
+});
+test('menú de conversaciones (ui.lista): ordenado por nivel; gratis ve 1 libre y 9 con candado; miembro, las 10', () => {
+  let l = null, ops = null, dichos = [], alumno = [];
+  const ui = { lista: x => { l = x; }, opciones: o => { ops = o; }, decir: r => dichos.push(r.texto), alumno: t => alumno.push(t), escribir: () => {}, fin: () => {} };
+  G.elegirGuion(ui, { plan: 'gratis', perfil: P() });
+  assert.strictEqual(l.items.length, 10); assert.ok(/otras 9 son parte de la membresía/.test(l.texto), l.texto);
+  assert.deepStrictEqual(l.items.filter(i => !i.bloqueado).map(i => i.id), ['cafeteria']);
+  assert.strictEqual(l.items[0].etiqueta, 'A1 · Gratis'); assert.ok(l.items.slice(1).every(i => / · Membresía$/.test(i.etiqueta)));
+  const niv = ['A1', 'A1-A2', 'A2', 'A2-B1', 'B1']; l.items.reduce((a, i) => { assert.ok(niv.indexOf(i.nivel) >= a, 'orden por nivel'); return niv.indexOf(i.nivel); }, 0);
+  assert.deepStrictEqual(ops.map(o => o.to), ['members']);
+  l.items.find(i => i.id === 'hotel').fn();
+  assert.ok(/«Check-in en el hotel» es parte de la membresía/.test(dichos[dichos.length - 1]) && alumno[0] === 'Check-in en el hotel');
+  G.elegirGuion(ui, { plan: 'miembro', perfil: P({ member: true }) }, 'cafeteria');
+  assert.strictEqual(l.items.length, 9); assert.ok(l.items.every(i => !i.bloqueado && i.etiqueta === i.nivel)); assert.deepStrictEqual(ops, []);
+  [l, dichos].forEach(x => sinRaya(JSON.stringify(x)));
+});
+test('las 7 nuevas completas (miembro): todo bien -> 5 de 5; con un fallo -> práctica del tema en su Plan', () => {
+  ['compras', 'hotel', 'restaurante', 'direcciones', 'farmacia', 'conocer', 'llamada'].forEach(id => {
+    const g = G.guion(id);
+    let { log, ui } = uiFalsa();
+    const ctx = { plan: 'miembro', perfil: P({ member: true }), catalogo: CAT, hoy: O.hoy };
+    G.correr(ui, g, ctx);
+    g.turnos.forEach(t => { if (t.tipo === 'elegir') log.ops.find(o => o.label === G.modeloDe(t)).fn(); else log.escribir(t.modelo[0]); });
+    assert.ok(log.fin && log.fin.bien === 5, id + ' ' + JSON.stringify(log.fin));
+    assert.ok(/Frases para recordar/.test(log.dichos[log.dichos.length - 1]));
+    ({ log, ui } = uiFalsa());
+    G.correr(ui, g, ctx);
+    const k = g.turnos.findIndex(t => t.tema);
+    g.turnos.forEach((t, i) => {
+      if (i === k) { if (t.tipo === 'elegir') log.ops.find(o => o.label === t.opciones.find(x => !x.ok).en).fn(); else log.ops.find(o => /No sé/.test(o.label)).fn(); }
+      else if (t.tipo === 'elegir') { const op = log.ops.find(o => o.label === G.modeloDe(t)); assert.ok(op, id + ' turno ' + (i + 1) + ': ' + log.ops.map(o => o.label).join(' / ')); op.fn(); } else log.escribir(t.modelo[0]);
+    });
+    assert.strictEqual(log.fin.bien, 4, id);
+    assert.strictEqual(log.ops[0].href, 'plan-estudio.html?tema=' + g.turnos[k].tema[0] + '&empezar=1', id);
+    log.dichos.concat(log.ops.map(o => o.label)).forEach(sinRaya);
+  });
+});
+
+(async () => {
+  for (const [n, fn] of PENDIENTES) { try { await fn(); ok++; console.log('  ok   ' + n); } catch (e) { fail++; console.log('  FAIL ' + n + '\n       ' + e.message); } }
+  console.log('\n' + ok + ' ok, ' + fail + ' fallan');
+  process.exit(fail ? 1 : 0);
+})();

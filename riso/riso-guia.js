@@ -6,9 +6,14 @@
       Un solo botón, según la cuenta: una cuenta gratis NUNCA recibe enlaces de miembros.
    2. Acompañamiento: al abrir a Riso en una práctica o lección, o justo después de terminar una sesión, UNA sugerencia
       (una vez por sesión del navegador; la decide quien llama). Nada de ventanas automáticas.
-   3. Conversaciones guiadas (texto): cafetería, entrevista y aeropuerto, A1-A2. Riso hace un papel y el alumno responde
-      eligiendo (opciones en orden aleatorio) o escribiendo. Corrección amable en español y, al final, resumen y UNA práctica.
-      Miembros: las 3. Cuenta gratis y visitantes: la de la cafetería como muestra.
+   3. Conversaciones guiadas: 10 situaciones reales, A1 a B1 (cafetería, compras, aeropuerto, hotel, restaurante, direcciones,
+      entrevista, farmacia, conocer a alguien y llamada de trabajo). Riso hace un papel y el alumno responde eligiendo
+      (opciones en orden aleatorio) o escribiendo. Corrección amable en español y, al final, resumen y UNA práctica.
+      Miembros: las 10. Cuenta gratis y visitantes: la de la cafetería como muestra (las demás se ven con candado).
+      Audio (3 dic 2026, aprobado por Leo): cada línea de Riso (voz Kokoro riso-alex-liam-v1) y cada respuesta modelo (voces
+      del sitio af_heart / am_michael) tiene un mp3 en audio/riso/conv/. Suena SOLO cuando la persona toca «Escuchar»; si el
+      archivo no existe o falla, se usa la voz del navegador, sin mostrar errores. El lote para generarlos lo arma
+      tools/generar_lote_conversaciones_riso.js.
    Funciona igual en el navegador (window.RisoGuia) y en Node (pruebas).
    ========================================================= */
 (function (root) {
@@ -73,13 +78,21 @@
   var RE_CONV = [
     /\b(practicar|practiquemos|practica|ensayar|ensayemos|simular|simulemos|hacer|hagamos|quiero|tener|tengamos|empezar|iniciar)( (una|un|la|el|mis|mi|otra))? (conversacion|conversaciones|dialogo|role ?play|juego de roles)\b/,
     /^(una |otra )?(conversacion|conversaciones|conversacion guiada|conversaciones guiadas|dialogo)( guiada| guiadas| en ingles)?$/,
-    /\b(practicar|simular|ensayar) (una |la |mi )?(entrevista|cafeteria|aeropuerto|migracion)\b/, /\bconversacion (en|de) (la )?(cafeteria|entrevista|aeropuerto|migracion)\b/
+    /\b(practicar|simular|ensayar) (una |la |mi |el |un )?(entrevista|cafeteria|aeropuerto|migracion|hotel|chec+ in|restaurante|farmacia|medico|doctor|compras|tienda|direcciones|llamada|llamada de trabajo|small tal[kc])\b/,
+    /\bconversacion (en|de|para) (la |el |una |un )?(cafeteria|entrevista|aeropuerto|migracion|hotel|chec+ in|restaurante|farmacia|medico|doctor|compras|tienda|direcciones|llamada|small tal[kc]|conocer)\b/
   ];
   function prueba(lista, n) { for (var i = 0; i < lista.length; i++) if (lista[i].test(n)) return true; return false; }
   function guionPedido(n) {
     if (/\b(cafeteria|coffee|cafe)\b/.test(n)) return 'cafeteria';
     if (/\b(entrevista|interview)\b/.test(n)) return 'entrevista';
     if (/\b(aeropuerto|migracion|inmigracion|aduana|airport)\b/.test(n)) return 'aeropuerto';
+    if (/\b(hotel|chec+ in|recepcion)\b/.test(n)) return 'hotel';
+    if (/\b(restaurante|restaurant|pedir la cuenta|mesero)\b/.test(n)) return 'restaurante';
+    if (/\b(farmacia|medico|doctor|pharmacy)\b/.test(n)) return 'farmacia';
+    if (/\b(compras|tienda|ropa|tallas?|shopping)\b/.test(n)) return 'compras';
+    if (/\b(direcciones|calle|directions)\b/.test(n)) return 'direcciones';
+    if (/\b(llamada|telefono|cita|reunion)\b/.test(n)) return 'llamada';
+    if (/\b(small tal[kc]|conocer|fiesta)\b/.test(n)) return 'conocer';
     return null;
   }
   // 'recomendar' | 'avance' | 'fallas' | 'conversacion' | null. Las fallas las reconoce RisoSaber.pideDificultades.
@@ -250,7 +263,7 @@
   // Cada turno: Riso dice una línea (en/es); el alumno elige (opciones con «por» = por qué no) o escribe (acepta / errores).
   // Ninguna oración en inglés se repite entre turnos, opciones ni guiones (lo comprueba tools/tests/riso-guia.test.js).
   var GUIONES = [
-    { id: 'cafeteria', titulo: 'En la cafetería', nivel: 'A1', gratis: true, rol: 'Riso AI (cafetería)', articulo: 'articulo-ingles-restaurante.html', articuloTitulo: 'Inglés en el restaurante',
+    { id: 'cafeteria', titulo: 'En la cafetería', nivel: 'A1', gratis: true, rol: 'Riso AI (cafetería)', articulo: 'articulo-ingles-restaurante.html', articuloTitulo: 'Inglés en un restaurante',
       intro: 'Vamos a la cafetería. Yo atiendo y tú pides. Responde tocando una opción o escribiendo en inglés.',
       frases: ['Can I have...? (¿Me das...?)', 'to go (para llevar)', 'by card (con tarjeta)'],
       turnos: [
@@ -327,9 +340,246 @@
           acepta: [/\bi don t have anything\b|\bi have nothing\b|^no nothing\b|^nothing\b|^no i don t$/],
           bien: 'Una sola negación: «I have nothing» o «I don\'t have anything».' }
       ],
-      fin: ['Welcome to the United States. Enjoy your stay!', 'Le damos la bienvenida a Estados Unidos. ¡Disfrute su estadía!'] }
+      fin: ['Welcome to the United States. Enjoy your stay!', 'Le damos la bienvenida a Estados Unidos. ¡Disfrute su estadía!'] },
+    { id: 'compras', titulo: 'Comprar ropa (tallas)', nivel: 'A1', gratis: false, rol: 'Riso AI (tienda)', articulo: 'articulo-this-that-these-those.html', articuloTitulo: 'This, that, these y those',
+      intro: 'Entras a una tienda de ropa. Yo atiendo y tú buscas una chaqueta de tu talla. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['I\'m looking for... (estoy buscando...)', 'Can I try it on? (¿me lo puedo probar?)', 'a smaller size (una talla más pequeña)'],
+      turnos: [
+        { en: 'Hi! Are you looking for anything in particular?', es: '¡Hola! ¿Buscas algo en especial?', tipo: 'elegir', tema: ['presente-continuo', 'Presente continuo'],
+          opciones: [{ en: 'Yes, I\'m looking for a jacket.', ok: true }, { en: 'Yes, I search a jacket.', por: '«Search» se usa para buscar información. En una tienda se dice «I\'m looking for...».' }, { en: 'Yes, I\'m looking a jacket.', por: 'Falta «for»: buscar algo es «looking for».' }],
+          acepta: [/\bi m looking for\b|\bi am looking for\b/, /\bi need (a|an|some)\b/],
+          bien: '«I\'m looking for...» es la frase clave para decir qué buscas en una tienda.' },
+        { en: 'Sure. The jackets are over here. Which size do you need?', es: 'Claro. Las chaquetas están por aquí. ¿Qué talla necesitas?', tipo: 'escribir', pide: 'Di que usas talla pequeña («small»).', tema: ['presente-simple', 'Presente simple'],
+          acepta: [/\bsmall\b/], errores: [[/\bi m small\b|\bi am small\b/, '«I\'m small» habla de tu tamaño, no de la talla. Para la talla se dice «I wear a small».'], [/\bpeque/, 'Pequeña en inglés es «small».']],
+          modelo: ['I usually wear a small.', 'Normalmente uso talla pequeña.'], pista: 'Pequeña es «small». Puedes decir «I wear a small».',
+          bien: '«I wear a small» es como se dice la talla. «Wear» es llevar puesto.' },
+        { en: 'This one is a small. Would you like to try it on?', es: 'Esta es talla pequeña. ¿Te la quieres probar?', tipo: 'elegir', tema: ['question-words', 'Palabras de pregunta (what, where, when, who)'],
+          opciones: [{ en: 'Yes, please. Where are the fitting rooms?', ok: true }, { en: 'Yes, please. Where are the testers?', por: 'Los probadores son «fitting rooms» (o «changing rooms»). «Testers» son muestras.' }, { en: 'Sure. Where is the proof rooms?', por: '«Proof» no sirve para probarse ropa, y con plural va «are»: «Where are the fitting rooms?».' }],
+          acepta: [/\b(fitting|changing|dressing) rooms?\b/, /^yes( please)?$/],
+          bien: 'Los probadores son «fitting rooms», y con plural se pregunta «Where are...?».' },
+        { en: 'How does it fit?', es: '¿Qué tal te queda?', tipo: 'escribir', pide: 'Di que te queda un poco grande y pide una talla más pequeña.', tema: ['comparativos', 'Comparativos'],
+          acepta: [/\b(too|a little|a bit) (big|large)\b/, /\bsmaller (size|one)\b|\ba size smaller\b/], errores: [[/\bmore small\b|\bmore little\b/, 'Más pequeña se dice «smaller», no «more small».'], [/\bgrande\b/, 'Grande es «big».']],
+          modelo: ['It is a little big. Do you have a smaller size?', 'Me queda un poco grande. ¿Tienes una talla más pequeña?'], pista: 'Grande es «big» y más pequeña es «smaller». Pregunta con «Do you have...?».',
+          bien: '«Smaller» es el comparativo de «small», y «a little big» es un poco grande.' },
+        { en: 'Good news, we have it in extra small. Will you take it?', es: 'Buenas noticias, la tenemos en extra pequeña. ¿Te la llevas?', tipo: 'elegir', tema: ['will-going-to', 'Will y going to'],
+          opciones: [{ en: 'Yes, I\'ll take it. How much is this jacket?', ok: true }, { en: 'Yes, I take. How much costs?', por: 'Faltan palabras: «I\'ll take it» (me la llevo) y «How much is this jacket?» (¿cuánto cuesta esta chaqueta?).' }, { en: 'Yes, I\'ll carry it with me.', por: 'Para decir «me lo llevo» al comprar se usa «take», no «carry»: «I\'ll take it».' }],
+          acepta: [/\bi ll take it\b|\bi will take it\b/, /\bhow much (is it|does it cost)\b/],
+          bien: '«I\'ll take it» es «me la llevo», y «How much is this jacket?» pregunta el precio. Con «this» señalas lo que tienes en la mano.' }
+      ],
+      fin: ['It is thirty dollars. You can pay at the register.', 'Son treinta dólares. Puedes pagar en la caja.'] },
+    { id: 'hotel', titulo: 'Check-in en el hotel', nivel: 'A1-A2', gratis: false, rol: 'Riso AI (recepción)', articulo: 'articulo-problemas-hotel-ingles.html', articuloTitulo: 'Problemas en un hotel en inglés',
+      intro: 'Llegaste a tu hotel. Yo estoy en la recepción y tú haces el check-in. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['I have a reservation under... (tengo una reserva a nombre de...)', 'for three nights (por tres noches)', 'What time is breakfast? (¿a qué hora es el desayuno?)'],
+      turnos: [
+        { en: 'Good evening! How can I help you tonight?', es: '¡Buenas noches! ¿En qué le puedo ayudar esta noche?', tipo: 'elegir', tema: ['verbo-have', 'Verbo have'],
+          opciones: [{ en: 'Hi. I have a reservation under the name Rivera.', ok: true }, { en: 'Hi. I have a reserve for Rivera.', por: '«Reserve» es el verbo (reservar). La reserva es «reservation» (o «booking»): «I have a reservation».' }, { en: 'Hello. I am a reservation for Rivera.', por: 'Con «I am» dices que tú eres la reserva. Tener una reserva es «I have a reservation».' }],
+          acepta: [/\b(i have|i ve got|i made) a (reservation|booking)\b/, /\bcheck ?in\b/],
+          bien: '«I have a reservation under...» es la frase clave del check-in. Aquí «under» significa «a nombre de».' },
+        { en: 'Perfect. How many nights are you staying with us?', es: 'Perfecto. ¿Cuántas noches se queda con nosotros?', tipo: 'escribir', pide: 'Di que te quedas tres noches.', tema: ['since-for', 'Since y for'],
+          acepta: [/\b(three|3) nights\b/], errores: [[/\b(three|3) night\b/, 'Con más de una noche va en plural: «three nights».'], [/\bnoches\b/, 'Noches en inglés es «nights»: «three nights».']],
+          modelo: ['For three nights, please.', 'Por tres noches, por favor.'], pista: 'Noche es «night» y en plural «nights». Empieza con «For three...».',
+          bien: '«Nights» en plural y «for» para la duración. Perfecto.' },
+        { en: 'Can I have your passport and a credit card, please?', es: '¿Me da su pasaporte y una tarjeta de crédito, por favor?', tipo: 'elegir', tema: ['pronombres', 'Pronombres (sujeto y objeto)'],
+          opciones: [{ en: 'Sure. Here they are.', ok: true }, { en: 'Sure. Here are.', por: 'Falta el sujeto: «Here they are» (son dos cosas) o «Here it is» (una).' }, { en: 'Yes. Here is they.', por: 'Con dos cosas el orden es «Here they are», no «Here is they».' }],
+          acepta: [/\bhere they are\b|\bhere you go\b|\bhere you are\b/],
+          bien: '«Here they are» porque entregas dos cosas. Con una sola dirías «Here it is».' },
+        { en: 'Your room is four twelve, on the fourth floor. What else can I tell you?', es: 'Su habitación es la cuatrocientos doce, en el cuarto piso. ¿Qué más le puedo decir?', tipo: 'escribir', pide: 'Pregunta a qué hora es el desayuno.', tema: ['question-words', 'Palabras de pregunta (what, where, when, who)'],
+          acepta: [/\bwhat time is (the )?breakfast\b/, /\bwhen is (the )?breakfast\b/, /\bwhat time (do|does) (you serve|they serve|breakfast)\b/], errores: [[/\bwhat hour\b/, 'Para preguntar la hora se dice «What time...?», no «What hour».'], [/\bdesayuno\b/, 'Desayuno en inglés es «breakfast».']],
+          modelo: ['What time is breakfast?', '¿A qué hora es el desayuno?'], pista: 'Desayuno es «breakfast». Para preguntar la hora: «What time is...?».',
+          bien: '«What time is...?» es la forma de preguntar a qué hora es algo.' },
+        { en: 'It is from seven to ten in the restaurant. Do you need help with your bags?', es: 'Es de siete a diez, en el restaurante. ¿Necesita ayuda con sus maletas?', tipo: 'elegir', tema: ['can-cant', "Can y can't"],
+          opciones: [{ en: 'No, thanks. I can carry them myself.', ok: true }, { en: 'Thanks, but I can carry myself.', por: 'Falta «them» (las maletas): «I can carry them myself».' }, { en: 'No. I can to carry them.', por: 'Después de «can» el verbo va sin «to»: «I can carry them».' }],
+          acepta: [/\bi can carry them\b/, /^no thanks?\b|^no thank you\b|\byes please\b/],
+          bien: 'Después de «can» va el verbo sin «to», y «them» se refiere a las maletas.' }
+      ],
+      fin: ['Here is your key card. Have a good night!', 'Aquí tiene la tarjeta de su habitación. ¡Que pase buena noche!'] },
+    { id: 'restaurante', titulo: 'Cena en un restaurante', nivel: 'A1-A2', gratis: false, rol: 'Riso AI (restaurante)', articulo: 'articulo-ingles-restaurante.html', articuloTitulo: 'Inglés en un restaurante',
+      intro: 'Vamos a cenar. Yo atiendo las mesas y tú pides la comida y, al final, la cuenta. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['A table for two, please (una mesa para dos)', 'I\'ll have the... (voy a pedir el...)', 'Could we have the check? (¿nos trae la cuenta?)'],
+      turnos: [
+        { en: 'Good evening. How many people are in your group?', es: 'Buenas noches. ¿Cuántas personas son?', tipo: 'elegir',
+          opciones: [{ en: 'Just two of us. A table for two, please.', ok: true }, { en: 'We are two persons.', por: 'Se entiende, pero suena traducido del español. Lo natural es «A table for two, please» o «There are two of us».' }, { en: 'One table of two, please.', por: 'Mesa para dos es «a table for two», con «for».' }],
+          acepta: [/\ba table for (two|2)\b/, /\b(two|2) of us\b/, /^(two|2)( people)?( please)?$/],
+          bien: '«A table for two» es la forma natural de pedir mesa, y «Just two of us» suena muy amable.' },
+        { en: 'Here is the menu. Are you ready to order?', es: 'Aquí tiene el menú. ¿Ya saben qué van a pedir?', tipo: 'escribir', pide: 'Pide el pollo con arroz (empieza con «I\'ll have...»).', tema: ['will-going-to', 'Will y going to'],
+          acepta: [/\bi ll have\b|\bi will have\b|\bi d like\b|\bi would like\b|\b(can|could) i (have|get)\b/], errores: [[/\bi will to have\b/, 'Después de «will» no va «to»: «I\'ll have...».'], [/\bi want\b/, '«I want» suena brusco al pedir. Mejor «I\'ll have...» o «I\'d like...».'], [/\bpollo\b|\barroz\b/, 'Pollo es «chicken» y arroz es «rice».']],
+          modelo: ['I\'ll have the chicken with rice, please.', 'Voy a pedir el pollo con arroz, por favor.'], pista: 'Pollo es «chicken» y arroz «rice». «I\'ll have...» es «voy a pedir...».',
+          bien: '«I\'ll have...» es la forma más común de pedir en un restaurante.' },
+        { en: 'Great choice. And what would you like to drink?', es: 'Excelente elección. ¿Y qué le gustaría tomar?', tipo: 'elegir',
+          opciones: [{ en: 'Just water for me, thanks.', ok: true }, { en: 'I would like drink water.', por: 'Falta «to»: «I would like to drink...». Más corto y natural: «Just water for me».' }, { en: 'Me water, please.', por: '«Me» no puede ser el sujeto. Di «Water for me, please» o «I\'ll have water».' }],
+          acepta: [/\b(water|juice|soda|tea|coffee|lemonade)\b/], errores: [[/\bwould like drink\b/, 'Falta «to»: «I would like to drink...». Más corto: «Just water for me».'], [/^me water\b/, '«Me» no puede ser el sujeto. Di «Water for me, please».']],
+          bien: '«Just water for me» es corto y natural. «For me» aquí significa «para mí».' },
+        { en: 'How is everything with your meal?', es: '¿Qué tal todo con su comida?', tipo: 'escribir', pide: 'Di que todo está delicioso.', tema: ['to-be-presente', 'Verbo to be (am, is, are)'],
+          acepta: [/\b(it s|it is|everything is|everything s|this is) (delicious|great|really good|excellent|amazing|perfect|wonderful)\b/, /^(delicious|really good|great|excellent)\b/], errores: [[/\bvery delicious\b/, '«Delicious» ya significa «muy rico». Se dice «It\'s delicious» o «It\'s really good», sin «very».'], [/\b(it|everything) (delicious|good|great)\b/, 'Falta el verbo «is»: «Everything is delicious».']],
+          modelo: ['Everything is delicious, thank you.', 'Todo está delicioso, gracias.'], pista: 'Delicioso es «delicious». No olvides el verbo: «Everything is...».',
+          bien: 'Con «is» y «delicious» queda perfecto. Y no hace falta «very».' },
+        { en: 'I am glad you like it. Can I bring you some dessert?', es: 'Me alegra que le guste. ¿Le traigo algún postre?', tipo: 'elegir',
+          opciones: [{ en: 'No dessert, thanks. Could we have the check, please?', ok: true }, { en: 'Maybe later. Can you bring the count?', por: '«Count» es contar. La cuenta del restaurante es «the check» (en Estados Unidos) o «the bill» (en Reino Unido).' }, { en: 'Not today. We want pay now.', por: 'Después de «want» va «to» («we want to pay»), pero lo amable es pedir «Could we have the check, please?».' }],
+          acepta: [/\bthe (check|bill)\b/], errores: [[/\bthe count\b/, 'La cuenta del restaurante es «the check» o «the bill», no «the count».']],
+          bien: '«Could we have the check, please?» es la forma amable de pedir la cuenta.' }
+      ],
+      fin: ['Sure thing. I will bring it right away.', 'Claro. Se la traigo enseguida.'] },
+    { id: 'direcciones', titulo: 'Pedir direcciones en la calle', nivel: 'A1-A2', gratis: false, rol: 'Riso AI (en la calle)', articulo: 'articulo-there-is-there-are.html', articuloTitulo: 'There is y there are',
+      intro: 'Estás en una ciudad nueva y buscas el metro. Yo paso por la calle y te ayudo. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['Is there a... near here? (¿hay un... cerca?)', 'turn left / turn right (gira a la izquierda / a la derecha)', 'How long does it take? (¿cuánto se tarda?)'],
+      turnos: [
+        { en: 'You look a little lost. Do you need some help?', es: 'Parece que te perdiste un poco. ¿Necesitas ayuda?', tipo: 'elegir', tema: ['there-is-are', 'There is y there are'],
+          opciones: [{ en: 'Yes, please. Is there a subway station near here?', ok: true }, { en: 'Yes. There is a subway station near here?', por: 'Para preguntar, «is» va primero: «Is there a subway station near here?».' }, { en: 'Please. Where is there a subway near?', por: 'Mezcla dos preguntas. Lo natural: «Is there a subway station near here?».' }],
+          acepta: [/\bis there an? [a-z ]+(near here|nearby|around here)\b/, /\bwhere is the [a-z]+/, /\bhow do i get to\b/],
+          bien: 'En preguntas, «is» va antes de «there»: «Is there...?».' },
+        { en: 'Yes, there is one. Walk straight for two blocks and then turn left.', es: 'Sí, hay una. Camina derecho dos cuadras y luego gira a la izquierda.', tipo: 'escribir', pide: 'Repite las indicaciones para confirmar: dos cuadras y luego a la izquierda.',
+          acepta: [/\b(two|2) blocks\b.*\bleft\b/], errores: [[/\b(two|2) block\b/, 'Con más de una cuadra va en plural: «two blocks».'], [/\bizquierda\b|\bcuadras\b/, 'Cuadras es «blocks» e izquierda es «left».'], [/\bright\b/, 'Cuidado: «right» es derecha. Izquierda es «left».']],
+          modelo: ['So, two blocks and then left?', 'Entonces, ¿dos cuadras y luego a la izquierda?'], pista: 'Cuadras es «blocks» e izquierda es «left».',
+          bien: 'Confirmar las indicaciones es una gran idea. «Blocks» son cuadras y «left» es izquierda.' },
+        { en: 'That is right. You will see it next to a big bank. Is it your first time in the city?', es: 'Así es. La verás al lado de un banco grande. ¿Es tu primera vez en la ciudad?', tipo: 'elegir', tema: ['pasado-regulares', 'Pasado simple (verbos regulares)'],
+          opciones: [{ en: 'Yes, I arrived here two days ago.', ok: true }, { en: 'Yes, I arrived here since two days.', por: '«Hace dos días» se dice «two days ago», con «ago» al final.' }, { en: 'Yes, I arrive here two days ago.', por: 'Es una acción terminada en el pasado: «I arrived», con -ed.' }],
+          acepta: [/\b(arrived|got here|came) [a-z ]*ago\b/, /^yes( it is)?$/, /\bfirst time\b/], errores: [[/\bsince (two|three|four|five|[0-9]+) days\b/, '«Hace dos días» se dice «two days ago».'], [/\bi arrive [a-z ]*ago\b/, 'Es pasado: «I arrived», con -ed.']],
+          bien: '«Ago» va después del tiempo: «two days ago». Y «arrived» con -ed porque ya pasó.' },
+        { en: 'Nice! Do you have any other questions?', es: '¡Qué bien! ¿Tienes alguna otra pregunta?', tipo: 'escribir', pide: 'Pregunta cuánto se tarda caminando (empieza con «How long...»).', tema: ['do-does', 'Do y does'],
+          acepta: [/\bhow long (does|will) it take\b/, /\bis it (far|a long walk)\b/], errores: [[/\bhow long it takes\b/, 'En la pregunta va «does»: «How long does it take?».'], [/\bhow much time\b/, 'Se entiende, pero lo natural para preguntar por la duración es «How long does it take?».']],
+          modelo: ['How long does it take to walk there?', '¿Cuánto se tarda en llegar caminando?'], pista: '«How long» pregunta cuánto tiempo. Sigue con «does it take...?».',
+          bien: '«How long does it take?» es la pregunta clave para saber cuánto vas a tardar.' },
+        { en: 'About ten minutes on foot. Anything else?', es: 'Unos diez minutos a pie. ¿Algo más?', tipo: 'elegir', tema: ['gerundios-infinitivos', 'Gerundios e infinitivos'],
+          opciones: [{ en: 'No, that is everything. You have been very kind.', ok: true }, { en: 'No, you are very kindly.', por: '«Kindly» es adverbio. Para describir a una persona se dice «You are very kind».' }, { en: 'No, thank you for help me.', por: 'Después de «for» el verbo va con -ing: «Thank you for helping me».' }],
+          acepta: [/\b(thank you|thanks)\b/, /\bvery kind\b|\bvery helpful\b/], errores: [[/\bvery kindly\b/, 'Para una persona se dice «very kind», sin -ly.'], [/\bfor help me\b/, 'Después de «for» el verbo va con -ing: «for helping me».']],
+          bien: '«Kind» es amable. Es una forma muy cálida de despedirte.' }
+      ],
+      fin: ['My pleasure. Enjoy the city!', 'Con gusto. ¡Disfruta la ciudad!'] },
+    { id: 'farmacia', titulo: 'En la farmacia', nivel: 'A2', gratis: false, rol: 'Riso AI (farmacia)', articulo: 'articulo-have-y-has-en-ingles.html', articuloTitulo: 'Have y has en inglés',
+      intro: 'Te duele la cabeza y vas a la farmacia. Yo atiendo y te hago preguntas. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['I have a headache (me duele la cabeza)', 'since yesterday (desde ayer)', 'How often should I take it? (¿cada cuánto lo tomo?)'],
+      turnos: [
+        { en: 'Hello. What seems to be the problem today?', es: 'Hola. ¿Qué problema tiene hoy?', tipo: 'elegir', tema: ['verbo-have', 'Verbo have'],
+          opciones: [{ en: 'I have a bad headache.', ok: true }, { en: 'I have pain of head.', por: 'Dolor de cabeza es una sola palabra: «headache».' }, { en: 'My head is hurting me very much.', por: 'Se entiende, pero en inglés no se repite «me». Lo natural: «I have a headache» o «My head hurts».' }],
+          acepta: [/\bi (have|ve got) (a |an )?(bad |terrible |little )?(headache|stomachache|toothache|backache|earache|cold|fever|cough|sore throat)\b/, /\bmy [a-z]+ hurts\b/],
+          bien: 'Los malestares van con «have»: «I have a headache», «I have a cold».' },
+        { en: 'I am sorry to hear that. How long have you had it?', es: 'Lamento oír eso. ¿Desde cuándo lo tiene?', tipo: 'escribir', pide: 'Di que desde ayer en la mañana (usa «since»).', tema: ['since-for', 'Since y for'],
+          acepta: [/\bsince (yesterday|last night|this morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/, /\bfor (a|one|two|three|[0-9]+) (day|days|hours)\b/], errores: [[/\bfrom yesterday\b/, 'Para decir desde cuándo pasa algo se usa «since»: «since yesterday».'], [/\bsince (two|three|[0-9]+) (days|hours)\b/, 'Con una cantidad de tiempo va «for»: «for two days». «Since» va con el momento de inicio: «since yesterday».']],
+          modelo: ['Since yesterday morning.', 'Desde ayer en la mañana.'], pista: 'Desde es «since» cuando dices el momento en que empezó: «since yesterday».',
+          bien: '«Since» marca el momento en que empezó: «since yesterday».' },
+        { en: 'Do you have any allergies to medicine?', es: '¿Tiene alergia a algún medicamento?', tipo: 'elegir', tema: ['to-be-presente', 'Verbo to be (am, is, are)'],
+          opciones: [{ en: 'No, I am not allergic to anything.', ok: true }, { en: 'No, I don\'t have allergic.', por: '«Allergic» es adjetivo y va con «to be»: «I\'m not allergic». El sustantivo es «allergies»: «I don\'t have any allergies».' }, { en: 'No, I am not allergic of nothing.', por: 'Se dice «allergic to» y con una sola negación: «I\'m not allergic to anything».' }],
+          acepta: [/\bi m not allergic\b|\bi am not allergic\b|\bi don t have any allergies\b|\bno allergies\b|^no i don t$/], errores: [[/\bdon t have allergic\b/, '«Allergic» va con «to be»: «I\'m not allergic».'], [/\ballergic of\b/, 'Se dice «allergic to».']],
+          bien: '«Allergic» va con «to be»: «I\'m not allergic to anything».' },
+        { en: 'Then I recommend this one. Do you have any questions about it?', es: 'Entonces le recomiendo este. ¿Tiene alguna pregunta sobre él?', tipo: 'escribir', pide: 'Pregunta cada cuánto lo debes tomar (empieza con «How often...»).', tema: ['modales-obligacion', 'Must, have to y should'],
+          acepta: [/\bhow often (should|do|can|must) i take\b/, /\bhow many times (a|per) day\b/], errores: [[/\bhow often i (should|take|must)\b/, 'En la pregunta, «should» va antes de «I»: «How often should I take it?».'], [/\bhow much often\b/, 'Para la frecuencia se dice «how often», sin «much».']],
+          modelo: ['How often should I take it?', '¿Cada cuánto lo debo tomar?'], pista: '«How often» pregunta por la frecuencia. Después: «should I take it?».',
+          bien: '«How often should I...?» pregunta cada cuánto. Muy útil en la farmacia y con el médico.' },
+        { en: 'One pill every eight hours, with some food. Is that clear?', es: 'Una pastilla cada ocho horas, con algo de comida. ¿Está claro?', tipo: 'elegir', tema: ['to-be-presente', 'Verbo to be (am, is, are)'],
+          opciones: [{ en: 'Yes, that is clear. Thanks for your help.', ok: true }, { en: 'Yes, is clear.', por: 'En inglés siempre va el sujeto: «That is clear» o «It\'s clear».' }, { en: 'Yes, I am clear.', por: '«I am clear» habla de ti. Lo que está claro es la explicación: «That is clear».' }],
+          acepta: [/\b(that s|that is|it s|it is) clear\b/, /\bi understand\b|\bgot it\b/], errores: [[/^yes is clear\b|^is clear\b/, 'Falta el sujeto: «That is clear».']],
+          bien: 'En inglés el sujeto no se omite: «That is clear», nunca solo «is clear».' }
+      ],
+      fin: ['You are welcome. I hope you feel better soon!', 'De nada. ¡Que se mejore pronto!'] },
+    { id: 'conocer', titulo: 'Conocer a alguien (small talk)', nivel: 'A2-B1', gratis: false, rol: 'Riso AI (en una fiesta)', articulo: 'articulo-preguntas-respuestas-conversar-ingles.html', articuloTitulo: 'Preguntas y respuestas en inglés para conversar',
+      intro: 'Estás en una fiesta y alguien se acerca a conversar. Esa persona soy yo. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['Nice to meet you (mucho gusto)', 'I work as a... (trabajo como...)', 'I have been working there for... (llevo... trabajando ahí)'],
+      turnos: [
+        { en: 'Hi, I don\'t think we have met. I\'m Riso, and I know Maria from work.', es: 'Hola, creo que no nos conocemos. Soy Riso y conozco a María del trabajo.', tipo: 'elegir',
+          opciones: [{ en: 'Nice to meet you, Riso. I\'m Carla.', ok: true }, { en: 'Nice to know you, Riso.', por: '«Know» es conocer a alguien con el tiempo. Al presentarte se dice «Nice to meet you».' }, { en: 'Pleased to meeting you.', por: 'Después de «to» va el verbo base: «Pleased to meet you».' }],
+          acepta: [/\b(nice|pleased|great|glad) to meet you\b|\bnice meeting you\b/], errores: [[/\bnice to know you\b/, 'Al presentarte se dice «Nice to meet you», no «know».'], [/\bto meeting you\b/, 'Después de «to» va el verbo base: «to meet you».']],
+          bien: '«Nice to meet you» es «mucho gusto». Decir tu nombre después es lo natural.' },
+        { en: 'So, what do you do?', es: 'Y, ¿a qué te dedicas?', tipo: 'escribir', pide: 'Di que trabajas como «nurse» (en enfermería) en un hospital.', tema: ['a-an', 'A y an'],
+          acepta: [/\bi m an? [a-z]+/, /\bi am an? [a-z]+/, /\bi work (as|at|in|for)\b/], errores: [[/\bi m nurse\b|\bi am nurse\b/, 'Con las profesiones va «a» o «an»: «I\'m a nurse».'], [/\bi work of\b|\bi work like\b/, 'Para decir tu trabajo se usa «as»: «I work as a nurse».']],
+          modelo: ['I work as a nurse at a hospital.', 'Trabajo en enfermería, en un hospital.'], pista: 'Usa «I work as a...» y la profesión: «nurse».',
+          bien: '«I work as a...» o «I\'m a...», siempre con «a»: así se habla de la profesión.' },
+        { en: 'Oh, that sounds interesting. How long have you been working there?', es: 'Ah, suena interesante. ¿Cuánto tiempo llevas trabajando ahí?', tipo: 'elegir', tema: ['present-perfect-vs-past', 'Presente perfecto vs pasado simple'],
+          opciones: [{ en: 'I have been working there for five years.', ok: true }, { en: 'I am working there since five years.', por: 'Para algo que empezó en el pasado y sigue se usa «have been working», y con una cantidad de tiempo va «for».' }, { en: 'I work there for five years.', por: 'Sin «have been» no queda claro que sigue. Para lo que empezó antes y continúa: «I have been working there for five years».' }],
+          acepta: [/\bi (have|ve) (been working|worked) (there |at [a-z ]+ )?(for|since)\b/, /^for (a|one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) (years?|months?)\b/], errores: [[/\bsince (two|three|four|five|six|[0-9]+) years\b/, 'Con una cantidad de tiempo va «for»: «for five years».']],
+          bien: '«Have been working... for...» cuenta cuánto tiempo llevas haciendo algo.' },
+        { en: 'And what do you like to do in your free time?', es: '¿Y qué te gusta hacer en tu tiempo libre?', tipo: 'escribir', pide: 'Di que te gusta cocinar y ver películas.', tema: ['gerundios-infinitivos', 'Gerundios e infinitivos'],
+          acepta: [/\bi (like|love|enjoy) (to )?[a-z]+/], errores: [[/\bi (like|love) (cook|watch|play|dance|read|travel)\b/, 'Después de «like» va el verbo con -ing («cooking») o con «to» («to cook»).'], [/\bi enjoy to\b/, 'Después de «enjoy» va -ing: «I enjoy cooking».']],
+          modelo: ['I like cooking and watching movies.', 'Me gusta cocinar y ver películas.'], pista: 'Después de «like» usa -ing: «cooking», «watching movies».',
+          bien: 'Después de «like» el verbo va con -ing (o con «to»): «I like cooking».' },
+        { en: 'That is great. Would you like to join our cooking club on Saturday?', es: 'Qué bien. ¿Te gustaría unirte a nuestro club de cocina el sábado?', tipo: 'elegir',
+          opciones: [{ en: 'I would love to! What time does it start?', ok: true }, { en: 'Yes, I would like it to go.', por: 'Suena raro. Para aceptar una invitación: «I would love to» o «I\'d like that».' }, { en: 'Yes, I love to join you there.', por: 'Para aceptar una invitación se usa «would»: «I would love to».' }],
+          acepta: [/\bi d love to\b|\bi would love to\b|\bi d like that\b|\bsounds (great|good|fun)\b|\bwhy not\b/],
+          bien: '«I would love to» acepta una invitación con entusiasmo, y preguntar la hora muestra interés.' }
+      ],
+      fin: ['It starts at noon. See you there!', 'Empieza al mediodía. ¡Nos vemos allá!'] },
+    { id: 'llamada', titulo: 'Agendar una reunión por teléfono', nivel: 'B1', gratis: false, rol: 'Riso AI (al teléfono)', articulo: 'articulo-ingles-llamadas-telefonicas-trabajo.html', articuloTitulo: 'Inglés para llamadas de trabajo',
+      intro: 'Llamas a una empresa para agendar una reunión de trabajo. Yo contesto el teléfono. Responde tocando una opción o escribiendo en inglés.',
+      frases: ['I\'m calling to... (llamo para...)', 'This is... from... (habla... de...)', 'I look forward to... (espero con gusto...)'],
+      turnos: [
+        { en: 'Good morning, Nova Design. Sam speaking. How may I help you?', es: 'Buenos días, Nova Design. Habla Sam. ¿En qué le puedo ayudar?', tipo: 'elegir', tema: ['gerundios-infinitivos', 'Gerundios e infinitivos'],
+          opciones: [{ en: 'Hi, I\'m calling to schedule a meeting with Ana Torres.', ok: true }, { en: 'Hi, I call for make a meeting with Ana.', por: 'El motivo de la llamada se dice con «I\'m calling to...» y el verbo base. Y una reunión se agenda con «schedule».' }, { en: 'Hello, I\'m calling for schedule a meeting.', por: 'Para decir el propósito se usa «to», no «for»: «I\'m calling to schedule...».' }],
+          acepta: [/\bi m calling (to|about)\b|\bi am calling (to|about)\b/, /\bi d like to (schedule|book|set up|make an appointment)\b/], errores: [[/\bcalling for (schedule|make|book)\b/, 'Para el propósito va «to»: «I\'m calling to schedule...».']],
+          bien: '«I\'m calling to...» explica el motivo de la llamada. «Schedule a meeting» es agendar una reunión.' },
+        { en: 'Of course. May I ask who is calling?', es: 'Claro. ¿Me dice quién llama?', tipo: 'escribir', pide: 'Preséntate con tu nombre y tu empresa (usa «This is... from...»).',
+          acepta: [/\bthis is [a-z]+/, /\bmy name is [a-z]+/, /\bi m [a-z]+ from\b/], errores: [[/\bhere is [a-z]+/, 'Al teléfono uno se presenta con «This is...» o «My name is...», no con «Here is...».'], [/\bhere speaks\b|\bspeaks [a-z]+$/, 'En inglés no se dice «Here speaks...». Al teléfono: «This is Laura from...».']],
+          modelo: ['This is Laura Gomez from Global Foods.', 'Habla Laura Gómez, de Global Foods.'], pista: 'Al teléfono uno se presenta con «This is» más su nombre, y «from» más la empresa.',
+          bien: '«This is... from...» es la forma profesional de presentarte al teléfono.' },
+        { en: 'Thank you. Ana is free on Thursday at three or on Friday at ten. Which works better for you?', es: 'Gracias. Ana tiene libre el jueves a las tres o el viernes a las diez. ¿Qué le funciona mejor?', tipo: 'elegir', tema: ['in-on-at', 'In, on y at'],
+          opciones: [{ en: 'On Thursday at three, please.', ok: true }, { en: 'In Thursday at three, please.', por: 'Los días van con «on»: «on Thursday».' }, { en: 'On Friday in the ten.', por: 'La hora va con «at» y sin «the»: «at ten».' }],
+          acepta: [/\b(on )?(thursday|friday)\b/], errores: [[/\bin (thursday|friday)\b/, 'Los días van con «on»: «on Thursday».'], [/\bin the (three|ten)\b/, 'La hora va con «at» y sin «the»: «at three».']],
+          bien: 'Los días van con «on» y las horas con «at»: «on Thursday at three».' },
+        { en: 'Perfect. Could you spell your last name for me, please?', es: 'Perfecto. ¿Me deletrea su apellido, por favor?', tipo: 'escribir', pide: 'Deletrea «Gomez» letra por letra, separando las letras (G, O, M, E, Z).',
+          acepta: [/\bg o m e z\b/], errores: [[/\bgomez\b/, 'Te pidió deletrearlo: di cada letra por separado, «G, O, M, E, Z».']],
+          modelo: ['Sure. It is G, O, M, E, Z.', 'Claro. Es G, O, M, E, Z.'], pista: 'Di cada letra en inglés: G (yi), O (ou), M (em), E (i), Z (zi).',
+          bien: 'Deletrear bien tu apellido evita errores en citas y correos. Ojo: en inglés la E se dice «i».' },
+        { en: 'Great. You are all set for Thursday at three. Anything else I can do?', es: 'Excelente. Queda agendado el jueves a las tres. ¿Algo más en que le pueda ayudar?', tipo: 'elegir', tema: ['gerundios-infinitivos', 'Gerundios e infinitivos'],
+          opciones: [{ en: 'Nothing else, thanks. I look forward to the meeting.', ok: true }, { en: 'That\'s it. I look forward to see Ana.', por: 'Después de «look forward to» el verbo va con -ing: «I look forward to seeing Ana».' }, { en: 'No more. I wait the meeting.', por: '«No more» suena cortante y «wait» necesita «for». Lo natural: «I look forward to the meeting».' }],
+          acepta: [/\blook forward to (the meeting|meeting|seeing)\b/, /\bnothing else\b/], errores: [[/\blook forward to see\b/, 'Después de «look forward to» el verbo va con -ing: «I look forward to seeing her».'], [/\bi wait the\b/, '«Wait» necesita «for»: «wait for the meeting». Más natural: «I look forward to the meeting».']],
+          bien: '«I look forward to...» es muy profesional para cerrar una llamada.' }
+      ],
+      fin: ['Thank you for calling. Have a nice day!', 'Gracias por llamar. ¡Que tenga un buen día!'] }
   ];
+  // Audio de cada línea (rutas estables; los mp3 los genera Leo con tools/audio, ver private/despliegue/GENERAR_AUDIOS_CONVERSACIONES.md).
+  // Riso: voz exclusiva «riso» (Kokoro riso-alex-liam-v1). Respuesta modelo: voces del sitio, alternadas (academia-f = af_heart, academia-m = am_michael).
+  var AUDIO_DIR = 'audio/riso/conv/';
+  function modeloDe(t) { return t.tipo === 'elegir' ? t.opciones.filter(function (o) { return o.ok; })[0].en : t.modelo[0]; }
+  GUIONES.forEach(function (g, k) {
+    g.audioFin = AUDIO_DIR + g.id + '-fin-riso.mp3';
+    g.turnos.forEach(function (t, i) {
+      t.audio = AUDIO_DIR + g.id + '-' + (i + 1) + '-riso.mp3';
+      t.audioModelo = AUDIO_DIR + g.id + '-' + (i + 1) + '-modelo.mp3';
+      t.vozModelo = (k + i) % 2 ? 'academia-m' : 'academia-f';
+    });
+  });
+  // El lote para tools/audio/audios.py (lo escribe tools/generar_lote_conversaciones_riso.js): una línea por audio, con su voz.
+  function loteAudios() {
+    var items = [];
+    GUIONES.forEach(function (g) {
+      g.turnos.forEach(function (t) {
+        items.push({ texto: t.en, voz: 'riso', destino: t.audio });
+        items.push({ texto: modeloDe(t), voz: t.vozModelo, destino: t.audioModelo });
+      });
+      items.push({ texto: g.fin[0], voz: 'riso', destino: g.audioFin });
+    });
+    return { lote: 'conversaciones-riso', items: items };
+  }
+  // «Escuchar»: SOLO al tocar el botón. Primero el mp3; si no existe o falla, la voz del navegador (nunca un error visible).
+  var AUDIO_MAL = {}, SONANDO = null;
+  function vozNavegador(texto) {
+    try {
+      var ss = root.speechSynthesis, U = root.SpeechSynthesisUtterance; if (!ss || !U || !texto) return false;
+      var u = new U(String(texto).slice(0, 200)); u.lang = 'en-US'; u.rate = 0.9;
+      var vs = (ss.getVoices && ss.getVoices()) || [], v = vs.filter(function (x) { return /^en(-|_)US/i.test(x.lang); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      ss.cancel(); ss.speak(u); return true;
+    } catch (e) { return false; }
+  }
+  // a: { src, texto }. base: carpeta raíz del sitio (las páginas pueden estar en subcarpetas). Devuelve 'archivo' | 'navegador'.
+  function escuchar(a, base) {
+    if (!a) return 'navegador';
+    try { if (SONANDO) SONANDO.pause(); } catch (e) {}
+    try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {}
+    var A = root.Audio; SONANDO = null;
+    if (!a.src || typeof A !== 'function' || AUDIO_MAL[a.src]) { SONANDO = null; vozNavegador(a.texto); return 'navegador'; }
+    var el = null, usado = false;
+    function respaldo() { if (usado || SONANDO !== el) return; usado = true; AUDIO_MAL[a.src] = 1; SONANDO = null; vozNavegador(a.texto); }
+    try {
+      el = new A((base || '') + a.src); SONANDO = el;
+      if (el.addEventListener) el.addEventListener('error', respaldo);
+      var p = el.play();
+      if (p && typeof p.then === 'function') p.then(null, function (err) { if (err && err.name === 'AbortError') return; respaldo(); });
+    } catch (e) { respaldo(); }
+    return 'archivo';
+  }
   function guionesPara(plan0, perfil) { var plan = planDe(plan0, perfil); return GUIONES.filter(function (g) { return plan === 'miembro' || g.gratis; }); }
+  // Para el menú: de menor a mayor nivel (el orden del arreglo se conserva para no mover nada de lo publicado).
+  var NIVELES = ['A1', 'A1-A2', 'A2', 'A2-B1', 'B1'];
+  function ordenados() { return GUIONES.map(function (g, k) { return [g, k]; }).sort(function (a, b) { return (NIVELES.indexOf(a[0].nivel) - NIVELES.indexOf(b[0].nivel)) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
   function guion(id) { return GUIONES.filter(function (g) { return g.id === id; })[0] || null; }
   // Orden aleatorio (Fisher-Yates), igual que shuffleOptions de app.js: la correcta nunca queda siempre en el mismo lugar.
   function mezclar(arr, rnd) { var a = arr.slice(), r = rnd || Math.random; for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -373,6 +623,7 @@
     }
     return { texto: texto, boton: boton, bien: bien, total: total };
   }
+  function audioModelo(t) { return { src: t.audioModelo, texto: modeloDe(t), label: 'Escuchar la respuesta', quien: 'modelo' }; }
   var SALIR = /^(salir|terminar|terminar conversacion|salir de la conversacion|ya no|parar|stop|exit|quit)$/;
   // Corre un guion en cualquier panel. ui: { decir({texto, ej}), alumno(texto), opciones([{label, fn | href | to}]), escribir(fn|null), fin() }
   // ctx: { plan, perfil, limite, rec } (rec: la recomendación de hoy, para el final). Devuelve el control (para pruebas).
@@ -388,25 +639,25 @@
       ui.alumno(escrito ? r : r.en);
       var ev = evaluar(t, r);
       if (res[i] === undefined) res[i] = { ok: ev.ok };
-      ui.decir({ texto: ev.texto });
+      ui.decir({ texto: ev.texto, audio: audioModelo(t) });
       i++;
       if (i < g.turnos.length) turno(); else terminar();
     }
     function turno() {
       var t = g.turnos[i];
-      ui.decir({ texto: g.rol + ' · ' + (i + 1) + ' de ' + g.turnos.length + ':', ej: [[t.en, t.es]] });
+      ui.decir({ texto: g.rol + ' · ' + (i + 1) + ' de ' + g.turnos.length + ':', ej: [[t.en, t.es]], audio: { src: t.audio, texto: t.en, label: 'Escuchar a Riso AI', quien: 'riso' } });
       ui.escribir(function (txt) { responder(txt, true); });
       if (t.tipo === 'elegir') {
         ui.opciones(mezclar(t.opciones, ctx.rnd).map(function (o) { return { label: o.en, fn: function () { responder(o, false); } }; }).concat([opSalir()]));
       } else {
         ui.decir({ texto: 'Tu turno: ' + t.pide + ' Escríbelo en inglés.' });
         ui.opciones([{ label: 'Ver una pista', fn: function () { ui.decir({ texto: 'Pista: ' + t.pista }); } },
-          { label: 'No sé, muéstrame la respuesta', fn: function () { if (res[i] === undefined) res[i] = { ok: false }; ui.alumno('No sé'); ui.decir({ texto: 'Sin problema. Una forma natural es: «' + t.modelo[0].replace(/\.$/, '') + '» (' + t.modelo[1].replace(/\.$/, '') + ').' }); i++; if (i < g.turnos.length) turno(); else terminar(); } }, opSalir()]);
+          { label: 'No sé, muéstrame la respuesta', fn: function () { if (res[i] === undefined) res[i] = { ok: false }; ui.alumno('No sé'); ui.decir({ texto: 'Sin problema. Una forma natural es: «' + t.modelo[0].replace(/\.$/, '') + '» (' + t.modelo[1].replace(/\.$/, '') + ').', audio: audioModelo(t) }); i++; if (i < g.turnos.length) turno(); else terminar(); } }, opSalir()]);
       }
     }
     function terminar() {
       vivo = false; ui.escribir(null);
-      ui.decir({ texto: g.rol + ':', ej: [g.fin] });
+      ui.decir({ texto: g.rol + ':', ej: [g.fin], audio: { src: g.audioFin, texto: g.fin[0], label: 'Escuchar a Riso AI', quien: 'riso' } });
       var rs = resumen(g, res, ctx.perfil, ctx.plan, ctx);
       ui.decir({ texto: rs.texto });
       var ops = rs.boton ? [rs.boton] : [], otros = guionesPara(ctx.plan, ctx.perfil).filter(function (x) { return x.id !== g.id; });
@@ -434,7 +685,17 @@
     }
     var txt = plan === 'miembro'
       ? 'Practiquemos una conversación. Yo hago un papel y tú respondes; te corrijo con una explicación en español. Elige una situación:'
-      : 'Practiquemos una conversación. Yo hago un papel y tú respondes; te corrijo con una explicación en español. Tienes gratis la de la cafetería; la entrevista y el aeropuerto son parte de la membresía.';
+      : 'Practiquemos una conversación. Yo hago un papel y tú respondes; te corrijo con una explicación en español. Tienes gratis la de la cafetería; las otras ' + (GUIONES.length - lista.length) + ' son parte de la membresía.';
+    if (ui.lista) {   // el panel muestra un menú dentro del chat (cabe a 320 px); las de miembros se ven con candado
+      var items = ordenados().filter(function (g) { return g.id !== excluir; }).map(function (g) {
+        var libre = lista.indexOf(g) >= 0;
+        return { id: g.id, label: g.titulo, nivel: g.nivel, bloqueado: !libre, etiqueta: g.nivel + (g.gratis && plan !== 'miembro' ? ' · Gratis' : libre ? '' : ' · Membresía'),
+          fn: function () { if (libre) empezar(g); else { ui.alumno(g.titulo); elegirGuion(ui, ctx, null, g.id); } } };
+      });
+      ui.lista({ texto: txt, items: items });
+      ui.opciones(plan !== 'miembro' ? [{ label: '¿Qué incluye la membresía?', to: 'members' }] : []);
+      return null;
+    }
     ui.decir({ texto: txt });
     var ops = lista.filter(function (g) { return g.id !== excluir; }).map(function (g) { return { label: g.titulo + ' (' + g.nivel + ')', fn: function () { empezar(g); } }; });
     if (!ops.length) ops = lista.map(function (g) { return { label: g.titulo + ' (' + g.nivel + ')', fn: function () { empezar(g); } }; });
@@ -461,8 +722,8 @@
   }
 
   var api = { intencion: intencion, norm: norm, recomendacion: recomendacion, fallas: fallas, avance: avance, acompanar: acompanar, esPaginaPractica: esPaginaPractica, sesionReciente: sesionReciente,
-    GUIONES: GUIONES, guionesPara: guionesPara, guion: guion, mezclar: mezclar, evaluar: evaluar, resumen: resumen, correr: correr, elegirGuion: elegirGuion, dependencias: dependencias,
-    _int: { cursosDesde: cursosDesde, temaHref: temaHref, planDe: planDe, normEn: normEn, ENL: ENL } };
+    GUIONES: GUIONES, guionesPara: guionesPara, ordenados: ordenados, loteAudios: loteAudios, escuchar: escuchar, modeloDe: modeloDe, guion: guion, mezclar: mezclar, evaluar: evaluar, resumen: resumen, correr: correr, elegirGuion: elegirGuion, dependencias: dependencias,
+    _int: { cursosDesde: cursosDesde, temaHref: temaHref, planDe: planDe, normEn: normEn, ENL: ENL, AUDIO_MAL: AUDIO_MAL, vozNavegador: vozNavegador } };
   root.RisoGuia = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
