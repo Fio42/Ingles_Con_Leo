@@ -903,7 +903,7 @@
       text: function(){
         return isMember()
           ? 'Ya eres miembro. Tienes la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Riso AI, el asistente de Inglés con Leo, complementa las clases del Profe Leo: explica tus errores, revisa tu Writing y analiza tu progreso.'
-          : 'La membresía incluye la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Además tienes a Riso AI, el asistente de Inglés con Leo, que complementa las clases del Profe Leo: te explica tus errores, revisa tu Writing y analiza tu progreso. Cuesta $2 USD al mes o $20 USD al año, y cancelas cuando quieras.'
+          : 'La membresía incluye la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Además tienes a Riso AI, el asistente de Inglés con Leo, que complementa las clases del Profe Leo: te explica tus errores, revisa tu Writing y analiza tu progreso. Cuesta $2 USD al mes o $20 USD al año.'
       },
       options: function(){
         var opts = [membersCta()];
@@ -986,10 +986,9 @@
     },
 
     safe: {
-      text:'Sí. Los pagos los procesan plataformas de pago reconocidas (Stripe para tarjeta, PayPal y Mercado Pago): los datos de tu tarjeta los maneja directamente esa plataforma, no Inglés con Leo. Puedes cancelar cuando quieras.',
+      text:'Sí. Los pagos los procesan plataformas de pago reconocidas (Stripe para tarjeta, PayPal y Mercado Pago): los datos de tu tarjeta los maneja directamente esa plataforma, no Inglés con Leo.',
       options:[
-        { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' },
-        { label:'¿Cómo cancelo?', to:'cancel' }
+        { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }
       ]
     },
 
@@ -1046,7 +1045,7 @@
     },
 
     pricing: {
-      text:'La membresía cuesta $2 USD al mes o $20 USD al año (2 meses gratis). Puedes pagar con tarjeta (Stripe), PayPal o Mercado Pago; el plan anual se paga solo con tarjeta. Con tarjeta el precio se ajusta a tu país. Puedes cancelar cuando quieras.<br><br>También puedes practicar gratis: sin cuenta, o con una cuenta gratis (no pide tarjeta) que guarda tu progreso y tu racha. La práctica gratis tiene un límite de ejercicios por día.',
+      text:'La membresía cuesta $2 USD al mes o $20 USD al año (2 meses gratis). Puedes pagar con tarjeta (Stripe), PayPal o Mercado Pago; el plan anual se paga solo con tarjeta. Con tarjeta el precio se ajusta a tu país.<br><br>También puedes practicar gratis: sin cuenta, o con una cuenta gratis (no pide tarjeta) que guarda tu progreso y tu racha. La práctica gratis tiene un límite de ejercicios por día.',
       options: function(){
         return isMember()
           ? [membersCta()]

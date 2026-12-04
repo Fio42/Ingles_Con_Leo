@@ -379,7 +379,7 @@
       '<li>Te recomendamos la que necesitas según tus errores</li>' +
       '<li>Práctica ilimitada, repaso de errores y Plan de estudio</li></ul>' +
       '<a class="btn btn-primary ap-big-btn" id="apPay" href="' + PAY_HREF + '" data-from="' + esc((ctx && ctx.from) || 'lista') + '">Hazte miembro</a>' +
-      '<p class="ap-hero-note">$2 USD al mes · Cancela cuando quieras</p></div>';
+      '<p class="ap-hero-note">$2 USD al mes</p></div>';
     return h;
   }
   function bindUpsell(root){

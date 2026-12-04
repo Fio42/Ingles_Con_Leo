@@ -173,7 +173,7 @@
             <li class="is-now"><b>Paso 1 de 2</b><span id="paySteps1Label">Crea tu cuenta</span></li>
             <li><b>Paso 2 de 2</b><span>Elige tu plan</span></li>
           </ol>
-          <p class="pay-steps-price" id="paySteps1Price" hidden>Mensual: <strong>US$2 al mes</strong> · Anual: <strong>US$20 al año</strong> (2 meses gratis). Cancela cuando quieras.</p>
+          <p class="pay-steps-price" id="paySteps1Price" hidden>Mensual: <strong>US$2 al mes</strong> · Anual: <strong>US$20 al año</strong> (2 meses gratis).</p>
           <h2 class="gate-auth-title" id="authTitle">Entra a tu cuenta</h2>
           <p class="gate-auth-sub" id="authSub" hidden>Sin tarjeta. 6 ejercicios al día y tu progreso guardado.</p>
           <p class="gate-auth-switch"><span id="toggleModeLead">¿Primera vez?</span> <a href="#" id="toggleModeLink">Crea tu cuenta gratis</a></p>
@@ -272,7 +272,6 @@
           </div>
         </div>
         <button class="btn btn-primary btn-block" id="welcomeActivateBtn">Activar membresía: $2 USD/mes</button>
-        <p class="gate-hint" style="margin-top:4px;">Cancela cuando quieras</p>
         <p class="gate-hint pay-policy-link" style="margin-top:2px;">Para cancelar, escríbenos por correo. <a href="terminos.html#cancelacion-y-reembolsos" class="inline-link">Consulta la política de cancelación y reembolsos</a></p>
         <!-- Salida clara a la practica gratis (antes era un enlace gris al final de una pantalla muy larga que
              llevaba a otra pantalla de pago). El boton principal sigue siendo Activar membresia. -->
@@ -302,7 +301,6 @@
             <button type="button" class="plan-option is-selected" data-plan="monthly" role="radio" aria-checked="true">
               <span class="plan-name">Mensual</span>
               <span class="plan-price">$2 USD<small>/mes</small></span>
-              <span class="plan-note">Cancela cuando quieras</span>
             </button>
             <button type="button" class="plan-option" data-plan="annual" role="radio" aria-checked="false">
               <span class="plan-badge">2 meses gratis</span>
@@ -393,7 +391,8 @@
         <li>Preparación para el TOEFL, IELTS y más</li>
       </ul>
       <button type="button" class="btn btn-primary btn-block" id="pricingCtaBtn">Accede por $2 USD/mes <span aria-hidden="true">→</span></button>
-      <p class="pricing-cancel-note">Cancela cuando quieras. 🔒 Pago seguro procesado por Stripe, PayPal o Mercado Pago.</p>
+      <p class="pricing-cancel-note">🔒 Pago seguro procesado por Stripe, PayPal o Mercado Pago.</p>
+      <details class="pricing-help" style="margin-top:8px;font-size:13px;color:var(--ink-faint,#6b7280);text-align:center;"><summary style="cursor:pointer;">¿Dudas sobre tu membresía?</summary><p>Si tienes cualquier pregunta sobre tu membresía o tus pagos, escríbenos a <a href="mailto:hola@inglesconleo.com">hola@inglesconleo.com</a> y te ayudamos personalmente.</p></details>
     </div>
   </div>
 
@@ -439,7 +438,7 @@
           <button type="button" class="btn btn-primary" id="previewActivateBtn">Activar membresía</button>
           <a href="practica.html" class="btn btn-ghost" id="previewPracticeBtn">Practicar gratis ahora</a>
         </div>
-        <p class="upgrade-banner-note">Stripe · PayPal · Mercado Pago · Cancela cuando quieras</p>
+        <p class="upgrade-banner-note">Stripe · PayPal · Mercado Pago</p>
       </div>
 
       <a href="aprender.html" class="two-ways-card ac-pre" id="previewModoAprender" style="margin:0 auto 18px;">
@@ -519,7 +518,7 @@
             <span class="locked-badge"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="2"/></svg></span>
           </div>
           <h3>Todo el contenido para miembros</h3>
-          <p>Sin restricciones. Cancela cuando quieras.</p>
+          <p>Sin restricciones.</p>
         </div>
       </div>
 
@@ -1466,7 +1465,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     showGate(); showLoginStep(3);
     const p2 = document.getElementById('paySteps2'); if(p2) p2.hidden = !payFlowVisitor;
     const lead = document.getElementById('payLead');
-    if(lead && !payFlowVisitor) lead.textContent = 'Elige tu plan. Cancela cuando quieras.';
+    if(lead && !payFlowVisitor) lead.textContent = 'Elige tu plan.';
     { const h = document.querySelector('#gate h1'); if(h) h.textContent = 'Hazte miembro de Inglés con Leo'; }
     leoEvOnce('membresia_vista', Object.assign({ origen: origen || (planView ? 'menu' : 'boton') }, leoCursoOrigen()));
     const target = document.getElementById('payChooser') || loginPending; if(loginPending) loginPending.style.scrollMarginTop = '90px';

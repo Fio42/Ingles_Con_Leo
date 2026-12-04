@@ -5030,7 +5030,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
           ${top3.map(t => '<li>' + t + '</li>').join('')}
         </ul>
         <details class="upgrade-more"><summary>Ver todo lo que incluye</summary><ul class="upgrade-benefits">${rest}</ul></details>
-        <p class="upgrade-price"><strong>$2 USD al mes</strong>. Cancela cuando quieras.</p>
+        <p class="upgrade-price"><strong>$2 USD al mes</strong>.</p>
         <div class="summary-actions">
           <a href="miembros.html?pagar=1" class="btn btn-primary" onclick="trackLeoEvent('membership_cta_clicked')">Seguir practicando sin límite</a>
           <a href="miembros.html" class="btn btn-ghost">Volver mañana</a>
@@ -9881,7 +9881,7 @@ function leoAiPitchHtml(variant){
       <h3>${c.h}</h3>
       <p>${c.p}</p>
       <a href="${leoHasSavedSession() ? 'miembros.html?plan=1' : 'miembros.html#leo-ai'}" class="btn btn-primary" onclick="if(typeof trackLeoEvent==='function')trackLeoEvent('leo_ai_pitch_clicked',{variant:'${variant}'})">${c.cta} →</a>
-      <p class="ai-pitch-note">Membresía de $2 USD al mes. Cancela cuando quieras.</p>
+      <p class="ai-pitch-note">Membresía de $2 USD al mes.</p>
     </div>`;
 }
 
