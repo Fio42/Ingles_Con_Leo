@@ -24,10 +24,10 @@ test('público: la migración crea el curso APAGADO con la evaluación de los de
   assert(/values \('pasado-simple', 'Pasado simple: cuenta lo que pasó', false, false, 80, 15, 3, 3,/.test(sql))   // apagado y, por decisión de Leo (30-nov), gratis para cuentas registradas;
   assert(!/enabled\s*=\s*true/.test(sql.split('\n').filter(l => !/^--/.test(l)).join('\n')), 'nada lo enciende');
 });
-test('público: lanzado, el motor lo recomienda (open=true) y el catálogo tiene 12 cursos abiertos', () => {
+test('público: lanzado, el motor lo recomienda (open=true) y el catálogo tiene 14 cursos abiertos (Etapa 4 lanzada)', () => {
   const m = {}; vm.createContext(m); vm.runInContext(read('academia-cursos.js') + ';this.C=ACADEMIA_CURSOS;', m);
   assert.strictEqual(m.C.courses['pasado-simple'].open, true);
-  assert.strictEqual(Object.keys(m.C.courses).filter(k => m.C.courses[k].open).length, 12, '12 cursos abiertos');
+  assert.strictEqual(Object.keys(m.C.courses).filter(k => m.C.courses[k].open).length, 14, '14 cursos abiertos');
 });
 test('público: la etapa 3 admite 4 cursos y el contenido protegido no está en el repositorio', () => {
   assert(/n: 'Etapa 3'[^\n]*from: 8, to: 12/.test(read('v2/v2-kit.js')));

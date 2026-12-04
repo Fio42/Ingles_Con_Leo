@@ -59,10 +59,10 @@ var ACADEMIA = {
       { id: 'presente-continuo', title: 'PRESENTE CONTINUO', blurb: 'Lo que pasa ahora.' },
       /* Curso 12 (Fase 8): lanzado el 30-nov con autorización de Leo. Gratis con cuenta registrada (servidor: members_only = false). */
       { id: 'pasado-simple', title: 'PASADO SIMPLE', blurb: 'Contar lo que pasó.' },
-      /* Etapa 4: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'much-many', title: 'MUCH / MANY', blurb: 'Cuánto y cuántos: cantidades y precios.', soon: true, oculto: true },
-      /* Etapa 4: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.', soon: true, oculto: true }
+      /* Etapa 4 (curso 13): lanzado el 4-dic-2026 con autorización de Leo. Solo miembros. */
+      { id: 'much-many', title: 'MUCH / MANY', blurb: 'Cuánto y cuántos: cantidades y precios.' },
+      /* Etapa 4 (curso 14): lanzado el 4-dic-2026 con autorización de Leo. Solo miembros. */
+      { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.' }
     ]
   },
 

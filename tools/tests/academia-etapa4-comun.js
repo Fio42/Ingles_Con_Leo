@@ -211,19 +211,17 @@ function pruebas(K, test, opts){
   });
 
   /* ---- Miembros y apagado ---- */
-  test('curso de MIEMBROS y APAGADO: ruta oculta (soon + oculto), motor open:false, fuera de la lista de cursos publicados y de temas.js, sin prueba gratis', () => {
+  test('curso de MIEMBROS LANZADO (4-dic-2026, con autorización de Leo): visible en la ruta, motor open:true, en la lista de cursos publicados y en temas.js, sin prueba gratis', () => {
     const A = vm.runInNewContext(read('academia-data.js') + ';ACADEMIA');
-    const r = A.route.courses.find(x => x.id === id); assert(r && r.soon === true && r.oculto === true, 'ruta oculta');
-    const c = A.courses[id]; assert(!c.gratis && !c.demo && !c.vocesLeo, 'sin gratis, sin demo y sin vocesLeo hasta que existan las grabaciones');
+    const r = A.route.courses.find(x => x.id === id); assert(r && !r.soon && !r.oculto, 'ruta visible');
+    const c = A.courses[id]; assert(!c.gratis && !c.demo && !c.vocesLeo, 'solo miembros, sin demo y sin vocesLeo hasta que existan las grabaciones');
     assert(!/"correct"|"answer"|"accepted"|"options"|"screens"|"activities"/.test(JSON.stringify(c)), 'el esqueleto publico no trae contenido ni respuestas');
     c.lessons.forEach(l => assert.strictEqual(l.activityIds.length, 8)); assert.strictEqual(c.exam.practiceIds.length, 30);
-    const M = vm.runInNewContext(read('academia-motor.js') + ';ACADEMIA_MOTOR'); assert(M.courses[id] && M.courses[id].open === false, 'motor open:false');
-    assert.notStrictEqual(M.courseForTema(M.courses[id].tema), id, 'ningun tema lleva al curso apagado');
-    const CU = vm.runInNewContext(read('academia-cursos.js') + ';ACADEMIA_CURSOS'); assert(!CU.courses[id], 'fuera de academia-cursos.js (Inicio, Riso AI, Progreso)');
-    assert(!new RegExp("course:\\s*'" + id + "'").test(read('temas.js')), 'temas.js no enlaza al curso');
+    const M = vm.runInNewContext(read('academia-motor.js') + ';ACADEMIA_MOTOR'); assert(M.courses[id] && M.courses[id].open === true, 'motor open:true');
+    const CU = vm.runInNewContext(read('academia-cursos.js') + ';ACADEMIA_CURSOS'); assert(CU.courses[id], 'en academia-cursos.js (Inicio, Riso AI, Progreso)');
+    assert(new RegExp("course:'" + id + "'").test(read('temas.js')), 'temas.js enlaza el tema con el curso');
     assert(read('siguiente-paso.js').indexOf("'" + id + "'") === -1, 'siguiente-paso: no es curso gratis');
-    assert(read('academia.js').split('SHELL.apps[id] = makeApp(id)')[0].slice(-300).indexOf("'" + id + "'") !== -1, 'academia.js lo conoce (para la prueba con canario)');
-    assert(/launched\(\)/.test(read('academia.js')) && /c\.soon && !c\.oculto/.test(read('academia.js')), 'un curso oculto no se anuncia en Proximos');
+    assert(read('academia-de-ingles.html').indexOf('academia.html#/curso/' + id) !== -1, 'tarjeta en la página de la academia');
   });
   test('SQL de despliegue (sin aplicar): fila APAGADA y solo miembros; encender solo comentado; nada privado en git', () => {
     const sql = fs.readFileSync(priv('despliegue/etapa4/01_cursos_etapa4_apagados.sql'), 'utf8'); const code = sql.replace(/^--.*$/mg, '');

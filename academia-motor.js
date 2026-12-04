@@ -2088,7 +2088,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "much-many",
   "engineTopic": "Much / Many",
   "level": "facil",
-  "open": false,
+  "open": true,
   "topics": {
    "cont": "Contables e incontables",
    "mm": "Much y many",
@@ -2261,7 +2261,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "comparativos",
   "engineTopic": "Comparativos (-er / more ... than)",
   "level": "facil",
-  "open": false,
+  "open": true,
   "topics": {
    "er": "Comparar con -er y than",
    "more": "More para palabras largas",

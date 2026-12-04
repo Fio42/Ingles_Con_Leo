@@ -432,7 +432,9 @@ const ACADEMIA_COURSE_BY_TEMA = {
   'question-words': { course:'wh', title:'WH-QUESTIONS: What, Where, When, Who, Why, How' },
   'presente-continuo': { course:'presente-continuo', title:'Presente continuo: lo que pasa ahora' },
   'in-on-at':       { course:'in-on-at', title:'IN / ON / AT: lugar y tiempo' },
-  'pasado-regulares': { course:'pasado-simple', title:'Pasado simple: cuenta lo que pasó', gratis:true }
+  'pasado-regulares': { course:'pasado-simple', title:'Pasado simple: cuenta lo que pasó', gratis:true },
+  'much-many':      { course:'much-many', title:'MUCH / MANY: cuánto y cuántos' },
+  'comparativos':   { course:'comparativos', title:'Comparativos y superlativos: compara y elige' }
 };
 /* ARTICLE_QUIZ_CATALOG:BEGIN (generado por tools/gen-article-quiz-catalog.js, no editar a mano) */
 const ARTICLE_QUIZ_CATALOG = {

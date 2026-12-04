@@ -61,6 +61,16 @@ var ACADEMIA_CURSOS = {
    "title": "Pasado simple: cuenta lo que pasó",
    "open": true,
    "lessons": 5
+  },
+  "much-many": {
+   "title": "MUCH / MANY: cuánto y cuántos",
+   "open": true,
+   "lessons": 5
+  },
+  "comparativos": {
+   "title": "Comparativos y superlativos: compara y elige",
+   "open": true,
+   "lessons": 5
   }
  }
 };

@@ -24,13 +24,15 @@ const LISTA = [
   { art: 'articulo-do-vs-does.html', curso: 'do-does', tema: 'do-does' },
   { art: 'articulo-in-on-at.html', curso: 'in-on-at', tema: 'in-on-at' },
   { art: 'articulo-como-hacer-preguntas-en-ingles.html', curso: 'wh', tema: 'question-words' },
-  { art: 'articulo-presente-continuo.html', curso: 'presente-continuo', tema: 'presente-continuo' }
+  { art: 'articulo-presente-continuo.html', curso: 'presente-continuo', tema: 'presente-continuo' },
+  { art: 'articulo-comparativos-y-superlativos.html', curso: 'comparativos', tema: 'comparativos' }
 ];
 // Artículos para quien empieza o duda de su nivel: un recuadro opcional al test rápido (con «practicar ya» al lado).
 const LISTA_TEST = ['articulo-niveles-de-ingles.html', 'articulo-cuanto-tiempo-aprender-ingles.html', 'articulo-clases-de-ingles-online.html'];
 const NOMBRE = { 'to-be': 'TO BE', 'pasado-simple': 'Pasado simple', pronombres: 'Pronombres personales', articulos: 'Artículos y plurales',
   posesivos: 'Posesivos y demostrativos', 'there-is-are': 'THERE IS / THERE ARE', can: "CAN / CAN'T", 'presente-simple': 'Presente simple',
-  'do-does': 'DO / DOES', 'in-on-at': 'IN / ON / AT', wh: 'WH-QUESTIONS', 'presente-continuo': 'Presente continuo' };
+  'do-does': 'DO / DOES', 'in-on-at': 'IN / ON / AT', wh: 'WH-QUESTIONS', 'presente-continuo': 'Presente continuo',
+  'much-many': 'MUCH / MANY', comparativos: 'Comparativos y superlativos' };
 const MARCA = '<!-- curso-articulo:auto -->';
 
 function app(){

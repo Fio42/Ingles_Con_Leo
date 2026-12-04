@@ -386,7 +386,7 @@
       </div>
       <p class="pricing-annual">o <strong>$20 USD al año</strong> (2 meses gratis)</p>
       <ul class="pricing-features">
-        <li class="ac-live-only">Los 12 cursos de la academia con el Profe Leo, con evaluaciones e insignias</li>
+        <li class="ac-live-only">Los 14 cursos de la academia con el Profe Leo, con evaluaciones e insignias</li>
         <li class="is-ai"><span><strong>Acceso a Riso AI</strong>: explicaciones personalizadas de tus errores</span></li>
         <li>Práctica ilimitada en 5 habilidades y Reto diario de 5 ejercicios</li>
         <li>Repaso de tus errores: el sistema te dice qué practicar después</li>
@@ -668,7 +668,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="data.js?v=20261129m"></script>
 <script src="temas.js?v=20261211c"></script>
-<script src="academia-cursos.js?v=20261211c"></script>
+<script src="academia-cursos.js?v=20261222a"></script>
 <script src="inicio-alumno.js?v=20261219d"></script>
 <script src="siguiente-paso.js?v=20261219d"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
@@ -687,13 +687,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261219i';
+    s.src = 'chatbot.js?v=20261222a';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261219i&r=1';
+        r.src = 'chatbot.js?v=20261222a&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
