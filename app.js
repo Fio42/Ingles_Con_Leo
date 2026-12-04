@@ -3749,6 +3749,22 @@ function renderLeoAiAnswer(out, payload, res, ctx){
       if(rp){ const link = add('a', 'leo-ai-focus', rp.text); link.href = rp.href; }
     }
   }
+  // «No me ayudó» (4 dic 2026): guarda la pregunta y la respuesta para revisarlas, sin datos de la cuenta (RPC riso_reportar).
+  if(payload.mode === 'explain' || payload.mode === 'writing'){
+    const v = add('button', 'leo-ai-voto', 'No me ayudó');
+    v.type = 'button';
+    v.style.cssText = 'display:block;min-height:44px;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:.8rem;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;';
+    v.addEventListener('click', () => {
+      v.disabled = true; v.textContent = 'Gracias, lo revisaremos.'; v.style.textDecoration = 'none';
+      try{
+        const c = window.LeoBackend && LeoBackend.getClient && LeoBackend.getClient();
+        const pregunta = [payload.question, 'Respuesta del alumno: ' + (payload.studentAnswer || ''), payload.correctAnswer ? 'Correcta: ' + payload.correctAnswer : ''].filter(Boolean).join(' | ');
+        const respuesta = (a.corrected ? a.corrected + ' | ' : '') + a.explanation + (a.example_en ? ' | Ejemplo: ' + a.example_en : '');
+        if(c) c.rpc('riso_reportar', { p_origen:'explicacion', p_capa:'explicacion', p_intencion: payload.mode, p_tema: payload.skill || '',
+          p_item: (ctx && ctx.item && ctx.item.id) || '', p_pregunta: pregunta, p_respuesta: respuesta }).then(()=>{}, ()=>{});
+      }catch(e){}
+    });
+  }
   add('p', 'leo-ai-note', payload.mode === 'insight'
     ? 'Análisis automático de tus resultados. No cambia tu progreso.'
     : payload.mode === 'diagnosis'

@@ -9,7 +9,8 @@
    - «Pregúntale a Riso»: abre la conversación con el contexto del ejercicio (pregunta, respuesta, correcta, si
      acertó, explicación que ya vio, tema). «¿Por qué?» usa la explicación de Leo AI de siempre (no repite lo que el
      alumno ya leyó); lo demás lo responde Riso por capas (herramientas, glosario, fichas aprobadas, IA).
-   - Privacidad: nada de esto guarda el texto del alumno. Las métricas son contadores sin texto (riso_metricas_lote).
+   - Privacidad: las métricas son contadores sin texto (riso_metricas_lote). Solo si la persona toca «No me ayudó» se guarda esa
+     pregunta y esa respuesta para revisarlas, sin datos de la cuenta (riso_reportar; lo cubre privacidad.html).
    ========================================================= */
 (function (root) {
   'use strict';
@@ -266,9 +267,19 @@
       m.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('[data-ai-next]'); if (a) { try { trackLeoEvent('leo_ai_next_clicked', { tipo: a.getAttribute('data-ai-next') }); } catch (e) {} } });
     }
     var mt = r.metrica;
-    if (mt && /^(codigo|biblioteca|faq|cache|ia)$/.test(mt.c)) {
+    if (mt && /^(codigo|biblioteca|faq|cache|ia|sitio)$/.test(mt.c)) {
       var v = el('button', 'rsa-voto', 'No me ayudó'); v.type = 'button';
-      v.onclick = function () { v.disabled = true; v.textContent = 'Gracias, lo revisaremos.'; try { LeoBackend.getClient().rpc('riso_valorar', { p_capa: mt.c, p_intencion: mt.i, p_tema: mt.t }).then(function () {}, function () {}); } catch (e) {} };
+      var preguntaVoto = P.ultimo || '';
+      v.onclick = function () {
+        v.disabled = true; v.textContent = 'Gracias, lo revisaremos.';
+        // Texto de la respuesta sin los botones; se guarda para revisarlo, sin datos de la cuenta (RPC riso_reportar, 4 dic 2026).
+        var copia = m.cloneNode(true); Array.prototype.forEach.call(copia.querySelectorAll('button'), function (b) { b.remove(); });
+        try {
+          var c = LeoBackend.getClient();
+          if (/^(codigo|biblioteca|faq|cache|ia)$/.test(mt.c)) c.rpc('riso_valorar', { p_capa: mt.c, p_intencion: mt.i, p_tema: mt.t }).then(function () {}, function () {});
+          c.rpc('riso_reportar', { p_origen: 'chat', p_capa: mt.c, p_intencion: mt.i || '', p_tema: mt.t || '', p_item: '', p_pregunta: preguntaVoto, p_respuesta: (copia.textContent || '').replace(/\s+/g, ' ').trim() }).then(function () {}, function () {});
+        } catch (e) {}
+      };
       m.appendChild(v);
     }
     if (r.reintentar) { var b2 = el('button', 'rsa-voto', 'Reintentar'); b2.type = 'button'; b2.onclick = function () { m.remove(); enviar(P.ultimo, true); }; m.appendChild(b2); }
