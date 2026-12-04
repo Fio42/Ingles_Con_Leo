@@ -1,0 +1,725 @@
+{
+ "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 4 dic 2026. Actualizar si cambia el catálogo.",
+ "temas": [
+  {
+   "tema": "a-an",
+   "course": "articulos",
+   "free": false,
+   "article": "articulo-articulos-a-an-the.html"
+  },
+  {
+   "tema": "actually-currently",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "affect-vs-effect",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "as-vs-like",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "basicos-ingles",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "borrow-vs-lend",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "bring-vs-take",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "by-until",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "can-cant",
+   "course": "can",
+   "free": false,
+   "article": "articulo-verbos-modales.html"
+  },
+  {
+   "tema": "causativos",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "colocaciones",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "comparativos",
+   "course": null,
+   "free": false,
+   "article": "articulo-comparativos-y-superlativos.html"
+  },
+  {
+   "tema": "condicionales",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "conectores-avanzados",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "conectores-contraste",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "contables-incontables",
+   "course": null,
+   "free": false,
+   "article": "articulo-sustantivos-contables-incontables.html"
+  },
+  {
+   "tema": "cuantificadores",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "do-does",
+   "course": "do-does",
+   "free": false,
+   "article": "articulo-do-vs-does.html"
+  },
+  {
+   "tema": "estilo-indirecto",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "fewer-vs-less",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "gerundios-infinitivos",
+   "course": null,
+   "free": false,
+   "article": "articulo-gerundio-e-infinitivo.html"
+  },
+  {
+   "tema": "good-vs-well",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "hedging",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "in-on-at",
+   "course": "in-on-at",
+   "free": false,
+   "article": "articulo-in-on-at.html"
+  },
+  {
+   "tema": "inversion-enfasis",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "its-vs-its",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "listening-condicionales",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "listening-contraste",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "listening-conversaciones",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "listening-numeros",
+   "course": null,
+   "free": false,
+   "article": "articulo-numeros-en-ingles.html"
+  },
+  {
+   "tema": "little-few",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "lose-vs-loose",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "matices-formales",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "modales-obligacion",
+   "course": null,
+   "free": false,
+   "article": "articulo-verbos-modales.html"
+  },
+  {
+   "tema": "modales-perfectos",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "modales-posibilidad",
+   "course": null,
+   "free": false,
+   "article": "articulo-verbos-modales.html"
+  },
+  {
+   "tema": "much-many",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "numeros-basicos",
+   "course": null,
+   "free": false,
+   "article": "articulo-numeros-en-ingles.html"
+  },
+  {
+   "tema": "palabras-parecidas",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "pasado-continuo",
+   "course": null,
+   "free": false,
+   "article": "articulo-pasado-continuo.html"
+  },
+  {
+   "tema": "pasado-regulares",
+   "course": "pasado-simple",
+   "free": true,
+   "article": "articulo-pasado-simple.html"
+  },
+  {
+   "tema": "past-perfect",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "phrasal-verbs",
+   "course": null,
+   "free": false,
+   "article": "articulo-phrasal-verbs.html"
+  },
+  {
+   "tema": "posesivos",
+   "course": "posesivos",
+   "free": false,
+   "article": "articulo-adjetivos-posesivos-ingles.html"
+  },
+  {
+   "tema": "preposiciones-movimiento",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "preposiciones-sutiles",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "present-perfect-vs-past",
+   "course": null,
+   "free": false,
+   "article": "articulo-presente-perfecto.html"
+  },
+  {
+   "tema": "presente-continuo",
+   "course": "presente-continuo",
+   "free": false,
+   "article": "articulo-presente-continuo.html"
+  },
+  {
+   "tema": "presente-simple",
+   "course": "presente-simple",
+   "free": false,
+   "article": "articulo-presente-simple.html"
+  },
+  {
+   "tema": "pronombres",
+   "course": "pronombres",
+   "free": false,
+   "article": "articulo-pronombres-personales-ingles.html"
+  },
+  {
+   "tema": "question-tags",
+   "course": null,
+   "free": false,
+   "article": "articulo-question-tags-ingles.html"
+  },
+  {
+   "tema": "question-words",
+   "course": "wh",
+   "free": false,
+   "article": "articulo-como-hacer-preguntas-en-ingles.html"
+  },
+  {
+   "tema": "relativas",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "say-vs-tell",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "secuenciadores",
+   "course": null,
+   "free": false,
+   "article": "articulo-conectores-ingles.html"
+  },
+  {
+   "tema": "since-for",
+   "course": null,
+   "free": false,
+   "article": "articulo-presente-perfecto.html"
+  },
+  {
+   "tema": "some-any",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "subjuntivo-formal",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "then-vs-than",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "there-is-are",
+   "course": "there-is-are",
+   "free": false,
+   "article": "articulo-there-is-there-are.html"
+  },
+  {
+   "tema": "there-their-theyre",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "this-that",
+   "course": null,
+   "free": false,
+   "article": "articulo-this-that-these-those.html"
+  },
+  {
+   "tema": "to-be-presente",
+   "course": "to-be",
+   "free": true,
+   "article": "articulo-verbo-to-be.html"
+  },
+  {
+   "tema": "to-too-two",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "used-to",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "verbo-have",
+   "course": null,
+   "free": false,
+   "article": "articulo-have-y-has-en-ingles.html"
+  },
+  {
+   "tema": "verbos-irregulares",
+   "course": null,
+   "free": false,
+   "article": "articulo-verbos-irregulares.html"
+  },
+  {
+   "tema": "vocab-compras",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "vocab-confusas",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "vocab-numeros",
+   "course": null,
+   "free": false,
+   "article": "articulo-numeros-en-ingles.html"
+  },
+  {
+   "tema": "vocab-trabajo",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "vocab-viajes",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "vocab-vida-diaria",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "voz-pasiva",
+   "course": null,
+   "free": false,
+   "article": "articulo-voz-pasiva-ingles.html"
+  },
+  {
+   "tema": "was-were",
+   "course": null,
+   "free": false,
+   "article": "articulo-verbo-to-be.html"
+  },
+  {
+   "tema": "who-whom",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "will-going-to",
+   "course": null,
+   "free": false,
+   "article": "articulo-will-vs-going-to.html"
+  },
+  {
+   "tema": "wish",
+   "course": null,
+   "free": false,
+   "article": null
+  },
+  {
+   "tema": "your-vs-youre",
+   "course": null,
+   "free": false,
+   "article": null
+  }
+ ],
+ "free_practice": [
+  {
+   "tema": "a-an",
+   "level": "facil"
+  },
+  {
+   "tema": "affect-vs-effect",
+   "level": "medio"
+  },
+  {
+   "tema": "as-vs-like",
+   "level": "medio"
+  },
+  {
+   "tema": "basicos-ingles",
+   "level": "principiante"
+  },
+  {
+   "tema": "borrow-vs-lend",
+   "level": "principiante"
+  },
+  {
+   "tema": "bring-vs-take",
+   "level": "avanzado"
+  },
+  {
+   "tema": "by-until",
+   "level": "facil"
+  },
+  {
+   "tema": "by-until",
+   "level": "medio"
+  },
+  {
+   "tema": "can-cant",
+   "level": "facil"
+  },
+  {
+   "tema": "colocaciones",
+   "level": "avanzado"
+  },
+  {
+   "tema": "comparativos",
+   "level": "facil"
+  },
+  {
+   "tema": "condicionales",
+   "level": "avanzado"
+  },
+  {
+   "tema": "condicionales",
+   "level": "facil"
+  },
+  {
+   "tema": "condicionales",
+   "level": "medio"
+  },
+  {
+   "tema": "conectores-avanzados",
+   "level": "avanzado"
+  },
+  {
+   "tema": "do-does",
+   "level": "facil"
+  },
+  {
+   "tema": "do-does",
+   "level": "principiante"
+  },
+  {
+   "tema": "estilo-indirecto",
+   "level": "avanzado"
+  },
+  {
+   "tema": "estilo-indirecto",
+   "level": "medio"
+  },
+  {
+   "tema": "gerundios-infinitivos",
+   "level": "medio"
+  },
+  {
+   "tema": "good-vs-well",
+   "level": "principiante"
+  },
+  {
+   "tema": "hedging",
+   "level": "avanzado"
+  },
+  {
+   "tema": "in-on-at",
+   "level": "facil"
+  },
+  {
+   "tema": "inversion-enfasis",
+   "level": "avanzado"
+  },
+  {
+   "tema": "its-vs-its",
+   "level": "facil"
+  },
+  {
+   "tema": "little-few",
+   "level": "facil"
+  },
+  {
+   "tema": "matices-formales",
+   "level": "avanzado"
+  },
+  {
+   "tema": "modales-obligacion",
+   "level": "medio"
+  },
+  {
+   "tema": "numeros-basicos",
+   "level": "principiante"
+  },
+  {
+   "tema": "palabras-parecidas",
+   "level": "avanzado"
+  },
+  {
+   "tema": "past-perfect",
+   "level": "medio"
+  },
+  {
+   "tema": "phrasal-verbs",
+   "level": "medio"
+  },
+  {
+   "tema": "posesivos",
+   "level": "facil"
+  },
+  {
+   "tema": "preposiciones-sutiles",
+   "level": "avanzado"
+  },
+  {
+   "tema": "present-perfect-vs-past",
+   "level": "medio"
+  },
+  {
+   "tema": "presente-continuo",
+   "level": "facil"
+  },
+  {
+   "tema": "presente-simple",
+   "level": "facil"
+  },
+  {
+   "tema": "pronombres",
+   "level": "principiante"
+  },
+  {
+   "tema": "question-tags",
+   "level": "medio"
+  },
+  {
+   "tema": "question-words",
+   "level": "facil"
+  },
+  {
+   "tema": "relativas",
+   "level": "avanzado"
+  },
+  {
+   "tema": "relativas",
+   "level": "medio"
+  },
+  {
+   "tema": "since-for",
+   "level": "facil"
+  },
+  {
+   "tema": "since-for",
+   "level": "medio"
+  },
+  {
+   "tema": "some-any",
+   "level": "facil"
+  },
+  {
+   "tema": "subjuntivo-formal",
+   "level": "avanzado"
+  },
+  {
+   "tema": "then-vs-than",
+   "level": "facil"
+  },
+  {
+   "tema": "there-is-are",
+   "level": "principiante"
+  },
+  {
+   "tema": "there-their-theyre",
+   "level": "facil"
+  },
+  {
+   "tema": "this-that",
+   "level": "facil"
+  },
+  {
+   "tema": "this-that",
+   "level": "principiante"
+  },
+  {
+   "tema": "to-be-presente",
+   "level": "principiante"
+  },
+  {
+   "tema": "used-to",
+   "level": "medio"
+  },
+  {
+   "tema": "verbo-have",
+   "level": "principiante"
+  },
+  {
+   "tema": "verbos-irregulares",
+   "level": "facil"
+  },
+  {
+   "tema": "voz-pasiva",
+   "level": "medio"
+  },
+  {
+   "tema": "was-were",
+   "level": "principiante"
+  },
+  {
+   "tema": "who-whom",
+   "level": "medio"
+  },
+  {
+   "tema": "will-going-to",
+   "level": "medio"
+  },
+  {
+   "tema": "wish",
+   "level": "avanzado"
+  },
+  {
+   "tema": "wish",
+   "level": "medio"
+  }
+ ]
+}

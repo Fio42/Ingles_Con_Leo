@@ -2730,11 +2730,11 @@ async function runReactivationFor(userId: string, dryRun: boolean): Promise<Reac
     }
   }
 
-  // Lugar en el freno global (14 días), reservado de forma atómica: si otro
+  // Lugar en el freno global (14 días; 7 para el primer aviso con los correos v2), reservado de forma atómica: si otro
   // proceso mandó algo entre la lectura y este momento, se cancela.
   const slotIso = new Date().toISOString()
   const slotCutoff = new Date(
-    Date.now() - RC.REACT.GLOBAL_GAP_DAYS * 86400000 + MARKETING_SLOT_TOLERANCE_MINUTES * 60000
+    Date.now() - (PERSONAL_V2 && pre.step === 1 ? RC.REACT.FIRST_STEP_GAP_DAYS_V2 : RC.REACT.GLOBAL_GAP_DAYS) * 86400000 + MARKETING_SLOT_TOLERANCE_MINUTES * 60000
   ).toISOString()
   const { data: slot, error: slotError } = await supabase
     .from('profiles')

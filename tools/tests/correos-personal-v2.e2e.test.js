@@ -241,6 +241,20 @@ test('F: miembro con 8 días sin practicar recibe su lección pendiente exacta, 
   assert.ok(row(id).lifecycle_emails.member_react_1_v2);
 });
 
+test('F: el primer aviso solo pide 7 días sin otro correo (recibió uno hace 9 días); apagado espera 14', async () => {
+  reset(); state.lp = {}; const id = pick('fg', 'member_react_1', false);
+  add(id, { last_practice_at: ago(8), last_marketing_email_at: ago(9) }); lp(id, { member: true });
+  await run();
+  assert.strictEqual(mailsTo(id).length, 1);
+  reset(); state.lp = {}; add('fgoff', { last_practice_at: ago(15), last_marketing_email_at: ago(9) });
+  await runOff();
+  assert.strictEqual(mailsTo('fgoff').length, 0);
+  reset(); state.lp = {}; const id2 = pick('fg2', 'member_react_1', false);
+  add(id2, { last_practice_at: ago(8), last_marketing_email_at: ago(5) }); lp(id2, { member: true });
+  await run();
+  assert.strictEqual(mailsTo(id2).length, 0, 'con un correo hace 5 días, todavía no');
+});
+
 test('F apagado: con 8 días sin practicar no sale nada (sigue la regla de 14 días)', async () => {
   reset(); state.lp = {}; add('off1', { last_practice_at: ago(8) });
   await runOff();

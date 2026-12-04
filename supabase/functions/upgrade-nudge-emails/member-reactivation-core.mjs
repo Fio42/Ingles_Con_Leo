@@ -27,6 +27,9 @@ export const REACT = Object.freeze({
   MAX_PER_CYCLE: 3,
   RENEWAL_SILENCE_DAYS: 5,
   GLOBAL_GAP_DAYS: 14,
+  // Correos personalizados v2 (4 dic 2026): el PRIMER aviso (paso 1, a los 7 días sin practicar) solo exige 7 días sin otro
+  // correo, para no perder la ventana en que el miembro todavía vuelve. Pasos 2 y 3 siguen con 14.
+  FIRST_STEP_GAP_DAYS_V2: 7,
   SEND_HOUR_START: 8, // hora de Cancún, inclusive
   SEND_HOUR_END: 21, // hora de Cancún, exclusive (último envío 20:59)
   CANCUN_UTC_OFFSET_HOURS: -5,
@@ -181,7 +184,8 @@ export function precheck(input) {
 
   // Desde aquí el correo YA TOCABA: cualquier freno se registra.
   const lastEmail = lastNonTransactionalEmailMs(p)
-  if (lastEmail !== null && (nowMs - lastEmail) / DAY < REACT.GLOBAL_GAP_DAYS) {
+  const gapDays = input.firstInactiveDays && due.step === 1 ? REACT.FIRST_STEP_GAP_DAYS_V2 : REACT.GLOBAL_GAP_DAYS
+  if (lastEmail !== null && (nowMs - lastEmail) / DAY < gapDays) {
     return { ok: false, reason: 'recent_email', loggable: true, kind: cls.kind, step: due.step }
   }
   if (!input.ignoreHours && !isReactivationSendHour(nowMs)) {
