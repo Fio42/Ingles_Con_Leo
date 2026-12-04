@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261219d';
+  var d = document, V = '20261219e';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -176,6 +176,7 @@
   function motorListo() {
     var saber = root.RisoSaber ? Promise.resolve() : cargar(BASE + 'riso-saber.js?v=' + V).catch(function () {});   // opcional: si falla, todo sigue igual
     if (!root.RISO_DICCIONARIO) saber = Promise.all([saber, cargar(BASE + 'tutor/diccionario.js?v=' + V).catch(function () {})]);
+    if (!root.RisoGuia) saber = Promise.all([saber, cargar(BASE + 'riso-guia.js?v=' + V).catch(function () {})]);   // opcional: recomendaciones y conversaciones (sin IA)
     if (root.RisoTutor && root.RISO_CONOCIMIENTO) return saber;
     return Promise.all([saber, cargar(BASE + 'tutor/conocimiento.js?v=' + V).then(function () { return cargar(BASE + 'tutor/riso-tutor.js?v=' + V); })]);
   }
@@ -251,7 +252,7 @@
     } else if (r.enlace) { var s = el('a', 'rsa-ref', 'Ir a Soporte'); s.href = r.enlace; m.appendChild(s); }
     if (r.opciones) r.opciones.forEach(function (o) {
       var ob = el('button', 'rsa-ref rsa-ref--btn rsa-opcion', o.label); ob.type = 'button';
-      ob.onclick = function () { if (o.nodo) { msgAlumno(o.label); mostrarNodo(o.nodo); } else if (o.enviar) enviar(o.enviar); };
+      ob.onclick = function () { if (o.fn) o.fn(); else if (o.nodo) { msgAlumno(o.label); mostrarNodo(o.nodo); } else if (o.enviar) enviar(o.enviar); };
       m.appendChild(ob);
     });
     if (r.aviso) m.appendChild(el('div', 'rsa-aviso', r.aviso));
@@ -278,6 +279,61 @@
   // Sin IA y sin tokens: se agrega debajo de la respuesta cuando llega el perfil; si falla, la respuesta queda igual.
   function planRiso() { return ESTADO && ESTADO.member ? 'miembro' : 'gratis'; }
   function perfilRiso() { try { return root.RisoSaber && root.RisoSaber.perfilAlumno ? root.RisoSaber.perfilAlumno() : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+  // ---------- Riso guía al alumno (riso/riso-guia.js, sin IA, 0 tokens) ----------
+  // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?»: perfil real + SiguientePaso + permisos de la cuenta.
+  var RAIZ = BASE.replace(/riso\/$/, '');
+  function datosGuia(fresco) {
+    var S = root.RisoSaber, G = root.RisoGuia;
+    var pf = fresco && S && S.perfilAlumno ? S.perfilAlumno({ fresco: true }) : perfilRiso();
+    return Promise.all([G ? G.dependencias(RAIZ, V) : false, Promise.race([pf.catch(function () { return null; }), new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })])])
+      .then(function (x) { var plan = planRiso(), lim = false; try { lim = S && S.limiteGratisHoy ? S.limiteGratisHoy(plan) : false; } catch (e) {} return { perfil: x[1] || null, plan: plan, limite: lim }; });
+  }
+  function pasosBoton(b) { return b && b.href ? { intro: '', links: [{ text: b.label, href: b.href, key: 'riso-guia' }], note: '' } : null; }
+  function opcionesBoton(b) { return b && b.to ? [{ label: b.label, nodo: b.to }] : null; }
+  function responderGuia(tipo) {
+    return datosGuia().then(function (dd) {
+      var G = root.RisoGuia, rg = G[tipo === 'recomendar' ? 'recomendacion' : tipo](dd.perfil, dd.plan, { limite: dd.limite });
+      return { capa: 1, texto: rg.texto, pasos: pasosBoton(rg.boton), opciones: opcionesBoton(rg.boton) };
+    });
+  }
+  // Conversaciones guiadas dentro de este panel: las mismas de riso-guia.js, con los mensajes y botones de Riso AI.
+  function uiGuion(ctx) {
+    var ui = {
+      decir: function (r) { msgRiso({ capa: 1, texto: r.texto, ej: r.ej }); },
+      alumno: function (t) { msgAlumno(t); },
+      opciones: function (ops) {
+        if (P.guionOps) P.guionOps.remove();
+        var m = el('div', 'rsa-m rsa-m--ri rsa-m--ops'); P.guionOps = m;
+        ops.forEach(function (o) {
+          if (o.href) { var a = el('a', 'rsa-ref rsa-paso', o.label); a.href = o.href; a.setAttribute('data-ai-next', 'riso-guia'); m.appendChild(a); return; }
+          boton(m, o.label, function () { if (P.ocupado) return; if (o.fn) { if (P.guionOps === m) { m.remove(); P.guionOps = null; } o.fn(); } else if (o.to) { msgAlumno(o.label); mostrarNodo(o.to); } }).classList.add('rsa-opcion');
+        });
+        P.msgs.appendChild(m); bajar();
+      },
+      escribir: function (fn) { P.guionEscribir = fn || null; P.q.placeholder = fn ? 'Escribe tu respuesta en inglés' : 'Escribe tu pregunta: inglés, tu cuenta o la academia'; },
+      fin: function (rs) { try { if (rs) trackLeoEvent('riso_conversacion_fin', { bien: rs.bien, total: rs.total }); } catch (e) {} },
+      iniciar: function (g) { try { trackLeoEvent('riso_conversacion', { guion: g.id }); } catch (e) {} return root.RisoGuia.correr(ui, g, ctx); }
+    };
+    return ui;
+  }
+  function conversar(pedido) {
+    return datosGuia().then(function (dd) { var ctx = { plan: dd.plan, perfil: dd.perfil, limite: dd.limite }; root.RisoGuia.elegirGuion(uiGuion(ctx), ctx, null, pedido); });
+  }
+  // Acompañamiento: al abrir a Riso en una práctica o lección, o justo después de una sesión, UNA sugerencia (una vez por sesión).
+  function acompanar() {
+    try { if (sessionStorage.getItem('riso_acomp_v1') === '1') return; } catch (e) { return; }
+    var G = root.RisoGuia; if (!G) return;
+    var pag = location.pathname.split('/').pop() || 'index.html', termino = G.sesionReciente(20);
+    if (!termino && !G.esPaginaPractica(pag)) return;
+    datosGuia(termino).then(function (dd) {
+      if (!P || P.raiz.hidden || P.ejercicio || P.ocupado || P.guionEscribir) return;
+      var a = G.acompanar(dd.perfil, dd.plan, { contexto: termino ? 'termino' : 'practica', pagina: pag, limite: dd.limite });
+      if (!a) return;
+      try { sessionStorage.setItem('riso_acomp_v1', '1'); } catch (e) {}
+      msgRiso({ capa: 1, texto: a.texto, pasos: pasosBoton(a.boton), opciones: opcionesBoton(a.boton) });
+      try { trackLeoEvent('riso_acompanar', { contexto: termino ? 'termino' : 'practica', tipo: a.kind || '' }); } catch (e) {}
+    }).catch(function () {});
+  }
   function practicaTrasExplicar(m, pregunta, r) {
     try {
       var S = root.RisoSaber, R = root.RisoTutor && root.RisoTutor._int, K = root.RISO_CONOCIMIENTO;
@@ -435,6 +491,7 @@
 
   function enviar(t, reintento) {
     t = String(t || '').trim(); if (!t || P.ocupado) return;
+    if (P.guionEscribir && !reintento) { var fg = P.guionEscribir; if (P.guionOps) { P.guionOps.remove(); P.guionOps = null; } P.q.value = ''; ajustar(); fg(t); return; }   // respuesta en la conversación guiada
     seguirEjercicioActual();
     P.ultimo = t; P.ocupado = true; ajustar();
     if (P.hola && !P.hola.__fuera) {   // la bienvenida grande deja espacio a la conversación: se recoge y se libera
@@ -458,6 +515,15 @@
     // Preguntas de la academia (precios, cuenta, app, cursos...), escritas como sea: la respuesta oficial, sin IA (0 tokens).
     // Solo en la conversación libre y sin datos personales (esos los frena el motor con su aviso de siempre).
     var R0 = root.RisoTutor && root.RisoTutor._int;
+    // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?», «practicar conversación»: riso-guia.js (sin IA, nunca inventado).
+    var gi = (!P.ejercicio && !reintento && root.RisoGuia && R0 && !R0.tienePII(t)) ? root.RisoGuia.intencion(t) : null;
+    if (gi) {
+      return (gi.tipo === 'conversacion' ? conversar(gi.guion).then(function () { return null; }) : responderGuia(gi.tipo)).then(function (r) {
+        clearTimeout(timer); pensando.remove(); reposo();
+        if (r) msgRiso(r);
+        if (r && P.tutor && P.tutor.anotar) P.tutor.anotar(t, r.texto);
+      }).catch(function () { clearTimeout(timer); pensando.remove(); reposo(); }).then(function () { P.ocupado = false; ajustar(); });
+    }
     // «¿En qué estoy fallando?», «¿qué tema debo repasar?»: lo dice el perfil del servidor (sin IA, nunca inventado).
     if (!P.ejercicio && !reintento && root.RisoSaber && root.RisoSaber.pideDificultades && R0 && !R0.tienePII(t) && root.RisoSaber.pideDificultades(t)) {
       return Promise.race([perfilRiso(), new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })]).then(function (perfil) {
@@ -608,6 +674,7 @@
         // conversación libre: la general (sin el contexto de ningún ejercicio); si empieza ahora, Riso saluda
         if (cambiarConversacion(null, null) && !P.msgs.childNodes.length) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo });
       }
+      if (!opts.ejercicio && !P.ejercicio) acompanar();
       setTimeout(function () { try { P.q.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso. Revisa tu conexión e inténtalo de nuevo.' }); });
   }

@@ -929,10 +929,17 @@
   // no son aciertos. Aquí se vuelve a exigir la evidencia mínima (2 fallos y 40 %) antes de decir nada.
   var PERFIL_KEY = 'riso.perfil.v1', PERFIL_TTL = 15 * 60e3, perfilProm = null, perfilHora = 0;
   function backend() { try { return typeof LeoBackend !== 'undefined' ? LeoBackend : root.LeoBackend; } catch (e) { return root.LeoBackend; } }   // eslint-disable-line no-undef
+  // Solo lo que Riso usa (nada de texto libre). free_practice: solo true si el servidor lo dice (nunca se supone).
+  function lista(a, n) { return Array.isArray(a) ? a.slice(0, n) : []; }
   function resumenPerfil(p) {
     if (!p || typeof p !== 'object') return null;
-    return { level: p.level || null, member: p.member === true, days_since_practice: p.days_since_practice,
-      difficulties: (Array.isArray(p.difficulties) ? p.difficulties : []).slice(0, 12).map(function (x) { return { tema: x.tema, label: x.label, fails: +x.fails || 0, answers: +x.answers || 0, free_practice: x.free_practice !== false }; }) };
+    return { level: p.level || null, member: p.member === true, days_since_practice: p.days_since_practice, last_practice_at: p.last_practice_at || null,
+      practiced_today: p.practiced_today === true, active_days_30: +p.active_days_30 || 0, answers_30: +p.answers_30 || 0, badges: +p.badges || 0,
+      difficulties: lista(p.difficulties, 12).map(function (x) { return { tema: x.tema, label: x.label, fails: +x.fails || 0, answers: +x.answers || 0, free_practice: x.free_practice === true, article: x.article || null, glossary: x.glossary || null, course: x.course || null, course_free: x.course_free === true }; }),
+      strengths: lista(p.strengths, 12).map(function (x) { return { tema: x.tema, label: x.label, pct: +x.pct || 0 }; }),
+      recent: lista(p.recent, 12).map(function (x) { return { tema: x.tema, label: x.label }; }),
+      courses: lista(p.courses, 20).map(function (x) { return { course: x.course, title: x.title || null, free: x.free === true, lessons_done: +x.lessons_done || 0, updated_at: x.updated_at || null }; }),
+      mastered_7d: lista(p.mastered_7d, 12).filter(function (x) { return typeof x === 'string'; }) };
   }
   function perfilAlumno(o) {
     o = o || {};
@@ -943,11 +950,11 @@
       perfilHora = Date.now();
       perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
         var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
-        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 2 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v2: perfil completo (antes solo dificultades)
         var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
         return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
           var pr = r && !r.error ? resumenPerfil(r.data) : null;
-          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), p: pr })); } catch (e) {} }
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 2, p: pr })); } catch (e) {} }
           return pr;
         });
       }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min

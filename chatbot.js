@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261219d';
+  var RISO_V = '20261219e';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -570,7 +570,9 @@
         var opts = [];
         if(risoActivo()) opts.push({ label:'Tengo una duda de inglés', fn:function(){ window.RisoAcademia.abrir(); } });
         if(!isMember()) opts.push({ label:'¿Qué es Inglés con Leo?', to:'aboutSite' });
+        if(hasSession()) opts.push({ label:'¿Qué practico hoy?', enviar:'¿Qué practico hoy?' });   // Riso usa tu perfil real (riso/riso-guia.js)
         opts.push(
+          { label:'Practicar una conversación', enviar:'Practicar conversación' },
           { label:'Explícame esta página', to:'explainPage' },
           { label:'Todo lo que hay en el sitio', enviar:'Todo lo que hay en el sitio' },
           { label:'Tengo una duda', to:'faq' },
@@ -1276,6 +1278,7 @@
         setAvatarState(fabAvatar, 'wink', 900);
         setAvatarState(headerAvatar, 'wink', 900);
         goTo(startNode || 'root', false);
+        if(!startNode || startNode === 'root') ofrecerAcompanamiento();
       } else if(startNode){
         goTo(startNode, true);
       }
@@ -1370,20 +1373,22 @@
       return opts.map(function(o){ return o && o.href ? Object.assign({}, o, { href: destinoPara(o.href) }) : o; });
     }
 
+    function crearBoton(opt){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'leobot-opt-btn' + (opt.href ? ' link' : '');
+      // Los enlaces ya llevan su flecha en .arrow: se quita la del texto
+      // para que no salga "→ →".
+      var label = opt.href ? opt.label.replace(/\s*→\s*$/, '') : opt.label;
+      btn.innerHTML = '<span>' + (opt.texto ? escapeHtmlLite(label) : label) + '</span>' + (opt.href ? '<span class="arrow">→</span>' : '');
+      if(opt.href) btn.setAttribute('data-href', opt.href);
+      btn.addEventListener('click', function(){ handleChoice(opt); });
+      return btn;
+    }
     function renderOptions(nodeId, opts){
       optionsEl.innerHTML = '';
       opts = (opts || []).map(function(o){ return o && o.href ? Object.assign({}, o, { href: destinoPara(o.href) }) : o; });
-      opts.forEach(function(opt){
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'leobot-opt-btn' + (opt.href ? ' link' : '');
-        // Los enlaces ya llevan su flecha en .arrow: se quita la del texto
-        // para que no salga "→ →".
-        var label = opt.href ? opt.label.replace(/\s*→\s*$/, '') : opt.label;
-        btn.innerHTML = '<span>' + label + '</span>' + (opt.href ? '<span class="arrow">→</span>' : '');
-        btn.addEventListener('click', function(){ handleChoice(opt); });
-        optionsEl.appendChild(btn);
-      });
+      opts.forEach(function(opt){ optionsEl.appendChild(crearBoton(opt)); });
       if(nodeId !== 'root'){
         var menuBtn = document.createElement('button');
         menuBtn.type = 'button';
@@ -1695,6 +1700,7 @@
       if(nodeId === 'root' && risoActivo() && hasOpenedOnce){ close(); try{ window.RisoAcademia.abrir({ ayuda:true }); }catch(e){} return; }
       var node = NODES[nodeId];
       if(!node) return;
+      if(nodeId === 'root') guionFin();
       history.push(nodeId);
 
       function render(){
@@ -1721,6 +1727,7 @@
     }
 
     function handleChoice(opt){
+      if(typeof opt.accion === 'function'){ try{ opt.accion(); }catch(e){} return; }   // conversación guiada: sigue en el panel
       if(typeof opt.fn === 'function'){ close(); try{ opt.fn(); }catch(e){} return; }
       if(opt.enviar){ preguntar(opt.enviar); return; }
       if(opt.hablar){ hablar(opt.hablar); return; }
@@ -1771,6 +1778,7 @@
       var b = SCRIPT_BASE + 'riso/';
       MOTOR = Promise.all([
         window.RisoSaber ? true : cargarScript(b + 'riso-saber.js?v=' + RISO_V),
+        window.RisoGuia ? true : cargarScript(b + 'riso-guia.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: recomendaciones y conversaciones
         window.RISO_DICCIONARIO ? true : cargarScript(b + 'tutor/diccionario.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional
         window.RISO_ERRORES ? true : cargarScript(b + 'tutor/errores.js?v=' + RISO_V).catch(function(){ return true; }),          // opcional
         window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
@@ -1803,6 +1811,63 @@
       }catch(e){ return Promise.resolve(null); }
     }
     function perfilPronto(ms){ return Promise.race([pedirPerfil(), new Promise(function(r){ setTimeout(function(){ r(perfilRiso); }, ms); })]); }
+    /* Riso guía al alumno (riso/riso-guia.js, sin IA): perfil real + SiguientePaso (la misma decisión del Inicio) + cuenta. */
+    function datosGuia(fresco){
+      var G = window.RisoGuia, S = window.RisoSaber;
+      var pf = fresco && S && S.perfilAlumno && accountPlan() !== 'visitante' ? Promise.race([S.perfilAlumno({ fresco:true }).then(function(p){ if(p) perfilRiso = p; return p; }, function(){ return perfilRiso; }), new Promise(function(r){ setTimeout(function(){ r(perfilRiso); }, 2500); })]) : perfilPronto(2500);
+      return Promise.all([G ? G.dependencias(SCRIPT_BASE, RISO_V) : false, pf]).then(function(x){
+        var plan = accountPlan(), lim = false; try{ lim = S && S.limiteGratisHoy ? S.limiteGratisHoy(plan === 'cuenta' ? 'gratis' : plan) : false; }catch(e){}
+        return { perfil:x[1] || null, plan:plan, limite:lim };
+      });
+    }
+    function cargarGuia(){
+      var b = SCRIPT_BASE + 'riso/';
+      return Promise.all([window.RisoSaber ? true : cargarScript(b + 'riso-saber.js?v=' + RISO_V), window.RisoGuia ? true : cargarScript(b + 'riso-guia.js?v=' + RISO_V)]).then(function(){ return !!(window.RisoGuia && window.RisoSaber); }, function(){ return false; });
+    }
+    /* Acompañamiento: al abrir a Riso en una práctica o lección, o justo después de terminar una sesión, UNA sugerencia con el
+       siguiente paso (una vez por sesión del navegador). Solo dentro del panel, cuando la persona lo abre: nada automático. */
+    var ACOMP_KEY = 'riso_acomp_v1';
+    function ofrecerAcompanamiento(){
+      try{ if(sessionStorage.getItem(ACOMP_KEY) === '1') return; }catch(e){ return; }
+      if(!hasSession()) return;
+      var pag = currentPage();
+      cargarGuia().then(function(ok){
+        var G = window.RisoGuia; if(!ok || !G) return;
+        var termino = G.sesionReciente(20);
+        if(!termino && !G.esPaginaPractica(pag)) return;
+        return Promise.all([refreshMemberStatus(), true]).then(function(){ return datosGuia(termino); }).then(function(d){
+          if(!isOpen || busy || guionEscribir || history[history.length - 1] !== 'root') return;
+          var a = G.acompanar(d.perfil, d.plan, { contexto: termino ? 'termino' : 'practica', pagina: pag, limite: d.limite });
+          if(!a) return;
+          try{ sessionStorage.setItem(ACOMP_KEY, '1'); }catch(e){}
+          addBotBubble(escapeHtmlLite(a.texto));
+          var b = a.boton.to ? { label:a.boton.label, to:a.boton.to } : { label:a.boton.label + ' →', href:a.boton.href };
+          optionsEl.insertBefore(crearBoton(b), optionsEl.firstChild);
+          try{ if(typeof gtag === 'function') gtag('event', 'riso_acompanar', { contexto: termino ? 'termino' : 'practica', tipo: a.kind || '', plan: d.plan }); }catch(e){}
+        });
+      }).catch(function(){});
+    }
+    /* Conversaciones guiadas (riso/riso-guia.js): Riso hace un papel, el alumno elige o escribe y recibe la corrección. */
+    var guionEscribir = null;
+    function guionFin(){ guionEscribir = null; if(inputEl) inputEl.placeholder = 'Escribe tu pregunta'; }
+    function uiGuion(ctx){
+      var ui = {
+        decir: function(r){ addBotBubble(htmlTutor({ texto:r.texto, ej:r.ej })); },
+        alumno: function(t){ addUserBubble(t); },
+        opciones: function(ops){ renderOptions('guion', ops.map(function(o){ return o.fn ? { label:o.label, accion:o.fn, texto:true } : o.href ? { label:o.label + ' →', href:o.href } : { label:o.label, to:o.to }; })); },
+        escribir: function(fn){ guionEscribir = fn || null; inputEl.placeholder = fn ? 'Escribe tu respuesta en inglés' : 'Escribe tu pregunta'; },
+        fin: function(rs){ try{ if(rs && typeof gtag === 'function') gtag('event', 'riso_conversacion_fin', { bien: rs.bien, total: rs.total, plan: ctx.plan }); }catch(e){} },
+        iniciar: function(g){ try{ if(typeof gtag === 'function') gtag('event', 'riso_conversacion', { guion: g.id, plan: ctx.plan }); }catch(e){} return window.RisoGuia.correr(ui, g, ctx); }
+      };
+      return ui;
+    }
+    function conversar(pedido){
+      datosGuia().then(function(d){
+        var G = window.RisoGuia; if(!G) return;
+        var ctx = { plan:d.plan, perfil:d.perfil, limite:d.limite };
+        G.elegirGuion(uiGuion(ctx), ctx, null, pedido);
+      });
+    }
     function responderLocal(q0){
       return responderBase(q0).then(function(res){ return conPractica(res, q0); });
     }
@@ -1812,7 +1877,7 @@
     function conPractica(res, q0){
       try{
         var S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
-        if(!res || !S || !S.cierreTema || !K || (res.tipo !== 'tutor' && res.tipo !== 'tema') || res.filtro || res.mantener || res.intencion === 'ir' || res.intencion === 'buscar' || res.dificultades) return res;
+        if(!res || !S || !S.cierreTema || !K || (res.tipo !== 'tutor' && res.tipo !== 'tema') || res.filtro || res.mantener || res.intencion === 'ir' || res.intencion === 'buscar' || res.dificultades || res.guia) return res;
         var t = res.temaObj || null;
         if(!t && res.r && res.r.tema) t = K.temas.filter(function(x){ return x.id === res.r.tema; })[0] || null;   // regla exacta (núcleo)
         if(!t && res.intencion === 'leo' && !window.RisoTutor._int.tienePII(q0)) t = S.temaDe(q0, K);          // respuesta escrita por el Profe Leo sobre un tema
@@ -1880,6 +1945,16 @@
         else if(/^(y|e)\s+(el\s+|la\s+)?(pasado|participio|gerundio|tercera persona|como|que|cual|cuando|conjuga)\b/i.test(q)) q = q.replace(/^(y|e)\s+(el\s+|la\s+)?/i, '');   // «y el gerundio de swim»: se entiende sola
         var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?», «practicar conversación» (riso/riso-guia.js, sin IA).
+        var G = window.RisoGuia, gi = G && !R.tienePII(q) ? G.intencion(q) : null;
+        if(gi && gi.tipo === 'conversacion') return { tipo:'conversacion', guion:gi.guion, intencion:'conversacion' };
+        if(gi){
+          return datosGuia().then(function(d){
+            var rg = G[gi.tipo === 'recomendar' ? 'recomendacion' : gi.tipo](d.perfil, d.plan, { limite:d.limite });
+            var bt = rg.boton ? [rg.boton.to ? { label:rg.boton.label, to:rg.boton.to } : { label:rg.boton.label, href:rg.boton.href, practica:true }] : [];
+            return { tipo:'tema', texto:rg.texto, links:bt, intencion:gi.tipo, guia:true, dificultades:gi.tipo === 'fallas', personal:!!rg.personal, temaObj:null };
+          });
+        }
         if(S.pideDificultades && !R.tienePII(q) && S.pideDificultades(q)){
           return perfilPronto(2500).then(function(perfil){
             var rd = S.respuestaDificultades(perfil, accountPlan(), K);
@@ -2053,6 +2128,7 @@
     function mostrar(res){
       medir(res); recordar(res);
       if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
+      if(res.tipo === 'conversacion'){ conversar(res.guion); return; }
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
         addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
@@ -2099,6 +2175,7 @@
     function preguntar(texto){
       var q = String(texto || '').replace(/\s+/g, ' ').trim();
       if(!q || busy) return;
+      if(guionEscribir){ var fg = guionEscribir; inputEl.value = ''; ajustarCampo(); optionsEl.innerHTML = ''; fg(q); return; }   // respuesta del alumno en la conversación guiada
       busy = true;
       addUserBubble(q);
       inputEl.value = ''; ajustarCampo();
@@ -2120,6 +2197,7 @@
 
     function restart(){
       ctxChat = {}; practicaOfrecida = {}; personalDicho = {};   // conversación nueva: la sugerencia de práctica vuelve a valer
+      guionFin();
       body.innerHTML = '';
       history = [];
       goTo('root', true);

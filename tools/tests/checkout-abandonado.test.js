@@ -104,6 +104,13 @@ function loadTs(file, extra){
     src = 'const LC = (() => {\n' + lc.replace(/^export /gm, '') + '\nreturn { ' + lcNames.join(', ') + ' };\n})();\n' + src;
   }
   }
+  // Correos personalizados v2 (3 dic 2026): personal-v2-core.mjs se inyecta igual, como objeto PV.
+  if(/^import \* as PV /m.test(src)){
+    const pv = read('supabase_functions/personal-v2-core.mjs');
+    const pvNames = [...pv.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
+    src = src.replace(/^import \* as PV .*$/m, '');
+    src = 'const PV = (() => {\n' + pv.replace(/^export /gm, '') + '\nreturn { ' + pvNames.join(', ') + ' };\n})();\n' + src;
+  }
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const served = [];
   const sb = makeSupabase(extra);
