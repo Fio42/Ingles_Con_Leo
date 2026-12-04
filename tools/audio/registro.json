@@ -3153,5 +3153,6033 @@
    "conversaciones-riso"
   ],
   "fecha": "2026-12-03"
+ },
+ "1ad1d1ebdbe4d7": {
+  "texto": "a book",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ bˈʊk",
+  "corregido": false,
+  "destino": "private/audio/much-many/6d22ae4e26.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1ad1d1ebdbe4d7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "7fc2358804384d": {
+  "texto": "two books",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈuː bˈʊks",
+  "corregido": false,
+  "destino": "private/audio/much-many/0c380ef444.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7fc2358804384d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "38a0f043e677a7": {
+  "texto": "an egg",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐn ˈɛɡ",
+  "corregido": false,
+  "destino": "private/audio/much-many/59b5193756.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/38a0f043e677a7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "78c906eb988419": {
+  "texto": "six eggs",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɪks ˈɛɡz",
+  "corregido": false,
+  "destino": "private/audio/much-many/64046c9850.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/78c906eb988419.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "60692b35133754": {
+  "texto": "a chair",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ tʃˈɛɹ",
+  "corregido": false,
+  "destino": "private/audio/much-many/9aae62e017.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/60692b35133754.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "fd32243fc72f70": {
+  "texto": "four chairs",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fˈɔːɹ tʃˈɛɹz",
+  "corregido": false,
+  "destino": "private/audio/much-many/92fcd170f2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fd32243fc72f70.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b8d6b9ab65c274": {
+  "texto": "Water is very important.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˈɔːɾɚɹ ɪz vˈɛɹi ɪmpˈɔːɹtənt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/eab69b2cdc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b8d6b9ab65c274.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3ca2c329b4ae56": {
+  "texto": "I like rice with beans.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ lˈaɪk ɹˈaɪs wɪð bˈiːnz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/bb5420838c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3ca2c329b4ae56.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5b9b257c96b4c7": {
+  "texto": "We need time.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː nˈiːd tˈaɪm.",
+  "corregido": false,
+  "destino": "private/audio/much-many/a9d60c8659.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5b9b257c96b4c7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6bfd7f3bf1f43d": {
+  "texto": "Coffee is my favorite drink.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kˈɔfi ɪz maɪ fˈeɪvɚɹᵻt dɹˈɪŋk.",
+  "corregido": false,
+  "destino": "private/audio/much-many/d871f6fa0a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6bfd7f3bf1f43d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9203d7e20eb8e5": {
+  "texto": "dollar",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈɑːlɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/45b803b792.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9203d7e20eb8e5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "83c2631afaab6d": {
+  "texto": "money",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈʌni",
+  "corregido": false,
+  "destino": "private/audio/much-many/dfdfad7474.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/83c2631afaab6d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.1,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8a6a842874b3cb": {
+  "texto": "song",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɔŋ",
+  "corregido": false,
+  "destino": "private/audio/much-many/4ca2aac94b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8a6a842874b3cb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4fc6bc06bd3121": {
+  "texto": "music",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mjˈuːzɪk",
+  "corregido": false,
+  "destino": "private/audio/much-many/82f12175c2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4fc6bc06bd3121.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.25,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "349d02c54ccdf3": {
+  "texto": "hour",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈaʊɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/29c3d6c65c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/349d02c54ccdf3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c8580218f50b5d": {
+  "texto": "time",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈaɪm",
+  "corregido": false,
+  "destino": "private/audio/much-many/9942c83a24.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c8580218f50b5d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c5f9148cd26d7d": {
+  "texto": "cup",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kˈʌp",
+  "corregido": false,
+  "destino": "private/audio/much-many/6ba09dccd0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c5f9148cd26d7d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.01,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "eb2b873c48dc0e": {
+  "texto": "coffee",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kˈɔfi",
+  "corregido": false,
+  "destino": "private/audio/much-many/f2ce23d58d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eb2b873c48dc0e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2ad59317b4c06e": {
+  "texto": "He gave me useful advice.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː ɡˈeɪv mˌiː jˈuːsfəl ɐdvˈaɪs.",
+  "corregido": false,
+  "destino": "private/audio/much-many/eec14e31ba.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2ad59317b4c06e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3c027a8c2b92cd": {
+  "texto": "The soup is very hot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə sˈuːp ɪz vˈɛɹi hˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/2ba8db2c1a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3c027a8c2b92cd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "839c39a4980e44": {
+  "texto": "The plates are very hot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə plˈeɪts ɑːɹ vˈɛɹi hˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/2e3c543b0e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/839c39a4980e44.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b327d50ab70a24": {
+  "texto": "The music is loud.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mjˈuːzɪk ɪz lˈaʊd.",
+  "corregido": false,
+  "destino": "private/audio/much-many/7e4d9667c8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b327d50ab70a24.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0d9bf22ba8edd6": {
+  "texto": "The songs are long.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə sˈɔŋz ɑːɹ lˈɔŋ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/5dd447b09f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0d9bf22ba8edd6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "adf3dcd198b808": {
+  "texto": "I listen to music every day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ lˈɪsən tə mjˈuːzɪk ˈɛvɹi dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/ffb0c5ebf1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/adf3dcd198b808.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "03ea35bf7924d9": {
+  "texto": "We have two cars.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv tˈuː kˈɑːɹz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/dfc5bee6b6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/03ea35bf7924d9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c92a2ade5de3a1": {
+  "texto": "The bread is still warm.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bɹˈɛd ɪz stˈɪl wˈɔːɹm.",
+  "corregido": false,
+  "destino": "private/audio/much-many/cd2acd5574.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c92a2ade5de3a1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4d9651d1ecc192": {
+  "texto": "I have three sons.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv θɹˈiː sˈʌnz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/65f0def0b7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4d9651d1ecc192.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.63,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "aba41dad185a44": {
+  "texto": "The money is on the table.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈʌni ɪz ɔnðə tˈeɪbəl.",
+  "corregido": false,
+  "destino": "private/audio/much-many/8ccdc801e6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/aba41dad185a44.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "13bb5afc3d5196": {
+  "texto": "I need information.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ nˈiːd ˌɪnfɚmˈeɪʃən.",
+  "corregido": false,
+  "destino": "private/audio/much-many/dd65220e43.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/13bb5afc3d5196.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e84b8a910a9a34": {
+  "texto": "We need two boxes for the books.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː nˈiːd tˈuː bˈɑːksᵻz fɚðə bˈʊks.",
+  "corregido": false,
+  "destino": "private/audio/much-many/3ce854fa05.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e84b8a910a9a34.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b0b6bcb5e9d0d1": {
+  "texto": "My son has homework today.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈʌn hɐz hˈoʊmwɜːk tədˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/8708e76687.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b0b6bcb5e9d0d1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b79e3407183a02": {
+  "texto": "The butter is in the fridge.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bˈʌɾɚɹ ɪz ɪnðə fɹˈɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/eebad4a380.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b79e3407183a02.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "517f70efea6230": {
+  "texto": "many books",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni bˈʊks",
+  "corregido": false,
+  "destino": "private/audio/much-many/e6591d0477.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/517f70efea6230.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "55477ab481a27e": {
+  "texto": "many friends",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni fɹˈɛndz",
+  "corregido": false,
+  "destino": "private/audio/much-many/786ffaf355.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/55477ab481a27e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4adc3602a67503": {
+  "texto": "many cities",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni sˈɪɾiz",
+  "corregido": false,
+  "destino": "private/audio/much-many/22f6a63619.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4adc3602a67503.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a17c715c8d51c0": {
+  "texto": "much water",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈʌtʃ wˈɔːɾɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/78dbab81f8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a17c715c8d51c0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "97b223bfb4c395": {
+  "texto": "much time",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈʌtʃ tˈaɪm",
+  "corregido": false,
+  "destino": "private/audio/much-many/a66aa57851.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/97b223bfb4c395.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ae81154951ddfb": {
+  "texto": "much sugar",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈʌtʃ ʃˈʊɡɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/f7faf6f89e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae81154951ddfb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "022ed85e51c0a2": {
+  "texto": "Do you have many friends here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv mˈɛni fɹˈɛndz hˈɪɹ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/eb47f16603.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/022ed85e51c0a2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c87a58e85d1557": {
+  "texto": "I don't have much free time.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ dˈoʊnt hæv mˈʌtʃ fɹˈiː tˈaɪm.",
+  "corregido": false,
+  "destino": "private/audio/much-many/be49d74e86.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c87a58e85d1557.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "39f3e634227717": {
+  "texto": "There aren't many people today.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɑːɹnt mˈɛni pˈiːpəl tədˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/6bcae71ab9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/39f3e634227717.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ff967123d41a3b": {
+  "texto": "Is there much traffic now?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪz ðɛɹ mˈʌtʃ tɹˈæfɪk nˈaʊ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/150e5f07b9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ff967123d41a3b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c492a107d9f1a1": {
+  "texto": "a person",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ pˈɜːsən",
+  "corregido": false,
+  "destino": "private/audio/much-many/a72e75a896.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c492a107d9f1a1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.27,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9d6dd8bc3f34f4": {
+  "texto": "many people",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni pˈiːpəl",
+  "corregido": false,
+  "destino": "private/audio/much-many/54698dfb12.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9d6dd8bc3f34f4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "85f935fde6acdb": {
+  "texto": "a child",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ tʃˈaɪld",
+  "corregido": false,
+  "destino": "private/audio/much-many/a175118da1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/85f935fde6acdb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "115cf8e015cad1": {
+  "texto": "many children",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni tʃˈɪldɹən",
+  "corregido": false,
+  "destino": "private/audio/much-many/f987691742.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/115cf8e015cad1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "61a1dc3104780c": {
+  "texto": "a woman",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ wˈʊmən",
+  "corregido": false,
+  "destino": "private/audio/much-many/672d8602f6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/61a1dc3104780c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0cea8fc1709304": {
+  "texto": "many women",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɛni wˈɪmɪn",
+  "corregido": false,
+  "destino": "private/audio/much-many/0ef1af9223.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0cea8fc1709304.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8434c9a3eafe17": {
+  "texto": "We don't have many chairs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː dˈoʊnt hæv mˈɛni tʃˈɛɹz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/40d9b5d57f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8434c9a3eafe17.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "48a01b6d1cddf3": {
+  "texto": "They don't have much money.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ dˈoʊnt hæv mˈʌtʃ mˈʌni.",
+  "corregido": false,
+  "destino": "private/audio/much-many/d341ecfd7d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/48a01b6d1cddf3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6b4122db6a6ccb": {
+  "texto": "Do you have many cousins?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv mˈɛni kˈʌzənz?",
+  "corregido": false,
+  "destino": "private/audio/much-many/a57c2293fc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6b4122db6a6ccb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "976ef1ede3da1c": {
+  "texto": "There isn't much milk.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɪzənt mˈʌtʃ mˈɪlk.",
+  "corregido": false,
+  "destino": "private/audio/much-many/3ebc7569aa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/976ef1ede3da1c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.63,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "61fa94c23bc4b3": {
+  "texto": "We don't have much time for lunch.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː dˈoʊnt hæv mˈʌtʃ tˈaɪm fɔːɹ lˈʌntʃ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/f52244ea29.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/61fa94c23bc4b3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "41da60e226d907": {
+  "texto": "Do you have many shirts?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv mˈɛni ʃˈɜːts?",
+  "corregido": false,
+  "destino": "private/audio/much-many/6913af23b4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/41da60e226d907.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0a99863d202727": {
+  "texto": "There aren't many people in the park.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɑːɹnt mˈɛni pˈiːpəl ɪnðə pˈɑːɹk.",
+  "corregido": false,
+  "destino": "private/audio/much-many/108581c792.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0a99863d202727.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0a7769d4c6d685": {
+  "texto": "Is there much milk?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪz ðɛɹ mˈʌtʃ mˈɪlk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/b9680d0e2f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0a7769d4c6d685.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6c461b8bc374c4": {
+  "texto": "She doesn't drink much coffee.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː dˈʌzənt dɹˈɪŋk mˈʌtʃ kˈɔfi.",
+  "corregido": false,
+  "destino": "private/audio/much-many/c29cea6235.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6c461b8bc374c4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2d8890630a40d8": {
+  "texto": "There isn't much water.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɪzənt mˈʌtʃ wˈɔːɾɚ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/a1dff53a70.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2d8890630a40d8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c7d5d318ee8fee": {
+  "texto": "We don't have many eggs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː dˈoʊnt hæv mˈɛni ˈɛɡz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/e1b37d0b22.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c7d5d318ee8fee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "50463d7b0bb632": {
+  "texto": "a lot of friends",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv fɹˈɛndz",
+  "corregido": false,
+  "destino": "private/audio/much-many/e321b4835b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/50463d7b0bb632.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.51,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "38b6d1a9e88ed8": {
+  "texto": "a lot of fun",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv fˈʌn",
+  "corregido": false,
+  "destino": "private/audio/much-many/3dc5f54a59.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/38b6d1a9e88ed8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a01c073672e61e": {
+  "texto": "a lot of cars",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv kˈɑːɹz",
+  "corregido": false,
+  "destino": "private/audio/much-many/6d328eb843.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a01c073672e61e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8634c9ce051ddb": {
+  "texto": "a lot of noise",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv nˈɔɪz",
+  "corregido": false,
+  "destino": "private/audio/much-many/78e6ae479c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8634c9ce051ddb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b96feff1093370": {
+  "texto": "My boss has a lot of work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bˈɔs hɐz ɐ lˈɑːt ʌv wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/much-many/913a2a13b8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b96feff1093370.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "aa8432832d7ff7": {
+  "texto": "My aunt has a lot of books.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ˈænt hɐz ɐ lˈɑːt ʌv bˈʊks.",
+  "corregido": false,
+  "destino": "private/audio/much-many/fc612551f4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/aa8432832d7ff7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b2b69cfaf5db25": {
+  "texto": "We drink a lot of water.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː dɹˈɪŋk ɐ lˈɑːt ʌv wˈɔːɾɚ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/d634e6ba50.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b2b69cfaf5db25.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "555b7ef2e28294": {
+  "texto": "There are a lot of shops on this street.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹˌɑːɹ ɐ lˈɑːt ʌv ʃˈɑːps ˌɔn ðɪs stɹˈiːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/242b48d5bc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/555b7ef2e28294.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4998ce44fe0679": {
+  "texto": "He spends a lot of money on clothes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː spˈɛndz ɐ lˈɑːt ʌv mˈʌni ˌɔn klˈoʊðz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/73e97e2b13.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4998ce44fe0679.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "915fc5f023cb0d": {
+  "texto": "I like it a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ lˈaɪk ɪɾ ɐ lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/77eb751815.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/915fc5f023cb0d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c54c27bd764949": {
+  "texto": "She travels a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː tɹˈævəlz ɐ lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/23ddee95fe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c54c27bd764949.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b37d423ce1f3ce": {
+  "texto": "They talk a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ tˈɔːk ɐ lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/81f1abc6c1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b37d423ce1f3ce.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "eb48c5a925eebc": {
+  "texto": "Do you have a lot of homework?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈuː juː hæv ɐ lˈɑːt ʌv hˈoʊmwɜːk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/fce7106d01.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eb48c5a925eebc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "cccbb9b90401a9": {
+  "texto": "We don't have a lot of space.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː dˈoʊnt hæv ɐ lˈɑːt ʌv spˈeɪs.",
+  "corregido": false,
+  "destino": "private/audio/much-many/622f08a893.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cccbb9b90401a9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "22c1d29c123976": {
+  "texto": "I have a lot of good friends.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv ɐ lˈɑːt ʌv ɡˈʊd fɹˈɛndz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/b19cb3d01f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/22c1d29c123976.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "7def79e04e373e": {
+  "texto": "It rains a lot in April.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt ɹˈeɪnz ɐ lˈɑːt ɪn ˈeɪpɹəl.",
+  "corregido": false,
+  "destino": "private/audio/much-many/1e539982fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7def79e04e373e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2cb70974e4cc5e": {
+  "texto": "She eats a lot of fruit.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ˈiːts ɐ lˈɑːt ʌv fɹˈuːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/3595593af5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2cb70974e4cc5e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3d891c3bb14cd5": {
+  "texto": "They have a lot of dogs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ hæv ɐ lˈɑːt ʌv dˈɑːɡz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/0876c4697c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3d891c3bb14cd5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b1e153ec1f3b56": {
+  "texto": "I like this place a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ lˈaɪk ðɪs plˈeɪs ɐ lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/2253eaaf9b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b1e153ec1f3b56.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "168c638021803e": {
+  "texto": "There is a lot of food on the table.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ɪz ɐ lˈɑːt ʌv fˈuːd ɔnðə tˈeɪbəl.",
+  "corregido": false,
+  "destino": "private/audio/much-many/161d98515b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/168c638021803e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "34b72102e43a66": {
+  "texto": "She has a lot of patience.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɐ lˈɑːt ʌv pˈeɪʃəns.",
+  "corregido": false,
+  "destino": "private/audio/much-many/8f72016312.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/34b72102e43a66.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2d67e8f047ff77": {
+  "texto": "My brother plays a lot of video games.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bɹˈʌðɚ plˈeɪz ɐ lˈɑːt ʌv vˈɪdɪoʊ ɡˈeɪmz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/71767d7712.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2d67e8f047ff77.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "f3696a0e150594": {
+  "texto": "We have a lot of money.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv ɐ lˈɑːt ʌv mˈʌni.",
+  "corregido": false,
+  "destino": "private/audio/much-many/3f45ac368e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f3696a0e150594.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d6212dd115d42f": {
+  "texto": "There are a lot of people downtown.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹˌɑːɹ ɐ lˈɑːt ʌv pˈiːpəl dˈaʊntaʊn.",
+  "corregido": false,
+  "destino": "private/audio/much-many/c1a69f675d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d6212dd115d42f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9a9b6e0dcd1507": {
+  "texto": "How many brothers do you have?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni bɹˈʌðɚz dˈuː juː hˈæv?",
+  "corregido": false,
+  "destino": "private/audio/much-many/10dabe5f6e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9a9b6e0dcd1507.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "1c25d29471a691": {
+  "texto": "How many students are in the class?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni stˈuːdənts ɑːɹ ɪnðə klˈæs?",
+  "corregido": false,
+  "destino": "private/audio/much-many/7135c56eb2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1c25d29471a691.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9c77672ef3406f": {
+  "texto": "How much water does your dog drink?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ wˈɔːɾɚ dˈʌz jʊɹ dˈɑːɡ dɹˈɪŋk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/51d37b772d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9c77672ef3406f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0b199a024b677d": {
+  "texto": "How much time do you need?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ tˈaɪm dˈuː juː nˈiːd?",
+  "corregido": false,
+  "destino": "private/audio/much-many/85a83019cc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0b199a024b677d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "509d4e70dd0df6": {
+  "texto": "How much is this shirt?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɪz ðɪs ʃˈɜːt?",
+  "corregido": false,
+  "destino": "private/audio/much-many/2b25b621d5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/509d4e70dd0df6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3eb56ac429610e": {
+  "texto": "How much are the tomatoes?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɑːɹ ðə təmˈeɪɾoʊz?",
+  "corregido": false,
+  "destino": "private/audio/much-many/4c90b898ff.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3eb56ac429610e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9d5695e33029aa": {
+  "texto": "How much does the ticket cost?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ dˈʌz ðə tˈɪkɪt kˈɔst?",
+  "corregido": false,
+  "destino": "private/audio/much-many/1b6fba3b78.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9d5695e33029aa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "06aa907be012e5": {
+  "texto": "Not a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˌɑːɾə lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/much-many/0519911412.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/06aa907be012e5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b9d6eabcd0d7ce": {
+  "texto": "Three or four.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "θɹˈiː ɔːɹ fˈɔːɹ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/3d8c26c804.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b9d6eabcd0d7ce.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5f89019dff8a43": {
+  "texto": "Just one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dʒˈʌst wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/much-many/9ef6c9b03f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5f89019dff8a43.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b8e73b045a3cf3": {
+  "texto": "How many books are on the shelf?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni bˈʊks ɑːɹ ɔnðə ʃˈɛlf?",
+  "corregido": false,
+  "destino": "private/audio/much-many/ec590b8c35.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b8e73b045a3cf3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d589fb8ee0e8a2": {
+  "texto": "How many pets do you have?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni pˈɛts dˈuː juː hˈæv?",
+  "corregido": false,
+  "destino": "private/audio/much-many/feac976e27.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d589fb8ee0e8a2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "da91635ee96ea6": {
+  "texto": "How much is the coffee?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɪz ðə kˈɔfi?",
+  "corregido": false,
+  "destino": "private/audio/much-many/121ab9120a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/da91635ee96ea6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a2d674d25c53c1": {
+  "texto": "How much milk do we need?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ mˈɪlk dˈuː wiː nˈiːd?",
+  "corregido": false,
+  "destino": "private/audio/much-many/1501de8627.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a2d674d25c53c1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b78351a31217f8": {
+  "texto": "How many chairs do you need?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni tʃˈɛɹz dˈuː juː nˈiːd?",
+  "corregido": false,
+  "destino": "private/audio/much-many/165a889752.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b78351a31217f8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "da579398930fdf": {
+  "texto": "How much money do you have in the bank?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ mˈʌni dˈuː juː hæv ɪnðə bˈæŋk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/9f84f82fb0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/da579398930fdf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e9753dd635147b": {
+  "texto": "How much are the shoes?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɑːɹ ðə ʃˈuːz?",
+  "corregido": false,
+  "destino": "private/audio/much-many/34fcdafe02.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e9753dd635147b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "1f8ecb6058a2df": {
+  "texto": "How many people are coming?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni pˈiːpəl ɑːɹ kˈʌmɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/10bd702d4a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f8ecb6058a2df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "694ee29987037a": {
+  "texto": "How many languages do you speak?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni lˈæŋɡwɪdʒᵻz dˈuː juː spˈiːk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/f99b174dc7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/694ee29987037a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c0ba148e249738": {
+  "texto": "How many eggs do you need?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni ˈɛɡz dˈuː juː nˈiːd?",
+  "corregido": false,
+  "destino": "private/audio/much-many/55818bbe58.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c0ba148e249738.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ca1f17e3488245": {
+  "texto": "How much juice is there?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ dʒˈuːs ɪz ðˈɛɹ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/0929b48e5b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ca1f17e3488245.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2686dddfbb8129": {
+  "texto": "How many oranges do you want?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni ˈɔɹɪndʒᵻz dˈuː juː wˈɔnt?",
+  "corregido": false,
+  "destino": "private/audio/much-many/5516ea5515.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2686dddfbb8129.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4fe17ee2eeb8f7": {
+  "texto": "Not many. Just four.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˌɑːt mˈɛni. dʒˈʌst fˈɔːɹ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/cd61dccf56.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4fe17ee2eeb8f7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a98b09458d0579": {
+  "texto": "How much is the cheese?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɪz ðə tʃˈiːz?",
+  "corregido": false,
+  "destino": "private/audio/much-many/1233ff3a92.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a98b09458d0579.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c5aa5242bcf700": {
+  "texto": "It's six dollars.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪts sˈɪks dˈɑːlɚz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/f324532ee9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c5aa5242bcf700.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "11a7f9fc4b12aa": {
+  "texto": "How many books?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni bˈʊks?",
+  "corregido": false,
+  "destino": "private/audio/much-many/5b73855956.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/11a7f9fc4b12aa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.39,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9ec230289abf36": {
+  "texto": "How much water?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ wˈɔːɾɚ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/4576c5ff67.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9ec230289abf36.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "856c13eeb52ce7": {
+  "texto": "not many books",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˌɑːt mˈɛni bˈʊks",
+  "corregido": false,
+  "destino": "private/audio/much-many/dd137c26e1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/856c13eeb52ce7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "602f170099be54": {
+  "texto": "not much water",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˌɑːt mˈʌtʃ wˈɔːɾɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/4628f307d9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/602f170099be54.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5da04529d86620": {
+  "texto": "a lot of books",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv bˈʊks",
+  "corregido": false,
+  "destino": "private/audio/much-many/4e4baec434.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5da04529d86620.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b33abedf7e82dc": {
+  "texto": "a lot of water",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɐ lˈɑːt ʌv wˈɔːɾɚ",
+  "corregido": false,
+  "destino": "private/audio/much-many/268e9fb459.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b33abedf7e82dc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "7796882273c895": {
+  "texto": "I watch a lot of movies on weekends.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɑːtʃ ɐ lˈɑːt ʌv mˈuːvɪz ˌɔn wˈiːkɛndz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/862fd80dc5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7796882273c895.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "35fbbdabd38fd0": {
+  "texto": "I don't sleep many hours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ dˈoʊnt slˈiːp mˈɛni ˈaʊɚz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/8d097248f5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/35fbbdabd38fd0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "deaacdde3ea6ce": {
+  "texto": "How many days a week do you work?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni dˈeɪz ɐ wˈiːk dˈuː juː wˈɜːk?",
+  "corregido": false,
+  "destino": "private/audio/much-many/4a73683a8d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/deaacdde3ea6ce.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "df50fe799f26b1": {
+  "texto": "She has a lot of money.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɐ lˈɑːt ʌv mˈʌni.",
+  "corregido": false,
+  "destino": "private/audio/much-many/93345d438f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/df50fe799f26b1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "1265b56e4cd274": {
+  "texto": "I need advice.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ nˈiːd ɐdvˈaɪs.",
+  "corregido": false,
+  "destino": "private/audio/much-many/72c19c0cee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1265b56e4cd274.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0ad4f3749a0fc8": {
+  "texto": "How many glasses are there?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni ɡlˈæsᵻz ɑːɹ ðˈɛɹ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/c6c5e4ce7c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0ad4f3749a0fc8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5ea1b793873b78": {
+  "texto": "I drink a lot of water every day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ dɹˈɪŋk ɐ lˈɑːt ʌv wˈɔːɾɚɹ ˈɛvɹi dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/80364a34b5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5ea1b793873b78.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a71daaaa02a70c": {
+  "texto": "I don't have many shoes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ dˈoʊnt hæv mˈɛni ʃˈuːz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/1a172d2dd5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a71daaaa02a70c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "848cfbdd994976": {
+  "texto": "We need a lot of eggs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː nˈiːd ɐ lˈɑːt ʌv ˈɛɡz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/43ab59b1f1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/848cfbdd994976.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "dab92be6f86efe": {
+  "texto": "How much is the bread?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈʌtʃ ɪz ðə bɹˈɛd?",
+  "corregido": false,
+  "destino": "private/audio/much-many/e85190cbd2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/dab92be6f86efe.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d0f963d4e5b9cf": {
+  "texto": "There isn't much cheese.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɪzənt mˈʌtʃ tʃˈiːz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/acecef74c9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d0f963d4e5b9cf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "f116d959a811ad": {
+  "texto": "No tenemos mucha harina. We don't have much flour.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ tˈɛnəmˌoʊz mˈʌtʃə hɑːɹɹˈiːnə. wiː dˈoʊnt hæv mˈʌtʃ flˈaʊɚ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/a5dfbe2de0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f116d959a811ad.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.79,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "557d83f330f2fa": {
+  "texto": "How many bottles of water do we buy?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ mˈɛni bˈɑːɾəlz ʌv wˈɔːɾɚ dˈuː wiː bˈaɪ?",
+  "corregido": false,
+  "destino": "private/audio/much-many/8e14ebf4ff.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/557d83f330f2fa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ae4cf30b960db1": {
+  "texto": "She has a lot of good ideas.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɐ lˈɑːt ʌv ɡˈʊd aɪdˈiəz.",
+  "corregido": false,
+  "destino": "private/audio/much-many/ee6dfdbc84.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae4cf30b960db1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c93818f2c837bf": {
+  "texto": "Not many.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˌɑːt mˈɛni.",
+  "corregido": false,
+  "destino": "private/audio/much-many/270f3477f2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c93818f2c837bf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3d4cf326540ec2": {
+  "texto": "There isn't much juice in the fridge.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ˌɪzənt mˈʌtʃ dʒˈuːs ɪnðə fɹˈɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/much-many/454ac3a303.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3d4cf326540ec2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "bb3eef0f2aac8f": {
+  "texto": "The kids have a lot of homework.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə kˈɪdz hæv ɐ lˈɑːt ʌv hˈoʊmwɜːk.",
+  "corregido": false,
+  "destino": "private/audio/much-many/dd845c96c3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bb3eef0f2aac8f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-much-many"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "086112745a2ba1": {
+  "texto": "tall",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈɔːl",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e06e8700c1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/086112745a2ba1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 0.79,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "56402dd173c1ee": {
+  "texto": "taller than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈɔːlɚ ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9c0dbea0b3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/56402dd173c1ee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.2,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "679f6f969d4837": {
+  "texto": "old",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈoʊld",
+  "corregido": false,
+  "destino": "private/audio/comparativos/3638b29b39.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/679f6f969d4837.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.1,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9f17ded33b7680": {
+  "texto": "older than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈoʊldɚ ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/b56eb4fd9f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9f17ded33b7680.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "bb42d5a7ac16bf": {
+  "texto": "cheap",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tʃˈiːp",
+  "corregido": false,
+  "destino": "private/audio/comparativos/0d0adbd987.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bb42d5a7ac16bf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "95f9369f16c49d": {
+  "texto": "cheaper than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tʃˈiːpɚ ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/979dc7a9e5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/95f9369f16c49d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.08,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8659432e7addc4": {
+  "texto": "My brother is taller than my dad.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bɹˈʌðɚɹ ɪz tˈɔːlɚ ðɐn maɪ dˈæd.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/67e77c8468.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8659432e7addc4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d47082af483d59": {
+  "texto": "This hat is cheaper than that one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs hˈæt ɪz tʃˈiːpɚ ðɐn ðˈætwˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9cdda3e6da.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d47082af483d59.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0620c3dfe6b83e": {
+  "texto": "Today is colder than yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tədˈeɪ ɪz kˈoʊldɚ ðɐn jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/6426a403f7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0620c3dfe6b83e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0f2df333daad2e": {
+  "texto": "Trains are faster than buses.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tɹˈeɪnz ɑːɹ fˈæstɚ ðɐn bˈʌsᵻz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/913bf80301.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0f2df333daad2e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "17e888a8fc1a6c": {
+  "texto": "nice, nicer",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈaɪs, nˈaɪsɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/bf160219b6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/17e888a8fc1a6c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d8391e1ad565f3": {
+  "texto": "big, bigger",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈɪɡ, bˈɪɡɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/617246a600.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d8391e1ad565f3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "45d1a506c332bf": {
+  "texto": "easy, easier",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈiːzi, ˈiːziɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/f2cf3a8d09.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/45d1a506c332bf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d66072c55be532": {
+  "texto": "My laptop is older than yours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ lˈæptɑːp ɪz ˈoʊldɚ ðɐn jˈɔːɹz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/41fa7503b7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d66072c55be532.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3c37d567e0497b": {
+  "texto": "Ana is younger than Luis.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɑːnə ɪz jˈʌŋɡɚ ðɐn lˈuːɪs.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ccb62a89b5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3c37d567e0497b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b1c1da8ce37e30": {
+  "texto": "I am taller than my mom.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪɐm tˈɔːlɚ ðɐn maɪ mˈɑːm.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e3a6155125.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b1c1da8ce37e30.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8627412af5e672": {
+  "texto": "My room is smaller than yours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ɹˈuːm ɪz smˈɔːlɚ ðɐn jˈɔːɹz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ff97281164.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8627412af5e672.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6d813d4f8ecf4f": {
+  "texto": "This street is longer than that one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs stɹˈiːt ɪz lˈɔŋɡɚ ðɐn ðˈætwˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/c17d4710fd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6d813d4f8ecf4f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "64c608750da213": {
+  "texto": "Your house is bigger than mine.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "casa",
+  "fonemas": "jʊɹ hˈaʊs ɪz bˈɪɡɚ ðɐn mˈaɪn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/b0a7bd83fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/64c608750da213.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "452f2bc5ef00b9": {
+  "texto": "Marta is younger than her husband.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɑːɹɾə ɪz jˈʌŋɡɚ ðɐn hɜː hˈʌsbənd.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e82bbc5ed9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/452f2bc5ef00b9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "26ff0ae40223b7": {
+  "texto": "July is hotter than June.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dʒuːlˈaɪ ɪz hˈɑːɾɚ ðɐn dʒˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/d5710236b6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/26ff0ae40223b7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0b2c675cd79501": {
+  "texto": "This test is easier than the other one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs tˈɛst ɪz ˈiːziɚ ðɐn ðɪ ˈʌðɚ wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/6a3bda06d2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0b2c675cd79501.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5caebeadb8b94f": {
+  "texto": "Your new apartment is nicer than the old one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ nˈuː ɐpˈɑːɹtmənt ɪz nˈaɪsɚ ðɐn ðɪ ˈoʊld wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/39f30eb8ed.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5caebeadb8b94f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.24,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "05c9267b3fc395": {
+  "texto": "This box is heavier than that one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs bˈɑːks ɪz hˈɛviɚ ðɐn ðˈætwˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9270135fa2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/05c9267b3fc395.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "44a9658aded928": {
+  "texto": "Elephants are bigger than horses.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɛlɪfənts ɑːɹ bˈɪɡɚ ðɐn hˈɔːɹsᵻz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/83f235c9be.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/44a9658aded928.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4d63f911e3d818": {
+  "texto": "expensive",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɛkspˈɛnsɪv",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ebd5849a38.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4d63f911e3d818.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0541443cf85803": {
+  "texto": "more expensive than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɔːɹ ɛkspˈɛnsɪv ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2a39ae521f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0541443cf85803.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.61,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "52943499aef5c9": {
+  "texto": "interesting",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɪntɹɛstɪŋ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/81a8ea88cd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/52943499aef5c9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "f76224b74f39a6": {
+  "texto": "more interesting than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɔːɹ ˈɪntɹɛstɪŋ ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/eb1d01968e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f76224b74f39a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e321ae4dc4862c": {
+  "texto": "beautiful",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bjˈuːɾifəl",
+  "corregido": false,
+  "destino": "private/audio/comparativos/6a8c4d0c05.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e321ae4dc4862c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.27,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a1cb5fbee90929": {
+  "texto": "more beautiful than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈɔːɹ bjˈuːɾifəl ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ee9d5c324e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a1cb5fbee90929.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.51,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "829cda96acd6d2": {
+  "texto": "English is more useful than you think.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɪŋɡlɪʃ ɪz mˈɔːɹ jˈuːsfəl ðɐn juː θˈɪŋk.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/789fa9bf18.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/829cda96acd6d2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8db66b86c2518c": {
+  "texto": "The movie was more interesting than the book.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈuːvi wʌz mˈɔːɹ ˈɪntɹɛstɪŋ ðɐn ðə bˈʊk.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/021b6380fe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8db66b86c2518c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ecdbc3b72f6a8b": {
+  "texto": "Your plan is more difficult than mine.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ plˈæn ɪz mˈɔːɹ dˈɪfɪkəlt ðɐn mˈaɪn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/381b5012f5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ecdbc3b72f6a8b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4e16ebc94841f6": {
+  "texto": "Soccer is more popular than baseball here.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɑːkɚɹ ɪz mˈɔːɹ pˈɑːpjʊlɚ ðɐn bˈeɪsbɔːl hˈɪɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2b54ad842a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4e16ebc94841f6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "12bce5bc08e312": {
+  "texto": "fast, faster",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fˈæst, fˈæstɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e98287e0cb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/12bce5bc08e312.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d86631c81d17a1": {
+  "texto": "happy, happier",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈæpi, hˈæpɪɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/594958e08f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d86631c81d17a1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "99c10852953bbb": {
+  "texto": "famous, more famous",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fˈeɪməs, mˈɔːɹ fˈeɪməs",
+  "corregido": false,
+  "destino": "private/audio/comparativos/8368ff4c59.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/99c10852953bbb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ac7130b4207e9d": {
+  "texto": "dangerous, more dangerous",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈeɪndʒɚɹəs, mˈɔːɹ dˈeɪndʒɚɹəs",
+  "corregido": false,
+  "destino": "private/audio/comparativos/53b0749fe4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ac7130b4207e9d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d97ea7cfeafebb": {
+  "texto": "My phone is more expensive than yours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ fˈoʊn ɪz mˈɔːɹ ɛkspˈɛnsɪv ðɐn jˈɔːɹz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2a90bf4949.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d97ea7cfeafebb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9b86a96694b2c7": {
+  "texto": "Which is more expensive, the red car or the blue car?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ ɪz mˈɔːɹ ɛkspˈɛnsɪv, ðə ɹˈɛd kˈɑːɹ ɔːɹ ðə blˈuː kˈɑːɹ?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2c9f42b027.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9b86a96694b2c7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e7cf7a43dac087": {
+  "texto": "Which city is bigger, Lima or Quito?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ sˈɪɾi ɪz bˈɪɡɚ, lˈiːmɐ ɔːɹ kˈiːɾoʊ?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/4625e07f4c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e7cf7a43dac087.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9f4ff55c52c7f9": {
+  "texto": "Taxis are more expensive than buses.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈæksiz ɑːɹ mˈɔːɹ ɛkspˈɛnsɪv ðɐn bˈʌsᵻz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/5df980a1a6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9f4ff55c52c7f9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b5a3d0d2bda823": {
+  "texto": "Which one is more comfortable?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ wˈʌn ɪz mˈɔːɹ kˈʌmftəbəl?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/7d75c23ac7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b5a3d0d2bda823.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "f4b2ac03fcb9f3": {
+  "texto": "My city is more beautiful at night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪɾi ɪz mˈɔːɹ bjˈuːɾifəl æt nˈaɪt.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e780f9c5c5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f4b2ac03fcb9f3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a9a66e8234c49a": {
+  "texto": "This restaurant is more expensive than that one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɹˈɛstɹɑːnt ɪz mˈɔːɹ ɛkspˈɛnsɪv ðɐn ðˈætwˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9e74fb304b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a9a66e8234c49a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3137baa16bca9a": {
+  "texto": "History is more interesting than math for me.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈɪstɚɹi ɪz mˈɔːɹ ˈɪntɹɛstɪŋ ðɐn mˈæθ fɔːɹ mˌiː.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e1104d04a1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3137baa16bca9a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.0,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "37a1387b7e0c88": {
+  "texto": "My dog is happier than your cat.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ dˈɑːɡ ɪz hˈæpɪɚ ðɐn jʊɹ kˈæt.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/379ee66b2f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/37a1387b7e0c88.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "727ca5cdc8c929": {
+  "texto": "Motorcycles are more dangerous than cars.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈoʊɾɚsˌaɪkəlz ɑːɹ mˈɔːɹ dˈeɪndʒɚɹəs ðɐn kˈɑːɹz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/092612f4f3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/727ca5cdc8c929.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5fc19069c8c994": {
+  "texto": "This song is more popular than the new one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs sˈɔŋ ɪz mˈɔːɹ pˈɑːpjʊlɚ ðɐn ðə nˈuː wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/1cf8224b1a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5fc19069c8c994.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.57,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ed9b5a86ce90cc": {
+  "texto": "This exercise is easier than the last one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ˈɛksɚsˌaɪz ɪz ˈiːziɚ ðɐn ðə lˈæst wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2a3585d76c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ed9b5a86ce90cc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "200c70c9c151ed": {
+  "texto": "Your idea is more creative than mine.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ aɪdˈiə ɪz mˈɔːɹ kɹiːˈeɪɾɪv ðɐn mˈaɪn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/5099700c3a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/200c70c9c151ed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "970f275119f76d": {
+  "texto": "taller",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈɔːlɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ca951c7f0d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/970f275119f76d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c451d0614175dc": {
+  "texto": "the tallest",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə tˈɔːlɪst",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e680668f08.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c451d0614175dc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "7cd5fdb6796b4c": {
+  "texto": "cheaper",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tʃˈiːpɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/fbc0ec024b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7cd5fdb6796b4c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "7bc2e4fe16596d": {
+  "texto": "the cheapest",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə tʃˈiːpɪst",
+  "corregido": false,
+  "destino": "private/audio/comparativos/dd53a7cb90.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7bc2e4fe16596d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "1f2f9d79ae350d": {
+  "texto": "big",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈɪɡ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/8d6ea1dfdf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f2f9d79ae350d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.03,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "426e02ecbcba95": {
+  "texto": "bigger",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈɪɡɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/1ee876e56d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/426e02ecbcba95.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 0.98,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a3544da9945038": {
+  "texto": "the biggest",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bˈɪɡɪst",
+  "corregido": false,
+  "destino": "private/audio/comparativos/24599526fe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a3544da9945038.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a8f464400e7b92": {
+  "texto": "Juan is the tallest student in the class.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hwˈɑːn ɪz ðə tˈɔːlɪst stˈuːdənt ɪnðə klˈæs.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/a9330277c5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a8f464400e7b92.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "90eeace0b919de": {
+  "texto": "This is the cheapest phone in the store.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə tʃˈiːpɪst fˈoʊn ɪnðə stˈɔːɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/6efb091b95.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/90eeace0b919de.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a7fa22e4c51c9c": {
+  "texto": "August is the hottest month here.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɔːɡəst ɪz ðə hˈɑːɾɪst mˈʌnθ hˈɪɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/f1fffdb523.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a7fa22e4c51c9c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "db91405de14e04": {
+  "texto": "She is the youngest of three sisters.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ɪz ðə jˈʌŋɡɪst ʌv θɹˈiː sˈɪstɚz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/8bc5323b89.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/db91405de14e04.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.47,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8a7d6b91ef23c1": {
+  "texto": "the most expensive",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈoʊst ɛkspˈɛnsɪv",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ee90c5a48a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8a7d6b91ef23c1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ecfb192b98edb2": {
+  "texto": "the most beautiful",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈoʊst bjˈuːɾifəl",
+  "corregido": false,
+  "destino": "private/audio/comparativos/0dd4494b05.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ecfb192b98edb2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9f9b0a31a09f75": {
+  "texto": "important",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪmpˈɔːɹtənt",
+  "corregido": false,
+  "destino": "private/audio/comparativos/926945b824.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9f9b0a31a09f75.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.27,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b426e58ca5fd61": {
+  "texto": "the most important",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈoʊst ɪmpˈɔːɹtənt",
+  "corregido": false,
+  "destino": "private/audio/comparativos/fff46d22ec.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b426e58ca5fd61.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "351371aa3f79e6": {
+  "texto": "This is the cheapest hotel in town.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə tʃˈiːpɪst hoʊtˈɛl ɪn tˈaʊn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/053e89ab7d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/351371aa3f79e6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9aab444122791b": {
+  "texto": "It is the longest river in the world.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə lˈɔŋɡɪst ɹˈɪvɚɹ ɪnðə wˈɜːld.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/718c64a4a5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9aab444122791b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "43b298b0d50600": {
+  "texto": "This was the easiest exam of all.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs wʌzðɪ ˈiːziɪst ɛɡzˈæm ʌv ˈɔːl.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/630a08ccea.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/43b298b0d50600.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c78545f02a5133": {
+  "texto": "She is the oldest in my family.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ɪz ðɪ ˈoʊldɪst ɪn maɪ fˈæmɪli.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/c031fb7c88.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c78545f02a5133.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8a44599468c193": {
+  "texto": "It is the most beautiful beach in the country.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə mˈoʊst bjˈuːɾifəl bˈiːtʃ ɪnðə kˈʌntɹi.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/fa4e416247.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8a44599468c193.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b76118eda3e12b": {
+  "texto": "This is the fastest way home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə fˈæstɪst wˈeɪ hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/027fb0a366.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b76118eda3e12b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "01d0be6d618fb1": {
+  "texto": "Everest is the highest mountain in the world.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɛvɚɹɪst ɪz ðə hˈaɪɪst mˈaʊntɪn ɪnðə wˈɜːld.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9b278662e9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/01d0be6d618fb1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b46aa96ba67f6e": {
+  "texto": "This is the most interesting book in the library.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə mˈoʊst ˈɪntɹɛstɪŋ bˈʊk ɪnðə lˈaɪbɹɛɹi.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/3432e3cfd8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b46aa96ba67f6e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a8f95fe36fd971": {
+  "texto": "December is the busiest month of the year.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dᵻsˈɛmbɚɹ ɪz ðə bˈɪziɪst mˈʌnθ ʌvðə jˈɪɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/4dc4257463.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a8f95fe36fd971.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6249269dd55d33": {
+  "texto": "It is the biggest city in the country.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə bˈɪɡɪst sˈɪɾi ɪnðə kˈʌntɹi.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/49672503f9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6249269dd55d33.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "610ff79ead2205": {
+  "texto": "This is the easiest question on the test.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðɪ ˈiːziɪst kwˈɛstʃən ɔnðə tˈɛst.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/5c3593c783.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/610ff79ead2205.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "33d60b2e415a34": {
+  "texto": "He is the tallest player on the team.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː ɪz ðə tˈɔːlɪst plˈeɪɚɹ ɔnðə tˈiːm.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ad375c32b7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/33d60b2e415a34.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "f083e624b045db": {
+  "texto": "Which is the oldest building here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ ɪz ðɪ ˈoʊldɪst bˈɪldɪŋ hˈɪɹ?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/bc1f3ae0fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f083e624b045db.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "115f4fb9c42023": {
+  "texto": "good",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɡˈʊd",
+  "corregido": false,
+  "destino": "private/audio/comparativos/dc0062ad0b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/115f4fb9c42023.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.01,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "32effaf6cc88bc": {
+  "texto": "better",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈɛɾɚ",
+  "corregido": false,
+  "destino": "private/audio/comparativos/eb58605201.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/32effaf6cc88bc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.13,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ecb6ff63b5a54b": {
+  "texto": "the best",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bˈɛst",
+  "corregido": false,
+  "destino": "private/audio/comparativos/cfa545bfd2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ecb6ff63b5a54b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.25,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e78b063d887174": {
+  "texto": "This pizza is better than the last one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs pˈiːtsə ɪz bˈɛɾɚ ðɐn ðə lˈæst wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/6164ddf3cc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e78b063d887174.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "ace812e8290a5a": {
+  "texto": "She is the best cook in my family.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ɪz ðə bˈɛst kˈʊk ɪn maɪ fˈæmɪli.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/585bb5fc30.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ace812e8290a5a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "441fd5a5f3d7da": {
+  "texto": "My new job is better than my old job.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ nˈuː dʒˈɑːb ɪz bˈɛɾɚ ðɐn maɪ ˈoʊld dʒˈɑːb.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/7a17360056.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/441fd5a5f3d7da.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "35906b2c3c0af2": {
+  "texto": "bad",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈæd",
+  "corregido": false,
+  "destino": "private/audio/comparativos/dca40bc568.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/35906b2c3c0af2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5a36383f6e3017": {
+  "texto": "worse",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˈɜːs",
+  "corregido": false,
+  "destino": "private/audio/comparativos/b309a6b85c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5a36383f6e3017.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "09a6d89f7270df": {
+  "texto": "the worst",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə wˈɜːst",
+  "corregido": false,
+  "destino": "private/audio/comparativos/eea374244f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/09a6d89f7270df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.25,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "cb6c4c80ef9ed5": {
+  "texto": "The traffic is worse on Fridays.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə tɹˈæfɪk ɪz wˈɜːs ˌɔn fɹˈaɪdeɪz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/af0f03f104.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cb6c4c80ef9ed5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c0acf65c3f3817": {
+  "texto": "That was the worst day of my life.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðæt wʌzðə wˈɜːst dˈeɪ ʌv maɪ lˈaɪf.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/7b8f1a0220.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c0acf65c3f3817.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "fbe631b1f18ab0": {
+  "texto": "Your plan is better than mine.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ plˈæn ɪz bˈɛɾɚ ðɐn mˈaɪn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/a4343f3fb7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fbe631b1f18ab0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2d070dadf16966": {
+  "texto": "I feel better today.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ fˈiːl bˈɛɾɚ tədˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ab68934007.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2d070dadf16966.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "af82a77c7b04e9": {
+  "texto": "He speaks English better than his brother.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː spˈiːks ˈɪŋɡlɪʃ bˈɛɾɚ ðɐn hɪz bɹˈʌðɚ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/0b3bc910e3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/af82a77c7b04e9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "39fac5b2f6b2c2": {
+  "texto": "Summer is better than winter.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈʌmɚɹ ɪz bˈɛɾɚ ðɐn wˈɪntɚ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ea3a0bddee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/39fac5b2f6b2c2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "390cde6020732a": {
+  "texto": "It is the worst movie of the year.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə wˈɜːst mˈuːvi ʌvðə jˈɪɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/450c32817d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/390cde6020732a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "df4052f58bc744": {
+  "texto": "You are the best!",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "juː ɑːɹ ðə bˈɛst!",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e9e3153b81.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/df4052f58bc744.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4a3ad14e75d83d": {
+  "texto": "This coffee is better than the coffee at work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs kˈɔfi ɪz bˈɛɾɚ ðɐn ðə kˈɔfi æt wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/56f59f83a7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4a3ad14e75d83d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "0871e20bb45aff": {
+  "texto": "It is the worst restaurant in the city.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə wˈɜːst ɹˈɛstɹɑːnt ɪnðə sˈɪɾi.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/271d0554f6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0871e20bb45aff.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9aa12a149775a6": {
+  "texto": "Carlos is the best player on the team.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kˈɑːɹloʊz ɪz ðə bˈɛst plˈeɪɚɹ ɔnðə tˈiːm.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/392ca9f6d9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9aa12a149775a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3fd29cedc9d8ae": {
+  "texto": "My English is worse than yours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ˈɪŋɡlɪʃ ɪz wˈɜːs ðɐn jˈɔːɹz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/60fb655fbb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3fd29cedc9d8ae.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9410480b8dab5e": {
+  "texto": "The weather today is worse than yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə wˈɛðɚ tədˈeɪ ɪz wˈɜːs ðɐn jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2fc74661ce.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9410480b8dab5e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9fe653e69bab58": {
+  "texto": "This is the worst pizza in town.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə wˈɜːst pˈiːtsə ɪn tˈaʊn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/3899918618.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9fe653e69bab58.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "bdac57f0965200": {
+  "texto": "Who is the best teacher here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌuː ɪz ðə bˈɛst tˈiːtʃɚ hˈɪɹ?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/12b06c51b5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bdac57f0965200.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a96949f2e6a84d": {
+  "texto": "better than",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈɛɾɚ ðɐn",
+  "corregido": false,
+  "destino": "private/audio/comparativos/c4cfa2fcd2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a96949f2e6a84d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "5309a856774de7": {
+  "texto": "Which jacket is warmer, the black one or the gray one?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ dʒˈækɪt ɪz wˈɔːɹmɚ, ðə blˈæk wˈʌn ɔːɹ ðə ɡɹˈeɪ wˌʌn?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/0aeaf5f8d7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5309a856774de7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.48,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "b34fb3ddfb03ed": {
+  "texto": "The black one is warmer, but it is more expensive.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə blˈæk wˈʌn ɪz wˈɔːɹmɚ, bˌʌt ɪɾ ɪz mˈɔːɹ ɛkspˈɛnsɪv.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/c036afdfa4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b34fb3ddfb03ed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "1d6a494ba14b70": {
+  "texto": "I want the cheapest one.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈɔnt ðə tʃˈiːpɪst wˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/05b6985442.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1d6a494ba14b70.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "86e37256949a82": {
+  "texto": "My city is smaller than the capital.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪɾi ɪz smˈɔːlɚ ðɐn ðə kˈæpɪɾəl.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/7351d745e3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/86e37256949a82.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8d77ad16e71372": {
+  "texto": "The market is the busiest place on Saturdays.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈɑːɹkɪt ɪz ðə bˈɪziɪst plˈeɪs ˌɔn sˈæɾɚdˌeɪz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/652edc3c38.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8d77ad16e71372.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.12,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e342584637a2a1": {
+  "texto": "The beach is more crowded in summer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bˈiːtʃ ɪz mˈɔːɹ kɹˈaʊdᵻd ɪn sˈʌmɚ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/a8d7e5d6a1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e342584637a2a1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "a1f95de6e165a3": {
+  "texto": "Lima is bigger than Cusco.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈiːmɐ ɪz bˈɪɡɚ ðɐn kˈʌskoʊ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/d7dd6a3c11.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a1f95de6e165a3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6ae084ffed9791": {
+  "texto": "This is the cheapest option.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə tʃˈiːpɪst ˈɑːpʃən.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e27e78d45b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6ae084ffed9791.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "d43ec72d6d0a0f": {
+  "texto": "Today is better.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tədˈeɪ ɪz bˈɛɾɚ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/db4f1aadc4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d43ec72d6d0a0f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "925df6b4aa7f94": {
+  "texto": "Pizza is better than pasta.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "pˈiːtsə ɪz bˈɛɾɚ ðɐn pˈɑːstə.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/4c620dafba.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/925df6b4aa7f94.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "9a81e7a59a5543": {
+  "texto": "My brother is the funniest person in my family.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bɹˈʌðɚɹ ɪz ðə fˈʌnɪɪst pˈɜːsən ɪn maɪ fˈæmɪli.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/ce65b4ad0b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9a81e7a59a5543.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "aaa0ff76d239e9": {
+  "texto": "Which one is cheaper?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɪtʃ wˈʌn ɪz tʃˈiːpɚ?",
+  "corregido": false,
+  "destino": "private/audio/comparativos/2387f76121.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/aaa0ff76d239e9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "44062d044aeccd": {
+  "texto": "This is the best option.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə bˈɛst ˈɑːpʃən.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/3589d44869.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/44062d044aeccd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "2b01229593735e": {
+  "texto": "Buses are slower than trains.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bˈʌsᵻz ɑːɹ slˈoʊɚ ðɐn tɹˈeɪnz.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/9a1c261593.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2b01229593735e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "8e3ee5fd5cde4d": {
+  "texto": "The blue phone is lighter than the black phone.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə blˈuː fˈoʊn ɪz lˈaɪɾɚ ðɐn ðə blˈæk fˈoʊn.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/fb5f7404cb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8e3ee5fd5cde4d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "db6aa54559d68e": {
+  "texto": "This is the prettiest shirt in the store.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs ɪz ðə pɹˈɪɾiɪst ʃˈɜːt ɪnðə stˈɔːɹ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/0f9fcafa78.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/db6aa54559d68e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "47e1000551056e": {
+  "texto": "It is the best idea of all.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪɾ ɪz ðə bˈɛst aɪdˈiə ʌv ˈɔːl.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/3d9acc0cf7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/47e1000551056e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "59cacdd69027e5": {
+  "texto": "Brazil is bigger than Chile.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "bɹɐzˈɪl ɪz bˈɪɡɚ ðɐn tʃˈɪli.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/e4bb216b7a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/59cacdd69027e5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "4e23b85db1fe90": {
+  "texto": "Friday is the best day of the week.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "fɹˈaɪdeɪ ɪz ðə bˈɛst dˈeɪ ʌvðə wˈiːk.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/5b93c80a61.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4e23b85db1fe90.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "878ef4c111756f": {
+  "texto": "My sister is older than my brother.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪstɚɹ ɪz ˈoʊldɚ ðɐn maɪ bɹˈʌðɚ.",
+  "corregido": false,
+  "destino": "private/audio/comparativos/06373ddb59.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/878ef4c111756f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-comparativos"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "dd5f5f2d2e8eaf": {
+  "texto": "Could you spell your last name for me?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kʊd juː spˈɛl jʊɹ lˈæst nˈeɪm fɔːɹ mˌiː?",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/dd5f5f2d2e8eaf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "e950adc1138cf8": {
+  "texto": "I am going to transfer you to the billing department.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪɐm ɡˌoʊɪŋ tə tɹænsfˈɜː juː tə ðə bˈɪlɪŋ dᵻpˈɑːɹtmənt.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e950adc1138cf8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.53,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3d6591a78f5995": {
+  "texto": "Please hold while I check that information.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "plˈiːz hˈoʊld wˌaɪl aɪ tʃˈɛk ðæt ˌɪnfɚmˈeɪʃən.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-3.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3d6591a78f5995.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "77a7e8735e0cf5": {
+  "texto": "Your payment was received this morning.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ pˈeɪmənt wʌz ɹᵻsˈiːvd ðɪs mˈɔːɹnɪŋ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-4.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/77a7e8735e0cf5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "321806dfbd80d3": {
+  "texto": "I apologize for the inconvenience.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ ɐpˈɑːlədʒˌaɪz fɚðɪ ɪŋkənvˈiːnɪəns.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-5.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/321806dfbd80d3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.57,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "fde9f1d734d958": {
+  "texto": "We can offer you a replacement or a full refund.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː kæn ˈɔfɚ juː ɐ ɹᵻplˈeɪsmənt ɔːɹ ɐ fˈʊl ɹᵻfˈʌnd.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/repetir-6.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fde9f1d734d958.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.55,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "312b7360bfeb4f": {
+  "texto": "Hi, I ordered a laptop last week, but it still hasn't arrived.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈaɪ, aɪ ˈɔːɹdɚd ɐ lˈæptɑːp lˈæst wˈiːk, bˌʌt ɪt stˈɪl hˈæzənt ɚɹˈaɪvd.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-1-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/312b7360bfeb4f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.13,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6518283fcfb7d0": {
+  "texto": "I'm sorry about that. Let me check the tracking number.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm sˈɑːɹi ɐbˌaʊt ðˈæt. lˈɛt mˌiː tʃˈɛk ðə tɹˈækɪŋ nˈʌmbɚ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-1-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6518283fcfb7d0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.72,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "05e907b8f7e416": {
+  "texto": "Your plan costs thirty dollars a month.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jʊɹ plˈæn kˈɔsts θˈɜːɾi dˈɑːlɚz ɐ mˈʌnθ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-2-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/05e907b8f7e416.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.74,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c46633f712d570": {
+  "texto": "Can I pay every three months instead?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kæn aɪ pˈeɪ ˈɛvɹi θɹˈiː mˈʌnθs ɪnstˈɛd?",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-2-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c46633f712d570.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "6170c28a30247b": {
+  "texto": "Yes, that would be ninety dollars.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, ðæt wʊd biː nˈaɪnti dˈɑːlɚz.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-2-3.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6170c28a30247b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "de070203e177c7": {
+  "texto": "I can't log in. It says my password is wrong.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ kˈænt lˈɔɡ ˈɪn. ɪt sˈɛz maɪ pˈæswɜːd ɪz ɹˈɔŋ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-3-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/de070203e177c7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.65,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "867f2cf488f8ad": {
+  "texto": "No problem. I'll send you a link to reset it.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ pɹˈɑːbləm. aɪl sˈɛnd juː ɐ lˈɪŋk tə ɹᵻsˈɛt ɪt.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-3-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/867f2cf488f8ad.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.05,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3350974f31f18c": {
+  "texto": "I'd like to cancel my appointment on Friday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪd lˈaɪk tə kˈænsəl maɪ ɐpˈɔɪntmənt ˌɔn fɹˈaɪdeɪ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-4-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3350974f31f18c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "52a314159913f3": {
+  "texto": "Of course. Would you like to move it to Monday instead?",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʌv kˈɔːɹs. wʊd juː lˈaɪk tə mˈuːv ɪt tə mˈʌndeɪ ɪnstˈɛd?",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-4-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/52a314159913f3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.72,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "3442fec33b8b4b": {
+  "texto": "Yes, Monday morning is perfect.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, mˈʌndeɪ mˈɔːɹnɪŋ ɪz pˈɜːfɛkt.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/conversacion-4-3.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3442fec33b8b4b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "fa0cea8b46e317": {
+  "texto": "Hi, I was charged twice for my last order, and I need the money back.",
+  "voz": "academia-m",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˈaɪ, aɪ wʌz tʃˈɑːɹdʒd twˈaɪs fɔːɹ maɪ lˈæst ˈɔːɹdɚ, ænd aɪ nˈiːd ðə mˈʌni bˈæk.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/llamada-1.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fa0cea8b46e317.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.99,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
+ },
+ "c6fe8c73ddd379": {
+  "texto": "Hello, my internet has been very slow since yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "həlˈoʊ, maɪ ˈɪntɚnˌɛt hˈæzbiːn vˈɛɹi slˈoʊ sˈɪns jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "audio/simulacro-call-center/llamada-2.mp3",
+  "opciones": {
+   "velocidad": 0.95,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c6fe8c73ddd379.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.5,
+  "aprobado": true,
+  "lotes": [
+   "simulacro-call-center"
+  ],
+  "fecha": "2026-12-04"
  }
 }
