@@ -8,7 +8,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const terms = require(path.join(ROOT, 'tools', 'glosario', 'terminos.js'));
+// Fichas retiradas (pares duplicados): ahora son redirecciones, no fichas (tools/glosario/redirecciones.json).
+const RETIRADAS = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'tools', 'glosario', 'redirecciones.json'), 'utf8')).pares;
+const terms = require(path.join(ROOT, 'tools', 'glosario', 'terminos.js')).filter(t => !RETIRADAS[t.slug]);
 const extras = require(path.join(ROOT, 'tools', 'glosario', 'extras.js'));
 const manifest = require(path.join(ROOT, 'tools', 'glosario', 'audio_manifest.json'));
 const index = fs.readFileSync(path.join(ROOT, 'glosario-ingles', 'index.html'), 'utf8');
@@ -45,7 +47,7 @@ test('no hay slugs ni términos normalizados duplicados', () => {
 });
 test('todas las relaciones apuntan a fichas existentes', () => {
   const slugs = new Set(terms.map(t => t.slug));
-  const broken = terms.flatMap(t => (t.rel || []).filter(rel => !slugs.has(rel)).map(rel => t.slug + ' -> ' + rel));
+  const broken = terms.flatMap(t => (t.rel || []).filter(rel => !slugs.has(RETIRADAS[rel] || rel))  /* una ficha retirada se enlaza a la que queda */.map(rel => t.slug + ' -> ' + rel));
   assert.deepStrictEqual(broken, []);
 });
 test('cada ficha generada tiene URL, title, description, canonical y DefinedTerm únicos', () => {

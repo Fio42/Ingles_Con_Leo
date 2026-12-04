@@ -103,7 +103,7 @@ const temaRows = T.TEMAS.map(t => {
 });
 
 /* ---------- 3. Enlaces estaticos en HTML ---------- */
-const SKIP = new Set(['node_modules', '_to_delete', 'Claude outputs', 'private', 'docs', 'supabase', 'supabase_functions', 'tools', 'audio', 'assets', 'fb', 'ig', 'tt', 'yt']);
+const SKIP = new Set(['node_modules', '_to_delete', '_tmp_sync', 'Claude outputs', 'private', 'docs', 'supabase', 'supabase_functions', 'tools', 'audio', 'assets', 'fb', 'ig', 'tt', 'yt']);
 const htmlFiles = [];
 (function walk(dir){
   fs.readdirSync(path.join(root, dir), { withFileTypes: true }).forEach(e => {

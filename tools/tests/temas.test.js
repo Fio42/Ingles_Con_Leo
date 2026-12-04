@@ -435,7 +435,8 @@ test('glosario: cada entrada que es el glosario de un tema ofrece practicarlo (o
     const claseYa = t.article && h.includes(`href="/${t.article}"`);
     if(claseYa) assert(!m[2].includes(t.article), slug + ': la clase ya estaba, no se duplica');
     if(t.article && !claseYa) assert(m[2].includes(`/${t.article}?tema=${t.id}&amp;via=rec`), slug + ': falta la clase del tema');
-    assert(h.indexOf('class="gl-tema"') < h.indexOf('class="article-cta"'), slug + ': orden');
+    const cta = h.indexOf('class="article-cta"') >= 0 ? h.indexOf('class="article-cta"') : h.indexOf('class="gl-mini"');   /* con mini práctica no hay article-cta */
+    assert(cta > 0 && h.indexOf('class="gl-tema"') < cta, slug + ': orden');
   });
   assert(withBlock >= 15, 'bloques: ' + withBlock);
   assert(fs.existsSync(path.join(root, 'plan-estudio.html')));

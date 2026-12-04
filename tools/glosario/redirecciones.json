@@ -1,0 +1,13 @@
+{
+ "nota": "Ficha retirada -> ficha que queda. Elegida por impresiones y clics de Search Console (28 dias al 4 dic 2026) y por la riqueza del contenido. La retirada se publica como redireccion permanente (canonical + meta refresh), sin noindex.",
+ "pares": {
+  "lend-vs-borrow": "borrow-vs-lend",
+  "complement-vs-compliment": "compliment-vs-complement",
+  "expect-vs-wait": "wait-vs-expect",
+  "farther-vs-further": "further-vs-farther",
+  "work-vs-job": "job-vs-work",
+  "lose-vs-miss": "miss-vs-lose",
+  "rob-vs-steal": "steal-vs-rob",
+  "than-vs-then": "then-vs-than"
+ }
+}

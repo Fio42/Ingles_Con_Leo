@@ -235,6 +235,27 @@ const LeoBackend = (function(){
     /* Solo aviso de presentación para la barra 2.0 (C8); no decide permisos */
     try{ window.dispatchEvent(new Event('leo-member-hint')); }catch(e){}
   }
+  /* Origen de la cuenta nueva (aprobado por Leo, 4 dic 2026): por dónde llegó la primera vez (origen.js), el video
+     (/v/) y la ficha del glosario que la trajeron. Se envía UNA vez, solo si la cuenta tiene menos de 3 días y aún no
+     tiene origen; el servidor (registrar_origen) vuelve a limpiar cada dato. Nada personal. Sin dato guardado
+     (o con «No rastrear») no se envía nada. No bloquea nada: si falla, la cuenta sigue igual. */
+  function enviarOrigen(sb, perfil){
+    try{
+      if(!perfil || perfil.origen || !perfil.created_at) return;
+      if(Date.now() - Date.parse(perfil.created_at) > 3 * 864e5) return;
+      if(navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+      const marca = 'icl_origen_enviado_' + perfil.id;
+      if(localStorage.getItem(marca)) return;
+      const leer = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } };
+      const o = leer('icl_origen') || {}, v = leer('icl_origen_video'), g = leer('icl_origen_glosario');
+      const p = { s: o.s, m: o.m, c: o.c, p: o.p, d: o.d };
+      if(v && v.s && Date.now() - v.t < 2592e6){ p.v = v.s; p.vr = v.r; }
+      if(g && g.s && Date.now() - g.t < 2592e6) p.g = g.s;
+      if(!p.s && !p.v && !p.g) return;
+      sb.rpc('registrar_origen', { p }).then(function(r){ if(r && !r.error) localStorage.setItem(marca, '1'); }, function(){});
+    }catch(e){}
+  }
+
   async function getMemberProfile(){
     const sb = getClient();
     if(!sb) return null;
@@ -245,6 +266,7 @@ const LeoBackend = (function(){
       if(error) return null;
       setMemberHint(!!(data && data.is_member));
       touchLastSeen(sb, session.user.id);
+      enviarOrigen(sb, data);
       // Si la cuenta todavía no tiene nombre en Supabase pero en este
       // navegador sí lo escribió (onboarding o "cambiar nombre"), se
       // sube una vez para que los correos lo puedan usar.

@@ -1,0 +1,52 @@
+/* Mini práctica escrita a mano para las fichas con más visitas de Google
+   que no tienen preguntas automáticas (Search Console, 28 días al 4 dic 2026).
+   Formato:
+     ['e', frase con ___, traducción, [opciones], índice correcto]   elegir la palabra
+     ['o', frase, traducción]                                        ordenar la frase
+   Las opciones se mezclan al mostrarse. Cada hueco tiene UNA sola respuesta válida
+   con la traducción a la vista. */
+module.exports = {
+  'thought': [['e', 'I ___ the class started at nine.', 'Pensé que la clase empezaba a las nueve.', ['thought', 'though', 'through'], 0], ['o', 'She thought it was a good idea.', 'Ella pensó que era una buena idea.']],
+  'ill-contraction': [['e', "Don't worry, ___ help you tomorrow.", 'No te preocupes, te ayudaré mañana.', ["I'll", "I've", "I'm"], 0], ['o', "I'll send you the file later.", 'Te mando el archivo más tarde.']],
+  'isnt': [['e', 'My brother ___ at home right now.', 'Mi hermano no está en casa ahora.', ["isn't", "aren't", "don't"], 0], ['o', "The store isn't open on Sunday.", 'La tienda no abre el domingo.']],
+  'ive': [['e', '___ never been to Mexico.', 'Nunca he estado en México.', ["I've", "I'm", "I'll"], 0], ['o', "I've finished my homework.", 'Terminé mi tarea.']],
+  'usually': [['e', 'I ___ drink coffee in the morning.', 'Normalmente tomo café en la mañana.', ['usually', 'usual', 'used'], 0], ['o', 'We usually eat dinner at seven.', 'Normalmente cenamos a las siete.']],
+  'tough': [['e', 'The exam was really ___, so I studied for weeks.', 'El examen fue muy difícil, así que estudié semanas.', ['tough', 'though', 'through'], 0], ['o', 'It was a tough day.', 'Fue un día difícil.']],
+  'were-contraction': [['e', "___ late for the meeting, let's hurry!", '¡Vamos tarde a la reunión, apurémonos!', ["We're", 'Were', 'Where'], 0], ['o', "We're going to the beach.", 'Vamos a la playa.']],
+  'bought': [['e', 'Yesterday I ___ a new phone.', 'Ayer compré un teléfono nuevo.', ['bought', 'brought', 'buyed'], 0], ['o', 'She bought a gift for her mom.', 'Ella compró un regalo para su mamá.']],
+  'live': [['e', 'Where do you ___?', '¿Dónde vives?', ['live', 'leave', 'life'], 0], ['o', 'They live in a small town.', 'Viven en un pueblo pequeño.']],
+  'havent': [['e', 'I ___ seen that movie yet.', 'Todavía no he visto esa película.', ["haven't", "hasn't", "didn't"], 0], ['o', "We haven't eaten lunch yet.", 'Todavía no hemos almorzado.']],
+  'could': [['e', 'When I was a kid, I ___ swim very fast.', 'Cuando era niño, podía nadar muy rápido.', ['could', 'can', 'should'], 0], ['o', 'Could you open the window?', '¿Podrías abrir la ventana?']],
+  'taught': [['e', 'My mother ___ me how to cook.', 'Mi mamá me enseñó a cocinar.', ['taught', 'thought', 'teached'], 0], ['o', 'She taught English for ten years.', 'Ella enseñó inglés durante diez años.']],
+  'hasnt': [['e', 'She ___ called me today.', 'Ella no me ha llamado hoy.', ["hasn't", "haven't", "isn't"], 0], ['o', "He hasn't finished his work.", 'Él no ha terminado su trabajo.']],
+  'cant': [['e', 'I ___ find my keys.', 'No encuentro mis llaves.', ["can't", "don't can", 'not can'], 0], ['o', "She can't come to the party.", 'Ella no puede venir a la fiesta.']],
+  'get-up': [['e', 'I ___ at six every morning.', 'Me levanto a las seis todas las mañanas.', ['get up', 'get on', 'get off'], 0], ['o', 'What time do you get up?', '¿A qué hora te levantas?']],
+  'read': [['e', 'Yesterday I ___ a great book.', 'Ayer leí un libro genial.', ['read', 'readed', 'reading'], 0], ['o', 'I read the news every morning.', 'Leo las noticias todas las mañanas.']],
+  'arent': [['e', 'My parents ___ at home today.', 'Mis papás no están en casa hoy.', ["aren't", "isn't", "don't"], 0], ['o', "We aren't ready yet.", 'Todavía no estamos listos.']],
+  'girl': [['e', 'The little ___ is playing in the park.', 'La niña está jugando en el parque.', ['girl', 'boy', 'woman'], 0], ['o', 'That girl is my sister.', 'Esa chica es mi hermana.']],
+  'answer': [['e', 'Please ___ the question.', 'Por favor, responde la pregunta.', ['answer', 'ask', 'answers'], 0], ['o', "I don't know the answer.", 'No sé la respuesta.']],
+  'through': [['e', 'We walked ___ the park.', 'Caminamos a través del parque.', ['through', 'though', 'thought'], 0], ['o', 'Our train goes through a long tunnel.', 'Nuestro tren pasa por un túnel largo.']],
+  'probably': [['e', 'It will ___ rain tomorrow.', 'Probablemente lloverá mañana.', ['probably', 'probable', 'probability'], 0], ['o', 'She will probably call you later.', 'Probablemente ella te llame más tarde.']],
+  'literally': [['e', 'I was so tired that I ___ fell asleep at my desk.', 'Estaba tan cansado que literalmente me dormí en mi escritorio.', ['literally', 'literal', 'literature'], 0], ['o', 'He literally ate the whole pizza.', 'Literalmente se comió toda la pizza.']],
+  'however': [['e', 'I like the job. ___, the salary is low.', 'Me gusta el trabajo. Sin embargo, el sueldo es bajo.', ['However', 'Because', 'So'], 0], ['e', 'The hotel was expensive. ___, the service was excellent.', 'El hotel era caro. Sin embargo, el servicio fue excelente.', ['However', 'Therefore', 'Because'], 0]],
+  'wasnt': [['e', 'The movie ___ very good.', 'La película no fue muy buena.', ["wasn't", "weren't", "didn't"], 0], ['o', "I wasn't at home yesterday.", 'Ayer no estaba en casa.']],
+  'little-vs-a-little': [['e', 'I have ___ money, so I can buy you a coffee.', 'Tengo un poco de dinero, así que te puedo invitar un café.', ['a little', 'little'], 0], ['e', 'There is ___ hope; the situation is very bad.', 'Hay poca esperanza; la situación está muy mal.', ['little', 'a little'], 0]],
+  'hadnt': [['e', 'I ___ eaten before the meeting, so I was hungry.', 'No había comido antes de la reunión, así que tenía hambre.', ["hadn't", "haven't", "didn't"], 0], ['o', "She hadn't seen the email.", 'Ella no había visto el correo.']],
+  'business': [['e', 'My father has his own ___.', 'Mi papá tiene su propio negocio.', ['business', 'busy', 'businessman'], 0], ['o', 'She studies business at university.', 'Ella estudia negocios en la universidad.']],
+  'view': [['e', 'The hotel room has a beautiful ___ of the sea.', 'La habitación del hotel tiene una hermosa vista al mar.', ['view', 'vision', 'see'], 0], ['o', 'What a beautiful view!', '¡Qué vista tan bonita!']],
+  'sensible-vs-sensitive': [['e', 'She cries easily; she is very ___.', 'Llora fácilmente; es muy sensible.', ['sensitive', 'sensible'], 0], ['e', 'Saving money was a ___ decision.', 'Ahorrar dinero fue una decisión sensata.', ['sensible', 'sensitive'], 0]],
+  'february': [['e', 'My birthday is in ___.', 'Mi cumpleaños es en febrero.', ['February', 'Febrary', 'Febuary'], 0], ['o', 'February is a short month.', 'Febrero es un mes corto.']],
+  'pick-up': [['e', 'Can you ___ the kids from school?', '¿Puedes recoger a los niños de la escuela?', ['pick up', 'pick out', 'pick on'], 0], ['o', 'I will pick you up at eight.', 'Te recojo a las ocho.']],
+  'youre': [['e', '___ my best friend.', 'Eres mi mejor amigo.', ["You're", 'Your', 'You'], 0], ['o', "You're right about that.", 'Tienes razón en eso.']],
+  'doubt': [['e', 'I ___ he will come tonight.', 'Dudo que venga esta noche.', ['doubt', 'doubts', 'doubting'], 0], ['o', 'I have no doubt about it.', 'No tengo ninguna duda de eso.']],
+  'id-contraction': [['e', '___ like a coffee, please.', 'Quisiera un café, por favor.', ["I'd", "I'll", "I've"], 0], ['o', "I'd love to see you.", 'Me encantaría verte.']],
+  'aisle': [['e', 'The rice is in ___ five.', 'El arroz está en el pasillo cinco.', ['aisle', 'isle', "I'll"], 0], ['o', 'I want an aisle seat.', 'Quiero un asiento de pasillo.']],
+  'leave': [['e', 'What time does the bus ___?', '¿A qué hora sale el bus?', ['leave', 'live', 'left'], 0], ['o', 'Please leave the door open.', 'Por favor, deja la puerta abierta.']],
+  'world': [['e', 'She wants to travel around the ___.', 'Ella quiere viajar por el mundo.', ['world', 'word', 'work'], 0], ['o', 'It is a small world.', 'El mundo es un pañuelo.']],
+  'throughout': [['e', 'It rained ___ the day.', 'Llovió durante todo el día.', ['throughout', 'though', 'thought'], 0], ['o', 'Our store is open throughout the year.', 'Nuestra tienda abre todo el año.']],
+  'maybe-vs-may-be': [['e', '___ I will call you later.', 'Quizás te llame más tarde.', ['Maybe', 'May be'], 0], ['e', 'He ___ late because of the traffic.', 'Puede que él llegue tarde por el tráfico.', ['may be', 'maybe'], 0]],
+  'theyre': [['e', '___ coming to the party tonight.', 'Ellos vienen a la fiesta esta noche.', ["They're", 'Their', 'There'], 0], ['o', "They're my new neighbors.", 'Son mis nuevos vecinos.']],
+  'sometime-vs-sometimes-vs-some-time': [['e', 'I ___ go to the gym after work.', 'A veces voy al gimnasio después del trabajo.', ['sometimes', 'sometime', 'some time'], 0], ['e', 'I need ___ to think about it.', 'Necesito algo de tiempo para pensarlo.', ['some time', 'sometime', 'sometimes'], 0]],
+  'voice': [['e', 'She has a beautiful ___.', 'Ella tiene una voz hermosa.', ['voice', 'vote', 'noise'], 0], ['o', 'Can you lower your voice?', '¿Puedes bajar la voz?']],
+  'theft-vs-robbery': [['e', 'Someone took my bike from the garden at night. It was a ___.', 'Alguien se llevó mi bici del jardín de noche. Fue un hurto.', ['theft', 'robbery'], 0], ['e', 'Two men with guns entered the bank. It was a ___.', 'Dos hombres armados entraron al banco. Fue un asalto.', ['robbery', 'theft'], 0]],
+};

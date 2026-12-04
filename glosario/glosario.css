@@ -74,3 +74,39 @@ a.gl-term:hover{text-decoration:underline;}
 .gl-tema-context{margin:0 0 10px;color:var(--ink);font-size:0.98rem;}
 .gl-tema-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;}
 .gl-tema .btn{width:fit-content;max-width:100%;}
+/* Mini práctica de cada ficha */
+.gl-mini{margin:30px 0 0;background:var(--blue-tint);border-radius:var(--radius-lg);padding:20px;}
+.gl-mini h2{font-size:1.2rem;margin:0 0 4px;}
+.gl-mini-sub{margin:0 0 14px;color:var(--ink-soft);font-size:0.95rem;}
+.gl-mini-box{background:#fff;border-radius:var(--radius-md);padding:16px;}
+.gl-mini-n{margin:0 0 4px;font-size:0.8rem;color:var(--ink-faint);font-weight:700;}
+.gl-mini-q{margin:0 0 8px;font-weight:700;color:var(--ink);}
+.gl-mini-s{margin:0 0 4px;font-size:1.12rem;font-weight:600;color:var(--ink);line-height:1.5;}
+.gl-mini-blank{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--blue);color:transparent;margin:0 2px;}
+.gl-mini-es{margin:0 0 12px;color:var(--ink-faint);font-size:0.92rem;}
+.gl-mini-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.gl-mini-opt,.gl-mini-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:left;}
+.gl-mini-opt:hover:not(:disabled),.gl-mini-chip:hover:not(:disabled){border-color:var(--blue);}
+.gl-mini-opt.ok{border-color:#1f9d55;background:#e8f7ee;}
+.gl-mini-opt.no{border-color:#d64545;background:#fdecec;}
+.gl-mini-opt:disabled{cursor:default;}
+.gl-mini-line{min-height:52px;display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:2px dashed var(--line);border-radius:var(--radius-md);margin:0 0 10px;}
+.gl-mini-line.ok{border-color:#1f9d55;border-style:solid;}
+.gl-mini-line.no{border-color:#d64545;border-style:solid;}
+.gl-mini-bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+.gl-mini-fb{margin:12px 0 10px;font-weight:600;line-height:1.5;}
+.gl-mini-fb.ok{color:#1f7a45;}
+.gl-mini-fb.no{color:#b23a3a;}
+.gl-mini-next{width:fit-content;}
+.gl-mini-score{font-family:'Baloo 2',sans-serif;font-size:1.4rem;font-weight:800;margin:0 0 4px;color:var(--ink);}
+.gl-mini-msg{margin:0 0 12px;color:var(--ink-soft);}
+.gl-mini-end .btn{width:fit-content;max-width:100%;}
+.gl-mini-foot{margin:10px 0 0;font-size:0.88rem;color:var(--ink-faint);}
+.gl-mini-again{margin-top:8px;background:none;border:0;padding:6px 0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;}
+html:not([data-theme="light"]) .gl-mini-box{background:var(--v2-surface);}
+html:not([data-theme="light"]) .gl-mini-opt,html:not([data-theme="light"]) .gl-mini-chip{background:var(--v2-surface-2);border-color:var(--v2-line-strong);color:var(--ink);}
+html:not([data-theme="light"]) .gl-mini-opt.ok{background:rgba(31,157,85,.22);border-color:#3ccf7e;}
+html:not([data-theme="light"]) .gl-mini-opt.no{background:rgba(214,69,69,.22);border-color:#ff7b7b;}
+html:not([data-theme="light"]) .gl-mini-line{border-color:var(--v2-line-strong);}
+html:not([data-theme="light"]) .gl-mini-fb.ok{color:#5ee39a;}
+html:not([data-theme="light"]) .gl-mini-fb.no{color:#ff9a9a;}

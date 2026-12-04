@@ -14,7 +14,9 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const terms = require(path.join(ROOT, 'tools', 'glosario', 'terminos.js'));
+// Fichas retiradas (pares duplicados): ahora son redirecciones, no fichas (tools/glosario/redirecciones.json).
+const RETIRADAS = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'tools', 'glosario', 'redirecciones.json'), 'utf8')).pares;
+const terms = require(path.join(ROOT, 'tools', 'glosario', 'terminos.js')).filter(t => !RETIRADAS[t.slug]);
 const editadas = require(path.join(ROOT, 'tools', 'glosario', 'fichas-editadas.js'));
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const unesc = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -31,7 +33,7 @@ function test(name, fn) {
 function copiaTemporal() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'glosario-sync-'));
   const cp = (from, to) => { fs.mkdirSync(path.dirname(path.join(tmp, to)), { recursive: true }); fs.copyFileSync(path.join(ROOT, from), path.join(tmp, to)); };
-  ['data.js', 'temas.js', 'sitemap.xml', 'tools/generar_glosario.js'].forEach(f => cp(f, f));
+  ['data.js', 'temas.js', 'video-tema.js', 'sitemap.xml', 'tools/generar_glosario.js'].forEach(f => cp(f, f));
   fs.readdirSync(ROOT).filter(f => /^articulo-.*\.html$/.test(f)).forEach(f => cp(f, f));
   fs.readdirSync(path.join(ROOT, 'tools', 'glosario')).forEach(f => cp('tools/glosario/' + f, 'tools/glosario/' + f));
   fs.cpSync(path.join(ROOT, 'glosario'), path.join(tmp, 'glosario'), { recursive: true });

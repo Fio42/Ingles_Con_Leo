@@ -130,6 +130,7 @@ for (const f of fs.readdirSync(root).filter(x => /^articulo-.*\.html$/.test(x)).
 const GL = path.join(root, 'glosario');
 for (const slug of fs.readdirSync(GL).filter(x => fs.existsSync(path.join(GL, x, 'index.html'))).sort()) {
   const h = fs.readFileSync(path.join(GL, slug, 'index.html'), 'utf8');
+  if (/http-equiv="refresh"/.test(h)) continue;   // ficha retirada: redirige a su par (tools/glosario/redirecciones.json)
   const cuerpo = (/<main[\s\S]*?<\/main>/.exec(h) || [h])[0];
   const h1 = strip((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(cuerpo) || [])[1] || slug);
   const rapida = strip((/<div class="gl-answer">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(cuerpo) || [])[1] || '');

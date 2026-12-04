@@ -392,7 +392,7 @@ const VOCAB_GLOSSARY_BY_ITEM = {
   'v-principiante5-3':'say-vs-tell', 'v-principiante5-4':'say-vs-tell',
   'v-principiante5-5':'bring-vs-take', 'v-principiante5-6':'bring-vs-take',
   'v-principiante5-7':'hear-vs-listen', 'v-principiante5-8':'hear-vs-listen',
-  'v-facil8-2':'than-vs-then', 'v-facil8-3':'than-vs-then',
+  'v-facil8-2':'then-vs-than', 'v-facil8-3':'then-vs-than',
   'v-facil8-4':'accept-vs-except', 'v-facil8-5':'accept-vs-except',
   'v-facil8-6':'suggest-vs-recommend',
   'v-facil9-1':'make-vs-do', 'v-facil9-2':'make-vs-do',
@@ -401,12 +401,12 @@ const VOCAB_GLOSSARY_BY_ITEM = {
   'v-facil9-7':'job-vs-work', 'v-facil9-8':'job-vs-work',
   'v-medio8-1':'affect-vs-effect', 'v-medio8-2':'affect-vs-effect',
   'v-medio8-3':'lose-vs-loose', 'v-medio8-4':'lose-vs-loose',
-  'v-medio8-7':'complement-vs-compliment', 'v-medio8-8':'complement-vs-compliment',
+  'v-medio8-7':'compliment-vs-complement', 'v-medio8-8':'compliment-vs-complement',
   'v-medio9-1':'actually',
   'v-medio9-3':'sensible-vs-sensitive', 'v-medio9-4':'sensible-vs-sensitive',
   'v-medio9-7':'attend-vs-assist', 'v-medio9-8':'attend-vs-assist',
   'v-avanzado8-1':'principal-vs-principle', 'v-avanzado8-2':'principal-vs-principle',
-  'v-avanzado8-3':'farther-vs-further', 'v-avanzado8-4':'farther-vs-further',
+  'v-avanzado8-3':'further-vs-farther', 'v-avanzado8-4':'further-vs-farther',
   'v-avanzado8-5':'stationary-vs-stationery', 'v-avanzado8-6':'stationary-vs-stationery',
   'v-avanzado9-1':'despite-vs-although', 'v-avanzado9-2':'despite-vs-although'
 };

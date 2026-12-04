@@ -21,12 +21,31 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://inglesconleo.com';
 const CSS_V = '20261218c';   // igual a lo publicado (subido a mano el 2 dic 2026); al cambiar style.css, cambiar aqui y regenerar
-const GL_V = '20261002a';
+const GL_V = '20261204a';
 const TODAY = new Date().toISOString().slice(0, 10);
 const VOICE_A = 'en-US-AvaMultilingualNeural';
 const VOICE_B = 'en-US-AndrewMultilingualNeural';
 
-const terms = require('./glosario/terminos.js');
+/* Pares duplicados (lend vs borrow y borrow vs lend...): se conserva una sola ficha, la de más potencial
+   según Search Console, y la otra pasa a ser una redirección permanente a ella (tools/glosario/redirecciones.json).
+   Nada se pierde: los ejemplos y el error común que solo tenía la ficha retirada se suman a la que queda,
+   los enlaces "Mira también" apuntan a la que queda y el buscador del glosario encuentra los dos nombres. */
+const REDIR = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'glosario', 'redirecciones.json'), 'utf8')).pares || {}; } catch (e) { return {}; } })();
+const terms = (function () {
+  const todos = require('./glosario/terminos.js');
+  const porSlug = new Map(todos.map(t => [t.slug, t]));
+  for (const [retirada, queda] of Object.entries(REDIR)) {
+    const a = porSlug.get(retirada), b = porSlug.get(queda);
+    if (!a || !b) throw new Error(`redirecciones.json: falta ${!a ? retirada : queda}`);
+    const ya = new Set(b.ej.map(e => e[0].toLowerCase()));
+    b.ej = b.ej.concat(a.ej.filter(e => !ya.has(e[0].toLowerCase()))).slice(0, 5);
+    if (!b.err && a.err) b.err = a.err;
+    b.alias = (b.alias || []).concat(a.t);
+  }
+  const vivas = todos.filter(t => !REDIR[t.slug]);
+  for (const t of vivas) if (t.rel) t.rel = [...new Set(t.rel.map(r => REDIR[r] || r))].filter(r => r !== t.slug);
+  return vivas;
+})();
 let FICHA_TEMA = {};
 try { FICHA_TEMA = JSON.parse(fs.readFileSync(path.join(__dirname, 'glosario', 'fichas-tema.json'), 'utf8')); } catch (e) { FICHA_TEMA = {}; }
 
@@ -202,6 +221,7 @@ ${schema.map(jsonLd).join('\n')}
   gtag('js', new Date());
   gtag('config', 'G-0DRL810MYR');
 </script>
+<script src="/origen.js?v=20261204a" defer></script>
 </head>
 <body>
 <header>
@@ -299,6 +319,10 @@ function seccionesHtml(secs) {
   }).join('\n');
 }
 
+const MINI = require('./glosario/mini_practica.js');
+// Fichas con video de Leo: salen del mapa VIDEOS de video-tema.js (una sola fuente).
+const VT_V = '20261204a';
+const VIDEO_FICHAS = new Set((fs.readFileSync(path.join(ROOT, 'video-tema.js'), 'utf8').match(/ficha:'[a-z0-9-]+'/g) || []).map(x => x.slice(7, -1)));
 const SEO_CTR = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'glosario', 'seo-ctr.json'), 'utf8')); } catch (e) { return {}; } })();
 function termPage(t) {
   const url = `${SITE}/glosario/${t.slug}/`;
@@ -351,7 +375,14 @@ function termPage(t) {
     const lessonDup = !tema.article || arts.some(a => a.href === '/' + tema.article);
     body.push(`<div class="gl-tema" data-tema="${tema.id}" hidden><p class="gl-tema-context" hidden>Llegaste aquí para reforzar <b>${esc(tema.label)}</b>.</p><div class="gl-tema-actions"><a class="btn btn-primary" href="/plan-estudio.html?foco=${tema.family}&amp;tema=${tema.id}&amp;empezar=1">Practicar este tema →</a>${lessonDup ? '' : `<a class="gl-more" href="/${tema.article}?tema=${tema.id}&amp;via=rec">Ver clase completa →</a>`}</div></div>`);
   }
-  body.push(`<div class="article-cta"><h3>¿Quieres practicarlo?</h3><p style="color:var(--ink-soft);">Ejercicios cortos y gratis, sin registrarte.</p><a href="${practice}" class="btn btn-primary" style="width:fit-content;">Practicar gratis →</a></div>`);
+  const mini = MINI.construir(t);
+  if (mini) {
+    // Mini práctica de la ficha: la arma glosario.js con estos datos. Sin JavaScript queda el enlace a practicar.
+    const datos = JSON.stringify(Object.assign({ slug: t.slug, t: t.t, p: practice.replace(/&amp;/g, '&') }, mini)).replace(/</g, '\\u003c');
+    body.push(`<section class="gl-mini" aria-labelledby="gl-mini-h"><h2 id="gl-mini-h">Practica ${esc(t.t)} en 30 segundos</h2><p class="gl-mini-sub">${mini.q.length} preguntas rápidas, gratis y sin registrarte.</p><div class="gl-mini-box" aria-live="polite"><a href="${practice}" class="btn btn-primary" style="width:fit-content;">Practicar gratis →</a></div><script type="application/json" class="gl-mini-data">${datos}</script></section>`);
+  } else {
+    body.push(`<div class="article-cta"><h3>¿Quieres practicarlo?</h3><p style="color:var(--ink-soft);">Ejercicios cortos y gratis, sin registrarte. Con una cuenta gratis guardas tu progreso.</p><a href="${practice}" class="btn btn-primary" style="width:fit-content;">Practicar gratis →</a></div>`);
+  }
   if (rel.length) {
     body.push(`<h2 class="gl-rel-title">Mira también</h2><ul class="gl-chips">${rel.map(r => `<li><a href="/glosario/${r.slug}/">${esc(r.etiqueta || r.t)}</a></li>`).join('')}</ul>`);
   }
@@ -368,7 +399,9 @@ function termPage(t) {
       { '@type': 'ListItem', position: 3, name: t.t, item: url } ] }
   ];
   const html = head({ title, desc, descSocial: t.descripcionSocial, canonical: url, ogType: 'article', schema }) +
-    `\n<main>\n  <article class="article-body gl-article">\n    ${body.join('\n    ')}\n  </article>\n</main>\n` + FOOT;
+    `\n<main>\n  <article class="article-body gl-article">\n    ${body.join('\n    ')}\n  </article>\n</main>\n` +
+    // Ficha con video corto de Leo (video-tema.js): tarjeta «Mira el video», el reproductor carga solo al tocar.
+    (VIDEO_FICHAS.has(t.slug) ? FOOT.replace('<script src="/glosario/glosario.js', `<script src="/video-tema.js?v=${VT_V}" defer></script>\n<script src="/glosario/glosario.js`) : FOOT);
   const fecha = fechaPagina('p:' + t.slug, html, path.join(ROOT, 'glosario', t.slug, 'index.html'));
   return html.split(MARCA_FECHA).join(fecha);
 }
@@ -388,7 +421,7 @@ function indexPage(entries) {
   const row = e => {
     const page = e.page; const art = e.art ? articleInfo(e.art) : null;
     const tags = e.tipo + (e.comun ? ' comun' : '');
-    const q = norm([e.t, plain(e.resp), e.slug && e.slug.replace(/-/g, ' ')].join(' '));
+    const q = norm([e.t, plain(e.resp), e.slug && e.slug.replace(/-/g, ' ')].concat(e.alias || []).join(' '));
     const termHtml = page ? `<a class="gl-term" href="/glosario/${e.slug}/">${esc(e.t)}</a>` : `<span class="gl-term">${esc(e.t)}</span>`;
     const ex = e.ej ? (Array.isArray(e.ej[0]) ? e.ej[0] : e.ej) : null;
     const links = [];
@@ -449,6 +482,24 @@ const vocab = vocabEntries();
 for (const v of vocab) entries.push(v);
 
 for (const t of terms) { write(`glosario/${t.slug}/index.html`, termPage(t)); registerAudio(t); }
+for (const [retirada, queda] of Object.entries(REDIR)) {
+  const dest = `${SITE}/glosario/${queda}/`;
+  write(`glosario/${retirada}/index.html`, `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglés con Leo</title>
+<link rel="canonical" href="${dest}">
+<meta http-equiv="refresh" content="0; url=${dest}">
+<script>location.replace("${dest}" + location.search + location.hash);</script>
+</head>
+<body>
+<p>Esta ficha ahora está en <a href="${dest}">${dest}</a>.</p>
+</body>
+</html>
+`);
+}
 write('glosario-ingles/index.html', indexPage(entries));
 write('tools/glosario/audio_manifest.json', JSON.stringify(audioManifest, null, 1));
 fs.writeFileSync(FECHAS_FILE, JSON.stringify(fechas, null, 1));

@@ -57,6 +57,116 @@
     }
   }catch(e){}
 
+  /* Mini práctica de la ficha (datos en <script class="gl-mini-data">, los arma tools/glosario/mini_practica.js).
+     Opciones y fichas se mezclan en cada intento. */
+  (function(){
+    var sec = document.querySelector('.gl-mini');
+    var dataEl = sec && sec.querySelector('.gl-mini-data');
+    var box = sec && sec.querySelector('.gl-mini-box');
+    if(!dataEl || !box) return;
+    var D; try{ D = JSON.parse(dataEl.textContent); }catch(e){ return; }
+    if(!D || !D.q || !D.q.length) return;
+    var idx = 0, ok = 0, started = false;
+    function ev(name, extra){ try{ if(typeof gtag === 'function') gtag('event', name, Object.assign({ ficha: D.slug }, extra || {})); }catch(e){} }
+    function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+    function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function sentenceWithBlank(s){
+      var p = el('p', 'gl-mini-s');
+      s.split('___').forEach(function(part, i){ if(i) p.appendChild(el('span', 'gl-mini-blank', '____')); p.appendChild(document.createTextNode(part)); });
+      return p;
+    }
+    function progress(){ return el('p', 'gl-mini-n', 'Pregunta ' + (idx + 1) + ' de ' + D.q.length); }
+    function mark(){ if(!started){ started = true; ev('glosario_mini_inicio'); } }
+    function next(container, good, msg){
+      if(good) ok++;
+      var fb = el('p', 'gl-mini-fb ' + (good ? 'ok' : 'no'), good ? '¡Bien!' : msg);
+      container.appendChild(fb);
+      var b = el('button', 'btn btn-primary gl-mini-next', idx + 1 < D.q.length ? 'Siguiente →' : 'Ver resultado →');
+      b.type = 'button';
+      b.addEventListener('click', function(){ idx++; render(); });
+      container.appendChild(b);
+      b.focus({ preventScroll: true });
+    }
+    function renderChoice(q, titulo){
+      var wrap = el('div');
+      wrap.appendChild(progress());
+      wrap.appendChild(el('p', 'gl-mini-q', titulo));
+      if(q.s) wrap.appendChild(sentenceWithBlank(q.s));
+      if(q.es) wrap.appendChild(el('p', 'gl-mini-es', q.es));
+      var opts = el('div', 'gl-mini-opts');
+      var order = shuffle(q.o.map(function(_, i){ return i; }));
+      order.forEach(function(i){
+        var b = el('button', 'gl-mini-opt', q.o[i]); b.type = 'button';
+        b.addEventListener('click', function(){
+          mark();
+          Array.prototype.forEach.call(opts.children, function(x){ x.disabled = true; });
+          var good = i === q.a;
+          b.classList.add(good ? 'ok' : 'no');
+          if(!good) opts.children[order.indexOf(q.a)].classList.add('ok');
+          var msg = 'La respuesta correcta es: ' + q.o[q.a] + '.' + (q.x ? ' ' + q.x : (D.r ? ' ' + D.r : ''));
+          next(wrap, good, msg);
+        });
+        opts.appendChild(b);
+      });
+      wrap.appendChild(opts);
+      return wrap;
+    }
+    function renderOrder(q){
+      var wrap = el('div');
+      wrap.appendChild(progress());
+      wrap.appendChild(el('p', 'gl-mini-q', 'Ordena la frase'));
+      if(q.es) wrap.appendChild(el('p', 'gl-mini-es', q.es));
+      var line = el('div', 'gl-mini-line'); line.setAttribute('aria-label', 'Tu frase');
+      var bank = el('div', 'gl-mini-bank');
+      var target = q.w.join(' ');
+      var order = shuffle(q.w.map(function(_, i){ return i; }));
+      for(var tries = 0; tries < 5 && order.map(function(i){ return q.w[i]; }).join(' ') === target; tries++) order = shuffle(order);
+      var check = el('button', 'btn btn-primary gl-mini-next', 'Comprobar'); check.type = 'button'; check.disabled = true;
+      function update(){ check.disabled = bank.querySelectorAll('.gl-mini-chip').length > 0; }
+      order.forEach(function(i){
+        var c = el('button', 'gl-mini-chip', q.w[i]); c.type = 'button';
+        c.addEventListener('click', function(){ mark(); (c.parentNode === bank ? line : bank).appendChild(c); update(); });
+        bank.appendChild(c);
+      });
+      check.addEventListener('click', function(){
+        var built = Array.prototype.map.call(line.children, function(c){ return c.textContent; }).join(' ');
+        Array.prototype.forEach.call(line.children, function(c){ c.disabled = true; });
+        check.remove();
+        var good = built.toLowerCase() === target.toLowerCase();
+        line.classList.add(good ? 'ok' : 'no');
+        next(wrap, good, 'Así queda: ' + target + q.fin);
+      });
+      wrap.appendChild(line); wrap.appendChild(bank); wrap.appendChild(check);
+      return wrap;
+    }
+    function renderEnd(){
+      ev('glosario_mini_fin', { aciertos: ok, total: D.q.length });
+      var wrap = el('div', 'gl-mini-end');
+      wrap.appendChild(el('p', 'gl-mini-score', 'Acertaste ' + ok + ' de ' + D.q.length + '.'));
+      wrap.appendChild(el('p', 'gl-mini-msg', ok === D.q.length ? '¡Excelente! Ya dominas ' + D.t + '. Sigue con ejercicios cortos para que no se te olvide.' : 'Vas bien. Repasa la ficha y sigue con ejercicios cortos: así se fija.'));
+      // Miembros (bloque «Practicar este tema» visible): el botón lleva a su Plan de ese tema, no a la práctica gratis.
+      var tema = document.querySelector('.gl-tema:not([hidden]) a.btn');
+      var go = el('a', 'btn btn-primary', tema ? 'Practicar este tema →' : 'Sigue practicando gratis →'); go.href = tema ? tema.getAttribute('href') : D.p;
+      go.addEventListener('click', function(){ ev('glosario_mini_cta', { miembro: tema ? 1 : 0 }); });
+      wrap.appendChild(go);
+      if(!tema) wrap.appendChild(el('p', 'gl-mini-foot', 'Con tu cuenta gratis guardas tu progreso y Riso AI te prepara repasos con tus errores.'));
+      var again = el('button', 'gl-mini-again', 'Repetir'); again.type = 'button';
+      again.addEventListener('click', function(){ idx = 0; ok = 0; render(); });
+      wrap.appendChild(again);
+      return wrap;
+    }
+    function render(){
+      box.innerHTML = '';
+      var q = D.q[idx];
+      if(!q){ box.appendChild(renderEnd()); return; }
+      if(q.k === 'elige') box.appendChild(renderChoice(q, 'Elige la palabra que falta'));
+      else if(q.k === 'bien') box.appendChild(renderChoice(q, '¿Cuál está bien dicha?'));
+      else if(q.k === 'ordena') box.appendChild(renderOrder(q));
+      else { idx++; render(); }
+    }
+    render();
+  })();
+
   /* Buscador + filtros + A-Z (solo en el indice) */
   var list = document.getElementById('gl-list');
   if(!list) return;

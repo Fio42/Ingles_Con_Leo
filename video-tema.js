@@ -51,7 +51,7 @@
   function play(box, v, place){
     if(box.dataset.on) return; box.dataset.on = '1';
     var w = document.createElement('div'); w.className = 'vt-play';
-    w.innerHTML = '<iframe src="https://www.youtube.com/embed/' + v.id + '?rel=0&autoplay=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    w.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     box.appendChild(w); track('video_tema_play', v, place);
   }
   function rowHtml(v){
@@ -102,7 +102,31 @@
     });
   }
 
-  function start(){ try{ initPractice(); initGallery(); }catch(e){} }
+  /* 3) La clase o la ficha del glosario de un video: tarjeta «Mira el video» bajo la respuesta (glosario) o antes del
+     primer subtítulo (clase). El reproductor solo carga al tocar, así la página no pierde velocidad. */
+  function initLesson(){
+    if(document.querySelector('.vt-card')) return;
+    var path = window.location.pathname, ficha = /^\/glosario\/([a-z0-9-]+)\/?$/.exec(path), file = path.split('/').pop();
+    var list = VIDEOS.filter(function(v){ return (ficha ? v.ficha === ficha[1] : (v.guide && v.guide === file)) && !document.querySelector('iframe[src*="' + v.id + '"]'); }).slice(0, 2);   // si la clase ya trae ese video, no se repite
+    if(!list.length) return;
+    var anchor = ficha ? (document.querySelector('.gl-pron') || document.querySelector('.gl-answer')) : document.querySelector('.article-body h2, article h2');
+    if(!anchor) return;
+    var card = document.createElement('div'); card.className = 'vt-card';
+    card.innerHTML = '<div style="font-size:.8rem;font-weight:700;color:var(--ink-soft,#5B6472);margin-bottom:8px;">Mira el video de Leo</div>' + list.map(function(v){
+      var pr = practiceHref(v);
+      return rowHtml(Object.assign({}, v, { guide: '', ficha: '' })).replace(/<\/div>$/, (pr ? '<div class="vt-links"><a data-vt-pr href="/' + pr + '">Practicar gratis este tema</a></div>' : '') + '</div>');
+    }).join('');
+    if(ficha) anchor.parentNode.insertBefore(card, anchor.nextSibling); else anchor.parentNode.insertBefore(card, anchor);
+    var place = ficha ? 'glosario' : 'clase';
+    list.forEach(function(v){
+      var row = card.querySelector('[data-vt="' + v.id + '"]');
+      row.querySelector('.vt-thumb').addEventListener('click', function(){ play(row, v, place); });
+      var a = row.querySelector('[data-vt-pr]'); if(a) a.addEventListener('click', function(){ track('video_tema_practicar_click', v, place); });
+    });
+    track('video_tema_shown', list[0], place);
+  }
+
+  function start(){ try{ initPractice(); initGallery(); initLesson(); }catch(e){} }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.LEO_VIDEO_TEMAS = VIDEOS;
 })();

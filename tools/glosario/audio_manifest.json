@@ -1288,18 +1288,11 @@
   "text": "Come to my house, then we can go to the park."
  },
  {
-  "term": "complement-vs-compliment",
-  "kind": "frases",
-  "file": "audio/glosario/complement-vs-compliment.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "The blue tie complements your suit; thank you for the compliment."
- },
- {
   "term": "compliment-vs-complement",
   "kind": "frases",
   "file": "audio/glosario/compliment-vs-complement.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "Her compliment made him smile; the sauce is a perfect complement."
+  "text": "Her compliment made him smile; the sauce is a perfect complement. The blue tie complements your suit; thank you for the compliment."
  },
  {
   "term": "conscience-vs-conscious",
@@ -1463,13 +1456,6 @@
   "text": "Her experience helped with the science experiment."
  },
  {
-  "term": "farther-vs-further",
-  "kind": "frases",
-  "file": "audio/glosario/farther-vs-further.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "The store is farther away; for further details, call us."
- },
- {
   "term": "feel-vs-feel-like",
   "kind": "frases",
   "file": "audio/glosario/feel-vs-feel-like.mp3",
@@ -1523,7 +1509,7 @@
   "kind": "frases",
   "file": "audio/glosario/further-vs-farther.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "For further help, walk farther down this street."
+  "text": "For further help, walk farther down this street. The store is farther away; for further details, call us."
  },
  {
   "term": "gather-vs-collect",
@@ -1677,7 +1663,7 @@
   "kind": "frases",
   "file": "audio/glosario/job-vs-work.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "She has a new job, but she has a lot of work."
+  "text": "She has a new job, but she has a lot of work. I have work to do at my new job."
  },
  {
   "term": "journey-vs-trip-vs-travel",
@@ -1715,13 +1701,6 @@
   "text": "Use less sugar; this recipe uses the least sugar."
  },
  {
-  "term": "lend-vs-borrow",
-  "kind": "frases",
-  "file": "audio/glosario/lend-vs-borrow.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "Can you lend me your pen? I need to borrow one."
- },
- {
   "term": "library-vs-bookstore",
   "kind": "frases",
   "file": "audio/glosario/library-vs-bookstore.mp3",
@@ -1741,13 +1720,6 @@
   "file": "audio/glosario/look-vs-see-vs-watch.mp3",
   "voice": "en-US-AvaMultilingualNeural",
   "text": "Look at the sky, see the bird, and watch it fly."
- },
- {
-  "term": "lose-vs-miss",
-  "kind": "frases",
-  "file": "audio/glosario/lose-vs-miss.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "Do not lose your keys or miss the bus."
  },
  {
   "term": "luggage-vs-baggage",
@@ -1789,7 +1761,7 @@
   "kind": "frases",
   "file": "audio/glosario/miss-vs-lose.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "I missed the train and lost my ticket."
+  "text": "I missed the train and lost my ticket. Do not lose your keys or miss the bus."
  },
  {
   "term": "money-vs-cash",
@@ -1995,13 +1967,6 @@
   "text": "I remember her name, but cannot recall the date."
  },
  {
-  "term": "rob-vs-steal",
-  "kind": "frases",
-  "file": "audio/glosario/rob-vs-steal.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "They robbed the bank and stole money."
- },
- {
   "term": "sensible-vs-sensitive",
   "kind": "frases",
   "file": "audio/glosario/sensible-vs-sensitive.mp3",
@@ -2055,7 +2020,7 @@
   "kind": "frases",
   "file": "audio/glosario/steal-vs-rob.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "Someone stole my phone and robbed the store."
+  "text": "Someone stole my phone and robbed the store. They robbed the bank and stole money."
  },
  {
   "term": "story-vs-history",
@@ -2119,13 +2084,6 @@
   "file": "audio/glosario/temper-vs-temperature.mp3",
   "voice": "en-US-AvaMultilingualNeural",
   "text": "His temper changed when the temperature rose."
- },
- {
-  "term": "than-vs-then",
-  "kind": "frases",
-  "file": "audio/glosario/than-vs-then.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "She is taller than me; then we went home."
  },
  {
   "term": "theft-vs-robbery",
@@ -2216,7 +2174,7 @@
   "kind": "frases",
   "file": "audio/glosario/wait-vs-expect.mp3",
   "voice": "en-US-AvaMultilingualNeural",
-  "text": "Wait here; I expect the bus soon."
+  "text": "Wait here; I expect the bus soon. I expect her at six, so I will wait here."
  },
  {
   "term": "wake-vs-awake",
@@ -2238,13 +2196,6 @@
   "file": "audio/glosario/win-vs-earn.mp3",
   "voice": "en-US-AvaMultilingualNeural",
   "text": "She won a prize and earned a bonus."
- },
- {
-  "term": "work-vs-job",
-  "kind": "frases",
-  "file": "audio/glosario/work-vs-job.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "I have work to do at my new job."
  },
  {
   "term": "worth-vs-worthy",
@@ -2462,13 +2413,6 @@
   "file": "audio/glosario/hope-vs-wish.mp3",
   "voice": "en-US-AvaMultilingualNeural",
   "text": "I hope it rains; I wish I were on vacation."
- },
- {
-  "term": "expect-vs-wait",
-  "kind": "frases",
-  "file": "audio/glosario/expect-vs-wait.mp3",
-  "voice": "en-US-AvaMultilingualNeural",
-  "text": "I expect her at six, so I will wait here."
  },
  {
   "term": "try-vs-test",
