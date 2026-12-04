@@ -129,7 +129,7 @@ t('cada intención apunta a un nodo real de chatbot.js', () => {
 });
 t('la respuesta «courses» nombra los mismos cursos que academia-data.js', () => {
   const src = fs.readFileSync(path.join(root, 'academia-data.js'), 'utf8'), ruta = src.slice(src.indexOf('route:'), src.indexOf('courses: {'));
-  const ids = (ruta.match(/\{ id: '([a-z-]+)'/g) || []).length;
+  const ids = (ruta.match(/\{ id: '[a-z-]+'[^}]*\}/g) || []).filter(x => !/soon:\s*true/.test(x)).length;   // los cursos ocultos hasta su lanzamiento (soon) no se anuncian
   const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8'), m = /con (\d+) cursos cortos: ([^<]+)\.<br>/.exec(bot);
   assert.ok(m, 'texto de cursos'); assert.strictEqual(+m[1], ids, 'número de cursos'); assert.strictEqual(m[2].split(', ').length + 1, ids, 'cursos listados');
 });

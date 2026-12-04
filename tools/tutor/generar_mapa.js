@@ -110,7 +110,8 @@ try {
   const ruta = /title:\s*'Fundamentos del inglés'[\s\S]*?\]/.exec(src)[0];
   const re2 = /\{\s*id:\s*'([^']+)',\s*title:\s*("[^"]*"|'[^']*')(?:[^}]*blurb:\s*'([^']*)')?/g; let c;
   const gratis = new Set(['to-be', 'pasado-simple']);   // completos con cuenta gratis (lo decide el servidor: academia_courses.members_only=false)
-  while ((c = re2.exec(ruta))) cursos.push({ id: c[1], t: c[2].slice(1, -1), d: c[3] || (c[1] === 'to-be' ? 'Am, is y are: ser y estar.' : ''), gratis: gratis.has(c[1]) });
+  // un curso oculto hasta su lanzamiento (soon: true, como los de la Etapa 4) no se anuncia
+  while ((c = re2.exec(ruta))) if (!/soon:\s*true/.test(ruta.slice(c.index, ruta.indexOf('}', c.index)))) cursos.push({ id: c[1], t: c[2].slice(1, -1), d: c[3] || (c[1] === 'to-be' ? 'Am, is y are: ser y estar.' : ''), gratis: gratis.has(c[1]) });
 } catch (e) { console.error('No pude leer los cursos de academia-data.js: ' + e.message); process.exit(1); }
 if (cursos.length !== 12) { console.error('Esperaba 12 cursos y encontré ' + cursos.length); process.exit(1); }
 

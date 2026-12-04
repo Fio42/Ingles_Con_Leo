@@ -30,7 +30,11 @@ const COURSES = {
   // Curso 10: abierto en el codigo el 15-nov-2026 (falta enabled=true en Supabase).
   'presente-continuo': { tema: 'presente-continuo', engineTopic: "Presente continuo (I am ___ing)", level: 'facil', open: true },
   // Curso 12 (Fase 8): lanzado el 30-nov, gratis con cuenta registrada.
-  'pasado-simple': { tema: 'pasado-regulares', engineTopic: 'Pasado simple con verbos regulares (-ed)', level: 'facil', open: true }
+  'pasado-simple': { tema: 'pasado-regulares', engineTopic: 'Pasado simple con verbos regulares (-ed)', level: 'facil', open: true },
+  // Etapa 4 (4-dic-2026): cursos de MIEMBROS construidos y APAGADOS. open=false: el sitio no los recomienda (planes, progreso, errores,
+  // Riso AI, siguiente paso) hasta que Leo los apruebe. Al lanzarlos: open: true (ver private/despliegue/ETAPA4_LANZAMIENTO.md).
+  'much-many': { tema: 'much-many', engineTopic: 'Much / Many', level: 'facil', open: false },
+  'comparativos': { tema: 'comparativos', engineTopic: 'Comparativos (-er / more ... than)', level: 'facil', open: false }
 };
 
 // Encendido: lo manda ACADEMIA_MOTOR_ENABLED (1/0) si existe; si no, sigue a PUBLIC de academia-lanzamiento.js, asi regenerar sin variable no apaga la academia publicada.

@@ -283,7 +283,7 @@ function articleErrors(text){
     assert.ok(/launched\(\)[\s\S]{0,200}!ENTRY\.soon|!ENTRY\.soon/.test(js), 'la puerta de lanzamiento sigue');
     // Lanzamiento completo: los 12 cursos visibles en la ruta y ninguno «próximamente».
     assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,do-does,in-on-at,pasado-simple,posesivos,presente-continuo,presente-simple,pronombres,there-is-are,to-be,wh', 'los 12 cursos estan visibles');
-    assert.strictEqual(A.route.courses.filter(c => c.soon).length, 0);
+    assert.strictEqual(A.route.courses.filter(c => c.soon && !c.oculto).length, 0);   // ningun curso anunciado como proximo (Etapa 4: much-many y comparativos estan ocultos hasta su lanzamiento)
   });
 
   await test('migracion del curso: solo agrega una fila APAGADA, sin tocar nada mas', () => {

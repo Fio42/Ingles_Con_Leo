@@ -348,7 +348,7 @@ function distance(text){ const t = text.replace(/far from here|lejos de aquí/gi
     assert.ok(/academia\.html#\/curso\/posesivos\b/.test(fs.readFileSync(path.join(root, 'academia-de-ingles.html'), 'utf8')), 'el catálogo público enlaza el curso');
     ['sitemap.xml', 'index.html', 'practicar.html'].filter(f => fs.existsSync(path.join(root, f))).forEach(f => assert.ok(!/curso\/posesivos|posesivos-y-demostrativos/.test(fs.readFileSync(path.join(root, f), 'utf8')), f));
     assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,do-does,in-on-at,pasado-simple,posesivos,presente-continuo,presente-simple,pronombres,there-is-are,to-be,wh', 'los 12 cursos estan visibles');
-    assert.strictEqual(A.route.courses.filter(c => c.soon).length, 0);
+    assert.strictEqual(A.route.courses.filter(c => c.soon && !c.oculto).length, 0);   // ningun curso anunciado como proximo (Etapa 4: much-many y comparativos estan ocultos hasta su lanzamiento)
     const js = fs.readFileSync(path.join(root, 'academia.js'), 'utf8');
     assert.ok(/\['to-be', 'pronombres', 'articulos', 'posesivos'(, '[a-z-]+')*\]\.forEach/.test(js)); assert.ok(/launched\(\)[\s\S]{0,200}!ENTRY\.soon|!ENTRY\.soon/.test(js), 'la puerta de lanzamiento sigue');
   });

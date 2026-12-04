@@ -8,6 +8,7 @@
 #   python tools/audio/audios.py aprobar <lote>            copia a audio/ lo aprobado (SOLO con autorización de Leo)
 #
 # lote.json: {"lote": "nombre", "items": [{"texto": "...", "voz": "riso", "significado": "vivir", "destino": "audio/riso/x.mp3"}]}
+#   Opcional por audio: "velocidad": 0.9 y "formato": "academia" (mismo acabado que los cursos de la Academia; lo usan los lotes academia-*).
 # Voces: cada personaje tiene las suyas (VOCES). La voz de Riso es solo de Riso. Las grabaciones del Profe Leo no pasan por aquí.
 import os, sys, json, hashlib, shutil, unicodedata, re, datetime
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
@@ -49,34 +50,47 @@ def kokoro(estilo):
         a = k.get_voice_style(estilo[0]); b = k.get_voice_style(estilo[1]); st = b.copy(); st[..., :128] = a[..., :128]; return k, st
     return k, estilo
 
-def sintetizar(voz, texto, significado, ruta):
-    """Escribe el mp3 y devuelve (fonemas usados, corregido)."""
-    v = VOCES[voz]
+def sintetizar(voz, texto, significado, ruta, opc=None):
+    """Escribe el mp3 y devuelve (fonemas usados, corregido).
+    opc (opcional, por audio del lote): velocidad (1.0 por defecto) y formato 'academia' = el mismo acabado de los cursos de la
+    Academia (tools/generar_audios_academia.py): volumen parejo, 50 ms de silencio al inicio y 200 ms al final, mp3 de 96 kbps."""
+    v = VOCES[voz]; opc = opc or {}
     if v['motor'] == 'kokoro':
         import numpy as np, lameenc
         k, st = kokoro(v['estilo'])
         fon = k.tokenizer.phonemize(texto, lang='en-us'); fon2, cor = corregir(texto, fon, significado)
-        s, sr = k.create(fon2, voice=st, is_phonemes=True, speed=1.0)
-        e = lameenc.Encoder(); e.set_bit_rate(48); e.set_in_sample_rate(sr); e.set_channels(1); e.set_quality(2)
+        s, sr = k.create(fon2, voice=st, is_phonemes=True, speed=float(opc.get('velocidad', 1.0)))
+        kbps = 48
+        if opc.get('formato') == 'academia':
+            s = s * (0.07 / (float(np.sqrt(np.mean(np.square(s)))) or 1.0)); pico = float(np.max(np.abs(s))) or 1.0
+            if pico > 0.92: s = s * (0.92 / pico)
+            s = np.concatenate([np.zeros(int(sr * 0.05), dtype=np.float32), s.astype(np.float32), np.zeros(int(sr * 0.2), dtype=np.float32)]); kbps = 96
+        e = lameenc.Encoder(); e.set_bit_rate(kbps); e.set_in_sample_rate(sr); e.set_channels(1); e.set_quality(2)
         open(ruta, 'wb').write(e.encode((np.clip(s, -1, 1) * 32767).astype(np.int16).tobytes()) + e.flush())
         return fon2, cor
     raise RuntimeError('La voz ' + voz + ' usa Azure: falta una cuenta de pago S0 (decisión de Leo). No se generó nada.')
 
-def clave(voz, texto, significado):
-    return hashlib.sha1(('|'.join([voz, json.dumps(VOCES[voz]['estilo']), norm(texto), significado or '']).encode())).hexdigest()[:14]
+def opciones(it):
+    """Opciones de síntesis de un audio del lote (solo las que no son las de siempre)."""
+    return {k: it[k] for k in ('velocidad', 'formato') if k in it and it[k] not in (None, 1, 1.0)}
+
+def clave(voz, texto, significado, opc=None):
+    partes = [voz, json.dumps(VOCES[voz]['estilo']), norm(texto), significado or '']
+    if opc: partes.append(json.dumps(opc, sort_keys=True))   # sin opciones la clave es la misma de antes (no se regenera nada viejo)
+    return hashlib.sha1(('|'.join(partes).encode())).hexdigest()[:14]
 
 def generar(lote_path):
     L = json.load(open(lote_path, encoding='utf-8')); r = cargar(); os.makedirs(STAGING, exist_ok=True)
     nuevos = reus = 0
     for it in L['items']:
-        voz = it.get('voz', 'riso'); sig = it.get('significado'); i = clave(voz, it['texto'], sig)
+        voz = it.get('voz', 'riso'); sig = it.get('significado'); opc = opciones(it); i = clave(voz, it['texto'], sig, opc)
         ruta = os.path.join(STAGING, i + '.mp3')
         if i in r and os.path.exists(ruta):
             reus += 1; r[i].setdefault('lotes', []); L['lote'] in r[i]['lotes'] or r[i]['lotes'].append(L['lote']); continue
-        fon, cor = sintetizar(voz, it['texto'], sig, ruta)
+        fon, cor = sintetizar(voz, it['texto'], sig, ruta, opc)
         qc = revisar_audio(ruta, it['texto'], sig, cor)
         r[i] = {'texto': it['texto'], 'voz': voz, 'personaje': VOCES[voz]['personaje'], 'significado': sig, 'fonemas': fon,
-                'corregido': cor, 'destino': it.get('destino'), 'staging': os.path.relpath(ruta, RAIZ).replace(os.sep, '/'),
+                'corregido': cor, 'destino': it.get('destino'), 'opciones': opc or None, 'staging': os.path.relpath(ruta, RAIZ).replace(os.sep, '/'),
                 'estado': qc['estado'], 'motivos': qc['motivos'], 'segundos': qc['segundos'], 'aprobado': False,
                 'lotes': [L['lote']], 'fecha': datetime.date.today().isoformat()}
         nuevos += 1

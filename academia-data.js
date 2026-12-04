@@ -58,7 +58,11 @@ var ACADEMIA = {
       { id: 'wh', title: 'WH-QUESTIONS', blurb: 'Preguntar con what, where, when, who, why y how.' },
       { id: 'presente-continuo', title: 'PRESENTE CONTINUO', blurb: 'Lo que pasa ahora.' },
       /* Curso 12 (Fase 8): lanzado el 30-nov con autorización de Leo. Gratis con cuenta registrada (servidor: members_only = false). */
-      { id: 'pasado-simple', title: 'PASADO SIMPLE', blurb: 'Contar lo que pasó.' }
+      { id: 'pasado-simple', title: 'PASADO SIMPLE', blurb: 'Contar lo que pasó.' },
+      /* Etapa 4: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'much-many', title: 'MUCH / MANY', blurb: 'Cuánto y cuántos: cantidades y precios.', soon: true, oculto: true },
+      /* Etapa 4: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.', soon: true, oculto: true }
     ]
   },
 
@@ -3196,6 +3200,484 @@ var ACADEMIA = {
           {
             "id": "x-v6",
             "topic": "vida"
+          }
+        ]
+      }
+    },
+    /* Etapa 4: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'much-many': {
+      "id": "much-many",
+      "title": "MUCH / MANY: cuánto y cuántos",
+      "name": "MUCH / MANY",
+      "short": "Cantidades",
+      "nivel": "A1-A2",
+      "tagline": "Aprende a decir cuánto hay de algo y a preguntar cantidades y precios.",
+      "goal": "Al terminar podrás distinguir lo que se cuenta de lo que no, usar much, many y a lot of sin errores, y preguntar con how much y how many, también por precios.",
+      "protected": true,
+      "topics": {
+        "cont": "Contables e incontables",
+        "mm": "Much y many",
+        "lot": "A lot of",
+        "how": "How much y how many",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "mm-cont",
+          "n": 1,
+          "minutes": 6,
+          "topic": "cont",
+          "title": "Lo que se cuenta y lo que no",
+          "summary": "Contables e incontables: one book, two books, pero water y money.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "mm-mm",
+          "n": 2,
+          "minutes": 7,
+          "topic": "mm",
+          "title": "Much y many",
+          "summary": "Many con lo que se cuenta, much con lo que no, en preguntas y negaciones.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "mm-lot",
+          "n": 3,
+          "minutes": 7,
+          "topic": "lot",
+          "title": "A lot of",
+          "summary": "La forma natural de decir mucho o muchos en frases afirmativas.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "mm-how",
+          "n": 4,
+          "minutes": 7,
+          "topic": "how",
+          "title": "How much y how many",
+          "summary": "Preguntar cantidades y precios, y responder corto.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "mm-rep",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto: compras, comida y tiempo",
+          "summary": "Usar todo en situaciones reales: el supermercado, la cocina y tu semana.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "much-many-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-c1",
+            "topic": "cont"
+          },
+          {
+            "id": "x-c2",
+            "topic": "cont"
+          },
+          {
+            "id": "x-c3",
+            "topic": "cont"
+          },
+          {
+            "id": "x-c4",
+            "topic": "cont"
+          },
+          {
+            "id": "x-c5",
+            "topic": "cont"
+          },
+          {
+            "id": "x-c6",
+            "topic": "cont"
+          },
+          {
+            "id": "x-m1",
+            "topic": "mm"
+          },
+          {
+            "id": "x-m2",
+            "topic": "mm"
+          },
+          {
+            "id": "x-m3",
+            "topic": "mm"
+          },
+          {
+            "id": "x-m4",
+            "topic": "mm"
+          },
+          {
+            "id": "x-m5",
+            "topic": "mm"
+          },
+          {
+            "id": "x-m6",
+            "topic": "mm"
+          },
+          {
+            "id": "x-l1",
+            "topic": "lot"
+          },
+          {
+            "id": "x-l2",
+            "topic": "lot"
+          },
+          {
+            "id": "x-l3",
+            "topic": "lot"
+          },
+          {
+            "id": "x-l4",
+            "topic": "lot"
+          },
+          {
+            "id": "x-l5",
+            "topic": "lot"
+          },
+          {
+            "id": "x-l6",
+            "topic": "lot"
+          },
+          {
+            "id": "x-h1",
+            "topic": "how"
+          },
+          {
+            "id": "x-h2",
+            "topic": "how"
+          },
+          {
+            "id": "x-h3",
+            "topic": "how"
+          },
+          {
+            "id": "x-h4",
+            "topic": "how"
+          },
+          {
+            "id": "x-h5",
+            "topic": "how"
+          },
+          {
+            "id": "x-h6",
+            "topic": "how"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 4: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'comparativos': {
+      "id": "comparativos",
+      "title": "Comparativos y superlativos: compara y elige",
+      "name": "COMPARATIVOS Y SUPERLATIVOS",
+      "short": "Comparar",
+      "nivel": "A2",
+      "tagline": "Aprende a comparar personas, lugares y cosas, y a decir cuál es el mejor.",
+      "goal": "Al terminar podrás comparar dos cosas con -er y con more ... than, elegir la mejor de un grupo con the -est y the most, y usar bien better, best, worse y worst.",
+      "protected": true,
+      "topics": {
+        "er": "Comparar con -er y than",
+        "more": "More para palabras largas",
+        "sup": "Superlativos: el más",
+        "irr": "Good y bad: better, best, worse, worst",
+        "todo": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "cmp-er",
+          "n": 1,
+          "minutes": 6,
+          "topic": "er",
+          "title": "Comparar con -er y than",
+          "summary": "Palabras cortas: tall, taller than. Y cómo se escribe -er.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "cmp-more",
+          "n": 2,
+          "minutes": 7,
+          "topic": "more",
+          "title": "More para palabras largas",
+          "summary": "More expensive, more interesting: cuándo se usa more y cuándo -er.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "cmp-sup",
+          "n": 3,
+          "minutes": 7,
+          "topic": "sup",
+          "title": "Superlativos: el más",
+          "summary": "The tallest, the most expensive: elegir el número uno de un grupo.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "cmp-irr",
+          "n": 4,
+          "minutes": 7,
+          "topic": "irr",
+          "title": "Good y bad: better, best, worse, worst",
+          "summary": "Los irregulares que más se usan.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "cmp-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "todo",
+          "title": "Todo junto: compara y elige",
+          "summary": "Comparar dos cosas o elegir la mejor en situaciones reales.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "comparativos-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-e1",
+            "topic": "er"
+          },
+          {
+            "id": "x-e2",
+            "topic": "er"
+          },
+          {
+            "id": "x-e3",
+            "topic": "er"
+          },
+          {
+            "id": "x-e4",
+            "topic": "er"
+          },
+          {
+            "id": "x-e5",
+            "topic": "er"
+          },
+          {
+            "id": "x-e6",
+            "topic": "er"
+          },
+          {
+            "id": "x-m1",
+            "topic": "more"
+          },
+          {
+            "id": "x-m2",
+            "topic": "more"
+          },
+          {
+            "id": "x-m3",
+            "topic": "more"
+          },
+          {
+            "id": "x-m4",
+            "topic": "more"
+          },
+          {
+            "id": "x-m5",
+            "topic": "more"
+          },
+          {
+            "id": "x-m6",
+            "topic": "more"
+          },
+          {
+            "id": "x-s1",
+            "topic": "sup"
+          },
+          {
+            "id": "x-s2",
+            "topic": "sup"
+          },
+          {
+            "id": "x-s3",
+            "topic": "sup"
+          },
+          {
+            "id": "x-s4",
+            "topic": "sup"
+          },
+          {
+            "id": "x-s5",
+            "topic": "sup"
+          },
+          {
+            "id": "x-s6",
+            "topic": "sup"
+          },
+          {
+            "id": "x-i1",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i2",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i3",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i4",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i5",
+            "topic": "irr"
+          },
+          {
+            "id": "x-i6",
+            "topic": "irr"
+          },
+          {
+            "id": "x-t1",
+            "topic": "todo"
+          },
+          {
+            "id": "x-t2",
+            "topic": "todo"
+          },
+          {
+            "id": "x-t3",
+            "topic": "todo"
+          },
+          {
+            "id": "x-t4",
+            "topic": "todo"
+          },
+          {
+            "id": "x-t5",
+            "topic": "todo"
+          },
+          {
+            "id": "x-t6",
+            "topic": "todo"
           }
         ]
       }
