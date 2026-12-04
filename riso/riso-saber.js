@@ -202,6 +202,11 @@
     if (!n || n.length > 400) return null;
     var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia)/.test(n);
     if ((LENGUA.test(n) && !meta) || AMBIGUA.test(n)) return null;
+    // Dudas de INGLÉS con palabras inglesas («how much o how many», «effective o efficient», «cuánto cuesta el TOEFL»): no son
+    // preguntas de la academia aunque una palabra se parezca a «precio» o «efectivo» (4 dic 2026). Siguen a la capa de inglés.
+    var academiaExplicita = /\b(membresia|membresias|academia|suscripcion|inglesconleo|ingles con leo|mi cuenta|mi plan)\b/.test(n);
+    if (!academiaExplicita && /\b(how|much|many|which|what|the|does|effective|efficient|some|any|few|little|than)\b/.test(n)) return null;
+    if (!academiaExplicita && /\b(toefl|ielts|toeic|cambridge|duolingo)\b/.test(n) && /\b(cuesta|cuestan|costo|costos|precio|precios|vale|valen|sale|cobran)\b/.test(n)) return null;
     // «me cuesta el do y el does», «se me dificulta el pasado»: es una dificultad de inglés, no una pregunta de precios.
     if (/\b(me|se me|nos|le|les|te) (cuesta|cuestan|cueste|costo|costaba|dificulta|dificultan|complica|complican|confunde|confunden)\b/.test(n) && !/\b(membresia|precio|precios|pagar|pago|plan|suscripcion|dolares|pesos|mensual|anual|cuanto)\b/.test(n) && temaDe(q)) return null;
     var hall = conceptos(n), mejor = null, mejorS = -99;
@@ -937,7 +942,7 @@
       practiced_today: p.practiced_today === true, active_days_30: +p.active_days_30 || 0, answers_30: +p.answers_30 || 0, badges: +p.badges || 0,
       difficulties: lista(p.difficulties, 12).map(function (x) { return { tema: x.tema, label: x.label, fails: +x.fails || 0, answers: +x.answers || 0, free_practice: x.free_practice === true, article: x.article || null, glossary: x.glossary || null, course: x.course || null, course_free: x.course_free === true }; }),
       strengths: lista(p.strengths, 12).map(function (x) { return { tema: x.tema, label: x.label, pct: +x.pct || 0 }; }),
-      recent: lista(p.recent, 12).map(function (x) { return { tema: x.tema, label: x.label }; }),
+      recent: lista(p.recent, 12).map(function (x) { return { tema: x.tema, label: x.label, answers: +x.answers || 0 }; }),   // answers: para que la memoria de Riso compruebe si se practicó un tema
       courses: lista(p.courses, 20).map(function (x) { return { course: x.course, title: x.title || null, free: x.free === true, lessons_done: +x.lessons_done || 0, updated_at: x.updated_at || null }; }),
       mastered_7d: lista(p.mastered_7d, 12).filter(function (x) { return typeof x === 'string'; }) };
   }
@@ -950,11 +955,11 @@
       perfilHora = Date.now();
       perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
         var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
-        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 2 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v2: perfil completo (antes solo dificultades)
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 3 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
         var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
         return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
           var pr = r && !r.error ? resumenPerfil(r.data) : null;
-          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 2, p: pr })); } catch (e) {} }
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 3, p: pr })); } catch (e) {} }
           return pr;
         });
       }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min

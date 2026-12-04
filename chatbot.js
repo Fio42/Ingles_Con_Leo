@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261219h';
+  var RISO_V = '20261219i';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -571,6 +571,7 @@
         if(risoActivo()) opts.push({ label:'Tengo una duda de inglés', fn:function(){ window.RisoAcademia.abrir(); } });
         if(!isMember()) opts.push({ label:'¿Qué es Inglés con Leo?', to:'aboutSite' });
         if(hasSession()) opts.push({ label:'¿Qué practico hoy?', enviar:'¿Qué practico hoy?' });   // Riso usa tu perfil real (riso/riso-guia.js)
+        if(isMember()) opts.push({ label:'Repasar mis errores', enviar:'Repasar mis errores' });   // 5 errores guardados de verdad (riso/riso-repaso.js)
         opts.push(
           { label:'Practicar una conversación', enviar:'Practicar conversación' },
           { label:'Explícame esta página', to:'explainPage' },
@@ -1278,7 +1279,7 @@
         setAvatarState(fabAvatar, 'wink', 900);
         setAvatarState(headerAvatar, 'wink', 900);
         goTo(startNode || 'root', false);
-        if(!startNode || startNode === 'root') ofrecerAcompanamiento();
+        if(!startNode || startNode === 'root') saludoMemoria().then(function(dicho){ if(!dicho) ofrecerAcompanamiento(); });
       } else if(startNode){
         goTo(startNode, true);
       }
@@ -1784,6 +1785,7 @@
         window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
         window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),                  // opcional: respuestas escritas por el Profe Leo
+        cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
       return MOTOR;
@@ -1840,6 +1842,7 @@
           var a = G.acompanar(d.perfil, d.plan, { contexto: termino ? 'termino' : 'practica', pagina: pag, limite: d.limite });
           if(!a) return;
           try{ sessionStorage.setItem(ACOMP_KEY, '1'); }catch(e){}
+          recordarRecomendacion(d);
           addBotBubble(escapeHtmlLite(a.texto));
           var b = a.boton.to ? { label:a.boton.label, to:a.boton.to } : { label:a.boton.label + ' →', href:a.boton.href };
           optionsEl.insertBefore(crearBoton(b), optionsEl.firstChild);
@@ -1898,6 +1901,62 @@
         var ctx = { plan:d.plan, perfil:d.perfil, limite:d.limite };
         G.elegirGuion(uiGuion(ctx), ctx, null, pedido);
       });
+    }
+    /* Repaso de errores y memoria entre días: dos archivos pequeños, opcionales (si fallan, Riso sigue igual). */
+    var EXTRAS = null;
+    function cargarExtras(){
+      if(!EXTRAS){
+        var b = SCRIPT_BASE + 'riso/';
+        EXTRAS = Promise.all([window.RisoRepaso ? true : cargarScript(b + 'riso-repaso.js?v=' + RISO_V).catch(function(){ return true; }), window.RisoMemoria ? true : cargarScript(b + 'riso-memoria.js?v=' + RISO_V).catch(function(){ return true; })]).then(function(){ return true; });
+      }
+      return EXTRAS;
+    }
+    function correrRepaso(){
+      Promise.all([cargarExtras(), Promise.race([refreshMemberStatus(), new Promise(function(r){ setTimeout(r, 2500); })])]).then(function(){
+        var RR = window.RisoRepaso;
+        if(!RR){ addBotBubble('Ahora no pude preparar el repaso. Inténtalo de nuevo en un momento.'); renderOptions('chat', sugerencias()); return; }
+        var plan = accountPlan(), ui = uiGuion({ plan:plan });
+        ui.fin = function(rs){ try{ if(rs && typeof gtag === 'function') gtag('event', 'riso_repaso_fin', { bien: rs.bien, total: rs.total, guardado: rs.guardado ? 1 : 0 }); }catch(e){} };
+        try{ if(typeof gtag === 'function') gtag('event', 'riso_repaso', { plan: plan }); }catch(e){}
+        RR.correr(ui, { plan:plan, backend:(typeof LeoBackend !== 'undefined' ? LeoBackend : null), base:SCRIPT_BASE }).catch(function(){ addBotBubble('Algo falló de mi lado con el repaso. Inténtalo de nuevo en un momento.'); });
+      });
+    }
+    /* La recomendación que Riso acaba de dar (la misma decisión de riso-guia.js) queda en la memoria de la cuenta. */
+    function recordarRecomendacion(d){
+      try{
+        var M = window.RisoMemoria, G = window.RisoGuia;
+        if(!M || !G || !d || !d.perfil || !hasSession()) return;
+        M.anotarRecomendacion(G.recomendacion(d.perfil, d.plan, { limite:d.limite }), d.perfil);
+      }catch(e){}
+    }
+    function borrarMemoria(soloTexto){
+      var ok = false; try{ ok = !!(window.RisoMemoria && window.RisoMemoria.borrar()); }catch(e){}
+      var t = ok || !hasSession() ? 'Listo: borré lo que recordaba de nuestras conversaciones en este equipo. Desde ahora empiezo de cero.' : 'No tenía nada guardado de nuestras conversaciones en este equipo.';
+      if(soloTexto === true) return t;
+      addUserBubble('Borrar lo que recuerdas'); addBotBubble(escapeHtmlLite(t));
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_memoria_borrar', {}); }catch(e){}
+      return t;
+    }
+    /* Al abrir otro día: UN seguimiento breve y real (riso/riso-memoria.js + el perfil del servidor). Sin datos, nada. */
+    function saludoMemoria(){
+      if(!hasSession()) return Promise.resolve(false);
+      return cargarExtras().then(function(){
+        var M = window.RisoMemoria; if(!M || !M.leer()) return false;
+        return cargarGuia().then(function(){ return Promise.all([refreshMemberStatus(), true]); }).then(function(){ return datosGuia(); }).then(function(d){
+          if(!isOpen || busy || guionEscribir || history[history.length - 1] !== 'root') return false;
+          var sig = null; try{ sig = d.perfil && window.RisoGuia ? window.RisoGuia.recomendacion(d.perfil, d.plan, { limite:d.limite }) : null; }catch(e){}
+          var sa = M.saludo(d.perfil, { siguiente:sig });
+          if(!sa) return false;
+          if(sa.siguio === true && sig) M.anotarRecomendacion(sig, d.perfil);
+          addBotBubble(escapeHtmlLite(sa.texto) + '<br><small class="riso-privacidad">' + escapeHtmlLite(sa.privacidad) + '</small>');
+          var ops = [];
+          if(sa.boton) ops.push(sa.boton.href ? { label:sa.boton.label + ' →', href:destinoPara(sa.boton.href) } : sa.boton.to ? { label:sa.boton.label, to:sa.boton.to } : { label:sa.boton.label, enviar:sa.boton.enviar, texto:true });
+          ops.push({ label:sa.borrar.label, accion:function(){ borrarMemoria(); }, texto:true });
+          for(var i = ops.length - 1; i >= 0; i--) optionsEl.insertBefore(crearBoton(ops[i]), optionsEl.firstChild);
+          try{ if(typeof gtag === 'function') gtag('event', 'riso_memoria_saludo', { siguio: sa.siguio === true ? 'si' : sa.siguio === false ? 'no' : 'tema' }); }catch(e){}
+          return true;
+        });
+      }).catch(function(){ return false; });
     }
     function responderLocal(q0){
       return responderBase(q0).then(function(res){ return conPractica(res, q0); });
@@ -1976,12 +2035,16 @@
         else if(/^(y|e)\s+(el\s+|la\s+)?(pasado|participio|gerundio|tercera persona|como|que|cual|cuando|conjuga)\b/i.test(q)) q = q.replace(/^(y|e)\s+(el\s+|la\s+)?/i, '');   // «y el gerundio de swim»: se entiende sola
         var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
+        // «Repasar mis errores» (riso/riso-repaso.js) y «olvida lo que hablamos» (riso/riso-memoria.js).
+        if(window.RisoRepaso && !R.tienePII(q) && window.RisoRepaso.intencion(q)) return { tipo:'repaso', intencion:'repaso' };
+        if(window.RisoMemoria && window.RisoMemoria.pideBorrar(q)) return { tipo:'texto', texto:borrarMemoria(true), intencion:'memoria-borrar' };
         // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?», «practicar conversación» (riso/riso-guia.js, sin IA).
         var G = window.RisoGuia, gi = G && !R.tienePII(q) ? G.intencion(q) : null;
         if(gi && gi.tipo === 'conversacion') return { tipo:'conversacion', guion:gi.guion, intencion:'conversacion' };
         if(gi){
           return datosGuia().then(function(d){
             var rg = G[gi.tipo === 'recomendar' ? 'recomendacion' : gi.tipo](d.perfil, d.plan, { limite:d.limite });
+            recordarRecomendacion(d);
             var bt = rg.boton ? [rg.boton.to ? { label:rg.boton.label, to:rg.boton.to } : { label:rg.boton.label, href:rg.boton.href, practica:true }] : [];
             return { tipo:'tema', texto:rg.texto, links:bt, intencion:gi.tipo, guia:true, dificultades:gi.tipo === 'fallas', personal:!!rg.personal, temaObj:null };
           });
@@ -2060,6 +2123,10 @@
             if(ct) return conTema({ tipo:'tutor', r:ct, clase:true }, t, plan);
             var rec = S.recomendar(t, plan); return { tipo:'tema', texto:rec.texto, links:rec.links, temaObj:t };
           }
+          // «Sabe todo el sitio» (riso/riso-sitio.js, sin IA): las clases y el glosario del Profe Leo, solo si la coincidencia es clara.
+          if(!pii) return buscarEnSitio(q).then(function(rs){ return rs ? { tipo:'tutor', r:rs, intencion:'sitio' } : sinSitio(); });
+          return sinSitio();
+          function sinSitio(){
           if(it.tipo === 'pronunciacion' && it.objeto && /^[a-z' -]{1,40}$/i.test(it.objeto) && puedeHablar())
             return { tipo:'tutor', r:{ texto:'Todavía no tengo explicada con sonidos la pronunciación de «' + it.objeto + '». Mientras, puedes escucharla con la voz de tu navegador (no es la voz del Profe Leo).', tipo:'pron' }, hablar: it.objeto };
           var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
@@ -2073,8 +2140,16 @@
           var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
           S.registrarSinRespuesta(q0, plan, ingles ? 'ingles' : 'academia');
           return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
+          }
         });
       });
+    }
+    /* Índice del sitio (riso/riso-sitio.js + riso/riso-sitio-indice.js): se descarga solo cuando una pregunta llega hasta aquí.
+       Si tarda o falla, Riso sigue como siempre (nunca se queda esperando más de 4 segundos). */
+    var SITIO = null;
+    function buscarEnSitio(q){
+      if(!SITIO) SITIO = (window.RisoSitio ? Promise.resolve(true) : cargarScript(SCRIPT_BASE + 'riso/riso-sitio.js?v=' + RISO_V).then(function(){ return !!window.RisoSitio; }, function(){ SITIO = null; return false; }));
+      return Promise.race([SITIO.then(function(ok){ return ok ? window.RisoSitio.responder(q, SCRIPT_BASE, RISO_V) : null; }), new Promise(function(r){ setTimeout(function(){ r(null); }, 4000); })]).catch(function(){ return null; });
     }
     /* Respuesta del libro «100 errores comunes en inglés»: la corrección, la clase del tema si existe y el libro. */
     function conLibro(lb, S, K, plan){
@@ -2094,6 +2169,13 @@
       try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { personal: res.personal ? 1 : 0, practica: (res.links || []).some(function(l){ return l.practica; }) ? 1 : 0, resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
     }
     function recordar(res){
+      try{
+        var M = window.RisoMemoria;
+        if(M && hasSession()){
+          if(res.temaObj) M.anotarTema(res.temaObj);
+          else if(res.intencion === 'sitio' && res.r && res.r.ref) M.anotarTema({ id:res.r.ref, l:res.r.titulo });
+        }
+      }catch(e){}
       if(res.mantener) return;
       var masT = (res.mas || []).slice();
       if(!masT.length && res.temaObj && window.RisoSaber && window.RisoSaber.ejemplosTema){
@@ -2160,6 +2242,7 @@
       medir(res); recordar(res);
       if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
       if(res.tipo === 'conversacion'){ conversar(res.guion); return; }
+      if(res.tipo === 'repaso'){ correrRepaso(); return; }
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
         addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));

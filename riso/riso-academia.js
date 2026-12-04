@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261219g';
+  var d = document, V = '20261219i';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -177,6 +177,8 @@
     var saber = root.RisoSaber ? Promise.resolve() : cargar(BASE + 'riso-saber.js?v=' + V).catch(function () {});   // opcional: si falla, todo sigue igual
     if (!root.RISO_DICCIONARIO) saber = Promise.all([saber, cargar(BASE + 'tutor/diccionario.js?v=' + V).catch(function () {})]);
     if (!root.RisoGuia) saber = Promise.all([saber, cargar(BASE + 'riso-guia.js?v=' + V).catch(function () {})]);   // opcional: recomendaciones y conversaciones (sin IA)
+    if (!root.RisoRepaso) saber = Promise.all([saber, cargar(BASE + 'riso-repaso.js?v=' + V).catch(function () {})]);   // opcional: repasar mis errores (sin IA)
+    if (!root.RisoMemoria) saber = Promise.all([saber, cargar(BASE + 'riso-memoria.js?v=' + V).catch(function () {})]); // opcional: recuerda entre días (local, por cuenta)
     if (root.RisoTutor && root.RISO_CONOCIMIENTO) return saber;
     return Promise.all([saber, cargar(BASE + 'tutor/conocimiento.js?v=' + V).then(function () { return cargar(BASE + 'tutor/riso-tutor.js?v=' + V); })]);
   }
@@ -222,7 +224,7 @@
       '<button type="button" class="rsa__cerrar" data-cerrar aria-label="Cerrar">×</button></div>' +
       '<div class="rsa__ctx" hidden><span class="rsa__ctx-t"></span><button type="button" class="rsa__ctx-q">Quitar</button></div>' +
       '<div class="rsa__msgs" aria-live="polite"></div><div class="rsa__chips"></div>' +
-      '<form class="rsa__form" autocomplete="off"><textarea rows="1" maxlength="400" placeholder="Escribe tu pregunta: inglés, tu cuenta o la academia" enterkeyhint="send" aria-label="Tu pregunta para Riso"></textarea>' +
+      '<form class="rsa__form" autocomplete="off"><textarea rows="1" maxlength="400" placeholder="Escribe tu pregunta: inglés, tu cuenta o la academia" enterkeyhint="send" aria-label="Tu pregunta para Riso AI"></textarea>' +
       '<button type="submit" class="rsa__enviar k-btn k-btn--sm" disabled>Enviar</button></form></div>';
     d.body.appendChild(raiz);
     var cav = raiz.querySelector('.rsa__cab-av'), fijo = avatar('rsa__av', 'neutro'); cav.appendChild(fijo);
@@ -245,7 +247,7 @@
     var m = el('div', 'rsa-m rsa-m--ri' + (r.tipo === 'error' ? ' is-error' : ''));
     m.appendChild(el('div', null, r.texto));
     (r.ej || []).slice(0, 2).forEach(function (e) { if (!e || !e[0]) return; var b = el('div', 'rsa-ej'); b.appendChild(el('div', 'example-en', e[0])); if (e[1]) b.appendChild(el('div', 'example-es', e[1])); m.appendChild(b); });
-    if (r.ref) { var a = el('a', 'rsa-ref', 'Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : '')); a.href = r.ref; m.appendChild(a); }
+    if (r.ref) { var a = el('a', 'rsa-ref', r.refTexto || ('Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : ''))); a.href = r.ref; m.appendChild(a); }
     if (r.soporte) {
       // Ayuda oficial de la academia (el árbol de respuestas de siempre, sin IA): Riso la muestra aquí mismo, en la conversación.
       oficial(m, r.soporte);
@@ -290,9 +292,45 @@
   }
   function pasosBoton(b) { return b && b.href ? { intro: '', links: [{ text: b.label, href: b.href, key: 'riso-guia' }], note: '' } : null; }
   function opcionesBoton(b) { return b && b.to ? [{ label: b.label, nodo: b.to }] : null; }
+  // La recomendación que Riso acaba de dar queda en la memoria de la cuenta (riso/riso-memoria.js).
+  function recordarRecomendacion(dd) {
+    try { var M = root.RisoMemoria, G = root.RisoGuia; if (M && G && dd && dd.perfil) M.anotarRecomendacion(G.recomendacion(dd.perfil, dd.plan, { limite: dd.limite }), dd.perfil); } catch (e) {}
+  }
+  function recordarTema(t) { try { if (root.RisoMemoria && t) root.RisoMemoria.anotarTema(t); } catch (e) {} }
+  function borrarMemoria() {
+    var ok = false; try { ok = !!(root.RisoMemoria && root.RisoMemoria.borrar()); } catch (e) {}
+    try { trackLeoEvent('riso_memoria_borrar', {}); } catch (e) {}
+    return ok ? 'Listo: borré lo que recordaba de nuestras conversaciones en este equipo. Desde ahora empiezo de cero.' : 'No tenía nada guardado de nuestras conversaciones en este equipo.';
+  }
+  // Al abrir otro día: UN seguimiento breve y real. Sin memoria o sin datos: nada (saludo normal).
+  function saludoMemoria() {
+    var M = root.RisoMemoria; if (!M || !M.leer()) return Promise.resolve(false);
+    return datosGuia().then(function (dd) {
+      if (!P || P.raiz.hidden || P.ejercicio || P.ocupado || P.guionEscribir) return false;
+      var sig = null; try { sig = dd.perfil && root.RisoGuia ? root.RisoGuia.recomendacion(dd.perfil, dd.plan, { limite: dd.limite }) : null; } catch (e) {}
+      var sa = M.saludo(dd.perfil, { siguiente: sig });
+      if (!sa) return false;
+      if (sa.siguio === true && sig) M.anotarRecomendacion(sig, dd.perfil);
+      var ops = [], b = sa.boton;
+      if (b && b.to) ops.push({ label: b.label, nodo: b.to }); else if (b && b.enviar) ops.push({ label: b.label, enviar: b.enviar });
+      ops.push({ label: sa.borrar.label, fn: function () { msgAlumno(sa.borrar.label); msgRiso({ capa: 1, texto: borrarMemoria() }); } });
+      msgRiso({ capa: 1, texto: sa.texto, aviso: sa.privacidad, pasos: b && b.href ? pasosBoton(b) : null, opciones: ops });
+      try { trackLeoEvent('riso_memoria_saludo', { siguio: sa.siguio === true ? 'si' : sa.siguio === false ? 'no' : 'tema' }); } catch (e) {}
+      return true;
+    }).catch(function () { return false; });
+  }
+  // «Repasar mis errores» dentro de este panel: los mismos ejercicios guardados, con los mensajes y botones de Riso AI.
+  function repasar() {
+    var R = root.RisoRepaso; if (!R) return Promise.resolve(false);
+    var ui = uiGuion({ plan: planRiso() });
+    ui.fin = function (rs) { try { if (rs) trackLeoEvent('riso_repaso_fin', { bien: rs.bien, total: rs.total, guardado: rs.guardado ? 1 : 0 }); } catch (e) {} };
+    try { trackLeoEvent('riso_repaso', { plan: planRiso() }); } catch (e) {}
+    return R.correr(ui, { plan: planRiso(), backend: (typeof LeoBackend !== 'undefined' ? LeoBackend : null), base: RAIZ }).then(function () { return true; }, function () { return false; });
+  }
   function responderGuia(tipo) {
     return datosGuia().then(function (dd) {
       var G = root.RisoGuia, rg = G[tipo === 'recomendar' ? 'recomendacion' : tipo](dd.perfil, dd.plan, { limite: dd.limite });
+      recordarRecomendacion(dd);
       return { capa: 1, texto: rg.texto, pasos: pasosBoton(rg.boton), opciones: opcionesBoton(rg.boton) };
     });
   }
@@ -345,6 +383,7 @@
       var a = G.acompanar(dd.perfil, dd.plan, { contexto: termino ? 'termino' : 'practica', pagina: pag, limite: dd.limite });
       if (!a) return;
       try { sessionStorage.setItem('riso_acomp_v1', '1'); } catch (e) {}
+      recordarRecomendacion(dd);
       msgRiso({ capa: 1, texto: a.texto, pasos: pasosBoton(a.boton), opciones: opcionesBoton(a.boton) });
       try { trackLeoEvent('riso_acompanar', { contexto: termino ? 'termino' : 'practica', tipo: a.kind || '' }); } catch (e) {}
     }).catch(function () {});
@@ -356,6 +395,7 @@
       var tipo = R.intencion(R.norm(pregunta), false).tipo;
       if (!/^(explicacion|otra|seguimiento|correccion)$/.test(tipo)) return;   // traducir, conjugar o pronunciar no es «explicar un tema»
       var t = S.temaDe(pregunta, K); if (!t) return;
+      recordarTema(t);
       P.practicaVista = P.practicaVista || {};
       var conv = P.conv;
       Promise.race([perfilRiso(), new Promise(function (ok) { setTimeout(function () { ok(null); }, 2500); })]).then(function (perfil) {
@@ -415,6 +455,7 @@
     var c = P.ejercicio, lista = c
       ? ['¿Por qué?', 'Dame otro ejemplo', 'Explícamelo más fácil', '¿Cómo se pronuncia?']
       : ['¿Cuándo uso do y does?', { t: 'Explícame esta página', nodo: 'explainPage' }, { t: 'Precios y pagos', nodo: 'pricing' }, { t: 'Reportar un problema', nodo: 'reportBug' }, { t: 'Hablar con Soporte', nodo: 'contact' }, 'Pasado de go'];
+    if (!c && planRiso() === 'miembro') lista.splice(1, 0, 'Repasar mis errores');   // 5 errores guardados de verdad (riso/riso-repaso.js)
     P.chips.innerHTML = '';
     lista.forEach(function (x) {
       var t = x.t || x, b = el('button', 'rsa-chip k-btn k-btn--chip' + (x.nodo ? ' rsa-chip--ayuda' : ''), t); b.type = 'button';
@@ -531,6 +572,15 @@
     // Solo en la conversación libre y sin datos personales (esos los frena el motor con su aviso de siempre).
     var R0 = root.RisoTutor && root.RisoTutor._int;
     // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?», «practicar conversación»: riso-guia.js (sin IA, nunca inventado).
+    // «Repasar mis errores» (riso/riso-repaso.js) y «olvida lo que hablamos» (riso/riso-memoria.js): sin IA.
+    if (!P.ejercicio && !reintento && R0 && !R0.tienePII(t) && root.RisoRepaso && root.RisoRepaso.intencion(t)) {
+      clearTimeout(timer); pensando.remove(); reposo(); P.ocupado = false; ajustar();
+      return repasar();
+    }
+    if (!P.ejercicio && !reintento && root.RisoMemoria && root.RisoMemoria.pideBorrar(t)) {
+      clearTimeout(timer); pensando.remove(); reposo();
+      msgRiso({ capa: 1, texto: borrarMemoria() }); P.ocupado = false; ajustar(); return Promise.resolve();
+    }
     var gi = (!P.ejercicio && !reintento && root.RisoGuia && R0 && !R0.tienePII(t)) ? root.RisoGuia.intencion(t) : null;
     if (gi) {
       return (gi.tipo === 'conversacion' ? conversar(gi.guion).then(function () { return null; }) : responderGuia(gi.tipo)).then(function (r) {
@@ -568,6 +618,23 @@
       if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, trad.texto);
       P.ocupado = false; ajustar(); return Promise.resolve();
     }
+    // «Sabe todo el sitio» (riso/riso-sitio.js, sin IA, 0 tokens): si lo que sigue iría a la IA, primero las clases y el glosario
+    // del Profe Leo, solo con una coincidencia clara. Si no hay, la pregunta sigue a la IA del servidor como siempre.
+    if (!P.ejercicio && !reintento && R0 && !R0.tienePII(t)) {
+      var convS = P.conv;
+      return sitioPrimero(t).then(function (rs) {
+        if (!rs || convS !== P.conv) return seguir();
+        clearTimeout(timer); pensando.remove(); reposo();
+        msgRiso({ capa: 2, texto: rs.texto, ej: rs.ej, ref: rs.ref, refTexto: rs.refTexto });
+        recordarTema({ id: rs.ref, l: rs.titulo });
+        if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, rs.texto + (rs.ej && rs.ej[0] ? ' Ejemplo mostrado: ' + rs.ej[0][0] : ''));
+        P.lote.push({ c: 'biblioteca', i: 'explicacion', t: 'sitio', ms: 0 });   // «biblioteca»: contenido revisado del sitio, sin IA (el servidor ya acepta esa capa)
+        try { trackLeoEvent('riso_sitio', { fuente: rs.fuente || '' }); } catch (e) {}
+        P.ocupado = false; ajustar();
+      });
+    }
+    return seguir();
+    function seguir() {
     var porque = P.insistir ? null : explicarPorQue(t);
     // Si la explicación de Leo AI falló por algo pasajero, la misma pregunta la responde Riso (recuperación).
     var tarea = porque || conRiso(conc.texto, conc.sinContexto);
@@ -584,6 +651,24 @@
       if (!P.ejercicio && !r.pasos) practicaTrasExplicar(mr, t, r);
     }).catch(function () { clearTimeout(timer); pensando.remove(); reposo(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
       .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
+    }
+  }
+  // ¿La respondería el motor sin IA? Se prueba con un motor local SIN modelo (cupo 0): si contesta (herramientas, glosario,
+  // fichas) o la frena un filtro, va por el camino de siempre. Solo lo que iría a la IA se busca en el sitio. Nunca con
+  // seguimientos («¿y en negativo?»), correcciones de frases ni preguntas compuestas: esas dependen de la conversación.
+  var SITIO = null;
+  function sitioPrimero(t) {
+    try {
+      var R = root.RisoTutor._int, n = R.norm(t), conHist = !!(P.tutor && P.tutor.historialEnviable && P.tutor.historialEnviable().length);
+      var tipo = R.intencion(n, conHist).tipo;
+      if (/^(seguimiento|correccion)$/.test(tipo) || (R.esCompuesta && R.esCompuesta(t, n))) return Promise.resolve(null);
+      P.tutorLocal = P.tutorLocal || root.RisoTutor.crear({ plan: 'visitante' });
+      return P.tutorLocal.preguntar(t).then(function (r) {
+        if (!r || r.capa !== 0 || r.tipo !== 'cuota') return null;
+        if (!SITIO) SITIO = (root.RisoSitio ? Promise.resolve(true) : cargar(BASE + 'riso-sitio.js?v=' + V).then(function () { return !!root.RisoSitio; }, function () { SITIO = null; return false; }));
+        return Promise.race([SITIO.then(function (ok) { return ok ? root.RisoSitio.responder(t, RAIZ, V) : null; }), new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })]);
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
   }
 
   // Una conversación por ejercicio e intento (o la conversación libre): su historial para el modelo y sus mensajes en
@@ -689,7 +774,7 @@
         // conversación libre: la general (sin el contexto de ningún ejercicio); si empieza ahora, Riso saluda
         if (cambiarConversacion(null, null) && !P.msgs.childNodes.length) msgRiso({ capa: 1, texto: root.RisoTutor.CONFIG.saludo });
       }
-      if (!opts.ejercicio && !P.ejercicio) acompanar();
+      if (!opts.ejercicio && !P.ejercicio) saludoMemoria().then(function (dicho) { if (!dicho) acompanar(); });
       setTimeout(function () { try { P.q.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }).catch(function () { msgRiso({ capa: 0, tipo: 'error', texto: 'No pude abrir a Riso AI. Revisa tu conexión e inténtalo de nuevo.' }); });
   }
