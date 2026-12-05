@@ -1,0 +1,52 @@
+// ============================================================
+// Inglés con Leo — Edge Function: informe-semanal
+// Cada lunes envía a Leo un informe corto de crecimiento (public.informe_semanal): registros, activación,
+// retención D1/D7/D30, miembros nuevos, bajas, neto, actividad, seguimientos, pagos recuperados y mejoras por tema.
+// Solo lectura de la base; un correo a la semana, solo a Leo. Llamada: POST con x-internal-secret.
+//   { "accion": "enviar" } envía · { "accion": "ver" } devuelve el HTML sin enviar.
+// ============================================================
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2'
+
+const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
+const PARA = 'inglesconleoreal@gmail.com'
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
+const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) + ' %' : '-')
+
+function html(r: any): string {
+  const s = (r.semanas || []) as any[]
+  const w = s[1] || {}   // última semana COMPLETA (s[0] es la semana en curso)
+  const prev = s[2] || {}
+  const delta = (k: string) => { const a = Number(w[k] || 0), b = Number(prev[k] || 0); return a === b ? '=' : (a > b ? '▲ ' : '▼ ') + Math.abs(a - b) }
+  const fila = (t: string, v: unknown, d = '') => `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;">${esc(t)}</td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;"><b>${esc(v)}</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#6b7280;text-align:right;">${esc(d)}</td></tr>`
+  const tabla = (t: string, filas: string) => `<h3 style="margin:22px 0 6px;font-size:15px;">${esc(t)}</h3><table style="border-collapse:collapse;width:100%;font-size:14px;">${filas}</table>`
+  const hist = s.slice(1).map((x) => `<tr><td style="padding:4px 8px;">${esc(x.semana)}</td><td style="padding:4px 8px;text-align:right;">${x.registros}</td><td style="padding:4px 8px;text-align:right;">${pct(x.d1, x.registros)}</td><td style="padding:4px 8px;text-align:right;">${x.nuevos_miembros}</td><td style="padding:4px 8px;text-align:right;">${x.bajas}</td><td style="padding:4px 8px;text-align:right;">${x.sesiones_por_activo ?? '-'}</td><td style="padding:4px 8px;text-align:right;">${x.pct_activos_2_dias ?? '-'} %</td></tr>`).join('')
+  const canales = (r.canales_28d || []).map((c: any) => fila(c.canal, c.registros, c.miembros + ' miembros')).join('')
+  return `<!DOCTYPE html><html lang="es"><body style="font-family:Arial,Helvetica,sans-serif;color:#1B2333;max-width:620px;margin:0 auto;padding:20px;">
+<h2 style="margin:0 0 4px;">Informe semanal de Inglés con Leo</h2>
+<p style="margin:0;color:#6b7280;">Semana del ${esc(w.semana)} (lunes a domingo). Cambios contra la semana anterior.</p>
+${tabla('Alumnos', fila('Registros nuevos', w.registros, delta('registros')) + fila('Practicaron (activación)', pct(w.practicaron, w.registros), w.practicaron + ' de ' + w.registros) + fila('Volvieron al día siguiente (D1)', pct(w.d1, w.registros), String(w.d1)) + fila('Alumnos activos', w.alumnos_activos, delta('alumnos_activos')))}
+${tabla('Membresías', fila('Miembros hoy', r.miembros_hoy) + fila('Nuevos miembros', w.nuevos_miembros, delta('nuevos_miembros')) + fila('Bajas', w.bajas, delta('bajas')) + fila('Crecimiento neto', w.neto) + fila('Miembros activos en la semana', w.miembros_activos) + fila('Miembros sin practicar 14+ días', r.miembros_inactivos_14d))}
+${tabla('Personalización y seguimiento', fila('Sesiones por alumno activo', w.sesiones_por_activo ?? '-', 'antes: ' + (prev.sesiones_por_activo ?? '-')) + fila('Activos que practicaron 2+ días', (w.pct_activos_2_dias ?? '-') + ' %', 'antes: ' + (prev.pct_activos_2_dias ?? '-') + ' %') + fila('Temas que mejoraron', w.mejoras_tema) + fila('Seguimientos enviados', w.seguimientos_enviados, (w.seguimientos_volvieron || 0) + ' volvieron a practicar') + fila('Pagos rechazados de alumnos nuevos', w.pagos_rechazados, (w.pagos_recuperados || 0) + ' recuperados'))}
+${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
+<h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
+<table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>
+<p style="margin:22px 0 0;font-size:12px;color:#6b7280;">D7 y D30 de cada semana se completan cuando pasan esos días. Sin cuentas de prueba. Generado automáticamente por la academia.</p>
+</body></html>`
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+  const { data: ok } = await sb.rpc('internal_secret_ok', { p_secret: req.headers.get('x-internal-secret') || '' })
+  if (ok !== true) return new Response('Unauthorized', { status: 401 })
+  const body = await req.json().catch(() => ({}))
+  const { data, error } = await sb.rpc('informe_semanal', { p_semanas: 7 })
+  if (error) return Response.json({ error: error.message }, { status: 500 })
+  const h = html(data)
+  if (body.accion !== 'enviar') return new Response(h, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+  const w = (data.semanas || [])[1] || {}
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: 'Informe Inglés con Leo <hola@inglesconleo.com>', to: [PARA], subject: `Informe semanal: ${w.registros ?? 0} registros, ${w.nuevos_miembros ?? 0} miembros nuevos`, html: h, tags: [{ name: 'flow', value: 'informe_semanal' }] }) })
+  const j = await r.json().catch(() => ({}))
+  return Response.json({ ok: r.ok, id: j?.id ?? null })
+})
