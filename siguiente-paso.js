@@ -34,7 +34,7 @@
   }
   function when(d){ return d === null || d === undefined ? '' : d === 0 ? ' hoy' : d === 1 ? ' ayer' : ' hace ' + d + ' días'; }
 
-  function decide(x){
+  function decideBase(x){
     x = x || {};
     var member = !!x.member;
     var courses = (x.courses || []).filter(function(c){ return c && c.id; });
@@ -123,6 +123,51 @@
     if(canPractice) return { kind: 'practice', href: member ? 'plan-estudio.html?empezar=1' : freePractice, eyebrow: 'Tu práctica de hoy', title: 'Tu práctica de hoy', cta: 'Empezar mi práctica',
       why: 'Por qué: tu práctica se arma con tu nivel y tus errores.' };
     return { kind: 'done', href: null, eyebrow: 'Meta de hoy cumplida', title: 'Vuelve mañana', cta: '', why: '' };
+  }
+
+
+  /* Personalización detrás de escena (4 dic 2026). Sobre la acción principal se añaden, como mucho, dos detalles discretos:
+     - cheer: felicitación SOLO con evidencia del medidor (pasó de «repasar» a «vas bien»/«dominado» en los últimos 14 días).
+     - extra: UN solo repaso o confirmación corta al día, para que los pendientes nunca se acumulen en pantalla. Cuentas gratis:
+       solo con ejercicios disponibles hoy y temas con práctica gratis (va dentro de sus 6 ejercicios).
+     El medidor viene del servidor (learning_profile.temas / .mejoras). Sin esos datos, todo sale como antes. */
+  var SAFE_TEMA = /^[a-z0-9-]{1,60}$/;
+  function cheerFor(prof){
+    var m = prof && Array.isArray(prof.mejoras) ? prof.mejoras.filter(function(t){ return t && t.label && (t.estado === 'vas_bien' || t.estado === 'dominado'); })[0] : null;
+    if(!m) return null;
+    return { tema: m.tema, text: m.estado === 'dominado'
+      ? '¡Muy bien! ' + m.label + ' ya no te cuesta: lo aciertas con preguntas distintas y en varios días.'
+      : '¡Vas mejorando! En ' + m.label + ', que antes te costaba, tus últimas respuestas van bien.' };
+  }
+  function extraFor(prof, member, step, freeLeft){
+    if(!prof || !Array.isArray(prof.temas)) return null;
+    // Cuenta gratis: solo si le quedan ejercicios hoy y el tema tiene práctica gratis en su nivel (cuenta dentro de sus 6).
+    if(!member && !(freeLeft > 0)) return null;
+    var cand = prof.temas.filter(function(t){ return t && SAFE_TEMA.test(t.tema || '') && t.label && t.tema !== step.tema && (t.estado === 'repasar_pronto' || t.estado === 'por_confirmar') && (member || t.free_practice === true); });
+    // Primero el repaso vencido más antiguo; después lo que quedó por confirmar. Solo uno.
+    cand.sort(function(a, b){ var pa = a.estado === 'repasar_pronto' ? 0 : 1, pb = b.estado === 'repasar_pronto' ? 0 : 1; if(pa !== pb) return pa - pb; return String(a.proximo_repaso || a.ultimo || '').localeCompare(String(b.proximo_repaso || b.ultimo || '')); });
+    var t = cand[0];
+    if(!t) return null;
+    return { tema: t.tema, kind: t.estado === 'repasar_pronto' ? 'repaso' : 'confirmar',
+      href: member ? 'plan-estudio.html?tema=' + t.tema + '&empezar=1&duracion=rapida' : 'practica.html?tema=' + t.tema,
+      text: (t.estado === 'repasar_pronto' ? 'También hoy: un repaso corto de ' : 'También hoy: 2 minutos para afianzar ') + t.label + '.' };
+  }
+  function decide(x){
+    var step = decideBase(x);
+    if(!step) return step;
+    var prof = x && x.profile && typeof x.profile === 'object' ? x.profile : null;
+    var cheer = cheerFor(prof);
+    if(cheer) step.cheer = cheer;
+    // Saltar lecciones: SOLO recomendación y solo si el medidor marca el tema del curso como «dominado». Las lecciones siguen ahí.
+    if(step.kind === 'next' && step.course && step.course.id && SAFE_TEMA.test(step.course.id) && prof && Array.isArray(prof.temas) &&
+       prof.temas.some(function(t){ return t && t.course === step.course.id && t.estado === 'dominado'; })){
+      step.skip = { href: 'academia.html#/curso/' + step.course.id + '/evaluacion', text: 'Parece que ya dominas este tema: si quieres, presenta la evaluación y pasa al siguiente curso.' };
+    }
+    if(step.kind !== 'done' && step.kind !== 'first'){
+      var ex = extraFor(prof, !!(x && x.member), step, x && x.member ? Infinity : Math.max(0, +(x && x.freeLeft) || 0));
+      if(ex) step.extra = ex;
+    }
+    return step;
   }
 
   var api = { decide: decide, FREE_COURSES: FREE_COURSES, MIN_ANSWERS: MIN_ANSWERS, AWAY_DAYS: AWAY_DAYS };

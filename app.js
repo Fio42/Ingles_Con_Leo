@@ -636,6 +636,12 @@ function initOnboarding(onSaved, onbOpts){
           </label>
         </div>
       </div>
+      <div class="onb-field">
+        <label for="onbObjetivo">¿Para qué quieres el inglés? <span style="font-weight:500;color:var(--ink-faint);">Opcional. Lo cambias en tu perfil.</span></label>
+        <select id="onbObjetivo" style="width:100%;min-height:44px;border-radius:10px;padding:0 10px;font:inherit;">
+          <option value="">Prefiero no decirlo</option><option value="trabajo">Trabajo</option><option value="viajes">Viajes</option><option value="examenes">Exámenes</option><option value="estudios">Estudios</option><option value="conversar">Conversar</option><option value="aprender">Aprender inglés</option>
+        </select>
+      </div>
       <button class="btn btn-primary btn-block" id="onbSubmit">${ctaText}</button>
       <p class="gate-hint" style="margin-top:14px;"><a href="#" id="onbSkip" style="color:var(--ink-faint);font-weight:600;">Saltar por ahora</a></p>
     </div>`;
@@ -660,6 +666,8 @@ function initOnboarding(onSaved, onbOpts){
   overlay.querySelector('#onbSubmit').addEventListener('click', ()=>{
     const name = overlay.querySelector('#onbName').value.trim();
     const levelInput = overlay.querySelector('input[name=onbLevel]:checked');
+    const obj = overlay.querySelector('#onbObjetivo');
+    if(obj && obj.value && typeof LeoBackend !== 'undefined' && LeoBackend.saveObjetivo){ try{ LeoBackend.saveObjetivo(obj.value); }catch(e){} }
     finish({ name: name || '', level: levelInput ? levelInput.value : 'facil', createdAt: Date.now() }, true);
   });
   overlay.querySelector('#onbSkip').addEventListener('click', (e)=>{
@@ -1854,6 +1862,17 @@ function shuffleArray(arr){
 // las usadas la ultima vez que se pueda) y va concatenando hasta juntar
 // targetCount ejercicios. freeExcluded son indices reservados para
 // miembros que hay que saltarse (solo aplica en practica.html).
+/* Objetivo del alumno (4 dic 2026): ORIENTA sin limitar. Entre los grupos de ejercicios nuevos, primero los que traen más
+   ejemplos de su contexto (ICL_CONTEXTOS, clasificados con certeza en data.js). Mismos niveles y temas para todos: las bases no cambian. */
+const OBJETIVO_CONTEXTO = { trabajo:'trabajo', viajes:'viajes', estudios:'estudios', examenes:'estudios' };
+function ordenarPorObjetivo(skill, bankLevel, idxs){
+  try{
+    const c = OBJETIVO_CONTEXTO[LS_P.getItem('icl_objetivo') || ''];
+    if(!c || typeof ICL_CONTEXTOS === 'undefined' || !Array.isArray(idxs) || idxs.length < 2) return idxs;
+    const score = new Map(idxs.map(i => [i, flattenVariant(skill, bankLevel[i]).filter(it => it && ICL_CONTEXTOS[it.id] === c).length]));
+    return idxs.slice().sort((a, b) => score.get(b) - score.get(a));   // sort estable: sin coincidencias, el orden al azar se conserva
+  }catch(e){ return idxs; }
+}
 function buildSessionPool({ skill, level, bankLevel, targetCount, freeExcluded }){
   const totalVariants = bankLevel.length;
   const map = getLastVariantSetMap();
@@ -1861,7 +1880,7 @@ function buildSessionPool({ skill, level, bankLevel, targetCount, freeExcluded }
   const lastSet = Array.isArray(map[key]) ? map[key] : [];
   const available = [];
   for(let i=0;i<totalVariants;i++){ if(!freeExcluded || freeExcluded.indexOf(i) === -1) available.push(i); }
-  const fresh = shuffleArray(available.filter(i => lastSet.indexOf(i) === -1));
+  const fresh = ordenarPorObjetivo(skill, bankLevel, shuffleArray(available.filter(i => lastSet.indexOf(i) === -1)));
   const rest = shuffleArray(available.filter(i => lastSet.indexOf(i) !== -1));
   const order = fresh.concat(rest);
 
@@ -2496,8 +2515,8 @@ function runGrammarSession({ container, level, onExit }){
     wrap.appendChild(card);
     container.innerHTML = '';
     container.appendChild(wrap);
-    renderGrammarItemInto(card, item, (isCorrect)=>{
-      results.push({ itemId:item.id, isCorrect });
+    renderGrammarItemInto(card, item, (isCorrect, ex)=>{
+      results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
       showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
         idx++;
         if(idx < total) renderItem(); else finish();
@@ -2613,6 +2632,8 @@ function addErrorLessonLink(container, item, isCorrect){
   }catch(e){ /* el feedback normal ya está en pantalla */ }
 }
 
+/* Personalización (4 dic 2026): guarda qué opción eligió el alumno (máx. 60 caracteres) para entender su error exacto. */
+function respuestaElegida(ex){ return ex && ex.p != null && ex.p !== '' ? { p: String(ex.p).slice(0, 60) } : null; }
 function renderGrammarItemInto(container, item, onAnswered, aiOpts){
   if(item.type === 'choice'){
     container.innerHTML = `
@@ -2639,7 +2660,7 @@ function renderGrammarItemInto(container, item, onAnswered, aiOpts){
         addErrorLessonLink(container, item, isCorrect);
         leoAiAttach(container.querySelector('#fb'), Object.assign({ kind:'grammar', item, isCorrect, userAnswer:opt }, aiOpts));
         noteGrammarAnswer(container, item, isCorrect, opt);
-        onAnswered(isCorrect);
+        onAnswered(isCorrect, { p: opt });
       });
       list.appendChild(b);
     });
@@ -2682,7 +2703,7 @@ function renderGrammarItemInto(container, item, onAnswered, aiOpts){
         addErrorLessonLink(container, item, isCorrect);
         leoAiAttach(container.querySelector('#fb'), Object.assign({ kind:'grammar', item, isCorrect, userAnswer:word }, aiOpts));
         noteGrammarAnswer(container, item, isCorrect, word);
-        onAnswered(isCorrect);
+        onAnswered(isCorrect, { p: word });
       });
       bank.appendChild(chip);
     });
@@ -2747,7 +2768,7 @@ function renderGrammarItemInto(container, item, onAnswered, aiOpts){
         addErrorLessonLink(container, item, isCorrect);
         leoAiAttach(container.querySelector('#fb'), Object.assign({ kind:'grammar', item, isCorrect, userAnswer:cleanTokens[pickedIdx], pickedIdx }, aiOpts));
         noteGrammarAnswer(container, item, isCorrect, cleanTokens[pickedIdx]);
-        onAnswered(isCorrect);
+        onAnswered(isCorrect, { p: cleanTokens[pickedIdx] });
       });
     });
   }
@@ -2810,7 +2831,7 @@ function runVocabSession({ container, level, onExit }){
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(card.querySelector('#fb'), { kind:'vocab', item, isCorrect, userAnswer:opt });
-        results.push({ itemId:item.id, isCorrect });
+        results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: opt })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
           idx++;
           if(idx < total) renderItem(); else finish();
@@ -2903,7 +2924,7 @@ function runListeningSession({ container, level, onExit }){
           </div>`;
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(fb, { kind:'listening', item, isCorrect, userAnswer:opt });
-        results.push({ itemId:item.id, isCorrect });
+        results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: opt })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
           idx++;
           if(idx < total) renderItem(); else finish();
@@ -2994,7 +3015,7 @@ function runReadingSession({ container, level, onExit }){
           </div>`;
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(fb, { kind:'reading', item, isCorrect, userAnswer:opt });
-        results.push({ itemId:item.id, isCorrect });
+        results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: opt })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
           idx++;
           if(idx < total) renderItem(); else finish();
@@ -4106,7 +4127,7 @@ function renderMixItemInto(card, entry, onAnswered){
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(card.querySelector('#fb'), Object.assign({ kind:'vocab', item, isCorrect, userAnswer:opt }, aiReview));
-        onAnswered(isCorrect);
+        onAnswered(isCorrect, respuestaElegida({ p: opt }));
       });
       list.appendChild(b);
     });
@@ -4149,7 +4170,7 @@ function renderMixItemInto(card, entry, onAnswered){
           </div>`;
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(fb, Object.assign({ kind:'listening', item, isCorrect, userAnswer:opt }, aiReview));
-        onAnswered(isCorrect);
+        onAnswered(isCorrect, respuestaElegida({ p: opt }));
       });
       list.appendChild(b);
     });
@@ -6040,9 +6061,9 @@ function renderMicroCheckReady(container, microId){
     wrap.appendChild(card);
     container.innerHTML = '';
     container.appendChild(wrap);
-    renderGrammarItemInto(card, item, (isCorrect)=>{
+    renderGrammarItemInto(card, item, (isCorrect, ex)=>{
       markChecksConsumed([{ itemId:item.id }]);                  // visto: no vuelve a salir aunque no la termine
-      results.push({ itemId:item.id, isCorrect });
+      results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
       showNextButton(card, idx + 1 < total ? 'Siguiente →' : 'Ver resultado →', ()=>{
         idx++;
         if(idx < total) renderItem(); else finish();
@@ -7040,6 +7061,36 @@ const SESSION_SWITCH_SKILLS = [
   { label:'Writing', href:'writing.html' },
   { label:'Speaking', href:'speaking.html' }
 ];
+/* «Tu progreso de hoy» (4 dic 2026): al guardarse una sesión, el resumen muestra en pocas líneas cómo quedaron los temas
+   practicados HOY según el medidor del servidor (learning_profile.temas). Sin IA. Si no hay datos o falla, no aparece nada. */
+const PROGRESO_ETIQUETA = { dominado:'Lo dominas', vas_bien:'Vas bien', por_confirmar:'Lo afianzamos pronto', repasar:'Para repasar', repasar_pronto:'Toca repasarlo', empezando:'Empezando' };
+let progresoHoyTimer = null;
+window.ICLProgresoHoy = function(intento){
+  clearTimeout(progresoHoyTimer);
+  intento = intento || 0;
+  progresoHoyTimer = setTimeout(async function(){
+    try{
+      const box = [...document.querySelectorAll('.session-summary')].pop();
+      if(!box){ if(intento < 8) window.ICLProgresoHoy(intento + 1); return; }   // el resumen aún no aparece: reintenta unos segundos
+      if(box.querySelector('.progreso-hoy')) return;
+      const sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
+      if(!sb) return;
+      const r = await sb.rpc('my_learning_profile');
+      const prof = r && !r.error ? r.data : null;
+      if(!prof || !Array.isArray(prof.temas)) return;
+      const hoy = new Date().toLocaleDateString('en-CA', { timeZone:'America/Bogota' });
+      const delDia = prof.temas.filter(t => t && t.label && t.ultimo && new Date(t.ultimo).toLocaleDateString('en-CA', { timeZone:'America/Bogota' }) === hoy).slice(0, 3);
+      if(!delDia.length) return;
+      const mej = (prof.mejoras || []).find(m => m && m.mejoro_at && new Date(m.mejoro_at).toLocaleDateString('en-CA', { timeZone:'America/Bogota' }) === hoy);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+      const html = '<div class="progreso-hoy summary-topics"><div class="examples-label">Tu progreso de hoy</div><ul>' +
+        delDia.map(t => '<li>' + esc(t.label) + ': <b>' + esc(PROGRESO_ETIQUETA[t.estado] || 'En práctica') + '</b></li>').join('') + '</ul>' +
+        (mej ? '<p class="summary-score" style="margin-top:6px;">' + (mej.estado === 'dominado' ? '¡Muy bien! ' + esc(mej.label) + ' ya no te cuesta.' : '¡Vas mejorando en ' + esc(mej.label) + '!') + '</p>' : '') + '</div>';
+      const after = box.querySelector('.summary-score');
+      if(after) after.insertAdjacentHTML('afterend', html); else box.insertAdjacentHTML('beforeend', html);
+    }catch(e){}
+  }, 600);
+};
 function renderSessionSummary({ title, score, topics, currentHref }){
   const switchLinks = SESSION_SWITCH_SKILLS.filter(s => s.href !== currentHref);
   return `
@@ -10166,8 +10217,8 @@ function runFreeGrammarSession({ container, level, onOtherSkill, temaId, askedLe
     wrap.appendChild(card);
     container.innerHTML = '';
     container.appendChild(wrap);
-    renderGrammarItemInto(card, item, (isCorrect)=>{
-      results.push({ itemId:item.id, isCorrect });
+    renderGrammarItemInto(card, item, (isCorrect, ex)=>{
+      results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
       showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
         bumpFreeDailyExerciseCount();
           freeSessionAnswer('gramatica', level, topics.map(t=>t.topic), results[results.length-1]);
@@ -10246,7 +10297,7 @@ function runFreeVocabSession({ container, level, onOtherSkill, temaId, askedLeve
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
         addErrorLessonLink(card, item, isCorrect);
-        results.push({ itemId:item.id, isCorrect });
+        results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: typeof opt !== 'undefined' ? opt : null })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
           bumpFreeDailyExerciseCount();
           freeSessionAnswer('vocabulario', level, ['Vocabulario en contexto'], results[results.length-1]);
@@ -10338,7 +10389,7 @@ function runFreeListeningSession({ container, level, onOtherSkill, temaId, asked
             <div class="example-pair"><div class="example-en">${item.transcript}</div><div class="example-es">${item.translation}</div></div>
           </div>`;
         addErrorLessonLink(card, item, isCorrect);
-        results.push({ itemId:item.id, isCorrect });
+        results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: typeof opt !== 'undefined' ? opt : null })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
           bumpFreeDailyExerciseCount();
           freeSessionAnswer('listening', level, ['Comprensión auditiva'], results[results.length-1]);

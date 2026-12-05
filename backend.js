@@ -336,6 +336,18 @@ const LeoBackend = (function(){
      los correos automáticos para saludar por nombre). Permiso de
      escritura SOLO de esa columna: GRANT UPDATE (display_name), ver
      supabase_schema.sql. Nunca lanza error. */
+  /* Objetivo del alumno (4 dic 2026): opcional y editable. Solo valores de la lista; la base valida otra vez. */
+  var OBJETIVOS = ['trabajo','viajes','examenes','estudios','conversar','aprender'];
+  async function saveObjetivo(v){
+    try{
+      var val = OBJETIVOS.indexOf(v) >= 0 ? v : null;
+      try{ var st = (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store : localStorage); if(val) st.setItem('icl_objetivo', val); else st.removeItem('icl_objetivo'); }catch(e){}   // dato personal: espacio de la cuenta
+      const sb = getClient(); if(!sb) return 'skip';
+      const s = await getSession(); if(!s || !ownerOk(s)) return 'skip';
+      const { error } = await sb.rpc('set_mi_objetivo', { p: val });
+      return error ? 'fail' : 'ok';
+    }catch(e){ return 'fail'; }
+  }
   async function saveDisplayName(name){
     try{
       const clean = String(name || '').trim().slice(0, 40);
@@ -511,6 +523,7 @@ const LeoBackend = (function(){
         duration_ms: session.durationMs,
         results: session.results || []
       });
+      try{ if(typeof window !== 'undefined' && typeof window.ICLProgresoHoy === 'function') setTimeout(window.ICLProgresoHoy, 400); }catch(e){}
       /* Marca "última práctica REAL" en profiles.last_practice_at,
          distinto de last_seen_at (que se actualiza con cualquier
          visita, no solo al practicar). La usan los correos de
@@ -550,7 +563,7 @@ const LeoBackend = (function(){
         duration_ms: session.durationMs,
         results: session.results || []
       });
-      if(!error) return 'ok';
+      if(!error){ try{ if(typeof window !== 'undefined' && typeof window.ICLProgresoHoy === 'function') setTimeout(window.ICLProgresoHoy, 400); }catch(e){} return 'ok'; }
       if(error.code === '23505') return 'ok';
       if(error.code === 'P0001' || error.code === '23514') return 'drop';
       return 'fail';
@@ -1052,7 +1065,7 @@ const LeoBackend = (function(){
     isConfigured, getClient, getSession, signOut,
     signUp, signInWithPassword, signInWithGoogle, signInWithGoogleIdToken, sendPasswordReset, updatePassword, onPasswordRecovery,
     getMemberProfile, saveProfileToCloud, getLatestSessionLevel, syncProgressFromCloud, pushSession, pushFreeSession, requireMemberAsync, startCheckout, startStripeCheckout, markPurchaseIntent, startPaypalCheckout,
-    getArticleComments, postArticleComment, deleteArticleComment, bumpFreeDailyCount, saveDisplayName, academiaDemoOffer,
+    getArticleComments, postArticleComment, deleteArticleComment, bumpFreeDailyCount, saveDisplayName, saveObjetivo, academiaDemoOffer,
     getMistakeStats, applyMistakeResults, submitLeobotReport, askLeoAI, getLeoAiTrial,
     feedbackCardStatus, submitMemberFeedback, dismissMemberFeedback
   };

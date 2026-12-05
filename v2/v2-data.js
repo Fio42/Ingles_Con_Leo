@@ -119,7 +119,7 @@
     var q = Promise.resolve().then(function(){ return lb.getClient().rpc('my_learning_profile'); })
       .then(function(r){ return r && !r.error && r.data && typeof r.data === 'object' ? r.data : null; }, function(){ return null; });
     profP = Promise.race([q, new Promise(function(res){ setTimeout(function(){ res(null); }, 1500); })]);
-    profP.then(function(v){ if(!v) profP = null; });   // sin dato: se reintenta en el siguiente repintado
+    profP.then(function(v){ if(!v){ profP = null; return; } try{ if(v.objetivo) (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store : localStorage).setItem('icl_objetivo', v.objetivo); }catch(e){} });   // sin dato: se reintenta en el siguiente repintado
     return profP;
   }
   function name(){

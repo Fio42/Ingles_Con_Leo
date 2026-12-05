@@ -159,6 +159,9 @@ export function contentE(profile, days7, P) {
   const course = pendingCourse(profile)
   let txt = `Esta semana practicaste ${Number(days7)} días`
   txt += s ? ` y en <strong>${esc(s.label)}</strong> llevas ${Number(s.pct)} % de aciertos.` : '.'
+  // Medidor (4 dic 2026): reconoce una mejora real (tema que le costaba y ahora va bien), sin exagerar.
+  const mej = ((profile && profile.mejoras) || []).find((m) => m && m.label)
+  if (mej) txt += ` Y en <strong>${esc(mej.label)}</strong>, que antes te costaba, ${mej.estado === 'dominado' ? 'ya lo aciertas con preguntas distintas y en varios días' : 'tus últimas respuestas van bien'}.`
   txt += ' Ese avance es tuyo. ¿Seguimos con lo siguiente?'
   return base(P, {
     subject: 'Se nota tu avance',

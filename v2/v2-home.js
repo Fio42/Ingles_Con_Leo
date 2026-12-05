@@ -45,6 +45,8 @@
   }
   /* Fase 0: una línea con el porqué de la recomendación (datos reales; ver V2D.whyCourse / V2D.whyPlan) */
   function whyLine(t){ return t ? '<p class="v2-next__why">' + esc(t) + '</p>' : ''; }
+  /* 4 dic 2026: felicitación con evidencia y UN repaso/confirmación corto (ver siguiente-paso.js). Discreto, debajo de la acción principal. */
+  function extrasLine(step){ var o = ''; if(step && step.cheer && step.cheer.text) o += '<p class="v2-next__why v2-next__cheer" data-cheer="' + esc(step.cheer.tema || '') + '">' + esc(step.cheer.text) + '</p>'; if(step && step.skip && step.skip.href) o += '<a class="v2-next__alt" data-skip href="' + esc(step.skip.href) + '">' + esc(step.skip.text) + '</a>'; if(step && step.extra && step.extra.href) o += '<a class="v2-next__alt" data-extra="' + esc(step.extra.kind) + '" href="' + esc(step.extra.href) + '">' + esc(step.extra.text) + '</a>'; return o; }
   function levelLabel(){ try{ var m = LEVEL_META[getUserLevel()]; return m ? m.label + ' ' + m.range : ''; }catch(e){ return ''; } }
   /* Fase 2 del rediseño (dark first): composición propia de Inglés con Leo.
      Izquierda (o arriba en el teléfono): la clase de hoy con Profe Leo, el emblema del curso y sus lecciones como un
@@ -86,10 +88,10 @@
       return '<section class="v2-next v5-mision' + (window.__v2Shone ? '' : ' v2-shine') + '" id="v2Mission" data-paso="' + step.kind + '" aria-labelledby="v2MissionT">' +
         '<div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: 'hex', size: 112 }) + '</div>' +
         '<span class="v2-next__eyebrow">' + esc(step.eyebrow) + '</span><h2 id="v2MissionT">' + esc(c.title) + '</h2>' +
-        profe('Lección ' + n + ' de ' + c.total) + segs(c, n) + whyLine(step.why) + goBtn(step) + '</section>';
+        profe('Lección ' + n + ' de ' + c.total) + segs(c, n) + whyLine(step.why) + goBtn(step) + extrasLine(step) + '</section>';
     }
     return '<section class="v2-next v5-mision" id="v2Mission" data-paso="' + step.kind + '" aria-labelledby="v2MissionT"><span class="v2-next__eyebrow">' + esc(step.eyebrow) + '</span>' +
-      '<h2 id="v2MissionT">' + esc(step.title) + '</h2>' + whyLine(step.kind === 'practice' && V2D.whyPlan ? V2D.whyPlan(mis, levelLabel()) : step.why) + goBtn(step, step.kind === 'practice' ? '' : 'btn--hero') +
+      '<h2 id="v2MissionT">' + esc(step.title) + '</h2>' + whyLine(step.kind === 'practice' && V2D.whyPlan ? V2D.whyPlan(mis, levelLabel()) : step.why) + goBtn(step, step.kind === 'practice' ? '' : 'btn--hero') + extrasLine(step) +
       (step.kind === 'first' ? '<a class="v2-next__alt" href="academia.html">Ver todos los cursos</a>' : '') + '</section>';
   }
   function render(data){
@@ -338,7 +340,7 @@
             var btnCls = pk.kind === 'eval' ? 'btn--award' : principal ? 'btn--hero' : 'btn--secondary';
             slot.innerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" data-paso="' + pk.kind + '" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 112 }) + '</div>' +
               '<span class="v2-next__eyebrow">' + esc(pk.eyebrow) + '</span><h2 id="v2MissionT">' + esc(c.title) + '</h2>' + profe(pk.kind === 'eval' ? 'Lecciones completas · falta la evaluación' : 'Lección ' + n + ' de ' + c.total) + (pk.kind === 'eval' ? '' : segs(c, n)) +
-              (pk.why ? whyLine(pk.why) : '') +
+              (pk.why ? whyLine(pk.why) : '') + extrasLine(pk) +
               '<a class="btn btn--lg btn--block ' + btnCls + '" href="' + esc(pk.href) + '" data-free-continuar' + (principal ? ' data-v2-principal' : '') + '>' + esc(pk.cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
           } else slot.innerHTML = '';
         }

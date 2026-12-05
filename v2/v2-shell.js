@@ -221,6 +221,10 @@
       '<div class="card list v2-settings">' +
         '<div class="row">' + U.sun + '<span class="row__label">Tema</span><div class="seg" role="group" aria-label="Tema">' +
           ['light', 'dark', 'auto'].map(function(t){ return '<button type="button" data-t="' + t + '" aria-pressed="' + (pref === t) + '">' + U[t === 'light' ? 'sun' : t === 'dark' ? 'moon' : 'auto'] + ({ light:'Claro', dark:'Oscuro', auto:'Auto' })[t] + '</button>'; }).join('') + '</div></div>' +
+        (function(){ var cur = ''; try{ cur = (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store : localStorage).getItem('icl_objetivo') || ''; }catch(_){}
+          var OB = [['', 'Sin elegir'], ['trabajo', 'Trabajo'], ['viajes', 'Viajes'], ['examenes', 'Exámenes'], ['estudios', 'Estudios'], ['conversar', 'Conversar'], ['aprender', 'Aprender inglés']];
+          return '<div class="row">' + (I4.goal || A.ICO.target) + '<label class="row__label" for="v2Objetivo">Tu objetivo<small>Orienta tus ejemplos y recomendaciones. Opcional</small></label>' +
+            '<select id="v2Objetivo" class="v2-obj" style="max-width:160px;min-height:44px;border-radius:10px;padding:0 8px;background:transparent;color:inherit;border:1px solid currentColor;font:inherit;">' + OB.map(function(o){ return '<option value="' + o[0] + '"' + (cur === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>'; })() +
         '<div class="row">' + U.speaker + '<span class="row__label">Sonidos<small>Efectos al responder y celebrar, y su volumen</small></span><button type="button" class="btn btn--sm btn--secondary" data-sndsheet>Ajustar</button></div>' +
         (nonMember ? '' : '<div class="row">' + U.clockLine + '<span class="row__label">Meta diaria<small>Minutos de práctica al día</small></span><div class="seg" role="group" aria-label="Meta diaria">' +
           [5, 10, 15, 20].map(function(g){ return '<button type="button" data-goal="' + g + '" aria-pressed="' + (goal === g) + '">' + g + '</button>'; }).join('') + '</div></div>') +
@@ -240,6 +244,7 @@
       '</div></div></details>' +
       (outBtn ? '<button type="button" class="btn btn--block btn--secondary v2-perfil__out" data-act="out">Cerrar sesión</button>' : '') +
       '<p class="v2-legal"><a href="index.html">Página principal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="index.html#contacto">Contacto</a> · <a href="eliminar-cuenta.html">Eliminar mi cuenta</a></p>' });
+    m.box.addEventListener('change', function(e){ var o = e.target.closest('select.v2-obj'); if(o && typeof LeoBackend !== 'undefined' && LeoBackend.saveObjetivo){ SND.play('select'); LeoBackend.saveObjetivo(o.value); } });
     m.box.addEventListener('click', function(e){
       var t = e.target.closest('[data-t]');
       if(t){ SND.play('select'); setTheme(t.getAttribute('data-t')); K.$$('[data-t]', m.box).forEach(function(b){ b.setAttribute('aria-pressed', String(b === t)); }); return; }

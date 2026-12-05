@@ -233,7 +233,13 @@
     if (dias > 0) f.push('En los últimos 30 días practicaste ' + plural(dias, 'día', 'días') + (resp >= 5 ? ' y respondiste al menos ' + resp + ' ejercicios' : '') + '.' + (perfil.practiced_today ? ' ¡Y hoy ya practicaste!' : ''));
     else if (typeof perfil.days_since_practice === 'number') f.push('Hace ' + plural(perfil.days_since_practice, 'día', 'días') + ' que no practicas, y no pasa nada: se retoma con 5 minutos.');
     var logros = [], fu = (perfil.strengths || []).filter(function (s) { return s && s.label; }), mas = (perfil.mastered_7d || []).filter(Boolean), ins = +perfil.badges || 0;
-    if (fu.length) logros.push('ya dominas ' + fu.slice(0, 2).map(function (s) { return '«' + s.label + '»'; }).join(' y ') + (fu.length > 2 ? ' y ' + plural(fu.length - 2, 'tema más', 'temas más') : ''));
+    // Medidor por tema (4 dic 2026): «dominas» solo con la evidencia del servidor (preguntas distintas, varios días); si no, «vas muy bien».
+    var tm = Array.isArray(perfil.temas) ? perfil.temas : null, dom = tm ? tm.filter(function (t) { return t && t.label && t.estado === 'dominado'; }) : [];
+    var mej = (perfil.mejoras || []).filter(function (m) { return m && m.label; });
+    var lista2 = function (xs) { return xs.slice(0, 2).map(function (s) { return '«' + s.label + '»'; }).join(' y ') + (xs.length > 2 ? ' y ' + plural(xs.length - 2, 'tema más', 'temas más') : ''); };
+    if (dom.length) logros.push('ya dominas ' + lista2(dom));
+    else if (fu.length) logros.push('vas muy bien en ' + lista2(fu));
+    if (mej.length) logros.push('mejoraste en ' + lista2(mej) + ', que antes te costaba');
     if (mas.length) logros.push('esta semana superaste errores de ' + mas.slice(0, 2).map(function (s) { return '«' + s + '»'; }).join(' y '));
     if (ins) logros.push('tienes ' + plural(ins, 'insignia', 'insignias'));
     if (logros.length) { var lg = logros.length > 1 ? logros.slice(0, -1).join(', ') + ' y ' + logros[logros.length - 1] : logros[0]; f.push(lg.charAt(0).toUpperCase() + lg.slice(1) + '. ¡Eso es avance real!'); }
