@@ -37,6 +37,8 @@ ${tabla('Días de práctica, pagos y permanencia', (() => {
   const f5 = fila('Miembros nuevos (7-30 días) con 0-1 días de práctica', r.miembros_nuevos_sin_practicar_7d ?? 0, 'en riesgo')
   return f1 + f2 + f3 + f4 + f5
 })())}
+${tabla('Oferta personal en la meta diaria (acumulado)', ((r.oferta_personal || []) as any[]).map((o) => fila(o.variante === 'personal' ? 'Personalizada' : 'Control (tarjeta de siempre)', o.vieron + ' vieron',
+  o.clic + ' clic · ' + o.visitaron_membresia + ' visitas · ' + o.intentaron_pagar + ' intentos · ' + o.pagaron + ' pagaron (' + pct(o.pagaron, o.vieron) + ')')).join('') || fila('Todavía sin vistas', '-'))}
 ${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
 <h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
 <table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>

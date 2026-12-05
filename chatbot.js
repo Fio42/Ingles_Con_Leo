@@ -616,7 +616,7 @@
       text: function(){
         var plan = accountPlan();
         var base = 'Inglés con Leo es una academia online para aprender inglés explicado en español, creada por el Profe Leo. Su lema es «Inglés sin miedo»: explicaciones sencillas, ejemplos que de verdad vas a usar y práctica corta todos los días.<br><br>Aquí puedes:<br>• Practicar gratis gramática, vocabulario, listening, speaking y writing, con la corrección del Profe Leo en cada respuesta.<br>• Seguir los cursos de la academia, paso a paso, con evaluación e insignia.<br>• Leer las guías de Aprende inglés y hacer el test de nivel.<br>• Preguntarme a mí, Riso AI, lo que necesites.';
-        if(plan === 'miembro') return base + '<br><br>Como miembro tienes todo: los 14 cursos, práctica sin límite, Riso AI y preparación de exámenes.';
+        if(plan === 'miembro') return base + '<br><br>Como miembro tienes todo: todos los cursos de la Academia, práctica sin límite, Riso AI y preparación de exámenes.';
         if(plan === 'visitante') return base + '<br><br>Puedes empezar ya, sin cuenta. Con una cuenta gratis guardas tu progreso y tienes completos los cursos TO BE y Pasado simple.';
         return base + '<br><br>Con tu cuenta gratis tienes completos los cursos TO BE y Pasado simple y tu progreso guardado. La membresía desbloquea el resto.';
       },
@@ -1016,7 +1016,7 @@
     },
 
     courses: {
-      text:'La academia del Profe Leo tiene la ruta «Fundamentos del inglés», con 14 cursos cortos: Pronombres personales, TO BE, Artículos y plurales, Posesivos y demostrativos, There is / There are, Can / Can\'t, Presente simple, Do / Does, In / On / At, Wh-questions, Presente continuo, Pasado simple, Much / Many y Comparativos y superlativos.<br><br>Cada curso tiene lecciones, práctica corregida y una evaluación con insignia. TO BE y Pasado simple son gratis con tu cuenta; los demás son parte de la membresía.',
+      text:'La academia del Profe Leo tiene la ruta «Fundamentos del inglés», con estos cursos cortos: Pronombres personales, TO BE, Artículos y plurales, Posesivos y demostrativos, There is / There are, Can / Can\'t, Presente simple, Do / Does, In / On / At, Wh-questions, Presente continuo, Pasado simple, Much / Many y Comparativos y superlativos.<br><br>Cada curso tiene lecciones, práctica corregida y una evaluación con insignia. TO BE y Pasado simple son gratis con tu cuenta; los demás son parte de la membresía.',
       options: function(){
         return [{ label:'Ver la academia →', href: accountPlan() === 'visitante' ? 'academia-de-ingles.html' : 'academia.html' }, { label:'¿Con qué curso empiezo?', to:'pasoCurso' }, { label:'¿Qué es una insignia?', to:'insigniaInfo' }];
       }
@@ -2193,7 +2193,7 @@
       try{ if(sessionStorage.getItem(k) === '1') return null; }catch(e){}
       var r = null;
       if(plan === 'visitante' && utiles === 3) r = { texto:'Por cierto: con una cuenta gratis guardas tu progreso, haces completos los cursos TO BE y Pasado simple y Riso AI te explica hasta ' + explicacionesGratis() + ' errores al día. No pide tarjeta.', op:{ label:'Crear mi cuenta gratis →', href:'miembros.html' } };
-      else if(plan === 'gratis' && utiles === 4 && !appMode()) r = { texto:'Si quieres avanzar más rápido, la membresía te da los 14 cursos, práctica sin límite y el chat de Riso AI para cualquier duda de inglés.', op:{ label:'¿Qué incluye la membresía?', to:'members' } };
+      else if(plan === 'gratis' && utiles === 4 && !appMode()) r = { texto:'Si quieres avanzar más rápido, la membresía te da todos los cursos de la Academia, práctica sin límite y el chat de Riso AI para cualquier duda de inglés.', op:{ label:'¿Qué incluye la membresía?', to:'members' } };
       if(r){ try{ sessionStorage.setItem(k, '1'); }catch(e){} }
       return r;
     }

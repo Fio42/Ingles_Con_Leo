@@ -316,7 +316,7 @@ export function contentC1(profile, oferta, P) {
     bodyHtml:
       p(P, 'Vi que empezaste a activar tu membresía y no se completó. Te cuento qué tendrías, pensando en lo que ya hiciste:') +
       p(P, parrafo) +
-      p(P, `Además tendrías los ${Number(oferta.cursos)} cursos de la Academia, práctica sin límite diario y el repaso de tus propios errores. Cuesta $${precio(oferta.mensual)} ${esc(oferta.moneda)} al mes o $${precio(oferta.anual)} ${esc(oferta.moneda)} al año.`),
+      p(P, `Además tendrías todos los cursos de la Academia, práctica sin límite diario y el repaso de tus propios errores. Cuesta $${precio(oferta.mensual)} ${esc(oferta.moneda)} al mes o $${precio(oferta.anual)} ${esc(oferta.moneda)} al año.`),
     ctaText: 'Completar mi membresía',
     ctaUrl: PAGAR_URL,
     footerNote: 'Si tienes alguna duda, responde este correo y te ayudo. Y si prefieres seguir con tu cuenta gratis, también está bien: ahí sigue tu progreso.',

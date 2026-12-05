@@ -10,7 +10,7 @@ const path = require('path');
   const sinCancelar = (c) => assert.doesNotMatch(JSON.stringify(c), /cancel/i);
   t('sin práctica: invita a la clase gratis de TO BE y usa la oferta real', () => {
     const c = PV.contentC1({ answers_30: 0 }, oferta, P);
-    assert.match(c.bodyHtml, /clase gratis/); assert.match(c.bodyHtml, /14 cursos/); assert.match(c.bodyHtml, /\$2 USD al mes o \$20 USD al año/);
+    assert.match(c.bodyHtml, /clase gratis/); assert.match(c.bodyHtml, /todos los cursos de la Academia/); assert.doesNotMatch(c.bodyHtml, /\d+ cursos/); assert.match(c.bodyHtml, /\$2 USD al mes o \$20 USD al año/);
     assert.strictEqual(c.ctaUrl, PV.PAGAR_URL); sinCancelar(c);
   });
   t('tema difícil con curso: nombra el tema, el punto fuerte y el curso real', () => {

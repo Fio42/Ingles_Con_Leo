@@ -34,7 +34,7 @@ const SECCIONES = [
   { u: 'test-de-nivel-de-ingles.html', g: 'empezar', t: 'Test de nivel de inglés', k: 'test nivel examen prueba de nivel saber mi nivel a1 a2 b1 b2 c1' },
   { u: 'test-rapido.html', g: 'empezar', t: 'Test rápido de 5 preguntas', k: 'test rapido 5 preguntas por donde empezar' },
   { u: 'articulo-niveles-de-ingles.html', g: 'empezar', t: 'Niveles de inglés A1 a C1', k: 'niveles a1 a2 b1 b2 c1 c2 marco europeo' },
-  { u: 'academia-de-ingles.html', g: 'academia', t: 'La academia: los 14 cursos', d: 'Ruta «Fundamentos del inglés», de TO BE a Comparativos y superlativos.', k: 'academia cursos curso ruta temario lecciones insignia' },
+  { u: 'academia-de-ingles.html', g: 'academia', t: 'La academia: todos los cursos', d: 'Ruta «Fundamentos del inglés», de TO BE a Comparativos y superlativos.', k: 'academia cursos curso ruta temario lecciones insignia' },
   { u: 'practica.html', g: 'practicar', t: 'Práctica gratis (sin cuenta)', k: 'practicar gratis ejercicios practica sin cuenta gramatica vocabulario listening speaking writing' },
   { u: 'practica-miembros.html', g: 'practicar', t: 'Práctica de miembros (todas las habilidades)', k: 'practica miembros ejercicios sin limite', s: 'miembro' },
   { u: 'gramatica.html', g: 'practicar', t: 'Practicar gramática', k: 'gramatica grammar ejercicios', s: 'miembro' },

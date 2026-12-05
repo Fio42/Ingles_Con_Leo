@@ -7072,7 +7072,7 @@ window.ICLProgresoHoy = function(intento){
     try{
       const box = [...document.querySelectorAll('.session-summary')].pop();
       if(!box){ if(intento < 8) window.ICLProgresoHoy(intento + 1); return; }   // el resumen aún no aparece: reintenta unos segundos
-      if(box.querySelector('.progreso-hoy, .progreso-manana')) return;
+      if(box.querySelector('.progreso-hoy, .progreso-manana, [data-manana]')) return;
       const sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
       if(!sb) return;
       const r = await sb.rpc('my_learning_profile');
@@ -7095,6 +7095,17 @@ window.ICLProgresoHoy = function(intento){
       const manana = '<div class="progreso-manana" data-manana="' + (rp ? esc(rp.tema) : 'continuar') + '"><p class="pm-eyebrow">Para mañana</p><p>' +
         (rp ? 'Te dejé listo un repaso corto de <b>' + esc(rp.label) + '</b>. ' + esc(porque) : 'Seguimos justo donde te quedaste: tu avance queda guardado.') + '</p>' +
         (prof.member === true ? '' : '<small>Mañana tienes de nuevo tus ejercicios gratis.</small>') + '</div>';
+      /* La meta diaria de la cuenta gratis ya tiene su bloque «Mañana te espera»: ahí se pone el repaso preparado (el mismo que
+         Inicio ofrecerá al volver) en vez de sumar una segunda tarjeta de mañana. */
+      const dgList = box.matches('[data-daily-goal]') ? box.querySelector('.dg-list') : null;
+      if(dgList){
+        if(rp){
+          dgList.querySelectorAll('.dg-n--err').forEach(n => { const li = n.closest('li'); if(li) li.remove(); });
+          dgList.insertAdjacentHTML('afterbegin', '<li data-manana="' + esc(rp.tema) + '"><span class="dg-n dg-n--err">↺</span><span>Te dejé listo un repaso corto de <strong>' + esc(rp.label) + '</strong>. ' + esc(porque) + '</span></li>');
+        }
+        if(progreso){ const h = box.querySelector('h2'); if(h) h.insertAdjacentHTML('afterend', progreso); }
+        return;
+      }
       const html = progreso + manana;
       const after = box.querySelector('.summary-score');
       if(after) after.insertAdjacentHTML('afterend', html); else box.insertAdjacentHTML('beforeend', html);
@@ -9994,7 +10005,7 @@ function freeFirstOfferHtml(results, opts){
     const nCourses = (window.ACADEMIA_LIVE && typeof ACADEMIA_COURSE_BY_TEMA !== 'undefined') ? new Set(Object.keys(ACADEMIA_COURSE_BY_TEMA).map(k => ACADEMIA_COURSE_BY_TEMA[k].course)).size : 0;
     return '<div class="first-offer" data-first-offer-card><h3>¡Terminaste tu primera práctica!</h3>'
       + '<p class="first-offer-lead">Ya sabes qué necesitas reforzar. Con la membresía puedes seguir avanzando sin el límite diario.</p><ul class="first-offer-list">'
-      + (nCourses ? '<li><strong>' + nPal(nCourses, 'curso', 'cursos') + '</strong></li>' : '')
+      + (nCourses ? '<li><strong>Todos los cursos de la Academia</strong></li>' : '')   // regla de Leo (4 dic): sin cantidades fijas de cursos
       + '<li>Evaluaciones</li><li>Insignias</li><li>Práctica ilimitada</li></ul>'
       + '<p class="first-offer-price"><strong>$2 USD al mes.</strong></p>'
       + '<div class="first-offer-actions"><a class="btn btn-primary" href="miembros.html" data-first-offer="know">Conocer la membresía</a>'
@@ -10061,6 +10072,7 @@ function dailyGoalDoneHtml(opts){
   trackLeoEventOncePerDay('daily_goal_completed', { tier: 'free', streak: streak });
   trackLeoEventOncePerDay('tomorrow_preview_shown', { repaso: plan ? 1 : 0 });
   setTimeout(hydrateFraseDia, 0);
+  setTimeout(hydrateOfertaPersonal, 0);
   const esc = commentEscapeHtml;
   const streakLine = streak >= 2 ? 'Tu racha: <strong>' + streak + ' días</strong>. Vuelve mañana para sumar uno más.' : streak === 1 ? 'Hoy empieza tu racha. Mañana la sigues.' : '';
   const scoreLine = o.revisit ? 'Tus ' + FREE_USER_DAILY_LIMIT + ' ejercicios de hoy ya están hechos.' : '';   // el resultado de la sesión ya lo muestra su tarjeta de arriba
@@ -10068,7 +10080,7 @@ function dailyGoalDoneHtml(opts){
     + (plan ? '<li><span class="dg-n dg-n--err">' + plan.n + '</span><span>Repasar lo que te costó: <strong>' + esc(plan.label) + '</strong>, con ejercicios nuevos.</span></li>' : '')
     + '<li><span class="dg-n">' + FREE_USER_DAILY_LIMIT + '</span><span>' + (plan ? 'Tu práctica de mañana, con ese repaso incluido.' : 'Ejercicios nuevos de tu nivel.') + '</span></li></ul>';
   const offer = o.firstOffer ||   // la invitación de la primera sesión (si toca hoy) ya la calculó el resumen: se muestra ESA, una sola vez
-    ('<div class="dg-card dg-offer"><p class="dg-offer-t">¿Quieres seguir hoy?</p>'
+    ('<div class="dg-card dg-offer" data-offer-generic><p class="dg-offer-t">¿Quieres seguir hoy?</p>'
     + '<p class="dg-small">Con la membresía practicas sin límite, repasas todos tus errores y tienes los cursos de la Academia. <strong>$2 USD al mes.</strong></p>'
     + '<a href="miembros.html?pagar=1" class="dg-link" onclick="trackLeoEvent(\'membership_cta_clicked\', { origen: \'meta_diaria\' })">Ver la membresía</a></div>');
   /* 3 dic 2026 (volver mañana): en la misma tarjeta, UN botón «Continuar mi aprendizaje» con su siguiente paso de hoy (la siguiente
@@ -10092,6 +10104,62 @@ function dailyGoalDoneHtml(opts){
     + offer + courses
     + '<div class="academia-demo-offer" data-academia-offer hidden></div>'
     + '</div>';
+}
+/* Oferta personal (aprobada por Leo el 4 dic 2026). Reemplaza la tarjeta genérica «¿Quieres seguir hoy?» de la meta diaria,
+   NO agrega otra: solo para cuentas gratis que ya volvieron (2+ días de práctica), con sus datos reales (public.oferta_personal).
+   Completa como mucho cada 3 días; los demás días, una línea breve. 10 % de control conserva la tarjeta de siempre.
+   Los 6 ejercicios gratis no cambian. Sin descuentos, sin cuentas regresivas, sin menciones de cancelación.
+   Se mide con public.registrar_oferta (vista, clic) y en Membresía (visita); intentos y pagos los registra el servidor. */
+const OFERTA_OBJETIVO = { trabajo: ', priorizando ejemplos de trabajo', viajes: ', priorizando ejemplos para viajar', estudios: ', priorizando ejemplos para tus estudios',
+  examenes: ', y preparación para TOEIC, TOEFL, IELTS y Cambridge', conversar: ', con conversaciones guiadas con Riso AI' };
+function ofertaPersonalHtml(o){
+  const esc = commentEscapeHtml, d = Math.max(2, +o.dias || 2);   // regla de Leo (4 dic): sin cantidades fijas de cursos en textos comerciales
+  const url = 'miembros.html?pagar=1&amp;desde=oferta_personal';
+  const link = (t, cls) => '<a href="' + url + '" class="' + cls + '" data-oferta-clic>' + t + '</a>';
+  if(o.modo !== 'completa'){
+    return '<p class="dg-offer-t">Llevas ' + d + ' días practicando</p><p class="dg-small">Con la membresía sigues hoy sin límite, con todos los cursos de la Academia, Riso AI y repasos hechos para ti. <strong>US$2 al mes.</strong></p>' + link('Ver la membresía', 'dg-link');
+  }
+  const minus = t => /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;   // «Verbo to be» → «verbo to be»; siglas y nombres en inglés iguales
+  const av = o.avance && o.avance.label ? (o.avance.estado === 'dominado' ? 'Ya dominas ' + esc(minus(o.avance.label)) + '.' : 'Ya vas bien en ' + esc(minus(o.avance.label)) + '.') : 'Cada día que practicas, la academia te conoce mejor.';
+  const nec = o.necesidad ? ', también con tu repaso de <strong>' + esc(o.necesidad) + '</strong>' : '';
+  const items = [
+    '<strong>Práctica sin límite</strong>: sigues hoy mismo' + nec + '.',
+    '<strong>Acceso a todos los cursos de la Academia</strong>, con evaluaciones e insignias' + (o.curso ? ', como ' + esc(o.curso) : '') + '.',
+    '<strong>Riso AI</strong> te explica cada error con tus propias respuestas.',
+    '<strong>Aprendizaje personalizado</strong>: la academia elige tus repasos según lo que te cuesta' + (OFERTA_OBJETIVO[o.objetivo] || '') + '.'
+  ];
+  return '<p class="dg-offer-eyebrow">Tu membresía, a tu medida</p>'
+    + '<p class="dg-offer-t">Llevas ' + d + ' días practicando. ¿Seguimos hoy?</p>'
+    + '<p class="dg-small">' + av + ' Con la membresía avanzas a tu ritmo, sin esperar a mañana.</p>'
+    + '<ul class="dg-offer-list">' + items.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+    + '<p class="dg-small"><strong>Todo por US$2 al mes.</strong></p>'
+    + link('Ver mi membresía', 'btn btn-primary btn-sm dg-offer-btn');
+}
+async function hydrateOfertaPersonal(){
+  try{
+    const card = document.querySelector('[data-daily-goal] [data-offer-generic]');
+    if(!card || card.dataset.oferta) return;
+    card.dataset.oferta = '1';
+    const sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
+    if(!sb) return;
+    const r = await sb.rpc('oferta_personal');
+    const o = r && !r.error ? r.data : null;
+    if(!o || (o.variante !== 'personal' && o.variante !== 'control') || !card.isConnected) return;
+    const reg = (ev) => { try{ sb.rpc('registrar_oferta', { p_evento: ev, p_variante: o.variante, p_modo: o.modo === 'completa' ? 'completa' : 'breve' }).then(function(){}, function(){}); }catch(e){} };
+    if(o.variante === 'personal'){
+      card.innerHTML = ofertaPersonalHtml(o);
+      card.classList.add('dg-offer--personal');
+      if(o.modo === 'completa') card.classList.add('dg-offer--completa');
+    }
+    card.dataset.variante = o.variante;
+    reg('vista');
+    trackLeoEventOncePerDay('oferta_personal_vista', { variante: o.variante, modo: o.modo });
+    card.querySelectorAll('a[href^="miembros.html?pagar=1"]').forEach(a => a.addEventListener('click', function(){
+      reg('clic');
+      try{ sessionStorage.setItem('leoOfferFrom', o.variante === 'personal' ? 'oferta_personal' : 'oferta_control'); sessionStorage.setItem('icl_oferta_var', o.variante); }catch(e){}
+      if(o.variante === 'personal') trackLeoEvent('membership_cta_clicked', { origen: 'oferta_personal' });   // la tarjeta de siempre ya manda su propio evento
+    }));
+  }catch(e){}
 }
 /* Frase del día: se carga solo al cumplir la meta (frase-dia.js, ~15 KB). La misma para todos ese día (hora de Bogotá). */
 let _fraseDiaP = null;

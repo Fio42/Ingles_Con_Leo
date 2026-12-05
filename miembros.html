@@ -385,7 +385,7 @@
       </div>
       <p class="pricing-annual">o <strong>$20 USD al año</strong> (2 meses gratis)</p>
       <ul class="pricing-features">
-        <li class="ac-live-only">Los 14 cursos de la academia con el Profe Leo, con evaluaciones e insignias</li>
+        <li class="ac-live-only">Todos los cursos de la Academia con el Profe Leo, con evaluaciones e insignias</li>
         <li class="is-ai"><span><strong>Acceso a Riso AI</strong>: explicaciones personalizadas de tus errores</span></li>
         <li>Práctica ilimitada en 5 habilidades y Reto diario de 5 ejercicios</li>
         <li>Repaso de tus errores: el sistema te dice qué practicar después</li>
@@ -1745,6 +1745,22 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       Promise.race([Promise.resolve(guardado).catch(()=>{}), new Promise(r => setTimeout(r, 1500))]).then(()=>{ window.location.href = href; });
     }, { cta: 'Empezar mi primera práctica' });
   }
+</script>
+<script>
+/* Oferta personal (4 dic 2026): visita a Membresía que viene de la tarjeta de la meta diaria (personal o control).
+   Una vez por clic; si no hay sesión o falla, no pasa nada. Intentos de pago y pagos los mide el servidor. */
+(function(){
+  var v = null; try{ v = sessionStorage.getItem('icl_oferta_var'); sessionStorage.removeItem('icl_oferta_var'); }catch(e){}
+  if(v !== 'personal' && v !== 'control') return;
+  var intentos = 0;
+  (function go(){
+    try{
+      var sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
+      if(!sb){ if(++intentos < 10) setTimeout(go, 500); return; }
+      LeoBackend.getSession().then(function(ses){ if(ses) sb.rpc('registrar_oferta', { p_evento: 'visita', p_variante: v, p_modo: null }).then(function(){}, function(){}); }, function(){});
+    }catch(e){}
+  })();
+})();
 </script>
 
 </body>
