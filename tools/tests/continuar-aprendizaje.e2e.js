@@ -81,10 +81,17 @@ const ses = (ago) => ({ skill: 'gramatica', level: 'facil', date: day(ago), star
     noBroken(await page.innerText('body')); assert.deepStrictEqual(errs, []);
     await ctx.close();
   });
-  await test('Miembro con lección a medias: «Continuar lección» en esa lección (aunque esté inactivo o tenga dificultades)', async()=>{
-    const { page, ctx, errs } = await open({ member: true, sessions: [ses(9)], prog: { pronombres: st(1, 9, { l2: { idx: 3, stage: 'learn' } }) }, profile: { days_since_practice: 9, last_practice_at: 'x', difficulties: [{ tema: 'pasado-irregulares', label: 'Verbos irregulares', fails: 4, answers: 6 }] } });
+  await test('Miembro con lección a medias: «Continuar lección» en esa lección (aunque lleve unos días sin entrar o tenga dificultades)', async()=>{
+    const { page, ctx, errs } = await open({ member: true, sessions: [ses(5)], prog: { pronombres: st(1, 5, { l2: { idx: 3, stage: 'learn' } }) }, profile: { days_since_practice: 5, last_practice_at: 'x', difficulties: [{ tema: 'pasado-irregulares', label: 'Verbos irregulares', fails: 4, answers: 6 }] } });
     const m = await principal(page);
     assert.strictEqual(m.href, 'academia.html#/curso/pronombres/leccion/2'); assert(/Continuar lección/.test(m.text)); assert(/a medias/.test(m.card), m.card);
+    assert.deepStrictEqual(errs, []); await ctx.close();
+  });
+  await test('Miembro inactivo 7+ días (5 dic 2026): 5 minutos personalizados con su dificultad, antes que la lección a medias', async()=>{
+    const { page, ctx, errs } = await open({ member: true, sessions: [ses(9)], prog: { pronombres: st(1, 9, { l2: { idx: 3, stage: 'learn' } }) }, profile: { days_since_practice: 9, last_practice_at: 'x', difficulties: [{ tema: 'pasado-irregulares', label: 'Verbos irregulares', fails: 4, answers: 6 }] } });
+    const m = await principal(page);
+    assert.strictEqual(m.href, 'plan-estudio.html?tema=pasado-irregulares&empezar=1&duracion=rapida'); assert(/Empezar mis 5 minutos/.test(m.text), m.text);
+    assert(/9 días sin practicar/.test(m.card) && /Verbos irregulares/.test(m.card), m.card);
     assert.deepStrictEqual(errs, []); await ctx.close();
   });
   await test('Miembro con curso casi terminado: «Terminar el curso» con la insignia como motivo', async()=>{

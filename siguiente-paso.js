@@ -5,6 +5,7 @@
    ejercicios gratis que le quedan hoy y, si se pudo leer, el perfil del servidor (my_learning_profile).
    Orden (el primero que se cumple gana):
      1. first      alumno nuevo (sin práctica ni cursos)            -> su primera práctica corta, en su nivel
+     1b. retomar   miembro con 7+ días sin actividad                 -> 5 minutos de su repaso más útil (5 dic 2026)
      2. lesson     una lección a medias                              -> continuar esa lección
      3. finish     curso casi terminado (le faltan 1 o 2 lecciones)  -> terminarlo y ganar la insignia
         eval       lecciones completas, falta la evaluación          -> evaluación (solo si se pudieron leer las insignias)
@@ -19,7 +20,7 @@
    ========================================================= */
 (function(root){
   var FREE_COURSES = ['to-be', 'pasado-simple'];
-  var MIN_ANSWERS = 3, MIN_FAILS = 2, AWAY_DAYS = 3;
+  var MIN_ANSWERS = 3, MIN_FAILS = 2, AWAY_DAYS = 3, INACTIVE_DAYS = 7;
 
   function lessonHref(id, n){ return 'academia.html#/curso/' + id + '/leccion/' + n; }
   function daysBetween(from, to){
@@ -65,6 +66,26 @@
     var cAway = null;
     courses.forEach(function(c){ var d = daysBetween(c.lastDay, x.today); if(d !== null && (cAway === null || d < cAway)) cAway = d; });
     if(pAway !== null || cAway !== null) away = Math.min(pAway === null ? Infinity : pAway, cAway === null ? Infinity : cAway);
+
+    /* 1b. Miembro inactivo (7 días o más sin práctica ni lecciones; aprobado por Leo el 5 dic 2026): antes que una lección a medias,
+       que suele ser justo donde se detuvo, UNA sesión personalizada de 5 minutos con lo que más le conviene repasar. Sin correos. */
+    if(member && away !== null && away >= INACTIVE_DAYS){
+      var foco = null;
+      var rp = prof && prof.repaso_preparado;
+      if(rp && rp.label && /^[a-z0-9-]{1,60}$/.test(rp.tema || '')) foco = { tema: rp.tema, label: rp.label };
+      if(!foco && prof && Array.isArray(prof.difficulties)){
+        var d0 = prof.difficulties.filter(function(d){ return d && d.label && /^[a-z0-9-]{1,60}$/.test(d.tema || '') && (+d.answers || 0) >= MIN_ANSWERS && (+d.fails || 0) >= MIN_FAILS; })[0];
+        if(d0) foco = { tema: d0.tema, label: d0.label };
+      }
+      if(!foco && prof && Array.isArray(prof.temas)){
+        var t0 = prof.temas.filter(function(t){ return t && t.label && /^[a-z0-9-]{1,60}$/.test(t.tema || '') && (t.estado === 'repasar' || t.estado === 'repasar_pronto' || t.estado === 'por_confirmar'); })[0];
+        if(t0) foco = { tema: t0.tema, label: t0.label };
+      }
+      return { kind: 'retomar', inactivo: true, tema: foco ? foco.tema : undefined,
+        href: foco ? 'plan-estudio.html?tema=' + foco.tema + '&empezar=1&duracion=rapida' : shortPlan,
+        eyebrow: 'Te preparé 5 minutos', title: foco ? foco.label : 'Una sesión corta para volver', cta: 'Empezar mis 5 minutos',
+        why: 'Por qué: llevas ' + away + ' días sin practicar. ' + (foco ? 'Elegí lo que más te conviene repasar ahora, con ejercicios nuevos.' : 'Cinco minutos con ejercicios de tu nivel bastan para retomar.') };
+    }
 
     /* 2. Lección a medias */
     var mid = mostRecent(allowed.filter(function(c){ return c.inLesson && !c.finished; }));
@@ -180,7 +201,7 @@
        prof.temas.some(function(t){ return t && t.course === step.course.id && t.estado === 'dominado'; })){
       step.skip = { href: 'academia.html#/curso/' + step.course.id + '/evaluacion', text: 'Parece que ya dominas este tema: si quieres, presenta la evaluación y pasa al siguiente curso.' };
     }
-    if(step.kind !== 'done' && step.kind !== 'first'){
+    if(step.kind !== 'done' && step.kind !== 'first' && !step.inactivo){   // el alumno inactivo ve UNA sola propuesta
       var left = x && x.member ? Infinity : Math.max(0, +(x && x.freeLeft) || 0);
       var prep = preparadoFor(prof, !!(x && x.member), left);
       if(prep && prep.tema !== step.tema) step.preparado = prep;
@@ -190,6 +211,6 @@
     return step;
   }
 
-  var api = { decide: decide, preparadoFor: preparadoFor, FREE_COURSES: FREE_COURSES, MIN_ANSWERS: MIN_ANSWERS, AWAY_DAYS: AWAY_DAYS };
+  var api = { decide: decide, preparadoFor: preparadoFor, FREE_COURSES: FREE_COURSES, MIN_ANSWERS: MIN_ANSWERS, AWAY_DAYS: AWAY_DAYS, INACTIVE_DAYS: INACTIVE_DAYS };
   if(typeof module !== 'undefined' && module.exports) module.exports = api; else root.SiguientePaso = api;
 })(typeof window !== 'undefined' ? window : globalThis);
