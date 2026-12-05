@@ -16,7 +16,7 @@
     pls: 'por favor', plis: 'por favor', xfa: 'por favor', tqm: '', ntp: '', bn: 'bien', msj: 'mensaje', grax: 'gracias', grs: 'gracias', ps: 'pues',
     aplicasion: 'aplicacion', aplicacio: 'aplicacion', aplicaion: 'aplicacion', apk: 'app', apps: 'app', aplicaciones: 'aplicacion', playstore: 'play store',
     googleplay: 'google play', iphon: 'iphone', ipone: 'iphone', aifon: 'iphone', androi: 'android', mercadopago: 'mercado pago', paipal: 'paypal', paypa: 'paypal',
-    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles',
+    loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', q: 'que', ke: 'que', k: 'que', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles',
     kuando: 'cuando', cuamdo: 'cuando', kual: 'cual', kuales: 'cuales', tobe: 'to be', diferensia: 'diferencia', esplicame: 'explicame', xplicame: 'explicame', explicme: 'explicame' };
 
   function norm(s) {
@@ -273,6 +273,27 @@
       var ens = String(d[1]).split('|').map(minus), ejs = Array.isArray(d[3]) ? d[3] : (d[3] ? [[d[3], d[4] || '']] : []);
       var texto = '«' + d[2] + '» en inglés se dice «' + ens[0] + '»' + (ens[1] ? ' (también «' + ens[1] + '»)' : '') + '.';
       return { texto: texto, ej: ejs.slice(0, 1), mas: ejs.slice(1), tipo: 'diccionario', palabra: { es: d[2], en: ens[0] } };
+    }
+    return buscarParecida(obj, dic);
+  }
+  // Faltas de ortografía en la palabra (5 dic 2026: «baso», «vazo», «basso», «platto»): se compara por cómo SUENA en español
+  // (b/v, s/z/c, h muda, ll/y, letras dobles) y, si no aparece, con una letra de diferencia en palabras largas.
+  // Solo si hay UNA palabra posible; si hay dudas, no adivina (null) y Riso sigue con su camino de siempre.
+  function suena(w) {
+    return String(w).replace(/ch/g, '#').replace(/h/g, '').replace(/#/g, 'ch').replace(/v/g, 'b').replace(/z/g, 's')
+      .replace(/c([ei])/g, 's$1').replace(/qu([ei])/g, 'k$1').replace(/c/g, 'k').replace(/ll/g, 'y').replace(/rr/g, 'R').replace(/([a-z])\1+/g, '$1');   // la rr se respeta: pero ≠ perro, caro ≠ carro
+  }
+  function buscarParecida(obj, dic) {
+    if (!obj || obj.indexOf(' ') >= 0 || obj.length < 3) return null;
+    var so = suena(obj), cand = [];
+    for (var i = 0; i < dic.length; i++) { var w = dic[i][0]; if (w.indexOf(' ') < 0 && suena(w) === so && cand.indexOf(w) < 0) cand.push(w); }
+    if (!cand.length && obj.length >= 5) {
+      for (var j = 0; j < dic.length; j++) { var w2 = dic[j][0]; if (w2.indexOf(' ') < 0 && w2.length >= 5 && dist(obj, w2, 1) <= 1 && cand.indexOf(w2) < 0) cand.push(w2); }
+    }
+    if (cand.length !== 1 || cand[0] === obj) return null;
+    for (var k = 0; k < dic.length; k++) if (dic[k][0] === cand[0]) {
+      var d = dic[k], ens = String(d[1]).split('|').map(minus), ejs = Array.isArray(d[3]) ? d[3] : (d[3] ? [[d[3], d[4] || '']] : []);
+      return { texto: 'Entendí «' + String(d[2]).toLowerCase() + '». «' + d[2] + '» en inglés se dice «' + ens[0] + '»' + (ens[1] ? ' (también «' + ens[1] + '»)' : '') + '.', ej: ejs.slice(0, 1), mas: ejs.slice(1), tipo: 'diccionario', palabra: { es: d[2], en: ens[0] }, corregida: obj };
     }
     return null;
   }

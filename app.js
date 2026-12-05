@@ -9994,6 +9994,11 @@ function freeFirstOfferEligible(allowAtLimit){
   try{
     if(_leoAccessTier !== 'free' || !freeAcctId() || window.__leoMemberVerified === true) return false;
     if(!LS_P.getItem('leo_first_session_evt') || LS_P.getItem(FIRST_OFFER_KEY)) return false;
+    // 5 dic 2026: la bandera de primera sesión existe desde antes que esta invitación, así que una cuenta veterana la tenía puesta y
+    // veía «¡Terminaste tu primera práctica!» semanas después (y eso le quitaba la oferta personal ese día). Solo cuentas cuyo
+    // primer ejercicio fue hace menos de 3 días.
+    const fa = Date.parse((_leoAccessProfile && _leoAccessProfile.free_first_exercise_at) || '');
+    if(!fa || Date.now() - fa > 3 * 864e5) return false;
     return allowAtLimit === true || !freeDailyLimitReached();   // en la pantalla de inicio de práctica, con el cupo agotado no se ofrece; en el resumen sí (es su único mensaje comercial)
   }catch(e){ return false; }
 }
@@ -10135,10 +10140,12 @@ function ofertaPersonalHtml(o){
     + '<p class="dg-small"><strong>Todo por US$2 al mes.</strong></p>'
     + link('Ver mi membresía', 'btn btn-primary btn-sm dg-offer-btn');
 }
-async function hydrateOfertaPersonal(){
+async function hydrateOfertaPersonal(intento){
   try{
     const card = document.querySelector('[data-daily-goal] [data-offer-generic]');
-    if(!card || card.dataset.oferta) return;
+    // La meta diaria puede pintarse un instante después (otra pantalla la redibuja): se reintenta unas veces antes de rendirse.
+    if(!card){ const n = (intento || 0) + 1; if(n <= 6) setTimeout(() => hydrateOfertaPersonal(n), 400); return; }
+    if(card.dataset.oferta) return;
     card.dataset.oferta = '1';
     const sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
     if(!sb) return;

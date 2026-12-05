@@ -87,6 +87,13 @@ test('con Academia apagada no promete cursos; al llegar al límite no se muestra
   const d = mk('u5', { count:6 }); d.localStorage.setItem('leo_first_session_evt@@u:u5', '1');
   assert.strictEqual(d.__t.freeFirstOfferHtml(null), '');
 });
+test('cuenta veterana (primer ejercicio hace semanas) con la bandera vieja puesta: NO ve «tu primera práctica» (5 dic 2026)', ()=>{
+  const c = mk('v1', { firstAt: new Date(Date.now() - 30 * 864e5).toISOString() }); c.localStorage.setItem('leo_first_session_evt@@u:v1', '1');
+  assert.strictEqual(c.__t.freeFirstOfferEligible(), false);
+  assert.strictEqual(c.__t.freeFirstOfferHtml([{ isCorrect:true }], { atLimit:true }), '');
+  const n = mk('v2', { firstAt: new Date(Date.now() - 2 * 864e5).toISOString() }); n.localStorage.setItem('leo_first_session_evt@@u:v2', '1');
+  assert.strictEqual(n.__t.freeFirstOfferEligible(), true, 'una cuenta de 2 días sigue viéndola');
+});
 test('miembros no la ven', ()=>{
   const c = mk('u6'); c.localStorage.setItem('leo_first_session_evt@@u:u6', '1'); c.__leoMemberVerified = true;
   assert.strictEqual(c.__t.freeFirstOfferHtml(null), '');

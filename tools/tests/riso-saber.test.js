@@ -292,6 +292,13 @@ t('«¿en qué estoy fallando?» responde con el perfil (y no inventa)', () => {
   assert.ok(/no pude revisar/.test(S.respuestaDificultades(null, 'gratis').texto));
 });
 // ---- 3 dic 2026 (noche): casos reales de riso_sin_respuesta y batería 6 a ciegas ----
+t('faltas en la palabra (5 dic 2026): suena igual -> la entiende y lo dice; con dudas o rr distinta, no adivina', () => {
+  for (const q of ['komo se dise basso', 'como se dice baso', 'como se dise vazo en ingles']) assert.ok(/Entendí «vaso».*glass/.test((S.traducir(q) || {}).texto || ''), q);
+  assert.ok(/car/.test((S.traducir('como se dice karro') || {}).texto || ''));
+  assert.strictEqual(S.traducir('como se dice pero'), null);            // pero ≠ perro: la rr se respeta
+  assert.ok(/expensive/.test(S.traducir('como se dice caro').texto) && !/Entendí/.test(S.traducir('como se dice caro').texto));
+  assert.strictEqual(S.traducir('como se dice desfibrilador'), null);
+});
 t('«cmo s dice vaso» (real): la «s» suelta se entiende como «se»', () => {
   assert.strictEqual(S._int.norm('cmo s dice vaso'), 'como se dice vaso');
   assert.ok(/glass/.test((S.traducir('cmo s dice vaso') || {}).texto || ''));
