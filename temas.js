@@ -87,7 +87,7 @@ const TEMAS = [
   /* ---- presente continuo ---- */
   { id:'presente-continuo', prereq:['to-be-presente'], label:'Presente continuo', family:'continuo', article:'articulo-presente-continuo.html', glossary:null, topics:[`Presente continuo (I am ___ing)`] },
   { id:'pasado-continuo', prereq:['presente-continuo', 'was-were'], label:'Pasado continuo', family:'continuo', article:'articulo-pasado-continuo.html', glossary:null,
-    topics:[`Pasado continuo (was / were + -ing)`, `Pasado continuo: preguntas y sujetos`],
+    topics:[`Pasado continuo (was / were + -ing)`, `Pasado continuo: preguntas y sujetos`, `Pasado continuo: más práctica`],
     micros:[
       { id:'pasado-cont-was-were-ing', active:true, label:'Pasado continuo: was o were + verbo con -ing', lesson:{ article:'articulo-pasado-continuo.html', anchor:'estructura-pasado-continuo' } }
     ] },
@@ -448,7 +448,7 @@ const ARTICLE_QUIZ_CATALOG = {
   "gerundio-e-infinitivo": { tema:"gerundios-infinitivos", quizzes:{"grammarQuiz":4} },
   "have-y-has-en-ingles": { tema:"verbo-have", quizzes:{"grammarQuiz":6} },
   "in-on-at": { tema:"in-on-at", quizzes:{"prepQuiz1":7,"prepQuiz2":6,"prepQuiz3":7} },
-  "pasado-continuo": { tema:"pasado-continuo", quizzes:{"grammarQuiz":4} },
+  "pasado-continuo": { tema:"pasado-continuo", quizzes:{"grammarQuiz":4,"quizPasadoContinuo2":12} },
   "presente-continuo": { tema:"presente-continuo", quizzes:{"grammarQuiz":10,"questionsQuiz":6} },
   "pronombres-personales-ingles": { tema:"pronombres", quizzes:{"grammarQuiz":4} },
   "question-tags-ingles": { tema:"question-tags", quizzes:{"grammarQuiz":10} },

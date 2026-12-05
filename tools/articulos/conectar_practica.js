@@ -29,7 +29,7 @@ const PLAN = {
   'articulo-numeros-en-ingles.html': T('vocab-numeros', 'los números'),
   'articulo-condicionales-1-y-2.html': T('condicionales', 'los condicionales', 'medio'), // en Fácil solo hay 1 ejercicio gratis; en Medio (B1) hay 4
   'articulo-conectores-ingles.html': G('practica.html?skill=grammar'),
-  'articulo-pasado-continuo.html': G('practica.html?skill=grammar'),
+  'articulo-pasado-continuo.html': T('pasado-continuo', 'el pasado continuo'), // 5 dic (bloque 8): 4 ejercicios gratis nuevos en Fácil
   'articulo-sustantivos-contables-incontables.html': G('practica.html?skill=grammar'),
   'articulo-contracciones-ingles.html': G('practica.html?skill=grammar'),
   'articulo-errores-comunes.html': G('practica.html?skill=grammar'),
