@@ -643,7 +643,7 @@ function initOnboarding(onSaved, onbOpts){
         </select>
       </div>
       <button class="btn btn-primary btn-block" id="onbSubmit">${ctaText}</button>
-      <p class="gate-hint" style="margin-top:14px;"><a href="#" id="onbSkip" style="color:var(--ink-faint);font-weight:600;">Saltar por ahora</a></p>
+      <p class="gate-hint" style="margin-top:14px;">${(onbOpts && onbOpts.academia) ? '<a href="academia.html" id="onbAcademia" style="color:var(--ink-soft);font-weight:600;">Prefiero explorar la Academia</a> · ' : ''}<a href="#" id="onbSkip" style="color:var(--ink-faint);font-weight:600;">Saltar por ahora</a></p>
     </div>`;
   document.body.appendChild(overlay);
 
@@ -662,6 +662,7 @@ function initOnboarding(onSaved, onbOpts){
     const saved = pushProfileToCloud({ level: profile.level, onboarded_at: new Date().toISOString(), level_source: profile.src }, explicitLevel ? profile.level : null);
     overlay.remove();
     if(typeof onSaved === 'function') onSaved(profile, !!explicitLevel, saved);
+    return saved;
   }
   overlay.querySelector('#onbSubmit').addEventListener('click', ()=>{
     const name = overlay.querySelector('#onbName').value.trim();
@@ -669,6 +670,14 @@ function initOnboarding(onSaved, onbOpts){
     const obj = overlay.querySelector('#onbObjetivo');
     if(obj && obj.value && typeof LeoBackend !== 'undefined' && LeoBackend.saveObjetivo){ try{ LeoBackend.saveObjetivo(obj.value); }catch(e){} }
     finish({ name: name || '', level: levelInput ? levelInput.value : 'facil', createdAt: Date.now() }, true);
+  });
+  // «Prefiero explorar la Academia» (5 dic 2026): cuenta como saltar (nivel Fácil provisional) y lleva a la Academia.
+  const onbAcademia = overlay.querySelector('#onbAcademia');
+  if(onbAcademia) onbAcademia.addEventListener('click', (e)=>{
+    e.preventDefault();
+    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('onboarding_academia'); }catch(err){}
+    const saved = finish({ name:'', level:'facil', skipped:true, createdAt: Date.now() });
+    Promise.race([Promise.resolve(saved).catch(()=>{}), new Promise(r => setTimeout(r, 1500))]).then(()=>{ window.location.href = 'academia.html'; });
   });
   overlay.querySelector('#onbSkip').addEventListener('click', (e)=>{
     e.preventDefault();
@@ -10881,10 +10890,23 @@ function initFreePractice({ levelsEl, tabsEl, headEl, bodyEl }){
   }
   function renderCurrent(){
     renderHead();
+    rememberGuestPractice();
     const run = RUNNERS[currentSkill] || runFreeGrammarSession;
     run({ container: bodyEl, level: currentLevel, onOtherSkill: tryAnotherSkill, temaId: (focusTema && (TEMA_SKILL_KEY[TEMA_BY_ID[focusTema].skill] || 'gramatica') === currentSkill) ? focusTema : null, askedLevel });
   }
 
+  /* 5 dic 2026: recuerda dónde practica el VISITANTE (habilidad, nivel y tema), para que, si crea su cuenta desde otra página
+     (menú, inicio) sin ?volver=, miembros.html lo regrese a esa misma práctica en vez de empezar de cero. Solo la dirección
+     de la práctica y la hora; ningún dato personal. Las cuentas no lo necesitan: su avance ya se guarda. */
+  function rememberGuestPractice(){
+    try{
+      if(_leoAccessTier === 'free' || _leoAccessTier === 'member') return;
+      const sk = Object.keys(SKILL_URL_TO_KEY).find(k => SKILL_URL_TO_KEY[k] === currentSkill) || 'grammar';
+      const tema = (focusTema && (TEMA_SKILL_KEY[TEMA_BY_ID[focusTema].skill] || 'gramatica') === currentSkill) ? focusTema : '';
+      const u = leoSafeVolver('practica.html?skill=' + sk + (tema ? '&tema=' + tema : '') + '&level=' + currentLevel);
+      if(u) localStorage.setItem('leo_ultima_practica', JSON.stringify({ u: u, t: Date.now() }));
+    }catch(e){}
+  }
   const onPickLevel = (lvl)=>{ currentLevel = lvl; askedLevel = lvl; renderCurrent(); focusTabs(); };
   renderLevelSelector(levelsEl, currentLevel, onPickLevel);
   renderTabs();

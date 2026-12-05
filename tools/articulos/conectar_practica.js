@@ -14,7 +14,7 @@ const MARCA = '<!-- practica-articulo:auto -->';
 // La práctica gratis solo enfoca el tema en la pestaña de su habilidad (app.js), así que el enlace siempre lleva ?skill=.
 const SKILL = tema => /^vocab-/.test(tema) ? 'vocabulary' : /^listening-/.test(tema) ? 'listening' : 'grammar';
 const T = (tema, label, nivel) => ({ href: 'practica.html?skill=' + SKILL(tema) + '&tema=' + tema + (nivel ? '&level=' + nivel : ''), t: 'Practica ' + label + ' ahora, gratis', p: 'Ejercicios cortos con la explicación de cada respuesta, sin registrarte.', b: 'Practicar gratis', ev: 'tema' });
-const G = (href, t) => ({ href, t: t || 'Practica lo que acabas de leer', p: '6 ejercicios gratis al día, con la explicación de cada respuesta y sin registrarte.', b: 'Practicar gratis', ev: 'general' });
+const G = (href, t) => ({ href, t: t || 'Practica lo que acabas de leer', p: 'Ejercicios cortos con la explicación de cada respuesta. Empiezas sin registrarte; con tu cuenta gratis tienes 6 cada día.', b: 'Practicar gratis', ev: 'general' });
 const TRABAJO = { href: 'examen-ingles-para-trabajo.html', t: '¿Tienes una entrevista o una prueba pronto?', p: 'Pon a prueba tu inglés para el trabajo con 20 preguntas y respuestas explicadas, gratis.', b: 'Hacer el examen gratis', ev: 'examen-trabajo' };
 const CALL = { href: 'articulo-examen-ingles-call-center.html', t: '¿Vas a una prueba de call center?', p: 'Practica con el examen de inglés para call center: gramática, vocabulario y listening con respuestas explicadas.', b: 'Hacer el examen gratis', ev: 'examen-call-center' };
 const PLAN = {

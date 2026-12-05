@@ -40,6 +40,7 @@ tools/e2e/.auth/
 # Temporales de generacion de audio (Kokoro/Edge TTS) y notas locales de Site Health
 *.tmp*.mp3
 tools/site-health/DEVLOG.txt
+INDEXACION_SEARCH_CONSOLE.md
 tools/.kokoro-models/
 
 tools/leo-ai-eval/out/

@@ -672,7 +672,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="inicio-alumno.js?v=20261219d"></script>
 <script src="siguiente-paso.js?v=20261219d"></script>
 <script src="sonidos-data.js?v=20261211a"></script>
-<script src="app.js?v=20261220a"></script>
+<script src="app.js?v=20261221a"></script>
 <script src="backend.js?v=20261204o"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -1031,6 +1031,16 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   function irAlDestino(conMarcaCuentaNueva){
     window.location.href = volverDestino + (conMarcaCuentaNueva ? (volverDestino.indexOf('?') === -1 ? '?' : '&') + 'cuenta=nueva' : '');
   }
+  // Práctica del visitante en las últimas 24 h (la guarda practica.html), solo si de verdad respondió algún ejercicio.
+  function ultimaPracticaReciente(){
+    try{
+      if(!localStorage.getItem('leo_first_practice_day')) return '';
+      const u = JSON.parse(localStorage.getItem('leo_ultima_practica') || 'null');
+      if(!u || !u.u || !(Date.now() - Number(u.t) < 864e5)) return '';
+      const v = typeof leoSafeVolver === 'function' ? leoSafeVolver(String(u.u)) : '';
+      return (v && v.split('?')[0] === 'practica.html') ? v : '';
+    }catch(e){ return ''; }
+  }
   async function afterAuthSuccess(fromSignup){
     hasSession = true;
     const profile = await LeoBackend.getMemberProfile();
@@ -1061,6 +1071,16 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       }
       if(wantsPay()){ goToPaymentAuto(); return; } // vino de un botón "Hazte miembro": directo al pago
       if(planView){ showPlanView(); return; }
+      /* 5 dic 2026 (aprobado por Leo): si venía practicando como visitante en las últimas 24 h y creó la cuenta desde otra
+         página (sin ?volver=), sigue en esa misma práctica (habilidad, nivel y tema que guardó practica.html). */
+      const continuar = ultimaPracticaReciente();
+      if(continuar){
+        try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('signup_continua_practica', { destino: continuar.split('?')[0] }); }catch(e){}
+        authBtn.disabled = true;
+        authBtn.textContent = '¡Cuenta creada! Volviendo a tu práctica...';
+        setTimeout(function(){ window.location.href = continuar + (continuar.indexOf('?') === -1 ? '?' : '&') + 'cuenta=nueva'; }, 700);
+        return;
+      }
       /* 30-nov: una cuenta recién creada sin otro destino va a su Inicio gratis (aprender primero). La membresía sigue
          a un toque en el menú («Membresía») y en el Inicio, sin pantalla de pago antes de empezar. */
       showMemberPreview(profile);
@@ -1743,7 +1763,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('onboarding_primera_accion', { level: p && p.level, destino: href.split('?')[0] }); }catch(e){}
       // Se espera (como máximo 1,5 s) a que la nube guarde el nivel y la bienvenida, para no perderlos al cambiar de página.
       Promise.race([Promise.resolve(guardado).catch(()=>{}), new Promise(r => setTimeout(r, 1500))]).then(()=>{ window.location.href = href; });
-    }, { cta: 'Empezar mi primera práctica' });
+    }, { cta: 'Empezar mi primera práctica', academia: true });
   }
 </script>
 <script>
