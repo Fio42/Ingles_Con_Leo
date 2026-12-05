@@ -21,5 +21,5 @@
       })})
     })
   }
-  document.querySelectorAll('#grammarQuiz, #comparisonQuiz, #thereQuiz, #articlesQuiz, #countableQuiz, #questionsQuiz').forEach(init);
+  document.querySelectorAll('#grammarQuiz, #comparisonQuiz, #thereQuiz, #articlesQuiz, #countableQuiz, #questionsQuiz, [data-quiz]').forEach(init);
 })();

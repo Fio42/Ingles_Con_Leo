@@ -30,5 +30,9 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+/* 4 dic 2026: solo el sitio real manda eventos. Las pruebas locales (localhost, 127.0.0.1) mandaban cientos de eventos
+   al mismo Pixel y se mezclaban con los datos reales de la campaña. */
+if(/(^|\.)inglesconleo\.com$/.test(location.hostname)){
 fbq('init', '2182739922655837');
 fbq('track', 'PageView');
+}
