@@ -141,6 +141,52 @@ const ses = (ago) => ({ skill: 'gramatica', level: 'facil', date: day(ago), star
     assert(/Vas mejorando en Question tags/.test(t) && !/ya no te cuesta/.test(t), 'mejora de hoy (vas bien, sin exagerar): ' + t);
     assert.deepStrictEqual(errs, []); await ctx.close();
   });
+  /* Segundo día (4 dic 2026): lo que el resumen promete «para mañana» aparece al volver como tarjeta propia. */
+  const RP = { tema: 'much-many', label: 'Much y many', estado: 'repasar', cuando: 'hoy', de_ayer: true, de_hoy: false };
+  const AYER = (extra) => PROF(Object.assign({ practiced_today: false, days_since_practice: 1, repaso_preparado: RP }, extra || {}));
+  for (const w of [375, 1280]) for (const theme of ['dark', 'light']) {
+    await test(`Segundo día miembro ${w}px ${theme}: tarjeta «Te lo preparé ayer» arriba de la clase, sin extra`, async () => {
+      const { page, ctx, errs } = await open({ member: true, profile: AYER(), sessions: [ses(1)], w, theme });
+      if(theme === 'light'){ await page.evaluate(() => { if(window.ICL_V2 && ICL_V2.setTheme) ICL_V2.setTheme('light'); else document.documentElement.setAttribute('data-theme', 'light'); }); await page.waitForTimeout(300); }
+      const r = await page.evaluate(() => { const c = document.querySelector('.v2-prep'); const m = document.querySelector('#v2Mission'); const b = c && c.querySelector('a[data-prep]');
+        return c && { visible: c.offsetParent !== null, text: c.innerText.replace(/\s+/g, ' '), href: b && b.getAttribute('href'), antes: !!(m && (c.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          extras: document.querySelectorAll('a[data-extra]').length, sw: document.documentElement.scrollWidth - window.innerWidth,
+          fg: getComputedStyle(c.querySelector('.v2-prep__t')).color, bg: getComputedStyle(c).backgroundColor }; });
+      assert(r && r.visible, 'tarjeta visible');
+      assert(/Te lo preparé ayer/i.test(r.text) && /Much y many/.test(r.text) && /Ayer te costó un poco/.test(r.text) && /Empezar mi repaso/.test(r.text), r.text);
+      assert.strictEqual(r.href, 'plan-estudio.html?tema=much-many&empezar=1&duracion=rapida');
+      assert(r.antes, 'la tarjeta va antes de la clase de hoy'); assert.strictEqual(r.extras, 0, 'un repaso a la vez'); assert(r.sw <= 1, 'desborde ' + r.sw);
+      assert.notStrictEqual(r.fg, r.bg, 'texto legible'); noBroken(r.text); assert.deepStrictEqual(errs, []);
+      await page.screenshot({ path: `/tmp/segundo-dia-miembro-${w}-${theme}.png` }); await ctx.close();
+    });
+  }
+  await test('Segundo día gratis con ejercicios: tarjeta a practica.html (dentro de sus 6); 6 de 6: sin tarjeta', async () => {
+    const a = await open({ member: false, profile: AYER({ member: false }), sessions: [ses(1)], freeUsed: 0 });
+    const href = await a.page.evaluate(() => { const b = document.querySelector('.v2-prep a[data-prep]'); return b && b.offsetParent !== null ? b.getAttribute('href') : null; });
+    assert.strictEqual(href, 'practica.html?tema=much-many'); assert.deepStrictEqual(a.errs, []);
+    await a.page.screenshot({ path: '/tmp/segundo-dia-gratis-375.png', fullPage: true }); await a.ctx.close();
+    const b = await open({ member: false, profile: AYER({ member: false }), sessions: [ses(1)], freeUsed: 6 });
+    assert.strictEqual((await b.page.$$('.v2-prep')).length, 0); await b.ctx.close();
+  });
+  for (const theme of ['dark', 'light']) await test(`Resumen ${theme}: «Para mañana» con el mismo tema; gratis recuerda sus ejercicios; sin tema, continuidad`, async () => {
+    const run = async (prof, member) => {
+      const { page, ctx, errs } = await open({ member, profile: prof, sessions: [ses(0)], freeUsed: member ? 0 : 3, theme });
+      if(theme === 'light') await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+      await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<div class="session-summary"><h2>Listo</h2><p class="summary-score">5 de 6</p></div>'; document.body.appendChild(d); window.ICLProgresoHoy(); window.ICLProgresoHoy(); });
+      await page.waitForTimeout(1500);
+      const r = await page.evaluate(() => ({ n: document.querySelectorAll('.progreso-manana').length, t: [...document.querySelectorAll('.progreso-manana')].map(b => b.innerText.replace(/\s+/g, ' ')).join('|'),
+        sw: document.documentElement.scrollWidth - window.innerWidth }));
+      await page.screenshot({ path: `/tmp/segundo-dia-resumen-${member ? 'm' : 'g'}-${theme}.png`, fullPage: true });
+      assert.deepStrictEqual(errs, []); await ctx.close(); return r;
+    };
+    const m = await run(PROF({ repaso_preparado: Object.assign({}, RP, { cuando: 'manana', de_hoy: true, de_ayer: false }) }), true);
+    assert.strictEqual(m.n, 1, 'una sola vez aunque se llame dos veces');
+    assert(/Para mañana/i.test(m.t) && /repaso corto de Much y many/.test(m.t) && /Hoy te costó un poco/.test(m.t) && !/ejercicios gratis/.test(m.t), m.t);
+    const g = await run(PROF({ member: false, repaso_preparado: Object.assign({}, RP, { estado: 'por_confirmar', cuando: 'manana' }) }), false);
+    assert(/Un error no basta/.test(g.t) && /tus ejercicios gratis/.test(g.t) && !/te cuesta\./.test(g.t), g.t);
+    const n = await run(PROF({ repaso_preparado: null }), true);
+    assert(/Seguimos justo donde te quedaste/.test(n.t), n.t); noBroken(m.t + g.t + n.t); assert(m.sw <= 1);
+  });
   await browser.close(); srv.close();
   console.log(`\n${passed} ok, ${failed} fallan`); process.exit(failed ? 1 : 0);
 })();

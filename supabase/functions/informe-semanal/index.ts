@@ -28,6 +28,15 @@ function html(r: any): string {
 ${tabla('Alumnos', fila('Registros nuevos', w.registros, delta('registros')) + fila('Practicaron (activación)', pct(w.practicaron, w.registros), w.practicaron + ' de ' + w.registros) + fila('Volvieron al día siguiente (D1)', pct(w.d1, w.registros), String(w.d1)) + fila('Alumnos activos', w.alumnos_activos, delta('alumnos_activos')))}
 ${tabla('Membresías', fila('Miembros hoy', r.miembros_hoy) + fila('Nuevos miembros', w.nuevos_miembros, delta('nuevos_miembros')) + fila('Bajas', w.bajas, delta('bajas')) + fila('Crecimiento neto', w.neto) + fila('Miembros activos en la semana', w.miembros_activos) + fila('Miembros sin practicar 14+ días', r.miembros_inactivos_14d))}
 ${tabla('Personalización y seguimiento', fila('Sesiones por alumno activo', w.sesiones_por_activo ?? '-', 'antes: ' + (prev.sesiones_por_activo ?? '-')) + fila('Activos que practicaron 2+ días', (w.pct_activos_2_dias ?? '-') + ' %', 'antes: ' + (prev.pct_activos_2_dias ?? '-') + ' %') + fila('Temas que mejoraron', w.mejoras_tema) + fila('Seguimientos enviados', w.seguimientos_enviados, (w.seguimientos_volvieron || 0) + ' volvieron a practicar') + fila('Pagos rechazados de alumnos nuevos', w.pagos_rechazados, (w.pagos_recuperados || 0) + ' recuperados'))}
+${tabla('Días de práctica, pagos y permanencia', (() => {
+  const g = r.dias_gratis_60d || {}, pm = (r.permanencia_segun_practica_mes1 || []) as any[], b = r.bajas_90d || {}
+  const f1 = fila('Practicaron 1 día gratis y pagaron (60 días)', pct(g.un_dia_pagaron || 0, g.un_dia || 0), (g.un_dia_pagaron || 0) + ' de ' + (g.un_dia || 0))
+  const f2 = fila('Volvieron otro día gratis y pagaron después', pct(g.dos_o_mas_pagaron || 0, g.dos_o_mas || 0), (g.dos_o_mas_pagaron || 0) + ' de ' + (g.dos_o_mas || 0))
+  const f3 = pm.map((x) => fila('Miembros con ' + String(x.practica_mes1).replace('dias', 'días') + ' de práctica el 1er mes que siguen', pct(x.siguen, x.miembros), x.siguen + ' de ' + x.miembros)).join('')
+  const f4 = fila('Bajas en 90 días', b.total ?? 0, (b.por_pago_fallido ?? 0) + ' por pago fallido · ' + (b.practicaron_0_1_dias_como_miembro ?? 0) + ' practicaron 0-1 días')
+  const f5 = fila('Miembros nuevos (7-30 días) con 0-1 días de práctica', r.miembros_nuevos_sin_practicar_7d ?? 0, 'en riesgo')
+  return f1 + f2 + f3 + f4 + f5
+})())}
 ${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
 <h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
 <table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>

@@ -47,6 +47,8 @@
   function whyLine(t){ return t ? '<p class="v2-next__why">' + esc(t) + '</p>' : ''; }
   /* 4 dic 2026: felicitación con evidencia y UN repaso/confirmación corto (ver siguiente-paso.js). Discreto, debajo de la acción principal. */
   function extrasLine(step){ var o = ''; if(step && step.cheer && step.cheer.text) o += '<p class="v2-next__why v2-next__cheer" data-cheer="' + esc(step.cheer.tema || '') + '">' + esc(step.cheer.text) + '</p>'; if(step && step.skip && step.skip.href) o += '<a class="v2-next__alt" data-skip href="' + esc(step.skip.href) + '">' + esc(step.skip.text) + '</a>'; if(step && step.extra && step.extra.href) o += '<a class="v2-next__alt" data-extra="' + esc(step.extra.kind) + '" href="' + esc(step.extra.href) + '">' + esc(step.extra.text) + '</a>'; return o; }
+  /* Repaso preparado (4 dic 2026): tarjeta propia al volver, con el tema que el resumen prometió «para mañana» (siguiente-paso.js). */
+  function prepHTML(step){ var r = step && step.preparado; if(!r || !r.href) return ''; return '<section class="v2-prep" data-preparado="' + esc(r.tema) + '" aria-labelledby="v2PrepT"><span class="v2-prep__eyebrow">' + esc(r.eyebrow) + '</span><h2 id="v2PrepT" class="v2-prep__t">' + esc(r.title) + '</h2><p class="v2-prep__why">' + esc(r.why) + '</p><a class="btn btn--lg btn--block" data-prep href="' + esc(r.href) + '">' + esc(r.cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>'; }
   function levelLabel(){ try{ var m = LEVEL_META[getUserLevel()]; return m ? m.label + ' ' + m.range : ''; }catch(e){ return ''; } }
   /* Fase 2 del rediseño (dark first): composición propia de Inglés con Leo.
      Izquierda (o arriba en el teléfono): la clase de hoy con Profe Leo, el emblema del curso y sus lecciones como un
@@ -113,7 +115,7 @@
       : metDone ? 'Hoy ya cumpliste tu meta. Lo que sumes es extra.'
       : p.practicedToday ? 'Buen ritmo hoy. Sigue donde lo dejaste.' : 'Una clase corta ya cuenta para hoy.';
     var mission;
-    if(step) mission = missionHTML(step, acad, won, routeDone, mis);
+    if(step) mission = prepHTML(step) + missionHTML(step, acad, won, routeDone, mis);
     else if(nx && nx.state !== 'done'){
       var href = 'academia.html#/curso/' + nx.c.id + '/leccion/' + nx.n;
       var eyebrow = nx.state === 'start' ? (fresh ? 'Tu primera clase' : 'Empieza aquí') : (back ? 'Retoma donde lo dejaste' : 'Tu clase de hoy');
@@ -338,11 +340,11 @@
           if(pk){
             var c = pk.course, n = pk.n || Math.min(c.done + 1, c.total), principal = freeStepIsCourse() || !hoyPrimario;
             var btnCls = pk.kind === 'eval' ? 'btn--award' : principal ? 'btn--hero' : 'btn--secondary';
-            slot.innerHTML = K.px('<section class="v2-next v5-mision" id="v2Mission" data-paso="' + pk.kind + '" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 112 }) + '</div>' +
+            slot.innerHTML = K.px(prepHTML(freeStep) + '<section class="v2-next v5-mision" id="v2Mission" data-paso="' + pk.kind + '" aria-labelledby="v2MissionT"><div class="v5-mision__art" aria-hidden="true">' + K.emblem(c.id, { shape: shapeOf(c.id), size: 112 }) + '</div>' +
               '<span class="v2-next__eyebrow">' + esc(pk.eyebrow) + '</span><h2 id="v2MissionT">' + esc(c.title) + '</h2>' + profe(pk.kind === 'eval' ? 'Lecciones completas · falta la evaluación' : 'Lección ' + n + ' de ' + c.total) + (pk.kind === 'eval' ? '' : segs(c, n)) +
               (pk.why ? whyLine(pk.why) : '') + extrasLine(pk) +
               '<a class="btn btn--lg btn--block ' + btnCls + '" href="' + esc(pk.href) + '" data-free-continuar' + (principal ? ' data-v2-principal' : '') + '>' + esc(pk.cta) + ' <span class="k-btn__go" aria-hidden="true">→</span></a></section>');
-          } else slot.innerHTML = '';
+          } else slot.innerHTML = prepHTML(freeStep) ? K.px(prepHTML(freeStep)) : '';
         }
         /* El curso elegido como paso principal sube antes que la meta de hoy (sin cambiar nada más de la pantalla) */
         var hoyEl = el.querySelector('.v2-hoy');

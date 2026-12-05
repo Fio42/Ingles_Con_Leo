@@ -375,3 +375,9 @@ main.v2-has-practice.v2-no-engine .home-hint{display:none!important}
 .k-scope .v2-hoy h2,.k-scope .v2-hoy .v2-hoy__why{max-width:none}
 /* 3 dic 2026: cuando la acción principal es una lección, la práctica de hoy queda secundaria: botón con borde blanco (contraste AA sobre el azul) */
 .k-scope .v2-hoy .k-btn--secondary{--k-b-bg:transparent;--k-b-lip:transparent;--k-b-fg:#fff;--k-b-glow:transparent;--k-b-hi:transparent;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:none}
+
+/* Repaso preparado (4 dic 2026): tarjeta del segundo día, arriba de la clase de hoy */
+.k-scope .v2-prep{border-radius:var(--k-r-xl);padding:18px 20px;background:var(--k-brand-tint);border:1px solid var(--k-brand);margin:0 0 14px}
+.k-scope .v2-prep__eyebrow{display:block;font-size:12px;font-weight:var(--k-fw-black);letter-spacing:.06em;text-transform:uppercase;color:var(--k-brand-text)}
+.k-scope .v2-prep__t{font-family:var(--k-font-display);font-size:1.25rem;line-height:1.2;margin:6px 0 4px;overflow-wrap:anywhere}
+.k-scope .v2-prep__why{margin:0 0 12px;font-size:var(--k-fs-sm);line-height:1.45}

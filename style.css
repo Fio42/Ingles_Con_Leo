@@ -2969,3 +2969,10 @@ html[data-theme="dark"] .pay-steps li.is-done{border-color:rgba(46,196,120,.45);
   .nav-links.mnav-open .nav-acc-signup{color:var(--blue);font-weight:800;}
 }
 .foot-lema{color:var(--blue);font-weight:800;margin-right:4px}
+
+/* «Para mañana» al final de la práctica (4 dic 2026, segundo día) */
+.progreso-manana{margin:6px auto 22px;max-width:520px;text-align:left;background:var(--blue-tint);border:1px solid var(--blue);border-radius:14px;padding:14px 16px}
+.progreso-manana .pm-eyebrow{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue-deep)}
+.progreso-manana p{margin:0;font-size:.95rem;line-height:1.5}
+.progreso-manana small{display:block;margin-top:6px;font-size:.82rem;opacity:.85}
+html:not([data-theme="light"]) .progreso-manana .pm-eyebrow{color:#9AABFF}

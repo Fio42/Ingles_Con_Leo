@@ -152,6 +152,23 @@
       href: member ? 'plan-estudio.html?tema=' + t.tema + '&empezar=1&duracion=rapida' : 'practica.html?tema=' + t.tema,
       text: (t.estado === 'repasar_pronto' ? 'También hoy: un repaso corto de ' : 'También hoy: 2 minutos para afianzar ') + t.label + '.' };
   }
+  /* Repaso preparado (4 dic 2026, prioridad de Leo: el segundo día de práctica). El servidor (learning_profile.repaso_preparado)
+     elige UN tema cuyo repaso vence hoy, con la misma agenda del medidor; al terminar la práctica anterior el alumno vio
+     «Para mañana: ...» con ese mismo tema. Al volver se muestra como tarjeta propia. Cuenta gratis: solo si le quedan
+     ejercicios hoy (el servidor ya filtró temas con práctica gratis en su nivel; va dentro de sus 6). */
+  function preparadoFor(prof, member, freeLeft){
+    var r = prof && prof.repaso_preparado;
+    if(!r || typeof r !== 'object' || r.cuando !== 'hoy' || !r.label || !SAFE_TEMA.test(r.tema || '')) return null;
+    if(!member && !(freeLeft > 0)) return null;
+    var cuando = r.de_ayer ? 'Ayer' : 'La última vez';
+    var why = r.estado === 'repasar' ? cuando + ' te costó un poco. Unos minutos hoy y se queda contigo.'
+      : r.estado === 'por_confirmar' ? cuando + ' tuviste un error. Con unas preguntas sabremos si fue un despiste.'
+      : r.estado === 'empezando' ? 'Con unas preguntas más sabremos cómo vas en este tema.'
+      : 'Un repaso a tiempo hace que no se te olvide.';
+    return { tema: r.tema, label: r.label, estado: r.estado || '', deAyer: r.de_ayer === true,
+      eyebrow: r.de_ayer ? 'Te lo preparé ayer' : 'Te lo preparé para hoy', title: r.label, why: why, cta: 'Empezar mi repaso',
+      href: member ? 'plan-estudio.html?tema=' + r.tema + '&empezar=1&duracion=rapida' : 'practica.html?tema=' + r.tema };
+  }
   function decide(x){
     var step = decideBase(x);
     if(!step) return step;
@@ -164,12 +181,15 @@
       step.skip = { href: 'academia.html#/curso/' + step.course.id + '/evaluacion', text: 'Parece que ya dominas este tema: si quieres, presenta la evaluación y pasa al siguiente curso.' };
     }
     if(step.kind !== 'done' && step.kind !== 'first'){
-      var ex = extraFor(prof, !!(x && x.member), step, x && x.member ? Infinity : Math.max(0, +(x && x.freeLeft) || 0));
-      if(ex) step.extra = ex;
+      var left = x && x.member ? Infinity : Math.max(0, +(x && x.freeLeft) || 0);
+      var prep = preparadoFor(prof, !!(x && x.member), left);
+      if(prep && prep.tema !== step.tema) step.preparado = prep;
+      // Un solo repaso a la vez: si hay repaso preparado, no se suma el enlace extra (los pendientes no se acumulan).
+      else { var ex = extraFor(prof, !!(x && x.member), step, left); if(ex) step.extra = ex; }
     }
     return step;
   }
 
-  var api = { decide: decide, FREE_COURSES: FREE_COURSES, MIN_ANSWERS: MIN_ANSWERS, AWAY_DAYS: AWAY_DAYS };
+  var api = { decide: decide, preparadoFor: preparadoFor, FREE_COURSES: FREE_COURSES, MIN_ANSWERS: MIN_ANSWERS, AWAY_DAYS: AWAY_DAYS };
   if(typeof module !== 'undefined' && module.exports) module.exports = api; else root.SiguientePaso = api;
 })(typeof window !== 'undefined' ? window : globalThis);

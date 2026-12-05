@@ -7072,7 +7072,7 @@ window.ICLProgresoHoy = function(intento){
     try{
       const box = [...document.querySelectorAll('.session-summary')].pop();
       if(!box){ if(intento < 8) window.ICLProgresoHoy(intento + 1); return; }   // el resumen aún no aparece: reintenta unos segundos
-      if(box.querySelector('.progreso-hoy')) return;
+      if(box.querySelector('.progreso-hoy, .progreso-manana')) return;
       const sb = (typeof LeoBackend !== 'undefined' && LeoBackend.getClient) ? LeoBackend.getClient() : null;
       if(!sb) return;
       const r = await sb.rpc('my_learning_profile');
@@ -7080,12 +7080,22 @@ window.ICLProgresoHoy = function(intento){
       if(!prof || !Array.isArray(prof.temas)) return;
       const hoy = new Date().toLocaleDateString('en-CA', { timeZone:'America/Bogota' });
       const delDia = prof.temas.filter(t => t && t.label && t.ultimo && new Date(t.ultimo).toLocaleDateString('en-CA', { timeZone:'America/Bogota' }) === hoy).slice(0, 3);
-      if(!delDia.length) return;
       const mej = (prof.mejoras || []).find(m => m && m.mejoro_at && new Date(m.mejoro_at).toLocaleDateString('en-CA', { timeZone:'America/Bogota' }) === hoy);
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-      const html = '<div class="progreso-hoy summary-topics"><div class="examples-label">Tu progreso de hoy</div><ul>' +
+      const progreso = !delDia.length ? '' : '<div class="progreso-hoy summary-topics"><div class="examples-label">Tu progreso de hoy</div><ul>' +
         delDia.map(t => '<li>' + esc(t.label) + ': <b>' + esc(PROGRESO_ETIQUETA[t.estado] || 'En práctica') + '</b></li>').join('') + '</ul>' +
         (mej ? '<p class="summary-score" style="margin-top:6px;">' + (mej.estado === 'dominado' ? '¡Muy bien! ' + esc(mej.label) + ' ya no te cuesta.' : '¡Vas mejorando en ' + esc(mej.label) + '!') + '</p>' : '') + '</div>';
+      /* «Para mañana» (4 dic 2026, segundo día de práctica): el mismo tema que Inicio ofrecerá al volver
+         (learning_profile.repaso_preparado, agenda del medidor). Sin tema elegible, solo la continuidad. */
+      const rp = prof.repaso_preparado && /^[a-z0-9-]{1,60}$/.test(prof.repaso_preparado.tema || '') && prof.repaso_preparado.label ? prof.repaso_preparado : null;
+      const cuando = rp && rp.de_hoy ? 'Hoy' : 'La última vez';
+      const porque = !rp ? '' : rp.estado === 'repasar' ? cuando + ' te costó un poco: unos minutos mañana y se queda contigo.'
+        : rp.estado === 'por_confirmar' ? 'Un error no basta para decir que te cuesta: mañana lo confirmamos.'
+        : rp.estado === 'empezando' ? 'Con unas preguntas más sabremos cómo vas.' : 'Un repaso a tiempo y no se te olvida.';
+      const manana = '<div class="progreso-manana" data-manana="' + (rp ? esc(rp.tema) : 'continuar') + '"><p class="pm-eyebrow">Para mañana</p><p>' +
+        (rp ? 'Te dejé listo un repaso corto de <b>' + esc(rp.label) + '</b>. ' + esc(porque) : 'Seguimos justo donde te quedaste: tu avance queda guardado.') + '</p>' +
+        (prof.member === true ? '' : '<small>Mañana tienes de nuevo tus ejercicios gratis.</small>') + '</div>';
+      const html = progreso + manana;
       const after = box.querySelector('.summary-score');
       if(after) after.insertAdjacentHTML('afterend', html); else box.insertAdjacentHTML('beforeend', html);
     }catch(e){}

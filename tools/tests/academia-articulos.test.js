@@ -281,8 +281,8 @@ function articleErrors(text){
     // Hoy se registran los 12 cursos (lanzamiento completo); el de Artículos sigue en su lugar, tercero.
     assert.ok(/\['to-be', 'pronombres', 'articulos', 'posesivos', 'there-is-are', 'can'(, '[a-z-]+')*\]\.forEach/.test(js));
     assert.ok(/launched\(\)[\s\S]{0,200}!ENTRY\.soon|!ENTRY\.soon/.test(js), 'la puerta de lanzamiento sigue');
-    // Lanzamiento completo: los 12 cursos visibles en la ruta y ninguno «próximamente».
-    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,do-does,in-on-at,pasado-simple,posesivos,presente-continuo,presente-simple,pronombres,there-is-are,to-be,wh', 'los 12 cursos estan visibles');
+    // Lanzamiento completo: los 14 cursos visibles en la ruta (13 much-many y 14 comparativos desde el 4 dic 2026) y ninguno «próximamente».
+    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,comparativos,do-does,in-on-at,much-many,pasado-simple,posesivos,presente-continuo,presente-simple,pronombres,there-is-are,to-be,wh', 'los 14 cursos estan visibles');
     assert.strictEqual(A.route.courses.filter(c => c.soon && !c.oculto).length, 0);   // ningun curso anunciado como proximo (Etapa 4: much-many y comparativos estan ocultos hasta su lanzamiento)
   });
 
