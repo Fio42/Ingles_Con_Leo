@@ -266,3 +266,72 @@ export function contentG(profile, P) {
     kind,
   })
 }
+
+// ---------------- C. Pago a medias (checkout abandonado), aprobado por Leo el 4 dic 2026 ----------------
+// oferta = la oferta REAL leída al momento de enviar: { cursos, mensual, anual, moneda, titulos: {course_id: título} }.
+// Si falta algo de la oferta, devuelve null y sale el correo general (que no menciona cifras que puedan quedar viejas).
+// Regla de Leo: nunca se menciona ni se sugiere la cancelación. Sin descuentos ni cuentas regresivas.
+const NIVEL = { principiante: 'principiante', facil: 'fácil', medio: 'intermedio', avanzado: 'avanzado' }
+export const PAGAR_URL = `${SITE}/miembros.html?pagar=1`
+export const CLASE_GRATIS_URL = `${SITE}/academia.html#/curso/to-be/leccion/1`
+function ofertaOk(o) {
+  return !!(o && Number(o.cursos) > 0 && Number(o.mensual) > 0 && Number(o.anual) > 0 && /^[A-Z]{3}$/.test(String(o.moneda || '')))
+}
+function precio(n) { const x = Number(n); return Number.isInteger(x) ? String(x) : x.toFixed(2) }
+export function contentC1(profile, oferta, P) {
+  if (!ofertaOk(oferta)) return null
+  const lp = profile || {}
+  const answers = Number(lp.answers_30) || 0
+  const titulos = oferta.titulos || {}
+  // «Le costó» solo con evidencia: learning_profile ya exige 2+ fallos y 40 % o más en ese tema.
+  const dif = (lp.difficulties || []).find((d) => d && d.label)
+  const fuerte = (lp.strengths || []).find((s) => s && s.label)
+  const reciente = (lp.recent || []).find((r) => r && r.label)
+  const curso = dif && dif.course && titulos[dif.course] ? titulos[dif.course] : null
+  let parrafo
+  let kind
+  if (answers < 1) {
+    parrafo = `Antes de decidir, te recomiendo probar la primera clase gratis del curso de TO BE: dura unos minutos y te muestra cómo es aprender con la Academia. <a href="${CLASE_GRATIS_URL}" style="color:#3554F0; font-weight:bold;">Probar la clase gratis</a>`
+    kind = 'C1:sin_practica'
+  } else if (dif) {
+    const bien = fuerte ? `te fue bien con <strong>${esc(fuerte.label)}</strong>, y ` : ''
+    parrafo = `En tu práctica ${bien}vi que <strong>${esc(dif.label)}</strong> te costó un poco más. ` +
+      (curso ? `Con la membresía tendrías el curso <strong>${esc(curso)}</strong>, que lo explica paso a paso, y un plan que te hace repasar justo eso.`
+             : 'Con la membresía tendrías un plan que te hace repasar justo eso, con tus propios errores.')
+    kind = curso ? 'C1:tema_curso' : 'C1:tema'
+  } else {
+    const nivel = NIVEL[lp.level] ? ` de nivel ${NIVEL[lp.level]}` : ''
+    const que = fuerte ? ` con <strong>${esc(fuerte.label)}</strong>` : reciente ? ` con <strong>${esc(reciente.label)}</strong>` : ''
+    parrafo = `En tu práctica${nivel} te fue muy bien${que}. Con la membresía podrías avanzar a tu ritmo por la ruta de cursos, paso a paso.`
+    kind = 'C1:bien'
+  }
+  return base(P, {
+    subject: 'Tu membresía quedó a un paso',
+    preheader: 'Te cuento qué tendrías, pensando en lo que ya hiciste.',
+    title: 'Tu membresía quedó a un paso',
+    titleWithName: '{name}, tu membresía quedó a un paso',
+    bodyHtml:
+      p(P, 'Vi que empezaste a activar tu membresía y no se completó. Te cuento qué tendrías, pensando en lo que ya hiciste:') +
+      p(P, parrafo) +
+      p(P, `Además tendrías los ${Number(oferta.cursos)} cursos de la Academia, práctica sin límite diario y el repaso de tus propios errores. Cuesta $${precio(oferta.mensual)} ${esc(oferta.moneda)} al mes o $${precio(oferta.anual)} ${esc(oferta.moneda)} al año.`),
+    ctaText: 'Completar mi membresía',
+    ctaUrl: PAGAR_URL,
+    footerNote: 'Si tienes alguna duda, responde este correo y te ayudo. Y si prefieres seguir con tu cuenta gratis, también está bien: ahí sigue tu progreso.',
+    kind,
+  })
+}
+export function contentC2(P) {
+  return base(P, {
+    subject: '¿Hubo algo que te detuvo?',
+    preheader: 'A veces es una duda, a veces el pago. Puedo ayudarte.',
+    title: '¿Hubo algo que te detuvo?',
+    bodyHtml:
+      p(P, 'Tu membresía sigue pendiente y quería preguntarte si hubo algo que te detuvo. A veces es una duda, a veces el pago, a veces simplemente no era el momento, y las tres cosas están bien.') +
+      p(P, 'Si fue el pago: puedes usar otra tarjeta o PayPal, donde puedes pagar con tu saldo de PayPal o una tarjeta. Si estás en México, también tienes Mercado Pago. Todo está en la misma página.') +
+      p(P, 'Si fue una duda, respóndeme este correo con una línea y te contesto yo. Mientras tanto, tu cuenta gratis sigue activa para que practiques cada día.'),
+    ctaText: 'Completar mi membresía',
+    ctaUrl: PAGAR_URL,
+    footerNote: 'Si tienes alguna duda, responde este correo. Leeré personalmente tu mensaje.',
+    kind: 'C2',
+  })
+}

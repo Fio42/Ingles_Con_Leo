@@ -175,11 +175,11 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
   });
 
   // ---------------- Protección de renovación (regla obligatoria) ----------------
-  test('cinco días antes de renovar no se envía; el día de la renovación tampoco', () => {
-    assert.strictEqual(RC.renewalGate(NOW + 6 * D, NOW), null);
-    assert.strictEqual(RC.renewalGate(NOW + 5.01 * D, NOW), null);
-    assert.strictEqual(RC.renewalGate(NOW + 5 * D, NOW), 'renewal_window');
-    assert.strictEqual(RC.renewalGate(NOW + 4 * D, NOW), 'renewal_window');
+  test('regla de Leo (4 dic 2026): 48 h antes de renovar no se envía; el día de la renovación tampoco', () => {
+    assert.strictEqual(RC.renewalGate(NOW + 3 * D, NOW), null);
+    assert.strictEqual(RC.renewalGate(NOW + 2.01 * D, NOW), null);
+    assert.strictEqual(RC.renewalGate(NOW + 2 * D, NOW), 'renewal_window');
+    assert.strictEqual(RC.renewalGate(NOW + 1 * D, NOW), 'renewal_window');
     assert.strictEqual(RC.renewalGate(NOW + 1 * H, NOW), 'renewal_window');
     assert.strictEqual(RC.renewalGate(NOW, NOW), 'renewal_unconfirmed');
   });
@@ -189,12 +189,12 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
     // ya confirmado: el proveedor muestra el siguiente período a 30 días
     assert.strictEqual(RC.renewalGate(NOW + 30 * D, NOW), null);
   });
-  test('ejemplo del pedido: renueva el día 20 -> nada desde el día 15; reanuda tras confirmar', () => {
+  test('ejemplo: renueva el día 20 -> nada desde el día 18 (48 h); reanuda tras confirmar', () => {
     const base = Date.parse('2026-11-01T15:00:00.000Z');
     const renewal = base + 20 * D;
     const gate = day => RC.renewalGate(renewal, base + day * D);
-    assert.strictEqual(gate(14), null);
-    assert.strictEqual(gate(15), 'renewal_window');
+    assert.strictEqual(gate(17), null);
+    assert.strictEqual(gate(18), 'renewal_window');
     assert.strictEqual(gate(19), 'renewal_window');
     assert.strictEqual(gate(20), 'renewal_unconfirmed');
     assert.strictEqual(gate(21), 'renewal_unconfirmed'); // proveedor aún sin período nuevo
@@ -312,7 +312,7 @@ const okBilling = (days) => ({ state: 'ok', periodEndMs: NOW + days * D, results
         const pre = RC.precheck({ profile: p, lastSessionAt: null, nowMs: t });
         const fin = RC.finalize(pre, { state: 'ok', periodEndMs: periodEnd, results: [] }, t);
         if (fin.send) {
-          assert.ok(periodEnd - t > 5 * D, 'envío dentro de la ventana de 5 días (offset ' + offset + ')');
+          assert.ok(periodEnd - t > 2 * D, 'envío dentro de la ventana de 48 h (offset ' + offset + ')');
           sends.push(t);
           lifecycle = Object.assign({}, lifecycle, { ['member_react_' + fin.step]: iso(t) });
           for (let i = fin.step; i < 3; i++) delete lifecycle['member_react_' + (i + 1)];

@@ -1441,6 +1441,17 @@ async function sendIfStillEligible(
     content = e as EmailContent
     v2Campaign = 'E'
   }
+  // Grupo C (4 dic 2026): pago a medias con su progreso real y la oferta real del momento. Para medir, 1 de cada 10
+  // (fijo por persona) recibe el correo general de siempre (marca <clave>_gen) en vez de no recibir nada.
+  let genMarker = false
+  if (PERSONAL_V2 && (key === 'checkout_abandoned' || key === 'checkout_followup')) {
+    if (!manual && PV.isControl(userId, key)) {
+      genMarker = true
+    } else {
+      const c = key === 'checkout_abandoned' ? PV.contentC1(await learningProfile(userId), await ofertaActual(), P) : PV.contentC2(P)
+      if (c) { content = c as EmailContent; v2Campaign = 'C' }
+    }
+  }
   // Grupo de control (v2): 1 de cada 10, fijo por persona. Se registra como si hubiera salido (para que siga el
   // mismo calendario que quien sí lo recibe) con la marca <clave>_control, pero NO se manda nada.
   if (v2Campaign && !manual && PV.isControl(userId, key)) {
@@ -1467,6 +1478,16 @@ async function sendIfStillEligible(
       .select('id')
     if (claimError) console.error('Error reservando la bienvenida:', claimError)
     if (!claimed || !claimed.length) return false
+  }
+
+  // Garantía de oferta real (4 dic 2026): los textos fijos dicen $2 USD al mes y $20 USD al año. Si Stripe tiene
+  // otros precios, ningún correo que mencione precios sale (y queda en el registro) hasta actualizar los textos.
+  if (v2Campaign !== 'C' && /USD/.test(String(content.bodyHtml) + String(content.subject) + String(content.preheader))) {
+    const o = await ofertaActual()
+    if (o && (o.mensual !== 2 || o.anual !== 20 || o.moneda !== 'USD')) {
+      console.error(`Precios de Stripe (${o.mensual}/${o.anual} ${o.moneda}) distintos a los textos de los correos: "${key}" no se envía.`)
+      return false
+    }
   }
 
   // Lugar del freno global (máx. 1 correo no transaccional por usuario cada
@@ -1508,6 +1529,7 @@ async function sendIfStillEligible(
   if (variantIdx >= 0) extra[`${key}_count`] = String(variantIdx + 1)
   // Marca de que salió la versión v2 (para medir contra el grupo de control).
   if (v2Campaign) extra[`${key}_v2`] = nowIso
+  if (genMarker) extra[`${key}_gen`] = nowIso
   if (key === 'day_after' && freshLifecycle['day_after']) extra['day_after_prev'] = freshLifecycle['day_after']
   const mergedLifecycle = Object.assign({}, freshLifecycle, extra)
   const updatePayload: Record<string, unknown> = { lifecycle_emails: mergedLifecycle }
@@ -1650,6 +1672,29 @@ function cleanFirstName(raw: string | null | undefined): string {
 // Pone el nombre en el saludo ("¡Hola, Ana! 👋") y, si el correo tiene
 // titleWithName, también en el título. Sin nombre, devuelve el correo tal cual.
 // Perfil de aprendizaje del alumno (solo lectura, máx. 4 s). null si falla: el correo sale con su texto general.
+// Oferta REAL al momento de enviar (4 dic 2026): precios de Stripe (los mismos del formulario de pago) y cursos
+// habilitados en academia_courses. Una sola lectura por ejecución. null si algo falla: entonces sale el correo
+// general, que no menciona cifras que puedan quedar desactualizadas.
+let OFERTA_CACHE: any = undefined
+async function ofertaActual(): Promise<any> {
+  if (OFERTA_CACHE !== undefined) return OFERTA_CACHE
+  OFERTA_CACHE = null
+  try {
+    const sk = Deno.env.get('STRIPE_SECRET_KEY') || ''
+    const ids = [Deno.env.get('STRIPE_PRICE_ID') || '', Deno.env.get('STRIPE_PRICE_ID_ANNUAL') || '']
+    if (!sk || !ids[0] || !ids[1]) return null
+    const [m, a] = await Promise.all(ids.map((id) => fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${sk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+    const { data: cs, error } = await supabase.from('academia_courses').select('course_id, title').eq('enabled', true)
+    if (!m || !a || error || !cs || !cs.length || !m.active || !a.active || m.currency !== a.currency) return null
+    const titulos: Record<string, string> = {}
+    for (const c of cs) if (c.course_id && c.title) titulos[c.course_id] = c.title
+    OFERTA_CACHE = { cursos: cs.length, mensual: m.unit_amount / 100, anual: a.unit_amount / 100, moneda: String(m.currency).toUpperCase(), titulos }
+  } catch (e) {
+    console.error('No se pudo leer la oferta actual:', e)
+  }
+  return OFERTA_CACHE
+}
+
 async function learningProfile(userId: string): Promise<any> {
   try {
     const r = await Promise.race([
@@ -1904,7 +1949,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
     ${risoNote('Riso AI complementa mi método con inteligencia artificial: cuando un ejercicio no te queda claro, te ayuda a entender qué pasó y a reforzarlo.')}
     <p class="icl-text" style="${P}">
       Todo por <strong>$2 USD al mes</strong>, o <strong>$20 USD al año</strong>
-      (equivale a 2 meses gratis). Puedes cancelar cuando quieras.
+      (equivale a 2 meses gratis).
     </p>`,
     ctaText: 'Conocer la membresía',
     ctaUrl: `${SITE}/miembros.html`,
@@ -2017,7 +2062,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       La activación de tu membresía quedó pendiente. Cuando la completes, tendrás acceso a:
     </p>
     ${checkList([
-      'Los 12 cursos paso a paso del Profe Leo, con evaluaciones e insignias',
+      'Todos los cursos paso a paso del Profe Leo, con evaluaciones e insignias',
       'Práctica ilimitada de ejercicios',
       'Tu plan de estudio y el repaso de tus errores',
     ])}
@@ -2069,7 +2114,7 @@ const EMAIL_CONTENT: Record<EmailKey, EmailContent> = {
       También tendrás a Riso AI a tu lado, para aclarar lo que un ejercicio te deje en duda.
     </p>
     <div class="icl-box" style="${BOX}">
-      <strong>$2 USD al mes</strong> o <strong>$20 USD al año</strong>. Puedes cancelar cuando quieras.
+      <strong>$2 USD al mes</strong> o <strong>$20 USD al año</strong>.
     </div>`,
     ctaText: 'Conocer la membresía',
     ctaUrl: `${SITE}/miembros.html`,

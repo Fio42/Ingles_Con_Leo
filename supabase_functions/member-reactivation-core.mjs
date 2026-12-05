@@ -25,7 +25,7 @@ export const REACT = Object.freeze({
   FIRST_INACTIVE_DAYS: 14,
   STEP_GAP_DAYS: 21,
   MAX_PER_CYCLE: 3,
-  RENEWAL_SILENCE_DAYS: 5,
+  RENEWAL_SILENCE_DAYS: 2,   // regla de Leo (4 dic 2026): 48 h antes de la renovación, ningún seguimiento educativo
   GLOBAL_GAP_DAYS: 14,
   // Correos personalizados v2 (4 dic 2026): el PRIMER aviso (paso 1, a los 7 días sin practicar) solo exige 7 días sin otro
   // correo, para no perder la ventana en que el miembro todavía vuelve. Pasos 2 y 3 siguen con 14.

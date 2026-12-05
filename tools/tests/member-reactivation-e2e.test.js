@@ -274,15 +274,15 @@ test('personalización real: la última habilidad practicada aparece en el corre
   assert.match(state.mails[0].html, /practicaste writing/);
 });
 
-test('REGLA DE RENOVACIÓN: faltando menos de 5 días no se envía (aunque el registro local diga otra fecha)', async () => {
-  reset(); add('a1', { next_renewal_at: iso(inDays(25)) }, [stripeSub(endsIn(3))]);
+test('REGLA DE RENOVACIÓN: faltando 48 h o menos no se envía (regla de Leo, 4 dic 2026) (aunque el registro local diga otra fecha)', async () => {
+  reset(); add('a1', { next_renewal_at: iso(inDays(25)) }, [stripeSub(endsIn(1.5))]);
   await run();
   assert.strictEqual(state.mails.length, 0);
   assert.strictEqual(logs('skipped', 'a1')[0].reason, 'renewal_window');
   assert.strictEqual(row('a1').next_renewal_at, iso(inDays(25))); // no se tocó nada
-  // justo 5 días: tampoco; 5 días y 1 hora: sí
-  state.providers.stripe.cus_a1 = [stripeSub(endsIn(5))]; await run(); assert.strictEqual(state.mails.length, 0);
-  state.providers.stripe.cus_a1 = [stripeSub(endsIn(5 + 1 / 24))]; await run(); assert.strictEqual(state.mails.length, 1);
+  // justo 2 días: tampoco; 2 días y 1 hora: sí
+  state.providers.stripe.cus_a1 = [stripeSub(endsIn(2))]; await run(); assert.strictEqual(state.mails.length, 0);
+  state.providers.stripe.cus_a1 = [stripeSub(endsIn(2 + 1 / 24))]; await run(); assert.strictEqual(state.mails.length, 1);
 });
 
 test('REGLA DE RENOVACIÓN: pasada la fecha, espera a que el proveedor confirme el cobro y entonces sí', async () => {
