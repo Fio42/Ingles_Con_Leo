@@ -5,11 +5,15 @@
    practicar estaba solo al final. Este script pone UN recuadro corto después de la introducción en los artículos que no
    tenían ninguno arriba. Marca: <!-- practica-articulo:auto -->. Es idempotente: si ya está, lo reemplaza.
    No toca: el artículo de pronombres (experimento desde el 1 ene), los que ya tienen recuadro arriba ni las guías de exámenes
-   (su práctica es de miembros).  Uso: node tools/articulos/conectar_practica.js */
+   (su práctica es de miembros).
+   6 dic 2026 (bloque 6): enlaces por tema con ?skill= (antes los de vocabulario abrían gramática), hora y cajeros a su tema exacto, condicionales en nivel Medio. Se agregaron 4 ejercicios gratis de have/has y 4 de question tags
+   (antes esas sesiones tenían 1 solo ejercicio).  Uso: node tools/articulos/conectar_practica.js */
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', '..');
 const MARCA = '<!-- practica-articulo:auto -->';
-const T = (tema, label) => ({ href: 'practica.html?tema=' + tema, t: 'Practica ' + label + ' ahora, gratis', p: 'Ejercicios cortos con la explicación de cada respuesta, sin registrarte.', b: 'Practicar gratis', ev: 'tema' });
+// La práctica gratis solo enfoca el tema en la pestaña de su habilidad (app.js), así que el enlace siempre lleva ?skill=.
+const SKILL = tema => /^vocab-/.test(tema) ? 'vocabulary' : /^listening-/.test(tema) ? 'listening' : 'grammar';
+const T = (tema, label, nivel) => ({ href: 'practica.html?skill=' + SKILL(tema) + '&tema=' + tema + (nivel ? '&level=' + nivel : ''), t: 'Practica ' + label + ' ahora, gratis', p: 'Ejercicios cortos con la explicación de cada respuesta, sin registrarte.', b: 'Practicar gratis', ev: 'tema' });
 const G = (href, t) => ({ href, t: t || 'Practica lo que acabas de leer', p: '6 ejercicios gratis al día, con la explicación de cada respuesta y sin registrarte.', b: 'Practicar gratis', ev: 'general' });
 const TRABAJO = { href: 'examen-ingles-para-trabajo.html', t: '¿Tienes una entrevista o una prueba pronto?', p: 'Pon a prueba tu inglés para el trabajo con 20 preguntas y respuestas explicadas, gratis.', b: 'Hacer el examen gratis', ev: 'examen-trabajo' };
 const CALL = { href: 'articulo-examen-ingles-call-center.html', t: '¿Vas a una prueba de call center?', p: 'Practica con el examen de inglés para call center: gramática, vocabulario y listening con respuestas explicadas.', b: 'Hacer el examen gratis', ev: 'examen-call-center' };
@@ -23,13 +27,13 @@ const PLAN = {
   'articulo-gerundio-e-infinitivo.html': T('gerundios-infinitivos', 'el gerundio y el infinitivo'),
   'articulo-have-y-has-en-ingles.html': T('verbo-have', 'have y has'),
   'articulo-numeros-en-ingles.html': T('vocab-numeros', 'los números'),
-  'articulo-condicionales-1-y-2.html': T('condicionales', 'los condicionales'),
+  'articulo-condicionales-1-y-2.html': T('condicionales', 'los condicionales', 'medio'), // en Fácil solo hay 1 ejercicio gratis; en Medio (B1) hay 4
   'articulo-conectores-ingles.html': G('practica.html?skill=grammar'),
   'articulo-pasado-continuo.html': G('practica.html?skill=grammar'),
   'articulo-sustantivos-contables-incontables.html': G('practica.html?skill=grammar'),
   'articulo-contracciones-ingles.html': G('practica.html?skill=grammar'),
   'articulo-errores-comunes.html': G('practica.html?skill=grammar'),
-  'articulo-hora-en-ingles.html': G('practica.html'),
+  'articulo-hora-en-ingles.html': T('listening-numeros', 'las horas y los números con audio'),
   'articulo-dias-meses-fechas-ingles.html': G('practica.html?skill=vocabulary'),
   'articulo-abecedario-ingles.html': G('practica.html?skill=listening'),
   'articulo-vocabulario-basico.html': T('vocab-vida-diaria', 'el vocabulario de todos los días'),
@@ -45,7 +49,7 @@ const PLAN = {
   'articulo-entrevista-servicio-cliente-ingles.html': TRABAJO,
   'articulo-entrevista-trabajo-ingles.html': TRABAJO,
   'articulo-entrevista-ventas-ingles.html': TRABAJO,
-  'articulo-ingles-cajeros-tiendas.html': TRABAJO,
+  'articulo-ingles-cajeros-tiendas.html': T('vocab-compras', 'el inglés de compras y pagos'),
   'articulo-ingles-llamadas-telefonicas-trabajo.html': TRABAJO,
   'articulo-ingles-meseros-camareros.html': TRABAJO,
   'articulo-ingles-recepcionistas-hotel.html': TRABAJO,
@@ -67,9 +71,12 @@ for (const [file, c] of Object.entries(PLAN)) {
   s = s.replace(/\n?\s*<div class="ap-callout ap-course ap-practica"><!-- practica-articulo:auto -->[\s\S]*?\n    <\/div>/, '');
   const h1 = s.indexOf('<h1'); if (h1 < 0) throw new Error('sin h1: ' + file);
   // después del primer párrafo de introducción (o del resumen) que sigue al h1
-  let i = s.indexOf('</p>', s.indexOf('<p', s.indexOf('article-meta', h1)));
+  // primer párrafo con texto de verdad (no el botón "Imprimir o guardar como PDF" ni párrafos vacíos)
+  const primerParrafo = desde => { let k = desde; for (;;) { const a = s.indexOf('<p', k); if (a < 0) return -1; const b = s.indexOf('</p>', a); if (b < 0) return -1;
+    if (s.slice(a, b).replace(/<[^>]+>/g, '').trim().length >= 60 && !/print|imprimir/i.test(s.slice(a, s.indexOf('>', a)))) return b; k = b + 4; } };
+  let i = primerParrafo(s.indexOf('article-meta', h1));
   const sum = s.indexOf('</div>', s.indexOf('pp-summary', h1));
-  if (s.indexOf('pp-summary', h1) > 0 && s.indexOf('pp-summary', h1) < i) i = s.indexOf('</p>', s.indexOf('<p', sum));
+  if (s.indexOf('pp-summary', h1) > 0 && s.indexOf('pp-summary', h1) < i) i = primerParrafo(sum);
   if (i < 0) throw new Error('sin párrafo: ' + file);
   i += 4;
   s = s.slice(0, i) + '\n    ' + bloque(file, c) + s.slice(i);

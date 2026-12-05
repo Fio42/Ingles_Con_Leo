@@ -226,10 +226,10 @@ const TEMAS = [
     topics:[`Phrasal verbs comunes (look for / give up / find out)`] },
   { id:'gerundios-infinitivos', label:'Gerundios e infinitivos', family:'verbos', article:'articulo-gerundio-e-infinitivo.html', glossary:null,
     topics:[`Gerundios vs infinitivos (like doing / want to do)`] },
-  { id:'verbo-have', label:'Verbo have', family:'verbos', article:'articulo-have-y-has-en-ingles.html', glossary:null, topics:[`Verbo "have" (tengo / tienes / tiene)`] },
+  { id:'verbo-have', label:'Verbo have', family:'verbos', article:'articulo-have-y-has-en-ingles.html', glossary:null, topics:[`Verbo "have" (tengo / tienes / tiene)`, `Verbo "have": más práctica`] },
   { id:'colocaciones', label:'Make y do (colocaciones)', family:'verbos', article:null, glossary:'make-vs-do', topics:[`Colocaciones avanzadas (make vs do)`] },
   /* ---- temas que todavia no pertenecen a ninguna familia (no entran al diagnostico) ---- */
-  { id:'question-tags', label:'Question tags', family:'preguntas', article:'articulo-question-tags-ingles.html', glossary:null, topics:[`Question tags (¿verdad? / ¿no es así?)`] },
+  { id:'question-tags', label:'Question tags', family:'preguntas', article:'articulo-question-tags-ingles.html', glossary:null, topics:[`Question tags (¿verdad? / ¿no es así?)`, `Question tags: más práctica`] },
   { id:'inversion-enfasis', label:'Inversión y oraciones enfáticas', family:'formal', article:null, glossary:'inversion-enfatica',
     topics:[`Inversiones enfáticas`, `Inversión, would rather y it's high time`, `Oraciones enfáticas con "It is... that" (cleft sentences)`] },
   { id:'subjuntivo-formal', label:'Subjuntivo formal', family:'formal', article:null, glossary:'formal-subjunctive', topics:[`Subjuntivo formal (It is essential that...)`] },

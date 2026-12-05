@@ -2375,6 +2375,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;}
 .ap-course li{margin:2px 0;}
 .ap-course .ap-course-note{font-size:.95rem;color:var(--ink-soft);margin:0 0 12px;}
 .ap-callout a.ap-course-btn{display:inline-flex;width:fit-content;text-decoration:none;color:#fff;}
+/* Recuadro de práctica arriba en artículos (tools/articulos/conectar_practica.js): compacto y discreto, no compite con el contenido. */
+.ap-callout.ap-practica{display:flex;padding:12px 16px;gap:4px 14px;background:transparent;border-left:4px solid var(--blue);}
+.ap-practica .ap-course-t{flex:1 1 100%;font-size:1.05rem;margin:0;}
+.ap-practica p:not(.ap-course-t){flex:1 1 240px;font-size:.92rem;color:var(--ink-soft);}
+.ap-callout.ap-practica a.ap-course-btn{padding:9px 18px;font-size:.95rem;box-shadow:none;}
+@media print{.ap-callout.ap-practica{display:none!important}}
+/* Tablas de texto largo (frase + ejemplo): se leen sin desplazarse de lado en el celular. */
+.article-table.article-table-wrap-text th,.article-table.article-table-wrap-text td{white-space:normal;}
 html:not([data-theme="light"]) .ap-callout a.ap-course-btn{color:#fff!important}
 
 .writing-pre-hint{margin:-6px 0 12px;padding:8px 12px;border-left:3px solid var(--brand,#2f6fed);background:rgba(47,111,237,.08);border-radius:8px;font-size:.92rem;line-height:1.4;color:var(--ink-soft,#444);}

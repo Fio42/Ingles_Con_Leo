@@ -182,7 +182,11 @@ test('muestra gratis: FREE_SAMPLE_IDS permite exactamente tres ejercicios de lot
   const nivelDe = { 'g-principiante-m100-1': 'principiante', 'g-facil-m100-1': 'facil', 'g-medio-m100-1': 'medio' };
   MUESTRAS.forEach(id => {
     const l = nivelDe[id], t = temaDe[id];
-    assert.deepStrictEqual(Array.from(A.freeGrammarItemsOfTema(l, t), i => i.id), [id], t + ': debe ofrecer exactamente su muestra en ' + l);
+    // La muestra sigue ofrecida; ademas el tema puede tener ejercicios GRATIS propios (5 dic 2026: have/has y question tags),
+    // pero nunca otro ejercicio de un lote exclusivo.
+    const deTema = Array.from(A.freeGrammarItemsOfTema(l, t), i => i.id);
+    assert.ok(deTema.indexOf(id) !== -1, t + ': debe ofrecer su muestra en ' + l);
+    assert.deepStrictEqual(deTema.filter(x => MEMBER_BATCH.test(x)), [id], t + ': solo su muestra puede venir de un lote exclusivo en ' + l);
     assert.strictEqual(A.freeLevelForTema(t, 'facil') !== null, true, t + ': debe tener nivel gratis');
   });
 });
