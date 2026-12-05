@@ -30,7 +30,7 @@ const PLAN = {
   'articulo-condicionales-1-y-2.html': T('condicionales', 'los condicionales', 'medio'), // en Fácil solo hay 1 ejercicio gratis; en Medio (B1) hay 4
   'articulo-conectores-ingles.html': G('practica.html?skill=grammar'),
   'articulo-pasado-continuo.html': T('pasado-continuo', 'el pasado continuo'), // 5 dic (bloque 8): 4 ejercicios gratis nuevos en Fácil
-  'articulo-sustantivos-contables-incontables.html': G('practica.html?skill=grammar'),
+  'articulo-sustantivos-contables-incontables.html': T('contables-incontables', 'los contables e incontables'), // 5 dic (bloque 9): 4 ejercicios gratis en Medio
   'articulo-contracciones-ingles.html': G('practica.html?skill=grammar'),
   'articulo-errores-comunes.html': G('practica.html?skill=grammar'),
   'articulo-hora-en-ingles.html': T('listening-numeros', 'las horas y los números con audio'),

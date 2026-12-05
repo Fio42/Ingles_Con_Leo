@@ -110,7 +110,7 @@ const TEMAS = [
   { id:'fewer-vs-less', prereq:['contables-incontables'], label:'Fewer vs less', family:'cuantificadores', article:null, glossary:'fewer-vs-less', topics:[`"Fewer" vs "Less"`, `Fewer y less en frases`] },
   { id:'little-few', prereq:['contables-incontables'], label:'A little, little, a few y few', family:'cuantificadores', article:null, glossary:'little-vs-a-little', topics:[`A little / Little / A few / Few`] },
   { id:'some-any', label:'Some y any', family:'cuantificadores', article:null, glossary:'any-vs-some', topics:[`Some / Any`, `Some / Any en frases afirmativas y negativas`] },
-  { id:'contables-incontables', label:'Sustantivos contables e incontables', family:'cuantificadores', article:'articulo-sustantivos-contables-incontables.html', glossary:null, topics:[`Sustantivos contables e incontables`] },
+  { id:'contables-incontables', label:'Sustantivos contables e incontables', family:'cuantificadores', article:'articulo-sustantivos-contables-incontables.html', glossary:null, topics:[`Sustantivos contables e incontables`, `Contables e incontables: más práctica`] },
   /* ---- demostrativos ---- */
   { id:'a-an', label:'A y an', family:'demostrativos', article:'articulo-articulos-a-an-the.html', glossary:'a-vs-an', topics:[`A / An`, `A / An: depende del sonido`],
     micros:[
@@ -189,7 +189,7 @@ const TEMAS = [
       { id:'ps-adverbios-frecuencia', active:true, label:'Adverbios de frecuencia: significado y lugar', lesson:{ article:'articulo-adverbios-de-frecuencia-ingles.html', anchor:'adverbios-frecuencia' } }
     ] },
   { id:'do-does', prereq:['presente-simple'], label:'Do y does', family:'presente-simple', article:'articulo-do-vs-does.html', glossary:null,
-    topics:[`Do / Does`, `Preguntas con Do/Does en presente simple`],
+    topics:[`Do / Does`, `Preguntas con Do/Does en presente simple`, `Do / Does: más práctica`],
     micros:[
       { id:'dodoes-elegir-sujeto', active:true, label:'Do o does según quién', lesson:{ article:'articulo-do-vs-does.html', anchor:'do-o-does' } }
     ] },
@@ -443,6 +443,7 @@ const ARTICLE_QUIZ_CATALOG = {
   "articulos-a-an-the": { tema:"a-an", quizzes:{"articlesQuiz":6} },
   "como-hacer-preguntas-en-ingles": { tema:"question-words", quizzes:{"questionsQuiz":6} },
   "comparativos-y-superlativos": { tema:"comparativos", quizzes:{"comparisonQuiz":4} },
+  "condicionales-1-y-2": { tema:"condicionales", quizzes:{"quizCondicionales":10} },
   "conectores-ingles": { tema:"secuenciadores", quizzes:{"grammarQuiz":8} },
   "do-vs-does": { tema:"do-does", quizzes:{"grammarQuiz":10,"quizDoDoes2":10} },
   "gerundio-e-infinitivo": { tema:"gerundios-infinitivos", quizzes:{"grammarQuiz":4} },
@@ -456,7 +457,8 @@ const ARTICLE_QUIZ_CATALOG = {
   "there-is-there-are": { tema:"there-is-are", quizzes:{"thereQuiz":4} },
   "this-that-these-those": { tema:"this-that", quizzes:{"grammarQuiz":8} },
   "verbos-irregulares": { tema:"verbos-irregulares", quizzes:{"grammarQuiz":10} },
-  "voz-pasiva-ingles": { tema:"voz-pasiva", quizzes:{"grammarQuiz":10} }
+  "voz-pasiva-ingles": { tema:"voz-pasiva", quizzes:{"grammarQuiz":10} },
+  "will-vs-going-to": { tema:"will-going-to", quizzes:{"quizWillGoing":10} }
 };
 /* ARTICLE_QUIZ_CATALOG:END */
 

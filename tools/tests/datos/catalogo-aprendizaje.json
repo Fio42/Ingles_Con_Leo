@@ -1,5 +1,5 @@
 {
- "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 4 dic 2026. Actualizar si cambia el catálogo.",
+ "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 5 dic 2026 (bloque 9: 904 ejercicios, 63 prácticas gratis). Actualizar si cambia el catálogo.",
  "temas": [
   {
    "tema": "a-an",
@@ -69,7 +69,7 @@
   },
   {
    "tema": "comparativos",
-   "course": null,
+   "course": "comparativos",
    "free": false,
    "article": "articulo-comparativos-y-superlativos.html"
   },
@@ -219,7 +219,7 @@
   },
   {
    "tema": "much-many",
-   "course": null,
+   "course": "much-many",
    "free": false,
    "article": null
   },
@@ -538,6 +538,10 @@
    "level": "avanzado"
   },
   {
+   "tema": "contables-incontables",
+   "level": "medio"
+  },
+  {
    "tema": "do-does",
    "level": "facil"
   },
@@ -596,6 +600,10 @@
   {
    "tema": "palabras-parecidas",
    "level": "avanzado"
+  },
+  {
+   "tema": "pasado-continuo",
+   "level": "medio"
   },
   {
    "tema": "past-perfect",
