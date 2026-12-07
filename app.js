@@ -2479,6 +2479,8 @@ function playAudioFile(path, container, trigger){
     showAudioMissingNote(container);
     return;
   }
+  // Solo donde la tarjeta muestra el botón «Más lento» (listening y speaking); el juego y lo demás, a velocidad normal.
+  if(container && container.querySelector && container.querySelector('.audio-speed')){ audio.__conVelocidad = true; applyAudioRate(audio); }
   activeAudioFile = audio;
   activeAudioTrigger = trigger || null;
   if(activeAudioTrigger){
@@ -2492,6 +2494,42 @@ function playAudioFile(path, container, trigger){
   if(p && typeof p.catch === 'function'){
     p.catch(()=>{ showAudioMissingNote(container); finish(); });
   }
+}
+
+/* Velocidad de los audios (7 dic 2026, auditoría competitiva): «Más lento» reproduce el MISMO mp3 al 75 %,
+   con el tono intacto (el navegador conserva el tono al cambiar la velocidad). Sin costo y sin audios nuevos.
+   La preferencia se recuerda en este navegador (leo_audio_lento) y vale para listening y speaking. */
+const AUDIO_SLOW_RATE = 0.75;
+function getAudioRate(){ try{ return localStorage.getItem('leo_audio_lento') === '1' ? AUDIO_SLOW_RATE : 1; }catch(e){ return 1; } }
+function applyAudioRate(audio){
+  if(!audio) return;
+  const r = getAudioRate();
+  try{ audio.preservesPitch = true; audio.defaultPlaybackRate = r; audio.playbackRate = r; }catch(e){}
+}
+// Agrega el botón junto a «Reproducir» / «Escuchar pronunciación» de la tarjeta (una sola vez por tarjeta).
+function wireAudioSpeed(card){
+  if(!card) return;
+  const play = card.querySelector('#playBtn') || card.querySelector('#hearBtn');
+  const row = play && play.parentElement;
+  if(!row || row.querySelector('.audio-speed')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn btn-ghost btn-sm audio-speed';
+  const pinta = ()=>{
+    const lento = getAudioRate() < 1;
+    b.setAttribute('aria-pressed', lento ? 'true' : 'false');
+    b.textContent = lento ? 'Velocidad: lenta' : 'Más lento';
+    b.title = lento ? 'Toca para volver a la velocidad normal' : 'Escucha el audio más despacio';
+  };
+  b.addEventListener('click', ()=>{
+    const lento = getAudioRate() < 1;
+    try{ localStorage.setItem('leo_audio_lento', lento ? '0' : '1'); }catch(e){}
+    pinta();
+    if(activeAudioFile && activeAudioFile.__conVelocidad) applyAudioRate(activeAudioFile);
+    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('audio_velocidad', { lento: !lento }); }catch(e){}
+  });
+  pinta();
+  row.appendChild(b);
 }
 
 /* ============================================================
@@ -2907,6 +2945,7 @@ function runListeningSession({ container, level, onExit }){
     card.querySelector('#playBtn').addEventListener('click', function(){
       playAudioFile(item.audioFile, card);
     });
+    wireAudioSpeed(card);
     const list = card.querySelector('#optList');
     const { options: shuffledListenOptions, correct: shuffledListenCorrect } = shuffleOptions(item.options, item.correct);
     shuffledListenOptions.forEach((opt,i)=>{
@@ -3975,6 +4014,7 @@ function runSpeakingSession({ container, level, onExit }){
       </div>`;
 
     card.querySelector('#hearBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
+    wireAudioSpeed(card);
     card.querySelector('#nextSpeakBtn').addEventListener('click', ()=>{
       results.push({ itemId:item.id, isCorrect:null });
       idx++;
@@ -4153,6 +4193,7 @@ function renderMixItemInto(card, entry, onAnswered){
       <div class="feedback" id="fb"></div>
       <div class="next-row" id="nextRow"></div>`;
     card.querySelector('#playBtn').addEventListener('click', function(){ playAudioFile(item.audioFile, card); });
+    wireAudioSpeed(card);
     const list = card.querySelector('#optList');
     const { options: shuffledListenOptions, correct: shuffledListenCorrect } = shuffleOptions(item.options, item.correct);
     shuffledListenOptions.forEach((opt,i)=>{
@@ -4235,6 +4276,7 @@ function renderMixItemInto(card, entry, onAnswered){
       <div class="feedback" id="fb"></div>
       <div class="next-row" id="nextRow"></div>`;
     card.querySelector('#hearBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
+    wireAudioSpeed(card);
     if(canRecord){
       let stream = null, recorder = null, chunks = [], recognition = null;
       const recordBtn = card.querySelector('#recordBtn');
@@ -10458,6 +10500,7 @@ function runFreeListeningSession({ container, level, onOtherSkill, temaId, asked
     card.querySelector('#playBtn').addEventListener('click', function(){
       playAudioFile(item.audioFile, card);
     });
+    wireAudioSpeed(card);
     const list = card.querySelector('#optList');
     const { options: shuffledListenOptions, correct: shuffledListenCorrect } = shuffleOptions(item.options, item.correct);
     shuffledListenOptions.forEach((opt,i)=>{
@@ -10671,6 +10714,7 @@ function runFreeSpeakingSession({ container, level, onOtherSkill }){
       </div>`;
 
     card.querySelector('#hearBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
+    wireAudioSpeed(card);
     card.querySelector('#nextSpeakBtn').addEventListener('click', ()=>{
       bumpFreeDailyExerciseCount();
       results.push({ itemId:item.id, isCorrect:null });
