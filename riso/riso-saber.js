@@ -206,6 +206,12 @@
     // preguntas de la academia aunque una palabra se parezca a «precio» o «efectivo» (4 dic 2026). Siguen a la capa de inglés.
     var academiaExplicita = /\b(membresia|membresias|academia|suscripcion|inglesconleo|ingles con leo|mi cuenta|mi plan)\b/.test(n);
     if (!academiaExplicita && /\b(how|much|many|which|what|the|does|effective|efficient|some|any|few|little|than)\b/.test(n)) return null;
+    // Inglés para el trabajo de cara al público («frases para cobrar en una caja», «cómo atiendo una devolución en la tienda»):
+    // es una duda de inglés aunque hable de cobros o devoluciones; solo es de la academia si habla de SU pago (6 dic 2026).
+    var lugarTrabajo = /\b(tienda|tiendas|caja|cajero|cajera|cliente|clientes|restaurante|hotel|mesero|mesera|mostrador|negocio|local)\b/.test(n);
+    var pideIngles = /\b(frase|frases|expresiones|vocabulario|dialogo|dialogos)\b/.test(n) || /\b(como atiendo|como atender|atender a|atiendo a|como le digo|que le digo|como digo)\b/.test(n);
+    var suPago = /\b(mi|mis|me)\b[^.?!]*\b(pago|pague|cobr|descont|tarjeta|factura|membresia|suscripcion)/.test(n);
+    if (!academiaExplicita && !suPago && (pideIngles || (lugarTrabajo && /\b(atiendo|atender|cliente|clientes)\b/.test(n))) && /\b(cobrar|cobro|cobra|cobran|devolucion|devoluciones|reembolso|pagar|pago|precio|precios|cuesta|cambio|factura|recibo)\b/.test(n)) return null;
     if (!academiaExplicita && /\b(toefl|ielts|toeic|cambridge|duolingo)\b/.test(n) && /\b(cuesta|cuestan|costo|costos|precio|precios|vale|valen|sale|cobran)\b/.test(n)) return null;
     // «me cuesta el do y el does», «se me dificulta el pasado»: es una dificultad de inglés, no una pregunta de precios.
     if (/\b(me|se me|nos|le|les|te) (cuesta|cuestan|cueste|costo|costaba|dificulta|dificultan|complica|complican|confunde|confunden)\b/.test(n) && !/\b(membresia|precio|precios|pagar|pago|plan|suscripcion|dolares|pesos|mensual|anual|cuanto)\b/.test(n) && temaDe(q)) return null;

@@ -93,3 +93,6 @@ supabase/verify/
 tools/informe_*.sql
 _tmp_sync/
 _video_index/
+
+# Salida generada por tools/personalizacion/clasificar_items.js (se regenera; no va a git)
+tools/personalizacion/contextos.sql

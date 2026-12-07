@@ -118,7 +118,7 @@ const C = [
 ['quiero seguir donde me quede','continueSession'],
 ['mi racha se perdio','streakInfo']
 ];
-const NO = [ 'cual es el pasado de buy','como se usa el present perfect','que significa awesome','como digo me gusta el cafe','is it correct to say i am agree','diferencia entre in on at','dame ejemplos con will','como pronuncio the','que hora es en ingles las 5','como se escribe 100 en ingles','explicame el verbo to be','conjugame have','que es un phrasal verb','I need help with my homework','tell me a story' ];
+const NO = ['frases para cobrar en una caja','como atiendo una devolución en la tienda','que le digo a un cliente que quiere un reembolso','vocabulario para cobrar en el restaurante', 'cual es el pasado de buy','como se usa el present perfect','que significa awesome','como digo me gusta el cafe','is it correct to say i am agree','diferencia entre in on at','dame ejemplos con will','como pronuncio the','que hora es en ingles las 5','como se escribe 100 en ingles','explicame el verbo to be','conjugame have','que es un phrasal verb','I need help with my homework','tell me a story' ];
 let ok = 0, fail = 0;
 const t = (n, f) => { try { f(); ok++; } catch (e) { fail++; console.log('  FAIL ' + n + ': ' + e.message); } };
 for (const [q, e] of C) t(q, () => { const r = S.responder(q), d = r ? r.nodo : 'null'; assert.ok(e.split('|').includes(d), q + ' -> ' + d + ' (esperado ' + e + ')'); });
