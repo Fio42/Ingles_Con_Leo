@@ -2876,6 +2876,7 @@ function runVocabSession({ container, level, onExit }){
         if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
+        try{ if(window.LeoPalabras) window.LeoPalabras.botonGuardar(card, item); }catch(e){}   // «Guardar en Mis palabras» (palabras.js, solo miembros)
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(card.querySelector('#fb'), { kind:'vocab', item, isCorrect, userAnswer:opt });
         results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: opt })));
@@ -2897,6 +2898,7 @@ function runVocabSession({ container, level, onExit }){
     });
     wireSummaryButtons(container, ()=>runVocabSession({ container, level, onExit }));
     appendSessionInsight(container, results, startedAt, 'vocabulario');
+    try{ if(window.LeoPalabras) window.LeoPalabras.sugerenciaFin(container, results); }catch(e){}   // palabras falladas -> repaso con tarjetas (palabras.js)
   }
   renderItem();
 }
@@ -4174,6 +4176,7 @@ function renderMixItemInto(card, entry, onAnswered){
         if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
+        try{ if(window.LeoPalabras) window.LeoPalabras.botonGuardar(card, item); }catch(e){}   // «Guardar en Mis palabras» (palabras.js, solo miembros)
         addErrorLessonLink(card, item, isCorrect);
         leoAiAttach(card.querySelector('#fb'), Object.assign({ kind:'vocab', item, isCorrect, userAnswer:opt }, aiReview));
         onAnswered(isCorrect, respuestaElegida({ p: opt }));
@@ -10432,6 +10435,7 @@ function runFreeVocabSession({ container, level, onOtherSkill, temaId, askedLeve
         if(window.LeoVisual) LeoVisual.vocabReveal(reveal, item.word); /* Fase 7: piloto visual, solo después de responder */
         list.after(reveal);
         renderFeedback(card, isCorrect, item.quiz.explain, item.examples);
+        try{ if(window.LeoPalabras) window.LeoPalabras.botonGuardar(card, item); }catch(e){}   // «Guardar en Mis palabras» (palabras.js, solo miembros)
         addErrorLessonLink(card, item, isCorrect);
         results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida({ p: typeof opt !== 'undefined' ? opt : null })));
         showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{

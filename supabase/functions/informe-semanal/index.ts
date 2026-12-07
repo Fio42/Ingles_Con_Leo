@@ -13,7 +13,7 @@ const PARA = 'inglesconleoreal@gmail.com'
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) + ' %' : '-')
 
-function html(r: any, ia: any = {}): string {
+function html(r: any, ia: any = {}, conv: any = {}): string {
   const s = (r.semanas || []) as any[]
   const w = s[1] || {}   // última semana COMPLETA (s[0] es la semana en curso)
   const prev = s[2] || {}
@@ -48,6 +48,16 @@ ${tabla('Asistentes de IA (ChatGPT, Copilot, Gemini, Perplexity)', (() => {
   const ll = ((ia.llegadas_28d || []) as any[]).map((x) => fila('Llegaron desde ' + x.canal + ' (28 días)', x.registros + ' registros', x.practicaron + ' practicaron · ' + x.miembros + ' miembros')).join('') || fila('Registros desde asistentes de IA (28 días)', 0)
   return f1 + rec + ll
 })())}
+${tabla('Riso: revisión con IA en conversaciones guiadas (7 días)', (() => {
+  const c = (conv.conteos || {}) as Record<string, number>, g = (k: string) => Number(c[k] || 0)
+  const total = g('estado:correcta') + g('estado:casi') + g('estado:incorrecta') + g('estado:fuera_de_contexto') + g('fallo')
+  const topes = Object.keys(c).filter((k) => k.indexOf('tope:') === 0).reduce((a, k) => a + Number(c[k] || 0), 0)
+  if (!total && !topes) return fila('Todavía sin revisiones', '-')
+  return fila('Revisiones con IA', total, (conv.alumnos ?? 0) + ' alumnos') + fila('Aceptadas como correctas', g('estado:correcta'), pct(g('estado:correcta'), total))
+    + fila('Casi correctas / incorrectas / fuera de contexto', g('estado:casi') + ' / ' + g('estado:incorrecta') + ' / ' + g('estado:fuera_de_contexto'))
+    + fila('Sin poder revisar (no se marcan como error)', g('fallo') + topes, topes + ' por tope · ' + g('fallo') + ' por fallo')
+    + fila('Costo real', 'US$' + (conv.usd ?? 0), (conv.neuronas ?? 0) + ' neuronas')
+})())}
 ${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
 <h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
 <table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>
@@ -63,7 +73,8 @@ Deno.serve(async (req) => {
   const { data, error } = await sb.rpc('informe_semanal', { p_semanas: 7 })
   if (error) return Response.json({ error: error.message }, { status: 500 })
   const { data: ia } = await sb.rpc('informe_ia')   // si falla, el informe sale igual sin esta sección
-  const h = html(data, ia || {})
+  const { data: conv } = await sb.rpc('riso_conv_resumen', { p_dias: 7 })   // idem
+  const h = html(data, ia || {}, conv || {})
   if (body.accion !== 'enviar') return new Response(h, { headers: { 'content-type': 'text/html; charset=utf-8' } })
   const w = (data.semanas || [])[1] || {}
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },

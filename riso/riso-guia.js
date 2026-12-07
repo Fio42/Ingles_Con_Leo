@@ -434,7 +434,7 @@
           acepta: [/\bis there an? [a-z ]+(near here|nearby|around here)\b/, /\bwhere is the [a-z]+/, /\bhow do i get to\b/],
           bien: 'En preguntas, «is» va antes de «there»: «Is there...?».' },
         { en: 'Yes, there is one. Walk straight for two blocks and then turn left.', es: 'Sí, hay una. Camina derecho dos cuadras y luego gira a la izquierda.', tipo: 'escribir', pide: 'Repite las indicaciones para confirmar: dos cuadras y luego a la izquierda.',
-          acepta: [/\b(two|2) blocks\b.*\bleft\b/], errores: [[/\b(two|2) block\b/, 'Con más de una cuadra va en plural: «two blocks».'], [/\bizquierda\b|\bcuadras\b/, 'Cuadras es «blocks» e izquierda es «left».'], [/\bright\b/, 'Cuidado: «right» es derecha. Izquierda es «left».']],
+          acepta: [/\b(two|2) blocks\b.*\bleft\b/], errores: [[/\b(two|2) block\b/, 'Con más de una cuadra va en plural: «two blocks».'], [/\bizquierda\b|\bcuadras\b/, 'Cuadras es «blocks» e izquierda es «left».'], [/\b(turn|go|then) right\b|\bto the right\b/, 'Cuidado: «right» es derecha. Izquierda es «left».']],
           modelo: ['So, two blocks and then left?', 'Entonces, ¿dos cuadras y luego a la izquierda?'], pista: 'Cuadras es «blocks» e izquierda es «left».',
           bien: 'Confirmar las indicaciones es una gran idea. «Blocks» son cuadras y «left» es izquierda.' },
         { en: 'That is right. You will see it next to a big bank. Is it your first time in the city?', es: 'Así es. La verás al lado de un banco grande. ¿Es tu primera vez en la ciudad?', tipo: 'elegir', tema: ['pasado-regulares', 'Pasado simple (verbos regulares)'],
@@ -460,7 +460,7 @@
           acepta: [/\bi (have|ve got) (a |an )?(bad |terrible |little )?(headache|stomachache|toothache|backache|earache|cold|fever|cough|sore throat)\b/, /\bmy [a-z]+ hurts\b/],
           bien: 'Los malestares van con «have»: «I have a headache», «I have a cold».' },
         { en: 'I am sorry to hear that. How long have you had it?', es: 'Lamento oír eso. ¿Desde cuándo lo tiene?', tipo: 'escribir', pide: 'Di que desde ayer en la mañana (usa «since»).', tema: ['since-for', 'Since y for'],
-          acepta: [/\bsince (yesterday|last night|this morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/, /\bfor (a|one|two|three|[0-9]+) (day|days|hours)\b/], errores: [[/\bfrom yesterday\b/, 'Para decir desde cuándo pasa algo se usa «since»: «since yesterday».'], [/\bsince (two|three|[0-9]+) (days|hours)\b/, 'Con una cantidad de tiempo va «for»: «for two days». «Since» va con el momento de inicio: «since yesterday».']],
+          acepta: [/\bsince (yesterday|last night|this morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/, /\bfor (a|one|two|three|[0-9]+) (day|days|hours)\b/], errores: [[/\b(at|in the) morning\b/, 'Con «yesterday» no se usa «at» ni «the»: se dice «yesterday morning» (ayer en la mañana).'], [/\bfrom yesterday\b/, 'Para decir desde cuándo pasa algo se usa «since»: «since yesterday».'], [/\bsince (two|three|[0-9]+) (days|hours)\b/, 'Con una cantidad de tiempo va «for»: «for two days». «Since» va con el momento de inicio: «since yesterday».']],
           modelo: ['Since yesterday morning.', 'Desde ayer en la mañana.'], pista: 'Desde es «since» cuando dices el momento en que empezó: «since yesterday».',
           bien: '«Since» marca el momento en que empezó: «since yesterday».' },
         { en: 'Do you have any allergies to medicine?', es: '¿Tiene alergia a algún medicamento?', tipo: 'elegir', tema: ['to-be-presente', 'Verbo to be (am, is, are)'],
@@ -608,15 +608,45 @@
     var err = (t.errores || []).filter(function (e) { return e[0].test(n); })[0];
     if (err) return { ok: false, texto: 'Casi. ' + err[1] + ' Una forma natural: «' + correcta + '».' };
     if ((t.acepta || []).some(function (re) { return re.test(n); })) return { ok: true, texto: '¡Bien! ' + t.bien + (normEn(correcta) !== n ? ' Otra forma natural: «' + correcta + '».' : '') };
-    return { ok: false, texto: 'Se entiende tu idea, pero no es lo que se espera aquí. Lo natural es: «' + correcta + '».' + (t.tipo === 'escribir' && t.pista ? ' Pista para la próxima: ' + t.pista : ' ' + t.bien) };
+    return { ok: false, noReconocida: true, texto: 'Se entiende tu idea, pero no es lo que se espera aquí. Lo natural es: «' + correcta + '».' + (t.tipo === 'escribir' && t.pista ? ' Pista para la próxima: ' + t.pista : ' ' + t.bien) };
+  }
+  /* Respaldo con IA (7 dic 2026, aprobado por Leo): SOLO cuando la respuesta ESCRITA no coincide con ningún patrón (ni de
+     acierto ni de error conocido), y solo para miembros. El servidor (leo-ai, modo conv_check) vuelve a comprobar los
+     patrones, verifica que el guion y el turno existan, aplica sus topes y solo entonces consulta a la IA. Si no hay cupo o
+     algo falla, la respuesta NO se marca como incorrecta: se dice con honestidad que no se pudo revisar. */
+  function correctaDe(t) { return (t.tipo === 'elegir' ? t.opciones.filter(function (o) { return o.ok; })[0].en : t.modelo[0]).replace(/\.$/, ''); }
+  function evaluarIA(t, resp, v) {
+    var correcta = correctaDe(t), corr = v && typeof v.correccion === 'string' ? v.correccion.trim().replace(/\.$/, '') : '';
+    var exp = v && typeof v.explicacion === 'string' ? v.explicacion.trim() : '';
+    if (!v || !exp || ['correcta', 'casi', 'incorrecta', 'fuera_de_contexto'].indexOf(v.estado) < 0) {
+      return { ok: null, sinEvaluar: true, texto: 'Ahora no pude revisar tu frase con certeza, así que no la cuento como error. Una forma natural aquí es: «' + correcta + '».' };
+    }
+    if (v.estado === 'correcta') return { ok: true, ia: true, texto: '¡Bien! ' + exp + (corr && normEn(corr) !== normEn(resp) ? ' Otra forma natural: «' + corr + '».' : '') };
+    if (v.estado === 'casi') return { ok: false, ia: true, texto: 'Casi. ' + exp + (corr ? ' Así queda bien: «' + corr + '».' : ' Lo natural aquí es: «' + correcta + '».') };
+    if (v.estado === 'fuera_de_contexto') return { ok: false, ia: true, texto: 'Tu frase no responde a esta situación. ' + exp + ' Lo natural aquí es: «' + correcta + '».' };
+    return { ok: false, ia: true, texto: exp + ' Lo natural aquí es: «' + correcta + '».' };
+  }
+  // backend.js declara «const LeoBackend» (no queda en window): se busca igual que riso-saber.js.
+  function backendRiso() { try { return typeof LeoBackend !== 'undefined' ? LeoBackend : root.LeoBackend; } catch (e) { return root.LeoBackend; } }   // eslint-disable-line no-undef
+  // ¿Se puede pedir el respaldo? Miembro (según la cuenta) y con el cliente de la academia disponible (o uno de pruebas).
+  function puedeIA(ctx) {
+    if (!ctx || planDe(ctx.plan, ctx.perfil) !== 'miembro') return false;
+    var B = backendRiso();
+    return typeof ctx.validarIA === 'function' || !!(B && typeof B.askLeoAI === 'function');
+  }
+  function pedirIA(ctx, g, idx, resp) {
+    var body = { mode: 'conv_check', guion: g.id, turno: idx, respuesta: String(resp).slice(0, 200) };
+    var p;
+    try { p = typeof ctx.validarIA === 'function' ? ctx.validarIA(body) : backendRiso().askLeoAI(body); } catch (e) { p = null; }
+    return Promise.resolve(p).then(function (r) { return r && r.ok && r.answer ? r.answer : null; }, function () { return null; });
   }
   // Resumen final con UNA práctica: el tema del primer turno fallado (según la cuenta) o, si todo salió bien, la recomendación de hoy.
   function resumen(g, resultados, perfil, plan0, o) {
     o = o || {};
-    var plan = planDe(plan0, perfil), bien = resultados.filter(function (r) { return r && r.ok; }).length, total = g.turnos.length;
+    var plan = planDe(plan0, perfil), bien = resultados.filter(function (r) { return r && r.ok === true; }).length, total = g.turnos.length - resultados.filter(function (r) { return r && r.ok === null; }).length;
     var texto = (bien === total ? '¡Excelente! Respondiste bien las ' + total + ' a la primera.' : bien >= total - 2 ? '¡Muy bien! Respondiste bien ' + bien + ' de ' + total + ' a la primera.' : 'Bien por intentarlo: respondiste bien ' + bien + ' de ' + total + ' a la primera. Así se aprende.') +
       ' Frases para recordar: ' + g.frases.map(function (f) { return '«' + f + '»'; }).join(', ') + '.';
-    var fallo = null; g.turnos.forEach(function (t, i) { if (!fallo && t.tema && resultados[i] && !resultados[i].ok) fallo = t; });
+    var fallo = null; g.turnos.forEach(function (t, i) { if (!fallo && t.tema && resultados[i] && resultados[i].ok === false) fallo = t; });
     var boton;
     if (fallo) {
       var id = fallo.tema[0], lab = fallo.tema[1], d = difDe(perfil, id);
@@ -639,16 +669,32 @@
   // ctx: { plan, perfil, limite, rec } (rec: la recomendación de hoy, para el final). Devuelve el control (para pruebas).
   function correr(ui, g, ctx) {
     ctx = ctx || {};
-    var i = 0, res = [], vivo = true;
+    var i = 0, res = [], vivo = true, esperando = false;
     function salir() { if (!vivo) return; vivo = false; ui.escribir(null); ui.decir({ texto: 'Listo, dejamos la conversación aquí. Cuando quieras retomarla, escribe «practicar conversación».' }); ui.fin(); }
     function opSalir() { return { label: 'Salir de la conversación', fn: salir }; }
     function responder(r, escrito) {
-      if (!vivo) return;
+      if (!vivo || esperando) return;
       var t = g.turnos[i];
       if (escrito && SALIR.test(norm(r))) { ui.alumno(r); salir(); return; }
       ui.alumno(escrito ? r : r.en);
       var ev = evaluar(t, r);
-      if (res[i] === undefined) res[i] = { ok: ev.ok };
+      if (escrito && ev.noReconocida && puedeIA(ctx)) {
+        var idx = i;
+        esperando = true; ui.escribir(null);
+        ui.decir({ texto: 'Tu frase no coincide con las respuestas que tengo previstas. Déjame revisarla con más calma…' });
+        pedirIA(ctx, g, idx, r).then(function (v) {
+          esperando = false;
+          if (!vivo || i !== idx) return;
+          var e2 = v && v.programado ? evaluar(t, r) : evaluarIA(t, r, v);
+          if (e2.noReconocida) e2 = evaluarIA(t, r, null);
+          seguir(t, e2);
+        });
+        return;
+      }
+      seguir(t, ev);
+    }
+    function seguir(t, ev) {
+      if (res[i] === undefined) res[i] = { ok: ev.ok, ia: !!ev.ia, sinEvaluar: !!ev.sinEvaluar };
       ui.decir({ texto: ev.texto, audio: audioModelo(t) });
       i++;
       if (i < g.turnos.length) turno(); else terminar();
@@ -662,7 +708,7 @@
       } else {
         ui.decir({ texto: 'Tu turno: ' + t.pide + ' Escríbelo en inglés.' });
         ui.opciones([{ label: 'Ver una pista', fn: function () { ui.decir({ texto: 'Pista: ' + t.pista }); } },
-          { label: 'No sé, muéstrame la respuesta', fn: function () { if (res[i] === undefined) res[i] = { ok: false }; ui.alumno('No sé'); ui.decir({ texto: 'Sin problema. Una forma natural es: «' + t.modelo[0].replace(/\.$/, '') + '» (' + t.modelo[1].replace(/\.$/, '') + ').', audio: audioModelo(t) }); i++; if (i < g.turnos.length) turno(); else terminar(); } }, opSalir()]);
+          { label: 'No sé, muéstrame la respuesta', fn: function () { if (esperando) return; if (res[i] === undefined) res[i] = { ok: false }; ui.alumno('No sé'); ui.decir({ texto: 'Sin problema. Una forma natural es: «' + t.modelo[0].replace(/\.$/, '') + '» (' + t.modelo[1].replace(/\.$/, '') + ').', audio: audioModelo(t) }); i++; if (i < g.turnos.length) turno(); else terminar(); } }, opSalir()]);
       }
     }
     function terminar() {
@@ -732,7 +778,7 @@
   }
 
   var api = { intencion: intencion, norm: norm, recomendacion: recomendacion, fallas: fallas, avance: avance, acompanar: acompanar, esPaginaPractica: esPaginaPractica, sesionReciente: sesionReciente,
-    GUIONES: GUIONES, guionesPara: guionesPara, ordenados: ordenados, loteAudios: loteAudios, escuchar: escuchar, modeloDe: modeloDe, guion: guion, mezclar: mezclar, evaluar: evaluar, resumen: resumen, correr: correr, elegirGuion: elegirGuion, dependencias: dependencias,
+    GUIONES: GUIONES, guionesPara: guionesPara, ordenados: ordenados, loteAudios: loteAudios, escuchar: escuchar, modeloDe: modeloDe, guion: guion, mezclar: mezclar, evaluar: evaluar, evaluarIA: evaluarIA, puedeIA: puedeIA, resumen: resumen, correr: correr, elegirGuion: elegirGuion, dependencias: dependencias,
     _int: { cursosDesde: cursosDesde, temaHref: temaHref, planDe: planDe, normEn: normEn, ENL: ENL, AUDIO_MAL: AUDIO_MAL, vozNavegador: vozNavegador } };
   root.RisoGuia = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

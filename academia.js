@@ -1772,6 +1772,7 @@
     }
     root.appendChild(el('div', { class: 'ac-nav ac-nav-col' }, [
       el('a', { href: '#/logros', class: 'ac-btn ' + (sig ? 'ac-btn-outline' : 'ac-btn-primary') + ' ac-btn-wide', text: res.passed ? 'Ver mi insignia' : 'Ver mis logros' }),
+      res.passed && NUBE && NUBE.ready ? el('a', { href: 'constancia.html?curso=' + encodeURIComponent(courseId), class: 'ac-btn ac-btn-outline ac-btn-wide ac-constancia', onclick: function(){ track('constancia_desde_examen', { curso: courseId }); }, text: 'Descargar mi constancia' }) : null,
       link(CB, 'Volver al curso', 'ac-btn ac-btn-outline ac-btn-wide')
     ]));
     focusMain();
@@ -1796,6 +1797,10 @@
       NUBE.badge().then(function(b){
         var t = document.getElementById('acBadgeT' + (PRIMARY ? '' : '-' + courseId)); if(!t || !b) return;
         t.textContent = 'Conseguida: ' + COURSE.title + ', con ' + b.score_pct + ' %.'; t.className = 'ac-text ac-badge-won';
+        // Constancia de finalización (constancia.html): la misma insignia, ahora descargable en PDF y verificable si el alumno quiere.
+        if(t.parentNode && !t.parentNode.querySelector('.ac-constancia')){
+          t.parentNode.appendChild(el('a', { href: 'constancia.html?curso=' + encodeURIComponent(courseId), class: 'ac-btn ac-btn-outline ac-constancia', text: 'Descargar mi constancia' }));
+        }
       });
     }
     return out;
