@@ -423,12 +423,12 @@
   var ORTOGRAFIA = { kuando: 'cuando', cuado: 'cuando', kual: 'cual', ke: 'que', q: 'que', k: 'que', xq: 'porque', pq: 'porq', i: 'y', komo: 'como', aser: 'hacer', ase: 'hace', diferensia: 'diferencia', expilcame: 'explicame' };
   function cubreTodo(q, f) {
     var v = vocabFaq(f);
-    return claves(q).every(function (w) { var c = ORTOGRAFIA[w] || w; return v[w] || v[c] || GENERICAS.indexOf(c) >= 0 || c === 'porq' || /^\d+$/.test(w); });
+    return claves(q).every(function (w) { var c = ORTOGRAFIA[w] || w, sg = w.length > 5 ? w.replace(/(es|s)$/, '') : w; return v[w] || v[c] || v[sg] || GENERICAS.indexOf(c) >= 0 || c === 'porq' || /^\d+$/.test(w); });
   }
   function capaFaq(q, K, minVariante) {
     var n = ' ' + norm(q).replace(/'/g, ' ') + ' ', toks = claves(q), mejor = null, mejorS = 0;
     K.faq.forEach(function (f) {
-      var tema = f.temas.some(function (grupo) { return grupo.every(function (w) { return n.indexOf(' ' + norm(w).replace(/'/g, ' ') + ' ') >= 0; }); });
+      var tema = f.temas.some(function (grupo) { return grupo.every(function (w) { var nw = norm(w).replace(/'/g, ' '); return n.indexOf(' ' + nw + ' ') >= 0 || (nw.length > 4 && nw.indexOf(' ') < 0 && (n.indexOf(' ' + nw + 's ') >= 0 || n.indexOf(' ' + nw + 'es ') >= 0)); }); });   // 7 dic 2026: «comparativos» = «comparativo»
       if (!tema) return;
       var s = 0.5 + Math.max.apply(null, f.variantes.map(function (v) { return jaccard(toks, claves(v)); }));
       if (s > mejorS) { mejorS = s; mejor = f; }

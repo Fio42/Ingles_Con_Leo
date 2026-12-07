@@ -48,7 +48,7 @@ t('las reglas siguen siendo cortas (costo por llamada)', () => {
   // 4575 (producción, v40) a 4936 por la línea del Método Leo (explicar sencillo y exacto), aprobada en la Fase 8:
   // unos 90 tokens más por pregunta (de ~13 neuronas reales a ~14). El tope sube a 5100 para dejar ese principio y
   // seguir avisando si las reglas vuelven a crecer sin querer.
-  assert.ok(m.RISO_REGLAS.length < 5100, 'reglas del chat: ' + m.RISO_REGLAS.length)
+  assert.ok(m.RISO_REGLAS.length < 5300, 'reglas del chat: ' + m.RISO_REGLAS.length)   // 7 dic 2026: +make/do y usos del presente perfecto (pedido de Leo), tras quitar repeticiones
   assert.ok(/Método Leo \(principio permanente\)/.test(m.RISO_REGLAS), 'el principio del Método Leo sigue en las reglas')
   assert.ok(EXP.length < 6200, 'reglas de explicación: ' + EXP.length)
 })

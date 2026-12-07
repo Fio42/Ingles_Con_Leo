@@ -115,7 +115,8 @@
     if (!qt.length) return null;
     var desconocidas = qt.filter(function (x) { return !x.conocida && !x.suave; });
     if (desconocidas.length > CFG.desconocidas) return null;                         // varias palabras que el sitio no tiene: no es de aquí
-    if (desconocidas.length && traducir) return null;                               // «cómo se dice hipoteca»: traducción que el sitio no tiene
+    if (desconocidas.length && traducir) return null;
+    if (traducir && qt.some(function (x) { return !x.suave && x.w.length >= 8 && !ix.conocida(x.w); })) return null;   // «cómo se dice electroencefalograma» no es «correo electrónico» (7 dic 2026)                               // «cómo se dice hipoteca»: traducción que el sitio no tiene
     if (!qt.some(function (x) { return x.conocida; })) return null;
     // Peso de cada palabra: lo rara que es en el sitio. Una palabra que el sitio no tiene también cuenta (a medias): si es
     // importante en la pregunta, la cobertura baja y Riso no contesta.

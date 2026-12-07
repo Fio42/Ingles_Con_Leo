@@ -256,6 +256,7 @@
     var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis|al|del|a la|a el)\s+/, '').replace(/\s+en espanol$/, '').trim();
     if (!obj || obj.split(' ').length > 3) return null;
     // «¿Cómo se dice dog en español?»: si piden el español, se busca por el inglés (3 dic 2026).
+    if (/\bpronunci/.test(n) && (EN_COMUN.test(obj) || buscarIngles(obj, dic))) return null;   // pide cómo SUENA una palabra inglesa
     if (/\ben espanol\b/.test(n)) return buscarIngles(obj, dic);
     return buscarPalabra(obj, dic);
   }
@@ -289,8 +290,10 @@
     return String(w).replace(/ch/g, '#').replace(/h/g, '').replace(/#/g, 'ch').replace(/v/g, 'b').replace(/z/g, 's')
       .replace(/c([ei])/g, 's$1').replace(/qu([ei])/g, 'k$1').replace(/c/g, 'k').replace(/ll/g, 'y').replace(/rr/g, 'R').replace(/([a-z])\1+/g, '$1');   // la rr se respeta: pero ≠ perro, caro ≠ carro
   }
+  var EN_COMUN = /^(the|they|them|then|than|there|their|this|that|these|those|think|thing|three|through|though|thought|what|when|where|who|why|how|which|with|would|should|could|have|has|you|your|are|was|were|she|he|her|his|our|out|one|two|four|five|six|seven|eight|nine|ten|night|right|light|world|word|work|walk|water|girl|bird|beach|sheet|ship|cheap|chip)$/;
   function buscarParecida(obj, dic) {
     if (!obj || obj.indexOf(' ') >= 0 || obj.length < 3) return null;
+    if (EN_COMUN.test(obj)) return null;   // «como se pronuncia the» no es «té» (7 dic 2026)
     var so = suena(obj), cand = [];
     for (var i = 0; i < dic.length; i++) { var w = dic[i][0]; if (w.indexOf(' ') < 0 && suena(w) === so && cand.indexOf(w) < 0) cand.push(w); }
     if (!cand.length && obj.length >= 5) {
@@ -605,10 +608,10 @@
     });
     IDX_ERR = { E: E, l: l }; return IDX_ERR;
   }
-  function errorLibro(q, E) {
+  function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
     var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
-    var cita = /[«"“']([^»"”']{6,140})[»"”']/.exec(raw), en = tokEn(cita ? cita[1] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
+    var cita = /[«"“]([^»"”]{2,140})[»"”]/.exec(raw) || /(?:^|\s)'([^']{6,140})'(?=\s|[?.!,]|$)/.exec(raw), en = tokEn(cita ? cita[1] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
     var mejor = null, ms = 0, modo = '', numU = null;
     var esIngles = en.length >= 2 && (en.join(' ').match(/\b(i|you|he|she|it|we|they|is|are|am|do|does|did|the|a|an|my|have|has|can|to|of|in|on|at|for|people|this|that|was|were|me)\b/g) || []).length >= 1;
     // 1) frase en inglés
@@ -676,6 +679,50 @@
     else txt = 'Tu frase tiene un error muy común. Mira el ejemplo del Profe Leo: se dice «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
     if (e[6]) txt += ' Truco: ' + e[6];
     return { texto: txt, ej: [[e[3], e[4]]], tipo: 'libro', n: e[0], capitulo: e[1], correcta: e[3] };
+  }
+
+  // 7 dic 2026 (batería 7): «se dice "he go" o "he goes"», «es correcto "more better"», «I didn't went», «two childs»,
+  // «embarrassed es embarazada?». Envoltura de errorLibroBase: varias opciones entre comillas, fragmentos cortos sin palabras
+  // funcionales (por la combinación equivocada del libro), did/didn't + pasado y falsos amigos del capítulo «Palabras confundidas».
+  var PASADOS = { went: 'go', saw: 'see', ate: 'eat', bought: 'buy', did: 'do', had: 'have', made: 'make', took: 'take', came: 'come', gave: 'give', got: 'get', said: 'say', told: 'tell', knew: 'know', thought: 'think', found: 'find', left: 'leave', felt: 'feel', wrote: 'write', ran: 'run', began: 'begin', drank: 'drink', slept: 'sleep', spoke: 'speak', met: 'meet', paid: 'pay', sent: 'send', brought: 'bring', taught: 'teach', sat: 'sit', stood: 'stand', heard: 'hear', lost: 'lose', won: 'win', forgot: 'forget', understood: 'understand', drove: 'drive', flew: 'fly', swam: 'swim', sang: 'sing', woke: 'wake', worked: 'work', played: 'play', watched: 'watch', wanted: 'want', called: 'call', liked: 'like', lived: 'live', studied: 'study', finished: 'finish', arrived: 'arrive', cooked: 'cook', visited: 'visit', needed: 'need', used: 'use', tried: 'try', cried: 'cry', stopped: 'stop', opened: 'open', closed: 'close', danced: 'dance', listened: 'listen', talked: 'talk', walked: 'walk' };
+  function errorLibro(q, E) {
+    E = E || root.RISO_ERRORES; if (!E) return null;
+    var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
+    var citas = [], rc = /[«"“]([^»"”]{2,140})[»"”]/g, mc;
+    while ((mc = rc.exec(raw))) citas.push(mc[1]);
+    if (citas.length >= 2) {
+      var buenas = [];
+      for (var c = 0; c < citas.length; c++) {
+        var rr = errorLibro('esta bien "' + citas[c] + '"', E);
+        if (rr && /^(Casi|Tu frase)/.test(rr.texto)) return rr;
+        if (rr) buenas.push(rr);
+      }
+      if (buenas.length) return buenas[0];
+    }
+    var base = errorLibroBase(q, E);
+    if (base) return base;
+    var en = tokEn(citas.length ? citas[0] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
+    var pideCorreccion = CORRIGE.test(n) || citas.length > 0 || /\?\s*$/.test(raw) && /\b(esta bien|es correcto|se dice)\b/.test(n);
+    // did/didn't + verbo en pasado («I didn't went», «did you saw»): el verbo vuelve a la forma base.
+    var fr = en.join(' '), rd = /\b(did|didn't|did not)\s+(?:(i|you|he|she|it|we|they)\s+)?([a-z]+)\b/.exec(fr);
+    if (rd && PASADOS[rd[3]] && !/^(did|had)$/.test(rd[3])) {
+      var nLib = /^did$/.test(rd[1]) ? 60 : 66, xd = ix.l.filter(function (x) { return x.e[0] === nLib; })[0];
+      var mal = rd[0], bien = rd[0].replace(new RegExp('\\b' + rd[3] + '\\b'), PASADOS[rd[3]]);
+      if (xd) return { texto: 'Casi. Después de did o didn\'t el verbo va en su forma base: «' + bien + '», no «' + mal + '». ' + xd.e[5] + (xd.e[6] ? ' Truco: ' + xd.e[6] : ''), ej: [[xd.e[3], xd.e[4]]], tipo: 'libro', n: xd.e[0], capitulo: xd.e[1], correcta: bien };
+    }
+    // Fragmento corto sin palabras funcionales («more better», «two childs»): la combinación equivocada exacta del libro.
+    if (pideCorreccion && en.length >= 2 && en.length <= 6) {
+      var ben = bigramas(en), hallado = null;
+      ix.l.forEach(function (x) { if (!hallado && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
+      if (hallado) { var eh = hallado.e; return { texto: 'Casi. Lo correcto es «' + eh[3] + '» y no «' + eh[2] + '». ' + eh[5] + (eh[6] ? ' Truco: ' + eh[6] : ''), ej: [[eh[3], eh[4]]], tipo: 'libro', n: eh[0], capitulo: eh[1], correcta: eh[3] }; }
+    }
+    // Falsos amigos: «embarrassed es embarazada?», «library es libreria?», «actually significa actualmente?».
+    if (/\b(es|significa|quiere decir|seria|equivale a)\b/.test(n)) {
+      var palabras = n.split(' '), ff = null;
+      ix.l.forEach(function (x) { if (!ff && x.e[1] === 'Palabras confundidas' && x.malas.some(function (w) { return w.length > 3 && palabras.indexOf(w) >= 0 && palabras.indexOf(w) < palabras.length - 1; })) ff = x; });
+      if (ff) { var ef = ff.e; return { texto: 'Ojo, es un falso amigo. ' + ef[5] + ' Por ejemplo: «' + ef[3] + '» (' + ef[4] + ') y no «' + ef[2] + '».' + (ef[6] ? ' Truco: ' + ef[6] : ''), ej: [[ef[3], ef[4]]], tipo: 'libro', n: ef[0], capitulo: ef[1], correcta: ef[3] }; }
+    }
+    return null;
   }
 
 
