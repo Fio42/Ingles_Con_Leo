@@ -13,7 +13,7 @@ const PARA = 'inglesconleoreal@gmail.com'
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) + ' %' : '-')
 
-function html(r: any): string {
+function html(r: any, ia: any = {}): string {
   const s = (r.semanas || []) as any[]
   const w = s[1] || {}   // última semana COMPLETA (s[0] es la semana en curso)
   const prev = s[2] || {}
@@ -41,6 +41,13 @@ ${tabla('Oferta personal en la meta diaria (acumulado)', ((r.oferta_personal || 
   o.clic + ' clic · ' + o.visitaron_membresia + ' visitas · ' + o.intentaron_pagar + ' intentos · ' + o.pagaron + ' pagaron (' + pct(o.pagaron, o.vieron) + ')')).join('') || fila('Todavía sin vistas', '-'))}
 ${tabla('Publicidad pagada (Meta, por anuncio, acumulado)', ((r.publicidad || []) as any[]).map((x) => fila(x.campana, x.registros + ' registros',
   x.miembros + ' miembros · US$' + x.ingresos_usd + ' ingresos' + (x.gasto_mxn != null ? ' · gasto $' + x.gasto_mxn + ' MXN · $' + (x.costo_por_miembro_mxn ?? '-') + ' MXN por miembro' : ' · gasto sin anotar'))).join('') || fila('Todavía sin registros de anuncios', '-'))}
+${tabla('Asistentes de IA (ChatGPT, Copilot, Gemini, Perplexity)', (() => {
+  const c = ((ia.citas || []) as any[]), u = c[0], v = c[1]
+  const f1 = u ? fila('Citas en Copilot y Bing (' + u.desde + ' a ' + u.hasta + ')', u.citas, v ? 'antes: ' + v.citas : '') + fila('Páginas citadas por día (promedio)', u.paginas ?? '-', v ? 'antes: ' + (v.paginas ?? '-') : '') : fila('Citas en Copilot', 'sin anotar', 'Bing AI Performance')
+  const rec = (u && Array.isArray(u.recomendacion) ? u.recomendacion : []).map((x: any) => fila('Recomendación: «' + x.consulta + '»', x.citas + ' citas', x.cuota + ' % de las citas')).join('')
+  const ll = ((ia.llegadas_28d || []) as any[]).map((x) => fila('Llegaron desde ' + x.canal + ' (28 días)', x.registros + ' registros', x.practicaron + ' practicaron · ' + x.miembros + ' miembros')).join('') || fila('Registros desde asistentes de IA (28 días)', 0)
+  return f1 + rec + ll
+})())}
 ${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
 <h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
 <table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>
@@ -55,7 +62,8 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({}))
   const { data, error } = await sb.rpc('informe_semanal', { p_semanas: 7 })
   if (error) return Response.json({ error: error.message }, { status: 500 })
-  const h = html(data)
+  const { data: ia } = await sb.rpc('informe_ia')   // si falla, el informe sale igual sin esta sección
+  const h = html(data, ia || {})
   if (body.accion !== 'enviar') return new Response(h, { headers: { 'content-type': 'text/html; charset=utf-8' } })
   const w = (data.semanas || [])[1] || {}
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
