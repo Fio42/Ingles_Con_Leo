@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228f';
+  var RISO_V = '20261228g';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1811,6 +1811,7 @@
         window.RISO_DICCIONARIO ? true : cargarScript(b + 'tutor/diccionario.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional
         window.RISO_ERRORES ? true : cargarScript(b + 'tutor/errores.js?v=' + RISO_V).catch(function(){ return true; }),          // opcional
         window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
+        window.RISO_EJEMPLOS ? true : cargarScript(b + 'tutor/ejemplos.js?v=' + RISO_V).catch(function(){ return true; }),        // opcional: ejemplos de los ejercicios de la academia
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
         window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),                  // opcional: respuestas escritas por el Profe Leo
         cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días
@@ -2099,7 +2100,8 @@
         // «llévame a...» gana, salvo que la ayuda oficial tenga una respuesta propia para eso (videos, progreso, precios, app...).
         var sOf = mp && mp.tipo === 'ir' ? S.responder(q) : null;
         if(mp && mp.tipo === 'ir' && !(sOf && NODES[sOf.nodo] && OFICIAL_GANA[sOf.nodo])) return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
-        var s = (R.tienePII(q) || /^(?:cual es el |el )?plural de /.test(n)) ? null : S.responder(q);   // «plural de apple» no es la app (8 dic)
+        var esLengua = /^(?:cual es el |el )?plural de /.test(n) || (S.esFrase && S.esFrase(q));   // «plural de apple» no es la app; «¿cómo pregunto a qué hora cierran?» no es el horario de la academia (8 dic)
+        var s = (R.tienePII(q) || esLengua) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
           var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
           if(t0){ var r0 = S.recomendar(t0, plan); return { tipo:'tema', texto:r0.texto, links:r0.links, temaObj:t0, intencion:s.intencion }; }
@@ -2130,6 +2132,7 @@
           if(r && (r.capa === 2 || r.capa === 3)){
             var verbo = ve ? ve.en.split(' ')[0] : (it.tipo === 'conjugacion' ? it.objeto : null);
             if(ve) r = Object.assign({}, r, { texto: '«' + ve.es + '» en inglés es «' + ve.en + '». ' + r.texto });
+            if(r.tipo === 'pronunciacion' && S.letraMuda){ var lm = S.letraMuda(r.termino || it.objeto); if(lm) r = Object.assign({}, r, { texto: r.texto + ' ' + lm }); }   // «island»: la s no suena (8 dic)
             return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? ((ve ? ve.pide : it.pide) === 'todo' ? 'pasado' : (ve ? ve.pide : it.pide)) : null, palabra:r.termino ? { en:r.termino } : (function(){ var mq = /(?:^|\s)(?:que|q|ke) significa ([a-z]+(?: [a-z]+)?)$/.exec(String(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim()); return mq ? { en:mq[1] } : null; })() }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
           }
           if(ve) return { tipo:'tutor', r:{ texto:'«' + ve.es + '» en inglés es «' + ve.en + '».', tipo:'verbo' } };
@@ -2160,7 +2163,7 @@
           return sinSitio();
           function sinSitio(){
           if(it.tipo === 'pronunciacion' && it.objeto && /^[a-z' -]{1,40}$/i.test(it.objeto) && puedeHablar())
-            return { tipo:'tutor', r:{ texto:'Todavía no tengo explicada con sonidos la pronunciación de «' + it.objeto + '». Mientras, puedes escucharla con la voz de tu navegador (no es la voz del Profe Leo).', tipo:'pron' }, hablar: it.objeto };
+            return { tipo:'tutor', r:{ texto:(S.letraMuda && S.letraMuda(it.objeto) ? S.letraMuda(it.objeto) + ' ' : '') + 'Todavía no tengo explicada con sonidos la pronunciación de «' + it.objeto + '». Mientras, puedes escucharla con la voz de tu navegador (no es la voz del Profe Leo).', tipo:'pron' }, hablar: it.objeto };
           var ingles = /^(traduccion|significado|pronunciacion|conjugacion|correccion|explicacion|seguimiento)$/.test(it.tipo) || S._int.LENGUA.test(S._int.norm(q)) || pareceIngles(q);
           var guia = null; try{ guia = R.capaBusqueda(q, K); }catch(e){}
           var pg = !ingles && !pii && S.buscarPaginas ? S.buscarPaginas(q, plan, 0.75, 3) : [];

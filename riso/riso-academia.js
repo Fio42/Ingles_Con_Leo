@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261228f';
+  var d = document, V = '20261228g';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -177,6 +177,7 @@
   function motorListo() {
     var saber = root.RisoSaber ? Promise.resolve() : cargar(BASE + 'riso-saber.js?v=' + V).catch(function () {});   // opcional: si falla, todo sigue igual
     if (!root.RISO_DICCIONARIO) saber = Promise.all([saber, cargar(BASE + 'tutor/diccionario.js?v=' + V).catch(function () {})]);
+    if (!root.RISO_EJEMPLOS) saber = Promise.all([saber, cargar(BASE + 'tutor/ejemplos.js?v=' + V).catch(function () {})]);   // opcional: más ejemplos
     if (!root.RisoGuia) saber = Promise.all([saber, cargar(BASE + 'riso-guia.js?v=' + V).catch(function () {})]);   // opcional: recomendaciones y conversaciones (sin IA)
     if (!root.RisoRepaso) saber = Promise.all([saber, cargar(BASE + 'riso-repaso.js?v=' + V).catch(function () {})]);   // opcional: repasar mis errores (sin IA)
     if (!root.RisoMemoria) saber = Promise.all([saber, cargar(BASE + 'riso-memoria.js?v=' + V).catch(function () {})]); // opcional: recuerda entre días (local, por cuenta)

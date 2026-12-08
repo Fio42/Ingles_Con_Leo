@@ -936,13 +936,38 @@
     'estoy perdido': ["I'm lost.", 'En femenino es igual: «I\'m lost.»'], 'estoy perdida': ["I'm lost.", ''], 'necesito ayuda': ['I need help.', 'Más amable: «Could you help me, please?»'],
     'donde esta el bano': ['Where is the bathroom?', 'En un lugar público también: «restroom». En Reino Unido: «toilet».'], 'cuanto cuesta': ['How much is it?', 'También: «How much does it cost?»'],
     'tengo una cita': ['I have an appointment.', 'Para una cita romántica: «I have a date.»'], 'estoy enfermo': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'],
+    'estoy enferma': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'], 'no me siento bien': ["I don't feel well.", 'También: «I\'m not feeling well.»'],
+    'no puedo ir a trabajar': ["I can't go to work.", 'Para avisar a tu jefe: «I won\'t be able to come to work today.»'], 'no puedo ir': ["I can't go.", ''], 'no puedo ir hoy': ["I can't go today.", ''],
+    'tengo fiebre': ['I have a fever.', ''], 'me duele la cabeza': ['I have a headache.', 'Literal sería «my head hurts», que también se usa.'], 'me duele el estomago': ['I have a stomachache.', 'También: «My stomach hurts.»'],
+    'donde esta la salida': ['Where is the exit?', ''], 'a que hora abren': ['What time do you open?', ''], 'a que hora cierran': ['What time do you close?', ''],
+    'cuanto cuesta esto': ['How much is this?', ''], 'donde esta la parada del autobus': ['Where is the bus stop?', 'En Reino Unido también: «the bus stop».'], 
     'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
   function frase(n) {
     var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|en ingles\s+)?(?:que\s+)?/, '');
-    if (r === n) return null;
+    if (r === n) {   // «¿cómo pregunto dónde está el baño?»: la pregunta misma es la frase (8 dic)
+      var mp = /^.*?\bcomo (?:pregunto|le pregunto|se pregunta|puedo preguntar)(?: a alguien)?\s+((?:donde|cuando|cuanto|cuanta|a que hora|que hora|por que|si) .+)$/.exec(n);
+      if (!mp) return null; r = mp[1];
+    }
     r = r.replace(/\s+en ingles$/, '').replace(/^(yo|ya)\s+/, '').trim();
-    if (!FRASES[r]) { var r2 = r.replace(/\s+(?:al trabajo|a la escuela|a clase|a la clase|a la oficina|a la reunion|a casa|hoy|manana|otra vez|de nuevo|un poco)$/, ''); if (FRASES[r2]) r = r2; }   // «llego tarde al trabajo» (8 dic)
-    return FRASES[r] ? { clave: r, f: FRASES[r] } : null;
+    var una = function (x) {
+      x = x.replace(/^(yo|ya|que)\s+/, '').trim();
+      if (FRASES[x]) return x;
+      var x2 = x.replace(/\s+(?:al trabajo|a la escuela|a clase|a la clase|a la oficina|a la reunion|a casa|hoy|manana|otra vez|de nuevo|un poco)$/, '');   // «llego tarde al trabajo» (8 dic)
+      return FRASES[x2] ? x2 : null;
+    };
+    var k = una(r);
+    if (k) return { clave: k, f: FRASES[k] };
+    // Dos ideas unidas con «y» o «pero»: se traduce cada parte que conozco y se unen (8 dic 2026).
+    var mu = /^(.+?)\s+(y|pero)\s+(.+)$/.exec(r);
+    if (mu) {
+      var a = una(mu[1]), b = una(mu[3]);
+      if (a && b) {
+        var ea = FRASES[a][0].replace(/[.!?]$/, ''), eb = FRASES[b][0].replace(/[.!?]$/, '');
+        if (!/^I\b/.test(eb)) eb = eb.charAt(0).toLowerCase() + eb.slice(1);
+        return { clave: a + ' ' + mu[2] + ' ' + b, f: [ea + (mu[2] === 'pero' ? ', but ' : ' and ') + eb + '.', 'Son dos frases unidas con «' + (mu[2] === 'pero' ? 'but' : 'and') + '». Cada parte también sirve sola.'] };
+      }
+    }
+    return null;
   }
   // Palabras inglesas con un significado que engaña (8 dic 2026). Se usan solo si el libro del Profe Leo no tiene la palabra.
   var ENGANAN = { bank: ['banco (donde se guarda el dinero)', 'banco para sentarse', 'bench'], carpet: ['alfombra', 'carpeta', 'folder'], exit: ['salida', 'éxito', 'success'],
@@ -979,6 +1004,10 @@
     'call back': ['devolver la llamada', null, 'Can you call me back later?', '¿Me puedes devolver la llamada más tarde?', 'I\'ll call you back in five minutes.', 'Te devuelvo la llamada en cinco minutos.'],
     'check in': ['registrarse (en un hotel o en el aeropuerto)', null, 'We checked in at 3 p.m.', 'Nos registramos a las 3 p. m.', 'You can check in online.', 'Puedes registrarte en línea.'],
     'fill out': ['llenar (un formulario)', null, 'Please fill out this form.', 'Por favor, llene este formulario.', 'I filled out the application.', 'Llené la solicitud.'] };
+  // Letras que no se pronuncian (8 dic 2026): se agrega a la pronunciación del glosario.
+  var MUDAS = { island: 's', knife: 'k', know: 'k', knee: 'k', knock: 'k', knowledge: 'k', write: 'w', wrong: 'w', wrist: 'w', answer: 'w', two: 'w', listen: 't', castle: 't', often: 't (casi siempre)',
+    hour: 'h', honest: 'h', honor: 'h', wednesday: 'primera d', debt: 'b', doubt: 'b', climb: 'b', comb: 'b', thumb: 'b', lamb: 'b', psychology: 'p', receipt: 'p', half: 'l', walk: 'l', talk: 'l', could: 'l', would: 'l', should: 'l', calm: 'l', salmon: 'l', foreign: 'g', sign: 'g', design: 'g', night: 'gh', light: 'gh', daughter: 'gh', muscle: 'c', scissors: 'c', guitar: 'u', guess: 'u', build: 'u' };
+  function letraMuda(w) { w = String(w || '').toLowerCase().trim(); var l = MUDAS[w]; return l ? 'Ojo: en «' + w + '» la ' + l + ' no se pronuncia.' : null; }
   function extras(q) {
     var npl = norm(q), mpl = /^(?:cual es el |como es el |como se dice el |el )?plural de ([a-z]+)$/.exec(npl);
     if (mpl) { var pl = pluralDe(mpl[1]); if (pl) return { texto: 'El plural de «' + mpl[1] + '» es «' + pl.p + '». ' + pl.regla, tipo: 'plural' }; }
@@ -1064,6 +1093,9 @@
     for (var g = 0; g < gl.length; g++) if (Array.isArray(gl[g].ej) && libre(gl[g].ej)) return [gl[g].ej[0], gl[g].ej[1]];
     var fq = (K && K.faq) || [];
     for (var q = 0; q < fq.length; q++) { var fe = fq[q].ej || []; for (var z = 0; z < fe.length; z++) { var e2 = Array.isArray(fe[z]) ? fe[z] : (fe[z] && fe[z].en ? [fe[z].en, fe[z].es] : null); if (libre(e2)) return e2; } }
+    // Y los ejemplos de los ejercicios y explicaciones de la academia (riso/tutor/ejemplos.js, generado desde data.js).
+    var EJ = root.RISO_EJEMPLOS || [];
+    for (var y = 0; y < EJ.length; y++) if (libre(EJ[y])) return EJ[y];
     return null;
   }
 
@@ -1396,7 +1428,7 @@
     return out;
   }
 
-  var api = { ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
