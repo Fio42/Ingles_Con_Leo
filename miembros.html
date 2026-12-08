@@ -906,6 +906,12 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       params.method = m ? m[2] : 'unknown';
       params.transaction_id = 'm' + Math.floor(since / 1000).toString(36);
       trackLeoEvent('membership_purchase_completed', params);
+      // 7 dic 2026: GA4 solo suma ingresos con el evento estandar «purchase». Se envia tambien, solo a GA4 (gtag directo: el Pixel
+      // de Meta ya recibio su Purchase arriba), con el mismo transaction_id opaco (GA4 descarta duplicados) y sin datos personales.
+      try{
+        if(typeof gtag === 'function') gtag('event', 'purchase', { transaction_id: params.transaction_id, value: params.value, currency: params.currency,
+          payment_type: params.method, items: [{ item_id: 'membresia_' + params.plan, item_name: params.plan === 'annual' ? 'Membresia anual' : 'Membresia mensual', price: params.value, quantity: 1 }] });
+      }catch(_){}
     }catch(e){}
   }
   async function pollForMembershipAfterCheckout(attempt){

@@ -140,6 +140,7 @@
     { id: 'registro', req: [['registro', 'crear'], ['cuenta']], nodo: 'signup' },
     { id: 'registro_gratis', req: [['registro'], ['gratis']], nodo: 'signup' },
     { id: 'registro2', req: [['registro']], nodo: 'signup', peso: -1 },
+    { id: 'certificado_descargar', req: [['certificado'], ['app']], nodo: 'insigniaInfo' },   // «descargar mi constancia» (batería 10)
     { id: 'app_problema', req: [['app'], ['problema']], nodo: 'app' },
     { id: 'app', req: [['app']], nodo: 'app' },
     { id: 'app_dispositivo', req: [['dispositivo'], ['curso', 'practicar', 'metodo', 'cuenta', 'funciona']], nodo: 'app', peso: -1 },

@@ -10,8 +10,8 @@ const fnSrc = html.slice(a, b);
 let passed = 0, failed = 0;
 function test(n, f){ try{ f(); passed++; console.log('  ok  ' + n); }catch(e){ failed++; console.log('  FAIL ' + n + '\n       ' + String(e.message).split('\n')[0]); } }
 function env(search, store){
-  const events = [], ls = store || {};
-  const ctx = { Date, Math, events, window:{ location:{ search } }, localStorage:{ getItem:k => k in ls ? ls[k] : null, setItem:(k, v)=>{ ls[k] = String(v); } },
+  const events = [], gtags = [], ls = store || {};
+  const ctx = { Date, Math, events, gtags, gtag:(...a)=> gtags.push(a), window:{ location:{ search } }, localStorage:{ getItem:k => k in ls ? ls[k] : null, setItem:(k, v)=>{ ls[k] = String(v); } },
     trackLeoEvent:(n, p)=> events.push([n, p]), getPurchaseParams:()=>({ value:2, currency:'USD', plan:'monthly' }), cameFromCheckoutReturn: /(^|[?&])(paypal|stripe|mp)=success(&|$)/.test(search) };
   ctx.fnRun = vm.runInContext; vm.createContext(ctx); vm.runInContext(fnSrc + ';this.t = trackPurchaseOnce;', ctx); return ctx;
 }
@@ -58,5 +58,15 @@ test('eventos esenciales instrumentados sin datos personales', ()=>{
   assert(/return curso \? \{ curso_gratis: curso \} : \{\};/.test(fo) && !/email|uid|user/i.test(fo.replace(/volverDestino/g, '')));
   assert(!/trackLeoEvent\('(first_practice_started|first_session_completed|checkout_started|signup_form_opened|membresia_vista|plan_seleccionado)'[^)]*(email|uid|userId|\.id)/.test(app + html));
   assert(!/leoEvOnce\('[a-z_]+'[^)]*(email|uid|userId|\.id)/.test(html), 'eventos de una vez sin datos personales');
+});
+test('GA4 recibe también el evento estándar «purchase» (ingresos): mismo id opaco, importe y moneda, una sola vez', ()=>{
+  const store = {}, pr = fresh(); const c = env('?stripe=success', store); c.t(pr); c.t(pr);
+  assert.strictEqual(c.gtags.length, 1, 'una vez');
+  const [kind, name, p] = c.gtags[0]; const own = c.events[0][1];
+  assert.strictEqual(kind, 'event'); assert.strictEqual(name, 'purchase');
+  assert.strictEqual(p.transaction_id, own.transaction_id); assert.strictEqual(p.value, 2); assert.strictEqual(p.currency, 'USD');
+  assert.strictEqual(p.items.length, 1); assert.strictEqual(p.items[0].item_id, 'membresia_monthly'); assert.strictEqual(p.items[0].price, 2);
+  assert(!/@|[0-9a-f]{8}-[0-9a-f]{4}/i.test(JSON.stringify(p)), 'sin correo ni uuid');
+  const c2 = env('', {}); c2.t(fresh()); assert.strictEqual(c2.gtags.length, 0, 'sin volver del pago no se envía');
 });
 console.log('\n' + passed + ' ok, ' + failed + ' fallos'); process.exit(failed ? 1 : 0);
