@@ -17,7 +17,8 @@
     aplicasion: 'aplicacion', aplicacio: 'aplicacion', aplicaion: 'aplicacion', apk: 'app', apps: 'app', aplicaciones: 'aplicacion', playstore: 'play store',
     googleplay: 'google play', iphon: 'iphone', ipone: 'iphone', aifon: 'iphone', androi: 'android', mercadopago: 'mercado pago', paipal: 'paypal', paypa: 'paypal',
     loguear: 'login', loguearme: 'login', logearme: 'login', logear: 'login', signup: 'registrarme', kmo: 'como', komo: 'como', cmo: 'como', q: 'que', ke: 'que', k: 'que', dise: 'dice', dize: 'dice', sdice: 'se dice', englis: 'ingles', inlges: 'ingles', ingels: 'ingles',
-    kuando: 'cuando', cuamdo: 'cuando', kual: 'cual', kuales: 'cuales', tobe: 'to be', diferensia: 'diferencia', esplicame: 'explicame', xplicame: 'explicame', explicme: 'explicame' };
+    kuando: 'cuando', cuamdo: 'cuando', kual: 'cual', kuales: 'cuales', tobe: 'to be', diferensia: 'diferencia', esplicame: 'explicame', xplicame: 'explicame', explicme: 'explicame',
+    pasdo: 'pasado', pasao: 'pasado', pazado: 'pasado', psado: 'pasado', partisipio: 'participio', particpio: 'participio' };
 
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -199,14 +200,14 @@
   ];
 
   // Preguntas de INGLÉS: no son de la academia aunque nombren una palabra de la lista («¿cómo se dice precio?»).
-  var LENGUA = /\b(como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
+  var LENGUA = /\b(necesito decir|quiero decir|tengo que decir|como decir|como le dices|como se le dice|otra forma de decir|otras formas de decir|sinonimo de|ingles britanico|ingles americano|como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
   // Una sola palabra ambigua: la decide el motor de Riso (pregunta si es cuenta o vocabulario).
   var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|factura|cuenta|cancelar|cancelacion|reembolso)$/;   // «membresía» sola es la de la academia
 
   function responder(q) {
     var n = norm(q);
     if (!n || n.length > 400) return null;
-    var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia)/.test(n);
+    var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia|necesito decir|quiero decir|tengo que decir|decir que)/.test(n);
     if ((LENGUA.test(n) && !meta) || AMBIGUA.test(n)) return null;
     // Dudas de INGLÉS con palabras inglesas («how much o how many», «effective o efficient», «cuánto cuesta el TOEFL»): no son
     // preguntas de la academia aunque una palabra se parezca a «precio» o «efectivo» (4 dic 2026). Siguen a la capa de inglés.

@@ -32,7 +32,9 @@
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/(\d):(\d)/g, '$1\u0001$2').replace(/(\d)\.(\d)/g, '$1\u0002$2').replace(/(\d),(\d)/g, '$1\u0003$2')
       .replace(/[¿?¡!.,;:"“”«»()\[\]]/g, ' ').replace(/\u0001/g, ':').replace(/\u0002/g, '.').replace(/\u0003/g, ',')
-      .replace(/['’`]/g, "'").replace(/\s+/g, ' ').trim();
+      .replace(/['’`]/g, "'").replace(/\s+/g, ' ').trim()
+      // Faltas frecuentes en las palabras clave de gramática (batería 12, 7 dic 2026: «pasdo de buy»). «participo» no: es un verbo.
+      .replace(/\b(pasdo|pasao|pazado|psado)\b/g, 'pasado').replace(/\b(partisipio|particpio)\b/g, 'participio');
   }
   function tokens(s) { return norm(s).replace(/'/g, ' ').split(' ').filter(Boolean); }
   var VACIAS = 'el la los las un una de del en y o que como cual cuando se es por para con mi me te lo le al a uso usar dice decir ingles explicame explica diferencia entre'.split(' ');
@@ -314,6 +316,54 @@
       var su = m[2] === 'i' ? 'I' : m[2];
       return resp(2, 'Las dos existen, con distinto uso. Para PREGUNTAR, el verbo to be va antes del sujeto: «' + mayus(m[1]) + ' ' + su + ' ' + m[3] + '?». Para AFIRMAR, va después: «' + mayus(su) + ' ' + m[1] + ' ' + m[3] + '».',
         { tipo: 'to_be_orden', ej: [['Am I late? Yes, you are.', '¿Llego tarde? Sí.'], ['I am late. Sorry!', 'Llego tarde. ¡Perdón!']] });
+    }
+    return null;
+  }
+
+
+  // ---------- capa 2a ter: variedades del inglés y otras formas de decir (batería 12, 7 dic 2026) ----------
+  // [EE. UU., Reino Unido, significado]. Escrito a mano: las dos formas son correctas; cambia el país.
+  var VARIEDADES = [['elevator', 'lift', 'ascensor'], ['apartment', 'flat', 'departamento o piso'], ['truck', 'lorry', 'camión'], ['cookie', 'biscuit', 'galleta'],
+    ['vacation', 'holiday', 'vacaciones'], ['check', 'bill', 'la cuenta (en un restaurante)'], ['french fries', 'chips', 'papas fritas'], ['chips', 'crisps', 'papas fritas de bolsa'],
+    ['gas', 'petrol', 'gasolina'], ['subway', 'underground', 'metro'], ['pants', 'trousers', 'pantalones'], ['cell phone', 'mobile phone', 'celular'],
+    ['line', 'queue', 'fila'], ['trash', 'rubbish', 'basura'], ['soccer', 'football', 'fútbol'], ['color', 'colour', 'color'], ['favorite', 'favourite', 'favorito'],
+    ['center', 'centre', 'centro'], ['theater', 'theatre', 'teatro'], ['organize', 'organise', 'organizar'], ['realize', 'realise', 'darse cuenta'],
+    ['traveled', 'travelled', 'viajó'], ['gray', 'grey', 'gris'], ['license', 'licence', 'licencia'], ['sidewalk', 'pavement', 'banqueta o acera'],
+    ['zip code', 'postcode', 'código postal'], ['restroom', 'toilet', 'baño'], ['movie', 'film', 'película']];
+  var ORTO = /^(color|colour|favorite|favourite|center|centre|theater|theatre|organize|organise|realize|realise|traveled|travelled|gray|grey|license|licence)$/;
+  // Otras formas de decir: [clave normalizada, lista de [frase, cuándo usarla]].
+  var ALTERNATIVAS = {
+    'thank you': [['Thanks.', 'informal'], ['Thanks a lot.', 'muchas gracias'], ['I really appreciate it.', 'para agradecer algo importante'], ['Thank you so much.', 'muy común y amable']],
+    'hello': [['Hi.', 'informal'], ['Hey.', 'muy informal, con amigos'], ['Good morning.', 'por la mañana, también en el trabajo'], ['How are you doing?', 'saludo y pregunta a la vez']],
+    'goodbye': [['Bye.', 'informal'], ['See you later.', 'hasta luego'], ['Take care.', 'cuídate'], ['Have a good day.', 'que tengas buen día; muy común en el trabajo']],
+    'sorry': [['I apologize.', 'más formal'], ['My bad.', 'muy informal'], ['Excuse me.', 'para pedir paso o interrumpir'], ['I\'m so sorry.', 'para una disculpa sincera']],
+    'you\'re welcome': [['No problem.', 'informal'], ['My pleasure.', 'formal y amable, común en servicio al cliente'], ['Anytime.', 'cuando quieras'], ['Don\'t mention it.', 'no hay de qué']],
+    'i don\'t know': [['I\'m not sure.', 'más suave'], ['I have no idea.', 'ni idea'], ['Let me check.', 'en el trabajo: déjame revisar']],
+    'very good': [['Great.', 'genial'], ['Excellent.', 'excelente'], ['Awesome.', 'informal'], ['Well done.', 'para felicitar a alguien']]
+  };
+  var ALT_ES = { gracias: 'thank you', hola: 'hello', adios: 'goodbye', perdon: 'sorry', 'lo siento': 'sorry', 'de nada': 'you\'re welcome', 'no se': 'i don\'t know', 'muy bien': 'very good' };
+  function herramientaVariedad(n) {
+    var m;
+    if (/\bhave got\b|\bhas got\b|\bhave you got\b/.test(n) && !/\b(como se dice|traduce)\b/.test(n)) {
+      return resp(2, '«Have got» significa lo mismo que «have» (tener) y es muy común en el inglés británico: «I\'ve got a car» = «I have a car». En inglés americano se dice más «I have». En preguntas: «Have you got...?» (británico) o «Do you have...?» (americano). Para el pasado se usa «had», no «had got».',
+        { tipo: 'variedad', ej: [['I\'ve got two brothers.', 'Tengo dos hermanos.'], ['Have you got a pen? / Do you have a pen?', '¿Tienes una pluma?']] });
+    }
+    if ((m = n.match(/\b(?:otras? formas? de decir|otra manera de decir|otras maneras de decir|sinonimos? de|como mas (?:se puede|puedo) decir)\s+(.+?)(?: en ingles)?$/))) {
+      var k = m[1].replace(/^(el |la )/, '').trim(), key = ALTERNATIVAS[k] ? k : ALT_ES[k];
+      if (key && ALTERNATIVAS[key]) {
+        var lista = ALTERNATIVAS[key].map(function (x) { return '«' + x[0] + '» (' + x[1] + ')'; }).join('; ');
+        return resp(2, 'Otras formas de decir «' + key.replace(/^i /, 'I ') + '»: ' + lista + '.', { tipo: 'alternativas', ej: [] });
+      }
+    }
+    // Solo cuando compara o pregunta por la variedad: «can I check the bill» no es una pregunta de variedades.
+    if (!/\b(o|or|vs|versus|diferencia|cual|correcto|correcta|britanico|americano|reino unido|estados unidos|uk)\b/.test(n)) return null;
+    var w = ' ' + n + ' ', hit = null;
+    VARIEDADES.some(function (v) { if (w.indexOf(' ' + v[0] + ' ') >= 0 && w.indexOf(' ' + v[1] + ' ') >= 0) { hit = v; return true; } return false; });
+    if (!hit && /\b(britanico|americano|reino unido|estados unidos|uk)\b/.test(n)) VARIEDADES.some(function (v) { if (w.indexOf(' ' + v[0] + ' ') >= 0 || w.indexOf(' ' + v[1] + ' ') >= 0) { hit = v; return true; } return false; });
+    if (hit) {
+      var orto = ORTO.test(hit[0]);
+      return resp(2, (orto ? 'Las dos formas son correctas; cambia la ortografía según el país. ' : 'Las dos son correctas; cambia el país. ') + '«' + hit[0] + '» es inglés de Estados Unidos y «' + hit[1] + '» es inglés británico (' + hit[2] + '). En el sitio usamos el inglés de Estados Unidos; lo importante es no mezclar las dos en un mismo texto.',
+        { tipo: 'variedad', ej: [] });
     }
     return null;
   }
@@ -662,7 +712,7 @@
       // Capas 2 y 3: solo sin contexto de ejercicio, sin seguimiento (su respuesta no depende de la conversación) y si la
       // pregunta no es compuesta: una respuesta fija respondería solo una parte, así que las dos partes las responde la IA.
       // Plurales y make/do: respuesta fija y exacta, también cuando piden revisar la frase («¿se dice I make my homework?»).
-      var fija = !c && it.tipo !== 'seguimiento' ? (herramientaPlural(n) || herramientaMakeDo(n) || herramientaToBe(n)) : null;
+      var fija = !c && it.tipo !== 'seguimiento' ? (herramientaPlural(n) || herramientaMakeDo(n) || herramientaToBe(n) || herramientaVariedad(n)) : null;
       if (fija) { estado.metricas.capa2++; estado.metricas.educativaSinIA++; registrar(q, fija); return Promise.resolve(fija); }
       if (!c && it.tipo !== 'seguimiento' && it.tipo !== 'correccion' && !esCompuesta(q, n)) {
         var claveC = it.tipo + '|' + n;
@@ -759,7 +809,7 @@
     };
   }
 
-  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { herramientaPlural: herramientaPlural, herramientaMakeDo: herramientaMakeDo, herramientaToBe: herramientaToBe, conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
+  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { herramientaPlural: herramientaPlural, herramientaMakeDo: herramientaMakeDo, herramientaToBe: herramientaToBe, herramientaVariedad: herramientaVariedad, conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
   root.RisoTutor = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
