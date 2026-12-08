@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..', '..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js', '9': './riso-gratis-bateria9.js', '10': './riso-gratis-bateria10.js', '11': './riso-gratis-bateria11.js', '12': './riso-gratis-bateria12.js' }[arg('--bateria', '1')]);
+const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js', '9': './riso-gratis-bateria9.js', '10': './riso-gratis-bateria10.js', '11': './riso-gratis-bateria11.js', '12': './riso-gratis-bateria12.js', '13': './riso-gratis-bateria13.js' }[arg('--bateria', '1')]);
 const CONVERSACIONES = [
   ['Visitante que llega por primera vez', 'visitante', ['hola', 'que es esto', 'que es ingles con leo', 'es gratis?', 'como me registro']],
   ['Números (el caso que falló)', 'visitante', ['¿Cómo se dice 15 mil en inglés?', 'y 250 mil?', 'como se dice $20', 'como se dice tres cuartos']],
@@ -113,9 +113,11 @@ ${perfil.startsWith('ia') ? '<script src="/riso/riso-academia.js"></script>' : '
     const { ctx, page, red, errores } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
     for (const [q, re] of BATERIA) {
       await page.evaluate(() => { try { sessionStorage.setItem('riso_invitacion_v1', '1'); } catch (e) {} });   // sin invitaciones en la batería
-      const r = await preguntar(page, q);
+      // Una entrada puede ser una conversación: ['pregunta 1', 'seguimiento', ...]; se evalúa la ÚLTIMA respuesta (8 dic 2026).
+      const pasos = Array.isArray(q) ? q : [q];
+      let r = null; for (const paso of pasos) r = await preguntar(page, paso);
       const linea = r.destino + '|' + r.texto + '|' + r.opciones.join(' / ');
-      res.push({ q, ok: re.test(linea), destino: r.destino, texto: r.texto, opciones: r.opciones });
+      res.push({ q: pasos.join(' → '), ok: re.test(linea), destino: r.destino, texto: r.texto, opciones: r.opciones });
       // conversación nueva para cada pregunta de la batería (sin contexto de la anterior)
       await page.evaluate(() => { const b = document.getElementById('leobotRestartBtn'); if (b) b.click(); });
       await page.waitForTimeout(500);

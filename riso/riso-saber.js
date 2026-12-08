@@ -257,7 +257,9 @@
   function traducir(q, dic) {
     dic = dic || root.RISO_DICCIONARIO;
     if (!dic) return null;
-    var n = norm(q), m = PIDE_TRAD.exec(n) || SOLA.exec(n);
+    var n = norm(q), vari = /\s+en (?:el )?ingles (britanico|americano|de estados unidos|del reino unido|de inglaterra)$/.exec(n);
+    if (vari) n = n.slice(0, vari.index) + ' en ingles';
+    var m = PIDE_TRAD.exec(n) || SOLA.exec(n);
     if (!m) { var mp = PREVIA.exec(n); if (mp) m = [n, mp[1] || mp[2]]; }
     if (!m) return null;
     var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis|al|del|a la|a el)\s+/, '').replace(/\s+en espanol$/, '').trim();
@@ -269,7 +271,13 @@
     // «¿Cómo se dice dog en español?»: si piden el español, se busca por el inglés (3 dic 2026).
     if (/\bpronunci/.test(n) && (EN_COMUN.test(obj) || buscarIngles(obj, dic))) return null;   // pide cómo SUENA una palabra inglesa
     if (/\ben espanol\b/.test(n)) return buscarIngles(obj, dic);
-    return buscarPalabra(obj, dic);
+    var bp = buscarPalabra(obj, dic);
+    if (bp && vari && bp.palabra) {
+      var V = (root.RisoTutor && root.RisoTutor._int && root.RisoTutor._int.VARIEDADES) || [], en0 = String(bp.palabra.en).toLowerCase(), hv = null;
+      V.some(function (v) { if (v[0] === en0 || v[1] === en0) { hv = v; return true; } return false; });
+      bp = Object.assign({}, bp, { texto: hv ? '«' + bp.palabra.es + '» en inglés de Estados Unidos es «' + hv[0] + '» y en inglés británico es «' + hv[1] + '».' : '«' + bp.palabra.es + '» se dice «' + en0 + '» tanto en inglés británico como en el de Estados Unidos: es la misma palabra, solo cambia un poco el acento.' });
+    }
+    return bp;
   }
   function minus(w) { return /^I(?=$|[ '’])/.test(w) || /^[A-Z]{2}|^Wi-Fi|^(Mr|Mrs|Ms)\./.test(w) || /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|Spanish|Christmas|New Year)\b/.test(w) || /\b(Christmas|New Year|Spanish|English)\b/.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); }
   function buscarIngles(obj, dic) {
@@ -451,6 +459,14 @@
     if (ctx.verbo && /\b(pasado|participio|gerundio|ing|tercera persona)\b/.test(n) && !resto) {
       var pide = (/(pasado|participio|gerundio|tercera persona)/.exec(n) || ['', 'pasado'])[1] || (/\bing\b/.test(n) ? 'gerundio' : 'pasado');
       return { texto: pide + ' de ' + ctx.verbo };
+    }
+    // «cómo se dice trabajar» → «¿y en pasado?»: la palabra era un verbo en español (-ar/-er/-ir), se pide su forma (8 dic 2026)
+    if (!ctx.verbo && ctx.palabra && ctx.palabra.es && ctx.palabra.en && /^[a-z]+$/i.test(ctx.palabra.en) && /(ar|er|ir)$/.test(norm(ctx.palabra.es)) && /\b(pasado|participio|gerundio)\b/.test(n) && !resto) {
+      return { texto: (/(participio|gerundio)/.exec(n) || ['', 'pasado'])[1] + ' de ' + ctx.palabra.en.toLowerCase() };
+    }
+    // «cómo se dice cansado» → «¿y en inglés británico?»
+    if (ctx.palabra && ctx.palabra.es && /\b(britanico|americano|reino unido|inglaterra|estados unidos|uk|usa)\b/.test(n)) {
+      return { texto: 'como se dice ' + norm(ctx.palabra.es) + ' en ingles ' + (/\b(americano|estados unidos|usa)\b/.test(n) ? 'americano' : 'britanico') };
     }
     var fm = formaPedida(n);
     if (fm && ctx.temaObj && n.split(' ').length <= 7) { var tn = temaDe(q); if (!tn || tn.id === ctx.temaObj.id) return { accion: 'forma', forma: fm }; }
@@ -817,7 +833,97 @@
       texto: 'En presente simple, con he, she e it (o con una sola persona o cosa) el verbo lleva -s: I work, she works. Con I, you, we y they no se agrega nada. Si el verbo termina en -o, -s, -sh, -ch o -x, se agrega -es: go, goes; watch, watches. Si termina en consonante + y, cambia a -ies: study, studies. Have cambia a has. Ojo: al negar o preguntar con does, el verbo vuelve a su forma base: She doesn\'t work. Does she work?',
       ej: ['My brother works in a bank and watches TV at night.', 'Mi hermano trabaja en un banco y ve televisión en la noche.'], ref: 'articulo-presente-simple.html', refTexto: 'Guía del presente simple', tema: 'presente-simple' }
   ];
+  // ---------- 4g. Contracciones, sinónimos, antónimos, modismos y frases de situaciones (8 dic 2026, batería 13 a ciegas) ----------
+  // Tablas cortas y revisadas a mano: si la palabra no está, no se adivina (sigue el flujo normal y, si nada sabe, «no sé» honesto).
+  var CONTRAE = { 'i am': "I'm", 'you are': "you're", 'he is': "he's", 'she is': "she's", 'it is': "it's", 'we are': "we're", 'they are': "they're",
+    'i have': "I've", 'you have': "you've", 'we have': "we've", 'they have': "they've", 'i will': "I'll", 'you will': "you'll", 'he will': "he'll", 'she will': "she'll",
+    'we will': "we'll", 'they will': "they'll", 'i would': "I'd", 'you would': "you'd", 'do not': "don't", 'does not': "doesn't", 'did not': "didn't", 'is not': "isn't",
+    'are not': "aren't", 'was not': "wasn't", 'were not': "weren't", 'have not': "haven't", 'has not': "hasn't", 'can not': "can't", 'cannot': "can't",
+    'could not': "couldn't", 'should not': "shouldn't", 'would not': "wouldn't", 'will not': "won't", 'must not': "mustn't", 'let us': "let's", 'that is': "that's",
+    'what is': "what's", 'there is': "there's", 'where is': "where's" };
+  var SINONIMOS = { big: [['large', 'grande'], ['huge', 'enorme'], ['enormous', 'enorme']], small: [['little', 'pequeño'], ['tiny', 'diminuto']],
+    happy: [['glad', 'contento'], ['cheerful', 'alegre']], sad: [['unhappy', 'infeliz'], ['upset', 'molesto, afectado']], good: [['great', 'genial'], ['fine', 'bien'], ['nice', 'agradable']],
+    bad: [['awful', 'horrible'], ['terrible', 'terrible']], fast: [['quick', 'rápido'], ['rapid', 'rápido']], begin: [['start', 'empezar']], end: [['finish', 'terminar']],
+    smart: [['intelligent', 'inteligente'], ['clever', 'listo']], pretty: [['beautiful', 'hermoso'], ['lovely', 'precioso']], tired: [['exhausted', 'agotado'], ['sleepy', 'con sueño']],
+    angry: [['mad', 'enojado'], ['upset', 'molesto']], hard: [['difficult', 'difícil'], ['tough', 'duro, difícil']], easy: [['simple', 'sencillo']], buy: [['purchase', 'comprar (más formal)']],
+    help: [['assist', 'ayudar (más formal)']], job: [['work', 'trabajo'], ['position', 'puesto']], rich: [['wealthy', 'adinerado']], scared: [['afraid', 'asustado'], ['frightened', 'asustado']] };
+  var ANTONIMOS = { big: 'small', small: 'big', happy: 'sad', sad: 'happy', good: 'bad', bad: 'good', fast: 'slow', slow: 'fast', hot: 'cold', cold: 'hot', old: 'new', new: 'old',
+    young: 'old', tall: 'short', long: 'short', rich: 'poor', poor: 'rich', easy: 'difficult', difficult: 'easy', hard: 'easy', open: 'close', early: 'late', late: 'early',
+    expensive: 'cheap', cheap: 'expensive', clean: 'dirty', dirty: 'clean', full: 'empty', empty: 'full', light: 'heavy', heavy: 'light', strong: 'weak', weak: 'strong',
+    always: 'never', never: 'always', buy: 'sell', sell: 'buy', win: 'lose', lose: 'win', begin: 'end', start: 'finish', arrive: 'leave', remember: 'forget', forget: 'remember',
+    love: 'hate', hate: 'love', up: 'down', down: 'up', in: 'out', true: 'false', right: 'wrong', safe: 'dangerous', quiet: 'loud', loud: 'quiet', friend: 'enemy' };
+  var ES_EN_ADJ = { grande: 'big', pequeno: 'small', chico: 'small', feliz: 'happy', triste: 'sad', bueno: 'good', malo: 'bad', rapido: 'fast', lento: 'slow', caliente: 'hot',
+    frio: 'cold', viejo: 'old', nuevo: 'new', joven: 'young', alto: 'tall', largo: 'long', rico: 'rich', pobre: 'poor', facil: 'easy', dificil: 'difficult', temprano: 'early',
+    tarde: 'late', caro: 'expensive', barato: 'cheap', limpio: 'clean', sucio: 'dirty', lleno: 'full', vacio: 'empty', pesado: 'heavy', fuerte: 'strong', debil: 'weak',
+    siempre: 'always', nunca: 'never', comprar: 'buy', vender: 'sell', ganar: 'win', perder: 'lose', recordar: 'remember', olvidar: 'forget', amar: 'love', odiar: 'hate',
+    cansado: 'tired', enojado: 'angry', inteligente: 'smart', bonito: 'pretty', ayudar: 'help', empezar: 'begin', terminar: 'end', trabajo: 'job', asustado: 'scared' };
+  var MODISMOS = { 'break a leg': ['¡mucha suerte! (se le dice a alguien antes de actuar o de una presentación)', 'Break a leg at your interview tomorrow!', '¡Mucha suerte en tu entrevista de mañana!'],
+    'piece of cake': ['algo muy fácil, «pan comido»', 'The test was a piece of cake.', 'El examen fue pan comido.'],
+    'under the weather': ['sentirse un poco enfermo o mal', "I'm feeling a bit under the weather today.", 'Hoy me siento un poco mal.'],
+    'hit the books': ['ponerse a estudiar en serio', 'I have an exam on Monday, so I need to hit the books.', 'Tengo examen el lunes, así que tengo que ponerme a estudiar.'],
+    'call it a day': ['terminar por hoy, dejar de trabajar en algo', "It's late. Let's call it a day.", 'Es tarde. Dejémoslo por hoy.'],
+    'once in a blue moon': ['muy de vez en cuando, casi nunca', 'I eat fast food once in a blue moon.', 'Como comida rápida muy de vez en cuando.'],
+    'cost an arm and a leg': ['costar muy caro, «costar un ojo de la cara»', 'That phone cost an arm and a leg.', 'Ese teléfono costó un ojo de la cara.'],
+    'spill the beans': ['revelar un secreto, «soltar la sopa»', 'Come on, spill the beans! What happened?', '¡Vamos, suelta la sopa! ¿Qué pasó?'],
+    'get cold feet': ['echarse para atrás por nervios antes de algo importante', 'He got cold feet before the wedding.', 'Le dio miedo y se echó para atrás antes de la boda.'],
+    'its raining cats and dogs': ['está lloviendo muchísimo, «llueve a cántaros»', "Take an umbrella. It's raining cats and dogs.", 'Lleva paraguas. Está lloviendo a cántaros.'],
+    'raining cats and dogs': ['lloviendo muchísimo, «a cántaros»', "It's raining cats and dogs.", 'Está lloviendo a cántaros.'],
+    'the ball is in your court': ['ahora te toca decidir o actuar a ti', "I sent the offer. The ball is in your court now.", 'Ya mandé la oferta. Ahora te toca a ti.'],
+    'better late than never': ['más vale tarde que nunca', 'You finished the course? Better late than never!', '¿Terminaste el curso? ¡Más vale tarde que nunca!'],
+    'no pain no gain': ['sin esfuerzo no hay resultados', 'Keep practicing. No pain, no gain.', 'Sigue practicando. Sin esfuerzo no hay resultados.'],
+    'its up to you': ['tú decides, depende de ti', "Pizza or tacos? It's up to you.", '¿Pizza o tacos? Tú decides.'] };
+  var COLOQ_ES = { 'que onda': '¿Qué onda?', 'que pasa': '¿Qué pasa?', 'que tal': '¿Qué tal?', 'no manches': '¡No manches!', 'que padre': '¡Qué padre!', 'que chido': '¡Qué chido!', 'ni modo': 'Ni modo', 'que pena': '¡Qué pena!', 'buena onda': 'Buena onda', 'de nada': 'De nada', 'con permiso': 'Con permiso', 'buen provecho': '¡Buen provecho!' };
+  var COLOQ = { 'que onda': ['What\'s up?', 'Es la forma más común e informal. También: «How\'s it going?»'], 'que pasa': ['What\'s up?', 'Informal. Si preguntas qué está pasando: «What\'s going on?»'],
+    'que tal': ['How\'s it going?', 'También: «How are you doing?»'], 'no manches': ['No way!', 'Para sorpresa o incredulidad. También: «Are you kidding me?»'],
+    'que padre': ['That\'s awesome!', 'También: «That\'s so cool!»'], 'que chido': ['That\'s cool!', 'También: «That\'s awesome!»'], 'ni modo': ['Oh well.', 'Cuando aceptas algo que no puedes cambiar. También: «It is what it is.»'],
+    'que pena': ['What a shame!', 'Si es vergüenza propia: «How embarrassing!»'], 'buena onda': ['nice / cool', '«He\'s really nice.» (Es muy buena onda.)'],
+    'de nada': ['You\'re welcome.', 'Informal: «No problem.» o «Sure.»'], 'con permiso': ['Excuse me.', 'Para pasar entre la gente o retirarte.'], 'buen provecho': ['Enjoy your meal!', 'No hay una frase fija tan común como en español.'] };
+  var SITUACION = [
+    [/\b(hotel|habitacion|cuarto|reserva(cion)?|hospedaje|check ?in)\b/, 'En un hotel puedes decir:', [['I have a reservation under the name Pérez.', 'Tengo una reservación a nombre de Pérez.'], ['Do you have a room available for tonight?', '¿Tienen una habitación disponible para esta noche?'], ['I\'d like a double room, please.', 'Quisiera una habitación doble, por favor.'], ['What time is check-out?', '¿A qué hora es la salida?']], 'articulo-problemas-hotel-ingles.html'],
+    [/\b(restaurante|mesero|mesera|cuenta|ordenar|pedir (la )?comida|menu)\b/, 'En un restaurante puedes decir:', [['A table for two, please.', 'Una mesa para dos, por favor.'], ['Can I see the menu, please?', '¿Me puede traer el menú, por favor?'], ['I\'d like the chicken, please.', 'Quisiera el pollo, por favor.'], ['Can we have the check, please?', '¿Nos trae la cuenta, por favor?']], 'articulo-ingles-restaurante.html'],
+    [/\b(aeropuerto|vuelo|avion|maleta|equipaje|migracion|aduana|pasaporte)\b/, 'En el aeropuerto puedes decir:', [['Where is the check-in counter?', '¿Dónde está el mostrador para documentar?'], ['I have one bag to check.', 'Tengo una maleta para documentar.'], ['Is this the gate for the flight to Miami?', '¿Esta es la puerta del vuelo a Miami?'], ['I\'m here on vacation.', 'Estoy aquí de vacaciones.']], null],
+    [/\b(direccion|como llego|perdido|perdida|calle|ubicar|donde queda)\b/, 'Para pedir direcciones puedes decir:', [['Excuse me, how do I get to the train station?', 'Disculpe, ¿cómo llego a la estación de tren?'], ['Is it far from here?', '¿Está lejos de aquí?'], ['Can you show me on the map?', '¿Me lo puede mostrar en el mapa?']], null] ];
+  function extras(q) {
+    var n = norm(q).replace(/'/g, ''), m;
+    if (/\ben (?:el )?ingles (britanico|americano|de estados unidos|del reino unido|de inglaterra)$/.test(norm(q))) { var tv = traducir(q); if (tv) return tv; }
+    // contracciones: «contracción de they are», «cómo se contrae do not», «forma corta de I am»
+    if ((m = /\b(?:contraccion|forma corta|forma contraida|abreviacion|contraer|se contrae|contrae)\s*(?:de|del|para)?\s+([a-z]+ ?[a-z]*)$/.exec(n)) && CONTRAE[m[1].trim()]) {
+      var full = m[1].trim(), c = CONTRAE[full];
+      return { texto: 'La contracción de «' + full.replace(/^i /, 'I ') + '» es «' + c + '». Se usa muchísimo al hablar y en textos informales; en textos formales puedes escribir la forma completa.', ej: [], ref: 'articulo-contracciones-ingles.html', refTexto: 'Contracciones en inglés', tipo: 'contraccion' };
+    }
+    // sinónimos y antónimos (en inglés o en español)
+    var pal = function (s) { s = s.replace(/^(la palabra |el |la )/, '').replace(/ en ingles$/, '').trim(); return SINONIMOS[s] || ANTONIMOS[s] ? s : ES_EN_ADJ[s] || null; };
+    if ((m = /\b(?:sinonimos?|otra palabra|otras palabras)\s+(?:de|para|como)\s+(.+)$/.exec(n)) && pal(m[1]) && SINONIMOS[pal(m[1])]) {
+      var w = pal(m[1]);
+      return { texto: 'Sinónimos de «' + w + '»: ' + SINONIMOS[w].map(function (x) { return '«' + x[0] + '» (' + x[1] + ')'; }).join(', ') + '. Ojo: los sinónimos casi nunca son idénticos; cambia un poco el tono o el uso.', tipo: 'sinonimos' };
+    }
+    if ((m = /\b(?:lo contrario|el contrario|el opuesto|lo opuesto|antonimos?|contrario|opuesto)\s+(?:de|del|a)\s+(.+)$/.exec(n)) && pal(m[1]) && ANTONIMOS[pal(m[1])]) {
+      var a = pal(m[1]);
+      var esIn = m[1].replace(/^(la palabra |el |la )/, '').replace(/ en ingles$/, '').trim(); return { texto: 'Lo contrario de «' + a + '»' + (esIn !== a ? ' (' + esIn + ')' : '') + ' es «' + ANTONIMOS[a] + '».', tipo: 'antonimo' };
+    }
+    // modismos: «qué significa break a leg»
+    var md = n.replace(/^(que significa|que quiere decir|que es|significado de|que es la expresion)\s+/, '').replace(/\s+en espanol$/, '').trim();
+    if (md !== n && MODISMOS[md]) { var x = MODISMOS[md]; var mdT = md.replace(/^its /, "it's "); return { texto: '«' + mdT.charAt(0).toUpperCase() + mdT.slice(1) + '» es una expresión: significa ' + x[0] + '. No se traduce palabra por palabra.', ej: [[x[1], x[2]]], tipo: 'modismo' }; }
+    // expresiones coloquiales en español: «cómo digo qué onda en inglés»
+    if ((m = /\b(?:como (?:se )?(?:dice|digo|le digo)|como se dice)\s+(.+?)(?: en ingles)?$/.exec(n)) && COLOQ[m[1].trim()]) {
+      var co = COLOQ[m[1].trim()];
+      return { texto: '«' + COLOQ_ES[m[1].trim()] + '» en inglés se dice «' + co[0] + '»' + (/[.!?]$/.test(co[0]) ? ' ' : '. ') + co[1], tipo: 'coloquial' };
+    }
+    // situaciones de viaje: «cómo pido una habitación en un hotel»
+    if (/\b(como (pido|digo|hago|me registro|reservo|pregunto)|que (digo|le digo)|frases (para|en))\b/.test(n)) {
+      for (var i = 0; i < SITUACION.length; i++) if (SITUACION[i][0].test(n)) { var s = SITUACION[i]; return { texto: s[1], ej: s[2], ref: s[3], refTexto: s[3] ? 'Más frases útiles' : null, tipo: 'situacion' }; }
+    }
+    // entrevista: «cómo digo en una entrevista que soy responsable»
+    if ((m = /\b(?:entrevista|trabajo|cv|curriculum)\b.*\bque soy (?:muy |una persona |alguien )?([a-z]+)$/.exec(n))) {
+      var d = (root.RISO_DICCIONARIO || []).filter(function (r) { return r[0] === m[1]; })[0];
+      if (d) { var adj = String(d[1]).split('|')[0].toLowerCase();
+        return { texto: 'En una entrevista suena natural: «I\'m a very ' + adj + ' person.» Mejor aún si das un ejemplo concreto después.', ej: [['I\'m a very ' + adj + ' person.', 'Soy una persona muy ' + m[1] + '.']], ref: 'articulo-entrevista-trabajo-ingles.html', refTexto: 'Inglés para entrevistas de trabajo', tipo: 'entrevista'}; }
+    }
+    return null;
+  }
+
   function nucleo(q) {
+    var ext = extras(q); if (ext) { ext.ej = ext.ej || []; return ext; }
     var n = norm(q);
     for (var i = 0; i < NUCLEO.length; i++) {
       var x = NUCLEO[i];
