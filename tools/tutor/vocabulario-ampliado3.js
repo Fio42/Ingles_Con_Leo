@@ -327,4 +327,7 @@ v: tropezarse = to trip
 v: enredar = to tangle
 v: cocer = to cook / to boil
 v: pulir = to polish
+# medicion R6 (8 dic): palabras que faltaban
+v: estrenar = to use for the first time / to premiere
+gato hidráulico = car jack / jack
 `;

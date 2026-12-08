@@ -697,7 +697,8 @@
       if (r3 && !/\b(does|doesn't|did|didn't|can|will|would|should|must|to)\s+\w*\s*$/.test(fr.slice(0, r3.index))) {
         var x13 = ix.l.filter(function (x) { return x.e[0] === 13; })[0], v0 = r3[2];
         var v3 = v0 === 'have' ? 'has' : v0 === 'do' ? 'does' : v0 === 'go' ? 'goes' : /(ch|sh|s|x|o)$/.test(v0) ? v0 + 'es' : /[^aeiou]y$/.test(v0) ? v0.slice(0, -1) + 'ies' : v0 + 's';
-        if (x13) return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». ' + x13.e[5] + (x13.e[6] ? ' Truco: ' + x13.e[6] : ''), ej: [[x13.e[3], x13.e[4]]], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: x13.e[3] };
+        if (x13 && v0 === 'have') return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». ' + x13.e[5] + (x13.e[6] ? ' Truco: ' + x13.e[6] : ''), ej: [[x13.e[3], x13.e[4]]], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: x13.e[3] };
+        if (x13) return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». Con I, you, we y they no cambia: «I ' + v0 + '», «they ' + v0 + '».', ej: [['She works in a hospital.', 'Ella trabaja en un hospital.']], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: r3[1] + ' ' + v3 };
       }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
@@ -947,9 +948,11 @@
     'cuanto cuesta esto': ['How much is this?', ''], 'donde esta la parada del autobus': ['Where is the bus stop?', 'En Reino Unido también: «the bus stop».'], 
     'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
   // Sustantivo español → inglés con el diccionario (con plural). Devuelve null si no lo conoce: así no inventa.
+  var PRESTADAS = /^(wifi|wi fi|internet|parking|email|software|laptop|router|hotel|taxi|bar|menu|pizza|sandwich|hamburger)$/;
   function sustEn(x) {
     var dic = root.RISO_DICCIONARIO; if (!dic || !x) return null;
     x = String(x).trim(); if (!/^[a-z]+( [a-z]+)?$/.test(x)) return null;
+    if (PRESTADAS.test(x)) return x === 'wi fi' ? 'wifi' : x;   // «wifi», «internet»: ya son palabras inglesas (8 dic)
     var pl = false, cand = [x];
     if (/s$/.test(x)) { pl = true; cand.push(x.replace(/es$/, ''), x.replace(/s$/, '')); }
     for (var c = 0; c < cand.length; c++) for (var i = 0; i < dic.length; i++) if (dic[i][0] === cand[c]) {
@@ -1053,7 +1056,14 @@
     'show up': ['llegar, presentarse (a un lugar)', null, "He didn't show up to the meeting.", 'No se presentó a la reunión.', 'She showed up late.', 'Llegó tarde.'],
     'set up': ['instalar, configurar u organizar', null, 'I set up my new phone.', 'Configuré mi teléfono nuevo.', "Let's set up a meeting.", 'Organicemos una reunión.'],
     'take care of': ['cuidar (a alguien) o encargarse (de algo)', null, 'I take care of my little brother.', 'Cuido a mi hermano menor.', "I'll take care of it.", 'Yo me encargo.'],
-    'fill out': ['llenar (un formulario)', null, 'Please fill out this form.', 'Por favor, llene este formulario.', 'I filled out the application.', 'Llené la solicitud.'] };
+    'fill out': ['llenar (un formulario)', null, 'Please fill out this form.', 'Por favor, llene este formulario.', 'I filled out the application.', 'Llené la solicitud.'],
+    'figure out': ['entender o resolver algo después de pensarlo', null, "I can't figure out this problem.", 'No logro resolver este problema.', 'She figured out how to fix the printer.', 'Ella descubrió cómo arreglar la impresora.'],
+    'give up': ['rendirse o dejar (un hábito)', null, "Don't give up!", '¡No te rindas!', 'He gave up smoking last year.', 'Dejó de fumar el año pasado.'],
+    'come up with': ['ocurrírsele algo, proponer (una idea o solución)', null, 'She came up with a great idea.', 'A ella se le ocurrió una gran idea.', 'We need to come up with a plan.', 'Tenemos que idear un plan.'],
+    'get over': ['superar (una enfermedad, un problema o una pérdida)', null, 'It took me a week to get over the flu.', 'Tardé una semana en recuperarme de la gripe.', "You'll get over it.", 'Lo vas a superar.'],
+    'break down': ['descomponerse (una máquina o un coche)', 'También: derrumbarse emocionalmente.', 'My car broke down on the highway.', 'Mi coche se descompuso en la autopista.', 'The elevator broke down again.', 'El elevador se descompuso otra vez.'],
+    'look up': ['buscar (una palabra o un dato)', null, 'Look up the word in the dictionary.', 'Busca la palabra en el diccionario.', 'I looked up the address online.', 'Busqué la dirección en internet.'],
+    'carry on': ['continuar, seguir', null, 'Carry on, please.', 'Continúe, por favor.', 'We carried on working after lunch.', 'Seguimos trabajando después del almuerzo.'] };
   // Letras que no se pronuncian (8 dic 2026): se agrega a la pronunciación del glosario.
   var MUDAS = { island: 's', knife: 'k', know: 'k', knee: 'k', knock: 'k', knowledge: 'k', write: 'w', wrong: 'w', wrist: 'w', answer: 'w', two: 'w', listen: 't', castle: 't', often: 't (casi siempre)',
     hour: 'h', honest: 'h', honor: 'h', wednesday: 'primera d', debt: 'b', doubt: 'b', climb: 'b', comb: 'b', thumb: 'b', lamb: 'b', psychology: 'p', receipt: 'p', half: 'l', walk: 'l', talk: 'l', could: 'l', would: 'l', should: 'l', calm: 'l', salmon: 'l', foreign: 'g', sign: 'g', design: 'g', night: 'gh', light: 'gh', daughter: 'gh', muscle: 'c', scissors: 'c', guitar: 'u', guess: 'u', build: 'u' };
@@ -1071,7 +1081,7 @@
       var larga = CONTR_LARGA[c], corta = c.replace(/'/g, '');
       var tieneCorta = t.indexOf(c) >= 0 || new RegExp('\\b' + corta + '\\b').test(sinAp), tieneLarga = sinAp.indexOf(larga) >= 0;
       if (tieneCorta && tieneLarga && /\b(o|y|que|vs|mejor|mismo|igual|diferencia|correcto|bien)\b/.test(t))
-        return { texto: '«' + c + '» es la contracción de «' + larga + '»: significan lo mismo y las dos son correctas. La contracción es lo normal al hablar y en mensajes; la forma completa se usa en textos formales o para dar énfasis («I am sure!»).', ej: EJ_CONTR[c] ? [EJ_CONTR[c]] : [], ref: 'articulo-contracciones-ingles.html', refTexto: 'Contracciones en inglés', tipo: 'contraccion' };
+        return { texto: '«' + c + '» es la contracción de «' + larga + '»: significan lo mismo y las dos son correctas. La contracción es lo normal al hablar y en mensajes; la forma completa se usa en textos formales o para dar énfasis (' + (/ not$/.test(larga) ? '«I do not agree.»' : '«I am sure!»') + ').', ej: EJ_CONTR[c] ? [EJ_CONTR[c]] : [], ref: 'articulo-contracciones-ingles.html', refTexto: 'Contracciones en inglés', tipo: 'contraccion' };
     }
     return null;
   }
