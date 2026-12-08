@@ -330,4 +330,7 @@ v: pulir = to polish
 # medicion R6 (8 dic): palabras que faltaban
 v: estrenar = to use for the first time / to premiere
 gato hidráulico = car jack / jack
+# medicion R7 (8 dic): faltaba
+dólar = dollar
+moneda = coin / currency
 `;

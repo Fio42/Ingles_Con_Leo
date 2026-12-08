@@ -605,9 +605,10 @@
     if (v % 1e6 === 500000 && v < 1e10) notas.push('También se dice «' + en(Math.floor(v / 1e6)) + ' point five million» o «' + en(Math.floor(v / 1e6)) + ' and a half million».');
     if (v >= 2000 && /thousand|million/.test(w)) notas.push('Ojo: «thousand» y «million» no llevan -s después de un número.');
     if (uk !== w) notas.push('En inglés británico se agrega «and»: «' + uk + '».');
-    if (v >= 1000) notas.push('Los miles se separan con coma: ' + fmt(v) + '.');
+    if (v >= 1000 && !(v <= 2099 && !/[.,]/.test(o))) notas.push('Los miles se separan con coma: ' + fmt(v) + '.');
     var extra = notas.length ? ' ' + notas.slice(0, 2).join(' ') : '';
-    return { texto: fmt(v) + ' se dice «' + w + '».' + extra, ref: ref, tipo: 'numero' };
+    var anioSinComa = v >= 1000 && v <= 2099 && !/[.,]/.test(o);   // «2008» casi siempre es un año: no se muestra «2,008» (8 dic)
+    return { texto: (anioSinComa ? String(v) : fmt(v)) + ' se dice «' + w + '».' + extra, ref: ref, tipo: 'numero' };
   }
 
 
@@ -633,6 +634,21 @@
     REV = { d: dic, m: m }; return m;
   }
   var PIDE_SIGNIF = /^(?:(?:oye|hola|riso)\s+)*(?:que significa|que quiere decir|significado de|que es|what does|what is|como se dice|como se traduce|traduce|traduceme)\s+(?:la palabra\s+)?['"]?([a-z' -]{1,40}?)['"]?(?:\s+mean)?(?:\s+en espanol|\s+in spanish|\s+al espanol)?$|^['"]?([a-z' -]{1,40}?)['"]?\s+(?:que significa|que quiere decir|en espanol|significado)$/;
+  // «¿qué significa I am tired?»: sujeto + be + adjetivo de ESTADO (se traduce con estar). Solo adjetivos que en español van
+  // con estar; los que van con tener (hungry, afraid) o ser no entran: mejor un «no sé» honesto que una traducción mala (8 dic).
+  var ESTADO_EN = /^(tired|sick|ill|busy|ready|sad|angry|bored|worried|nervous|happy|sleepy|lost|scared|excited|confused|upset|stressed|surprised|married|alone|sure)$/;
+  var ESTAR = { i: ['Estoy', 0], you: ['Estás', 0], he: ['Está', 0], she: ['Está', 0], we: ['Estamos', 1], they: ['Están', 1] };
+  function estadoEn(w, dic) {
+    var m = /^(i|you|he|she|we|they) (?:am|m|are|re|is|s) (very |so |really )?([a-z]+)$/.exec(String(w).replace(/^im /, 'i m '));
+    if (!m || !ESTADO_EN.test(m[3])) return null;
+    var es = inverso(dic)[m[3]]; if (!es || !es.length) return null;
+    var cand = es.map(function (x) { return String(x).toLowerCase().split(/[\/,(]/)[0].trim(); }); var aj = cand.filter(function (x) { return /o$/.test(x); })[0] || cand[0]; if (!/^[a-záéíóúñ]+$/.test(aj)) return null;
+    var e = ESTAR[m[1]], pl = e[1], muy = m[2] ? 'muy ' : '';
+    var ajf = aj.replace(/o$/, 'a');
+    var esp = e[0] + ' ' + muy + (pl ? aj + (/[aeiou]$/.test(aj) ? 's' : 'es') : aj) + (!pl && /o$/.test(aj) && (m[1] === 'i' || m[1] === 'you') ? ' (o ' + ajf + ')' : '');
+    var en = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', we: 'We are', they: 'They are' }[m[1]] + ' ' + (m[2] || '') + m[3];
+    return { texto: '«' + en + '» significa «' + esp + '». «' + m[3].charAt(0).toUpperCase() + m[3].slice(1) + '» = ' + aj + '; con be + este adjetivo se traduce con «estar».', tipo: 'significado', palabra: { en: m[3] } };
+  }
   function significado(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var n = norm(q), m = PIDE_SIGNIF.exec(n); if (!m) return null;
@@ -641,7 +657,7 @@
     var esEs = dic.some(function (d) { return d[0] === w; });
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
     var lista = inverso(dic)[w];
-    if (!lista) return null;
+    if (!lista) return estadoEn(w, dic);
     var wv = w.replace(/\b(it|that|what|he|she|there|let|who|where) s\b/g, "$1's").replace(/\b(don|doesn|didn|can|isn|aren|won) t\b/g, "$1't");   // «it's raining…» se muestra con apóstrofo (8 dic)
     return { texto: '«' + wv + '» significa «' + lista.join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: wv } };
   }
@@ -977,7 +993,7 @@
     if ((m = /^(?:si )?(?:aceptan|reciben) (.+)$/.exec(r)) && (en = sustEn(m[1].replace(/^(?:pago con )/, '')))) {
       var ult = en.split(' ').pop(), incA = INCONT.test(ult), sg = en.replace(/s$/, '');
       var enp = incA || /s$/.test(en) ? en : en.replace(/[a-z]+$/, (pluralDe(ult) || { p: ult + 's' }).p);
-      var pagar = ult === 'cash' ? 'Can I pay in cash?' : incA ? 'Can I pay with ' + en + '?' : 'Can I pay with ' + ART_EN(sg) + sg + '?';
+      var pagar = ult === 'cash' ? 'Can I pay in cash?' : /^(dollar|euro|pound|peso|yen)$/.test(sg) ? 'Can I pay in ' + sg + 's?' : incA ? 'Can I pay with ' + en + '?' : 'Can I pay with ' + ART_EN(sg) + sg + '?';
       return ['Do you accept ' + enp + '?', 'También: «' + pagar + '»'];
     }
     if ((m = /^(?:si )?(?:hay|tienen) (.+)$/.exec(r)) && (en = sustEn(m[1]))) {
@@ -1002,6 +1018,16 @@
     };
     var k = una(r);
     if (k) return { clave: k, f: FRASES[k] };
+    // Frase conocida + «con el/la/mi X»: «tengo una cita con el doctor» → «I have an appointment with the doctor.» (8 dic)
+    var mcon = /^(.+?)\s+con (el|la|los|las|mi|mis|tu|tus|un|una) ([a-z]+(?: [a-z]+)?)$/.exec(r);
+    if (mcon) {
+      var kb = una(mcon[1]), enc = kb && sustEn(mcon[3]);
+      if (kb && enc) {
+        var DET = { el: 'the', la: 'the', los: 'the', las: 'the', mi: 'my', mis: 'my', tu: 'your', tus: 'your', un: 'a', una: 'a' };
+        var det = DET[mcon[2]]; if (det === 'a' && /^[aeiou]/.test(enc)) det = 'an';
+        return { clave: r, f: [FRASES[kb][0].replace(/[.!?]$/, '') + ' with ' + det + ' ' + enc + '.', FRASES[kb][1]] };
+      }
+    }
     var cmp = compuesta(r);   // «perdí mis llaves», «tengo una reunión», «¿aceptan tarjeta?» (8 dic): se arma con el diccionario
     if (cmp) return { clave: r, f: cmp };
     // Dos ideas unidas con «y» o «pero»: se traduce cada parte que conozco y se unen (8 dic 2026).
