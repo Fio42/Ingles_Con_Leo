@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228d';
+  var RISO_V = '20261228e';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2129,7 +2129,7 @@
           if(r && (r.capa === 2 || r.capa === 3)){
             var verbo = ve ? ve.en.split(' ')[0] : (it.tipo === 'conjugacion' ? it.objeto : null);
             if(ve) r = Object.assign({}, r, { texto: '«' + ve.es + '» en inglés es «' + ve.en + '». ' + r.texto });
-            return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? ((ve ? ve.pide : it.pide) === 'todo' ? 'pasado' : (ve ? ve.pide : it.pide)) : null, palabra:r.termino ? { en:r.termino } : null }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
+            return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? ((ve ? ve.pide : it.pide) === 'todo' ? 'pasado' : (ve ? ve.pide : it.pide)) : null, palabra:r.termino ? { en:r.termino } : (function(){ var mq = /(?:^|\s)(?:que|q|ke) significa ([a-z]+(?: [a-z]+)?)$/.exec(String(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim()); return mq ? { en:mq[1] } : null; })() }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
           }
           if(ve) return { tipo:'tutor', r:{ texto:'«' + ve.es + '» en inglés es «' + ve.en + '».', tipo:'verbo' } };
           var sg2 = pii ? null : S.significado(q);
@@ -2213,7 +2213,7 @@
         var vistosE = ((res.r && res.r.ej) || []).map(function(e){ return e && e[0]; });
         masT = window.RisoSaber.ejemplosTema(res.temaObj).filter(function(e){ return vistosE.indexOf(e[0]) < 0; }).slice(0, 6);
       }
-      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null };
+      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null, ejUsados: (res.r && Array.isArray(res.r.ej) ? res.r.ej.map(function(e){ return e && e[0]; }).filter(Boolean) : []) };   // 8-dic: el «otro ejemplo» no repite el que ya se mostró
     }
     /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
        (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */
