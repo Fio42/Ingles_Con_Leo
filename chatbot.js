@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228e';
+  var RISO_V = '20261228f';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2023,6 +2023,7 @@
         // 0) Seguimiento: la pregunta corta se completa con lo último que se habló.
         var q = q0, sg = R.tienePII(q0) ? null : S.seguimiento(q0, ctxChat);
         if(sg && sg.accion === 'ejemplo'){
+          if(sg.con && S.ejemploDe){ var ejc = S.ejemploDe(sg.con, K, ctxChat.ejUsados); if(ejc){ ctxChat.ejUsados = (ctxChat.ejUsados || []).concat([ejc[0]]); return { tipo:'tutor', r:{ texto:'Un ejemplo con «' + sg.con + '»:', ej:[ejc], tipo:'ejemplo' }, mantener:true, palabra:ctxChat.palabra, verbo:ctxChat.verbo, pide:ctxChat.pide }; } }
           if(ctxChat.mas && ctxChat.mas.length){ var ejx = ctxChat.mas.shift(); return { tipo:'tutor', r:{ texto:'Aquí tienes otro ejemplo:', ej:[ejx], tipo:'ejemplo' }, mantener:true, mas:ctxChat.mas, palabra:ctxChat.palabra }; }
           if(ctxChat.temaObj){ var rx = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'No tengo otro ejemplo guardado aquí, pero en estas lecciones del Profe Leo hay muchos más:', links:rx.links, temaObj:ctxChat.temaObj }; }
           var palEj = ctxChat.verbo || (ctxChat.palabra && ctxChat.palabra.en);
@@ -2098,7 +2099,7 @@
         // «llévame a...» gana, salvo que la ayuda oficial tenga una respuesta propia para eso (videos, progreso, precios, app...).
         var sOf = mp && mp.tipo === 'ir' ? S.responder(q) : null;
         if(mp && mp.tipo === 'ir' && !(sOf && NODES[sOf.nodo] && OFICIAL_GANA[sOf.nodo])) return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
-        var s = R.tienePII(q) ? null : S.responder(q);
+        var s = (R.tienePII(q) || /^(?:cual es el |el )?plural de /.test(n)) ? null : S.responder(q);   // «plural de apple» no es la app (8 dic)
         if(s && NODES[s.nodo]){
           var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
           if(t0){ var r0 = S.recomendar(t0, plan); return { tipo:'tema', texto:r0.texto, links:r0.links, temaObj:t0, intencion:s.intencion }; }

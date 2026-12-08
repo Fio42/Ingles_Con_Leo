@@ -38,6 +38,7 @@
       .replace(/\s+/g, ' ').trim()
       .split(' ').map(function (t) { return Object.prototype.hasOwnProperty.call(ABREV, t) ? ABREV[t] : corrigeFono(t); }).join(' ')
       .replace(/\b(como|que|cual) s (dice|dicen|escribe|pronuncia|traduce|usa|lee)\b/g, '$1 se $2')   // «cmo s dice vaso»
+      .replace(/^(?:(?:necesito|quiero|quisiera|me gustaria|ocupo) saber|me (?:puedes|podrias) decir|sabes|dime|disculpa|una pregunta) (?=(?:como|que|cual|cuando|donde|por que) )/, '')   // «necesito saber cómo se dice…» (8 dic)
       .replace(/\s+/g, ' ').trim();
   }
 
@@ -475,6 +476,8 @@
     if (!ctx) return null;
     var n = norm(q), corta = n.split(' ').length <= 7, sigue = /^(y|e|entonces|pero|tambien|ok y|vale y|bueno y)\b/.test(n);
     if (!corta) return null;
+    var mcon = /^(?:dame |me das |me puedes dar |puedes darme |quiero |pon(?:me)? |y )?(?:otro|otra|mas|un|una|algun|algunos|unos)? ?(?:ejemplo|ejemplos|frase|frases|oracion|oraciones) (?:con|usando|de) (?:el |la |la palabra |el verbo )?([a-z]+(?: [a-z]+)?)$/.exec(n);   // «dame un ejemplo con on» (8 dic)
+    if (mcon) return { accion: 'ejemplo', con: mcon[1] };
     if (/^(dame |me das |me puedes dar |puedes darme |quiero |pon(me)? |y )?(otro|otra|mas|un|una|algun|algunos|unos) (ejemplo|ejemplos|frase|frases|oracion|oraciones)s?\b|^otro$|^otra$|^(mas )?ejemplos?( por favor)?$|^mas ejemplos$|^(dame|quiero) (otro|mas)$/.test(n)) return { accion: 'ejemplo' };
     if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
     if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
@@ -501,7 +504,12 @@
     if (mn && ctx.numero && /^(\$?\d[\d .,]*\s*(mil|millones|millon|k|%|dolares|pesos)?|[a-z ]*(mil|cien|ientos|millon)[a-z ]*)$/.test(mn[1])) return { texto: 'como se dice ' + mn[1] };
     if (/\b(pagar|pago|nada|todo)?\s*(es|sera)?\s*(seguro|confiable)\b/.test(n) && /^(pricing|members|paymentIssue|free)$/.test(ctx.nodo || '')) return { texto: 'es seguro pagar' };
     // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
-    var m = /^(?:y que tal|y como se dice|y del|y de|e de|y el|y la|y|e)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
+    // «¿y en plural?» después de una palabra (8 dic 2026)
+    if (ctx.palabra && ctx.palabra.en && /^(?:y |e )?(?:en |el |su )?plural$/.test(n.replace(/\s*(por favor|porfa)$/, ''))) return { texto: 'plural de ' + String(ctx.palabra.en).toLowerCase() };
+    // «¿y tengo mucha sed?», «¿y estoy muy cansado?»: otra frase completa del mismo tipo (8 dic 2026)
+    var mt = /^(?:y|e)\s+((?:tengo|tienes|tiene|estoy|soy|necesito|quiero) .+)$/.exec(n);
+    if (mt) return { texto: 'como digo que ' + mt[1] };
+    var m = /^(?:y que tal|y como se dice|y el de|y la de|y del|y de|e de|y el|y la|y|e)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
     if (m && ctx.palabra) return { texto: 'como se dice ' + m[1] };
     if (m && ctx.verbo && ctx.pide && !fm && !/^(en|el|la|para|con|si) /.test(m[1])) return { texto: ctx.pide + ' de ' + m[1] };
     return null;
@@ -632,7 +640,8 @@
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
     var lista = inverso(dic)[w];
     if (!lista) return null;
-    return { texto: '«' + w + '» significa «' + lista.join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: w } };
+    var wv = w.replace(/\b(it|that|what|he|she|there|let|who|where) s\b/g, "$1's").replace(/\b(don|doesn|didn|can|isn|aren|won) t\b/g, "$1't");   // «it's raining…» se muestra con apóstrofo (8 dic)
+    return { texto: '«' + wv + '» significa «' + lista.join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: wv } };
   }
 
 
@@ -932,6 +941,7 @@
     var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|en ingles\s+)?(?:que\s+)?/, '');
     if (r === n) return null;
     r = r.replace(/\s+en ingles$/, '').replace(/^(yo|ya)\s+/, '').trim();
+    if (!FRASES[r]) { var r2 = r.replace(/\s+(?:al trabajo|a la escuela|a clase|a la clase|a la oficina|a la reunion|a casa|hoy|manana|otra vez|de nuevo|un poco)$/, ''); if (FRASES[r2]) r = r2; }   // «llego tarde al trabajo» (8 dic)
     return FRASES[r] ? { clave: r, f: FRASES[r] } : null;
   }
   // Palabras inglesas con un significado que engaña (8 dic 2026). Se usan solo si el libro del Profe Leo no tiene la palabra.
@@ -940,7 +950,40 @@
     attend: ['asistir, ir a', 'atender (a un cliente)', 'serve / help'], parents: ['padres (papá y mamá)', 'parientes', 'relatives'], fabric: ['tela', 'fábrica', 'factory'],
     discussion: ['conversación, debate', 'discusión (pelea)', 'argument'], lecture: ['conferencia, clase', 'lectura', 'reading'], record: ['grabar / registro', 'recordar', 'remember'],
     constipated: ['estreñido', 'constipado (resfriado)', 'to have a cold'], success: ['éxito', 'suceso', 'event'], college: ['universidad', 'colegio (escuela)', 'school'] };
+  // Plurales (8 dic 2026): irregulares conocidos y reglas de ortografía. Explica la regla, no solo la palabra.
+  var PLUR_IRR = { child: 'children', man: 'men', woman: 'women', person: 'people', foot: 'feet', tooth: 'teeth', mouse: 'mice', goose: 'geese', ox: 'oxen',
+    fish: 'fish', sheep: 'sheep', deer: 'deer', knife: 'knives', wife: 'wives', life: 'lives', leaf: 'leaves', half: 'halves', wolf: 'wolves', shelf: 'shelves', thief: 'thieves',
+    potato: 'potatoes', tomato: 'tomatoes', hero: 'heroes', echo: 'echoes' };
+  function pluralDe(w) {
+    w = String(w || '').toLowerCase(); if (!/^[a-z]+$/.test(w)) return null;
+    if (PLUR_IRR[w]) return { p: PLUR_IRR[w], regla: w === PLUR_IRR[w] ? 'Es igual en singular y en plural.' : 'Es un plural irregular: hay que aprenderlo de memoria.' };
+    if (/[^aeiou]y$/.test(w)) return { p: w.slice(0, -1) + 'ies', regla: 'Si termina en consonante + y, la y cambia a -ies.' };
+    if (/(s|x|z|ch|sh)$/.test(w)) return { p: w + 'es', regla: 'Si termina en s, x, z, ch o sh, se agrega -es.' };
+    return { p: w + 's', regla: 'La mayoría de las palabras solo agregan -s.' };
+  }
+  // Phrasal verbs con un significado principal que el diccionario español→inglés no muestra primero (8 dic 2026).
+  var PHRASAL_PRINC = { 'hang out': ['pasar el rato, salir con amigos', 'También significa «tender» (la ropa): hang out the laundry.', 'I like to hang out with my friends.', 'Me gusta pasar el rato con mis amigos.'],
+    'pick up': ['recoger (a alguien o algo)', 'También: levantar algo del suelo, o aprender algo sin estudiarlo («pick up some English»).', 'I\'ll pick you up at 6.', 'Paso por ti a las 6.'],
+    'get up': ['levantarse (de la cama)', null, 'I get up at 7.', 'Me levanto a las 7.'],
+    'find out': ['averiguar, enterarse', null, 'I found out the truth.', 'Me enteré de la verdad.'],
+    'run out of': ['quedarse sin algo', null, 'We ran out of milk.', 'Se nos acabó la leche.'],
+    'look after': ['cuidar (a alguien)', null, 'She looks after her grandmother.', 'Ella cuida a su abuela.'],
+    'take off': ['despegar (un avión) o quitarse (ropa)', null, 'The plane took off at noon.', 'El avión despegó al mediodía.'],
+    'work out': ['hacer ejercicio', 'También: resolver o salir bien («it worked out»).', 'I work out every morning.', 'Hago ejercicio todas las mañanas.'],
+    'look for': ['buscar', null, 'I\'m looking for my keys.', 'Estoy buscando mis llaves.', 'She is looking for a new job.', 'Ella está buscando un trabajo nuevo.'],
+    'look at': ['mirar, ver (algo)', null, 'Look at this photo.', 'Mira esta foto.', 'He looked at the clock.', 'Él miró el reloj.'],
+    'turn on': ['encender, prender', null, 'Can you turn on the light?', '¿Puedes prender la luz?', 'I turned on the TV.', 'Prendí la tele.'],
+    'turn off': ['apagar', null, 'Please turn off your phone.', 'Por favor, apaga tu teléfono.', 'Don\'t forget to turn off the stove.', 'No olvides apagar la estufa.'],
+    'put on': ['ponerse (ropa)', null, 'Put on your jacket. It\'s cold.', 'Ponte la chamarra. Hace frío.', 'She put on her shoes.', 'Ella se puso los zapatos.'],
+    'come back': ['regresar, volver', null, 'I\'ll come back tomorrow.', 'Regreso mañana.', 'When did you come back?', '¿Cuándo regresaste?'],
+    'call back': ['devolver la llamada', null, 'Can you call me back later?', '¿Me puedes devolver la llamada más tarde?', 'I\'ll call you back in five minutes.', 'Te devuelvo la llamada en cinco minutos.'],
+    'check in': ['registrarse (en un hotel o en el aeropuerto)', null, 'We checked in at 3 p.m.', 'Nos registramos a las 3 p. m.', 'You can check in online.', 'Puedes registrarte en línea.'],
+    'fill out': ['llenar (un formulario)', null, 'Please fill out this form.', 'Por favor, llene este formulario.', 'I filled out the application.', 'Llené la solicitud.'] };
   function extras(q) {
+    var npl = norm(q), mpl = /^(?:cual es el |como es el |como se dice el |el )?plural de ([a-z]+)$/.exec(npl);
+    if (mpl) { var pl = pluralDe(mpl[1]); if (pl) return { texto: 'El plural de «' + mpl[1] + '» es «' + pl.p + '». ' + pl.regla, tipo: 'plural' }; }
+    var mph = /^(?:que|q|k|ke)\s+(?:significa|quiere decir)\s+([a-z]+ [a-z]+(?: [a-z]+)?)$/.exec(npl);
+    if (mph && PHRASAL_PRINC[mph[1]]) { var ph = PHRASAL_PRINC[mph[1]]; return { texto: '«' + mph[1] + '» significa ' + ph[0] + '.' + (ph[1] ? ' ' + ph[1] : ''), ej: [[ph[2], ph[3]]], tipo: 'phrasal', palabra: { en: mph[1] } }; }
     var mo = /^(?:que|q|k|ke)\s+(?:significa|signifika|sinifica|significado|quiere decir|es)\s+([a-z]+)$|^(?:significado de)\s+([a-z]+)$/.exec(norm(q).replace(/signifika/g, 'significa'));
     if (mo && OIDO[mo[1] || mo[2]]) { var oi = OIDO[mo[1] || mo[2]]; return { texto: '«' + (mo[1] || mo[2]) + '» no es una palabra en inglés, pero suena como «' + oi[0] + '». Si es esa, significa ' + oi[1] + '. Si quisiste decir otra, escríbeme la frase completa donde la viste o la escuchaste y la busco.', tipo: 'oido' }; }
     var n = norm(q).replace(/'/g, ''), m;
@@ -1013,6 +1056,14 @@
     var re = new RegExp('\\b(' + formas.map(function (f) { return f.replace(/[^a-z ]/g, ''); }).filter(Boolean).join('|') + ')\\b', 'i');
     var dic = root.RISO_DICCIONARIO || [];
     for (var i = 0; i < dic.length; i++) { var ex = dic[i][3] || []; for (var j = 0; j < ex.length; j++) if (ex[j] && re.test(ex[j][0]) && !(usadas && usadas.indexOf(ex[j][0]) >= 0)) return ex[j]; }
+    // Los phrasal verbs principales tienen su propio ejemplo.
+    var phx = PHRASAL_PRINC[en]; if (phx) for (var pi = 2; pi + 1 < phx.length; pi += 2) if (!(usadas && usadas.indexOf(phx[pi]) >= 0)) return [phx[pi], phx[pi + 1]];
+    // También los ejemplos del glosario y de las preguntas frecuentes del Profe Leo (8 dic 2026).
+    var libre = function (e) { return e && e[0] && re.test(e[0]) && !(usadas && usadas.indexOf(e[0]) >= 0); };
+    var gl = (K && K.glosario) || [];
+    for (var g = 0; g < gl.length; g++) if (Array.isArray(gl[g].ej) && libre(gl[g].ej)) return [gl[g].ej[0], gl[g].ej[1]];
+    var fq = (K && K.faq) || [];
+    for (var q = 0; q < fq.length; q++) { var fe = fq[q].ej || []; for (var z = 0; z < fe.length; z++) { var e2 = Array.isArray(fe[z]) ? fe[z] : (fe[z] && fe[z].en ? [fe[z].en, fe[z].es] : null); if (libre(e2)) return e2; } }
     return null;
   }
 
