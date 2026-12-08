@@ -1492,8 +1492,11 @@ async function sendIfStillEligible(
   // otros precios, ningún correo que mencione precios sale (y queda en el registro) hasta actualizar los textos.
   if (v2Campaign !== 'C' && /USD/.test(String(content.bodyHtml) + String(content.subject) + String(content.preheader))) {
     const o = await ofertaActual()
-    if (o && (o.mensual !== 2 || o.anual !== 20 || o.moneda !== 'USD')) {
-      console.error(`Precios de Stripe (${o.mensual}/${o.anual} ${o.moneda}) distintos a los textos de los correos: "${key}" no se envía.`)
+    // 8 dic 2026: el precio base de Stripe está en MXN (37/370) y el cobro en dólares sale de su opción de moneda
+    // USD. Vale cualquiera de las dos si es exactamente 2/20 USD; si no, el correo sigue sin salir.
+    const usdOk = o && ((o.moneda === 'USD' && o.mensual === 2 && o.anual === 20) || (o.usd && o.usd.mensual === 2 && o.usd.anual === 20))
+    if (o && !usdOk) {
+      console.error(`Precios de Stripe (${o.mensual}/${o.anual} ${o.moneda}; USD ${o.usd ? o.usd.mensual + '/' + o.usd.anual : 'sin opción'}) distintos a los textos de los correos: "${key}" no se envía.`)
       return false
     }
   }
@@ -1691,12 +1694,15 @@ async function ofertaActual(): Promise<any> {
     const sk = Deno.env.get('STRIPE_SECRET_KEY') || ''
     const ids = [Deno.env.get('STRIPE_PRICE_ID') || '', Deno.env.get('STRIPE_PRICE_ID_ANNUAL') || '']
     if (!sk || !ids[0] || !ids[1]) return null
-    const [m, a] = await Promise.all(ids.map((id) => fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${sk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+    const [m, a] = await Promise.all(ids.map((id) => fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}?expand[]=currency_options`, { headers: { Authorization: `Bearer ${sk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
     const { data: cs, error } = await supabase.from('academia_courses').select('course_id, title').eq('enabled', true)
     if (!m || !a || error || !cs || !cs.length || !m.active || !a.active || m.currency !== a.currency) return null
     const titulos: Record<string, string> = {}
     for (const c of cs) if (c.course_id && c.title) titulos[c.course_id] = c.title
     OFERTA_CACHE = { cursos: cs.length, mensual: m.unit_amount / 100, anual: a.unit_amount / 100, moneda: String(m.currency).toUpperCase(), titulos }
+    const mu = m.currency === 'usd' ? m.unit_amount : m.currency_options?.usd?.unit_amount
+    const au = a.currency === 'usd' ? a.unit_amount : a.currency_options?.usd?.unit_amount
+    if (typeof mu === 'number' && typeof au === 'number') OFERTA_CACHE.usd = { mensual: mu / 100, anual: au / 100 }
   } catch (e) {
     console.error('No se pudo leer la oferta actual:', e)
   }
