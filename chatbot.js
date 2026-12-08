@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228l';
+  var RISO_V = '20261228m';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1300,6 +1300,7 @@
       refreshMemberStatus();
       try{ sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){}
       panel.classList.add('open');
+      if(!isAutomatic && !window.__risoAbiertoMedido){ window.__risoAbiertoMedido = true; try{ if(typeof gtag === 'function') gtag('event', 'riso_panel_abierto', { pagina: String(location.pathname).split('/').pop().slice(0, 60) || 'index' }); }catch(e){} }   // uso real de Riso (8 dic): una vez por página, sin datos personales
       if(backdrop) backdrop.classList.add('open');
       fab.setAttribute('aria-expanded', 'true');
       if(!hasOpenedOnce){
