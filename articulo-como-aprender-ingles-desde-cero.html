@@ -481,7 +481,7 @@
 })();
 </script>
 <script>
-  personalizeNav();
+  if(typeof personalizeNav==='function')personalizeNav();
   (function(){
     // Todas las listas de frases de la página (la primera lección y el paso 2).
     document.querySelectorAll('[data-phrase-list] .phrase-item').forEach(function(item){

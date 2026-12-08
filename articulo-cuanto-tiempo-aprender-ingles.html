@@ -221,7 +221,7 @@
   else addEventListener('load', scheduleChatbot);
 })();
 </script>
-<script>personalizeNav();</script>
+<script>if(typeof personalizeNav==='function')personalizeNav();</script>
 
 <script>document.addEventListener("DOMContentLoaded", function(){ if (typeof initArticleComments === "function") initArticleComments(); });</script>
 </body>

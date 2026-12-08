@@ -493,7 +493,7 @@
 })();
 </script>
 <script>
-  personalizeNav();
+  if(typeof personalizeNav==='function')personalizeNav();
   (function(){
     var list = document.querySelector('[data-phrase-list]');
     if(!list) return;

@@ -301,7 +301,7 @@
 </script>
 <script>
   renderGrammarItemInto(document.getElementById('miniExercise'), GRAMMAR_BANK.medio[1][0].items[0], function(){});
-  personalizeNav();
+  if(typeof personalizeNav==='function')personalizeNav();
 </script>
 
 <script>document.addEventListener("DOMContentLoaded", function(){ if (typeof initArticleComments === "function") initArticleComments(); });</script>

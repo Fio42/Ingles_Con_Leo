@@ -294,7 +294,7 @@
   else addEventListener('load', scheduleChatbot);
 })();
 </script>
-<script>personalizeNav();</script>
+<script>if(typeof personalizeNav==='function')personalizeNav();</script>
 
 <script src="article-quiz.js?v=20261205f5"></script>
 <script>document.addEventListener("DOMContentLoaded", function(){ if (typeof initArticleComments === "function") initArticleComments(); });</script>

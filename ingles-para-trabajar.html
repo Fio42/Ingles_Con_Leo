@@ -104,4 +104,4 @@
   if(document.readyState === 'complete') scheduleChatbot();
   else addEventListener('load', scheduleChatbot);
 })();
-</script><script>personalizeNav();(function(){ function marcaDescubre(id){ try{ var s = typeof LeoScope !== 'undefined' && LeoScope.store; if(!s) return; var o = JSON.parse(s.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(o.usadas[id]) return; o.usadas[id] = new Date().toISOString().slice(0, 10); s.setItem('icl_descubre_v1', JSON.stringify(o)); }catch(e){} } if(document.getElementById('ruta')) marcaDescubre('trabajo'); })();</script></body></html>
+</script><script>if(typeof personalizeNav==='function')personalizeNav();(function(){ function marcaDescubre(id){ try{ var s = typeof LeoScope !== 'undefined' && LeoScope.store; if(!s) return; var o = JSON.parse(s.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(o.usadas[id]) return; o.usadas[id] = new Date().toISOString().slice(0, 10); s.setItem('icl_descubre_v1', JSON.stringify(o)); }catch(e){} } if(document.getElementById('ruta')) marcaDescubre('trabajo'); })();</script></body></html>

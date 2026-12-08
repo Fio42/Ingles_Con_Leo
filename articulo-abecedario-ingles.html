@@ -455,7 +455,7 @@
 })();
 </script>
 <script>
-  personalizeNav();
+  if(typeof personalizeNav==='function')personalizeNav();
   (function(){
     var svg = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 2l9 5-9 5V2z" fill="currentColor"/></svg>';
     document.querySelectorAll('[data-phrase-list] .phrase-item').forEach(function(item){

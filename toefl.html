@@ -219,7 +219,7 @@
 })();
 </script>
 <script>
-  guardMemberPage(function(){
+  (typeof guardMemberPage==='function'?guardMemberPage:function(){var m=document.querySelector('main')||document.body,p=document.createElement('p');p.style.cssText='margin:24px auto;max-width:520px;padding:16px;text-align:center;border-radius:12px;background:#fff7e6;color:#5a3d00';p.innerHTML='La página no terminó de cargar (puede ser la conexión). <a href="#" onclick="location.reload();return false" style="font-weight:700">Toca aquí para recargar</a>.';m.insertBefore(p,m.firstChild);})(function(){
     const landingArea = document.getElementById('toeflLandingArea');
     const sessionArea = document.getElementById('toeflSessionArea');
     function showLanding(){

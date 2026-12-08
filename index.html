@@ -680,7 +680,7 @@
    Los scripts defer corren en orden, antes de DOMContentLoaded, asi que estas
    tres funciones se llaman justo cuando ya existen. */
 (function(){
-  function initHome(){ personalizeNav(); renderDailyMiniLesson(); initScrollReveal(); initHomeReveal(); initFaq(); }
+  function initHome(){ if(typeof personalizeNav==='function')personalizeNav(); renderDailyMiniLesson(); initScrollReveal(); initHomeReveal(); initFaq(); }
   /* Preguntas frecuentes progresivas: 5 a la vista y el resto con "Ver más preguntas". El texto no cambia y sigue en la página. */
   function initFaq(){
     var box=document.querySelector('.hm-faq'); if(!box) return;

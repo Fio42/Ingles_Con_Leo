@@ -359,7 +359,7 @@
   else addEventListener('load', scheduleChatbot);
 })();
 </script>
-<script>(function(){document.querySelectorAll('.phrase-item').forEach(function(i){var b=i.querySelector('button'),p=i.dataset.audio;b.innerHTML='▶';b.onclick=function(){playAudioFile(p,i,b)}})})();personalizeNav();</script>
+<script>(function(){document.querySelectorAll('.phrase-item').forEach(function(i){var b=i.querySelector('button'),p=i.dataset.audio;b.innerHTML='▶';b.onclick=function(){playAudioFile(p,i,b)}})})();if(typeof personalizeNav==='function')personalizeNav();</script>
 
 <script>document.addEventListener("DOMContentLoaded", function(){ if (typeof initArticleComments === "function") initArticleComments(); });</script>
 </body>

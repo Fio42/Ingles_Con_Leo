@@ -497,7 +497,7 @@
 })();
 </script>
 <script>
-  personalizeNav();
+  if(typeof personalizeNav==='function')personalizeNav();
   document.querySelectorAll('[data-phrase-list] .phrase-item').forEach(function(item){
     var btn = item.querySelector('.phrase-play-btn');
     var path = item.getAttribute('data-audio');
