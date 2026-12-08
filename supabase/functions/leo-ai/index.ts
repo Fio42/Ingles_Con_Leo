@@ -88,6 +88,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { procesarChat, estadoChat, verificarExplicacion as risoVerificarExplicacion, cargarIndice as risoIndice, llamarCloudflare as risoLlamarCloudflare } from './riso-chat.mjs'
 import { procesarConv, llamarCloudflareConv } from './riso-conv.mjs'
+import { RISO_SERVIDOR_VERSION } from './version.ts'
 
 const env = (k: string) => Deno.env.get(k) || ''
 const SUPABASE_URL = env('SUPABASE_URL')
@@ -127,7 +128,7 @@ async function reportServerError(kind: string, section: string, message: string,
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 }
 
 const MODES = ['explain', 'writing', 'diagnosis', 'insight']
@@ -721,6 +722,8 @@ async function logFailure(day: string, reason: string, mode: string, detail = ''
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
+  // Sello de versión (8 dic 2026): permite comprobar desde fuera que el servidor tiene el mismo Riso que el repositorio. Sin IA ni datos.
+  if (req.method === 'GET') return json({ ok: true, riso: RISO_SERVIDOR_VERSION })
   if (req.method !== 'POST') return json({ ok: false, reason: 'method' }, 405)
   if (EMERGENCY_OFF) return json({ ok: false, reason: 'disabled' })
 
