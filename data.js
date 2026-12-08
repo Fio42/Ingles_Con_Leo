@@ -192,7 +192,7 @@ const GRAMMAR_BANK = {
             explain:"Para una sola cosa usamos “this”, no “these”.",
             examples:[
               {en:"What is this?", es:"¿Qué es esto?"},
-              {en:"This is my phone.", es:"Este es mi telefono."}
+              {en:"This is my phone.", es:"Este es mi teléfono."}
             ]}
         ]
       },

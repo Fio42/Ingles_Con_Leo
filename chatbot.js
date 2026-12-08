@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228h';
+  var RISO_V = '20261228i';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2101,7 +2101,7 @@
         // «llévame a...» gana, salvo que la ayuda oficial tenga una respuesta propia para eso (videos, progreso, precios, app...).
         var sOf = mp && mp.tipo === 'ir' ? S.responder(q) : null;
         if(mp && mp.tipo === 'ir' && !(sOf && NODES[sOf.nodo] && OFICIAL_GANA[sOf.nodo])) return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
-        var esLengua = /^(?:cual es el |el )?plural de /.test(n) || (S.esFrase && S.esFrase(q));   // «plural de apple» no es la app; «¿cómo pregunto a qué hora cierran?» no es el horario de la academia (8 dic)
+        var esLengua = /^(?:cual es el |el )?plural de /.test(n) || (S.esFrase && S.esFrase(q)) || /^(?:y )?como (?:le |les )?(?:pregunto|digo|explico|aviso|se pregunta|puedo preguntar|puedo decir)\b/.test(n);   // pide una frase en inglés: nunca es Soporte (8 dic)   // «plural de apple» no es la app; «¿cómo pregunto a qué hora cierran?» no es el horario de la academia (8 dic)
         var s = (R.tienePII(q) || esLengua) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
           var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general

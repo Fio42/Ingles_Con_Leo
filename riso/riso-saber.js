@@ -940,12 +940,52 @@
     'tengo una cita': ['I have an appointment.', 'Para una cita romántica: «I have a date.»'], 'estoy enfermo': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'],
     'estoy enferma': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'], 'no me siento bien': ["I don't feel well.", 'También: «I\'m not feeling well.»'],
     'no puedo ir a trabajar': ["I can't go to work.", 'Para avisar a tu jefe: «I won\'t be able to come to work today.»'], 'no puedo ir': ["I can't go.", ''], 'no puedo ir hoy': ["I can't go today.", ''],
+    'necesito un dia libre': ['I need a day off.', 'Para pedirlo a tu jefe: «Could I take a day off on Friday?»'], 'necesito el dia libre': ['I need the day off.', ''],
+    'espere un momento': ['Just a moment, please.', 'En el teléfono: «Please hold on a moment.»'], 'un momento por favor': ['One moment, please.', ''],
     'tengo fiebre': ['I have a fever.', ''], 'me duele la cabeza': ['I have a headache.', 'Literal sería «my head hurts», que también se usa.'], 'me duele el estomago': ['I have a stomachache.', 'También: «My stomach hurts.»'],
     'donde esta la salida': ['Where is the exit?', ''], 'a que hora abren': ['What time do you open?', ''], 'a que hora cierran': ['What time do you close?', ''],
     'cuanto cuesta esto': ['How much is this?', ''], 'donde esta la parada del autobus': ['Where is the bus stop?', 'En Reino Unido también: «the bus stop».'], 
     'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
+  // Sustantivo español → inglés con el diccionario (con plural). Devuelve null si no lo conoce: así no inventa.
+  function sustEn(x) {
+    var dic = root.RISO_DICCIONARIO; if (!dic || !x) return null;
+    x = String(x).trim(); if (!/^[a-z]+( [a-z]+)?$/.test(x)) return null;
+    var pl = false, cand = [x];
+    if (/s$/.test(x)) { pl = true; cand.push(x.replace(/es$/, ''), x.replace(/s$/, '')); }
+    for (var c = 0; c < cand.length; c++) for (var i = 0; i < dic.length; i++) if (dic[i][0] === cand[c]) {
+      var en = String(dic[i][1]).split('|')[0].toLowerCase().replace(/^(to|the|a|an) /, '');
+      if (!/^[a-z]+( [a-z]+)?$/.test(en)) return null;
+      if (c > 0 || (pl && cand[c] !== x)) { var p = pluralDe(en.split(' ').pop()); en = en.replace(/[a-z]+$/, p ? p.p : en + 's'); }
+      return en;
+    }
+    return null;
+  }
+  var ART_EN = function (w) { return /^[aeiou]/.test(w) ? 'an ' : 'a '; };
+  var INCONT = /^(cash|money|water|information|advice|wifi|wi-fi|internet|furniture|luggage|baggage|homework|bread|milk|coffee|tea|rice|sugar|salt|music|news|work|traffic|weather|paper|food|time|parking|electricity|gas|insurance|help)$/;
+  var esPlural = function (es) { return /s$/.test(es); };
+  function compuesta(r) {
+    var m, en;
+    if ((m = /^(?:perdi|se me perdio|se me perdieron) (?:mi|mis|el|la|los|las) (.+)$/.exec(r)) && (en = sustEn(m[1]))) return ['I lost my ' + en + '.', 'Si todavía lo estás buscando: «I can\'t find my ' + en + '.»'];
+    if ((m = /^no encuentro (?:mi|mis|el|la|los|las) (.+)$/.exec(r)) && (en = sustEn(m[1]))) return ['I can\'t find my ' + en + '.', ''];
+    if ((m = /^(?:tengo|tenemos) (?:un|una) (.+?)(?: (?:hoy|manana|el lunes|el martes|el miercoles|el jueves|el viernes))?$/.exec(r)) && (en = sustEn(m[1]))) {
+      var cuando = /manana$/.test(r) ? ' tomorrow' : /hoy$/.test(r) ? ' today' : '';
+      return ['I have ' + ART_EN(en) + en + cuando + '.', ''];
+    }
+    if ((m = /^(?:si )?(?:aceptan|reciben) (.+)$/.exec(r)) && (en = sustEn(m[1].replace(/^(?:pago con )/, '')))) {
+      var ult = en.split(' ').pop(), incA = INCONT.test(ult), sg = en.replace(/s$/, '');
+      var enp = incA || /s$/.test(en) ? en : en.replace(/[a-z]+$/, (pluralDe(ult) || { p: ult + 's' }).p);
+      var pagar = ult === 'cash' ? 'Can I pay in cash?' : incA ? 'Can I pay with ' + en + '?' : 'Can I pay with ' + ART_EN(sg) + sg + '?';
+      return ['Do you accept ' + enp + '?', 'También: «' + pagar + '»'];
+    }
+    if ((m = /^(?:si )?(?:hay|tienen) (.+)$/.exec(r)) && (en = sustEn(m[1]))) {
+      var inc = INCONT.test(en.split(' ').pop()), pl = esPlural(m[1]) && !inc;
+      var obj = inc || pl ? en : ART_EN(en) + en;
+      return ['Do you have ' + obj + '?', 'O, si preguntas si existe en un lugar: «' + (pl ? 'Are there ' + en : 'Is there ' + obj) + ' here?»'];
+    }
+    return null;
+  }
   function frase(n) {
-    var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|en ingles\s+)?(?:que\s+)?/, '');
+    var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|a (?:mi|tu|su|un|una|el|la|los|las|mis|mis) [a-z]+\s+|en ingles\s+)?(?:que\s+)?/, '');
     if (r === n) {   // «¿cómo pregunto dónde está el baño?»: la pregunta misma es la frase (8 dic)
       var mp = /^.*?\bcomo (?:pregunto|le pregunto|se pregunta|puedo preguntar)(?: a alguien)?\s+((?:donde|cuando|cuanto|cuanta|a que hora|que hora|por que|si) .+)$/.exec(n);
       if (!mp) return null; r = mp[1];
@@ -959,6 +999,8 @@
     };
     var k = una(r);
     if (k) return { clave: k, f: FRASES[k] };
+    var cmp = compuesta(r);   // «perdí mis llaves», «tengo una reunión», «¿aceptan tarjeta?» (8 dic): se arma con el diccionario
+    if (cmp) return { clave: r, f: cmp };
     // Dos ideas unidas con «y» o «pero»: se traduce cada parte que conozco y se unen (8 dic 2026).
     var mu = /^(.+?)\s+(y|pero)\s+(.+)$/.exec(r);
     if (mu) {
@@ -1005,12 +1047,42 @@
     'come back': ['regresar, volver', null, 'I\'ll come back tomorrow.', 'Regreso mañana.', 'When did you come back?', '¿Cuándo regresaste?'],
     'call back': ['devolver la llamada', null, 'Can you call me back later?', '¿Me puedes devolver la llamada más tarde?', 'I\'ll call you back in five minutes.', 'Te devuelvo la llamada en cinco minutos.'],
     'check in': ['registrarse (en un hotel o en el aeropuerto)', null, 'We checked in at 3 p.m.', 'Nos registramos a las 3 p. m.', 'You can check in online.', 'Puedes registrarte en línea.'],
+    'turn down': ['rechazar (una oferta) o bajar (el volumen)', null, 'She turned down the job offer.', 'Ella rechazó la oferta de trabajo.', 'Can you turn down the music?', '¿Puedes bajarle a la música?'],
+    'put off': ['posponer, dejar para después', null, "Don't put off your homework.", 'No dejes la tarea para después.', 'They put off the meeting until Monday.', 'Pospusieron la reunión hasta el lunes.'],
+    'get along': ['llevarse bien (con alguien)', null, 'I get along with my coworkers.', 'Me llevo bien con mis compañeros de trabajo.', 'Do you get along with your sister?', '¿Te llevas bien con tu hermana?'],
+    'show up': ['llegar, presentarse (a un lugar)', null, "He didn't show up to the meeting.", 'No se presentó a la reunión.', 'She showed up late.', 'Llegó tarde.'],
+    'set up': ['instalar, configurar u organizar', null, 'I set up my new phone.', 'Configuré mi teléfono nuevo.', "Let's set up a meeting.", 'Organicemos una reunión.'],
+    'take care of': ['cuidar (a alguien) o encargarse (de algo)', null, 'I take care of my little brother.', 'Cuido a mi hermano menor.', "I'll take care of it.", 'Yo me encargo.'],
     'fill out': ['llenar (un formulario)', null, 'Please fill out this form.', 'Por favor, llene este formulario.', 'I filled out the application.', 'Llené la solicitud.'] };
   // Letras que no se pronuncian (8 dic 2026): se agrega a la pronunciación del glosario.
   var MUDAS = { island: 's', knife: 'k', know: 'k', knee: 'k', knock: 'k', knowledge: 'k', write: 'w', wrong: 'w', wrist: 'w', answer: 'w', two: 'w', listen: 't', castle: 't', often: 't (casi siempre)',
     hour: 'h', honest: 'h', honor: 'h', wednesday: 'primera d', debt: 'b', doubt: 'b', climb: 'b', comb: 'b', thumb: 'b', lamb: 'b', psychology: 'p', receipt: 'p', half: 'l', walk: 'l', talk: 'l', could: 'l', would: 'l', should: 'l', calm: 'l', salmon: 'l', foreign: 'g', sign: 'g', design: 'g', night: 'gh', light: 'gh', daughter: 'gh', muscle: 'c', scissors: 'c', guitar: 'u', guess: 'u', build: 'u' };
   function letraMuda(w) { w = String(w || '').toLowerCase().trim(); var l = MUDAS[w]; return l ? 'Ojo: en «' + w + '» la ' + l + ' no se pronuncia.' : null; }
+  // Contracciones (8 dic): «¿es mejor i am o i'm?», «¿es lo mismo don't que do not?».
+  var CONTR_LARGA = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are',
+    "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "won't": 'will not', "i'll": 'i will', "i've": 'i have' };
+  var EJ_CONTR = { "i'm": ["I'm ready.", 'Estoy listo.'], "you're": ["You're right.", 'Tienes razón.'], "he's": ["He's my brother.", 'Él es mi hermano.'], "she's": ["She's at work.", 'Ella está en el trabajo.'],
+    "it's": ["It's cold today.", 'Hoy hace frío.'], "we're": ["We're late.", 'Llegamos tarde.'], "they're": ["They're here.", 'Ya están aquí.'], "don't": ["Don't worry.", 'No te preocupes.'],
+    "doesn't": ["She doesn't drink coffee.", 'Ella no toma café.'], "didn't": ["I didn't see it.", 'No lo vi.'], "isn't": ["It isn't easy.", 'No es fácil.'], "aren't": ["We aren't ready.", 'No estamos listos.'],
+    "can't": ["I can't swim.", 'No sé nadar.'], "won't": ["I won't be late.", 'No voy a llegar tarde.'], "i'll": ["I'll call you.", 'Te llamo.'], "i've": ["I've finished.", 'Ya terminé.'] };
+  function contraccion(q) {
+    var t = String(q || '').toLowerCase().replace(/[’`´]/g, "'"), sinAp = t.replace(/'/g, '');
+    for (var c in CONTR_LARGA) {
+      var larga = CONTR_LARGA[c], corta = c.replace(/'/g, '');
+      var tieneCorta = t.indexOf(c) >= 0 || new RegExp('\\b' + corta + '\\b').test(sinAp), tieneLarga = sinAp.indexOf(larga) >= 0;
+      if (tieneCorta && tieneLarga && /\b(o|y|que|vs|mejor|mismo|igual|diferencia|correcto|bien)\b/.test(t))
+        return { texto: '«' + c + '» es la contracción de «' + larga + '»: significan lo mismo y las dos son correctas. La contracción es lo normal al hablar y en mensajes; la forma completa se usa en textos formales o para dar énfasis («I am sure!»).', ej: EJ_CONTR[c] ? [EJ_CONTR[c]] : [], ref: 'articulo-contracciones-ingles.html', refTexto: 'Contracciones en inglés', tipo: 'contraccion' };
+    }
+    return null;
+  }
+  // Abreviaturas de chat (8 dic). Solo las de uso general y seguro.
+  var SIGLAS = { bff: ['best friend forever', 'mejor amigo o amiga'], asap: ['as soon as possible', 'lo antes posible'], btw: ['by the way', 'por cierto'], lol: ['laughing out loud', 'me muero de risa (jaja)'],
+    omg: ['oh my God', '¡Dios mío!'], fyi: ['for your information', 'para tu información'], idk: ["I don't know", 'no sé'], brb: ['be right back', 'ahorita vuelvo'], tbh: ['to be honest', 'para ser honesto'],
+    imo: ['in my opinion', 'en mi opinión'], dm: ['direct message', 'mensaje directo'], eta: ['estimated time of arrival', 'hora estimada de llegada'], aka: ['also known as', 'también conocido como'], diy: ['do it yourself', 'hazlo tú mismo'], tbd: ['to be determined', 'por definir'] };
   function extras(q) {
+    var sg0 = /^(?:que|q|k|ke)\s+(?:significa|quiere decir|es)\s+([a-z]{2,4})$|^significado de ([a-z]{2,4})$/.exec(norm(q));
+    if (sg0 && SIGLAS[sg0[1] || sg0[2]]) { var sg1 = SIGLAS[sg0[1] || sg0[2]], ab = (sg0[1] || sg0[2]).toUpperCase(); return { texto: '«' + ab + '» es una abreviatura de «' + sg1[0] + '»: ' + sg1[1] + '. Se usa en mensajes y redes; en un correo formal es mejor escribirlo completo.', tipo: 'sigla', palabra: { en: sg1[0] } }; }
+    var ct = contraccion(q); if (ct) return ct;
     var npl = norm(q), mpl = /^(?:cual es el |como es el |como se dice el |el )?plural de ([a-z]+)$/.exec(npl);
     if (mpl) { var pl = pluralDe(mpl[1]); if (pl) return { texto: 'El plural de «' + mpl[1] + '» es «' + pl.p + '». ' + pl.regla, tipo: 'plural' }; }
     var mph = /^(?:que|q|k|ke)\s+(?:significa|quiere decir)\s+([a-z]+ [a-z]+(?: [a-z]+)?)$/.exec(npl);
