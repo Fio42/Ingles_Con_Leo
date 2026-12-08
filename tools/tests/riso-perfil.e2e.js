@@ -182,6 +182,34 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.ok(/Riso AI no guarda tu voz/.test(t) && /«thank»/.test(t) && /entre los dientes/.test(t) && !/perfect/i.test(t) && !/—/.test(t), t);
     await ctx.close();
   });
+  await test('meta (8 dic): apagado por defecto (experimento 4): no guarda el objetivo', async () => {
+    const { ctx, page, errores } = await abrir('gratis');
+    await preguntar(page, 'quiero ingles para el trabajo');
+    await page.waitForTimeout(800);
+    assert.ok(!(await page.evaluate(() => window.__rpc.includes('set_mi_objetivo'))), 'apagado: no debe guardar');
+    assert.deepStrictEqual(errores, []);
+    await ctx.close();
+  });
+  await test('meta (8 dic): encendido en privado, con sesión guarda el objetivo con set_mi_objetivo y lo usa en «¿qué practico hoy?»', async () => {
+    const { ctx, page, errores } = await abrir('gratis');
+    await page.evaluate(() => localStorage.setItem('riso.meta', '1'));
+    await preguntar(page, 'quiero ingles para el trabajo');
+    await page.waitForFunction(() => window.__rpc.includes('set_mi_objetivo'), null, { timeout: 5000 });
+    await page.waitForFunction(() => /Anoté en tu perfil que quieres el inglés para el trabajo/.test(document.getElementById('leobotBody').textContent), null, { timeout: 5000 });
+    const r2 = await preguntar(page, '¿Qué practico hoy?');
+    assert.ok(r2.opciones.some(o => /^Para tu meta \(trabajo\): entrevista en inglés$/.test(o)), r2.opciones.join(' / '));
+    assert.deepStrictEqual(errores, []);
+    await ctx.close();
+  });
+  await test('meta (8 dic): sin sesión no se guarda nada', async () => {
+    const { ctx, page, errores } = await abrir('visitante');
+    await preguntar(page, 'quiero ingles para el trabajo');
+    await page.waitForTimeout(800);
+    assert.ok(!(await page.evaluate(() => window.__rpc.includes('set_mi_objetivo'))), 'no debe llamar a set_mi_objetivo');
+    assert.ok(!(await page.evaluate(() => /Anoté en tu perfil/.test(document.getElementById('leobotBody').textContent))));
+    assert.deepStrictEqual(errores, []);
+    await ctx.close();
+  });
   await browser.close(); srv.close();
   console.log(ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1416,7 +1416,7 @@
   function lista(a, n) { return Array.isArray(a) ? a.slice(0, n) : []; }
   function resumenPerfil(p) {
     if (!p || typeof p !== 'object') return null;
-    return { level: p.level || null, member: p.member === true, days_since_practice: p.days_since_practice, last_practice_at: p.last_practice_at || null,
+    return { level: p.level || null, objetivo: typeof p.objetivo === 'string' ? p.objetivo : null, member: p.member === true, days_since_practice: p.days_since_practice, last_practice_at: p.last_practice_at || null,
       practiced_today: p.practiced_today === true, active_days_30: +p.active_days_30 || 0, answers_30: +p.answers_30 || 0, badges: +p.badges || 0,
       difficulties: lista(p.difficulties, 12).map(function (x) { return { tema: x.tema, label: x.label, fails: +x.fails || 0, answers: +x.answers || 0, free_practice: x.free_practice === true, article: x.article || null, glossary: x.glossary || null, course: x.course || null, course_free: x.course_free === true }; }),
       strengths: lista(p.strengths, 12).map(function (x) { return { tema: x.tema, label: x.label, pct: +x.pct || 0 }; }),
@@ -1433,11 +1433,11 @@
       perfilHora = Date.now();
       perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
         var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
-        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 3 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 4 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
         var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
         return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
           var pr = r && !r.error ? resumenPerfil(r.data) : null;
-          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 3, p: pr })); } catch (e) {} }
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 4, p: pr })); } catch (e) {} }
           return pr;
         });
       }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min

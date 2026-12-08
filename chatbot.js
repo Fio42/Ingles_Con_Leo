@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228k';
+  var RISO_V = '20261228l';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2080,6 +2080,8 @@
             var rg = G[gi.tipo === 'recomendar' ? 'recomendacion' : gi.tipo](d.perfil, d.plan, { limite:d.limite });
             recordarRecomendacion(d);
             var bt = rg.boton ? [rg.boton.to ? { label:rg.boton.label, to:rg.boton.to } : { label:rg.boton.label, href:rg.boton.href, practica:true }] : [];
+            var meta = gi.tipo === 'recomendar' && d.perfil && d.perfil.objetivo && META_LINK[d.perfil.objetivo];
+            if(meta && !bt.some(function(b){ return b.href === meta.href; })) bt.push({ label:meta.label, href:meta.href });   // personalización por meta (8 dic)
             return { tipo:'tema', texto:rg.texto, links:bt, intencion:gi.tipo, guia:true, dificultades:gi.tipo === 'fallas', personal:!!rg.personal, temaObj:null };
           });
         }
@@ -2274,9 +2276,38 @@
       return op;
     }
     function enlaces(links){ return (links || []).map(function(l){ return l.to ? { label:l.label, to:l.to } : { label:l.label + ' →', href:l.href }; }); }
+    /* Personalización (8 dic 2026): si el alumno con sesión dice para qué quiere el inglés («para el trabajo», «para viajar»),
+       Riso lo guarda en su perfil (set_mi_objetivo, la misma función de la base que ya existía) y lo usa en «¿qué practico hoy?».
+       Solo con sesión iniciada, solo si cambió, y se le dice claramente que se guardó. */
+    var META_DE_NODO = { goalWork:'trabajo', goalTravel:'viajes', goalTalk:'conversar' };
+    var META_TXT = { trabajo:'el trabajo', viajes:'viajar', conversar:'conversar con soltura', examenes:'aprobar un examen', estudios:'tus estudios' };
+    var META_LINK = { trabajo:{ label:'Para tu meta (trabajo): entrevista en inglés', href:'articulo-entrevista-trabajo-ingles.html' },
+      viajes:{ label:'Para tu meta (viajar): inglés en el aeropuerto', href:'articulo-ingles-aeropuerto.html' },
+      conversar:{ label:'Para tu meta (conversar): preguntas y respuestas', href:'articulo-preguntas-respuestas-conversar-ingles.html' },
+      examenes:{ label:'Para tu meta (exámenes): TOEFL, IELTS y más', href:'examenes.html' },
+      estudios:{ label:'Para tu meta (estudios): guías de gramática', href:'gramatica.html' } };
+    /* APAGADO hasta revisar el experimento 4 (oferta personal, 18-19 dic): oferta_personal también lee profiles.objetivo, así que
+       guardarlo ahora cambiaría la oferta de alumnos dentro del experimento. Para probarlo en privado: localStorage 'riso.meta' = '1'. */
+    var GUARDAR_META_ACTIVO = false;
+    function guardarMeta(nodo){
+      try{
+        var activo = GUARDAR_META_ACTIVO; try{ if(localStorage.getItem('riso.meta') === '1') activo = true; }catch(e){}
+        if(!activo) return;
+        var meta = META_DE_NODO[nodo]; if(!meta || !hasSession() || (perfilRiso && perfilRiso.objetivo === meta)) return;
+        var LB = window.LeoBackend, sb = LB && LB.getClient && LB.getClient(); if(!sb || typeof sb.rpc !== 'function') return;
+        Promise.resolve(sb.rpc('set_mi_objetivo', { p: meta })).then(function(r){
+          if(r && r.error) return;
+          if(perfilRiso) perfilRiso.objetivo = meta;
+          try{ sessionStorage.removeItem('riso.perfil.v1'); }catch(e){}
+          addBotBubble(escapeHtlmSafe('Anoté en tu perfil que quieres el inglés para ' + META_TXT[meta] + '. Cuando me preguntes qué practicar, te lo tendré en cuenta.'));
+          try{ if(typeof gtag === 'function') gtag('event', 'riso_meta_guardada', { meta: meta }); }catch(e){}
+        }, function(){});
+      }catch(e){}
+    }
+    function escapeHtlmSafe(t){ return typeof escapeHtmlLite === 'function' ? escapeHtmlLite(t) : String(t); }
     function mostrar(res){
       medir(res); recordar(res);
-      if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; return; }
+      if(res.tipo === 'nodo'){ dispositivoPedido = res.dispositivo || null; goTo(res.nodo, false); dispositivoPedido = null; guardarMeta(res.nodo); return; }
       if(res.tipo === 'conversacion'){ conversar(res.guion); return; }
       if(res.tipo === 'repaso'){ correrRepaso(); return; }
       var inv = invitacion(res);
