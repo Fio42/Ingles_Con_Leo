@@ -455,7 +455,9 @@
     if (!t) return null;
     var l = enlacesTema(t, plan); if (!l.length) return null;
     var curso = t.c ? (t.c[2] ? ' Además tienes el curso del Profe Leo, gratis con tu cuenta.' : plan === 'miembro' ? ' Y en tu academia está el curso completo del Profe Leo.' : ' La academia tiene un curso completo de este tema en la membresía.') : '';
-    return { texto: 'Sobre «' + t.l + '» el Profe Leo ya tiene esto para ti, explicado paso a paso y con ejemplos.' + curso, links: l, tipo: 'tema', tema: t.id };
+    var rg = root.RISO_REGLAS && root.RISO_REGLAS[t.id];   // regla rápida tomada de los ejercicios de la academia (riso/tutor/reglas.js, 8 dic)
+    var regla = rg && rg.length ? 'Regla rápida: ' + rg[0] + ' ' : '';
+    return { texto: regla + 'Sobre «' + t.l + '» el Profe Leo ya tiene esto para ti, explicado paso a paso y con ejemplos.' + curso, links: l, tipo: 'tema', tema: t.id };
   }
 
   // ---------- 4d. Contexto: preguntas de seguimiento («¿y para Android?», «¿y el participio?», «otro ejemplo») ----------

@@ -1,0 +1,26 @@
+/* Genera riso/tutor/reglas.js: reglas cortas (campo «explain» de los ejercicios de gramática de data.js) agrupadas por tema de Riso,
+   para que Riso dé una regla concreta al recomendar un tema, sin duplicar contenido (8 dic 2026).
+   Solo temas con coincidencia completa de nombre. No incluye evaluaciones. Uso: node tools/tutor/generar_reglas.js */
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const raiz = path.join(__dirname, '..', '..');
+const src = fs.readFileSync(path.join(raiz, 'data.js'), 'utf8') + '\n;globalThis.__G=GRAMMAR_BANK;';
+const ctx = { window: {}, document: { addEventListener() {} }, console }; vm.createContext(ctx); vm.runInContext(src, ctx);
+const w = {}; vm.createContext(w); w.window = w; vm.runInContext(fs.readFileSync(path.join(raiz, 'riso', 'tutor', 'conocimiento.js'), 'utf8'), w);
+const K = w.RISO_CONOCIMIENTO;
+const VACIAS = ['en', 'de', 'la', 'el', 'los', 'las', 'con', 'y', 'para', 'ingles', 'del'];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(x => x.length > 1 && !VACIAS.includes(x));
+const topics = {};
+for (const l in ctx.__G) for (const v of ctx.__G[l]) for (const t of v) { const s = (topics[t.topic] = topics[t.topic] || []); for (const it of t.items) if (it.explain && !s.includes(it.explain) && it.explain.length <= 220) s.push(it.explain); }
+const out = {};
+const EXCLUIR = ['basicos-ingles', 'palabras-parecidas', 'numeros-basicos', 'presente-simple', 'used-to', 'hedging', 'matices-formales'];   // revisadas a mano el 8 dic: la regla no representa el tema   // el tema de Riso es más amplio que el tema de ejercicios con el que coincide
+for (const tema of K.temas) {
+  const a = new Set(norm(tema.l + ' ' + (tema.k || []).join(' ')));
+  let best = null, bs = 0;
+  for (const tp in topics) { const b = norm(tp); const s = b.filter(x => a.has(x)).length / Math.max(b.length, 1); if (s > bs) { bs = s; best = tp; } }
+  // Solo reglas generales (no la explicación de un ejemplo concreto como «Cats es el plural de cat»).
+  const GENERAL = /^(Usamos|En |Para |Con |Cuando |Si |Se usa|Después de|Antes de|Despues de|“[^”]+” (se usa|significa|va|es para|indica)|Despite|Although)/;
+  const reglas = bs >= 1 ? topics[best].filter(r => GENERAL.test(r)) : [];
+  if (reglas.length && !EXCLUIR.includes(tema.id)) out[tema.id] = reglas.slice(0, 3);
+}
+fs.writeFileSync(path.join(raiz, 'riso', 'tutor', 'reglas.js'), '/* Generado por tools/tutor/generar_reglas.js desde data.js. No editar a mano. */\n(function(r){ r.RISO_REGLAS = ' + JSON.stringify(out) + '; })(typeof window !== "undefined" ? window : globalThis);\n');
+console.log('temas con reglas:', Object.keys(out).length);

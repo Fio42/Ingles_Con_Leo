@@ -12,5 +12,7 @@ module.exports = [
   ['como se pronuncia listen', /la t no se pronuncia|^nose\|/i],
   ['como se pronuncia knife', /la k no se pronuncia|^nose\|/i],
   [['como se dice gato', 'dame un ejemplo'], /\bcats?\b.*\./i],
-  [['como se dice paraguas', 'otro ejemplo'], /umbrella/i]
+  [['como se dice paraguas', 'otro ejemplo'], /umbrella/i],
+  ['cuando uso fewer y cuando less', /contables|fewer/i],
+  ['explicame since y for', /since|for/i]
 ];

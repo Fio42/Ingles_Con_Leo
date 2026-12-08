@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228g';
+  var RISO_V = '20261228h';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1812,6 +1812,7 @@
         window.RISO_ERRORES ? true : cargarScript(b + 'tutor/errores.js?v=' + RISO_V).catch(function(){ return true; }),          // opcional
         window.RISO_CLASES ? true : cargarScript(b + 'tutor/clases.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional
         window.RISO_EJEMPLOS ? true : cargarScript(b + 'tutor/ejemplos.js?v=' + RISO_V).catch(function(){ return true; }),        // opcional: ejemplos de los ejercicios de la academia
+        window.RISO_REGLAS ? true : cargarScript(b + 'tutor/reglas.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional: reglas rápidas por tema
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
         window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),                  // opcional: respuestas escritas por el Profe Leo
         cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días

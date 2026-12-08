@@ -100,7 +100,7 @@ const GRAMMAR_BANK = {
         items: [
           { id:'g-principiante-this-1', micro:'dem-elegir-demostrativo', translation:"(Estás señalando una manzana) Esto es una manzana.", type:'choice', prompt:"(You are pointing at one apple) ___ is an apple.",
             options:["This","These","They"], correct:0,
-            explain:"Usamos “this” para senalar UNA sola cosa cerca de ti.",
+            explain:"Usamos “this” para señalar UNA sola cosa cerca de ti.",
             examples:[
               {en:"This is a pencil.", es:"Esto es un lápiz."},
               {en:"This is my book.", es:"Este es mi libro."}
