@@ -200,7 +200,7 @@
   ];
 
   // Preguntas de INGLÉS: no son de la academia aunque nombren una palabra de la lista («¿cómo se dice precio?»).
-  var LENGUA = /\b(necesito decir|quiero decir|tengo que decir|como decir|como le dices|como se le dice|otra forma de decir|otras formas de decir|sinonimo de|ingles britanico|ingles americano|como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
+  var LENGUA = /\b(como saludo en|como me despido en|como empiezo un|como inicio un|como termino un|como cierro un|como firmo un|como escribo un (correo|email|mail)|necesito decir|quiero decir|tengo que decir|como decir|como le dices|como se le dice|otra forma de decir|otras formas de decir|sinonimo de|ingles britanico|ingles americano|como se dice|como digo|como le digo|como se escribe|como escribo|como se pronuncia|como pronuncio|como se lee|que significa|que quiere decir|significado de|traduce|traduceme|traducir|traduccion|en ingles|in english|how do you say|what does|meaning of|conjuga|conjugacion|pasado de|en pasado|en participio|en gerundio|participio|gerundio|tercera persona|esta bien dicho|es correcto|se dice asi|corrige|corrigeme|diferencia entre|cuando uso|cuando utilizo|cuando se usa|cuando se utiliza|mi frase|mi oracion|esta frase|esta oracion|por que esta mal|por que es incorrecto|por que no es correcto|como se usa|explicame (el|la|los|las) (verbo|tiempo|presente|pasado|futuro|uso)|ejemplos? de)\b/;
   // Una sola palabra ambigua: la decide el motor de Riso (pregunta si es cuenta o vocabulario).
   var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|factura|cuenta|cancelar|cancelacion|reembolso)$/;   // «membresía» sola es la de la academia
 
@@ -272,10 +272,12 @@
     if (/\bpronunci/.test(n) && (EN_COMUN.test(obj) || buscarIngles(obj, dic))) return null;   // pide cómo SUENA una palabra inglesa
     if (/\ben espanol\b/.test(n)) return buscarIngles(obj, dic);
     var bp = buscarPalabra(obj, dic);
+    if (vari) { var exacta = dic.filter(function (d) { return d[0] === obj; })[0]; if (exacta) bp = { texto: '', ej: (exacta[3] || []).slice(0, 1), mas: [], tipo: 'diccionario', palabra: { es: exacta[2], en: String(exacta[1]).split('|')[0], todas: String(exacta[1]).toLowerCase().split('|') } }; }
     if (bp && vari && bp.palabra) {
-      var V = (root.RisoTutor && root.RisoTutor._int && root.RisoTutor._int.VARIEDADES) || [], en0 = String(bp.palabra.en).toLowerCase(), hv = null;
-      V.some(function (v) { if (v[0] === en0 || v[1] === en0) { hv = v; return true; } return false; });
-      bp = Object.assign({}, bp, { texto: hv ? '«' + bp.palabra.es + '» en inglés de Estados Unidos es «' + hv[0] + '» y en inglés británico es «' + hv[1] + '».' : '«' + bp.palabra.es + '» se dice «' + en0 + '» tanto en inglés británico como en el de Estados Unidos: es la misma palabra, solo cambia un poco el acento.' });
+      var V = ((root.RisoTutor && root.RisoTutor._int && root.RisoTutor._int.VARIEDADES) || []).concat([['store', 'shop', 'tienda']]), en0 = String(bp.palabra.en).toLowerCase(), hv = null;
+      var cands = bp.palabra.todas || [en0]; V.some(function (v) { if (cands.indexOf(v[0]) >= 0 || cands.indexOf(v[1]) >= 0) { hv = v; return true; } return false; });
+      var otras = (bp.palabra.todas || []).filter(function (x) { return hv ? x !== hv[0] && x !== hv[1] : x !== en0; });
+      bp = Object.assign({}, bp, { texto: hv ? '«' + bp.palabra.es + '» en inglés de Estados Unidos es «' + hv[0] + '» y en inglés británico es «' + hv[1] + '».' + (otras.length ? ' Ojo: «' + bp.palabra.es.toLowerCase() + '» también puede ser «' + otras.join('», «') + '» según el país o el contexto.' : '') : '«' + bp.palabra.es + '» se dice «' + en0 + '» tanto en inglés británico como en el de Estados Unidos: es la misma palabra, solo cambia un poco el acento.' });
     }
     return bp;
   }
@@ -885,6 +887,7 @@
     [/\b(hotel|habitacion|cuarto|reserva(cion)?|hospedaje|check ?in)\b/, 'En un hotel puedes decir:', [['I have a reservation under the name Pérez.', 'Tengo una reservación a nombre de Pérez.'], ['Do you have a room available for tonight?', '¿Tienen una habitación disponible para esta noche?'], ['I\'d like a double room, please.', 'Quisiera una habitación doble, por favor.'], ['What time is check-out?', '¿A qué hora es la salida?']], 'articulo-problemas-hotel-ingles.html'],
     [/\b(restaurante|mesero|mesera|cuenta|ordenar|pedir (la )?comida|menu)\b/, 'En un restaurante puedes decir:', [['A table for two, please.', 'Una mesa para dos, por favor.'], ['Can I see the menu, please?', '¿Me puede traer el menú, por favor?'], ['I\'d like the chicken, please.', 'Quisiera el pollo, por favor.'], ['Can we have the check, please?', '¿Nos trae la cuenta, por favor?']], 'articulo-ingles-restaurante.html'],
     [/\b(aeropuerto|vuelo|avion|maleta|equipaje|migracion|aduana|pasaporte)\b/, 'En el aeropuerto puedes decir:', [['Where is the check-in counter?', '¿Dónde está el mostrador para documentar?'], ['I have one bag to check.', 'Tengo una maleta para documentar.'], ['Is this the gate for the flight to Miami?', '¿Esta es la puerta del vuelo a Miami?'], ['I\'m here on vacation.', 'Estoy aquí de vacaciones.']], null],
+    [/\b(correo|email|mail)\b/, 'En un correo formal en inglés:', [['Dear Ms. Smith,', 'Estimada Sra. Smith: (saludo)'], ['Dear Hiring Manager,', 'Estimado/a responsable de contratación: (si no sabes el nombre)'], ['I hope you are well.', 'Espero que se encuentre bien.'], ['Best regards,', 'Saludos cordiales, (despedida)'], ['Thank you for your time.', 'Gracias por su tiempo.']], null],
     [/\b(direccion|como llego|perdido|perdida|calle|ubicar|donde queda)\b/, 'Para pedir direcciones puedes decir:', [['Excuse me, how do I get to the train station?', 'Disculpe, ¿cómo llego a la estación de tren?'], ['Is it far from here?', '¿Está lejos de aquí?'], ['Can you show me on the map?', '¿Me lo puede mostrar en el mapa?']], null] ];
   // Palabras inglesas escritas «de oído» (8 dic 2026): solo las que no se confunden con una palabra española.
   var OIDO = { tuf: ['tough', 'difícil, duro'], taf: ['tough', 'difícil, duro'], inof: ['enough', 'suficiente'], inaf: ['enough', 'suficiente'], bicos: ['because', 'porque'], bicoz: ['because', 'porque'],
@@ -902,17 +905,25 @@
     'estoy perdido': ["I'm lost.", 'En femenino es igual: «I\'m lost.»'], 'estoy perdida': ["I'm lost.", ''], 'necesito ayuda': ['I need help.', 'Más amable: «Could you help me, please?»'],
     'donde esta el bano': ['Where is the bathroom?', 'En un lugar público también: «restroom». En Reino Unido: «toilet».'], 'cuanto cuesta': ['How much is it?', 'También: «How much does it cost?»'],
     'tengo una cita': ['I have an appointment.', 'Para una cita romántica: «I have a date.»'], 'estoy enfermo': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'],
-    'no se': ["I don't know.", ''], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
+    'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
   function frase(n) {
     var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|en ingles\s+)?(?:que\s+)?/, '');
     if (r === n) return null;
     r = r.replace(/\s+en ingles$/, '').replace(/^(yo|ya)\s+/, '').trim();
     return FRASES[r] ? { clave: r, f: FRASES[r] } : null;
   }
+  // Palabras inglesas con un significado que engaña (8 dic 2026). Se usan solo si el libro del Profe Leo no tiene la palabra.
+  var ENGANAN = { bank: ['banco (donde se guarda el dinero)', 'banco para sentarse', 'bench'], carpet: ['alfombra', 'carpeta', 'folder'], exit: ['salida', 'éxito', 'success'],
+    sensible: ['sensato, razonable', 'sensible', 'sensitive'], realize: ['darse cuenta', 'realizar (hacer)', 'carry out'], assist: ['ayudar', 'asistir (ir a algo)', 'attend'],
+    attend: ['asistir, ir a', 'atender (a un cliente)', 'serve / help'], parents: ['padres (papá y mamá)', 'parientes', 'relatives'], fabric: ['tela', 'fábrica', 'factory'],
+    discussion: ['conversación, debate', 'discusión (pelea)', 'argument'], lecture: ['conferencia, clase', 'lectura', 'reading'], record: ['grabar / registro', 'recordar', 'remember'],
+    constipated: ['estreñido', 'constipado (resfriado)', 'to have a cold'], success: ['éxito', 'suceso', 'event'], college: ['universidad', 'colegio (escuela)', 'school'] };
   function extras(q) {
     var mo = /^(?:que|q|k|ke)\s+(?:significa|signifika|sinifica|significado|quiere decir|es)\s+([a-z]+)$|^(?:significado de)\s+([a-z]+)$/.exec(norm(q).replace(/signifika/g, 'significa'));
     if (mo && OIDO[mo[1] || mo[2]]) { var oi = OIDO[mo[1] || mo[2]]; return { texto: '«' + (mo[1] || mo[2]) + '» no es una palabra en inglés, pero suena como «' + oi[0] + '». Si es esa, significa ' + oi[1] + '. Si quisiste decir otra, escríbeme la frase completa donde la viste o la escuchaste y la busco.', tipo: 'oido' }; }
     var n = norm(q).replace(/'/g, ''), m;
+    var fe = /^(?:que |q |k )?(?:significa |es )?([a-z]+) (?:significa|es|quiere decir|seria|equivale a)\b/.exec(n);
+    if (fe && ENGANAN[fe[1]] && !errorLibro(q)) { var g = ENGANAN[fe[1]]; return { texto: 'Ojo: «' + fe[1] + '» significa ' + g[0] + '. Para decir «' + g[1] + '» se usa «' + g[2] + '».', ej: [], tipo: 'falso_amigo' }; }
     var fr = frase(n.replace(/\bq\b/g, 'que'));
     if (fr) return { texto: 'Se dice «' + fr.f[0] + '»' + (/[.?!]$/.test(fr.f[0]) ? '' : '.') + (fr.f[1] ? ' ' + fr.f[1] : ''), ej: [], tipo: 'frase' };
     if (/\ben (?:el )?ingles (britanico|americano|de estados unidos|del reino unido|de inglaterra)$/.test(norm(q))) { var tv = traducir(q); if (tv) return tv; }
@@ -940,10 +951,15 @@
       return { texto: '«' + COLOQ_ES[m[1].trim()] + '» en inglés se dice «' + co[0] + '»' + (/[.!?]$/.test(co[0]) ? ' ' : '. ') + co[1], tipo: 'coloquial' };
     }
     // situaciones de viaje: «cómo pido una habitación en un hotel»
-    if (/\b(como (pido|digo|hago|me registro|reservo|pregunto)|que (digo|le digo)|frases (para|en))\b/.test(n)) {
+    if (/\b(como (pido|digo|hago|me registro|reservo|pregunto|saludo|me despido|empiezo|termino|inicio|cierro|firmo)|que (digo|le digo)|frases (para|en))\b/.test(n)) {
       var CLAVE = [[/\bcuenta\b/, /check|bill/i], [/\bmenu\b/, /menu/i], [/\bmesa\b/, /table/i], [/\breserva/, /reservation/i], [/\bsalida|check ?out\b/, /check-out/i], [/\bmaleta|equipaje\b/, /bag/i], [/\bpuerta\b/, /gate/i], [/\blejos\b/, /far/i], [/\bmapa\b/, /map/i]];
       var priorizar = function (lst) { var c = CLAVE.filter(function (k) { return k[0].test(n); })[0]; if (!c) return lst; var a = lst.filter(function (x) { return c[1].test(x[0]); }); return a.concat(lst.filter(function (x) { return !c[1].test(x[0]); })); };
       for (var i = 0; i < SITUACION.length; i++) if (SITUACION[i][0].test(n)) { var s = SITUACION[i]; s = [s[0], s[1], priorizar(s[2]), s[3]]; return { texto: s[1], ej: s[2], ref: s[3], refTexto: s[3] ? 'Más frases útiles' : null, tipo: 'situacion' }; }
+    }
+    // «cómo digo que soy puntual», «que estoy disponible (el lunes)»: adjetivo del diccionario (8 dic 2026).
+    if ((m = /\b(?:como (?:se )?(?:digo|dice|le digo)|necesito decir|quiero decir)\s+(?:a alguien\s+)?que (soy|estoy) (?:muy )?([a-z]+)(?: (el|la|los|este|esta|hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo)[a-z ]*)?$/.exec(n)) && !/\b(entrevista|cv|curriculum)\b/.test(n)) {
+      var dd = (root.RISO_DICCIONARIO || []).filter(function (r) { return r[0] === m[2]; })[0];
+      if (dd) { var aj = String(dd[1]).split('|')[0].toLowerCase(); if (/^[a-z -]+$/.test(aj) && aj.split(' ').length <= 2) return { texto: 'Se dice «I\'m ' + aj + '.»' + (m[1] === 'soy' ? ' Con «soy» y «estoy» se usa el mismo verbo en inglés: to be.' : '') + (m[3] ? (function () { var DIAS = { lunes: 'Monday', martes: 'Tuesday', miercoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sabado: 'Saturday', domingo: 'Sunday' }; var dm = /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/.exec(n); if (dm) return ' Con el día: «I\'m ' + aj + ' on ' + DIAS[dm[1]] + '.» (los días van con on).'; if (/\bhoy\b/.test(n)) return ' Con «hoy»: «I\'m ' + aj + ' today.»'; if (/\bmanana\b/.test(n)) return ' Con «mañana»: «I\'m ' + aj + ' tomorrow.»'; return ''; })() : ''), ej: [], tipo: 'frase' }; }
     }
     // entrevista: «cómo digo en una entrevista que soy responsable»
     if ((m = /\b(?:entrevista|trabajo|cv|curriculum)\b.*\bque soy (?:muy |una persona |alguien )?([a-z]+)$/.exec(n))) {
@@ -951,6 +967,19 @@
       if (d) { var adj = String(d[1]).split('|')[0].toLowerCase();
         return { texto: 'En una entrevista suena natural: «I\'m a very ' + adj + ' person.» Mejor aún si das un ejemplo concreto después.', ej: [['I\'m a very ' + adj + ' person.', 'Soy una persona muy ' + m[1] + '.']], ref: 'articulo-entrevista-trabajo-ingles.html', refTexto: 'Inglés para entrevistas de trabajo', tipo: 'entrevista'}; }
     }
+    return null;
+  }
+
+  // «dame un ejemplo» después de un verbo o una palabra (8 dic 2026): busca una frase REAL del diccionario que use alguna de
+  // sus formas (go, went, gone, going, goes). Nunca inventa frases.
+  function ejemploDe(en, K, usadas) {
+    en = String(en || '').toLowerCase(); if (!/^[a-z]+( [a-z]+)?$/.test(en)) return null;
+    var formas = [en, en + 's', en + 'es', en + 'ed', en + 'd', en + 'ing', en.replace(/e$/, '') + 'ing'];
+    var vb = K && K.verbos ? K.verbos.filter(function (f) { return f[0] === en; })[0] : null;
+    if (vb) [vb[1], vb[2]].forEach(function (x) { String(x || '').split(' / ').forEach(function (y) { if (y) formas.push(y.toLowerCase()); }); });
+    var re = new RegExp('\\b(' + formas.map(function (f) { return f.replace(/[^a-z ]/g, ''); }).filter(Boolean).join('|') + ')\\b', 'i');
+    var dic = root.RISO_DICCIONARIO || [];
+    for (var i = 0; i < dic.length; i++) { var ex = dic[i][3] || []; for (var j = 0; j < ex.length; j++) if (ex[j] && re.test(ex[j][0]) && !(usadas && usadas.indexOf(ex[j][0]) >= 0)) return ex[j]; }
     return null;
   }
 
@@ -1283,7 +1312,7 @@
     return out;
   }
 
-  var api = { temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

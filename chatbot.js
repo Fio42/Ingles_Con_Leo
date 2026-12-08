@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228c';
+  var RISO_V = '20261228d';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2025,6 +2025,9 @@
         if(sg && sg.accion === 'ejemplo'){
           if(ctxChat.mas && ctxChat.mas.length){ var ejx = ctxChat.mas.shift(); return { tipo:'tutor', r:{ texto:'Aquí tienes otro ejemplo:', ej:[ejx], tipo:'ejemplo' }, mantener:true, mas:ctxChat.mas, palabra:ctxChat.palabra }; }
           if(ctxChat.temaObj){ var rx = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:'No tengo otro ejemplo guardado aquí, pero en estas lecciones del Profe Leo hay muchos más:', links:rx.links, temaObj:ctxChat.temaObj }; }
+          var palEj = ctxChat.verbo || (ctxChat.palabra && ctxChat.palabra.en);
+          var ejr = palEj && S.ejemploDe ? S.ejemploDe(palEj, K, ctxChat.ejUsados) : null;
+          if(ejr){ ctxChat.ejUsados = (ctxChat.ejUsados || []).concat([ejr[0]]); return { tipo:'tutor', r:{ texto:'Un ejemplo con «' + palEj + '»:', ej:[ejr], tipo:'ejemplo' }, mantener:true, palabra:ctxChat.palabra, verbo:ctxChat.verbo, pide:ctxChat.pide }; }
           return { tipo:'texto', texto:'No tengo más ejemplos de eso aquí. Pregúntame por otra palabra, un verbo o un tema y te doy uno.', mantener:true };
         }
         if(sg && sg.accion === 'aclarar' && ctxChat.libro && !ctxChat.aclarado){
@@ -2110,7 +2113,7 @@
         }
         // Dudas básicas con la regla exacta (is/are, few/little, pasado simple): antes que cualquier búsqueda aproximada.
         var nc = R.tienePII(q) || !S.nucleo ? null : S.nucleo(q);
-        if(nc) return { tipo:'tutor', r:nc };   // su práctica (una sola) la agrega conPractica con nc.tema
+        if(nc) return { tipo:'tutor', r:nc, palabra: nc.palabra || null, mas: nc.mas || null };   // su práctica (una sola) la agrega conPractica con nc.tema
         if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
         var pii = R.tienePII(q);
         // Una frase en inglés para revisar: primero el libro del Profe Leo (100 errores comunes).
