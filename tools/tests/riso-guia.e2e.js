@@ -72,6 +72,8 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     await ctx.route(/googletagmanager|connect\.facebook|jsdelivr|unpkg/, r => r.abort());
     const page = await ctx.newPage(); page.on('pageerror', e => errores.push(e.message));
     page.on('request', q => { if (/\/audio\/riso\/conv\//.test(q.url())) page.__mp3 = (page.__mp3 || []).concat(q.url().replace(/^.*\/audio\//, 'audio/')); });
+    // Los mp3 ya existen (8 dic): para probar el respaldo con la voz del navegador se simula que el audio no está (404).
+    await page.route(/\/audio\/riso\/conv\//, r => r.fulfill({ status: 404, body: '' }));
     await page.goto(base + '/__p/' + cuenta + '/' + (opts.pagina || 'index.html') + (opts.extra ? '?' + opts.extra : ''));
     await page.waitForSelector('#leobotFab', { timeout: 5000 });
     if (cuenta === 'ia') { await page.waitForFunction(() => window.__risoActivo === true, null, { timeout: 6000 }); }
