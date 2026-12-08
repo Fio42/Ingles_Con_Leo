@@ -88,6 +88,7 @@
     audio: { w: 'audio audios sonido volumen', f: ['no suena', 'no se escucha', 'no oigo', 'sin sonido', 'no se oye', 'no escucho nada', 'no se oye nada'] },
     practicar: { w: 'practicar practica ejercicios ejercicio ejercitar', f: [] },
     empezar: { w: 'empezar empiezo comenzar comienzo iniciar inicio arranco arrancar', f: ['por donde empiezo', 'por donde empezar', 'desde cero', 'no se nada', 'nunca he estudiado', 'soy nuevo', 'soy nueva', 'que hago primero'] },
+    evaluacion: { w: 'evaluacion evaluaciones repruebo reprobar repruebe reprobe reprobado repruebas apruebo aprobar intentos', f: ['examen final', 'examen del curso', 'no apruebo', 'no paso el examen'] },   // evaluaciones de la Academia (batería 11)
     progreso: { w: 'progreso avance avances estadisticas', f: ['mi progreso', 'se guarda', 'se pierde mi progreso'] },
     racha: { w: 'racha rachas', f: [] },
     horario: { w: 'horario horarios', f: ['a la hora que quiera', 'cuando quiera', 'cuando yo quiera', 'a que hora', 'cuando son', 'en que horario', 'a mi ritmo', 'cualquier hora', 'fecha de inicio', 'cuando empieza'] },
@@ -108,7 +109,7 @@
     C[k].f = C[k].f.map(norm);
   });
   // Palabras que NUNCA se corrigen hacia otra (evita «cursi» → «curso», «pague» → «pagina», etc.). También las muy comunes.
-  var COMUNES = ' window ventana que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
+  var COMUNES = ' window ventana person people que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
 
   function conceptos(n) {
     var hall = {}, toks = n.split(' ').filter(Boolean), sp = ' ' + n + ' ';
@@ -186,6 +187,8 @@
     { id: 'contacto_leo', req: [['contacto'], ['leo']], nodo: 'contact' },
     { id: 'contacto', req: [['contacto']], nodo: 'contact', peso: -1 },
     { id: 'racha', req: [['racha']], nodo: 'streakInfo' },
+    { id: 'evaluacion_perder', req: [['evaluacion'], ['progreso', 'continuar']], nodo: 'evaluacionInfo' },
+    { id: 'evaluacion', req: [['evaluacion']], nodo: 'evaluacionInfo' },
     { id: 'progreso', req: [['progreso']], nodo: 'progress' },
     { id: 'diagnostico', req: [['diagnostico']], nodo: 'diagnosis' },
     { id: 'juego', req: [['juego']], nodo: 'practice', peso: -1 },

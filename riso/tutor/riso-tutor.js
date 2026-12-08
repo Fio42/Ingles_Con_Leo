@@ -281,6 +281,43 @@
     return null;
   }
 
+  // ---------- capa 2a bis: TO BE en preguntas y respuestas cortas (batería 11, 7 dic 2026: errores frecuentes de las evaluaciones) ----------
+  // [sujeto de la respuesta, afirmativa, negativa]: quien pregunta «Am I...?» recibe «you»; «Are you...?» recibe «I».
+  var BE_CORTA = { i: ['you', 'Yes, you are.', "No, you aren't."], you: ['I', 'Yes, I am.', "No, I'm not."], he: ['he', 'Yes, he is.', "No, he isn't."],
+    she: ['she', 'Yes, she is.', "No, she isn't."], it: ['it', 'Yes, it is.', "No, it isn't."], we: ['we', 'Yes, we are.', "No, we aren't."], they: ['they', 'Yes, they are.', "No, they aren't."] };
+  var BE_DE = { i: 'am', you: 'are', he: 'is', she: 'is', it: 'is', we: 'are', they: 'are' };
+  var BE_NEG = { i: "No, I'm not.", you: "No, you aren't.", he: "No, he isn't.", she: "No, she isn't.", it: "No, it isn't.", we: "No, we aren't.", they: "No, they aren't." };
+  function mayus(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function herramientaToBe(n) {
+    var m;
+    // «¿Cómo respondo Is he your brother?»
+    if ((m = n.match(/\b(?:como (?:respondo|contesto|le respondo|le contesto|se responde|se contesta)(?: a)?|respuesta corta (?:a|de|para))\s+(am|is|are) (i|you|he|she|it|we|they)\b ?(.*)$/))) {
+      if (BE_DE[m[2]] !== m[1]) return null;   // «is they»: no es una pregunta correcta; mejor la explicación general
+      var r = BE_CORTA[m[2]], preg = mayus(m[1]) + ' ' + (m[2] === 'i' ? 'I' : m[2]) + (m[3] ? ' ' + m[3].trim() : '') + '?';
+      var sp = function (t) { return t.replace(/\.$/, ''); };
+      return resp(2, 'A «' + preg + '» se responde con una respuesta corta: «' + sp(r[1]) + '» o «' + sp(r[2]) + '». Se repiten el pronombre y el verbo to be, sin el resto de la frase. En la afirmativa no se contrae: no se dice «Yes, ' + r[0] + "'" + (r[1].indexOf(' am') > 0 ? 'm' : r[1].indexOf(' is') > 0 ? 's' : 're') + '».',
+        { tipo: 'to_be_corta', ej: [['Is she a teacher? Yes, she is.', '¿Ella es maestra? Sí.'], ["Are they at home? No, they aren't.", '¿Están en casa? No.']] });
+    }
+    // «No, he not» (falta el verbo to be)
+    if ((m = n.match(/\b(yes|no) (i|you|he|she|it|we|they) not\b/))) {
+      var neg = BE_NEG[m[2]];
+      return resp(2, 'Falta el verbo to be. Se dice «' + neg.replace(/\.$/, '') + '»' + (m[2] === 'i' ? '' : ' (también «No, ' + m[2] + "'" + (BE_DE[m[2]] === 'is' ? 's' : 're') + ' not»)') + '. En inglés la negación siempre lleva el verbo: «not» solo no basta.',
+        { tipo: 'to_be_negativa', ej: [["Is he your brother? No, he isn't.", '¿Es tu hermano? No.'], ["Are you tired? No, I'm not.", '¿Estás cansado? No.']] });
+    }
+    // isn't frente a aren't
+    if (/\b(isn'?t|is not|isnt)\b/.test(n) && /\b(aren'?t|are not|arent)\b/.test(n)) {
+      return resp(2, "Isn't (is not) va con he, she, it y con una sola persona o cosa: «She isn't here». Aren't (are not) va con you, we, they y con plurales: «They aren't here». Con I no se usa ninguno de los dos: «I'm not» (I am not).",
+        { tipo: 'to_be_isnt_arent', ej: [["My brother isn't at work.", 'Mi hermano no está en el trabajo.'], ["The keys aren't on the table.", 'Las llaves no están en la mesa.']] });
+    }
+    // «Am I late» frente a «I am late» (orden en la pregunta)
+    if ((m = n.match(/\b(am|is|are) (i|you|he|she|it|we|they) ([a-z]+)\b/)) && new RegExp('\\b' + m[2] + ' ' + m[1] + ' ' + m[3] + '\\b').test(n) && BE_DE[m[2]] === m[1]) {
+      var su = m[2] === 'i' ? 'I' : m[2];
+      return resp(2, 'Las dos existen, con distinto uso. Para PREGUNTAR, el verbo to be va antes del sujeto: «' + mayus(m[1]) + ' ' + su + ' ' + m[3] + '?». Para AFIRMAR, va después: «' + mayus(su) + ' ' + m[1] + ' ' + m[3] + '».',
+        { tipo: 'to_be_orden', ej: [['Am I late? Yes, you are.', '¿Llego tarde? Sí.'], ['I am late. Sorry!', 'Llego tarde. ¡Perdón!']] });
+    }
+    return null;
+  }
+
   // ---------- capa 2b: horas y fechas ----------
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -625,7 +662,7 @@
       // Capas 2 y 3: solo sin contexto de ejercicio, sin seguimiento (su respuesta no depende de la conversación) y si la
       // pregunta no es compuesta: una respuesta fija respondería solo una parte, así que las dos partes las responde la IA.
       // Plurales y make/do: respuesta fija y exacta, también cuando piden revisar la frase («¿se dice I make my homework?»).
-      var fija = !c && it.tipo !== 'seguimiento' ? (herramientaPlural(n) || herramientaMakeDo(n)) : null;
+      var fija = !c && it.tipo !== 'seguimiento' ? (herramientaPlural(n) || herramientaMakeDo(n) || herramientaToBe(n)) : null;
       if (fija) { estado.metricas.capa2++; estado.metricas.educativaSinIA++; registrar(q, fija); return Promise.resolve(fija); }
       if (!c && it.tipo !== 'seguimiento' && it.tipo !== 'correccion' && !esCompuesta(q, n)) {
         var claveC = it.tipo + '|' + n;
@@ -722,7 +759,7 @@
     };
   }
 
-  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { herramientaPlural: herramientaPlural, herramientaMakeDo: herramientaMakeDo, conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
+  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { herramientaPlural: herramientaPlural, herramientaMakeDo: herramientaMakeDo, herramientaToBe: herramientaToBe, conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
   root.RisoTutor = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

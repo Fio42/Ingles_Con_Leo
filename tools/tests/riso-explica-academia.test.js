@@ -54,7 +54,18 @@ const BASE = { miembro: true, tipo: 'choice', item: ITEM, mine: 'are', right: 'i
     assert(/refuerzoNode\(true\)/.test(before), 'en la rama del segundo fallo (después del refuerzo)');
     const exam = ACJS.indexOf("if(opts.mode === 'exam'){");
     assert(exam > 0 && exam < i && /step\(\); return;/.test(ACJS.slice(exam, exam + 200)), 'el examen vuelve antes de corregir');
-    assert(/academia\.js\?v=20261207d/.test(fs.readFileSync(path.join(root, 'academia.html'), 'utf8')), 'versión nueva en academia.html');
+    assert(/academia\.js\?v=20261207[d-z]/.test(fs.readFileSync(path.join(root, 'academia.html'), 'utf8')), 'versión nueva en academia.html');
+  });
+  await test('academia.js: la revisión con Riso solo vive en las pantallas de RESULTADO (práctica y oficial), nunca en runActivities', ()=>{
+    const i0 = ACJS.indexOf('function runActivities('), ra = ACJS.slice(i0, ACJS.indexOf('function finish()', i0) + 200);
+    assert(ra.length > 2000, 'recorte de runActivities');
+    assert(!/revisionExtra\(/.test(ra), 'nada de revisión dentro del examen');
+    const pr = ACJS.slice(ACJS.indexOf('function showExamResult('), ACJS.indexOf('function showOfficialResult('));
+    assert(/revisionExtra\(det\.lastChild, a\.item, a\.text, a\.right, 'practica_examen'\)/.test(pr), 'práctica de examen');
+    const of = ACJS.slice(ACJS.indexOf('function showOfficialResult('), ACJS.indexOf('function showOfficialResult(') + 6000);
+    assert(/revisionExtra\(det\.lastChild, Object\.assign/.test(of) && of.indexOf("'evaluacion');") > 0, 'evaluación oficial');
+    assert(/oficialVisto\[a\.item\.id\] = \{ item: a\.item, text: a\.text \}/.test(ACJS), 'se recuerda solo en memoria de la página');
+    assert(!/localStorage[^;]*oficialVisto/.test(ACJS), 'no se guarda en el navegador');
   });
   // 3) Interfaz real en el navegador.
   let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('  (sin playwright: se omite la parte visual)'); return fin(); }

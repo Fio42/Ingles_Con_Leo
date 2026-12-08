@@ -1211,6 +1211,15 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   /* Fase 8 (medición de los cursos gratis): de qué curso gratis viene una cuenta nueva o una membresía.
      El curso sale del ?volver=academia.html?curso=X del registro o del último curso gratis que la cuenta usó (lo guarda academia.js).
      Solo el id del curso; nada personal. */
+  /* 7 dic 2026: ¿el pago se abre en el navegador interno de una red social? Solo el nombre de la app (sin datos personales),
+     para medir si los pagos que no se terminan vienen de esos navegadores (Instagram: 8 empezaron a pagar y 0 terminaron). */
+  function leoNavegadorInterno(){
+    try{
+      var ua = navigator.userAgent || '';
+      var m = /Instagram/.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'facebook' : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'tiktok' : '';
+      return m ? { navegador_interno: m } : {};
+    }catch(e){ return {}; }
+  }
   function leoCursoOrigen(){
     let curso = '';
     try{ const m = /[?&]curso=([a-z0-9-]+)/.exec(typeof volverDestino === 'string' ? volverDestino : ''); if(m) curso = m[1]; }catch(e){}
@@ -1224,7 +1233,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     }catch(e){}
     return Object.assign(plan === 'annual'
       ? { value: 20, currency: 'USD', plan: 'annual' }
-      : { value: 2, currency: 'USD', plan: 'monthly' }, leoCursoOrigen());
+      : { value: 2, currency: 'USD', plan: 'monthly' }, leoCursoOrigen(), leoNavegadorInterno());
   }
 
   // Formulario de tarjeta directo (sin clic previo). Crea la sesion de Stripe SIN
@@ -1517,7 +1526,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       try{ last = parseInt(sessionStorage.getItem('leoIntentAt') || '0', 10) || 0; }catch(e){}
       if(Date.now() - last < 10 * 60000) return;
       try{ sessionStorage.setItem('leoIntentAt', String(Date.now())); }catch(e){}
-      if(typeof trackLeoEvent === 'function'){ let from = ''; try{ from = sessionStorage.getItem('leoOfferFrom') || ''; }catch(e){} trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen()) || undefined); }   // mismo momento que checkout_started_at en Supabase (sin datos personales)
+      if(typeof trackLeoEvent === 'function'){ let from = ''; try{ from = sessionStorage.getItem('leoOfferFrom') || ''; }catch(e){} trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen(), leoNavegadorInterno()) || undefined); }   // mismo momento que checkout_started_at en Supabase (sin datos personales)
       LeoBackend.markPurchaseIntent();
     }catch(e){}
   }
@@ -1533,7 +1542,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   }
   [[payPaypalBtn, 'paypal'], [payBtnMP, 'mercadopago']].forEach(function(x){ if(x[0]) x[0].addEventListener('click', function(){
     if(!planViewActive) return; planViewActive = false;
-    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan, metodo: x[1], origen: 'menu' }, leoCursoOrigen())); }catch(e){}
+    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan, metodo: x[1], origen: 'menu' }, leoCursoOrigen(), leoNavegadorInterno())); }catch(e){}
   }); });
   // Llegada automatica al pago (vino de "Hazte miembro" en otra pagina o regreso de iniciar sesion).
   function goToPaymentAuto(opts){ registerPurchaseIntent(opts); showPaymentStep('boton'); }

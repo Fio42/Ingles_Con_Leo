@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261227b';
+  var RISO_V = '20261227c';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -599,6 +599,15 @@
       options:[
         { label:'Mis constancias →', href:'constancia.html' },
         { label:'Ver la academia →', href:'academia.html' },
+        { label:'Volver', to:'academiaGuia' }
+      ]
+    },
+    /* 7 dic 2026: evaluaciones de la Academia (batería 11). Datos del servidor: 15 preguntas, 80 %, 3 intentos al día. */
+    evaluacionInfo: {
+      text:'Cada curso de la academia termina con una evaluación de 15 preguntas de sus temas; para aprobarla necesitas 80 %. Si no la apruebas, no pierdes nada de lo que ya avanzaste: tus lecciones siguen completadas. Puedes intentarla hasta 3 veces al día, y antes puedes hacer una práctica de examen sin nota. Al terminar ves por tema qué te conviene repasar, las preguntas que fallaste con la respuesta correcta y un enlace a la lección de cada tema. Al aprobar ganas la insignia y una constancia de finalización (no es una certificación oficial).',
+      options:[
+        { label:'Ver la academia →', href:'academia.html' },
+        { label:'¿Qué es la constancia?', to:'insigniaInfo' },
         { label:'Volver', to:'academiaGuia' }
       ]
     },

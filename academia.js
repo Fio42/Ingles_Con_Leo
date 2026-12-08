@@ -878,7 +878,7 @@
      por el servidor (ACC.member) y nunca en exámenes ni en la demostración. riso/riso-explica-academia.js se carga la primera vez
      que hace falta. La IA solo se llama al tocar el botón, con el mismo cupo diario de «Explícame más» de la práctica. */
   var RISO_EXPLICA_V = '20261207a';
-  function risoExplica(fb, item, mine, right){
+  function risoExplica(fb, item, mine, right, desde){
     try{
       if(mode !== 'member' || OPEN_FREE || !ACC || ACC.member !== true) return;
       if(!/^(choice|error|type|order)$/.test(item.type)) return;
@@ -887,10 +887,20 @@
       var hacer = function(){
         if(!window.RisoExplicaAcademia || !fb.isConnected) return;
         RisoExplicaAcademia.adjuntar(fb, { miembro: true, tipo: item.type, item: item, mine: mine, right: right, why: item.why || '',
-          curso: (COURSE.title || NAME) + (sub ? ': ' + sub : ''), nivel: nivel, track: function(n, p){ track('riso_explica', Object.assign({ curso: courseId }, p)); } });
+          curso: (COURSE.title || NAME) + (sub ? ': ' + sub : ''), nivel: nivel, track: function(n, p){ track('riso_explica', Object.assign({ curso: courseId, desde: desde || 'leccion' }, p)); } });
       };
       if(window.RisoExplicaAcademia) return hacer();
       var sc = document.createElement('script'); sc.src = 'riso/riso-explica-academia.js?v=' + RISO_EXPLICA_V; sc.onload = hacer; document.head.appendChild(sc);
+    }catch(e){}
+  }
+
+  /* 7 dic 2026 (aprobado por Leo): revisión DESPUÉS de entregar una evaluación. Solo se arma en la pantalla de resultados
+     (la nota ya está dada por el servidor o por la práctica): enlace a la lección del tema y «Explícame más» de Riso. */
+  function revisionExtra(box, item, mine, right, desde){
+    try{
+      var l = item && item.topic ? lessonOfTopic(item.topic) : null;
+      if(l) box.appendChild(el('p', { class: 'ac-wq-w' }, [link(CB + '/leccion/' + l.n, 'Repasar la lección ' + l.n + (l.title ? ': ' + l.title : ''), 'ac-link')]));
+      if(mine && right) risoExplica(box, item, mine, right, desde);
     }catch(e){}
   }
 
@@ -1582,6 +1592,7 @@
           el('p', { class: 'ac-wq-a' }, [a.item.type === 'error' ? 'Debía ser: ' : 'Correcta: ', el('strong', { lang: 'en', text: a.right })]),
           a.item.why ? el('p', { class: 'ac-wq-w', text: a.item.why }) : null
         ]));
+        revisionExtra(det.lastChild, a.item, a.text, a.right, 'practica_examen');
       });
       root.appendChild(det);
     }
@@ -1682,7 +1693,8 @@
         onProgress: function(pos, total){ var bar = shell.querySelector('.ac-bar span'); if(bar) bar.style.width = (pos / total * 100) + '%'; var st = shell.querySelector('.ac-step'); if(st) st.textContent = 'Pregunta ' + Math.min(pos + 1, total) + ' de ' + total; },
         onDone: function(res){
           var answers = {};
-          res.answers.forEach(function(a){ answers[a.item.id] = answerFor(a); });
+          oficialVisto = {};
+          res.answers.forEach(function(a){ answers[a.item.id] = answerFor(a); oficialVisto[a.item.id] = { item: a.item, text: a.text }; });
           writeDraft({ attempt: r.attempt_id, answers: answers });   // si se corta la conexión, no se pierde lo respondido
           submitOfficial(r.attempt_id, answers);
         }
@@ -1704,6 +1716,7 @@
       });
     }
   }
+  var oficialVisto = {};   // pregunta y respuesta del alumno de la última evaluación oficial entregada (para la revisión)
   function showOfficialResult(res){
     setTabs(null);
     var s = loadState();
@@ -1746,11 +1759,15 @@
     if(wrongs.length){
       var det = el('details', { class: 'ac-details' }, [el('summary', { text: wrongs.length === 1 ? 'Ver la que fallaste' : 'Ver las ' + wrongs.length + ' que fallaste' })]);
       wrongs.forEach(function(a){
+        var v = oficialVisto[a.id] || null;
         det.appendChild(el('div', { class: 'ac-wrongq' }, [
           el('p', { class: 'ac-wq-a' }, [el('span', { text: COURSE.topics[a.topic] || '' })]),
+          v && v.item.q ? el('p', { class: 'ac-wq-q', text: v.item.q + (v.item.source ? '  ' + v.item.source : '') }) : null,
+          v ? el('p', { class: 'ac-wq-a' }, ['Tu respuesta: ', el('span', { lang: 'en', text: v.text || '(sin respuesta)' })]) : null,
           el('p', { class: 'ac-wq-a' }, ['Correcta: ', el('strong', { lang: 'en', text: a.right || '' })]),
           a.why ? el('p', { class: 'ac-wq-w', text: a.why }) : null
         ]));
+        if(v) revisionExtra(det.lastChild, Object.assign({}, v.item, { topic: a.topic, why: a.why || '' }), v.text, a.right, 'evaluacion');
       });
       root.appendChild(det);
     }

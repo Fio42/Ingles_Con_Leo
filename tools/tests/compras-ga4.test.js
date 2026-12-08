@@ -50,7 +50,7 @@ test('eventos esenciales instrumentados sin datos personales', ()=>{
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   ['first_practice_started', 'first_session_completed', 'free_daily_limit_reached'].forEach(e => assert(app.indexOf("'" + e + "'") !== -1, e));
   // 30-nov: checkout_started lleva también el plan con el que empieza (mensual o anual)
-  assert(html.indexOf("trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen())") !== -1 && html.indexOf("trackLeoEvent('free_signup_completed', leoCursoOrigen())") !== -1);
+  assert(html.indexOf("trackLeoEvent('checkout_started', Object.assign({ plan: selectedPlan }, from ? { origen: from } : {}, leoCursoOrigen(), leoNavegadorInterno())") !== -1 && html.indexOf("trackLeoEvent('free_signup_completed', leoCursoOrigen())") !== -1);
   // 30-nov: embudo completo con los eventos nuevos (formulario de registro abierto, acceso a la membresía, plan elegido)
   ['signup_form_opened', 'membresia_vista', 'plan_seleccionado'].forEach(e => assert(html.indexOf("'" + e + "'") !== -1, e));
   // el curso gratis de origen solo lleva el id del curso (nada personal)
@@ -68,5 +68,13 @@ test('GA4 recibe también el evento estándar «purchase» (ingresos): mismo id 
   assert.strictEqual(p.items.length, 1); assert.strictEqual(p.items[0].item_id, 'membresia_monthly'); assert.strictEqual(p.items[0].price, 2);
   assert(!/@|[0-9a-f]{8}-[0-9a-f]{4}/i.test(JSON.stringify(p)), 'sin correo ni uuid');
   const c2 = env('', {}); c2.t(fresh()); assert.strictEqual(c2.gtags.length, 0, 'sin volver del pago no se envía');
+});
+test('navegador interno de redes: solo el nombre de la app, sin datos personales', ()=>{
+  const fo = html.slice(html.indexOf('function leoNavegadorInterno'), html.indexOf('function leoCursoOrigen'));
+  const f = new Function('navigator', fo + '; return leoNavegadorInterno;');
+  assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 (iPhone) Instagram 300.0' })(), { navegador_interno: 'instagram' });
+  assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 [FBAN/FBIOS;FBAV/400]' })(), { navegador_interno: 'facebook' });
+  assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 musical_ly_2023 BytedanceWebview' })(), { navegador_interno: 'tiktok' });
+  assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 (Windows) Chrome/158' })(), {});
 });
 console.log('\n' + passed + ' ok, ' + failed + ' fallos'); process.exit(failed ? 1 : 0);
