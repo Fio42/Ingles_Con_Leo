@@ -108,7 +108,7 @@
     C[k].f = C[k].f.map(norm);
   });
   // Palabras que NUNCA se corrigen hacia otra (evita «cursi» → «curso», «pague» → «pagina», etc.). También las muy comunes.
-  var COMUNES = ' que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
+  var COMUNES = ' window ventana que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
 
   function conceptos(n) {
     var hall = {}, toks = n.split(' ').filter(Boolean), sp = ' ' + n + ' ';

@@ -36,7 +36,10 @@ test('el eco del simulador solo existe en tools/v2-preview: el servidor real no 
   // En producción el modelo es siempre Cloudflare (llamarCloudflare): index.ts no tiene otro camino para el modo chat.
   const ix = fs.readFileSync(path.join(ROOT, 'supabase/functions/leo-ai/index.ts'), 'utf8');
   assert.ok(/llamarModelo: \(mensajes: unknown, o\?: \{ temperatura\?: number, timeoutMs\?: number \}\) => risoLlamarCloudflare\(/.test(ix));
-  assert.strictEqual((ix.match(/llamarModelo:/g) || []).length, 1);
+  // Desde el 7 dic hay dos: el chat (risoLlamarCloudflare) y las conversaciones guiadas (llamarCloudflareConv). Las dos van a Cloudflare.
+  const usos = ix.match(/llamarModelo: [^\n]*/g) || [];
+  assert.strictEqual(usos.length, 2);
+  usos.forEach(u => assert.ok(/=> (risoLlamarCloudflare|llamarCloudflareConv)\(/.test(u), u));
   assert.ok(!archivos.some(a => /riso-chat-sim\.mjs$/.test(a)), 'riso-chat-sim.mjs no debe versionarse');
 });
 console.log('\n' + p + ' ok, ' + f + ' fallos'); process.exit(f ? 1 : 0);

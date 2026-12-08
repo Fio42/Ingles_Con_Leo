@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..', '..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js' }[arg('--bateria', '1')]);
+const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js', '9': './riso-gratis-bateria9.js' }[arg('--bateria', '1')]);
 const CONVERSACIONES = [
   ['Visitante que llega por primera vez', 'visitante', ['hola', 'que es esto', 'que es ingles con leo', 'es gratis?', 'como me registro']],
   ['Números (el caso que falló)', 'visitante', ['¿Cómo se dice 15 mil en inglés?', 'y 250 mil?', 'como se dice $20', 'como se dice tres cuartos']],

@@ -228,6 +228,59 @@
     return resp(2, l.cifra + ' se dice «' + l.w + '».' + extra, { tipo: 'numero', ref: 'articulo-numeros-en-ingles.html' });
   }
 
+  // ---------- capa 2a: plurales irregulares y make/do (batería 9, 7 dic 2026: fallos antiguos b7 y b2) ----------
+  var PLURALES = { child: 'children', man: 'men', woman: 'women', person: 'people', foot: 'feet', tooth: 'teeth', mouse: 'mice', goose: 'geese',
+    ox: 'oxen', fish: 'fish', sheep: 'sheep', deer: 'deer', knife: 'knives', wife: 'wives', leaf: 'leaves', life: 'lives', half: 'halves',
+    wolf: 'wolves', potato: 'potatoes', tomato: 'tomatoes', city: 'cities', baby: 'babies', box: 'boxes', bus: 'buses', watch: 'watches', dish: 'dishes' };
+  // [singular, plural con artículo], escritos a mano para que el español sea exacto.
+  var SIG = { child: ['niño', 'Los niños'], man: ['hombre', 'Los hombres'], woman: ['mujer', 'Las mujeres'], person: ['persona', 'Las personas'],
+    foot: ['pie', 'Los pies'], tooth: ['diente', 'Los dientes'], mouse: ['ratón', 'Los ratones'], goose: ['ganso', 'Los gansos'], ox: ['buey', 'Los bueyes'],
+    fish: ['pez', 'Los peces'], sheep: ['oveja', 'Las ovejas'], deer: ['venado', 'Los venados'], knife: ['cuchillo', 'Los cuchillos'], wife: ['esposa', 'Las esposas'],
+    leaf: ['hoja', 'Las hojas'], life: ['vida', 'Las vidas'], half: ['mitad', 'Las mitades'], wolf: ['lobo', 'Los lobos'], potato: ['papa', 'Las papas'],
+    tomato: ['tomate', 'Los tomates'], city: ['ciudad', 'Las ciudades'], baby: ['bebé', 'Los bebés'], box: ['caja', 'Las cajas'], bus: ['autobús', 'Los autobuses'],
+    watch: ['reloj', 'Los relojes'], dish: ['plato', 'Los platos'] };
+  // Distancia con transposición (chlid → child = 1).
+  function distT(a, b) {
+    var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; } for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function herramientaPlural(n) {
+    var m = n.match(/^(?:cual es |como es |como se dice |como digo )?(?:el )?plu?r+a+l+e?s? (?:de |of )?(?:la palabra )?([a-z]+)(?: en ingles)?$/);
+    if (!m) return null;
+    var w = m[1], hit = PLURALES[w] ? w : null;
+    if (!hit && w.length >= 4) Object.keys(PLURALES).some(function (k) { if (k.length >= 4 && distT(w, k) <= 1) { hit = k; return true; } return false; });
+    if (!hit) return null;
+    var pl = PLURALES[hit], irregular = !/^(city|baby|box|bus|watch|dish|potato|tomato)$/.test(hit);
+    var nota = hit !== w ? 'Entendí «' + hit + '». ' : '';
+    var regla = pl === hit ? ' Es igual en singular y en plural: one ' + hit + ', two ' + pl + '.'
+      : irregular ? ' Es un plural irregular: no se forma agregando -s.' : ' Sigue la regla de ortografía del plural (-es o -ies).';
+    return resp(2, nota + 'El plural de «' + hit + '» (' + SIG[hit][0] + ') es «' + pl + '».' + regla, { tipo: 'plural', ej: /^(half|life)$/.test(hit) ? [] : [['The ' + pl + ' are here.', SIG[hit][1] + ' están aquí.']] });
+  }
+  var DO_DE = { make: 'do', makes: 'does', made: 'did', making: 'doing' };
+  var MAKE_DE = { do: 'make', does: 'makes', did: 'made', doing: 'making' };
+  function herramientaMakeDo(n) {
+    var m = n.match(/\b(?:(i|you|we|they|he|she) )?(make|makes|made|making) (my|your|his|her|our|their|the) (homework|housework|dishes|exercise|exercises)\b/);
+    if (m) {
+      // Con he/she el presente es does/makes aunque el alumno escriba «she make» (7 dic 2026).
+      var v1 = DO_DE[m[2]]; if (/^(he|she)$/.test(m[1] || '') && m[2] === 'make') v1 = 'does';
+      var bien = (m[1] ? (m[1] === 'i' ? 'I' : m[1]) + ' ' : '') + v1 + ' ' + m[3] + ' ' + m[4];
+      return resp(2, 'Casi. Se dice «' + bien.charAt(0).toUpperCase() + bien.slice(1) + '»: con «' + m[4] + '» se usa do, no make. Do es para tareas y actividades (do my homework, do the dishes); make, para crear o producir algo (make breakfast, make a cake).',
+        { tipo: 'make_do', ej: [['I do my homework after dinner.', 'Hago mi tarea después de cenar.'], ['She made a cake.', 'Ella hizo un pastel.']] });
+    }
+    m = n.match(/\b(?:(i|you|we|they|he|she) )?(do|does|did|doing) (a|the|my|your|his|her|our|their) (mistake|mistakes|decision|cake|plan|noise|promise)\b/);
+    if (m) {
+      var v2 = MAKE_DE[m[2]]; if (/^(he|she)$/.test(m[1] || '') && m[2] === 'do') v2 = 'makes';
+      var bien2 = (m[1] ? (m[1] === 'i' ? 'I' : m[1]) + ' ' : '') + v2 + ' ' + m[3] + ' ' + m[4];
+      return resp(2, 'Casi. Se dice «' + bien2.charAt(0).toUpperCase() + bien2.slice(1) + '»: con «' + m[4] + '» se usa make, no do. Make es para crear o producir algo (make a mistake, make a decision); do, para tareas y actividades (do my homework).',
+        { tipo: 'make_do', ej: [['I made a mistake.', 'Cometí un error.'], ['We need to make a decision.', 'Necesitamos tomar una decisión.']] });
+    }
+    return null;
+  }
+
   // ---------- capa 2b: horas y fechas ----------
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -245,6 +298,7 @@
     return { base: base, alt: alt };
   }
   function herramientaHora(obj) {
+    obj = String(obj).replace(/^(?:son|es|a)\s+(?=las? )/, '');   // «son las 3 y media», «es la 1» (batería 9, 7 dic 2026)
     var m = obj.match(/^(?:las |la )?(\d{1,2}):(\d{2})(?:\s+(?:de la|del|en la)\s+(manana|tarde|noche|madrugada|mediodia))?$/) ||
             obj.match(/^(?:las |la )?(\d{1,2})(?: y (media|cuarto)| menos (cuarto))?(?:\s+(?:de la|del|en la)\s+(manana|tarde|noche|madrugada))?$/);
     if (!m) return null;
@@ -570,6 +624,9 @@
       var c = contextoSeguro(ctx);
       // Capas 2 y 3: solo sin contexto de ejercicio, sin seguimiento (su respuesta no depende de la conversación) y si la
       // pregunta no es compuesta: una respuesta fija respondería solo una parte, así que las dos partes las responde la IA.
+      // Plurales y make/do: respuesta fija y exacta, también cuando piden revisar la frase («¿se dice I make my homework?»).
+      var fija = !c && it.tipo !== 'seguimiento' ? (herramientaPlural(n) || herramientaMakeDo(n)) : null;
+      if (fija) { estado.metricas.capa2++; estado.metricas.educativaSinIA++; registrar(q, fija); return Promise.resolve(fija); }
       if (!c && it.tipo !== 'seguimiento' && it.tipo !== 'correccion' && !esCompuesta(q, n)) {
         var claveC = it.tipo + '|' + n;
         if (estado.cache[claveC]) { estado.metricas.cache++; var rc = Object.assign({}, estado.cache[claveC], { desdeCache: true }); registrar(q, rc); return Promise.resolve(rc); }
@@ -665,7 +722,7 @@
     };
   }
 
-  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
+  var api = { crear: crear, CONFIG: CONFIG, categoria: categoria, metricaDe: metricaDe, _int: { herramientaPlural: herramientaPlural, herramientaMakeDo: herramientaMakeDo, conFichas: conFichas, cubreTodo: cubreTodo, esCompuesta: esCompuesta, herramientaGlosario: herramientaGlosario, norm: norm, intencion: intencion, capaFiltro: capaFiltro, tienePII: tienePII, limpiarPII: limpiarPII, numeroEn: numeroEn, anioEn: anioEn, ordinalEn: ordinalEn, horaEn: horaEn, parseNumero: parseNumero, herramientaNumero: herramientaNumero, herramientaHora: herramientaHora, herramientaFecha: herramientaFecha, terceraPersona: terceraPersona, pasadoRegular: pasadoRegular, gerundio: gerundio, capaFaq: capaFaq, capaBusqueda: capaBusqueda, guiaDelTema: guiaDelTema, diasMes: diasMes } };
   root.RisoTutor = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
