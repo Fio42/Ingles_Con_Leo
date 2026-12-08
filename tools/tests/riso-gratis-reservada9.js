@@ -1,0 +1,28 @@
+/* CONJUNTO RESERVADO 9 (8 dic 2026, escrito a ciegas tras medir R8 y ANTES de sus arreglos). NO se usa para ajustar a Riso.
+   Se ejecuta solo en la proxima medicion. Esta lista no se edita. «^nose\|» = no sabe con honestidad (no cuenta como correcta). */
+module.exports = [
+  [['como se dice tenedor', 'y en plural?'], /forks/i],
+  [['pasado de catch', 'y el participio?'], /caught/i],
+  ['que significa figure it out', /entend|resolver|averiguar|descubr/i],
+  ['como se dice tengo sueño', /sleepy|tired/i],
+  ['q significa asap', /as soon as possible|lo antes posible|cuanto antes/i],
+  ['como se dice fresa', /strawberr/i],
+  ['que quiere decir however', /sin embargo|no obstante/i],
+  ['como se pronuncia castle', /t|casel|kasel|^nose\|/i],
+  ['lo contrario de expensive', /cheap|inexpensive/i],
+  ['plural de tooth', /teeth/i],
+  ['como digo que perdi mi celular', /lost my (phone|cell ?phone)/i],
+  ['como pregunto a que hora cierran', /what time do you close|when do you close/i],
+  ['como pido una mesa para dos', /table for two/i],
+  ['como digo que mi vuelo se retraso', /flight (is|was|has been) delayed/i],
+  ['cuando se usa few y little', /few|little/i],
+  ['esta bien dicho they was happy', /were/i],
+  ['diferencia entre make y do', /make|do/i],
+  ['como se dice 15 de agosto', /august (15th|fifteenth)|fifteenth of august/i],
+  ['como se dice 2015', /twenty fifteen|two thousand (and )?fifteen/i],
+  ['que es el pasado continuo', /was|were|-ing/i],
+  ['como se dice cobija', /blanket|^nose\|/i],
+  ['como se dice toser', /cough|^nose\|/i],
+  ['que significa they are tired', /est[aá]n cansad/i],
+  ['como digo que estoy aprendiendo ingles', /i'?m learning english|i am learning english/i],
+];

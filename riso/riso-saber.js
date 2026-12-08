@@ -645,7 +645,7 @@
     var cand = es.map(function (x) { return String(x).toLowerCase().split(/[\/,(]/)[0].trim(); }); var aj = cand.filter(function (x) { return /o$/.test(x); })[0] || cand[0]; if (!/^[a-záéíóúñ]+$/.test(aj)) return null;
     var e = ESTAR[m[1]], pl = e[1], muy = m[2] ? 'muy ' : '';
     var ajf = aj.replace(/o$/, 'a');
-    var esp = e[0] + ' ' + muy + (pl ? aj + (/[aeiou]$/.test(aj) ? 's' : 'es') : aj) + (!pl && /o$/.test(aj) && (m[1] === 'i' || m[1] === 'you') ? ' (o ' + ajf + ')' : '');
+    var esp = e[0] + ' ' + muy + (pl ? aj + (/[aeiou]$/.test(aj) ? 's' : 'es') : (m[1] === 'she' ? ajf : aj)) + (!pl && /o$/.test(aj) && (m[1] === 'i' || m[1] === 'you') ? ' (o ' + ajf + ')' : '');
     var en = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', we: 'We are', they: 'They are' }[m[1]] + ' ' + (m[2] || '') + m[3];
     return { texto: '«' + en + '» significa «' + esp + '». «' + m[3].charAt(0).toUpperCase() + m[3].slice(1) + '» = ' + aj + '; con be + este adjetivo se traduce con «estar».', tipo: 'significado', palabra: { en: m[3] } };
   }
@@ -962,7 +962,7 @@
     'tengo fiebre': ['I have a fever.', ''], 'me duele la cabeza': ['I have a headache.', 'Literal sería «my head hurts», que también se usa.'], 'me duele el estomago': ['I have a stomachache.', 'También: «My stomach hurts.»'],
     'donde esta la salida': ['Where is the exit?', ''], 'a que hora abren': ['What time do you open?', ''], 'a que hora cierran': ['What time do you close?', ''],
     'cuanto cuesta esto': ['How much is this?', ''], 'donde esta la parada del autobus': ['Where is the bus stop?', 'En Reino Unido también: «the bus stop».'], 
-    'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
+    'no se': ["I don't know.", ''], 'no estoy de acuerdo': ["I don't agree.", 'También: «I disagree.» Más suave: «I\'m not sure I agree.»'], 'estoy de acuerdo': ['I agree.', ''], 'quiero la cuenta': ['Can I have the check, please?', 'En Reino Unido se dice «bill»: «Can I have the bill, please?»'], 'la cuenta por favor': ['The check, please.', 'En Reino Unido: «The bill, please.»'], 'me trae la cuenta': ['Can I have the check, please?', 'En Reino Unido: «Can I have the bill, please?»'], 'no hablo bien ingles': ["I don't speak English very well.", 'También: «My English isn\'t very good.»'], 'tengo una entrevista': ['I have an interview.', 'De trabajo: «I have a job interview.»'], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
   // Sustantivo español → inglés con el diccionario (con plural). Devuelve null si no lo conoce: así no inventa.
   var PRESTADAS = /^(wifi|wi fi|internet|parking|email|software|laptop|router|hotel|taxi|bar|menu|pizza|sandwich|hamburger)$/;
   function sustEn(x) {
@@ -1004,7 +1004,7 @@
     return null;
   }
   function frase(n) {
-    var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|a (?:mi|tu|su|un|una|el|la|los|las|mis|mis) [a-z]+\s+|en ingles\s+)?(?:que\s+)?/, '');
+    var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|a (?:mi|tu|su|un|una|el|la|los|las|mis|mis) [a-z]+\s+|al [a-z]+\s+|en ingles\s+)?(?:que\s+)?/, '');
     if (r === n) {   // «¿cómo pregunto dónde está el baño?»: la pregunta misma es la frase (8 dic)
       var mp = /^.*?\bcomo (?:pregunto|le pregunto|se pregunta|puedo preguntar)(?: a alguien)?\s+((?:donde|cuando|cuanto|cuanta|a que hora|que hora|por que|si) .+)$/.exec(n);
       if (!mp) return null; r = mp[1];
@@ -1021,11 +1021,11 @@
     // Frase conocida + «con el/la/mi X»: «tengo una cita con el doctor» → «I have an appointment with the doctor.» (8 dic)
     var mcon = /^(.+?)\s+con (el|la|los|las|mi|mis|tu|tus|un|una) ([a-z]+(?: [a-z]+)?)$/.exec(r);
     if (mcon) {
-      var kb = una(mcon[1]), enc = kb && sustEn(mcon[3]);
-      if (kb && enc) {
+      var kb = una(mcon[1]), base = kb ? FRASES[kb] : compuesta(mcon[1]), enc = base && sustEn(mcon[3]);   // base compuesta: «tengo una reunión con mi jefe» (R8)
+      if (base && enc) {
         var DET = { el: 'the', la: 'the', los: 'the', las: 'the', mi: 'my', mis: 'my', tu: 'your', tus: 'your', un: 'a', una: 'a' };
         var det = DET[mcon[2]]; if (det === 'a' && /^[aeiou]/.test(enc)) det = 'an';
-        return { clave: r, f: [FRASES[kb][0].replace(/[.!?]$/, '') + ' with ' + det + ' ' + enc + '.', FRASES[kb][1]] };
+        return { clave: r, f: [base[0].replace(/[.!?]$/, '') + ' with ' + det + ' ' + enc + '.', base[1]] };
       }
     }
     var cmp = compuesta(r);   // «perdí mis llaves», «tengo una reunión», «¿aceptan tarjeta?» (8 dic): se arma con el diccionario
