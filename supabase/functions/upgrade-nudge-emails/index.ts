@@ -1495,8 +1495,8 @@ async function sendIfStillEligible(
     // 8 dic 2026: el precio base de Stripe está en MXN (37/370) y el cobro en dólares sale de su opción de moneda
     // USD. Vale cualquiera de las dos si es exactamente 2/20 USD; si no, el correo sigue sin salir.
     const usdOk = o && ((o.moneda === 'USD' && o.mensual === 2 && o.anual === 20) || (o.usd && o.usd.mensual === 2 && o.usd.anual === 20))
-    if (o && !usdOk) {
-      console.error(`Precios de Stripe (${o.mensual}/${o.anual} ${o.moneda}; USD ${o.usd ? o.usd.mensual + '/' + o.usd.anual : 'sin opción'}) distintos a los textos de los correos: "${key}" no se envía.`)
+    if (!o || !usdOk) {   // sin lectura de Stripe tampoco sale: no se promete un precio sin comprobarlo (8 dic)
+      console.error(o ? `Precios de Stripe (${o.mensual}/${o.anual} ${o.moneda}; USD ${o.usd ? o.usd.mensual + '/' + o.usd.anual : 'sin opción'}) distintos a los textos de los correos: "${key}" no se envía.` : `No se pudo comprobar el precio en Stripe: "${key}" no se envía (se reintenta en la próxima pasada).`)
       return false
     }
   }
@@ -1694,7 +1694,7 @@ async function ofertaActual(): Promise<any> {
     const sk = Deno.env.get('STRIPE_SECRET_KEY') || ''
     const ids = [Deno.env.get('STRIPE_PRICE_ID') || '', Deno.env.get('STRIPE_PRICE_ID_ANNUAL') || '']
     if (!sk || !ids[0] || !ids[1]) return null
-    const [m, a] = await Promise.all(ids.map((id) => fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}?expand[]=currency_options`, { headers: { Authorization: `Bearer ${sk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+    const [m, a] = await Promise.all(ids.map((id) => fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}?expand[]=currency_options`, { headers: { Authorization: `Bearer ${sk}` } }).then((r) => { if (!r.ok) console.error('Stripe no devolvió el precio', r.status); return r.ok ? r.json() : null }).catch(() => null)))
     const { data: cs, error } = await supabase.from('academia_courses').select('course_id, title').eq('enabled', true)
     if (!m || !a || error || !cs || !cs.length || !m.active || !a.active || m.currency !== a.currency) return null
     const titulos: Record<string, string> = {}
@@ -1703,6 +1703,7 @@ async function ofertaActual(): Promise<any> {
     const mu = m.currency === 'usd' ? m.unit_amount : m.currency_options?.usd?.unit_amount
     const au = a.currency === 'usd' ? a.unit_amount : a.currency_options?.usd?.unit_amount
     if (typeof mu === 'number' && typeof au === 'number') OFERTA_CACHE.usd = { mensual: mu / 100, anual: au / 100 }
+    console.log(`Oferta leída de Stripe: ${OFERTA_CACHE.mensual}/${OFERTA_CACHE.anual} ${OFERTA_CACHE.moneda}; USD ${OFERTA_CACHE.usd ? OFERTA_CACHE.usd.mensual + '/' + OFERTA_CACHE.usd.anual : 'sin opción'}`)
   } catch (e) {
     console.error('No se pudo leer la oferta actual:', e)
   }

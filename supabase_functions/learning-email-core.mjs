@@ -37,6 +37,29 @@ export function courseUrl(course) {
   return /^[a-z0-9-]{1,40}$/.test(course || '') ? `${SITE}/academia.html?curso=${course}&empezar=1` : null
 }
 
+// «Tus ejercicios de hoy ya están» (limit_reset) con EL MISMO repaso que el alumno vio en «Para mañana» y que Inicio le
+// ofrece como «Te lo preparé ayer» (public.repaso_preparado, agenda del medidor; el servidor ya filtró temas con práctica
+// gratis en su nivel). 8 dic 2026: preparado y APAGADO en index.ts (LIMIT_RESET_PREPARADO) hasta evaluar el experimento 3
+// (segundo día, 18 dic). No crea correos ni cambia cuándo salen: solo el texto y el botón del correo que ya existe.
+// Sin repaso preparado para hoy, devuelve null y el correo sale como siempre.
+export function preparadoBlock(profile, P) {
+  const r = profile && profile.repaso_preparado
+  if (!r || typeof r !== 'object' || r.cuando !== 'hoy' || !r.label || !/^[a-z0-9-]{1,60}$/.test(r.tema || '')) return null
+  if (profile.member !== true && r.free_practice === false) return null
+  const p = (txt) => `<p class="icl-text" style="${P}">${txt}</p>`
+  const cuando = r.de_ayer === true ? 'Ayer' : 'La última vez'
+  const why = r.estado === 'repasar' ? cuando + ' te costó un poco: con unos minutos hoy se queda contigo.'
+    : r.estado === 'por_confirmar' ? cuando + ' tuviste un error: con unas preguntas sabremos si fue un despiste.'
+    : r.estado === 'empezando' ? 'Con unas preguntas más sabremos cómo vas en este tema.'
+    : 'Un repaso a tiempo hace que no se te olvide.'
+  return {
+    kind: 'preparado:' + r.tema,
+    html: p(`Te dejé listo un repaso corto de <strong>${esc(r.label)}</strong>. ${why}`),
+    ctaText: 'Empezar mi repaso',
+    ctaUrl: practiceUrl(r.tema),
+  }
+}
+
 // Devuelve { kind, html, ctaText?, ctaUrl? } o null. member=false: solo lo que una cuenta gratis puede abrir.
 export function learningBlock(profile, P) {
   if (!profile || typeof profile !== 'object') return null

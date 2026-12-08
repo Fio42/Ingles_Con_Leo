@@ -14,7 +14,7 @@ function test(name, fn){ queue.push({ name, fn }); }
 
 /* ---------------- reloj y base de datos falsos ---------------- */
 const H = 3600000;
-const state = { now: Date.parse('2026-10-08T18:00:00.000Z'), db: { profiles: [], progress_sessions: [] }, mails: [], resendFail: false };
+const state = { now: Date.parse('2026-10-08T18:00:00.000Z'), db: { profiles: [], progress_sessions: [], academia_courses: [{ course_id: 'to-be', title: 'TO BE', enabled: true }] }, mails: [], resendFail: false };
 class FakeDate extends Date {
   constructor(...a){ if(a.length === 0) super(state.now); else super(...a); }
   static now(){ return state.now; }
@@ -124,13 +124,18 @@ function loadTs(file, extra){
         const body = JSON.parse(init.body); state.mails.push({ to: body.to[0], subject: body.subject, html: body.html, reply_to: body.reply_to, headers: body.headers });
         return { ok: true, status: 200, text: async () => '' };
       }
+      // Precios de Stripe como en producción (8 dic 2026): base en MXN 37/370 con opción USD 2/20.
+      if(String(url).includes('api.stripe.com/v1/prices/')){
+        const anual = String(url).includes('price_anual');
+        return { ok: true, status: 200, json: async () => ({ active: true, currency: 'mxn', unit_amount: anual ? 37000 : 3700, currency_options: { usd: { unit_amount: anual ? 2000 : 200 } } }) };
+      }
       return { ok: true, status: 200, text: async () => '', json: async () => ({ init_point: 'https://pay/x', url: 'https://pay/x', id: 'X', access_token: 't', links: [{ rel: 'approve', href: 'https://pay/x' }] }) };
     }),
   };
   vm.createContext(ctx); vm.runInContext(js, ctx, { filename: file });
   return { handler: served[0], ctx };
 }
-const NUDGE = loadTs('upgrade-nudge-emails.ts'), STREAK = loadTs('streak-reminder-email.ts'), SURVEY = loadTs('survey-15d-email.ts');
+const NUDGE = loadTs('upgrade-nudge-emails.ts', { env: { STRIPE_PRICE_ID: 'price_x', STRIPE_PRICE_ID_ANNUAL: 'price_anual' } }), STREAK = loadTs('streak-reminder-email.ts'), SURVEY = loadTs('survey-15d-email.ts');
 const callCron = (m) => m.handler(new Request('https://x/f', { method: 'POST', headers: { 'x-internal-secret': 'ok' }, body: '{}' }));
 
 const BASE_LIFE = { welcome: iso(0), day1: 'skipped', day3: 'skipped', day5: 'skipped', reactivation_day14: 'skipped', final_onboarding: 'skipped', membership_intro: 'skipped', long_term_count: '99', abandoned_signup: 'skipped', active_free_pitch: 'skipped' };
