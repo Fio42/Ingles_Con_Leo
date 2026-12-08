@@ -382,7 +382,8 @@ function initMobileNavToggle(){
   const de = document.documentElement, visitante = !!(de && de.classList && de.classList.contains('icl-visitante'));
   const links = (visitante && document.querySelector('.nav-links--publica'))
     || document.querySelector('.nav-links:not(.nav-links--publica)') || document.querySelector('.nav-links');
-  if(!burger || !links) return;
+  if(!burger || !links || burger.dataset.navInit) return;   // 8-dic: nav-base.js (artículos) puede haberlo iniciado ya; no duplicar el evento
+  burger.dataset.navInit = '1';
 
   function closeMenu(){
     links.classList.remove('mnav-open');
