@@ -273,7 +273,8 @@
 })();
 </script>
 <script>
-  renderGrammarItemInto(document.getElementById('miniExercise'), GRAMMAR_BANK.medio[1][0].items[0], function(){});
+  if(typeof renderGrammarItemInto==='function' && typeof GRAMMAR_BANK!=='undefined'){ renderGrammarItemInto(document.getElementById('miniExercise'), GRAMMAR_BANK.medio[1][0].items[0], function(){}); }
+  else { var mx=document.getElementById('miniExercise'); if(mx) mx.innerHTML='<p style="margin:0"><a href="#" onclick="location.reload();return false">El ejercicio no terminó de cargar (puede ser la conexión). Toca aquí para recargar.</a></p>'; }
   if(typeof personalizeNav==='function')personalizeNav();
 </script>
 
