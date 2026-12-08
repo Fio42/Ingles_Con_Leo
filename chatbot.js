@@ -33,7 +33,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261226a';
+  var RISO_V = '20261226b';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -594,11 +594,25 @@
       ]
     },
     insigniaInfo: {
-      text:'Una insignia demuestra que aprobaste la evaluación de un curso de la academia. Se gana una sola vez por curso y queda en Mis logros. No equivale a un nivel oficial (como un certificado de examen), pero sí muestra lo que ya dominas.',
+      /* 7 dic 2026: con las constancias publicadas (PUBLICAR_24) esta respuesta ya no podía decir solo «insignia». */
+      text:'Al aprobar la evaluación de un curso de la academia ganas su insignia y puedes descargar una constancia de finalización en PDF, con tu nombre, el curso, tu puntaje y un código para verificarla. Es privada hasta que decidas compartirla. No es una certificación oficial de nivel como TOEFL, IELTS o Cambridge: muestra que terminaste ese curso en Inglés con Leo. Con la cuenta gratis también la obtienes al aprobar TO BE o Pasado simple.',
       options:[
+        { label:'Mis constancias →', href:'constancia.html' },
         { label:'Ver la academia →', href:'academia.html' },
         { label:'Volver', to:'academiaGuia' }
       ]
+    },
+    /* 7 dic 2026: Mis palabras (palabras.html, solo miembros). */
+    misPalabras: {
+      text: function(){
+        return isMember()
+          ? 'Mis palabras es tu vocabulario personal. En los ejercicios de vocabulario, después de responder, toca «Guardar en Mis palabras». Ahí las repasas con tarjetas: las que recuerdas vuelven cada vez más espaciadas (1, 3, 7, 14 y 30 días) hasta quedar aprendidas, y las que olvidas vuelven al día siguiente. También aparecen las palabras que fallaste en la práctica.'
+          : 'Mis palabras es parte de la membresía: guardas las palabras que quieras y el sistema te las repasa con tarjetas justo antes de que se te olviden (a 1, 3, 7, 14 y 30 días). Mientras tanto, con la práctica gratis puedes practicar vocabulario cada día.';
+      },
+      options: function(){
+        return isMember() ? [{ label:'Ir a Mis palabras →', href:'palabras.html' }, { label:'Practicar vocabulario →', href:'vocabulario.html' }]
+          : [{ label:'Practicar vocabulario gratis →', href:'practica.html?skill=vocabulary' }, { label:'¿Qué incluye la membresía?', to:'members' }];
+      }
     },
     explainPage: {
       text: buildExplainText,
@@ -900,10 +914,16 @@
     },
 
     members: {
+      /* 7 dic 2026: beneficios agrupados en 4 ideas (antes era una lista larga) e incluye lo nuevo: constancias, conversaciones
+         guiadas, Mis palabras e inglés para el trabajo. Sin cantidades fijas de cursos. */
       text: function(){
+        var cuatro = 'Aprendes con todos los cursos de la Academia del Profe Leo, con evaluaciones, insignias y una constancia descargable al aprobar cada uno (es de finalización, no una certificación oficial). ' +
+          'Practicas sin límite gramática, vocabulario, listening, speaking y writing, y conversaciones guiadas donde Riso AI te corrige en español. ' +
+          'Recuerdas lo que aprendes: el sistema repasa tus errores y tus palabras en el momento justo, con repetición espaciada. ' +
+          'Y avanzas hacia tu meta con un plan según tus puntos débiles, tu progreso guardado, inglés para el trabajo y preparación de exámenes como TOEFL, IELTS, TOEIC y Cambridge.';
         return isMember()
-          ? 'Ya eres miembro. Tienes la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y Plan de estudio adaptado a tus puntos débiles, Repaso personal de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Riso AI, el asistente de Inglés con Leo, complementa las clases del Profe Leo: explica tus errores, revisa tu Writing y analiza tu progreso.'
-          : 'La membresía incluye la academia completa del Profe Leo (cursos con lecciones, evaluaciones e insignias), práctica ilimitada de las 5 habilidades más Lectura y Mixto, Tu diagnóstico y un Plan de estudio adaptado a tus puntos débiles, repaso de tus errores, Reto diario, clases interactivas, preparación para TOEFL, IELTS, TOEIC y Cambridge, tu progreso guardado en la nube y más. Además tienes a Riso AI, el asistente de Inglés con Leo, que complementa las clases del Profe Leo: te explica tus errores, revisa tu Writing y analiza tu progreso. Cuesta $2 USD al mes o $20 USD al año.'
+          ? 'Ya eres miembro, así que tienes todo esto. ' + cuatro + ' Si no sabes por dónde empezar, pregúntame «¿qué practico hoy?» y te digo lo que más te conviene.'
+          : 'Con la membresía tienes una academia que se adapta a ti. ' + cuatro + ' Cuesta $2 USD al mes o $20 USD al año.';
       },
       options: function(){
         var opts = [membersCta()];

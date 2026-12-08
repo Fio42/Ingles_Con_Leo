@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261226a';
+  var d = document, V = '20261226b';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -292,6 +292,7 @@
   // Sin IA y sin tokens: se agrega debajo de la respuesta cuando llega el perfil; si falla, la respuesta queda igual.
   function planRiso() { return ESTADO && ESTADO.member ? 'miembro' : 'gratis'; }
   function perfilRiso() { try { return root.RisoSaber && root.RisoSaber.perfilAlumno ? root.RisoSaber.perfilAlumno() : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+  function marcaDescubre(id){ try{ var s = typeof LeoScope !== 'undefined' && LeoScope.store; if(!s) return; var o = JSON.parse(s.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(o.usadas[id]) return; o.usadas[id] = new Date().toISOString().slice(0, 10); s.setItem('icl_descubre_v1', JSON.stringify(o)); }catch(e){} }   // «Te puede servir» (descubre.js)
   // ---------- Riso guía al alumno (riso/riso-guia.js, sin IA, 0 tokens) ----------
   // «¿Qué practico hoy?», «¿cómo voy?», «¿en qué estoy fallando?»: perfil real + SiguientePaso + permisos de la cuenta.
   var RAIZ = BASE.replace(/riso\/$/, '');
@@ -342,7 +343,21 @@
     return datosGuia().then(function (dd) {
       var G = root.RisoGuia, rg = G[tipo === 'recomendar' ? 'recomendacion' : tipo](dd.perfil, dd.plan, { limite: dd.limite });
       recordarRecomendacion(dd);
-      return { capa: 1, texto: rg.texto, pasos: pasosBoton(rg.boton), opciones: opcionesBoton(rg.boton) };
+      var out = { capa: 1, texto: rg.texto, pasos: pasosBoton(rg.boton), opciones: opcionesBoton(rg.boton) };
+      if (tipo !== 'recomendar' || dd.plan !== 'miembro') return out;
+      // 7 dic 2026 · «También te puede servir» (descubre.js): UNA herramienta que todavía no usa, con el porqué. Sin datos, nada.
+      return (root.Descubre ? Promise.resolve() : cargar(RAIZ + 'descubre.js?v=' + V).catch(function () {})).then(function () {
+        var D = root.Descubre; if (!D) return out;
+        var ses = []; try { ses = typeof loadProgress === 'function' ? (loadProgress().sessions || []) : []; } catch (e) {}
+        var obj = ''; try { obj = (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store.getItem('icl_objetivo') : '') || ''; } catch (e) {}
+        var sg = null; try { sg = D.elegir({ member: true, sesiones: ses, objetivo: obj }); } catch (e) {}
+        if (!sg) return out;
+        out.texto += ' También te puede servir: ' + sg.titulo.charAt(0).toLowerCase() + sg.titulo.slice(1) + ', porque ' + sg.porque + '.';
+        if (sg.href) { out.pasos = out.pasos || { intro: '', links: [], note: '' }; out.pasos.links.push({ text: sg.titulo, href: RAIZ + sg.href, key: 'riso-descubre' }); }
+        else if (sg.riso) { out.opciones = (out.opciones || []).concat([{ label: sg.titulo, enviar: sg.riso }]); }
+        try { D.marcarVista(sg.id); trackLeoEvent('descubre_mostrada', { id: sg.id, donde: 'riso' }); } catch (e) {}
+        return out;
+      });
     });
   }
   // Conversaciones guiadas dentro de este panel: las mismas de riso-guia.js, con los mensajes y botones de Riso AI.
@@ -375,7 +390,7 @@
         P.msgs.appendChild(m); bajar();
       },
       escribir: function (fn) { P.guionEscribir = fn || null; P.q.placeholder = fn ? 'Escribe tu respuesta en inglés' : 'Escribe tu pregunta: inglés, tu cuenta o la academia'; },
-      fin: function (rs) { try { if (rs) trackLeoEvent('riso_conversacion_fin', { bien: rs.bien, total: rs.total }); } catch (e) {} },
+      fin: function (rs) { try { if (rs) trackLeoEvent('riso_conversacion_fin', { bien: rs.bien, total: rs.total }); } catch (e) {} marcaDescubre('conversacion'); },
       iniciar: function (g) { try { trackLeoEvent('riso_conversacion', { guion: g.id }); } catch (e) {} return root.RisoGuia.correr(ui, g, ctx); }
     };
     return ui;

@@ -13,7 +13,7 @@ const PARA = 'inglesconleoreal@gmail.com'
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) + ' %' : '-')
 
-function html(r: any, ia: any = {}, conv: any = {}): string {
+function html(r: any, ia: any = {}, conv: any = {}, her: any = {}): string {
   const s = (r.semanas || []) as any[]
   const w = s[1] || {}   // última semana COMPLETA (s[0] es la semana en curso)
   const prev = s[2] || {}
@@ -58,6 +58,16 @@ ${tabla('Riso: revisión con IA en conversaciones guiadas (7 días)', (() => {
     + fila('Sin poder revisar (no se marcan como error)', g('fallo') + topes, topes + ' por tope · ' + g('fallo') + ' por fallo')
     + fila('Costo real', 'US$' + (conv.usd ?? 0), (conv.neuronas ?? 0) + ' neuronas')
 })())}
+${tabla('Herramientas nuevas: Mis palabras y constancias (7 días)', (() => {
+  const n = (k: string) => Number(her[k] || 0), o = (her.palabras_origen_periodo || {}) as Record<string, number>
+  if (!n('usuarios_herramientas')) return fila('Todavía sin uso', '-', 'conversaciones y ruta laboral: en Google Analytics')
+  return fila('Alumnos con Mis palabras', n('palabras_alumnos_total'), n('palabras_alumnos_nuevos') + ' nuevos en la semana')
+    + fila('Palabras guardadas en la semana', n('palabras_guardadas_periodo'), Object.keys(o).map((k) => ({ guardada: 'guardadas a mano', error: 'de sus errores', repaso: 'del repaso' } as Record<string, string>)[k] + ' ' + o[k]).join(' · '))
+    + fila('Alumnos que repasaron', n('repaso_alumnos_periodo'), n('palabras_aprendidas_periodo') + (n('palabras_aprendidas_periodo') === 1 ? ' palabra aprendida' : ' palabras aprendidas'))
+    + fila('Constancias creadas en la semana', n('constancias_emitidas_periodo'), n('constancias_total') + ' en total · ' + n('constancias_compartidas') + ' compartidas')
+    + fila('Constancias de cuentas gratis', n('constancias_alumnos_gratis'), n('constancias_gratis_que_pagaron') + ' de ellas pagaron después')
+    + fila('Usaron alguna y volvieron a practicar otro día', pct(n('volvieron_a_practicar'), n('usuarios_herramientas')), n('volvieron_a_practicar') + ' de ' + n('usuarios_herramientas'))
+})())}
 ${tabla('Canales de llegada (28 días)', canales || fila('Sin datos todavía', '-'))}
 <h3 style="margin:22px 0 6px;font-size:15px;">Últimas semanas</h3>
 <table style="border-collapse:collapse;width:100%;font-size:13px;"><tr style="color:#6b7280;"><td style="padding:4px 8px;">Semana</td><td style="padding:4px 8px;text-align:right;">Registros</td><td style="padding:4px 8px;text-align:right;">D1</td><td style="padding:4px 8px;text-align:right;">Altas</td><td style="padding:4px 8px;text-align:right;">Bajas</td><td style="padding:4px 8px;text-align:right;">Ses./activo</td><td style="padding:4px 8px;text-align:right;">2+ días</td></tr>${hist}</table>
@@ -74,7 +84,8 @@ Deno.serve(async (req) => {
   if (error) return Response.json({ error: error.message }, { status: 500 })
   const { data: ia } = await sb.rpc('informe_ia')   // si falla, el informe sale igual sin esta sección
   const { data: conv } = await sb.rpc('riso_conv_resumen', { p_dias: 7 })   // idem
-  const h = html(data, ia || {}, conv || {})
+  const { data: her } = await sb.rpc('informe_herramientas', { p_dias: 7 })   // idem
+  const h = html(data, ia || {}, conv || {}, her || {})
   if (body.accion !== 'enviar') return new Response(h, { headers: { 'content-type': 'text/html; charset=utf-8' } })
   const w = (data.semanas || [])[1] || {}
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },

@@ -156,6 +156,7 @@
     }));
   }
 
+  function marcaDescubre(id){ try{ var s = typeof LeoScope !== 'undefined' && LeoScope.store; if(!s) return; var o = JSON.parse(s.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(o.usadas[id]) return; o.usadas[id] = new Date().toISOString().slice(0, 10); s.setItem('icl_descubre_v1', JSON.stringify(o)); }catch(e){} }
   function pagina(cont) {
     cont.textContent = '';
     cont.appendChild(el('p', { class: 'pal-msg', text: 'Cargando tus palabras…' }));
@@ -163,6 +164,7 @@
       cont.textContent = '';
       var est = r && r.data;
       if (r.error || !est) { cont.appendChild(el('p', { class: 'pal-msg', text: 'No se pudieron cargar tus palabras. Revisa tu conexión y recarga la página.' })); return; }
+      marcaDescubre('palabras');   // «Te puede servir» (descubre.js) ya no la sugiere
       if (!est.miembro) { cont.appendChild(el('p', { class: 'pal-msg', text: 'Mis palabras es parte de la membresía.' })); return; }
       var guard = (est.guardadas || []).filter(function (p) { return palabra(p.id); });
       var olvid = (est.olvidadas || []).filter(function (p) { return palabra(p.id); });

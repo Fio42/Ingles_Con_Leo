@@ -71,6 +71,7 @@
     contrasena: { w: 'contrasena contrasenas password clave', f: ['olvide mi', 'cambiar mi correo', 'cambiar el correo', 'correo de confirmacion', 'confirmar mi correo', 'confirmar correo', 'verificar mi correo', 'codigo de verificacion'] },
     eliminar: { w: 'eliminar borrar elimino borro borren eliminen', f: ['eliminar mi cuenta', 'borrar mi cuenta', 'borrar mis datos', 'eliminar mis datos'] },
     curso: { w: 'curso cursos temario temas lecciones leccion academia modulos modulo programa contenido contenidos', f: [] },
+    palabrasMias: { w: 'flashcards', f: ['mis palabras', 'guardar palabras', 'guardar una palabra', 'guardar palabra', 'guardo palabras', 'palabras guardadas', 'tarjetas de memoria', 'repeticion espaciada', 'repaso espaciado', 'vocabulario personal', 'palabras que olvido', 'palabras que se me olvidan'] },
     certificado: { w: 'certificado certificados certificacion diploma constancia insignia insignias medalla titulo', f: [] },
     nivel: { w: 'nivel niveles test a1 a2 b1 b2 c1 c2 principiante principiantes intermedio avanzado', f: ['test de nivel', 'examen de nivel', 'prueba de nivel', 'que nivel', 'mi nivel'] },
     examenes: { w: 'toefl ielts toeic cambridge', f: ['examen internacional', 'examenes internacionales', 'first certificate', 'b2 first'] },
@@ -163,6 +164,7 @@
     { id: 'membresia', req: [['membresia']], nodo: 'members' },
     { id: 'beneficio', req: [['beneficio']], nodo: 'members', peso: -2 },
     { id: 'certificado', req: [['certificado']], nodo: 'insigniaInfo' },
+    { id: 'mis_palabras', req: [['palabrasMias']], nodo: 'misPalabras' },
     { id: 'examenes', req: [['examenes']], nodo: 'exams' },
     { id: 'particular', req: [['particular']], nodo: 'privateClasses' },
     { id: 'horario', req: [['horario']], nodo: 'schedule' },
@@ -254,7 +256,11 @@
     if (!m) { var mp = PREVIA.exec(n); if (mp) m = [n, mp[1] || mp[2]]; }
     if (!m) return null;
     var obj = m[1].replace(/^(el|la|los|las|un|una|unos|unas|mi|mis|al|del|a la|a el)\s+/, '').replace(/\s+en espanol$/, '').trim();
-    if (!obj || obj.split(' ').length > 3) return null;
+    if (!obj) return null;
+    // Hasta 3 palabras con cualquier búsqueda; 4 o 5 solo si la frase está TAL CUAL en el diccionario («no hablo mucho inglés»,
+    // «tengo experiencia en ventas»). Sin coincidencia exacta no adivina (7 dic 2026, batería 8 a ciegas).
+    var nPal = obj.split(' ').length;
+    if (nPal > 5 || (nPal > 3 && !dic.some(function (d) { return d[0] === obj; }))) return null;
     // «¿Cómo se dice dog en español?»: si piden el español, se busca por el inglés (3 dic 2026).
     if (/\bpronunci/.test(n) && (EN_COMUN.test(obj) || buscarIngles(obj, dic))) return null;   // pide cómo SUENA una palabra inglesa
     if (/\ben espanol\b/.test(n)) return buscarIngles(obj, dic);

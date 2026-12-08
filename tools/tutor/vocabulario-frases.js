@@ -482,4 +482,11 @@ me da permiso = excuse me, can I get through?
 en qué le ayudo = how can I help you?
 algo más = anything else?
 es todo = that's all / that's it
+
+# trabajo y conversación básica (7 dic 2026: huecos reales de la batería 8 a ciegas)
+me gusta mucho = I really like it / I like it a lot
+no hablo mucho inglés = I don't speak much English
+estoy buscando trabajo = I'm looking for a job / I'm looking for work
+tengo experiencia en ventas = I have experience in sales / I have sales experience
+gracias (en mensajes) = thank u / thx / ty
 `;

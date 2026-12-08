@@ -1775,6 +1775,15 @@
       res.passed && NUBE && NUBE.ready ? el('a', { href: 'constancia.html?curso=' + encodeURIComponent(courseId), class: 'ac-btn ac-btn-outline ac-btn-wide ac-constancia', onclick: function(){ track('constancia_desde_examen', { curso: courseId }); }, text: 'Descargar mi constancia' }) : null,
       link(CB, 'Volver al curso', 'ac-btn ac-btn-outline ac-btn-wide')
     ]));
+    // 7 dic 2026: al aprobar, una invitación opcional a alguien que también esté aprendiendo (sin recompensas; el texto no
+    // incluye la calificación ni datos del alumno). El enlace lleva su origen para medir recomendaciones en el informe.
+    if (res.passed) {
+      var inv = 'Estoy aprendiendo inglés con Inglés con Leo: todo explicado en español y con práctica gratis cada día. Por si te sirve: https://inglesconleo.com/practica.html?utm_source=compartido&utm_medium=alumno&utm_campaign=invitacion';
+      root.appendChild(el('p', { class: 'ac-text ac-invita' }, [
+        document.createTextNode('¿Conoces a alguien que también esté aprendiendo inglés? '),
+        el('a', { href: 'https://wa.me/?text=' + encodeURIComponent(inv), target: '_blank', rel: 'noopener', onclick: function(){ track('invitacion_amigo', { desde: 'examen' }); }, text: 'Invítalo a practicar gratis' })
+      ]));
+    }
     focusMain();
   }
 

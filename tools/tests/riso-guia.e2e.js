@@ -29,6 +29,7 @@ const SUPABASE_URL = 'https://x.supabase.co'; const SUPABASE_ANON_KEY = 'sb_publ
 var GUEST_EXERCISE_LIMIT = 3, FREE_USER_DAILY_LIMIT = 6;
 window.__ga = []; window.gtag = function(){ window.__ga.push(Array.prototype.slice.call(arguments)); }; window.trackLeoEvent = function(n, p){ window.__ga.push(['event', n, p || {}]); };
 window.__rpc = []; window.__perfil = ${JSON.stringify(Object.assign({}, PERFIL, { member: miembro }))};
+${extra === 'sesiones' ? "window.loadProgress = function(){ return { sessions: [1,2,3].map(function(i){ return { skill: 'grammar', date: '2026-12-0' + i }; }) }; };" : ''}
 ${extra === 'termino' ? "window.loadProgress = function(){ return { sessions: [{ skill: 'gramatica', startedAt: Date.now() - 5 * 60e3, durationMs: 4 * 60e3, results: [] }] }; };" : ''}
 const LeoBackend = { isConfigured: () => true,
   getSession: () => Promise.resolve(${sesion ? "{ access_token: 't', user: { id: 'u-" + cuenta + "' } }" : 'null'}),
@@ -148,6 +149,22 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.ok(/reforzar «Do y does»/.test(m.t), m.t); assert.deepStrictEqual(m.l, ['Practicar Do y does', 'plan-estudio.html?tema=do-does&empezar=1']);
     assert.ok(await page.locator('.rsa-m--ri').count() > n); assert.strictEqual(opts.llamadasIA || 0, 0, 'sin IA');
     await sinDesborde(page, 'Riso AI recomendación');
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  await test('miembro con Riso AI y 3 sesiones: además de su recomendación, UNA línea «También te puede servir» (conversación guiada, sin IA)', async () => {
+    const st = { llamadasIA: 0, extra: 'sesiones' };
+    const { ctx, page, errores, opts } = await abrir('ia', st);
+    await page.evaluate(() => window.RisoAcademia.abrir()); await page.waitForSelector('.rsa textarea');
+    await page.fill('.rsa textarea', 'que practico hoy'); await page.press('.rsa textarea', 'Enter');
+    await page.waitForSelector('.rsa-m--ri [data-ai-next="riso-guia"]', { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => { const a = [...document.querySelectorAll('.rsa-m--ri [data-ai-next="riso-guia"]')].pop(); const msg = a.closest('.rsa-m'); return { t: msg.textContent, ops: [...document.querySelectorAll('.rsa button')].map(b => b.textContent.trim()) }; });
+    assert.ok(/reforzar «Do y does»/.test(m.t), 'la recomendación principal sigue: ' + m.t);
+    assert.ok(/También te puede servir: practica una conversación real, porque/.test(m.t), m.t);
+    assert.ok(m.ops.some(o => /Practica una conversación real/.test(o)), 'botón para empezar la conversación: ' + JSON.stringify(m.ops));
+    assert.ok(await page.evaluate(() => window.__ga.some(e => e[1] === 'descubre_mostrada')), 'se mide');
+    assert.strictEqual(opts.llamadasIA || 0, 0, 'sin IA'); sinRaya(m.t);
+    await sinDesborde(page, 'Riso AI también te puede servir');
     assert.deepStrictEqual(errores, []); await ctx.close();
   });
   await test('acompañamiento: en una práctica, UNA sugerencia al abrir (una vez por sesión); al terminar una sesión, «Buen trabajo»', async () => {

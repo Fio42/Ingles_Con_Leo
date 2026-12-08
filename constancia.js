@@ -8,6 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
+  function marcaDescubre(id){ try{ var s = typeof LeoScope !== 'undefined' && LeoScope.store; if(!s) return; var o = JSON.parse(s.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(o.usadas[id]) return; o.usadas[id] = new Date().toISOString().slice(0, 10); s.setItem('icl_descubre_v1', JSON.stringify(o)); }catch(e){} }
   var BASE = 'https://inglesconleo.com/constancia.html';
   var AVISO = 'Constancia de finalización de un curso de Inglés con Leo. No es una certificación oficial de nivel de inglés.';
   var root = document.getElementById('cnsApp');
@@ -202,6 +203,7 @@
         var r = x[0], perfil = x[1] || {}, lista = (r && r.data) || [];
         cont.textContent = '';
         if (r.error) { cont.appendChild(mensaje('No se pudieron cargar tus constancias. Inténtalo de nuevo en un momento.')); return; }
+        if (lista.length) marcaDescubre('constancia');   // «Te puede servir» (descubre.js) ya no la sugiere
         lista = lista.filter(function (k) { return !k.revocada; });
         if (!lista.length) {
           cont.appendChild(mensaje('Todavía no apruebas la evaluación final de ningún curso. Cuando lo hagas, tu constancia aparecerá aquí.'));
@@ -238,6 +240,11 @@
           el('p', { class: 'cns-sub', text: 'Calificación en la evaluación final: ' + d.score_pct + ' %' }),
           el('p', { class: 'cns-sub', text: 'Fecha: ' + fecha(d.aprobada_at) }),
           el('p', { class: 'cns-hint', text: 'Código ' + agrupar(d.codigo) })
+        ]));
+        // 7 dic 2026: invitación sin datos personales; el enlace lleva su origen para medir recomendaciones.
+        cont.appendChild(el('section', { class: 'cns-card' }, [
+          el('p', { class: 'cns-sub', text: '¿Tú también quieres aprender inglés con explicaciones en español? Practica gratis cada día, sin tarjeta.' }),
+          el('a', { class: 'btn btn-primary btn-sm', href: 'practica.html?utm_source=compartido&utm_medium=alumno&utm_campaign=constancia', text: 'Practicar gratis', onclick: function () { track('constancia_invitacion', {}); } })
         ]));
       } else if (d.estado === 'privada') {
         cont.appendChild(mensaje('Esta constancia existe, pero su titular no la ha hecho pública. Si te la enviaron, pídele que active la opción de verificación.'));

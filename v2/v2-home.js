@@ -150,12 +150,27 @@
       if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy' : 'Los que más te cuestan ahora', errHoy));
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
+    /* 7 dic 2026 · «Te puede servir» (descubre.js): como mucho UNA herramienta que todavía no usa (constancia, Mis palabras, ruta para
+       trabajar, conversación guiada, listening), elegida con sus datos reales. Nunca a un alumno nuevo ni al que vuelve tras días sin
+       practicar (ahí manda su acción principal y los experimentos 2 y 5). */
+    var desc = null;
+    if(!fresh && !back && window.Descubre){
+      try{
+        var titulos = {}; (acad || []).forEach(function(c){ titulos[c.id] = c.title; });
+        var objetivo = ''; try{ objetivo = (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store.getItem('icl_objetivo') : '') || ''; }catch(_){}
+        desc = Descubre.elegir({ member: true, sesiones: (loadProgress().sessions || []), errores: mis ? mis.active : [], objetivo: objetivo,
+          insignias: won.map(function(id){ return { id: id, title: titulos[id] || (COURSES()[id] && COURSES()[id].title) || '' }; }) });
+      }catch(e){ desc = null; }
+    }
+    var descHTML = desc ? '<section class="v2-stack-sm" aria-labelledby="v2DescT"><h2 class="v2-eyebrow" id="v2DescT">Te puede servir</h2>' +
+      task(desc.href ? esc(desc.href) : '#', I4.bulb || A.ICO.level, 'brand', esc(desc.titulo), esc(desc.sub), false,
+        ' data-descubre="' + esc(desc.id) + '"' + (desc.riso ? ' data-descubre-riso="' + esc(desc.riso) + '"' : '')) + '</section>' : '';
     var doneN = tasks.filter(function(t){ return t.indexOf('is-done') >= 0; }).length;
     var html = '<div class="v2-screen v2-home v5-home v5-ancho v2-stack">' +
       '<header class="v5-hi"><p class="v5-hi__eyebrow">' + (back ? 'Hola de nuevo' : K.greeting()) + '</p><h1 class="v2-h1">' + (name ? esc(name) : 'Hola') + '</h1><p class="v2-sub">' + line + '</p></header>' +
       '<div class="v2-home__cols"><div class="v2-home__main">' + mission + '</div>' +
       '<div class="v2-home__side v2-stack-sm">' + day +
-      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') + '</section></div></div>' +
+      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') + '</section>' + descHTML + '</div></div>' +
       '<div class="v2-slot-real v2-level-slot" data-real="nivel"></div>' +
       '<div class="v2-slot-real" data-real="opinion"></div>' +
       '</div>';
@@ -176,6 +191,16 @@
   }
   function wire(data){
     var p = data.p;
+    var dsc = d.querySelector('[data-descubre]');
+    if(dsc && window.Descubre){
+      var did = dsc.getAttribute('data-descubre');
+      try{ Descubre.marcarVista(did); if(typeof trackLeoEvent === 'function') trackLeoEvent('descubre_mostrada', { id: did, donde: 'inicio' }); }catch(e){}
+      dsc.addEventListener('click', function(e){
+        try{ Descubre.marcarUsada(did); if(typeof trackLeoEvent === 'function') trackLeoEvent('descubre_abierta', { id: did, donde: 'inicio' }); }catch(_){}
+        var q = dsc.getAttribute('data-descubre-riso');
+        if(q){ e.preventDefault(); try{ if(window.LeoBotAPI && LeoBotAPI.preguntar) LeoBotAPI.preguntar(q); }catch(_){} }
+      });
+    }
     var g = d.getElementById('v2Goal'); if(g) g.addEventListener('click', function(){ SND.play('open'); goalSheet(p); });
     /* La racha vive en la barra superior: en Inicio, tocarla abre su detalle (antes estaba en la fila de estadísticas) */
     var tb = d.getElementById('v2Streak');

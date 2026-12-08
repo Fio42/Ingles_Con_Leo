@@ -11215,7 +11215,9 @@ function initArticleShare(articleTitle){
   const root = document.getElementById('article-comments');
   if(!root || document.getElementById('article-share')) return;
 
-  const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+  // 7 dic 2026: el enlace compartido lleva su origen (utm) para medir en el informe cuántas visitas y registros traen los alumnos.
+  let url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+  try{ const u = new URL(url); u.search = 'utm_source=compartido&utm_medium=alumno&utm_campaign=articulo'; url = u.toString(); }catch(e){}
   const text = encodeURIComponent(articleTitle + ' - Inglés con Leo');
   const waHref = 'https://wa.me/?text=' + text + '%20' + encodeURIComponent(url);
 

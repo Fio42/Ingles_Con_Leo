@@ -609,7 +609,7 @@
       var n = r.count[b];
       return '<div class="lt-bar-row"><span>' + b + '</span><div class="lt-bar"><div class="lt-bar-fill" style="width:' + (n ? Math.round(r.perBand[b] / n * 100) : 0) + '%"></div></div><span>' + (n ? r.perBand[b] + '/' + n : '-') + '</span></div>';
     }).join('');
-    var shareText = 'Hice el test de nivel de inglés de Inglés con Leo y mi nivel es ' + (label === 'A0' ? 'principiante' : label) + '. ¿Y el tuyo? https://inglesconleo.com/test-de-nivel-de-ingles.html';
+    var shareText = 'Hice el test de nivel de inglés de Inglés con Leo y mi nivel es ' + (label === 'A0' ? 'principiante' : label) + '. ¿Y el tuyo? https://inglesconleo.com/test-de-nivel-de-ingles.html?utm_source=compartido&utm_medium=alumno&utm_campaign=test_nivel';
     var name = r.range ? 'Nivel entre ' + r.low + ' y ' + r.high : info.title;
     var text = r.range
       ? 'Tus respuestas quedan entre ' + r.low + ' y ' + r.high + '. Empieza a practicar en el nivel ' + SITE_LABELS[r.start] + ' y, si se te hace fácil, sube. ' + RESULTS[r.low].text

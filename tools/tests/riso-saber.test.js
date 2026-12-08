@@ -20,6 +20,7 @@ const C = [
 ['quiero eliminar mi perfil','deleteAccount'],
 ['que curso me recomiendas','courses'],['que lecciones hay','courses'],['tienen curso de pasado simple','courses'],
 ['al final me dan un certificado?','insigniaInfo'],['el certificado tiene validez?','insigniaInfo'],
+['mis palabras','misPalabras'],['como guardo palabras','misPalabras'],['tienen flashcards?','misPalabras'],['tienen repeticion espaciada','misPalabras'],
 ['leo es nativo?','aboutLeo'],['quien es leo','aboutLeo'],
 ['dan clases personalizadas','privateClasses'],['quiero un profesor particular','privateClasses'],
 ['las clases son en vivo o grabadas','privateClasses|schedule'],['hay horario fijo','schedule'],
