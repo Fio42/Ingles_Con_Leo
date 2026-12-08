@@ -874,6 +874,26 @@
 
   /* ---------------- Ejecución de una serie de actividades ---------------- */
   /* opts: { items:[item], onDone(stats), onProgress(pos,total), mode:'practice'|'exam', startQueue? } */
+  /* 7 dic 2026 (aprobado por Leo): «Explícame más» de Riso AI tras el SEGUNDO fallo de una actividad, solo a miembros confirmados
+     por el servidor (ACC.member) y nunca en exámenes ni en la demostración. riso/riso-explica-academia.js se carga la primera vez
+     que hace falta. La IA solo se llama al tocar el botón, con el mismo cupo diario de «Explícame más» de la práctica. */
+  var RISO_EXPLICA_V = '20261207a';
+  function risoExplica(fb, item, mine, right){
+    try{
+      if(mode !== 'member' || OPEN_FREE || !ACC || ACC.member !== true) return;
+      if(!/^(choice|error|type|order)$/.test(item.type)) return;
+      var nivel = ''; try{ nivel = (JSON.parse(localStorage.getItem('leo_profile') || '{}') || {}).level || ''; }catch(_){}
+      var sub = COURSE.topics && item.topic ? COURSE.topics[item.topic] : '';
+      var hacer = function(){
+        if(!window.RisoExplicaAcademia || !fb.isConnected) return;
+        RisoExplicaAcademia.adjuntar(fb, { miembro: true, tipo: item.type, item: item, mine: mine, right: right, why: item.why || '',
+          curso: (COURSE.title || NAME) + (sub ? ': ' + sub : ''), nivel: nivel, track: function(n, p){ track('riso_explica', Object.assign({ curso: courseId }, p)); } });
+      };
+      if(window.RisoExplicaAcademia) return hacer();
+      var sc = document.createElement('script'); sc.src = 'riso/riso-explica-academia.js?v=' + RISO_EXPLICA_V; sc.onload = hacer; document.head.appendChild(sc);
+    }catch(e){}
+  }
+
   function runActivities(host, opts){
     var queue = (opts.startQueue || opts.items.map(function(it){ return { it: it, attempt: 1 }; })).slice();
     var total = opts.items.length;
@@ -943,6 +963,7 @@
         else if(!ok){
           fb.appendChild(el('p', { class: 'ac-fb-note', text: 'Guardamos este punto en tu repaso.' }));
           var rfn = refuerzoNode(true); if(rfn) fb.appendChild(rfn);      // tras el segundo fallo: explicación y práctica en otra pestaña (la lección sigue aquí)
+          if(!opts.demo) risoExplica(fb, item, ctl.text(ans), ctl.right());
         }
         var sent = academiaSentence(item), pbtn = sent ? phraseButton(sent) : null;
         if(pbtn){ fb.appendChild(el('p', { class: 'ac-fb-p ac-fb-sent' }, [el('span', { lang: 'en', text: sent })])); fb.appendChild(pbtn); }
