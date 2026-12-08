@@ -233,6 +233,7 @@ import * as LC from './learning-email-core.mjs'
 // Correos personalizados v2 (grupos A, B, E y F, con grupo de control). APAGADO salvo EMAILS_PERSONAL_V2='on'.
 import * as PV from './personal-v2-core.mjs'
 const PERSONAL_V2 = PV.isOn(Deno.env.get('EMAILS_PERSONAL_V2'))
+const LIMIT_RESET_PREPARADO = false   // 8 dic 2026: encender después del 18 dic (experimento 3). Ver learning-email-core.mjs
 // Grupo G: recordatorio del día siguiente («ayer practicaste, hoy sigue»), gratis y miembros. APAGADO salvo EMAILS_DAY_AFTER='on'.
 const DAY_AFTER = PV.isOn(Deno.env.get('EMAILS_DAY_AFTER'))
 
@@ -1416,6 +1417,13 @@ async function sendIfStillEligible(
     const b = PERSONAL_V2 && key === 'reactivation_3d' ? PV.contentB(lp, P) : null
     if (b) { content = b as EmailContent; v2Campaign = 'B' }
     else content = LC.applyLearning(content, LC.learningBlock(lp, P))
+  }
+  // «Tus ejercicios de hoy ya están» con el repaso que vio en «Para mañana» (8 dic 2026). APAGADO hasta evaluar el experimento 3
+  // (segundo día, 18 dic): encenderlo antes mezclaría sus mediciones. Si el perfil no responde, sale el correo de siempre.
+  if (LIMIT_RESET_PREPARADO && !expectedIsMember && key === 'limit_reset') {
+    const lp = await learningProfile(userId)
+    if (lp && !manual && lp.practiced_today === true) return false
+    content = LC.applyLearning(content, LC.preparadoBlock(lp, P))
   }
   // Grupo A (v2): se registró y nunca practicó. Un botón directo a la primera práctica.
   if (PERSONAL_V2 && key === 'abandoned_signup') { content = PV.contentA(false, P) as EmailContent; v2Campaign = 'A' }

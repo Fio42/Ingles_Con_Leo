@@ -478,7 +478,7 @@
     if (mn && ctx.numero && /^(\$?\d[\d .,]*\s*(mil|millones|millon|k|%|dolares|pesos)?|[a-z ]*(mil|cien|ientos|millon)[a-z ]*)$/.test(mn[1])) return { texto: 'como se dice ' + mn[1] };
     if (/\b(pagar|pago|nada|todo)?\s*(es|sera)?\s*(seguro|confiable)\b/.test(n) && /^(pricing|members|paymentIssue|free)$/.test(ctx.nodo || '')) return { texto: 'es seguro pagar' };
     // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
-    var m = /^(?:y|e|y que tal|y como se dice|y el|y la)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
+    var m = /^(?:y que tal|y como se dice|y del|y de|e de|y el|y la|y|e)\s+([a-z]+(?: [a-z]+)?)$/.exec(n);
     if (m && ctx.palabra) return { texto: 'como se dice ' + m[1] };
     if (m && ctx.verbo && ctx.pide && !fm && !/^(en|el|la|para|con|si) /.test(m[1])) return { texto: ctx.pide + ' de ' + m[1] };
     return null;
@@ -520,6 +520,9 @@
     var R = root.RisoTutor && root.RisoTutor._int; if (!R) return null;
     var raw = String(q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!"«»“”]/g, ' ').replace(/\s+/g, ' ').trim()
       .split(' ').map(function (t) { return Object.prototype.hasOwnProperty.call(ABREV, t) && !/^\d/.test(t) ? ABREV[t] : t; }).join(' ');
+    // «cómo se dice el año 1999», «1999 el año», «en el año 2010» (8 dic 2026): se lee como año.
+    var ya = /\b(?:el |en el |del )?ano (\d{4})\b|\b(\d{4}) (?:el |como )?ano\b/.exec(raw);
+    if (ya) { var yv = +(ya[1] || ya[2]); if (yv >= 1000 && yv <= 2099) return { texto: 'El año ' + yv + ' se dice «' + R.anioEn(yv) + '». Los años se leen en dos bloques de dos cifras' + (yv >= 2000 && yv < 2010 ? ', salvo del 2000 al 2009, que se dicen completos.' : '.'), ej: [['I was born in ' + yv + '.', 'Nací en ' + yv + '.']], ref: ref, tipo: 'numero' }; }
     var m = PIDE_NUM.exec(raw); if (!m) return null;
     var o = m[1].trim(), en = R.numeroEn, fmt = function (n) { return n.toLocaleString('en-US'); }, ref = 'articulo-numeros-en-ingles.html';
     var mm;
@@ -883,8 +886,35 @@
     [/\b(restaurante|mesero|mesera|cuenta|ordenar|pedir (la )?comida|menu)\b/, 'En un restaurante puedes decir:', [['A table for two, please.', 'Una mesa para dos, por favor.'], ['Can I see the menu, please?', '¿Me puede traer el menú, por favor?'], ['I\'d like the chicken, please.', 'Quisiera el pollo, por favor.'], ['Can we have the check, please?', '¿Nos trae la cuenta, por favor?']], 'articulo-ingles-restaurante.html'],
     [/\b(aeropuerto|vuelo|avion|maleta|equipaje|migracion|aduana|pasaporte)\b/, 'En el aeropuerto puedes decir:', [['Where is the check-in counter?', '¿Dónde está el mostrador para documentar?'], ['I have one bag to check.', 'Tengo una maleta para documentar.'], ['Is this the gate for the flight to Miami?', '¿Esta es la puerta del vuelo a Miami?'], ['I\'m here on vacation.', 'Estoy aquí de vacaciones.']], null],
     [/\b(direccion|como llego|perdido|perdida|calle|ubicar|donde queda)\b/, 'Para pedir direcciones puedes decir:', [['Excuse me, how do I get to the train station?', 'Disculpe, ¿cómo llego a la estación de tren?'], ['Is it far from here?', '¿Está lejos de aquí?'], ['Can you show me on the map?', '¿Me lo puede mostrar en el mapa?']], null] ];
+  // Palabras inglesas escritas «de oído» (8 dic 2026): solo las que no se confunden con una palabra española.
+  var OIDO = { tuf: ['tough', 'difícil, duro'], taf: ['tough', 'difícil, duro'], inof: ['enough', 'suficiente'], inaf: ['enough', 'suficiente'], bicos: ['because', 'porque'], bicoz: ['because', 'porque'],
+    jaus: ['house', 'casa'], gud: ['good', 'bueno'], laik: ['like', 'gustar; como'], guat: ['what', 'qué'], juat: ['what', 'qué'], wat: ['what', 'qué'], tenkiu: ['thank you', 'gracias'], tenkyu: ['thank you', 'gracias'],
+    plis: ['please', 'por favor'], sori: ['sorry', 'perdón, lo siento'], beibi: ['baby', 'bebé'], bebi: ['baby', 'bebé'], ruf: ['rough', 'áspero; difícil'], uorc: ['work', 'trabajo; trabajar'], guork: ['work', 'trabajo; trabajar'],
+    gorl: ['girl', 'chica'], guerl: ['girl', 'chica'], uater: ['water', 'agua'], guater: ['water', 'agua'], bleis: ['place', 'lugar'], frend: ['friend', 'amigo'], frends: ['friends', 'amigos'], tiket: ['ticket', 'boleto'], yu: ['you', 'tú, usted'] };
+  // Frases de supervivencia muy comunes (8 dic 2026): «cómo digo que no entiendo», «necesito decir que llego tarde».
+  // Claves sin acentos; la primera traducción es la más natural.
+  var FRASES = { 'no entiendo': ["I don't understand.", 'Más amable: «Sorry, I don\'t understand.»'], 'no te entiendo': ["I don't understand you.", ''],
+    'no hablo mucho ingles': ["I don't speak much English.", 'También: «My English isn\'t very good.»'], 'no hablo ingles': ["I don't speak English.", ''],
+    'puede repetir': ['Could you repeat that, please?', 'Más corto: «Sorry?» o «Pardon?»'], 'repita por favor': ['Could you repeat that, please?', ''],
+    'mas despacio': ['Could you speak more slowly, please?', ''], 'hable mas despacio': ['Could you speak more slowly, please?', ''],
+    'llego tarde': ["I'm going to be late.", 'Si ya vas tarde: «I\'m running late.»'], 'voy a llegar tarde': ["I'm going to be late.", 'También: «I\'m running late.»'],
+    'llegue tarde': ['I was late.', 'Para disculparte: «Sorry I\'m late.»'], 'perdon por llegar tarde': ["Sorry I'm late.", ''],
+    'estoy perdido': ["I'm lost.", 'En femenino es igual: «I\'m lost.»'], 'estoy perdida': ["I'm lost.", ''], 'necesito ayuda': ['I need help.', 'Más amable: «Could you help me, please?»'],
+    'donde esta el bano': ['Where is the bathroom?', 'En un lugar público también: «restroom». En Reino Unido: «toilet».'], 'cuanto cuesta': ['How much is it?', 'También: «How much does it cost?»'],
+    'tengo una cita': ['I have an appointment.', 'Para una cita romántica: «I have a date.»'], 'estoy enfermo': ["I'm sick.", 'En Reino Unido: «I\'m ill.»'],
+    'no se': ["I don't know.", ''], 'no estoy seguro': ["I'm not sure.", ''], 'me puede ayudar': ['Could you help me, please?', ''] };
+  function frase(n) {
+    var r = n.replace(/^.*?\b(?:como (?:se )?(?:dice|digo|le digo|decir|puedo decir)|necesito decir|quiero decir|tengo que decir|como le explico(?: a alguien)?|como le aviso(?: a alguien)?|como se dice en ingles)\s+(?:a alguien\s+|en ingles\s+)?(?:que\s+)?/, '');
+    if (r === n) return null;
+    r = r.replace(/\s+en ingles$/, '').replace(/^(yo|ya)\s+/, '').trim();
+    return FRASES[r] ? { clave: r, f: FRASES[r] } : null;
+  }
   function extras(q) {
+    var mo = /^(?:que|q|k|ke)\s+(?:significa|signifika|sinifica|significado|quiere decir|es)\s+([a-z]+)$|^(?:significado de)\s+([a-z]+)$/.exec(norm(q).replace(/signifika/g, 'significa'));
+    if (mo && OIDO[mo[1] || mo[2]]) { var oi = OIDO[mo[1] || mo[2]]; return { texto: '«' + (mo[1] || mo[2]) + '» no es una palabra en inglés, pero suena como «' + oi[0] + '». Si es esa, significa ' + oi[1] + '. Si quisiste decir otra, escríbeme la frase completa donde la viste o la escuchaste y la busco.', tipo: 'oido' }; }
     var n = norm(q).replace(/'/g, ''), m;
+    var fr = frase(n.replace(/\bq\b/g, 'que'));
+    if (fr) return { texto: 'Se dice «' + fr.f[0] + '»' + (/[.?!]$/.test(fr.f[0]) ? '' : '.') + (fr.f[1] ? ' ' + fr.f[1] : ''), ej: [], tipo: 'frase' };
     if (/\ben (?:el )?ingles (britanico|americano|de estados unidos|del reino unido|de inglaterra)$/.test(norm(q))) { var tv = traducir(q); if (tv) return tv; }
     // contracciones: «contracción de they are», «cómo se contrae do not», «forma corta de I am»
     if ((m = /\b(?:contraccion|forma corta|forma contraida|abreviacion|contraer|se contrae|contrae)\s*(?:de|del|para)?\s+([a-z]+ ?[a-z]*)$/.exec(n)) && CONTRAE[m[1].trim()]) {
@@ -911,7 +941,9 @@
     }
     // situaciones de viaje: «cómo pido una habitación en un hotel»
     if (/\b(como (pido|digo|hago|me registro|reservo|pregunto)|que (digo|le digo)|frases (para|en))\b/.test(n)) {
-      for (var i = 0; i < SITUACION.length; i++) if (SITUACION[i][0].test(n)) { var s = SITUACION[i]; return { texto: s[1], ej: s[2], ref: s[3], refTexto: s[3] ? 'Más frases útiles' : null, tipo: 'situacion' }; }
+      var CLAVE = [[/\bcuenta\b/, /check|bill/i], [/\bmenu\b/, /menu/i], [/\bmesa\b/, /table/i], [/\breserva/, /reservation/i], [/\bsalida|check ?out\b/, /check-out/i], [/\bmaleta|equipaje\b/, /bag/i], [/\bpuerta\b/, /gate/i], [/\blejos\b/, /far/i], [/\bmapa\b/, /map/i]];
+      var priorizar = function (lst) { var c = CLAVE.filter(function (k) { return k[0].test(n); })[0]; if (!c) return lst; var a = lst.filter(function (x) { return c[1].test(x[0]); }); return a.concat(lst.filter(function (x) { return !c[1].test(x[0]); })); };
+      for (var i = 0; i < SITUACION.length; i++) if (SITUACION[i][0].test(n)) { var s = SITUACION[i]; s = [s[0], s[1], priorizar(s[2]), s[3]]; return { texto: s[1], ej: s[2], ref: s[3], refTexto: s[3] ? 'Más frases útiles' : null, tipo: 'situacion' }; }
     }
     // entrevista: «cómo digo en una entrevista que soy responsable»
     if ((m = /\b(?:entrevista|trabajo|cv|curriculum)\b.*\bque soy (?:muy |una persona |alguien )?([a-z]+)$/.exec(n))) {

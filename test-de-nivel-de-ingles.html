@@ -541,6 +541,11 @@
      muestra un rango (por ejemplo B1–B2) y se practica desde el nivel más bajo.
      Las preguntas de audio que no se pudieron reproducir (st.skipped) no cuentan. */
   function labelOf(k){ return k === 0 ? 'A0' : BANDS[k - 1]; }
+  /* 8 dic 2026 (preparado, APAGADO): del resultado directo a la primera pregunta de la práctica en el nivel del test
+     (practica.html ya baja a la pregunta con empezar=1). Se activa después de evaluar el experimento 2 de
+     EXPERIMENTOS_ACTIVOS (registro nuevo continúa su práctica: decisión el 19 dic), para no mezclar sus mediciones. */
+  var LT_EMPEZAR_DIRECTO = false;
+  function practicaHref(lv){ return 'practica.html?level=' + encodeURIComponent(lv) + (LT_EMPEZAR_DIRECTO ? '&empezar=1' : ''); }
   function computeLevel(st){
     var perBand = {}, count = {}, answered = 0, right = 0, skipped = 0;
     BANDS.forEach(function(b){ perBand[b] = 0; count[b] = 0; });
@@ -626,16 +631,16 @@
         '<p style="color:var(--ink-soft);line-height:1.6;">' + esc(text) + '</p>' +
         (r.inconclusive
           ? '<div class="lt-cta-main"><p class="lt-cta-lead">Elige dónde quieres empezar a practicar.</p><h2 class="lt-cta-title">Practica a tu ritmo</h2>' +
-            r.starts.map(function(s, i){ return '<a href="practica.html?level=' + encodeURIComponent(s) + '" class="btn ' + (i === 0 ? 'btn-primary' : 'btn-ghost') + ' btn-block lt-cta-btn" data-start="' + s + '">Empezar en nivel ' + SITE_LABELS[s] + ' →</a>'; }).join('') +
+            r.starts.map(function(s, i){ return '<a href="' + practicaHref(s) + '" class="btn ' + (i === 0 ? 'btn-primary' : 'btn-ghost') + ' btn-block lt-cta-btn" data-start="' + s + '">Empezar en nivel ' + SITE_LABELS[s] + ' →</a>'; }).join('') +
             '<a href="practica.html" class="lt-link" id="ltKeepLevel">Seguir con mi nivel actual</a></div>'
           : r.lowEvidence
           ? '<div class="lt-cta-main"><p class="lt-cta-lead">Puedes practicar sin cambiar tu nivel guardado.</p><h2 class="lt-cta-title">Practica a tu ritmo</h2>' +
-            '<a href="practica.html?level=' + encodeURIComponent(r.start) + '" class="btn btn-primary btn-block lt-cta-btn" id="ltPractice">Empezar en nivel ' + SITE_LABELS[r.start] + ' →</a>' +
+            '<a href="' + practicaHref(r.start) + '" class="btn btn-primary btn-block lt-cta-btn" id="ltPractice">Empezar en nivel ' + SITE_LABELS[r.start] + ' →</a>' +
             '<a href="practica.html" class="lt-link" id="ltKeepLevel">Seguir con mi nivel actual</a></div>'
           : '<div class="lt-cta-main">' +
               '<p class="lt-cta-lead">Ya sabemos tu nivel. Ahora úsalo para practicar.</p>' +
               '<h2 class="lt-cta-title">Practica ahora a tu nivel</h2>' +
-              '<a href="practica.html?level=' + encodeURIComponent(r.start) + '" class="btn btn-primary btn-block lt-cta-btn" id="ltPractice">Empezar práctica gratis →</a>' +
+              '<a href="' + practicaHref(r.start) + '" class="btn btn-primary btn-block lt-cta-btn" id="ltPractice">Empezar práctica gratis →</a>' +
             '</div>') +
         '<p style="color:var(--ink-faint);font-size:0.9rem;margin-top:6px;" id="ltBasis">Es un nivel estimado: se basa en tus respuestas de lectura, listening, gramática y vocabulario.</p>' +
         (r.lowEvidence && !r.inconclusive ? '<p style="color:var(--ink-faint);font-size:0.9rem;" id="ltLowEvidence">Como no pudimos usar varios audios, este rango es provisional y no cambiamos el nivel que ya tenías guardado.</p>' : '') +
