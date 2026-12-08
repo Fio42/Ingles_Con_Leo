@@ -7,5 +7,5 @@ fetch('https://iviksyhzhiygkuaojply.supabase.co/functions/v1/leo-ai').then(r => 
   const remoto = j && j.riso;
   if (!remoto) { console.log('El servidor todavía no tiene sello (versión anterior al 8 dic): DESFASE probable. Local: ' + local); process.exit(2); }
   if (remoto === local) { console.log('PARIDAD OK: ' + local); process.exit(0); }
-  console.log('DESFASE: servidor ' + remoto + ' / repositorio ' + local + '. Hay que desplegar leo-ai.'); process.exit(1);
+  console.log('DESFASE: servidor ' + remoto + ' / repositorio ' + local + '. Hay que actualizar Riso AI del servidor (ACTUALIZAR_RISO_SERVIDOR.bat).'); process.exit(1);
 }).catch(e => { console.log('No se pudo consultar el servidor: ' + e.message); process.exit(3); });

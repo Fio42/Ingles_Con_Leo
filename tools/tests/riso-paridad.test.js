@@ -2,7 +2,7 @@
    Falla si: (1) el motor del navegador (riso/tutor/riso-tutor.js) y el del servidor (supabase/functions/leo-ai/riso-motor.js) difieren;
    (2) riso/riso-guia.js y su copia del servidor difieren; (3) version.ts no corresponde a los archivos actuales de leo-ai.
    Si falla (3), ejecuta: node tools/riso/sello-servidor.js. Recordatorio: tras cambiar algo de leo-ai hay que desplegarla
-   (DESPLEGAR_LEO_AI.bat) y comprobar el sello con node tools/riso/verificar-paridad.js. */
+   (ACTUALIZAR_RISO_SERVIDOR.bat) y comprobar el sello con node tools/riso/verificar-paridad.js. */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const R = path.join(__dirname, '..', '..');
 let ok = 0, fallos = 0;

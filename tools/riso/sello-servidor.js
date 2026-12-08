@@ -9,7 +9,7 @@ const DIR = path.join(__dirname, '..', '..', 'supabase', 'functions', 'leo-ai');
 const ARCHIVOS = ['index.ts', 'riso-chat.mjs', 'riso-conv.mjs', 'riso-guia.js', 'riso-motor.js'];
 function sello() {
   const h = crypto.createHash('sha256');
-  for (const f of ARCHIVOS) { h.update(f + '\n'); h.update(fs.readFileSync(path.join(DIR, f))); }
+  for (const f of ARCHIVOS) { h.update(f + '\n'); h.update(fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r\n/g, '\n')); }
   return h.digest('hex').slice(0, 12);
 }
 if (require.main === module) {
