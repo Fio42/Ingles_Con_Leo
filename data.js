@@ -1212,9 +1212,9 @@ const GRAMMAR_BANK = {
   "items": [
    {
     "id": "g-facil8-itsits-1",
-    "translation": "El perro movió su cola.",
+    "translation": "El gato está en su cama.",
     "type": "choice",
-    "prompt": "The dog wagged ___ tail.",
+    "prompt": "The cat is in ___ bed.",
     "options": [
      "its",
      "it's",

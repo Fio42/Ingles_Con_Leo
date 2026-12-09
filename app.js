@@ -10927,7 +10927,7 @@ function initFreePractice({ levelsEl, tabsEl, headEl, bodyEl }){
   });
   function renderTabs(){
     tabsEl.innerHTML = SKILL_ORDER.map(sk => `
-      <button type="button" class="skill-tab-btn" data-skill="${sk}" role="tab" aria-selected="${sk===currentSkill}" aria-pressed="${sk===currentSkill}">${SKILL_LABELS[sk]}</button>`).join('');
+      <button type="button" class="skill-tab-btn" data-skill="${sk}" role="tab" aria-selected="${sk===currentSkill}">${SKILL_LABELS[sk]}</button>`).join('');
     tabsEl.querySelectorAll('.skill-tab-btn').forEach(btn=>{
       btn.addEventListener('click', ()=>{
         if(btn.dataset.skill === currentSkill) return;
@@ -11082,7 +11082,7 @@ function initMemberPractice({ levelsEl, tabsEl, headEl, bodyEl }){
   }
   function renderTabs(){
     tabsEl.innerHTML = SKILL_ORDER.map(sk => `
-      <button type="button" class="skill-tab-btn" data-skill="${sk}" role="tab" aria-selected="${sk===currentSkill}" aria-pressed="${sk===currentSkill}">${SKILL_LABELS[sk]}</button>`).join('');
+      <button type="button" class="skill-tab-btn" data-skill="${sk}" role="tab" aria-selected="${sk===currentSkill}">${SKILL_LABELS[sk]}</button>`).join('');
     tabsEl.querySelectorAll('.skill-tab-btn').forEach(btn=>{
       btn.addEventListener('click', ()=>{
         if(btn.dataset.skill === currentSkill) return;

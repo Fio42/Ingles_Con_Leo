@@ -444,7 +444,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;}
   cursor:pointer;font-family:inherit;transition:border-color .15s ease, background .15s ease, color .15s ease;
 }
 .skill-tab-btn:hover{border-color:var(--blue);color:var(--ink);}
-.skill-tab-btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue-deep);background:var(--blue-tint);}
+.skill-tab-btn[aria-pressed="true"],.skill-tab-btn[aria-selected="true"]{border-color:var(--blue);color:var(--blue-deep);background:var(--blue-tint);}
 
 .skill-section-head{padding:20px 22px;border-bottom:1px solid var(--line);background:var(--paper-dim);}
 .skill-section-head h3{font-family:'Baloo 2','Baloo Fallback','Baloo Fallback Roboto',sans-serif;font-weight:700;font-size:1.15rem;}
