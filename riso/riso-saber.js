@@ -1445,7 +1445,14 @@
     var mp = /^(?:(?:oye|hola|riso)\s+)*como\s+(?:pido|le pido|puedo pedir|se pide)\s+(un|una|el|la|dos|tres|cuatro)\s+([a-z]+)(?:\s+de\s+([a-z]+))?(?:\s+para\s+(dos|tres|cuatro|cinco|seis|uno|una persona))?(?:\s+en ingles)?$/.exec(nq);
     if (mp) {
       var NUM = { uno: 'one', 'una persona': 'one', dos: 'two', tres: 'three', cuatro: 'four', cinco: 'five', seis: 'six' };
-      var ep = buscarPalabra(mp[2], dic) || (mp[2].length > 4 ? buscarPalabra(mp[2].replace(/(es|s)$/, ''), dic) : null);
+      // «un jugo de naranja»: si la frase completa está en el diccionario («orange juice»), manda la frase; «de» solo se
+      // traduce como «of» con recipientes y porciones (un vaso de agua, una taza de té). Sin eso, no se arriesga.
+      var frasePlena = mp[3] ? dic.filter(function (d) { return d[0] === mp[2] + ' de ' + mp[3]; })[0] : null;
+      if (frasePlena) { mp = [mp[0], mp[1], mp[2] + ' de ' + mp[3], null, mp[4]]; }
+      else if (mp[3] && !/^(vaso|vasos|taza|tazas|botella|botellas|plato|platos|pedazo|pedazos|rebanada|rebanadas|copa|copas|lata|latas|kilo|kilos|litro|litros|bolsa|bolsas|caja|cajas)$/.test(mp[2])) mp = null;
+    }
+    if (mp) {
+      var ep = mp[2].indexOf(' de ') > 0 ? { palabra: { es: mp[2], en: dic.filter(function (d) { return d[0] === mp[2]; })[0][1] } } : (buscarPalabra(mp[2], dic) || (mp[2].length > 4 ? buscarPalabra(mp[2].replace(/(es|s)$/, ''), dic) : null));
       if (ep && ep.palabra) { var esP = norm(String(ep.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }); if (esP.indexOf(mp[2]) < 0 && esP.indexOf(mp[2].replace(/es$/, '')) < 0 && esP.indexOf(mp[2].replace(/s$/, '')) < 0) ep = null; }
       var np = ep && ep.palabra && String(ep.palabra.en).split('|')[0].trim().toLowerCase();
       var deY = null;   // «un vaso de agua»: el contenido también con palabra exacta del diccionario
