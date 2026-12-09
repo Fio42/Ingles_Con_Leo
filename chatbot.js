@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228z';
+  var RISO_V = '20261229a';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2246,6 +2246,7 @@
         if(num) return { tipo:'tutor', r:num };
         // Verbos en español: «pasado de comer», «conjuga dormir».
         var ve = pii ? null : S.verboEspanol(q), qt = ve ? ve.pregunta : q;
+        qt = qt.replace(/\b(pasado|participio|gerundio|tercera persona|presente)\s+(de|del)\s+(el\s+)?(verbo|berbo|vervo)\s+/i, '$1 de ');   // «pasado del verbo eat» (9 dic 2026)
         return tutorLocal.preguntar(qt).then(function(r){
           var t = S.temaDe(q, K);
           if(r && (r.capa === 2 || r.capa === 3)){

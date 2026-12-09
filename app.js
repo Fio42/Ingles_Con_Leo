@@ -6057,7 +6057,7 @@ function runPlanSessionCore({ container, level, pool, onExit, onAnother, temaKey
     container.innerHTML = '';
     container.appendChild(wrap);
     renderMixItemInto(card, entry, (isCorrect, extra)=>{
-      results.push(Object.assign({ itemId: entry.item.id, isCorrect, skill: PLAN_KIND_TO_SKILL[entry.kind] }, entry.cl ? { cl: entry.cl } : null, (entry.focusOtherLevel && entry.focusOtherLevel !== level) ? { xt: 1 } : null, extra || null));   // xt: ejercicio de OTRO nivel que eligió el sistema (no la persona): cuenta para su tema y familia, no para su porcentaje por habilidad
+      results.push(Object.assign({ itemId: entry.item.id, isCorrect, skill: PLAN_KIND_TO_SKILL[entry.kind], por: entry.reviewOrigin ? 'e' : entry.strongReview ? 'd' : entry.focusLabel ? 'f' : 'n' }, entry.cl ? { cl: entry.cl } : null, (entry.focusOtherLevel && entry.focusOtherLevel !== level) ? { xt: 1 } : null, extra || null));   // por (9 dic 2026, solo medición): por qué se eligió el ejercicio: e = repaso de un error, d = ya lo domina, f = foco del día, n = nuevo del banco. xt: ejercicio de OTRO nivel que eligió el sistema (no la persona): cuenta para su tema y familia, no para su porcentaje por habilidad
       showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
         idx++;
         if(idx < total) renderItem(); else finish();

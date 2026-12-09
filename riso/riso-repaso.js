@@ -20,7 +20,9 @@
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’`´]/g, '\'').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   // «repasar mis errores», «quiero repasar mis errores», «repaso de mis errores», «practicar mis errores», «mis fallos»...
   var RE_INT = /\b(repas\w*|practic\w*|revis\w*|corregir|trabajar|hacer|ver)\b.{0,25}\b(mis|los|de mis)?\s*(errores|errore|erores|fallos|equivocaciones)\b|^(mis )?(errores|erores) guardados$|^repaso de (mis )?errores$|^repasa mis errores$/;
-  function intencion(q) { var n = norm(q); return n.length <= 80 && RE_INT.test(n) && !/\b(comunes|tipicos|frecuentes de|que cometen|del libro)\b/.test(n) && !/^(como|cuando|por que|porque|donde) /.test(n); }
+  // 9 dic 2026: «quiero repasar lo que fallé ayer», «practicar en lo que me equivoqué».
+  var RE_INT2 = /\b(repas\w*|practic\w*|revis\w*)\b.{0,20}\b(lo que|las que|los que|en lo que|donde)\s+(falle|falles|me equivoque|me equivoco|me sale mal|fallo)\b/;
+  function intencion(q) { var n = norm(q); return n.length <= 80 && (RE_INT.test(n) || RE_INT2.test(n)) && !/\b(comunes|tipicos|frecuentes de|que cometen|del libro)\b/.test(n) && !/^(como|cuando|por que|porque|donde) /.test(n); }
 
   function mezclar(arr, rnd) { var a = arr.slice(), r = rnd || Math.random; for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function bancos(ctx) {

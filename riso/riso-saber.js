@@ -31,12 +31,29 @@
   var FONO = {}; FONO_BASE.forEach(function (w) { FONO[fono(w)] = w; });
   function corrigeFono(t) { if (t.length < 4 || Object.prototype.hasOwnProperty.call(ABREV, t)) return t; var f = fono(t); return Object.prototype.hasOwnProperty.call(FONO, f) ? FONO[f] : t; }
 
+  // 9 dic 2026: falta de una letra en las palabras que arman la pregunta («sinifica», «signifca», «pronucia»), solo en las 3
+  // primeras palabras (donde va el marco de la pregunta) y nunca si la palabra existe en inglés («present» no es «presente»).
+  var EN_SET = null;
+  function enSet() { if (EN_SET) return EN_SET; EN_SET = {}; try { (root.RISO_DICCIONARIO || []).forEach(function (d) { String(d[1]).toLowerCase().split(/[^a-z']+/).forEach(function (w) { if (w) EN_SET[w] = 1; }); }); } catch (e) {} return EN_SET; }
+  function dist1(a, b) {   // distancia de edición <= 1 (inserción, borrado o cambio)
+    if (a === b) return true; var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  // Otra forma del mismo verbo («explico» frente a «explica», «explicas»): no es un error de tecleo.
+  function mismaRaiz(a, b) { var n = Math.min(a.length, b.length); return a.slice(0, n - 1) === b.slice(0, n - 1); }
+  function corrigeMarco(t, pos) {
+    if (pos > 2 || t.length < 7 || FONO_BASE.indexOf(t) >= 0 || enSet()[t]) return t;
+    for (var k = 0; k < FONO_BASE.length; k++) if (FONO_BASE[k].length >= 7 && dist1(t, FONO_BASE[k]) && !mismaRaiz(t, FONO_BASE[k])) return FONO_BASE[k];
+    return t;
+  }
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9@ ]+/g, ' ')
       .replace(/([a-z])\1{2,}/g, '$1')            // «holaaa», «cuantooo»
       .replace(/\s+/g, ' ').trim()
-      .split(' ').map(function (t) { return Object.prototype.hasOwnProperty.call(ABREV, t) ? ABREV[t] : corrigeFono(t); }).join(' ')
+      .split(' ').map(function (t, i) { return Object.prototype.hasOwnProperty.call(ABREV, t) ? ABREV[t] : corrigeMarco(corrigeFono(t), i); }).join(' ')
       .replace(/\b(como|que|cual) s (dice|dicen|escribe|pronuncia|traduce|usa|lee)\b/g, '$1 se $2')   // «cmo s dice vaso»
       .replace(/^(?:(?:necesito|quiero|quisiera|me gustaria|ocupo) saber|me (?:puedes|podrias) decir|sabes|dime|disculpa|una pregunta) (?=(?:como|que|cual|cuando|donde|por que) )/, '')   // «necesito saber cómo se dice…» (8 dic)
       .replace(/\s+/g, ' ').trim();
@@ -219,6 +236,9 @@
   var ORACION_EN = /(^|\s)(?:(?:i|you|he|she|we|they|it) (?:am|m|are|re|is|s|was|were|do|does|did|dont|doesnt|didnt|can|cant|will|wont|have|has|love|like|want|need)|im|youre|theyre|are you|is (?:he|she|it)|do you|does (?:he|she)|did you|can you)(?=\s|$)/;
   function responder(q) {
     var n = norm(q);
+    // «hola riso, soy de Colombia y trabajo en un call center...»: nombrar a Riso al saludar no es preguntar por Riso (9 dic 2026).
+    var sinVoc = n.replace(/^(?:(?:hola|oye|hey|buenas|buenos dias|buenas tardes|buenas noches)\s+)?riso\b\s*/, '');
+    if (sinVoc !== n && sinVoc.split(' ').length >= 4) n = sinVoc;
     if (!n || n.length > 400) return null;
     var meta = /\b(entrevista|entrevistas|viaje|viajar|trabajo|reunion|reuniones)\b/.test(n) && !/(como se dice|como digo|como le digo|traduc|significa|se escribe|pronuncia|necesito decir|quiero decir|tengo que decir|decir que)/.test(n);
     if ((LENGUA.test(n) && !meta) || AMBIGUA.test(n)) return null;
@@ -257,7 +277,7 @@
     }
     // «¿cómo contesto el teléfono en el trabajo?», «¿cómo pregunto dónde está mi puerta en el aeropuerto?»: piden FRASES de una
     // situación concreta, no información sobre la meta (trabajo/viaje). Que respondan las frases de situación (8 dic 2026).
-    if (mejor.nodo === 'goal' && /\b(como (pido|digo|hago|pregunto|saludo|contesto|respondo|atiendo|me despido|reservo|me presento)|que (digo|le digo|contesto|respondo))\b/.test(n)) return null;
+    if (mejor.nodo === 'goal' && /\b(como (pido|digo|hago|pregunto|saludo|contesto|respondo|atiendo|me despido|reservo|me presento)|que (digo|le digo|contesto|respondo)|(frases|expresiones|palabras) (me sirven|que me sirvan|para|utiles)|para (contestar|atender|responder|saludar))\b/.test(n)) return null;
     if (mejor.nodo === 'goal') {
       var mn = ' ' + n + ' ';
       mejor = { id: 'meta', nodo: /\b(trabaj|chamba|empleo|entrevist|oficina|reunion|correo)/.test(mn) ? 'goalWork' : /\b(viaj|vacacion|turismo|aeropuerto|hotel)/.test(mn) ? 'goalTravel' : 'goalTalk' };
@@ -354,7 +374,7 @@
   }
 
   // ---------- 4c. Temas de la academia (temas.js vía conocimiento.js): clase, ficha, curso y práctica concretos ----------
-  var VACIAS_T = ' y e o de del la el los las en con vs versus a the to un una para que como cuando uso usar se frases frase preguntas pregunta respuestas sujetos ejercicios verbo verbos tiempo ingles sobre mi me es son elegir bien depende algo cosas ';
+  var VACIAS_T = ' palabra palabras significa significado signifique quiere decir traduce traducir espanol y e o de del la el los las en con vs versus a the to un una para que como cuando uso usar se frases frase preguntas pregunta respuestas sujetos ejercicios verbo verbos tiempo ingles sobre mi me es son elegir bien depende algo cosas ';
   function tokensTema(s) { return norm(String(s).replace(/'/g, '')).split(' ').filter(function (t) { return t.length > 1 && VACIAS_T.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/s$/, '') : t; }).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
   var INDICE_T = null;
   // Cada tema se reconoce por su nombre (sin lo que va entre paréntesis) y por los nombres de sus ejercicios. Las palabras
@@ -380,6 +400,7 @@
     [/\b(reported speech|estilo indirecto|discurso indirecto)\b/, 'estilo-indirecto'], [/\b(voz pasiva|passive voice)\b/, 'voz-pasiva'], [/\b(verbos modales|modales|modal verbs)\b/, 'modales-obligacion']];
   // Formas de preguntar por un tema sin nombrarlo (3 dic 2026). Van después del filtro de frases en inglés. [regla, tema, excepción]
   var ALIAS_T2 = [
+    [/\b(palabras? (wh|interrogativas?)|preguntas? (con |de )?(palabras? )?wh|wh questions?)\b/, 'question-words'],
     [/\b(doesnt|doesn t|dont|don t)\b/, 'do-does', /\b(didnt|didn t)\b/],
     [/\b(pregunta|preguntas|preguntar|negar|niego|negativo|negativa|negacion|negaciones)\b.*\b(do|does)\b|\b(do|does)\b.*\b(pregunta|preguntas|preguntar|negar|negativo|negativa|negacion)\b/, 'do-does'],
     [/\b(am|is|are)\b.*\b(am|is|are)\b/, 'to-be-presente', /\b(there|was|were|ing)\b/],
@@ -431,7 +452,10 @@
     // «¿para qué sirve will?», «¿cuándo se pone the?»: la palabra en inglés por la que pregunta lleva a su tema.
     if (/\b(cuando uso|cuando se usa|cuando se pone|como se usa|como uso|para que sirve|para que se usa|explicame|que es|que significa|uso de)\b/.test(na)) {
       var CLAVE_T = { will: 'will-going-to', 'going to': 'will-going-to', can: 'can-cant', could: 'modales-posibilidad', might: 'modales-posibilidad', may: 'modales-posibilidad', must: 'modales-obligacion', should: 'modales-obligacion', the: 'a-an', an: 'a-an', some: 'some-any', any: 'some-any', much: 'much-many', many: 'much-many', since: 'since-for', for: 'since-for', there: 'there-is-are', this: 'this-that', that: 'this-that', these: 'this-that', those: 'this-that', do: 'do-does', does: 'do-does', did: 'pasado-regulares', was: 'was-were', were: 'was-were', wish: 'wish', although: 'conectores-contraste', however: 'conectores-avanzados', than: 'then-vs-than', then: 'then-vs-than', its: 'its-vs-its', your: 'your-vs-youre', too: 'to-too-two', lose: 'lose-vs-loose', say: 'say-vs-tell', tell: 'say-vs-tell', borrow: 'borrow-vs-lend', lend: 'borrow-vs-lend', bring: 'bring-vs-take', good: 'good-vs-well', well: 'good-vs-well', if: 'condicionales', used: 'used-to' };
-      var pal = na.match(/\b(going to|[a-z]+)\b/g) || [];
+      // 9 dic 2026: en «qué significa the weather is nice today» se pregunta por una FRASE, no por «the»: la palabra clave
+      // solo decide el tema si lo que sigue a la pregunta es corto (una o dos palabras: «para qué sirve will»).
+      var trasMarco = na.replace(/^.*?\b(cuando uso|cuando se usa|cuando se pone|como se usa|como uso|para que sirve|para que se usa|explicame|que es|que significa|uso de)\b\s*/, '').replace(/^(lo que significa|lo que es|el|la|los|las|un|una)\s+/, '');
+      var pal = trasMarco.split(' ').filter(Boolean).length <= 3 ? (na.match(/\b(going to|[a-z]+)\b/g) || []) : [];
       // «que significa look for / give up / turn on»: la partícula de un phrasal verb no decide el tema (8 dic 2026).
       var PARTIC = /^(for|to|up|on|off|out|in|at|with|about|by|down|over|back|away|into)$/, ESPW = /^(que|significa|es|el|la|los|las|de|del|uso|usa|usar|cuando|como|se|pone|para|sirve|explicame|un|una|y|o|con|en)$/;
       for (var pi = pal.length - 1; pi >= 0; pi--) { if (PARTIC.test(pal[pi]) && pi > 0 && !ESPW.test(pal[pi - 1])) break; var idc = CLAVE_T[pal[pi]]; if (idc) { var tc = K.temas.filter(function (t) { return t.id === idc; })[0]; if (tc) return tc; } }
@@ -640,7 +664,7 @@
     (dic || []).forEach(function (d) { String(d[1]).split('|').forEach(function (en) { var k = norm(en.replace(/^to /, '')); if (!k) return; (m[k] = m[k] || []); if (m[k].length < 3 && m[k].indexOf(d[2]) < 0) m[k].push(d[2]); }); });
     REV = { d: dic, m: m }; return m;
   }
-  var PIDE_SIGNIF = /^(?:(?:oye|hola|riso)\s+)*(?:que significa|que quiere decir|significado de|que es|what does|what is|como se dice|como se traduce|traduce|traduceme)\s+(?:la palabra\s+)?['"]?([a-z' -]{1,40}?)['"]?(?:\s+mean)?(?:\s+en espanol|\s+in spanish|\s+al espanol)?$|^['"]?([a-z' -]{1,40}?)['"]?\s+(?:que significa|que quiere decir|en espanol|significado)$/;
+  var PIDE_SIGNIF = /^(?:(?:oye|hola|riso)\s+)*(?:que significa|que quiere decir|significado de|que es|what does|what is|como se dice|como se traduce|traduce|traduceme)\s+(?:la palabra\s+)?['"]?([a-z' -]{1,40}?)['"]?(?:\s+mean)?(?:\s+en espanol|\s+in spanish|\s+al espanol)?$|^(?:(?:oye|y|hola|riso)\s+)*(?:eso de\s+|la palabra\s+|la frase\s+)?['"]?([a-z' -]{1,40}?)['"]?\s+(?:que significa|que quiere decir|en espanol|significado|que es(?: en espanol)?)$/;
   // «¿qué significa I am tired?»: sujeto + be + adjetivo de ESTADO (se traduce con estar). Solo adjetivos que en español van
   // con estar; los que van con tener (hungry, afraid) o ser no entran: mejor un «no sé» honesto que una traducción mala (8 dic).
   var ESTADO_EN = /^(tired|sick|ill|busy|ready|sad|angry|bored|worried|nervous|happy|sleepy|lost|scared|excited|confused|upset|stressed|surprised|married|alone|sure)$/;
@@ -721,8 +745,17 @@
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
     var mcont = continuoEn(w); if (mcont) return mcont;
     var lista = inverso(dic)[w];
-    if (!lista) return estadoEn(w, dic);
-    var wv = w.replace(/\b(it|that|what|he|she|there|let|who|where) s\b/g, "$1's").replace(/\b(don|doesn|didn|can|isn|aren|won) t\b/g, "$1't");   // «it's raining…» se muestra con apóstrofo (8 dic)
+    if (!lista) {
+      var est = estadoEn(w, dic); if (est) return est;
+      // 9 dic 2026: una palabra inglesa con una letra de más o de menos («hapy», «tirred»): se dice qué palabra se entendió,
+      // solo si hay UNA candidata a una letra de distancia, para que el alumno vea la corrección y no una adivinanza.
+      if (/^[a-z]{4,15}$/.test(w)) {
+        var inv = inverso(dic), cands = Object.keys(inv).filter(function (k) { return /^[a-z]+$/.test(k) && Math.abs(k.length - w.length) <= 1 && dist1(k, w); });
+        if (cands.length === 1) return { texto: 'Creo que quisiste escribir «' + cands[0] + '» (se escribe así). «' + cands[0] + '» significa «' + inv[cands[0]].join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: cands[0] } };
+      }
+      return null;
+    }
+    var wv = w.replace(/^i\b/, 'I').replace(/ i\b/g, ' I').replace(/\b(it|that|what|he|she|there|let|who|where) s\b/g, "$1's").replace(/\b(don|doesn|didn|can|isn|aren|won) t\b/g, "$1't");   // «it's raining…» se muestra con apóstrofo (8 dic)
     return { texto: '«' + wv + '» significa «' + lista.join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: wv } };
   }
 
