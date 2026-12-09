@@ -107,5 +107,13 @@ D.forEach(([q, f]) => { const r = S.fraseSimple(q); chk('D ' + q, txt(r).indexOf
   const r = S.responder(q); chk('E-academia ' + q, r && r.nodo === nodo, JSON.stringify(r));
 });
 
+// F) Preposiciones de tiempo (9 dic 2026, R12) y coincidencias falsas con el libro.
+[['es at night o in the night', /«at night»/], ['se dice in monday o on monday', /on Monday/], ['in the morning o on the morning', /«in the morning»/],
+ ['at 5 oclock o in 5 oclock', /at 5 o'clock/], ['in december o on december', /«in December»/], ['que preposicion va con christmas', /at Christmas/]].forEach(([q, re]) => {
+  const r = S.errorLibro(q); chk('F ' + q, re.test(txt(r)) && !/good at|mathematics/.test(txt(r)), txt(r).slice(0, 140) || 'null');
+});
+{ const r = S.errorLibro('esta bien dicho she doesnt like coffee'); chk('F confirma SU frase', /coffee/.test(txt(r)) && !/^Casi/.test(txt(r)) && !/«She doesn't like tea\.» está bien/.test(txt(r)), txt(r).slice(0, 140)); }
+{ const r = S.errorLibro('esta bien dicho she dont work on sundays'); chk('F mayúscula en días', /on Sundays/.test(txt(r)), txt(r).slice(0, 160)); }
+
 console.log('riso-construccion: ' + ok + ' bien, ' + mal.length + ' mal');
 if (mal.length) { mal.forEach(m => console.log('  ✗ ' + m)); process.exit(1); }

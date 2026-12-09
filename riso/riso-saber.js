@@ -813,7 +813,7 @@
       // 9 dic 2026 (pedido de Leo: preposiciones y construcción). Combinaciones fijas que NO dependen del resto de la frase:
       // se corrige solo esa parte y se devuelve la frase del alumno, no otra frase del libro. Cada una tiene prueba en
       // tools/tests/riso-construccion.test.js, con casos que deben corregirse y casos correctos que NO se deben tocar.
-      var finF = function (x) { x = x.replace(/\s+/g, ' ').trim().replace(/\b(english|spanish|french|german|portuguese|italian|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); }).replace(/\bi\b/g, 'I').replace(/\bi'm\b/g, "I'm").replace(/^./, function (c) { return c.toUpperCase(); }); return /[.!?]$/.test(x) ? x : x + (/^(do|does|did|can|could|will|would|should|is|are|am|was|were|have|has)\b/i.test(x) ? '?' : '.'); };
+      var finF = function (x) { x = x.replace(/\s+/g, ' ').trim().replace(/\b(english|spanish|french|german|portuguese|italian|monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/g, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); }).replace(/\bi\b/g, 'I').replace(/\bi'm\b/g, "I'm").replace(/^./, function (c) { return c.toUpperCase(); }); return /[.!?]$/.test(x) ? x : x + (/^(do|does|did|can|could|will|would|should|is|are|am|was|were|have|has)\b/i.test(x) ? '?' : '.'); };
       var PREP = [
         [/\b(depend|depends|depended|depending) of\b/, '$1 on', '«depend» va con «on»: depend on, no depend of.', 31],
         [/(\b(?:am|is|are|was|were|'m|'s|'re|m|s|re|be|been|get|got|getting) )?\b(married|marry|marries) with\b(?= (him|her|me|you|them|a|an|my|his|your|the|someone|somebody)\b)(?! (a|an) (son|daughter|baby|kid|child)\b)/, function (m, be, v) { return be ? be + v + ' to' : v; }, 'Se dice «married to» alguien, y «marry» va sin preposición (She married him).', 33],
@@ -878,7 +878,7 @@
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
       var r4 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+don't\b/.exec(fr);
-      if (r4) { var x65 = ix.l.filter(function (x) { return x.e[0] === 65; })[0]; if (x65) return { texto: 'Casi. Con he, she o it se usa «doesn\'t»: «' + r4[1] + ' doesn\'t», no «' + r4[1] + ' don\'t». Y después de doesn\'t el verbo va sin -s: «' + fr.slice(r4.index).replace(/don't/, "doesn't").replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x65.e[5], ej: [[x65.e[3], x65.e[4]]], tipo: 'libro', n: 65, capitulo: x65.e[1], correcta: x65.e[3] }; }
+      if (r4) { var x65 = ix.l.filter(function (x) { return x.e[0] === 65; })[0]; if (x65) return { texto: 'Casi. Con he, she o it se usa «doesn\'t»: «' + r4[1] + ' doesn\'t», no «' + r4[1] + ' don\'t». Y después de doesn\'t el verbo va sin -s: «' + finF(fr.slice(r4.index).replace(/don't/, "doesn't")) + '» ' + x65.e[5], ej: [[x65.e[3], x65.e[4]]], tipo: 'libro', n: 65, capitulo: x65.e[1], correcta: x65.e[3] }; }
       if (r1) { var x5 = ix.l.filter(function (x) { return x.e[0] === 5; })[0]; if (x5) { var art = /^[aeiou]/.test(r1[2]) ? 'an' : 'a'; return { texto: 'Casi. Con profesiones se necesita a o an: «' + r1[0].replace(r1[2], art + ' ' + r1[2]).replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x5.e[5] + ' Se usa «an» cuando la profesión empieza con sonido de vocal (an engineer, an architect).', ej: [[x5.e[3], x5.e[4]]], tipo: 'libro', n: 5, capitulo: x5.e[1], correcta: x5.e[3] }; } }
       if (/\bhow many years\b/.test(fr) && /\b(have|has)\b/.test(fr)) { var x1 = ix.l.filter(function (x) { return x.e[0] === 1; })[0]; if (x1) return { texto: 'Para preguntar la edad se dice «How old are you?» (o «How old is he?»), no «How many years do you have?». ' + x1.e[5] + ' Y se responde igual: «I\'m 30 years old.»', ej: [['How old are you? I\'m 25.', '¿Cuántos años tienes? Tengo 25.']], tipo: 'libro', n: 1, capitulo: x1.e[1], correcta: 'How old are you?' }; }
     }
@@ -897,7 +897,14 @@
     // 2) diferencia entre dos palabras corregidas por el libro
     if (!mejor && /\b(diferencia|diferencias|vs|versus|o|cual uso|cuando uso|se usa)\b/.test(n)) {
       var w = n.split(' ');
-      ix.l.forEach(function (x) { var h = x.dif.filter(function (d) { return w.indexOf(d) >= 0; }).length; if (h >= 2 && h > ms) { ms = h; mejor = x; modo = 'par'; } });
+      var FUNC = /^(in|on|at|to|of|for|by|with|from|the|a|an|is|are|am|was|were|do|does|did|have|has|i|you|he|she|it|we|they|my|your|me)$/;
+      ix.l.forEach(function (x) {
+        var hits = x.dif.filter(function (d) { return w.indexOf(d) >= 0; }), h = hits.length;
+        // 9 dic 2026: si solo coinciden preposiciones o palabras funcionales («at» / «in»), el ejemplo del libro tiene que
+        // compartir además una palabra de contenido con la pregunta; si no, «at night o in the night» acababa en «good at».
+        if (h >= 2 && hits.every(function (d) { return FUNC.test(d); }) && !x.si.concat(x.no).some(function (t) { return !FUNC.test(t) && t.length > 2 && w.indexOf(t) >= 0; })) return;
+        if (h >= 2 && h > ms) { ms = h; mejor = x; modo = 'par'; }
+      });
     }
     // 3) frase en español del libro
     if (!mejor && /\b(como se dice|como digo|como le digo|traduce|traduceme|en ingles)\b/.test(n)) {
@@ -916,7 +923,8 @@
     var numQ = (/\d+/.exec(raw) || [])[0];
     if (numQ && /\d/.test(e[3])) { numU = numQ; }
     if (numU && /\d/.test(e[3])) { var nb = (/\d+/.exec(e[4]) || [])[0]; if (nb) { e[3] = e[3].replace(nb, numU); e[4] = e[4].replace(nb, numU); e[2] = e[2].replace(nb, numU); } }
-    if (modo === 'si') txt = 'Sí, «' + e[3] + '» está bien dicho. Ojo con el error más común aquí: decir «' + e[2] + '». ' + e[5];
+    if (modo === 'si' && !mejor.exacta) { var suya = en.join(' ').replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); }).replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/g, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); }); txt = 'Sí, tu frase «' + suya + (/[.!?]$/.test(suya) ? '' : '.') + '» está bien en ese punto. Ojo con el error más común con esta estructura: decir «' + e[2] + '». ' + e[5]; }
+    else if (modo === 'si') txt = 'Sí, «' + e[3] + '» está bien dicho. Ojo con el error más común aquí: decir «' + e[2] + '». ' + e[5];
     else if (modo === 'es') txt = '«' + e[4] + '» se dice «' + e[3] + '». Un error muy común es decir «' + e[2] + '». ' + e[5];
     else if (modo === 'par') txt = 'El Profe Leo lo explica con este ejemplo: se dice «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
     else if (mejor.exacta) txt = 'Casi. Lo correcto es «' + e[3] + '» y no «' + e[2] + '». ' + e[5];
@@ -929,6 +937,36 @@
   // «embarrassed es embarazada?». Envoltura de errorLibroBase: varias opciones entre comillas, fragmentos cortos sin palabras
   // funcionales (por la combinación equivocada del libro), did/didn't + pasado y falsos amigos del capítulo «Palabras confundidas».
   var PASADOS = { went: 'go', saw: 'see', ate: 'eat', bought: 'buy', did: 'do', had: 'have', made: 'make', took: 'take', came: 'come', gave: 'give', got: 'get', said: 'say', told: 'tell', knew: 'know', thought: 'think', found: 'find', left: 'leave', felt: 'feel', wrote: 'write', ran: 'run', began: 'begin', drank: 'drink', slept: 'sleep', spoke: 'speak', met: 'meet', paid: 'pay', sent: 'send', brought: 'bring', taught: 'teach', sat: 'sit', stood: 'stand', heard: 'hear', lost: 'lose', won: 'win', forgot: 'forget', understood: 'understand', drove: 'drive', flew: 'fly', swam: 'swim', sang: 'sing', woke: 'wake', worked: 'work', played: 'play', watched: 'watch', wanted: 'want', called: 'call', liked: 'like', lived: 'live', studied: 'study', finished: 'finish', arrived: 'arrive', cooked: 'cook', visited: 'visit', needed: 'need', used: 'use', tried: 'try', cried: 'cry', stopped: 'stop', opened: 'open', closed: 'close', danced: 'dance', listened: 'listen', talked: 'talk', walked: 'walk' };
+  // ---------- Preposiciones de tiempo (9 dic 2026): «at night o in the night», «in monday o on monday» ----------
+  // Tabla revisada: la palabra de tiempo decide la preposición. Solo responde si la pregunta nombra la palabra y duda entre
+  // in, on y at; si no la reconoce, no responde (sigue el resto de Riso).
+  var PREP_T = [
+    [/\b(night|nights)\b/, 'at night', 'La noche en general va con «at»: at night. Pero una noche concreta va con «on»: on Friday night.'],
+    [/\bmidnight\b/, 'at midnight', 'Las horas y los momentos puntuales van con «at»: at midnight, at noon, at 5 o\'clock.'],
+    [/\bnoon\b/, 'at noon', 'Los momentos puntuales van con «at»: at noon, at midnight.'],
+    [/\b(morning|afternoon|evening)\b/, 'in the $1', 'Las partes del día van con «in the»: in the morning, in the afternoon, in the evening (pero at night).'],
+    [/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/, 'on $1', 'Los días de la semana van con «on»: on Monday, on Fridays.'],
+    [/\bweekends?\b/, 'on the weekend', '«On the weekend» es lo normal en Estados Unidos; en el Reino Unido se dice «at the weekend». Las dos son correctas.'],
+    [/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/, 'in $1', 'Los meses van con «in»: in December. Una fecha exacta va con «on»: on December 25th.'],
+    [/\b(summer|winter|spring|fall|autumn)\b/, 'in $1', 'Las estaciones van con «in»: in summer, in the winter.'],
+    [/\bbirthday\b/, 'on my birthday', 'Un día concreto, como tu cumpleaños, va con «on»: on my birthday.'],
+    [/\bchristmas day\b/, 'on Christmas Day', 'Un día concreto va con «on»: on Christmas Day. Las fiestas en general van con «at»: at Christmas.'],
+    [/\bchristmas\b/, 'at Christmas', 'Las fiestas como periodo van con «at»: at Christmas. El día exacto va con «on»: on Christmas Day.'],
+    [/\b(\d{1,2}) ?(o ?clock|am|pm)\b/, 'at $1 $2', 'Las horas van con «at»: at 5 o\'clock, at 7 pm.']
+  ];
+  function prepTiempo(q) {
+    var n = norm(q).replace(/o clock/g, 'oclock');
+    var dudas = (n.match(/\b(in|on|at)\b/g) || []);
+    var pidePrep = /\bpreposicion(es)?\b/.test(n);
+    if (!pidePrep && (dudas.length < 2 || !/\b(o|or|cual|se dice|es|correcto|uso|va)\b/.test(n))) return null;
+    n = n.replace(/oclock/g, 'o clock');
+    for (var i = 0; i < PREP_T.length; i++) {
+      var m = PREP_T[i][0].exec(n); if (!m) continue;
+      var bien = n.replace(/[\s\S]*/, '') + PREP_T[i][1].replace(/\$1/g, function () { var w = m[1] || ''; return /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w; }).replace(/\$2/g, m[2] === 'o clock' ? "o'clock" : (m[2] || ''));
+      return { texto: (/weekend/.test(bien) ? '' : 'Se dice «' + bien + '». ') + PREP_T[i][2], tipo: 'regla', correcta: bien };
+    }
+    return null;
+  }
   function errorLibro(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
     var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
@@ -943,6 +981,7 @@
       }
       if (buenas.length) return buenas[0];
     }
+    var pt = prepTiempo(q); if (pt) return pt;
     var base = errorLibroBase(q, E);
     if (base) return base;
     var en = tokEn(citas.length ? citas[0] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));

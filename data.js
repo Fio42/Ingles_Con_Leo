@@ -6343,7 +6343,7 @@ const SPEAKING_BANK = {
       { id:'s-principiante-m300-2', sentence:"I ride my bicycle every morning.", translation:"Ando en bicicleta todas las mañanas.", audioFile:'audio/miembros300/s-principiante-m300-2.mp3' },
       { id:'s-principiante-m300-3', sentence:"We ate cake at the party.", translation:"Comimos pastel en la fiesta.", audioFile:'audio/miembros300/s-principiante-m300-3.mp3' },
       { id:'s-principiante-m300-4', sentence:"It is snowing outside today.", translation:"Está nevando afuera hoy.", audioFile:'audio/miembros300/s-principiante-m300-4.mp3' },
-      { id:'s-principiante-m300-5', sentence:"My brother is ten years old.", translation:"Mi hermano tiene diez años.", audioFile:'audio/miembros300/s-principiante-m300-5.mp3' }
+      { id:'s-principiante-m300-5', sentence:"My sister is eight years old.", translation:"Mi hermana tiene ocho años.", audioFile:'audio/miembros300/s-principiante-m300-5b.mp3' }
     ]
   ],
   facil: [
@@ -6411,10 +6411,10 @@ const SPEAKING_BANK = {
       { id:'s-facil10-3', sentence:"The bus was late this morning.", translation:"El bus llegó tarde esta mañana.", audioFile:'audio/a1/a1speaking-027.mp3' }
     ],
     [
-      { id:'s-facil-m300-1', sentence:"The waiter brought us the menu right away.", translation:"El mesero nos trajo el menú de inmediato.", audioFile:'audio/miembros300/s-facil-m300-1.mp3' },
+      { id:'s-facil-m300-1', sentence:"The waiter asked us what we wanted to drink.", translation:"El mesero nos preguntó qué queríamos tomar.", audioFile:'audio/miembros300/s-facil-m300-1b.mp3' },
       { id:'s-facil-m300-2', sentence:"My commute takes about forty minutes.", translation:"Mi trayecto al trabajo dura unos cuarenta minutos.", audioFile:'audio/miembros300/s-facil-m300-2.mp3' },
       { id:'s-facil-m300-3', sentence:"Please send me the invoice by email.", translation:"Por favor envíame la factura por correo.", audioFile:'audio/miembros300/s-facil-m300-3.mp3' },
-      { id:'s-facil-m300-4', sentence:"We offer free delivery on weekends.", translation:"Ofrecemos envío gratis los fines de semana.", audioFile:'audio/miembros300/s-facil-m300-4.mp3' }
+      { id:'s-facil-m300-4', sentence:"Our store is open late on Fridays.", translation:"Nuestra tienda abre hasta tarde los viernes.", audioFile:'audio/miembros300/s-facil-m300-4b.mp3' }
     ]
   ],
   medio: [
@@ -6445,7 +6445,7 @@ const SPEAKING_BANK = {
     [
       { id:"s-medio7-1", sentence:"The house was built fifty years ago.", translation:"La casa fue construida hace cincuenta años.", audioFile:"audio/b1/b1speaking-015.mp3" },
       { id:"s-medio7-2", sentence:"He must be exhausted after the exam.", translation:"Él debe estar agotado después del examen.", audioFile:"audio/b1/b1speaking-016.mp3" },
-      { id:"s-medio7-3", sentence:"Despite the traffic, we arrived on time.", translation:"A pesar del tráfico, llegamos a tiempo.", audioFile:"audio/b1/b1speaking-017.mp3" }
+      { id:"s-medio7-3", sentence:"Despite the rain, the concert started on time.", translation:"A pesar de la lluvia, el concierto empezó a tiempo.", audioFile:"audio/b1/b1speaking-017b.mp3" }
     ]
   ,
 
