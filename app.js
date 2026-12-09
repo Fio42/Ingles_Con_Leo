@@ -10,6 +10,23 @@
    leo.ux19), ?ux19=0 lo apaga. Apagado para todos los demás: sin la clase html.ux19 nada de lo que cuelga de ella se aplica. */
 (function(){ try{ var m = /[?&]ux19=(0|1)\b/.exec(location.search); if(m) localStorage.setItem('leo.ux19', m[1]); if(localStorage.getItem('leo.ux19') === '0') document.documentElement.classList.add('ux-antes'); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){} })();
 function leoUx19(){ return document.documentElement.classList.contains('ux19'); }
+/* Prototipo ux19 (apagado salvo ?ux19=1, 9 dic): en la portada del celular el formulario de contacto queda detrás de un botón
+   «Escribir un mensaje» (unos 450 px menos). El formulario es el mismo, con sus campos y su envío; solo se despliega al tocar. */
+(function(){
+  try{
+    if(!leoUx19() || !/^\/?(index\.html)?$/.test(location.pathname.replace(/^\/+/, '/').replace(/^\//, ''))) return;
+    const listo = () => {
+      const f = document.getElementById('contactForm');
+      if(!f || f.dataset.ux19 || !window.matchMedia('(max-width:899px)').matches) return;
+      f.dataset.ux19 = '1'; f.hidden = true; f.style.display = 'none';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hm-btn hm-btn-primary ux19-contacto';
+      b.textContent = 'Escribir un mensaje'; b.setAttribute('aria-controls', 'contactForm'); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => { f.hidden = false; f.style.display = ''; b.remove(); const c = f.querySelector('input,textarea'); if(c) c.focus(); try{ trackLeoEvent('contacto_desplegado', { proto:1 }); }catch(e){} });
+      f.parentNode.insertBefore(b, f);
+    };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
+  }catch(e){}
+})();
 
 
 /* Fase 4: cantidad + palabra con singular/plural correcto («1 ejercicio», «2 ejercicios»). Usar en todo texto armado con un número. */
