@@ -660,6 +660,10 @@
     var w = (m[1] || m[2] || '').replace(/^(the|a|an|to)\s+/, '').trim(); if (!w) return null;
     // «¿qué significa I am hungry / I'm fine / I am tired?» (9 dic 2026): estados de todos los días. Muchos en español
     // se dicen con «tener» (hambre, frío, miedo) o con «estar»; por eso se responde con una tabla revisada, no palabra por palabra.
+    // «it is raining», «it's cold», «it's sunny»: el clima en español va con «hace», «está» o «hay» (9 dic 2026).
+    var mc = /^it(?: is|'?s| s)(?: (very|so|really))? ([a-z]+)(?: today| now| outside)?$/.exec(w);
+    var CLIMA = { raining: 'Está lloviendo', snowing: 'Está nevando', cold: 'Hace {m}frío', hot: 'Hace {m}calor', sunny: 'Hace sol', windy: 'Hace {m}viento', cloudy: 'Está nublado', warm: 'Hace calorcito', foggy: 'Hay niebla', humid: 'Está húmedo', cool: 'Está fresco' };
+    if (mc && CLIMA[mc[2]]) { var fc = CLIMA[mc[2]].replace('{m}', mc[1] ? 'mucho ' : '') + (/ today$/.test(w) ? ' hoy' : / now$/.test(w) ? ' ahora' : / outside$/.test(w) ? ' afuera' : ''); var ingc = w.replace(/^it(?: is|'?s| s)/, /^it is/.test(w) ? 'It is' : "It's"); return { texto: '«' + ingc + '» significa «' + fc + '».' + (/^Hace/.test(fc) ? ' Ojo: en inglés el clima se dice con «it is», no con «make».' : ''), tipo: 'frase', palabra: { en: ingc } }; }
     var mi = /^i(?: am|'?m| m)(?: (very|so|really))? ([a-z]+)$/.exec(w);
     if (mi && ESTADOS_I[mi[2]]) { var es0 = ESTADOS_I[mi[2]], muy0 = mi[1] ? (es0[1] === 'tener' ? (es0[2] === 'o' ? 'mucho ' : 'mucha ') : 'muy ') : ''; var fr0 = es0[0].replace('{m}', muy0), ing0 = w.replace(/^i(?: am|'?m| m)\b/, /^i am\b/.test(w) ? 'I am' : "I'm"); return { texto: '«' + ing0 + '» significa «' + fr0 + '».' + (es0[1] === 'tener' ? ' Ojo: en español se dice con «tener», pero en inglés se usa to be: I am ' + mi[2] + '.' : ''), tipo: 'frase', palabra: { en: ing0 } }; }
     // «¿qué significa gato?» o «¿cómo se dice gato?» son preguntas en español: no se responden como inglés
