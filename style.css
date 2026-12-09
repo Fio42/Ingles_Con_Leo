@@ -72,7 +72,7 @@ header{
 .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;position:relative;}
 .logo{display:flex;align-items:center;gap:8px;font-family:'Baloo 2','Baloo Fallback','Baloo Fallback Roboto',sans-serif;font-weight:700;font-size:1.28rem;color:var(--ink);flex-shrink:0;}
 .logo .leo{color:var(--blue);}
-.logo-mark{width:34px;height:34px;flex-shrink:0;object-fit:contain;border-radius:50%;background:#F5A524;}
+.logo-mark{width:34px;height:34px;flex-shrink:0;object-fit:contain;border-radius:9px;background:transparent;}   /* 9 dic 2026: logo de la marca (marca.png) en lugar del avatar */
 .nav-links{display:none;gap:26px;font-weight:600;font-size:0.96rem;color:var(--ink-soft);}
 .nav-links a:hover{color:var(--ink);}
 .nav-links a.current{color:var(--blue);}

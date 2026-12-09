@@ -2003,7 +2003,7 @@ function computeCycleState(progress, bankIds, tailSize){
 // se van a jugar. Primero los que faltan del ciclo actual (barajados); si
 // no alcanzan, se completa con un ciclo nuevo barajado que no repite los
 // que acaban de tocar en esta misma sesion.
-function pickCycleItems(items, state, targetCount){
+function pickCycleItems(items, state, targetCount, prior){
   const total = items.length;
   const target = Math.min(targetCount, total);
   const tail = new Set(state.lastTail);
@@ -2015,6 +2015,7 @@ function pickCycleItems(items, state, targetCount){
   remaining = freshStart
     ? shuffleArray(remaining.filter(i => !tail.has(i.id))).concat(shuffleArray(remaining.filter(i => tail.has(i.id))))
     : shuffleArray(remaining);
+  if(prior && prior.size) remaining = remaining.filter(i => prior.has(i.id)).concat(remaining.filter(i => !prior.has(i.id)));   // lo nunca acertado primero (orden estable dentro de cada grupo)
   if(remaining.length >= target) return remaining.slice(0, target);
   // Faltan menos de los que pide la sesion: se termina el ciclo con lo que
   // queda y se completa con un ciclo nuevo barajado, sin repetir lo que
@@ -5500,6 +5501,33 @@ function pickStartRouteItems(level, topics, perTopic, excludeIds){
    vez que el usuario solo esta mirando/cambiando la duracion: esta
    funcion no guarda nada en localStorage, se puede llamar las veces
    que haga falta. */
+/* «Un paso más» (9 dic 2026): para quien ya resolvió casi todo el banco de Gramática de su nivel.
+   Antes de ofrecer ejercicios del nivel siguiente se COMPRUEBA el dominio con datos: 85 % del banco acertado alguna vez
+   y 80 % de aciertos en sus últimas 40 respuestas de ese banco (mínimo 30). Si cumple, hasta un tercio de la Gramática
+   de la sesión sale del nivel siguiente, marcada como de otro nivel (no cambia su nivel ni su porcentaje).
+   Si agotó el banco pero NO domina, no sube: el ciclo nuevo empieza por lo que todavía no ha acertado nunca. */
+const PASO_MAS_COBERTURA = 0.85, PASO_MAS_ACIERTO = 0.8, PASO_MAS_VENTANA = 40, PASO_MAS_MINIMO = 30;
+function planDominioNivel(level, p){
+  const bank = (PLAN_BANK_BY_SKILL.gramatica && PLAN_BANK_BY_SKILL.gramatica[level]) ? memberBankItems('gramatica', PLAN_BANK_BY_SKILL.gramatica[level]) : [];
+  if(!bank.length) return null;
+  const ids = new Set(bank.map(i => i.id));
+  const acertados = new Set(), fallados = new Set(), ultimas = [];
+  ((p && p.sessions) || []).slice().sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0)).forEach(se => (se.results || []).forEach(r => {
+    if(!r || !ids.has(r.itemId) || (r.isCorrect !== true && r.isCorrect !== false)) return;
+    if(r.isCorrect) acertados.add(r.itemId); else fallados.add(r.itemId);
+    ultimas.push(r.isCorrect);
+  }));
+  const recientes = ultimas.slice(-PASO_MAS_VENTANA);
+  const acierto = recientes.length ? recientes.filter(Boolean).length / recientes.length : 0;
+  const cobertura = acertados.size / ids.size;
+  const orden = ['principiante', 'facil', 'medio', 'avanzado'];
+  const next = orden[orden.indexOf(level) + 1] || null;
+  const nextOk = !!(next && PLAN_BANK_BY_SKILL.gramatica[next] && PLAN_BANK_BY_SKILL.gramatica[next].length);
+  const domina = cobertura >= PASO_MAS_COBERTURA && recientes.length >= PASO_MAS_MINIMO && acierto >= PASO_MAS_ACIERTO;
+  // Pendientes: nunca acertados (primero los que ya falló).
+  const pendientes = new Set(bank.filter(i => !acertados.has(i.id)).map(i => i.id));
+  return { level, total: ids.size, acertados: acertados.size, cobertura, acierto, respuestas: recientes.length, domina, next: (domina && nextOk) ? next : null, pendientes, fallados };
+}
 function computePlanSelection(level, targetCount, opts){
   const p = loadProgress();
   // ?micro=<id>: el foco es ese microtema (solo si está activo y tiene ejercicios en este nivel); implica su tema y familia.
@@ -5674,7 +5702,27 @@ function computePlanSelection(level, targetCount, opts){
     }
   }catch(e){ strong = null; }
 
-  return { mistakeCount, bySkill, focus, strong };
+  // «Un paso más» solo en el Plan normal (sin tema pedido ni ruta inicial).
+  let pasoMas = null, dominio = null;
+  try{
+    if(!focus || !(focus.chosen || focus.startRoute || focus.temaOnly || focus.temaLevel)){
+      dominio = planDominioNivel(level, p);
+      if(dominio && dominio.next){
+        const usados = ((focus && (focus.skill || 'gramatica') === 'gramatica') ? focus.count : 0) + (strong ? strong.count : 0);
+        const want = targetCount >= 12 ? 3 : targetCount >= 7 ? 2 : 1;
+        // Como domina la Gramática de su nivel, el reparto le da pocos cupos: se piden prestados a la habilidad con más (sin dejarla en 0).
+        while((bySkill.gramatica || 0) - usados < want){
+          const donor = skills.filter(sk => sk !== 'gramatica' && (!focus || sk !== focus.skill) && (bySkill[sk] || 0) > 1).sort((a,b)=> (bySkill[b]||0) - (bySkill[a]||0))[0];
+          if(!donor) break;
+          bySkill[donor]--; bySkill.gramatica = (bySkill.gramatica || 0) + 1;
+        }
+        const count = Math.min(want, (bySkill.gramatica || 0) - usados);
+        if(count > 0) pasoMas = { level: dominio.next, count, acierto: Math.round(dominio.acierto * 100), cobertura: Math.round(dominio.cobertura * 100) };
+      }
+    }
+  }catch(e){ pasoMas = null; dominio = null; }
+
+  return { mistakeCount, bySkill, focus, strong, pasoMas, dominio };
 }
 
 // % de aciertos que usa el Plan para repartir cupos: el "ahora" del
@@ -5742,10 +5790,18 @@ function buildPlanPool(level, selection){
   // Lo que ya domina: ejercicios de esa familia (no cuentan como refuerzo ni como foco de la sesión).
   const strongEntries = selection.strong ? shuffleArray(planStrongCandidates(level, selection.strong.familyId, alreadyIn)).slice(0, selection.strong.count).map(item => ({ kind:'grammar', item, strongReview:true })) : [];
   strongEntries.forEach(e=>{ entries.push(e); alreadyIn.add(e.item.id); });
+  let pasoEntries = [];
+  if(selection.pasoMas){
+    const nb = memberBankItems('gramatica', PLAN_BANK_BY_SKILL.gramatica[selection.pasoMas.level]);
+    const ncy = computeCycleState(loadProgress(), nb.map(i => i.id), Math.min(selection.pasoMas.count, Math.floor(nb.length / 3)));
+    pasoEntries = pickCycleItems(nb.filter(i => !alreadyIn.has(i.id)), ncy, selection.pasoMas.count)
+      .map(item => ({ kind:'grammar', item, cl: selection.pasoMas.level, pasoMas: selection.pasoMas.level }));
+    pasoEntries.forEach(e=>{ entries.push(e); alreadyIn.add(e.item.id); });
+  }
   DASH_SKILLS.forEach(sk=>{
     let count = selection.bySkill[sk] || 0;
     if(sk === focusSkill) count -= focusEntries.length;
-    if(sk === 'gramatica') count -= strongEntries.length;
+    if(sk === 'gramatica') count -= strongEntries.length + pasoEntries.length;
     if(count <= 0) return;
     // Mazo barajado del banco del nivel (el mismo de las sesiones de Miembros): primero los
     // ejercicios que la cuenta todavia no ha resuelto en el ciclo actual, y solo cuando el
@@ -5757,7 +5813,9 @@ function buildPlanPool(level, selection){
     const tailSize = Math.min(count, Math.floor(bankItems.length / 3));
     const cycle = computeCycleState(loadProgress(), bankItems.map(i => i.id), tailSize);
     const candidates = bankItems.filter(item => !alreadyIn.has(item.id));
-    const picked = pickCycleItems(candidates, cycle, count);
+    // Ya recorrió todo el banco y todavía no lo domina: el ciclo nuevo empieza por lo que nunca ha acertado.
+    const prior = (sk === 'gramatica' && cycle.cycles >= 1 && selection.dominio && !selection.dominio.domina) ? selection.dominio.pendientes : null;
+    const picked = pickCycleItems(candidates, cycle, count, prior);
     if(picked.length < count) picked.push(...bankItems.filter(item => picked.indexOf(item) === -1).slice(0, count - picked.length));
     picked.forEach(item=>{ alreadyIn.add(item.id); entries.push({ kind: PLAN_SKILL_TO_KIND[sk], item }); });
   });
@@ -5772,10 +5830,12 @@ function summarizePlanSelection(selection){
   if(selection.mistakeCount > 0) groups.push({ label:'Repaso de errores', count: selection.mistakeCount });
   if(selection.focus) groups.push({ label: selection.focus.startRoute ? 'Gramática esencial de tu nivel' : 'Refuerzo: ' + selection.focus.label, count: selection.focus.count });
   if(selection.strong) groups.push({ label: 'Lo que ya dominas: ' + selection.strong.label, count: selection.strong.count });
+  if(selection.pasoMas) groups.push({ label: 'Un paso más: Gramática de nivel ' + ((LEVEL_META[selection.pasoMas.level] || {}).label || selection.pasoMas.level), count: selection.pasoMas.count });
   DASH_SKILLS.forEach(sk=>{
     let count = selection.bySkill[sk] || 0;
     if(selection.focus && sk === (selection.focus.skill || 'gramatica')) count -= selection.focus.count;
     if(selection.strong && sk === 'gramatica') count -= selection.strong.count;
+    if(selection.pasoMas && sk === 'gramatica') count -= selection.pasoMas.count;
     if(count > 0) groups.push({ label: SKILL_LABELS[sk], count });
   });
   return groups;
@@ -5925,6 +5985,7 @@ function renderPlanIntro(container, opts){
           : currentSelection.focus.chosen
           ? `<p class="plan-focus-note">Hoy tu sesión se enfoca en <b>${currentSelection.focus.label}</b>, junto con tus errores pendientes.</p>`
           : `<p class="plan-focus-note">Incluye refuerzo de <b>${currentSelection.focus.label}</b>, tu punto a reforzar según <a href="progreso.html#diagnostico">tu diagnóstico</a>.</p>`) : ''}
+        ${currentSelection.pasoMas ? `<p class="plan-focus-note" data-honest="paso-mas"><b>Un paso más.</b> Ya acertaste el ${currentSelection.pasoMas.cobertura}% de la Gramática de tu nivel y llevas un ${currentSelection.pasoMas.acierto}% de aciertos en tus últimas respuestas. Hoy incluimos ${currentSelection.pasoMas.count} ${currentSelection.pasoMas.count === 1 ? 'ejercicio' : 'ejercicios'} de nivel ${LEVEL_META[currentSelection.pasoMas.level].label} para que sigas avanzando. Tu nivel guardado no cambia.</p>` : ''}
         <ul class="plan-preview-list">
           ${groups.length ? groups.map(g=>`<li><span>${g.label}</span><b>${g.count} ${g.count===1?'ejercicio':'ejercicios'}</b></li>`).join('') : '<li><span>Sesión equilibrada para tu nivel</span></li>'}
         </ul>
@@ -6026,6 +6087,8 @@ function planHonestNoteHtml(entry, level, idx){
     ? `<p class="plan-focus-note" data-honest="solo-tema">Sesión solo de <b>${entry.focusLabel}</b>: ${entry.focusTotal} ${entry.focusTotal === 1 ? 'ejercicio' : 'ejercicios'}, todos los que hay de este tema por ahora. No la completamos con otros temas.</p>` : '';
   if(entry.focusOtherLevel && entry.focusOtherLevel !== level)
     return only + `<p class="plan-focus-note" data-honest="otro-nivel"><b>${entry.focusLabel}</b> todavía no tiene ejercicios en tu nivel (${nm(level)}). Practicas con ejercicios de nivel ${nm(entry.focusOtherLevel)}. Tu nivel guardado no cambia.</p>`;
+  if(entry.pasoMas && entry.pasoMas !== level)
+    return `<p class="plan-focus-note" data-honest="paso-mas">Un paso más: este ejercicio es de nivel ${nm(entry.pasoMas)}. Tu nivel guardado no cambia.</p>`;
   if(entry.focusFamilyFill)
     return `<p class="plan-focus-note" data-honest="familia"><b>${entry.focusLabel}</b>: ya usamos los ejercicios de ese tema que hay para hoy. Este es otro ejercicio de su misma familia (${entry.focusFamilyLabel}).</p>`;
   if(entry.focusAsked)
@@ -6057,7 +6120,7 @@ function runPlanSessionCore({ container, level, pool, onExit, onAnother, temaKey
     container.innerHTML = '';
     container.appendChild(wrap);
     renderMixItemInto(card, entry, (isCorrect, extra)=>{
-      results.push(Object.assign({ itemId: entry.item.id, isCorrect, skill: PLAN_KIND_TO_SKILL[entry.kind], por: entry.reviewOrigin ? 'e' : entry.strongReview ? 'd' : entry.focusLabel ? 'f' : 'n' }, entry.cl ? { cl: entry.cl } : null, (entry.focusOtherLevel && entry.focusOtherLevel !== level) ? { xt: 1 } : null, extra || null));   // por (9 dic 2026, solo medición): por qué se eligió el ejercicio: e = repaso de un error, d = ya lo domina, f = foco del día, n = nuevo del banco. xt: ejercicio de OTRO nivel que eligió el sistema (no la persona): cuenta para su tema y familia, no para su porcentaje por habilidad
+      results.push(Object.assign({ itemId: entry.item.id, isCorrect, skill: PLAN_KIND_TO_SKILL[entry.kind], por: entry.reviewOrigin ? 'e' : entry.strongReview ? 'd' : entry.pasoMas ? 'p' : entry.focusLabel ? 'f' : 'n' }, entry.cl ? { cl: entry.cl } : null, ((entry.focusOtherLevel && entry.focusOtherLevel !== level) || entry.pasoMas) ? { xt: 1 } : null, extra || null));   // por (9 dic 2026, solo medición): por qué se eligió el ejercicio: e = repaso de un error, d = ya lo domina, f = foco del día, n = nuevo del banco. xt: ejercicio de OTRO nivel que eligió el sistema (no la persona): cuenta para su tema y familia, no para su porcentaje por habilidad
       showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
         idx++;
         if(idx < total) renderItem(); else finish();

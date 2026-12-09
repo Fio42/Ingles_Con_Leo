@@ -1,11 +1,15 @@
 /* Inglés con Leo · tema (Claro / Oscuro / Auto). Se carga en <head>, sin defer, antes de pintar.
-   Oscuro es el predeterminado (también sin JavaScript: lo pone style.css).
+   Claro es el predeterminado durante la prueba del 9 dic 2026 (sin JavaScript sigue oscuro: lo pone style.css).
    Solo se guarda una preferencia cuando la persona elige (localStorage 'icl.theme', la misma de 2.0).
    No toca contenido, analítica ni sesión. */
 (function(){
   var r = document.documentElement, pref = null;
+  /* PRUEBA MODO CLARO (Leo, 9 dic 2026, 1-2 semanas): Claro es el predeterminado para TODOS. La primera vez que cada
+     navegador entra desde hoy se borra la elección anterior (decisión de Leo); después, si la persona elige Oscuro,
+     se respeta. Para terminar la prueba: volver el predeterminado a 'dark' aquí y en v2/v2-init.js. */
+  try{ if(!localStorage.getItem('icl.theme_claro_20261209')){ localStorage.removeItem('icl.theme'); localStorage.setItem('icl.theme_claro_20261209', '1'); } }catch(e){}
   try{ pref = localStorage.getItem('icl.theme'); }catch(e){}
-  if(pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = 'dark';
+  if(pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = 'light';
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function resolved(){ return pref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : pref; }
   function apply(){
@@ -17,7 +21,7 @@
   }
   apply();
   if(mq && mq.addEventListener) mq.addEventListener('change', function(){ if(pref === 'auto') apply(); });
-  window.ICL_TEMA = { get: function(){ return pref; }, set: function(t){ pref = t; try{ localStorage.setItem('icl.theme', t); }catch(e){} apply(); } };
+  window.ICL_TEMA = { get: function(){ return pref; }, set: function(t){ var antes = pref; pref = t; try{ localStorage.setItem('icl.theme', t); }catch(e){} apply(); try{ if(antes !== t && window.gtag) gtag('event', 'tema_elegido', { tema: t }); }catch(e){} } };
 
   var SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';

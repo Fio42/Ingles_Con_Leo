@@ -34,8 +34,10 @@
      login y pagos se quedan exactamente como están. */
   var page = (location.pathname.split('/').pop() || '').toLowerCase();
   var deferred = page === 'miembros.html';
-  /* Oscuro por defecto. Si el alumno ya eligió Claro, Oscuro o Auto, se respeta (solo se guarda cuando él elige). */
-  var pref = get('icl.theme') || 'dark';
+  /* PRUEBA MODO CLARO (9 dic 2026): Claro por defecto para todos; la elección anterior se borra una sola vez (igual que tema.js).
+     Si después el alumno elige Oscuro o Auto, se respeta. */
+  try{ if(!localStorage.getItem('icl.theme_claro_20261209')){ localStorage.removeItem('icl.theme'); localStorage.setItem('icl.theme_claro_20261209', '1'); } }catch(e){}
+  var pref = get('icl.theme') || 'light';
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   var apply = function(){
     var t = pref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : pref;
@@ -64,7 +66,8 @@
   /* Tema elegido por el alumno (barra superior y Más). Se define ANTES del return de las páginas privadas:
      antes estaba al final y en esas páginas nunca existía, así que el botón no hacía nada (C1). */
   window.ICL_V2.setTheme = function(t){
-    pref = t; try{ localStorage.setItem('icl.theme', t); }catch(e){}
+    var antes = pref; pref = t; try{ localStorage.setItem('icl.theme', t); }catch(e){}
+    try{ if(antes !== t && window.gtag && !window.ICL_TEMA) gtag('event', 'tema_elegido', { tema: t }); }catch(e){}
     if(window.ICL_TEMA && window.ICL_TEMA.get && window.ICL_TEMA.get() !== t){ try{ window.ICL_TEMA.set(t); }catch(e){} }
     if(active) apply();
   };
