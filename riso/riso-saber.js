@@ -216,6 +216,7 @@
   // Una sola palabra ambigua: la decide el motor de Riso (pregunta si es cuenta o vocabulario).
   var AMBIGUA = /^(el |la |mi )?(pago|pagos|precio|precios|factura|cuenta|cancelar|cancelacion|reembolso)$/;   // «membresía» sola es la de la academia
 
+  var ORACION_EN = /(^|\s)(?:(?:i|you|he|she|we|they|it) (?:am|m|are|re|is|s|was|were|do|does|did|dont|doesnt|didnt|can|cant|will|wont|have|has|love|like|want|need)|im|youre|theyre|are you|is (?:he|she|it)|do you|does (?:he|she)|did you|can you)(?=\s|$)/;
   function responder(q) {
     var n = norm(q);
     if (!n || n.length > 400) return null;
@@ -225,6 +226,10 @@
     // preguntas de la academia aunque una palabra se parezca a «precio» o «efectivo» (4 dic 2026). Siguen a la capa de inglés.
     var academiaExplicita = /\b(membresia|membresias|academia|suscripcion|inglesconleo|ingles con leo|mi cuenta|mi plan)\b/.test(n);
     if (!academiaExplicita && /\b(how|much|many|which|what|the|does|effective|efficient|some|any|few|little|than)\b/.test(n)) return null;
+    // Una ORACIÓN en inglés («i am waiting for you», «i love speaking english») es una duda de inglés, no una pregunta por
+    // la academia: antes «waiting» se corregía a una palabra de la lista y llevaba a Lectura (9 dic 2026). Solo sigue a la
+    // academia si además nombra algo de ella (practicar, curso, clase, membresía, cuenta, app).
+    if (!academiaExplicita && ORACION_EN.test(n) && !/\b(practice|practise|practicar|course|courses|curso|class|lesson|lessons|exercise|exercises|membership|price|account|app|website|site|academy)\b/.test(n)) return null;
     // Inglés para el trabajo de cara al público («frases para cobrar en una caja», «cómo atiendo una devolución en la tienda»):
     // es una duda de inglés aunque hable de cobros o devoluciones; solo es de la academia si habla de SU pago (6 dic 2026).
     var lugarTrabajo = /\b(tienda|tiendas|caja|cajero|cajera|cliente|clientes|restaurante|hotel|mesero|mesera|mostrador|negocio|local)\b/.test(n);
@@ -654,6 +659,51 @@
   var ESTADOS_I = { hungry: ['Tengo {m}hambre', 'tener'], thirsty: ['Tengo {m}sed', 'tener'], cold: ['Tengo {m}frío', 'tener', 'o'], hot: ['Tengo {m}calor', 'tener', 'o'], sleepy: ['Tengo {m}sueño', 'tener', 'o'], scared: ['Tengo {m}miedo', 'tener', 'o'], afraid: ['Tengo {m}miedo', 'tener', 'o'],
     fine: ['Estoy bien', 'estar'], ok: ['Estoy bien', 'estar'], okay: ['Estoy bien', 'estar'], tired: ['Estoy {m}cansado o cansada', 'estar'], sick: ['Estoy {m}enfermo o enferma', 'estar'], sad: ['Estoy {m}triste', 'estar'], bored: ['Estoy {m}aburrido o aburrida', 'estar'],
     busy: ['Estoy {m}ocupado u ocupada', 'estar'], ready: ['Estoy listo o lista', 'estar'], lost: ['Estoy perdido o perdida', 'estar'], happy: ['Estoy {m}feliz', 'estar'], sorry: ['Lo siento', 'otro'], late: ['Llego tarde (o voy tarde)', 'otro'], excited: ['Estoy {m}emocionado o emocionada', 'estar'], nervous: ['Estoy {m}nervioso o nerviosa', 'estar'], worried: ['Estoy {m}preocupado o preocupada', 'estar'] };
+  // ---------- Presente continuo («I am waiting for you», «she is reading a book») (9 dic 2026) ----------
+  // Tabla REVISADA a mano: verbo en -ing -> gerundio en español. No se usa el diccionario general porque allí «watch» es
+  // «reloj» y «wait» no está: así nació «I live in doctor». Si un verbo o un complemento no está en estas tablas, Riso
+  // traduce solo lo seguro y lo dice, en lugar de inventar.
+  var ING_ES = { waiting: 'esperando', reading: 'leyendo', writing: 'escribiendo', working: 'trabajando', studying: 'estudiando', eating: 'comiendo',
+    drinking: 'tomando', sleeping: 'durmiendo', cooking: 'cocinando', watching: 'viendo', listening: 'escuchando', playing: 'jugando', running: 'corriendo',
+    walking: 'caminando', talking: 'hablando', speaking: 'hablando', learning: 'aprendiendo', driving: 'manejando', swimming: 'nadando', dancing: 'bailando',
+    singing: 'cantando', doing: 'haciendo', making: 'haciendo', cleaning: 'limpiando', washing: 'lavando', thinking: 'pensando', trying: 'intentando',
+    living: 'viviendo', traveling: 'viajando', travelling: 'viajando', calling: 'llamando', helping: 'ayudando', teaching: 'enseñando', using: 'usando',
+    buying: 'comprando', selling: 'vendiendo', opening: 'abriendo', closing: 'cerrando', laughing: 'riendo', crying: 'llorando', smiling: 'sonriendo',
+    resting: 'descansando', paying: 'pagando', practicing: 'practicando', practising: 'practicando', sending: 'enviando', painting: 'pintando',
+    drawing: 'dibujando', fixing: 'arreglando', building: 'construyendo', planning: 'planeando', preparing: 'preparando', checking: 'revisando',
+    asking: 'preguntando', answering: 'respondiendo', explaining: 'explicando', visiting: 'visitando', looking: 'mirando' };
+  var BE_OK = { i: ['am', 'm'], you: ['are', 're'], we: ['are', 're'], they: ['are', 're'], he: ['is', 's'], she: ['is', 's'], it: ['is', 's'] };
+  var ESTAR_C = { i: 'estoy', you: 'estás', he: 'él está', she: 'ella está', it: 'está', we: 'estamos', they: 'están' };
+  var CLITICO = { you: 'te', me: 'me', him: 'lo', her: 'la', us: 'nos', them: 'los', it: 'lo' };
+  var COMPL_C = { 'a book': 'un libro', 'a letter': 'una carta', 'an email': 'un correo', 'an e mail': 'un correo', english: 'inglés', spanish: 'español', music: 'música',
+    tv: 'la tele', 'a movie': 'una película', 'the news': 'las noticias', soccer: 'fútbol', basketball: 'básquetbol', 'video games': 'videojuegos',
+    dinner: 'la cena', lunch: 'la comida', breakfast: 'el desayuno', 'the house': 'la casa', 'the dishes': 'los platos', 'my homework': 'mi tarea',
+    'the car': 'el carro', coffee: 'café', water: 'agua', 'the guitar': 'la guitarra', 'the piano': 'el piano', 'a song': 'una canción', 'the radio': 'la radio' };
+  var TIEMPO_C = { now: 'ahora', 'right now': 'ahora mismo', today: 'hoy', 'at the moment': 'en este momento', tonight: 'esta noche' };
+  function continuoEn(w) {
+    var m = /^(i|you|he|she|it|we|they) (am|m|are|re|is|s) ([a-z]+ing)(?: (.+))?$/.exec(String(w).replace(/^(i|you|we|they)(m|re) /, '$1 $2 ').replace(/^im /, 'i m '));
+    if (!m || m[1] === 'it' || BE_OK[m[1]].indexOf(m[2]) < 0) return null;   // «it is working» = «está funcionando»: no se adivina
+    var ger = ING_ES[m[3]]; if (!ger) return null;
+    var resto = (m[4] || '').trim(), tiempo = '';
+    var mt = /^(.*?)\s*\b(right now|now|today|at the moment|tonight)$/.exec(resto); if (mt) { tiempo = TIEMPO_C[mt[2]]; resto = mt[1].trim(); }
+    if (m[3] === 'looking' && resto) return null;             // «looking for» = buscando, «looking at» = mirando: mejor no adivinar
+    if (m[3] === 'listening') resto = resto.replace(/^to\s+/, '');
+    var estar = ESTAR_C[m[1]], es = null, clit = null;
+    var mf = /^for (you|me|him|her|us|them)$/.exec(resto);
+    if (m[3] === 'waiting' && /^(you|me|him|her|us|them)$/.test(resto)) return { texto: 'Ojo: falta «for». Se dice «' + { i: 'I am', you: 'You are', he: 'He is', she: 'She is', it: 'It is', we: 'We are', they: 'They are' }[m[1]] + ' waiting for ' + resto + '» y significa «' + cap((/^(él|ella) /.test(estar) ? estar.split(' ')[0] + ' ' + CLITICO[resto] + ' ' + estar.split(' ')[1] : CLITICO[resto] + ' ' + estar) + ' ' + ger) + '». «Wait» necesita «for» antes de la persona.', tipo: 'continuo', palabra: { en: 'wait for' } };
+    if (m[3] === 'waiting' && mf) clit = CLITICO[mf[1]];
+    if (clit) es = (/^(él|ella) /.test(estar) ? estar.split(' ')[0] + ' ' + clit + ' ' + estar.split(' ')[1] : clit + ' ' + estar) + ' ' + ger;
+    else if (!resto) es = estar + ' ' + ger;
+    else if (/^(eating|having)$/.test(m[3]) && /^(breakfast|lunch|dinner)$/.test(resto)) es = estar + ' ' + { breakfast: 'desayunando', lunch: 'comiendo (almorzando)', dinner: 'cenando' }[resto];
+    else if (COMPL_C[resto]) es = estar + ' ' + (m[3] === 'playing' && /^the (guitar|piano)$/.test(resto) ? 'tocando' : ger) + ' ' + COMPL_C[resto];
+    var sujEn = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', it: 'It is', we: 'We are', they: 'They are' }[m[1]];
+    var en = sujEn + ' ' + m[3] + (m[4] ? ' ' + m[4].trim().replace(/\btv\b/, 'TV') : '');
+    var nota = ' Es presente continuo: «' + sujEn.split(' ')[1] + ' + verbo con -ing» es como «estar + -ando / -iendo» en español: algo que pasa ahora.';
+    if (!es) return { texto: '«' + sujEn + ' ' + m[3] + '» significa «' + cap(estar + ' ' + ger) + '». El resto («' + resto + '») no lo traduzco aquí para no darte algo incorrecto: pregúntame «qué significa ' + resto + '».' + nota, tipo: 'continuo', palabra: { en: m[3] } };
+    if (tiempo) es += ' ' + tiempo;
+    return { texto: '«' + en + '» significa «' + cap(es) + '».' + (clit ? ' Ojo: «wait for» = «esperar a»; en español, «' + clit + '» va antes del verbo.' : '') + nota, tipo: 'continuo', palabra: { en: m[3] } };
+  }
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
   function significado(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var n = norm(q), m = PIDE_SIGNIF.exec(n); if (!m) return null;
@@ -669,6 +719,7 @@
     // «¿qué significa gato?» o «¿cómo se dice gato?» son preguntas en español: no se responden como inglés
     var esEs = dic.some(function (d) { return d[0] === w; });
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
+    var mcont = continuoEn(w); if (mcont) return mcont;
     var lista = inverso(dic)[w];
     if (!lista) return estadoEn(w, dic);
     var wv = w.replace(/\b(it|that|what|he|she|there|let|who|where) s\b/g, "$1's").replace(/\b(don|doesn|didn|can|isn|aren|won) t\b/g, "$1't");   // «it's raining…» se muestra con apóstrofo (8 dic)
@@ -700,6 +751,9 @@
       return { e: e, no: no, si: si, dif: dif, malas: malas, bMalos: bMalos, es: norm(e[4]).replace(/\d+/g, '#').split(' ') };
     });
     IDX_ERR = { E: E, l: l }; return IDX_ERR;
+  }
+  function salvedadLibro(num, fr) {
+    return (num === 33 && /\bmarried with (two|three|four|five|\d+|kids|children|a (son|daughter|baby|child|kid))\b/.test(fr)) || (num === 34 && /\barriv(e|es|ed|ing) to (find|see|discover|hear|learn|meet)\b/.test(fr));
   }
   function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
@@ -756,11 +810,61 @@
           return { texto: 'Casi. Después de «' + r7[1] + '» el verbo va en su forma base, sin -s: «' + raiz + '», no «' + conjug + '». Bien dicha: «' + fb7 + (/[.!?]$/.test(fb7) ? '' : /^(do|does|did|can|could|will|would|should|may|might|must)\b/i.test(fb7) ? '?' : '.') + '»', tipo: 'regla', correcta: fb7 };
         }
       }
+      // 9 dic 2026 (pedido de Leo: preposiciones y construcción). Combinaciones fijas que NO dependen del resto de la frase:
+      // se corrige solo esa parte y se devuelve la frase del alumno, no otra frase del libro. Cada una tiene prueba en
+      // tools/tests/riso-construccion.test.js, con casos que deben corregirse y casos correctos que NO se deben tocar.
+      var finF = function (x) { x = x.replace(/\s+/g, ' ').trim().replace(/\b(english|spanish|french|german|portuguese|italian|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); }).replace(/\bi\b/g, 'I').replace(/\bi'm\b/g, "I'm").replace(/^./, function (c) { return c.toUpperCase(); }); return /[.!?]$/.test(x) ? x : x + (/^(do|does|did|can|could|will|would|should|is|are|am|was|were|have|has)\b/i.test(x) ? '?' : '.'); };
+      var PREP = [
+        [/\b(depend|depends|depended|depending) of\b/, '$1 on', '«depend» va con «on»: depend on, no depend of.', 31],
+        [/(\b(?:am|is|are|was|were|'m|'s|'re|m|s|re|be|been|get|got|getting) )?\b(married|marry|marries) with\b(?= (him|her|me|you|them|a|an|my|his|your|the|someone|somebody)\b)(?! (a|an) (son|daughter|baby|kid|child)\b)/, function (m, be, v) { return be ? be + v + ' to' : v; }, 'Se dice «married to» alguien, y «marry» va sin preposición (She married him).', 33],
+        [/\b(am|is|are|was|were|'m|'s|'re|m|s|re) (very |really |so |not )?good in\b/, '$1 $2good at', 'Para decir que eres bueno en algo se usa «good at»: good at English, good at math.', 35],
+        [/\b(interested) (on|about|for)\b/, '$1 in', '«Interested» va con «in»: interested in music.', 0],
+        [/\b(wait|waits|waited|waiting) (you|me|him|her|us|them)\b/, '$1 for $2', '«Wait» necesita «for» antes de la persona: wait for you = esperarte.', 0],
+        [/\b(listen|listens|listened|listening) (?!to\b)(music|the|you|me|him|her|us|them|my|your|this|that|a|some)\b/, '$1 to $2', '«Listen» necesita «to» antes de lo que escuchas: listen to music.', 0],
+        [/\b(go|goes|went|going|come|comes|came|coming|get|gets|got|arrive|arrived|arrives) to home\b/, '$1 home', '«Home» no lleva «to» después de go, come, get o arrive: go home, get home.', 0],
+        [/\b(discuss|discusses|discussed|discussing) about\b/, '$1', '«Discuss» ya significa «hablar de»: no lleva «about» (discuss the problem).', 0],
+        [/\bin the (bus|train|plane|subway)\b(?! (station|stop|terminal|driver|ticket))/, 'on the $1', 'Para transporte público se usa «on»: on the bus, on the train, on the plane.', 0]
+      ];
+      for (var ip = 0; ip < PREP.length; ip++) {
+        if (!PREP[ip][0].test(fr)) continue;
+        var fbp = finF(fr.replace(PREP[ip][0], PREP[ip][1]));
+        var xb = PREP[ip][3] ? ix.l.filter(function (x) { return x.e[0] === PREP[ip][3]; })[0] : null;
+        return { texto: 'Casi. ' + PREP[ip][2] + ' Bien dicha: «' + fbp + '»', tipo: 'regla', correcta: fbp, ej: xb ? [[xb.e[3], xb.e[4]]] : undefined };
+      }
+      // «arrive to»: en español es «llegar a», pero en inglés es «arrive in» (ciudad, país) o «arrive at» (un lugar concreto).
+      var rar = /\b(arrive|arrives|arrived|arriving) to (the )?([a-z]+)\b/.exec(fr);
+      if (rar) {
+        var LUGAR = /^(airport|station|office|hotel|school|party|meeting|hospital|restaurant|house|bus|stop|gate|class|university|airport)$/, PAIS = /^(mexico|colombia|bogota|bogotá|london|spain|peru|chile|argentina|canada|miami|madrid|paris|usa|cancun|lima|quito|medellin)$/;
+        var prp = rar[2] && LUGAR.test(rar[3]) ? 'at' : !rar[2] && PAIS.test(rar[3]) ? 'in' : null;
+        var tx = 'Casi. «Arrive» no va con «to»: se dice «arrive in» con ciudades y países (arrive in Bogotá) y «arrive at» con un lugar concreto (arrive at the airport).';
+        if (prp) { var fba = finF(fr.replace(/\b(arrive|arrives|arrived|arriving) to\b/, '$1 ' + prp)).replace(/\b(mexico|colombia|bogota|london|spain|peru|chile|argentina|canada|miami|madrid|paris|cancun|lima|quito|medellin)\b/, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); }); return { texto: tx + ' Bien dicha: «' + fba + '»', tipo: 'regla', correcta: fba }; }
+        // sin saber si es ciudad o lugar, no se corrige: «we arrived to find the door locked» es correcta
+      }
+      // «they doesn't», «I doesn't»: con I, you, we y they va «don't».
+      var rdn = /\b(i|you|we|they) doesn't\b/.exec(fr);
+      if (rdn) { var fbd = finF(fr.slice(rdn.index).replace(/\b(i|you|we|they) doesn't\b/, '$1 don\'t')); return { texto: 'Casi. Con I, you, we y they se usa «don\'t»: «' + rdn[1].replace(/^i$/, 'I') + ' don\'t», no «' + rdn[1].replace(/^i$/, 'I') + ' doesn\'t». «Doesn\'t» es solo para he, she e it. Bien dicha: «' + fbd + '»', tipo: 'regla', correcta: fbd }; }
+      // «I will going», «she can swimming»: después de un modal va el verbo base. Solo con verbos de la tabla revisada.
+      var rmi = /\b(will|can|could|should|must|would|might|may|won't|can't) ([a-z]+ing)\b/.exec(fr);
+      var BASE_ING = { going: 'go', doing: 'do', making: 'make', writing: 'write', driving: 'drive', dancing: 'dance', using: 'use', living: 'live', coming: 'come', taking: 'take', having: 'have', giving: 'give', running: 'run', swimming: 'swim', getting: 'get', sitting: 'sit', stopping: 'stop', shopping: 'shop', beginning: 'begin', waiting: 'wait', reading: 'read', working: 'work', studying: 'study', eating: 'eat', sleeping: 'sleep', playing: 'play', watching: 'watch', listening: 'listen', walking: 'walk', talking: 'talk', speaking: 'speak', learning: 'learn', calling: 'call', helping: 'help', buying: 'buy', paying: 'pay', cooking: 'cook', cleaning: 'clean', travelling: 'travel', traveling: 'travel', visiting: 'visit', seeing: 'see', saying: 'say', telling: 'tell', leaving: 'leave', arriving: 'arrive', staying: 'stay', trying: 'try', finishing: 'finish', starting: 'start', changing: 'change', sending: 'send' };
+      if (rmi && BASE_ING[rmi[2]] && !/^(be|been)$/.test(rmi[2])) { var fbm = finF(fr.slice(Math.max(0, fr.lastIndexOf(' ', rmi.index - 2) + 1)).replace(rmi[0], rmi[1] + ' ' + BASE_ING[rmi[2]])); return { texto: 'Casi. Después de «' + rmi[1] + '» va el verbo base, sin -ing: «' + rmi[1] + ' ' + BASE_ING[rmi[2]] + '», no «' + rmi[0] + '». Bien dicha: «' + fbm + '»', tipo: 'regla', correcta: fbm }; }
+      // «I live in Mexico since 2015»: con since, lo que sigue hasta hoy va en presente perfecto (libro, n.º 71).
+      var PART = { live: 'lived', lives: 'lived', work: 'worked', works: 'worked', know: 'known', knows: 'known', study: 'studied', studies: 'studied', have: 'had', has: 'had', teach: 'taught', teaches: 'taught', play: 'played', plays: 'played' };
+      var rps = /\b(i|you|we|they|he|she) (live|lives|work|works|know|knows|study|studies|have|has|teach|teaches|play|plays)\b(.*?)\bsince\b(.*)$/.exec(fr);
+      if (rps && !/\b(will|did|do|does)\b/.test(rps[3])) {
+        var nps = /\bsince\s+(\d+)/i.exec(q); if (nps && !/\d/.test(rps[4])) rps[4] = ' ' + nps[1] + rps[4];
+        if (/^(have|has)$/.test(rps[2]) && !/^ (a|an|the|my|your|his|her|our|their|this|that|two|three|\d)/.test(rps[3])) rps = null;
+        if (rps) {
+        var aux = /^(he|she)$/.test(rps[1]) ? 'has' : 'have', fbs = finF(rps[1] + ' ' + aux + ' ' + PART[rps[2]] + rps[3] + ' since' + rps[4]).replace(/\b(mexico|colombia|peru|chile|spain|canada|argentina|bogota|lima|miami)\b/, function (c) { return c.charAt(0).toUpperCase() + c.slice(1); });
+        var x71 = ix.l.filter(function (x) { return x.e[0] === 71; })[0];
+        return { texto: 'Casi. Con «since» (desde un momento que sigue hasta hoy) se usa el presente perfecto. En español decimos «vivo aquí desde…», pero en inglés no va el presente simple.' + ' Bien dicha: «' + fbs + '»', tipo: 'regla', correcta: fbs, ej: x71 ? [[x71.e[3], x71.e[4]]] : undefined };
+        }
+      }
       // «I can to swim», «you must to go»: después de un modal no va «to» (9 dic 2026). Ought to y have to no son modales puros.
-      var r8 = /\b(can|could|should|must|will|would|may|might)\s+to\s+([a-z]+)\b/.exec(fr);
+      var r8 = /\b(can|could|should|must|will|would|may|might)\s+(?:(?:i|you|he|she|we|they|it)\s+)?to\s+([a-z]+)\b/.exec(fr);
       if (r8) {
-        var fb8 = fr.slice(Math.max(0, fr.lastIndexOf(' ', r8.index - 2) + 1)).replace(/\b(can|could|should|must|will|would|may|might)\s+to\s+/, '$1 ').replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
-        return { texto: 'Casi. Después de «' + r8[1] + '» el verbo va directo, sin «to»: «' + r8[1] + ' ' + r8[2] + '», no «' + r8[1] + ' to ' + r8[2] + '». Bien dicha: «' + fb8 + (/[.!?]$/.test(fb8) ? '' : '.') + '»', tipo: 'regla', correcta: fb8 };
+        var fb8 = finF(fr.slice(Math.max(0, fr.lastIndexOf(' ', r8.index - 2) + 1)).replace(/\b(can|could|should|must|will|would|may|might)\s+((?:(?:i|you|he|she|we|they|it)\s+)?)to\s+/, '$1 $2')).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
+        var mal8 = r8[0], bien8 = r8[0].replace(/\s+to\s+/, ' ');
+        return { texto: 'Casi. Después de «' + r8[1] + '» el verbo va directo, sin «to»: «' + bien8 + '», no «' + mal8 + '». Bien dicha: «' + fb8 + '»', tipo: 'regla', correcta: fb8 };
       }
       // «I am living here since 2020», «I live here for two years»: con since/for (tiempo que sigue hasta hoy) va el presente perfecto (9 dic 2026).
       var r9 = /\b(i am|i'm|i m|you are|we are|they are|he is|she is|it is)\s+([a-z]+ing)\b(.*?)\b(since|for)\b(.*)$/.exec(fr);
@@ -803,6 +907,10 @@
         if (cov >= 0.75 && cov > ms) { ms = cov; mejor = x; modo = 'es'; }
       });
     }
+    // Frases correctas que se parecen a un error del libro (9 dic 2026): «married with two kids» (casado y con hijos),
+    // «we arrived to find the door locked» (llegamos y encontramos...).
+    var frS = en.join(' ');
+    if (mejor && mejor.e && salvedadLibro(mejor.e[0], frS)) mejor = null;
     if (!mejor) return null;
     var e = mejor.e.slice(), txt;
     var numQ = (/\d+/.exec(raw) || [])[0];
@@ -849,7 +957,8 @@
     // Fragmento corto sin palabras funcionales («more better», «two childs»): la combinación equivocada exacta del libro.
     if (pideCorreccion && en.length >= 2 && en.length <= 6) {
       var ben = bigramas(en), hallado = null;
-      ix.l.forEach(function (x) { if (!hallado && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
+      var PRONF = /^(i|you|he|she|it|we|they)$/;   // «i dont know» no es el error de «He don't know» (9 dic 2026)
+      ix.l.forEach(function (x) { if (!hallado && !salvedadLibro(x.e[0], en.join(' ')) && !(PRONF.test(en[0]) && PRONF.test(x.no[0]) && en[0] !== x.no[0]) && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
       if (hallado) { var eh = hallado.e; return { texto: 'Casi. Lo correcto es «' + eh[3] + '» y no «' + eh[2] + '». ' + eh[5] + (eh[6] ? ' Truco: ' + eh[6] : ''), ej: [[eh[3], eh[4]]], tipo: 'libro', n: eh[0], capitulo: eh[1], correcta: eh[3] }; }
     }
     // Falsos amigos: «embarrassed es embarazada?», «library es libreria?», «actually significa actualmente?».
@@ -1710,7 +1819,7 @@
     return out;
   }
 
-  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { return continuoEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

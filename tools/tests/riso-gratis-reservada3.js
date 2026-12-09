@@ -16,7 +16,7 @@ module.exports = [
   ['como se pronunsia knife', /k|naif|silencios|^nose\|/i],
   // vocabulario y expresiones
   ['que significa hang out', /pasar el rato|salir|^nose\|/i],
-  ['que significa it\'s raining cats and dogs', /llov|^nose\|/i],
+  ['que significa it\'s raining cats and dogs', /llov|lluev|^nose\|/i],
   ['sinonimo de big', /large|huge|^nose\|/i],
   ['lo contrario de cheap', /expensive/i],
   ['como se dice camiseta en ingles britanico', /t-shirt|vest|^nose\|/i],

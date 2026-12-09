@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228v';
+  var RISO_V = '20261228w';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2178,6 +2178,9 @@
         if(nc) return { tipo:'tutor', r:nc, palabra: nc.palabra || null, mas: nc.mas || null };   // su práctica (una sola) la agrega conPractica con nc.tema
         if(!tutorLocal) tutorLocal = window.RisoTutor.crear({ plan:'visitante' });   // sin «generar»: nunca llama a un modelo
         var pii = R.tienePII(q);
+        // Una oración en presente continuo sola («i am waiting for you»): está bien armada y se explica qué significa (9 dic 2026).
+        var contC = !pii && S.continuoEn ? S.continuoEn(q) : null;   // la regla exige la oración completa: sujeto + am/is/are + verbo de la tabla
+        if(contC) return { tipo:'tutor', r:Object.assign({}, contC, { texto:(/no lo traduzco/.test(contC.texto) ? 'La estructura está bien armada. ' : 'Está bien dicha. ') + contC.texto }), palabra:contC.palabra };
         // Una frase en inglés para revisar: primero el libro del Profe Leo (100 errores comunes).
         var libro = !pii && (it.tipo === 'correccion' || pareceIngles(q)) ? S.errorLibro(q) : null;
         if(libro) return conLibro(libro, S, K, plan);
