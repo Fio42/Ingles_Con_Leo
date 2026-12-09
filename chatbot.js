@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228w';
+  var RISO_V = '20261228x';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1939,7 +1939,7 @@
     function guionFin(){ guionEscribir = null; if(inputEl) inputEl.placeholder = 'Escribe tu pregunta'; }
     function uiGuion(ctx){
       var ui = {
-        decir: function(r){ addBotBubble(htmlTutor({ texto:r.texto, ej:r.ej })); if(r.audio) botonEscuchar(r.audio); },
+        decir: function(r){ addBotBubble(htmlTutor({ texto:r.texto, ej:r.ej })); if(r.audio) botonEscuchar(r.audio); if(r.audio && r.audio.quien === 'modelo' && r.audio.texto && pronunciarActivo()) botonDiloTu(r.audio.texto); },
         alumno: function(t){ addUserBubble(t); },
         lista: function(l){ listaGuiones(l); },
         opciones: function(ops){ renderOptions('guion', ops.map(function(o){ return o.fn ? { label:o.label, accion:o.fn, texto:true } : o.href ? { label:o.label + ' →', href:o.href } : { label:o.label, to:o.to }; })); },
@@ -1960,6 +1960,32 @@
         b.textContent = '🔊 ' + (a.label || 'Escuchar');
         b.addEventListener('click', function(ev){ ev.preventDefault(); try{ window.RisoGuia.escuchar(a, SCRIPT_BASE); }catch(e){} try{ if(typeof gtag === 'function') gtag('event', 'riso_escuchar', { quien: a.quien || '' }); }catch(e){} });
         bub.appendChild(document.createElement('br')); bub.appendChild(b);
+      }catch(e){}
+    }
+    /* «Dilo tú» dentro de las conversaciones guiadas (9 dic 2026, APAGADO: solo con el interruptor de pronunciación).
+       Después de «Escuchar la respuesta», el alumno la repite; el navegador dice qué palabras entendió. No cambia los
+       botones de la conversación ni su resultado, y nunca se presenta como evaluación de pronunciación. */
+    function botonDiloTu(frase){
+      try{
+        var bs = body.querySelectorAll('.leobot-msg.bot .leobot-bubble'), bub = bs[bs.length - 1]; if(!bub) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'leobot-opt-btn leobot-dilotu';
+        b.setAttribute('style', 'display:inline-flex;width:auto;max-width:100%;min-height:36px;margin-top:8px;margin-left:6px;padding:6px 12px;justify-content:flex-start;');
+        b.textContent = '🎤 Dilo tú';
+        b.addEventListener('click', function(ev){
+          ev.preventDefault();
+          cargarPronunciar().then(function(P){
+            if(!P){ addBotBubble('Ahora no pude preparar «Dilo tú». Inténtalo en un momento.'); return; }
+            if(!P.soportado()){ addBotBubble(escapeHtmlLite(P.NO_SOPORTE)); return; }
+            try{ if(!sessionStorage.getItem('riso_pron_aviso')){ sessionStorage.setItem('riso_pron_aviso', '1'); addBotBubble(escapeHtmlLite(P.AVISO)); } }catch(e){}
+            addBotBubble('Te escucho: di «' + escapeHtmlLite(frase) + '».');
+            P.escuchar(function(dicho){
+              var ev2 = P.evaluar(dicho, frase);
+              try{ if(typeof gtag === 'function') gtag('event', 'riso_pronunciar', { estado: ev2.estado, pct: ev2.pct || 0, desde: 'conversacion' }); }catch(e){}
+              addBotBubble(escapeHtmlLite(ev2.texto));
+            });
+          });
+        });
+        bub.appendChild(b);
       }catch(e){}
     }
     /* Menú de conversaciones: una lista dentro del chat (no en la grilla de botones), una por fila, para que quepa a 320 px. */

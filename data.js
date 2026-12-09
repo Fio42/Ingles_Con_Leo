@@ -3617,8 +3617,8 @@ const VOCAB_BANK = {
   "translation": "Frío · temperatura baja",
   "examples": [
    {
-    "en": "The water is cold.",
-    "es": "El agua está fría."
+    "en": "My hands are cold.",
+    "es": "Tengo las manos frías."
    },
    {
     "en": "It is cold today.",
@@ -3745,7 +3745,7 @@ const VOCAB_BANK = {
         examples:[{en:"I woke up early today.", es:"Hoy me desperté temprano."},{en:"She arrived early for the meeting.", es:"Ella llegó temprano a la reunión."}],
         quiz:{ prompt:"¿Qué significa \"early\"?", options:["Tarde","Temprano","Nunca"], correct:1, explain:"“Early” significa antes de la hora esperada; lo opuesto es “late”." } },
       { id:'v-facil-8', word:'Borrow', translation:'Pedir prestado · tomar algo para devolverlo',
-        examples:[{en:"Can I borrow your pen?", es:"¿Puedo pedirte prestado tu lapicero?"},{en:"He borrowed some money from his friend.", es:"Él pidió prestado algo de dinero a su amigo."}],
+        examples:[{en:"Can I borrow your umbrella?", es:"¿Me prestas tu paraguas?"},{en:"He borrowed some money from his friend.", es:"Él pidió prestado algo de dinero a su amigo."}],
         quiz:{ prompt:"¿Cuál oración usa \"borrow\" correctamente?", options:["Can I borrow your pen?","Can I lend your pen, please lend?","Can I borrow to the store?"], correct:0, explain:"“Borrow” = pedir prestado (tú recibes algo); “lend” es prestar (tú das algo)." } }
     ],
     [
@@ -10819,7 +10819,7 @@ VOCAB_BANK.facil.push([
     word: "Work",
     translation: "Trabajo/trabajar (en general) · no confundir con \"job\" (empleo específico)",
     examples: [
-      { en: "I have a lot of work today.", es: "Tengo mucho trabajo hoy." },
+      { en: "Work starts at nine.", es: "El trabajo empieza a las nueve." },
       { en: "She got a new job.", es: "Ella consiguió un nuevo empleo." }
     ],
     quiz: {
@@ -11036,7 +11036,7 @@ VOCAB_BANK.avanzado.push([
     translation: "Asumir/dar por hecho · muy parecido a \"presume\" pero más común en el uso diario",
     examples: [
       { en: "I assumed you already knew.", es: "Asumí que ya lo sabías." },
-      { en: "I presume you've read the report.", es: "Supongo que has leído el reporte." }
+      { en: "I presume the meeting is still on Monday.", es: "Supongo que la reunión sigue siendo el lunes." }
     ],
     quiz: {
       prompt: "¿Qué palabra significa \"dar algo por hecho, asumir\"?",
@@ -13529,10 +13529,10 @@ VOCAB_BANK.facil.push(
 VOCAB_BANK.medio.push(
 [
       { id:'v-medio-m200-1', word:'Opportunity', translation:'Oportunidad · una situación buena para lograr algo',
-        examples:[{en:"This job is a great opportunity.", es:"Este trabajo es una gran oportunidad."},{en:"Don't miss this opportunity.", es:"No dejes pasar esta oportunidad."}],
+        examples:[{en:"She got the opportunity to study abroad.", es:"Ella tuvo la oportunidad de estudiar en el extranjero."},{en:"This is a good opportunity to practice.", es:"Es una buena oportunidad para practicar."}],
         quiz:{ prompt:"¿Qué palabra significa \"oportunidad\"?", options:["opportunity","problem","decision"], correct:0, explain:"“Opportunity” es oportunidad." } },
       { id:'v-medio-m200-2', word:'Achievement', translation:'Logro · algo que lograste con esfuerzo',
-        examples:[{en:"Graduating was a big achievement.", es:"Graduarme fue un gran logro."},{en:"She's proud of her achievement.", es:"Ella está orgullosa de su logro."}],
+        examples:[{en:"Learning English is a great achievement.", es:"Aprender inglés es un gran logro."},{en:"She's proud of her achievement.", es:"Ella está orgullosa de su logro."}],
         quiz:{ prompt:"¿Qué palabra significa \"logro\"?", options:["achievement","failure","attempt"], correct:0, explain:"“Achievement” es logro." } },
       { id:'v-medio-m200-3', word:'Relationship', translation:'Relación · la conexión entre dos personas',
         examples:[{en:"They have a strong relationship.", es:"Ellos tienen una relación fuerte."},{en:"Trust takes time to build in any relationship.", es:"La confianza toma tiempo en construirse en cualquier relación."}],
@@ -14078,7 +14078,7 @@ LISTENING_BANK.facil.push([
 ]);
 VOCAB_BANK.facil.push([
   { id:'v-facil-m400-1', word:"Borrow", translation:"Pedir prestado",
-    examples:[{en:"Can I borrow your pen?",es:"¿Puedo pedir prestado tu lápiz?"},{en:"She borrowed a book from the library.",es:"Ella pidió prestado un libro de la biblioteca."}],
+    examples:[{en:"Can I borrow your bike this weekend?",es:"¿Me prestas tu bicicleta este fin de semana?"},{en:"She borrowed a book from the library.",es:"Ella pidió prestado un libro de la biblioteca."}],
     quiz:{prompt:"¿Qué significa 'Borrow'?",options:["Prestar","Pedir prestado","Comprar"],correct:1,explain:"'Borrow' significa pedir prestado."} },
   { id:'v-facil-m400-2', word:"Delay", translation:"Retraso",
     examples:[{en:"The flight has a two-hour delay.",es:"El vuelo tiene dos horas de retraso."},{en:"Sorry for the delay.",es:"Perdón por el retraso."}],
@@ -14087,7 +14087,7 @@ VOCAB_BANK.facil.push([
     examples:[{en:"Keep the receipt, please.",es:"Guarda el recibo, por favor."},{en:"I lost my receipt.",es:"Perdí mi recibo."}],
     quiz:{prompt:"¿Qué significa 'Receipt'?",options:["Recibo / comprobante","Recuerdo","Receta"],correct:0,explain:"'Receipt' significa recibo / comprobante."} },
   { id:'v-facil-m400-4', word:"Neighbor", translation:"Vecino",
-    examples:[{en:"My neighbor is very friendly.",es:"Mi vecino es muy amable."},{en:"The neighbors have a dog.",es:"Los vecinos tienen un perro."}],
+    examples:[{en:"Our new neighbor is from Colombia.",es:"Nuestro nuevo vecino es de Colombia."},{en:"The neighbors have a dog.",es:"Los vecinos tienen un perro."}],
     quiz:{prompt:"¿Qué significa 'Neighbor'?",options:["Pariente","Vecino","Colega"],correct:1,explain:"'Neighbor' significa vecino."} },
   { id:'v-facil-m400-5', word:"Ticket", translation:"Boleto / entrada",
     examples:[{en:"I bought two tickets for the show.",es:"Compré dos entradas para el show."},{en:"Where can I buy a train ticket?",es:"¿Dónde puedo comprar un boleto de tren?"}],
@@ -14145,7 +14145,7 @@ LISTENING_BANK.medio.push([
 ]);
 VOCAB_BANK.medio.push([
   { id:'v-medio-m400-1', word:"Deadline", translation:"Fecha límite",
-    examples:[{en:"The deadline is Friday.",es:"La fecha límite es el viernes."},{en:"We missed the deadline.",es:"Perdimos la fecha límite."}],
+    examples:[{en:"The deadline is Friday.",es:"La fecha límite es el viernes."},{en:"Can we extend the deadline?",es:"¿Podemos extender la fecha límite?"}],
     quiz:{prompt:"¿Qué significa 'Deadline'?",options:["Descanso","Fecha límite","Reunión"],correct:1,explain:"'Deadline' significa fecha límite."} },
   { id:'v-medio-m400-2', word:"Reliable", translation:"Confiable",
     examples:[{en:"He is a reliable worker.",es:"Él es un trabajador confiable."},{en:"Is this car reliable?",es:"¿Es confiable este carro?"}],

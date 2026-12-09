@@ -334,6 +334,35 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.strictEqual(opts.llamadasIA || 0, 0, 'sin IA'); sinRaya(txt);
     assert.deepStrictEqual(errores, []); await ctx.close();
   });
+  await test('«Dilo tú» en conversaciones guiadas: apagado para alumnos; con el interruptor privado aparece tras «Escuchar la respuesta» y compara palabras', async () => {
+    // 1) Interruptor apagado (lo que ven los alumnos): ningún botón «Dilo tú».
+    let { ctx, page, errores } = await abrir('gratis');
+    await preguntar(page, 'practicar conversacion'); await page.click('.leobot-guion[data-guion="cafeteria"]'); await page.waitForTimeout(80);
+    await tocar(page, 'Give me one coffee.'); await page.waitForTimeout(150);
+    assert.ok(await page.locator('.leobot-escuchar', { hasText: 'Escuchar la respuesta' }).count() >= 1, 'hay respuesta modelo');
+    assert.strictEqual(await page.locator('.leobot-dilotu').count(), 0, 'apagado: sin Dilo tú');
+    assert.deepStrictEqual(errores, []); await ctx.close();
+    // 2) Interruptor privado (riso.pronunciar = 1) con reconocimiento simulado.
+    ({ ctx, page, errores } = await abrir('gratis', { sinAbrir: true }));
+    await page.evaluate(() => { localStorage.setItem('riso.pronunciar', '1');
+      window.webkitSpeechRecognition = function () { var r = this; r.start = function () { setTimeout(function () { r.onresult({ results: [[{ transcript: 'can I have a coffee with milk please' }]] }); r.onend(); }, 30); }; r.stop = function () {}; }; });
+    await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    await preguntar(page, 'practicar conversacion'); await page.click('.leobot-guion[data-guion="cafeteria"]'); await page.waitForTimeout(80);
+    const antes = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()).join('|'));
+    await tocar(page, 'Give me one coffee.'); await page.waitForTimeout(150);
+    assert.ok(await page.locator('.leobot-dilotu').count() >= 1, 'con el interruptor: Dilo tú visible');
+    const ops1 = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()).join('|'));
+    await page.locator('.leobot-dilotu').last().click();
+    await page.waitForFunction(() => [...document.querySelectorAll('.leobot-msg.bot')].some(m => /Te escucho/.test(m.textContent)), null, { timeout: 3000 });
+    await page.waitForTimeout(250);
+    const txt = await page.evaluate(() => [...document.querySelectorAll('.leobot-msg.bot')].map(m => m.textContent).join(' || '));
+    assert.ok(!/perfect|perfecta/i.test(txt), 'nunca promete evaluación fonética');
+    const ops2 = await page.evaluate(() => [...document.querySelectorAll('#leobotOptions .leobot-opt-btn')].map(b => b.textContent.trim()).join('|'));
+    assert.strictEqual(ops2, ops1, 'Dilo tú no cambia los botones de la conversación');
+    assert.ok(antes.length > 0);
+    await sinDesborde(page, 'Dilo tú');
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
   await browser.close(); srv.close();
   console.log(ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
