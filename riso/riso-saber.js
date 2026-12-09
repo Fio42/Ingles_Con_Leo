@@ -716,6 +716,19 @@
         if (x13 && v0 === 'have') return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». ' + x13.e[5] + (x13.e[6] ? ' Truco: ' + x13.e[6] : ''), ej: [[x13.e[3], x13.e[4]]], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: x13.e[3] };
         if (x13) return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». Con I, you, we y they no cambia: «I ' + v0 + '», «they ' + v0 + '».', ej: [['She works in a hospital.', 'Ella trabaja en un hospital.']], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: r3[1] + ' ' + v3 };
       }
+      // 9 dic 2026: concordancia del verbo to be con el sujeto («they was», «we is», «he were», «I are»). Regla general, no
+      // una frase aprendida. Se salta el subjuntivo («if it were», «I wish he were»).
+      var r6 = /\b(they|we|you|i|he|she|it)\s+(was|is|are|am|were)\b/.exec(fr);
+      if (r6 && !/\b(if|wish|as if|as though)\s+\w*\s*$/.test(fr.slice(0, r6.index))) {
+        var sj = r6[1], vbe = r6[2], pas = vbe === 'was' || vbe === 'were';
+        var bien6 = sj === 'i' ? (pas ? 'was' : 'am') : /^(he|she|it)$/.test(sj) ? (pas ? 'was' : 'is') : (pas ? 'were' : 'are');
+        if (bien6 !== vbe) {
+          var suj = sj === 'i' ? 'I' : sj;
+          var fb6 = fr.slice(r6.index).replace(new RegExp('\\b' + sj + '\\s+' + vbe + '\\b'), suj + ' ' + bien6).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
+          var regla6 = pas ? 'En pasado, «was» va con I, he, she e it; «were» va con you, we y they.' : 'En presente, «am» va con I; «is» con he, she e it; «are» con you, we y they.';
+          return { texto: 'Casi. Se dice «' + suj + ' ' + bien6 + '», no «' + suj + ' ' + vbe + '». ' + regla6 + ' Bien dicha: «' + fb6 + (/[.!?]$/.test(fb6) ? '' : '.') + '»', tipo: 'regla', correcta: fb6, tema: pas ? 'was-were' : 'verbo-to-be' };
+        }
+      }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
       var r4 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+don't\b/.exec(fr);
@@ -1389,6 +1402,62 @@
 
   // ---------- 4w. Frase corta que no está completa en el diccionario: sus palabras, una por una (con aviso honesto) ----------
   var VACIAS_P = ' de del el la los las un una y o a al en con para por mi tu su que se es ';
+  // ---------- 5c. Frases simples en primera persona (9 dic 2026) ----------
+  // «¿Cómo digo que trabajo en un hospital?», «cómo se dice estoy aprendiendo inglés», «cómo digo que tengo un perro».
+  // Regla general, no frases aprendidas: verbo de uso diario en primera persona + un solo sustantivo del diccionario, con su
+  // artículo y su preposición. Si falta cualquier palabra, o la frase es más larga, devuelve null (no inventa).
+  var VERBO_1P = { 'trabajo': 'work', 'vivo': 'live', 'estudio': 'study', 'tengo': 'have', 'quiero': 'want', 'necesito': 'need', 'hablo': 'speak',
+    'juego': 'play', 'leo': 'read', 'escribo': 'write', 'estoy aprendiendo': "'m learning", 'aprendo': 'learn', 'me gusta': 'like', 'me gustan': 'like', 'compro': 'buy', 'busco': 'am looking for', 'cocino': 'cook', 'manejo': 'drive' };
+  var IDIOMAS_1P = { 'ingles': 'English', 'espanol': 'Spanish', 'frances': 'French', 'aleman': 'German', 'italiano': 'Italian', 'portugues': 'Portuguese', 'chino': 'Chinese', 'japones': 'Japanese' };
+  var CUANDO_1P = { 'todos los dias': 'every day', 'hoy': 'today', 'ahora': 'now', 'manana': 'tomorrow', 'los fines de semana': 'on weekends', 'en la manana': 'in the morning', 'en la noche': 'at night', 'los lunes': 'on Mondays' };
+  function fraseSimple(q, dic) {
+    dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    var nq = norm(q);
+    // «¿Cómo pido una mesa para dos?», «cómo pido un café»: pedir algo con cortesía = «Can I have ..., please?».
+    var mp = /^(?:(?:oye|hola|riso)\s+)*como\s+(?:pido|le pido|puedo pedir|se pide)\s+(un|una|el|la|dos|tres|cuatro)\s+([a-z]+)(?:\s+para\s+(dos|tres|cuatro|cinco|seis|uno|una persona))?(?:\s+en ingles)?$/.exec(nq);
+    if (mp) {
+      var NUM = { uno: 'one', 'una persona': 'one', dos: 'two', tres: 'three', cuatro: 'four', cinco: 'five', seis: 'six' };
+      var ep = buscarPalabra(mp[2], dic) || (mp[2].length > 4 ? buscarPalabra(mp[2].replace(/(es|s)$/, ''), dic) : null);
+      var np = ep && ep.palabra && String(ep.palabra.en).split('|')[0].trim().toLowerCase();
+      if (np && np.split(' ').length <= 2) {
+        var cant = NUM[mp[1]] ? NUM[mp[1]] + ' ' + (/(s|x|ch|sh)$/.test(np) ? np + 'es' : np + 's') : /^(el|la)$/.test(mp[1]) ? 'the ' + np : (/^[aeiou]/.test(np) ? 'an ' : 'a ') + np;
+        var fp = 'Can I have ' + cant + (mp[3] ? ' for ' + NUM[mp[3]] : '') + ', please?';
+        return { texto: 'Para pedirlo con cortesía se dice: «' + fp + '» También sirve «I\'d like ' + cant + (mp[3] ? ' for ' + NUM[mp[3]] : '') + ', please.»', tipo: 'frase', palabra: { en: fp }, correcta: fp };
+      }
+    }
+    var m = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:digo|le digo|se dice|puedo decir|diria)|how do you say)\s+(?:que\s+)?(?:yo\s+)?(.+?)(?:\s+en ingles)?$/.exec(nq);
+    if (!m) return null;
+    var cl = m[1], verbo = null;
+    Object.keys(VERBO_1P).sort(function (a, b) { return b.length - a.length; }).some(function (v) { if (cl === v || cl.indexOf(v + ' ') === 0) { verbo = v; return true; } return false; });
+    if (!verbo) return null;
+    var resto = cl.slice(verbo.length).trim(), cuando = '';
+    Object.keys(CUANDO_1P).forEach(function (c) { var re = new RegExp('(^|\\s)' + c + '$'); if (!cuando && re.test(resto)) { cuando = CUANDO_1P[c]; resto = resto.replace(re, '').trim(); } });
+    var t = resto.split(' ').filter(Boolean), en = [], i = 0, sust = 0;
+    if (!t.length) return null;
+    var PREP = { en: verbo === 'trabajo' || verbo === 'estudio' ? 'at' : 'in', con: 'with', para: 'for', de: 'from' };
+    var ART = { un: 'a', una: 'a', el: 'the', la: 'the', los: 'the', las: 'the', mi: 'my', mis: 'my', tu: 'your', su: 'his' };
+    if (t[0] === 'a' || t[0] === 'al') return null;   // «quiero a mi mamá», «voy al trabajo»: otros sentidos y expresiones fijas
+    while (i < t.length) {
+      var w = t[i];
+      if (PREP[w] && i === 0) { en.push(PREP[w]); i++; continue; }
+      if (ART[w]) { if (w === 'su') return null; en.push(ART[w]); i++; continue; }
+      if (IDIOMAS_1P[w]) { en.push(IDIOMAS_1P[w]); sust++; i++; continue; }
+      var e = buscarPalabra(w, dic) || (w.length > 4 ? buscarPalabra(w.replace(/(es|s)$/, ''), dic) : null);
+      var pal = e && e.palabra && String(e.palabra.en).split('|')[0].trim();
+      if (!pal || /\s/.test(pal) && pal.split(' ').length > 2) return null;
+      var plural = /s$/.test(w) && !/s$/.test(e.palabra.es || '') && w.replace(/(es|s)$/, '') !== w;
+      if (plural) pal = /(s|x|ch|sh)$/.test(pal) ? pal + 'es' : /[^aeiou]y$/.test(pal) ? pal.slice(0, -1) + 'ies' : pal + 's';
+      en.push(pal.toLowerCase()); sust++; i++;
+    }
+    // «me gustan los gatos» = «I like cats»: en inglés lo general va sin «the».
+    if (/^me gustan?$/.test(verbo) && en[0] === 'the') en.shift();
+    if (sust !== 1) return null;   // una sola cosa: con dos palabras de contenido el orden puede cambiar (adjetivos) y no se arriesga
+    if (/^(tengo|quiero|necesito|compro|busco)$/.test(verbo) && !/^(a|the|my|your)$/.test(en[0])) return null;   // «tengo hambre», «tengo frío»: son otras expresiones
+    var ai = en.indexOf('a'); if (ai >= 0 && en[ai + 1] && /^[aeiou]/.test(en[ai + 1]) && !/^(uni|use|eu|one)/.test(en[ai + 1])) en[ai] = 'an';
+    var frase = (verbo === 'estoy aprendiendo' ? "I'm learning" : verbo === 'busco' ? "I'm looking for" : 'I ' + VERBO_1P[verbo]) + ' ' + en.join(' ') + (cuando ? ' ' + cuando : '') + '.';
+    return { texto: 'Se dice: «' + frase + '»', tipo: 'frase', palabra: { en: frase.replace(/\.$/, '') }, correcta: frase };
+  }
+
   function porPartes(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var m = PIDE_TRAD.exec(norm(q)); if (!m) return null;
@@ -1538,7 +1607,7 @@
     return out;
   }
 
-  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

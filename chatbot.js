@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228n';
+  var RISO_V = '20261228o';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2201,6 +2201,8 @@
           if(tr) return { tipo:'tutor', r:tr, palabra:tr.palabra, mas:tr.mas };
           var lb = pii ? null : S.errorLibro(q);
           if(lb) return conLibro(lb, S, K, plan);
+          var fs1 = pii || !S.fraseSimple ? null : S.fraseSimple(q);   // «cómo digo que trabajo en un hospital» (9 dic)
+          if(fs1) return { tipo:'tutor', r:fs1, palabra:fs1.palabra };
           var pp = pii || !S.porPartes ? null : S.porPartes(q);
           if(pp){ S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'tutor', r:pp }; }   // pista honesta; la frase completa se anota para aprenderla
           // Pronunciación y explicaciones: las fichas revisadas de Riso con un umbral más flexible (sin IA).
