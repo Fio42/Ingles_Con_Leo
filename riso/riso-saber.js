@@ -1410,6 +1410,8 @@
     'juego': 'play', 'leo': 'read', 'escribo': 'write', 'estoy aprendiendo': "'m learning", 'aprendo': 'learn', 'me gusta': 'like', 'me gustan': 'like', 'compro': 'buy', 'busco': 'am looking for', 'cocino': 'cook', 'manejo': 'drive' };
   var IDIOMAS_1P = { 'ingles': 'English', 'espanol': 'Spanish', 'frances': 'French', 'aleman': 'German', 'italiano': 'Italian', 'portugues': 'Portuguese', 'chino': 'Chinese', 'japones': 'Japanese' };
   var CUANDO_1P = { 'todos los dias': 'every day', 'hoy': 'today', 'ahora': 'now', 'manana': 'tomorrow', 'los fines de semana': 'on weekends', 'en la manana': 'in the morning', 'en la noche': 'at night', 'los lunes': 'on Mondays' };
+  var PROFESIONES_EN = ['doctor', 'nurse', 'teacher', 'engineer', 'lawyer', 'student', 'waiter', 'waitress', 'chef', 'cook', 'driver', 'pilot', 'dentist', 'architect', 'accountant', 'programmer', 'developer', 'designer', 'manager', 'firefighter', 'farmer', 'mechanic', 'secretary', 'journalist', 'actor', 'actress', 'singer', 'writer', 'painter', 'police officer', 'salesperson', 'cashier', 'receptionist', 'baker', 'plumber', 'electrician', 'carpenter', 'veterinarian', 'scientist', 'artist', 'musician', 'photographer', 'translator', 'housewife', 'soldier'];
+  var PAISES_1P = { 'mexico': 'Mexico', 'colombia': 'Colombia', 'espana': 'Spain', 'argentina': 'Argentina', 'peru': 'Peru', 'chile': 'Chile', 'ecuador': 'Ecuador', 'venezuela': 'Venezuela', 'guatemala': 'Guatemala', 'honduras': 'Honduras', 'bolivia': 'Bolivia', 'uruguay': 'Uruguay', 'paraguay': 'Paraguay', 'cuba': 'Cuba', 'panama': 'Panama', 'canada': 'Canada', 'inglaterra': 'England', 'estados unidos': 'the United States', 'el salvador': 'El Salvador', 'costa rica': 'Costa Rica', 'republica dominicana': 'the Dominican Republic', 'puerto rico': 'Puerto Rico', 'nicaragua': 'Nicaragua' };
   function fraseSimple(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var nq = norm(q);
@@ -1418,6 +1420,7 @@
     if (mp) {
       var NUM = { uno: 'one', 'una persona': 'one', dos: 'two', tres: 'three', cuatro: 'four', cinco: 'five', seis: 'six' };
       var ep = buscarPalabra(mp[2], dic) || (mp[2].length > 4 ? buscarPalabra(mp[2].replace(/(es|s)$/, ''), dic) : null);
+      if (ep && ep.palabra) { var esP = norm(String(ep.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }); if (esP.indexOf(mp[2]) < 0 && esP.indexOf(mp[2].replace(/es$/, '')) < 0 && esP.indexOf(mp[2].replace(/s$/, '')) < 0) ep = null; }
       var np = ep && ep.palabra && String(ep.palabra.en).split('|')[0].trim().toLowerCase();
       if (np && np.split(' ').length <= 2) {
         var cant = NUM[mp[1]] ? NUM[mp[1]] + ' ' + (/(s|x|ch|sh)$/.test(np) ? np + 'es' : np + 's') : /^(el|la)$/.test(mp[1]) ? 'the ' + np : (/^[aeiou]/.test(np) ? 'an ' : 'a ') + np;
@@ -1427,11 +1430,26 @@
     }
     var m = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:digo|le digo|se dice|puedo decir|diria)|how do you say)\s+(?:que\s+)?(?:yo\s+)?(.+?)(?:\s+en ingles)?$/.exec(nq);
     if (!m) return null;
+    // «soy enfermera», «ella es doctora», «él es alto»: ser + profesión (con a/an) o + adjetivo. Palabra exacta del diccionario;
+    // para el femenino se prueba también la forma en -o o sin -a (doctora -> doctor).
+    var ms = /^(soy|el es|ella es)\s+(?:(un|una)\s+)?([a-z]+)$/.exec(m[1]);
+    if (ms) {
+      var cands = [ms[3], ms[3].replace(/a$/, 'o'), ms[3].replace(/a$/, '')], ens = null;
+      cands.some(function (w) { var e = buscarPalabra(w, dic); if (!e || !e.palabra) return false; var esN = norm(String(e.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }); if (esN.indexOf(w) < 0) return false; ens = String(e.palabra.en).split('|')[0].trim().toLowerCase(); return true; });
+      if (ens && ens.split(' ').length <= 2) {
+        var prof = PROFESIONES_EN.indexOf(ens) >= 0, suj = ms[1] === 'soy' ? 'I am' : ms[1] === 'el es' ? 'He is' : 'She is';
+        if (!prof && ms[2]) return null;   // «es un ...» que no es profesión: puede ser otra cosa; no se arriesga
+        var fr2 = suj + ' ' + (prof ? (/^[aeiou]/.test(ens) ? 'an ' : 'a ') : '') + ens + '.';
+        return { texto: 'Se dice: «' + fr2 + '»' + (prof ? ' Ojo: en inglés la profesión lleva «a» o «an», aunque en español no se diga «una».' : ''), tipo: 'frase', palabra: { en: fr2.replace(/\.$/, '') }, correcta: fr2 };
+      }
+      return null;
+    }
     var cl = m[1], verbo = null;
     Object.keys(VERBO_1P).sort(function (a, b) { return b.length - a.length; }).some(function (v) { if (cl === v || cl.indexOf(v + ' ') === 0) { verbo = v; return true; } return false; });
     if (!verbo) return null;
     var resto = cl.slice(verbo.length).trim(), cuando = '';
     Object.keys(CUANDO_1P).forEach(function (c) { var re = new RegExp('(^|\\s)' + c + '$'); if (!cuando && re.test(resto)) { cuando = CUANDO_1P[c]; resto = resto.replace(re, '').trim(); } });
+    Object.keys(PAISES_1P).sort(function (a, b) { return b.length - a.length; }).some(function (p) { var re = new RegExp('(^|\\s)' + p + '$'); if (re.test(resto)) { resto = resto.replace(re, '$1__pais__' + p.replace(/ /g, '_')); return true; } return false; });
     var t = resto.split(' ').filter(Boolean), en = [], i = 0, sust = 0;
     if (!t.length) return null;
     var PREP = { en: verbo === 'trabajo' || verbo === 'estudio' ? 'at' : 'in', con: 'with', para: 'for', de: 'from' };
@@ -1439,10 +1457,14 @@
     if (t[0] === 'a' || t[0] === 'al') return null;   // «quiero a mi mamá», «voy al trabajo»: otros sentidos y expresiones fijas
     while (i < t.length) {
       var w = t[i];
-      if (PREP[w] && i === 0) { en.push(PREP[w]); i++; continue; }
+      if (PREP[w] && i === 0) { en.push(w === 'en' && t[1] && t[1].indexOf('__pais__') === 0 ? 'in' : PREP[w]); i++; continue; }   // con países siempre «in»
       if (ART[w]) { if (w === 'su') return null; en.push(ART[w]); i++; continue; }
       if (IDIOMAS_1P[w]) { en.push(IDIOMAS_1P[w]); sust++; i++; continue; }
+      if (w.indexOf('__pais__') === 0) { en.push(PAISES_1P[w.slice(8).replace(/_/g, ' ')]); sust++; i++; continue; }
       var e = buscarPalabra(w, dic) || (w.length > 4 ? buscarPalabra(w.replace(/(es|s)$/, ''), dic) : null);
+      // Solo la palabra EXACTA del diccionario (o su plural): buscarPalabra tolera faltas de ortografía y «mexico» se
+      // parecía a «médico». Aquí no se adivina: si no es la misma palabra, no se arma la frase.
+      if (e && e.palabra) { var esN = norm(String(e.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }); if (esN.indexOf(w) < 0 && esN.indexOf(w.replace(/es$/, '')) < 0 && esN.indexOf(w.replace(/s$/, '')) < 0) e = null; }
       var pal = e && e.palabra && String(e.palabra.en).split('|')[0].trim();
       if (!pal || /\s/.test(pal) && pal.split(' ').length > 2) return null;
       var plural = /s$/.test(w) && !/s$/.test(e.palabra.es || '') && w.replace(/(es|s)$/, '') !== w;
