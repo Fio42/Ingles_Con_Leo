@@ -374,7 +374,7 @@ var ACADEMIA_MOTOR = (function(){
    },
    {
     "n": 2,
-    "title": "The",
+    "title": "The: el, la, los y las",
     "topic": "the"
    },
    {

@@ -30,8 +30,8 @@
    ============================================================ */
 (function(){
   'use strict';
-  try{ var _m = /[?&]ux19=(0|1)\b/.exec(location.search); if(_m) localStorage.setItem('leo.ux19', _m[1]); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){}   // interruptor privado de prototipos (ver app.js)
-  var UX19 = document.documentElement.classList.contains('ux19');
+  try{ var _m = /[?&]ux19=(0|1)\b/.exec(location.search); if(_m) localStorage.setItem('leo.ux19', _m[1]); if(localStorage.getItem('leo.ux19') === '0') document.documentElement.classList.add('ux-antes'); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){}   // interruptor privado de prototipos (ver app.js)
+  var UX19 = !document.documentElement.classList.contains('ux-antes');   // invitación temporal de Riso: para todos desde el 9 dic (?ux19=0 = la de antes)
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
@@ -1831,6 +1831,57 @@
     var ctxChat = {};
     var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1 };
     var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1 };
+    /* «Quiero seguir practicando X» (pedido de Leo, 9 dic 2026): si el alumno pide práctica de un tema, una habilidad o
+       el curso que acaba de terminar, Riso lo lleva directo a los recursos de ESO. Antes, «seguir practicando» o «más
+       ejercicios» se leían como una pregunta por el límite diario. Las quejas de verdad («no puedo seguir», «se me
+       acabaron», «no me deja») siguen yendo al límite. */
+    var PIDE_PRACTICA = /\b(practic\w*|ejercicio\w*|repas\w*|reforz\w*|refuerz\w*|ejercit\w*|seguir con|segui\w* (con|aprendiendo)|que sigue|cual sigue|siguiente curso|(termin|acab|complet)\w* (el |mi |su )?curso)\b/;
+    var ES_QUEJA = /\b(no (puedo|me deja|me dejan|pude)|se (me )?(acab|termin)\w*|limite|bloque\w*|cuantos ejercicios|por dia|al dia|cobran|pagar)\b/;
+    var SKILL_PEDIDA = [[/\b(listening|escuchar|comprension auditiva)\b/, 'listening', 'listening.html', 'Listening'], [/\b(speaking|hablar|pronunciar|pronunciacion)\b/, 'speaking', 'speaking.html', 'Speaking'],
+      [/\b(writing|escribir|escritura|redaccion)\b/, 'writing', 'writing.html', 'Writing'], [/\b(vocabulario|vocabulary|palabras)\b/, 'vocabulary', 'vocabulario.html', 'Vocabulario'],
+      [/\b(lectura|reading|leer)\b/, 'reading', 'lectura.html', 'Lectura'], [/\b(gramatica|grammar)\b/, 'grammar', 'gramatica.html', 'Gramática']];
+    function siguienteCurso(t){
+      try{
+        var C = window.RISO_MAPA && window.RISO_MAPA.cursos; if(!C || !t || !t.c) return null;
+        for(var i = 0; i < C.length; i++) if(C[i][0] === t.c[0]) return C[i + 1] || null;
+      }catch(e){}
+      return null;
+    }
+    // «el curso de can», «curso de much many»: el curso por su nombre, cuando el buscador de temas no lo reconoce.
+    function temaDeCursoNombrado(n, K){
+      try{
+        var C = window.RISO_MAPA && window.RISO_MAPA.cursos, m = /\bcurso (?:de |del )?(.+?)(?:,|$| y | que | ya | pero )/.exec(n); if(!C || !m) return null;
+        var pedido = m[1].replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+        for(var i = 0; i < C.length; i++){
+          var nom = C[i][1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+          if(pedido && (nom === pedido || nom.indexOf(pedido + ' ') === 0 || pedido.indexOf(nom) === 0 || C[i][0] === pedido.replace(/ /g, '-'))){
+            var id = C[i][0]; return (K.temas || []).filter(function(x){ return x.c && x.c[0] === id; })[0] || null;
+          }
+        }
+      }catch(e){}
+      return null;
+    }
+    function practicaPedida(q, n, plan, S, K){
+      if(!PIDE_PRACTICA.test(n) || ES_QUEJA.test(n) || /^(?:y )?(como se (dice|escribe|pronuncia)|que significa|traduce|traduccion de|significado de)\b/.test(n)) return null;
+      var t = S.temaDe ? S.temaDe(q, K) : null, miembro = plan === 'miembro';
+      if(!t) t = temaDeCursoNombrado(n, K);
+      if(t){
+        var rec = S.recomendar(t, plan); if(!rec) return null;
+        var termino = /\b(termin|acab|complet|aprob)\w*\b/.test(n), sig = termino ? siguienteCurso(t) : null, links = rec.links.slice();
+        var texto = (termino ? '¡Felicidades por terminar ' + (t.c ? 'el curso de «' + t.c[1] + '»' : '«' + t.l + '»') + '! ' : '') +
+          (links.some(function(l){ return /practica\.html/.test(l.href || ''); }) ? 'Para seguir practicando «' + t.l + '», el primer botón te lleva a ejercicios solo de ese tema' + (miembro ? ', sin límite' : '') + '. También tienes la clase para repasar.'
+            : 'Para seguir con «' + t.l + '», aquí tienes ' + (links.some(function(l){ return /academia/.test(l.href || ''); }) ? 'el curso y la clase del Profe Leo.' : 'la clase del Profe Leo para repasarlo.'));
+        if(sig){ texto += ' Y cuando quieras avanzar, el siguiente curso de la ruta es «' + sig[1] + '».'; links.push({ label:'Siguiente curso: ' + sig[1], href:'academia.html#/curso/' + sig[0] }); }
+        return { tipo:'tema', texto:texto, links:links, temaObj:t, intencion:'practicar-tema' };
+      }
+      if(!/\b(quiero|quisiera|necesito|seguir|sigo|mas|llevame|donde)\b/.test(n)) return null;   // «¿tienen ejercicios de listening?» es una pregunta de cómo funciona, no un pedido
+      for(var i = 0; i < SKILL_PEDIDA.length; i++){
+        var sp = SKILL_PEDIDA[i]; if(!sp[0].test(n)) continue;
+        return { tipo:'tema', texto:'Para seguir practicando ' + sp[3].toLowerCase() + ', aquí tienes ' + (miembro ? 'tu práctica de ' + sp[3] + ', sin límite y con ejercicios que todavía no has hecho.' : 'la práctica gratis de ' + sp[3] + '. Elige tu nivel y empieza.'),
+          links:[{ label:'Practicar ' + sp[3], href:miembro ? sp[2] : 'practica.html?skill=' + sp[1], practica:true }], intencion:'practicar-habilidad' };
+      }
+      return null;
+    }
     function conTema(res, t, plan){
       var S = window.RisoSaber, rec = t ? S.recomendar(t, plan) : null;
       if(rec){ res.links = (res.links || []).concat(rec.links); res.temaObj = t; }
@@ -2106,6 +2157,8 @@
         // «llévame a...» gana, salvo que la ayuda oficial tenga una respuesta propia para eso (videos, progreso, precios, app...).
         var sOf = mp && mp.tipo === 'ir' ? S.responder(q) : null;
         if(mp && mp.tipo === 'ir' && !(sOf && NODES[sOf.nodo] && OFICIAL_GANA[sOf.nodo])) return { tipo:'tema', texto:mp.texto, links:mp.links, intencion:'ir' };
+        var pd = sinDatos ? practicaPedida(q, n, plan, S, K) : null;   // «quiero seguir practicando to be», «terminé el curso de can, ¿qué sigue?» (9 dic)
+        if(pd) return pd;
         var esLengua = /^(?:cual es el |el )?plural de /.test(n) || (S.esFrase && S.esFrase(q)) || /^(?:y )?como (?:le |les )?(?:pregunto|digo|explico|aviso|se pregunta|puedo preguntar|puedo decir)\b/.test(n);   // pide una frase en inglés: nunca es Soporte (8 dic)   // «plural de apple» no es la app; «¿cómo pregunto a qué hora cierran?» no es el horario de la academia (8 dic)
         var s = (R.tienePII(q) || esLengua) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
@@ -2448,7 +2501,7 @@
         for(var k = 0; k < pila.length; k++){
           var e = pila[k]; if(e === document.documentElement || e === document.body) break;
           if(e.closest('.leobot-greet, .leobot-fab, .mobile-nav, header')) continue;
-          if(e.closest('a, button, input, select, textarea, form, label, [class*="price"], [class*="plan"], img, video')) return false;
+          if(e.closest('a, button, input, select, textarea, form, label, [class*="price"], [class*="plan"], video')) return false;
           for(var c = e.firstChild; c; c = c.nextSibling) if(c.nodeType === 3 && c.textContent.trim()) return false;
         }
       }

@@ -863,6 +863,13 @@
     "isn't": "Isn't va con he, she, it y con una sola persona o cosa.",
     "aren't": "Aren't va con you, we, they y con varias personas o cosas."
   };
+  /* Dos explicaciones que dicen lo mismo con otras palabras («Solo hay un sol. Al ser único, lleva the.» y «Solo hay un sol,
+     así que lleva the: ...»): se muestra solo la general (why), que trae el ejemplo. Auditoría con la cuenta piloto, 8 dic 2026. */
+  function casiIguales(a, b){
+    var pal = function(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean); };
+    var A = pal(a), B = pal(b); if(A.length < 3 || B.length < 3) return false;
+    return A.slice(0, 3).join(' ') === B.slice(0, 3).join(' ');   // empiezan igual: «Solo hay un sol...» / «Solo hay un sol, así que...»
+  }
   function wrongReason(item, mine){
     if(item.wrongWhy && mine && item.wrongWhy[mine]) return item.wrongWhy[mine];
     if(item.type === 'choice' && mine){
@@ -968,7 +975,10 @@
           var ww = wrongReason(item, mine);
           if(ww) fb.appendChild(el('p', { class: 'ac-fb-p', text: ww }));
         }
-        if(item.why) fb.appendChild(el('p', { class: 'ac-fb-p', text: item.why }));
+        // 9 dic (auditoría): si la explicación general repite la del error elegido y la frase correcta ya se muestra abajo,
+        // queda solo la del error (es la más concreta) y no se dice lo mismo dos veces.
+        var repite = !ok && ww && item.why && casiIguales(ww, item.why) && !!academiaSentence(item);
+        if(item.why && !repite) fb.appendChild(el('p', { class: 'ac-fb-p', text: item.why }));
         if(willRetry) fb.appendChild(el('p', { class: 'ac-fb-note', text: 'Lo volveremos a ver al final para que lo practiques una vez más.' }));
         else if(!ok){
           fb.appendChild(el('p', { class: 'ac-fb-note', text: 'Guardamos este punto en tu repaso.' }));

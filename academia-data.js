@@ -863,7 +863,7 @@ var ACADEMIA = {
           "n": 2,
           "minutes": 6,
           "topic": "the",
-          "title": "The",
+          "title": "The: el, la, los y las",
           "summary": "Hablar de algo concreto: el, la, los y las.",
           "activityIds": [
             "l2-a1",

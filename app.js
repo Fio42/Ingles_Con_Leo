@@ -8,7 +8,7 @@
    ============================================================ */
 /* Interruptor privado de prototipos (9 dic 2026, auditoría UI/UX): ?ux19=1 lo enciende SOLO en este navegador (localStorage
    leo.ux19), ?ux19=0 lo apaga. Apagado para todos los demás: sin la clase html.ux19 nada de lo que cuelga de ella se aplica. */
-(function(){ try{ var m = /[?&]ux19=(0|1)\b/.exec(location.search); if(m) localStorage.setItem('leo.ux19', m[1]); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){} })();
+(function(){ try{ var m = /[?&]ux19=(0|1)\b/.exec(location.search); if(m) localStorage.setItem('leo.ux19', m[1]); if(localStorage.getItem('leo.ux19') === '0') document.documentElement.classList.add('ux-antes'); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){} })();
 function leoUx19(){ return document.documentElement.classList.contains('ux19'); }
 
 
@@ -2459,7 +2459,7 @@ function sessionHeaderHtml(skillLabel, level, current, total){
   return `
     <div class="session-head">
       <span class="practice-level-tag">${skillLabel} · ${LEVEL_META[level].label} ${LEVEL_META[level].range}</span>
-      <span class="session-count">Pregunta ${current} de ${total}</span>
+      <span class="session-count">${skillLabel === 'Speaking' ? 'Frase' : 'Pregunta'} ${current} de ${total}</span>
     </div>
     <div class="session-progress"><div class="session-progress-fill" style="width:${pct}%;"></div></div>`;
 }

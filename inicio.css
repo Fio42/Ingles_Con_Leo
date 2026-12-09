@@ -331,9 +331,9 @@ body:has(.leobot-panel.open) .hm-riso-inv{display:none}
 @media(max-width:360px){.hm-leo-badge small{font-size:.78rem}.hm-leo-badge img{width:42px;height:42px}}
 @media(max-width:340px){.hm-leo-badge{padding-right:10px;gap:9px}.hm-leo-badge small{font-size:.72rem}.hm-leo-badge b{font-size:.95rem}}
 
-/* Prototipo ux19 (apagado salvo ?ux19=1): portada móvil más corta sin quitar contenido.
+/* Activado para todos el 9 dic (Leo); ?ux19=0 muestra el diseño anterior: portada móvil más corta sin quitar contenido.
    Guías y testimonios pasan de columna a fila deslizable; todos los enlaces siguen en la página. */
 @media (max-width:639px){
-  html.ux19 .hm-guides, html.ux19 .hm-quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * var(--hm-pad,20px));padding:4px var(--hm-pad,20px) 14px;scrollbar-width:thin;}
-  html.ux19 .hm-guides > .hm-guide, html.ux19 .hm-quotes > .hm-quote{flex:0 0 82%;scroll-snap-align:start;}
+  html:not(.ux-antes) .hm-guides, html:not(.ux-antes) .hm-quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * var(--hm-pad,20px));padding:4px var(--hm-pad,20px) 14px;scrollbar-width:thin;}
+  html:not(.ux-antes) .hm-guides > .hm-guide, html:not(.ux-antes) .hm-quotes > .hm-quote{flex:0 0 82%;scroll-snap-align:start;}
 }

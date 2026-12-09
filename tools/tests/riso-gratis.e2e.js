@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..', '..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { require('./omitir.js')('omitida: falta playwright'); process.exit(0); }
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js', '9': './riso-gratis-bateria9.js', '10': './riso-gratis-bateria10.js', '11': './riso-gratis-bateria11.js', '12': './riso-gratis-bateria12.js', '13': './riso-gratis-bateria13.js', '14': './riso-gratis-bateria14.js', '15': './riso-gratis-bateria15.js', '16': './riso-gratis-bateria16.js', '17': './riso-gratis-bateria17.js', '18': './riso-gratis-bateria18.js', 'R1': './riso-gratis-reservada1.js', 'R2': './riso-gratis-reservada2.js', 'R3': './riso-gratis-reservada3.js', 'R4': './riso-gratis-reservada4.js', 'R5': './riso-gratis-reservada5.js', 'R6': './riso-gratis-reservada6.js', 'R7': './riso-gratis-reservada7.js', 'R8': './riso-gratis-reservada8.js', 'R9': './riso-gratis-reservada9.js', 'DEV': '/tmp/riso-dev.js' }[arg('--bateria', '1')]);
+const BATERIA = require({ '1': './riso-gratis-bateria.js', '2': './riso-gratis-bateria2.js', '3': './riso-gratis-bateria3.js', '4': './riso-gratis-bateria4.js', '5': './riso-gratis-bateria5.js', '6': './riso-gratis-bateria6.js', '7': './riso-gratis-bateria7.js', '8': './riso-gratis-bateria8.js', '9': './riso-gratis-bateria9.js', '10': './riso-gratis-bateria10.js', '11': './riso-gratis-bateria11.js', '12': './riso-gratis-bateria12.js', '13': './riso-gratis-bateria13.js', '14': './riso-gratis-bateria14.js', '15': './riso-gratis-bateria15.js', '16': './riso-gratis-bateria16.js', '17': './riso-gratis-bateria17.js', '18': './riso-gratis-bateria18.js', '19': './riso-gratis-bateria19.js', 'R1': './riso-gratis-reservada1.js', 'R2': './riso-gratis-reservada2.js', 'R3': './riso-gratis-reservada3.js', 'R4': './riso-gratis-reservada4.js', 'R5': './riso-gratis-reservada5.js', 'R6': './riso-gratis-reservada6.js', 'R7': './riso-gratis-reservada7.js', 'R8': './riso-gratis-reservada8.js', 'R9': './riso-gratis-reservada9.js', 'DEV': '/tmp/riso-dev.js' }[arg('--bateria', '1')]);
 const CONVERSACIONES = [
   ['Visitante que llega por primera vez', 'visitante', ['hola', 'que es esto', 'que es ingles con leo', 'es gratis?', 'como me registro']],
   ['Números (el caso que falló)', 'visitante', ['¿Cómo se dice 15 mil en inglés?', 'y 250 mil?', 'como se dice $20', 'como se dice tres cuartos']],
@@ -110,7 +110,7 @@ ${perfil.startsWith('ia') ? '<script src="/riso/riso-academia.js"></script>' : '
 
   const res = [];
   {
-    const { ctx, page, red, errores } = await abrir('visitante'); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
+    const { ctx, page, red, errores } = await abrir(arg('--perfil', 'visitante')); await page.click('#leobotFab'); await page.waitForSelector('#leobotPanel.open');
     for (const [q, re] of BATERIA) {
       await page.evaluate(() => { try { sessionStorage.setItem('riso_invitacion_v1', '1'); } catch (e) {} });   // sin invitaciones en la batería
       // Una entrada puede ser una conversación: ['pregunta 1', 'seguimiento', ...]; se evalúa la ÚLTIMA respuesta (8 dic 2026).
@@ -125,7 +125,7 @@ ${perfil.startsWith('ia') ? '<script src="/riso/riso-academia.js"></script>' : '
     const ia = red.filter(x => x.path.endsWith('/leo-ai')).length;
     const ok = res.filter(x => x.ok).length, pct = Math.round(ok / res.length * 1000) / 10;
     console.log('Batería a ciegas: ' + ok + '/' + res.length + ' satisfactorias (' + pct + ' %), llamadas a IA: ' + ia + ', errores JS: ' + errores.length);
-    res.filter(x => !x.ok).forEach(x => console.log('  ✗ ' + x.q + '  ->  ' + x.destino + ': ' + x.texto.slice(0, 110)));
+    res.filter(x => !x.ok).forEach(x => console.log('  ✗ ' + x.q + '  ->  ' + x.destino + ': ' + x.texto.slice(0, 260) + ' [' + x.opciones.join(' / ') + ']'));
     res.pct = pct; res.ia = ia; await ctx.close();
   }
   const conv = [];
