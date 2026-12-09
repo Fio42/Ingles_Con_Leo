@@ -53,6 +53,9 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <script src="/origen.js?v=20261204a" defer></script>
+<link rel="preload" as="style" href="chatbot.css?v=20261218a">
+<link rel="stylesheet" href="chatbot.css?v=20261218a" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="chatbot.css?v=20261218a"></noscript>
 </head>
 <body>
 
@@ -148,5 +151,6 @@
   </div>
 </footer>
 
+<script>(function(){var loaded=false;function loadChatbot(){if(loaded)return;loaded=true;removeEventListener('pointerdown',loadChatbot,true);removeEventListener('keydown',loadChatbot,true);var s=document.createElement('script');s.src='chatbot.js?v=20261222a';s.setAttribute('data-retry','1');s.onerror=function(){setTimeout(function(){var r=document.createElement('script');r.src='chatbot.js?v=20261222a&r=1';document.body.appendChild(r);},2500);};document.body.appendChild(s);}function scheduleChatbot(){if('requestIdleCallback' in window)requestIdleCallback(loadChatbot,{timeout:3000});else setTimeout(loadChatbot,1500);}addEventListener('pointerdown',loadChatbot,true);addEventListener('keydown',loadChatbot,true);if(document.readyState==='complete')scheduleChatbot();else addEventListener('load',scheduleChatbot);})();</script>
 </body>
 </html>
