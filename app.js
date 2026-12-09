@@ -2425,13 +2425,17 @@ function showRetryOrNextButtons(container, isCorrect, onRetry, onNext, nextLabel
 // Prototipo ux19 (apagado salvo ?ux19=1): tras un error ya se vio la respuesta, así que
 // repetir la misma pregunta no mide nada. Busca otra pregunta GRATIS del mismo tema
 // que no esté ya en la sesión. Devuelve null si no hay, y entonces se deja «Volver a intentar».
-function ux19OtraDelTema(level, item, pool){
+// miembro=true: busca en TODO el banco de miembros del nivel (así la sesión guardada se puede retomar por id).
+// El error original NO se borra (decisión de Leo, 9 dic): queda en los resultados, en Tus errores y en las
+// estadísticas, así repetir con otra pregunta nunca infla el dominio de un tema.
+function ux19OtraDelTema(level, item, pool, miembro){
   try{
     if(!leoUx19() || !item || !item.topic) return null;
     const tema = diagTemaIdForTopic(item.topic);
     if(!tema) return null;
     const usados = new Set(pool.map(it => it && it.id));
-    const cands = freeGrammarItemsOfTema(level, tema).filter(it => !usados.has(it.id));
+    const fuente = miembro ? memberBankItems('gramatica', GRAMMAR_BANK[level]).filter(it => diagTemaIdForTopic(it.topic) === tema) : freeGrammarItemsOfTema(level, tema);
+    const cands = fuente.filter(it => !usados.has(it.id));
     return cands.length ? cands[Math.floor(Math.random() * cands.length)] : null;
   }catch(e){ return null; }
 }
@@ -2584,10 +2588,18 @@ function runGrammarSession({ container, level, onExit }){
     container.appendChild(wrap);
     renderGrammarItemInto(card, item, (isCorrect, ex)=>{
       results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
-      showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
+      const otra = isCorrect === false ? ux19OtraDelTema(level, item, pool, true) : null;
+      showRetryOrNextButtons(card, isCorrect, ()=>{
+        if(otra){
+          // El error se queda en results (se guarda con la sesión: Tus errores y estadísticas); la sesión guardada apunta a la nueva pregunta.
+          pool[idx] = otra; itemIds[idx] = otra.id;
+          try{ trackLeoEvent('otra_del_tema', { proto:1, cuenta:'miembro' }); }catch(e){}
+        } else popRetried(results);
+        renderItem();
+      }, ()=>{
         idx++;
         if(idx < total) renderItem(); else finish();
-      }, idx+1 < total ? 'Siguiente →' : 'Ver resultado →');
+      }, idx+1 < total ? 'Siguiente →' : 'Ver resultado →', otra ? 'Otra pregunta de este tema' : null);
     });
   }
 
@@ -10399,10 +10411,14 @@ function runFreeGrammarSession({ container, level, onOtherSkill, temaId, askedLe
     container.appendChild(wrap);
     renderGrammarItemInto(card, item, (isCorrect, ex)=>{
       results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
-      const otra = isCorrect === false ? ux19OtraDelTema(level, item, pool) : null;
+      const otra = isCorrect === false ? ux19OtraDelTema(level, item, pool, false) : null;
       showRetryOrNextButtons(card, isCorrect, ()=>{
-        popRetried(results);
-        if(otra){ pool[idx] = otra; try{ trackLeoEvent('otra_del_tema', { proto:1 }); }catch(e){} }
+        if(otra){
+          // El error se guarda como cualquier respuesta (cuenta para el límite diario, Tus errores y estadísticas) y la pregunta se cambia.
+          bumpFreeDailyExerciseCount();
+          freeSessionAnswer('gramatica', level, topics.map(t=>t.topic), results[results.length-1]);
+          pool[idx] = otra; try{ trackLeoEvent('otra_del_tema', { proto:1, cuenta:'gratis' }); }catch(e){}
+        } else popRetried(results);
         renderItem();
       }, ()=>{
         bumpFreeDailyExerciseCount();
