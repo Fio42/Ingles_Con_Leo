@@ -30,6 +30,8 @@
    ============================================================ */
 (function(){
   'use strict';
+  try{ var _m = /[?&]ux19=(0|1)\b/.exec(location.search); if(_m) localStorage.setItem('leo.ux19', _m[1]); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){}   // interruptor privado de prototipos (ver app.js)
+  var UX19 = document.documentElement.classList.contains('ux19');
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
@@ -2436,6 +2438,42 @@
       }
     }
 
+    /* Prototipo ux19 (decisión de Leo, 8 dic): la invitación sale UNA vez, solo cuando detrás no hay botón, precio, formulario
+       ni texto; dura 8 s y luego queda solo el personaje pequeño. Si al desplazarse algo quedaría debajo, se retira antes. */
+    function zonaLibre(el){
+      var r = el.getBoundingClientRect(); if(!r.width) return false;
+      var xs = [r.left + 6, r.left + r.width / 2, r.right - 6], ys = [r.top + 6, r.top + r.height / 2, r.bottom - 6];
+      for(var i = 0; i < 3; i++) for(var j = 0; j < 3; j++){
+        var pila = document.elementsFromPoint(xs[i], ys[j]) || [];
+        for(var k = 0; k < pila.length; k++){
+          var e = pila[k]; if(e === document.documentElement || e === document.body) break;
+          if(e.closest('.leobot-greet, .leobot-fab, .mobile-nav, header')) continue;
+          if(e.closest('a, button, input, select, textarea, form, label, [class*="price"], [class*="plan"], img, video')) return false;
+          for(var c = e.firstChild; c; c = c.nextSibling) if(c.nodeType === 3 && c.textContent.trim()) return false;
+        }
+      }
+      return true;
+    }
+    function invitacionTemporal(texto){
+      if(!greet || isOpen || localStorage.getItem(HIDDEN_KEY) === '1') return;
+      // En el celular la página no deja huecos sin texto: la invitación es el propio Riso de la barra (guiño + punto, 8 s).
+      if(window.matchMedia && window.matchMedia('(max-width:899px)').matches){
+        setAvatarState(fabAvatar, 'wink', 1600); if(fabDot) fabDot.hidden = false;
+        setTimeout(function(){ if(fabDot) fabDot.hidden = true; }, 8000);
+        try{ sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){}
+        return;
+      }
+      if(greetTextEl) greetTextEl.textContent = texto;
+      var hecho = false, tFin = null;
+      var retirar = function(){ if(tFin) clearTimeout(tFin); hideGreet(); window.removeEventListener('scroll', vigilar); try{ sessionStorage.setItem(PORTADA_CERRADO_KEY, '1'); }catch(e){} };
+      var vigilar = function(){
+        if(!hecho){ greet.classList.add('show'); if(zonaLibre(greet)){ hecho = true; setAvatarState(fabAvatar, 'wink', 900); tFin = setTimeout(retirar, 8000); } else greet.classList.remove('show'); return; }
+        if(!zonaLibre(greet)) retirar();
+      };
+      window.addEventListener('scroll', vigilar, { passive: true });
+      vigilar();
+    }
+
     function afterWelcomeGap(cb, gapIfOnboarding, gapDefault){
       var onbOverlay = document.querySelector('.onb-overlay');
       if(onbOverlay){
@@ -2485,6 +2523,7 @@
         if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return;
         try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}
         var invitar = function(){ if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return; promptGreet('¿Necesitas ayuda? Pregúntame lo que quieras 👋', null, -1); };
+        if(UX19) invitar = function(){ invitacionTemporal('¿Necesitas ayuda? Pregúntame lo que quieras 👋'); };
         /* En el teléfono la portada ya presenta a Riso (tarjeta «Conoce a Riso AI»): la burbuja espera a que esa tarjeta
            salga de la pantalla para no taparla. En computadora no se cruzan y aparece como siempre. */
         var tarjeta = document.querySelector('.hm-riso-pitch');
@@ -2498,7 +2537,7 @@
       afterWelcomeGap(function(){
         if(localStorage.getItem(HIDDEN_KEY) === '1' || isOpen) return;
         try{ sessionStorage.setItem(GREET_SESSION_KEY, '1'); }catch(e){}
-        promptGreet(defaultGreetText(), null, 7000);
+        if(UX19) invitacionTemporal(defaultGreetText()); else promptGreet(defaultGreetText(), null, 7000);
       }, 1600, 1300);
     }
 

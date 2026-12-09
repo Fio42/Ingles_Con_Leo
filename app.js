@@ -6,6 +6,11 @@
    El contenido de los ejercicios vive en data.js.
    No hay backend: todo se guarda en el navegador del usuario.
    ============================================================ */
+/* Interruptor privado de prototipos (9 dic 2026, auditoría UI/UX): ?ux19=1 lo enciende SOLO en este navegador (localStorage
+   leo.ux19), ?ux19=0 lo apaga. Apagado para todos los demás: sin la clase html.ux19 nada de lo que cuelga de ella se aplica. */
+(function(){ try{ var m = /[?&]ux19=(0|1)\b/.exec(location.search); if(m) localStorage.setItem('leo.ux19', m[1]); if(localStorage.getItem('leo.ux19') === '1') document.documentElement.classList.add('ux19'); }catch(e){} })();
+function leoUx19(){ return document.documentElement.classList.contains('ux19'); }
+
 
 /* Fase 4: cantidad + palabra con singular/plural correcto («1 ejercicio», «2 ejercicios»). Usar en todo texto armado con un número. */
 function nPal(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
@@ -3668,6 +3673,27 @@ function leoAiAttachGuestTeaser(host){
   a.textContent = 'Crear mi cuenta gratis';
   a.addEventListener('click', ()=>{ if(typeof trackLeoEvent === 'function') trackLeoEvent('leo_ai_teaser_clicked'); });
   box.appendChild(a);
+  if(leoUx19()){   // prototipo: «Siguiente» queda como única acción principal; crear cuenta pasa a secundaria y se suma Riso
+    a.className = 'btn btn-ghost leo-ai-upsell-cta ux19-cta-sec';
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'ux19-riso-ask';
+    r.innerHTML = '<img src="riso/img/riso-neutro.webp" alt="" width="26" height="31"><span>Pregúntale a Riso por esta pregunta</span>';
+    r.addEventListener('click', ()=>{
+      // El ejercicio que está en pantalla: la frase y la respuesta correcta que la corrección ya marcó en verde.
+      let raiz = host; while(raiz && raiz !== document.body && !raiz.querySelector('.practice-prompt, #sentenceRow')) raiz = raiz.parentElement;
+      raiz = raiz || document;
+      const frase = ((raiz.querySelector('.practice-prompt') || raiz.querySelector('#sentenceRow') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+      const ok = ((raiz.querySelector('.option.correct') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+      // Lo que mejor responde Riso es el TEMA del ejercicio (el mismo de «Ver la clase: …» en la corrección); si no hay, la palabra correcta.
+      const enlaceTema = [...raiz.querySelectorAll('a')].map(x => x.textContent.trim()).find(t => /^Ver (la clase|explicación rápida):/i.test(t));
+      const tema = enlaceTema ? enlaceTema.replace(/^Ver (la clase|explicación rápida):\s*/i, '').replace(/[↗→]/g, '').trim() : '';
+      const temaLimpio = tema.replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*más práctica$/i, '').trim();
+      const comparacion = /\bvs\.?\b|,|\s(y|o)\s/i.test(temaLimpio);   // «Then vs Than», «There, their y they're»: Riso responde mejor como diferencia
+      const texto = temaLimpio ? (comparacion ? 'Diferencia entre ' + temaLimpio.replace(/\s*(\bvs\.?|,)\s*/gi, ' y ').replace(/\s+/g, ' ') : 'Explícame ' + temaLimpio) : ok ? ('¿Cuándo se usa «' + ok + '»?') : frase ? ('¿Me explicas «' + frase.slice(0, 120) + '»?') : '¿Me explicas este ejercicio?';
+      let n = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.preguntar) return window.LeoBotAPI.preguntar(texto); if(++n < 40) setTimeout(intentar, 100); })();
+      if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1 });
+    });
+    box.insertBefore(r, a);
+  }
   host.appendChild(box);
   if(typeof trackLeoEvent === 'function') trackLeoEvent('leo_ai_teaser_shown');
   return box;

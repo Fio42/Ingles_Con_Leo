@@ -492,3 +492,31 @@ html:not([data-theme="light"]) .leobot-composer-input{background-color:var(--v2-
 .riso-mapa-g a{color:var(--blue,#3554F0);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 .riso-mapa-g small{opacity:.7;}
 html:not([data-theme="light"]) .riso-mapa-g a{color:#8fa4ff;}
+
+/* ===== Prototipos ux19 (9 dic 2026, auditoría UI/UX): solo con el interruptor privado html.ux19. Apagado para todos. ===== */
+/* Riso nunca encima del contenido en el celular: el personaje pequeño vive dentro de la barra inferior, a la derecha. */
+@media (max-width:899px){
+  html.ux19 .mobile-nav{padding-right:62px;}
+  html.ux19 .leobot-fab{width:44px;height:54px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;}
+  html.ux19 .leobot-greet, html.ux19.leobot-portada .leobot-greet{right:10px;bottom:calc(80px + env(safe-area-inset-bottom));}
+  html.ux19 .leobot-greet::after, html.ux19.leobot-portada .leobot-greet::after{right:16px;}
+}
+html.ux19 body.leobot-away .leobot-fab{left:auto;right:10px;}
+/* Portada en computadora: el Profe Leo es el protagonista; Riso queda en su tarjeta y en el lanzador pequeño. */
+@media (min-width:900px){ html.ux19 .hm-hero-riso{display:none!important;} }
+/* Práctica tras un error: «Siguiente» es la única acción llena; crear cuenta pasa a secundaria y aparece Riso. */
+html.ux19 .leo-ai.is-teaser .ux19-cta-sec{background:transparent!important;border:2px solid var(--blue,#3554F0)!important;color:var(--ink,#1B2333)!important;box-shadow:none!important;}
+html.ux19 .ux19-riso-ask{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line,#C9CFE0);background:transparent;color:var(--ink,#1B2333);font:inherit;font-weight:700;text-align:left;cursor:pointer;min-height:48px;}
+html.ux19 .ux19-riso-ask img{width:26px;height:31px;flex:0 0 auto;}
+/* Contraste (WCAG AA), modo oscuro: fondo de los botones llenos algo más oscuro (texto blanco 5,1:1) y textos azules más
+   claros sobre fondos oscuros (≥ 5:1). El logo y el menú no cambian (decisión de Leo). */
+html.ux19:not([data-theme="light"]){--blue-deep:#8A9DFF;}
+html.ux19:not([data-theme="light"]) .btn-primary, html.ux19:not([data-theme="light"]) .btn-primary:hover, html.ux19:not([data-theme="light"]) [data-quick-start],
+html.ux19:not([data-theme="light"]) #authBtn, html.ux19:not([data-theme="light"]) .ap-course-btn, html.ux19:not([data-theme="light"]) .hero-cta-main,
+html.ux19:not([data-theme="light"]) .toeic-mini-badge, html.ux19:not([data-theme="light"]) .leobot-composer-send{background-color:#4C5FE8!important;}
+html.ux19:not([data-theme="light"]) main a:not([class*="btn"]):not([class*="card"]), html.ux19:not([data-theme="light"]) #toggleModeLink,
+html.ux19:not([data-theme="light"]) .practice-level-tag, html.ux19:not([data-theme="light"]) .nav-links a.active, html.ux19:not([data-theme="light"]) .mobile-nav .active,
+html.ux19:not([data-theme="light"]) .pricing-kicker, html.ux19:not([data-theme="light"]) .pr-book-eyebrow, html.ux19:not([data-theme="light"]) .quick-actions-link,
+html.ux19:not([data-theme="light"]) .learn-promo-body *, html.ux19:not([data-theme="light"]) .nav-links a[aria-current]{color:#8A9DFF!important;}
+@media (max-width:899px){ html.ux19 .leobot-fab-dot{top:0;right:0;width:12px;height:12px;} }
+html.ux19:not([data-theme="light"]) .ux19-riso-ask{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);}
