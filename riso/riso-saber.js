@@ -756,6 +756,12 @@
           return { texto: 'Casi. Después de «' + r7[1] + '» el verbo va en su forma base, sin -s: «' + r7[1] + ' ' + raiz + '», no «' + r7[1] + ' ' + conjug + '». Bien dicha: «' + fb7 + (/[.!?]$/.test(fb7) ? '' : '.') + '»', tipo: 'regla', correcta: fb7 };
         }
       }
+      // «I can to swim», «you must to go»: después de un modal no va «to» (9 dic 2026). Ought to y have to no son modales puros.
+      var r8 = /\b(can|could|should|must|will|would|may|might)\s+to\s+([a-z]+)\b/.exec(fr);
+      if (r8) {
+        var fb8 = fr.slice(Math.max(0, fr.lastIndexOf(' ', r8.index - 2) + 1)).replace(/\b(can|could|should|must|will|would|may|might)\s+to\s+/, '$1 ').replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
+        return { texto: 'Casi. Después de «' + r8[1] + '» el verbo va directo, sin «to»: «' + r8[1] + ' ' + r8[2] + '», no «' + r8[1] + ' to ' + r8[2] + '». Bien dicha: «' + fb8 + (/[.!?]$/.test(fb8) ? '' : '.') + '»', tipo: 'regla', correcta: fb8 };
+      }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
       var r4 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+don't\b/.exec(fr);

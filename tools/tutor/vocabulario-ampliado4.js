@@ -57,4 +57,5 @@ emocionado = excited
 preocupado = worried
 porque = because
 pero = but
+a menos que = unless
 `;
