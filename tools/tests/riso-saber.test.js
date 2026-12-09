@@ -296,7 +296,7 @@ t('«¿en qué estoy fallando?» responde con el perfil (y no inventa)', () => {
 t('faltas en la palabra (5 dic 2026): suena igual -> la entiende y lo dice; con dudas o rr distinta, no adivina', () => {
   for (const q of ['komo se dise basso', 'como se dice baso', 'como se dise vazo en ingles']) assert.ok(/Entendí «vaso».*glass/.test((S.traducir(q) || {}).texto || ''), q);
   assert.ok(/car/.test((S.traducir('como se dice karro') || {}).texto || ''));
-  assert.strictEqual(S.traducir('como se dice pero'), null);            // pero ≠ perro: la rr se respeta
+  assert.ok(/but/.test((S.traducir('como se dice pero') || {}).texto || ''));   // pero ≠ perro: la rr se respeta (9 dic: «pero» ya está en el diccionario: but, nunca dog)
   assert.ok(/expensive/.test(S.traducir('como se dice caro').texto) && !/Entendí/.test(S.traducir('como se dice caro').texto));
   assert.strictEqual(S.traducir('como se dice desfibrilador'), null);
 });

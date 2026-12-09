@@ -482,6 +482,8 @@
     if (mcon) return { accion: 'ejemplo', con: mcon[1] };
     if (/^(dame |me das |me puedes dar |puedes darme |quiero |pon(me)? |y )?(otro|otra|mas|un|una|algun|algunos|unos) (ejemplo|ejemplos|frase|frases|oracion|oraciones)s?\b|^otro$|^otra$|^(mas )?ejemplos?( por favor)?$|^mas ejemplos$|^(dame|quiero) (otro|mas)$/.test(n)) return { accion: 'ejemplo' };
     if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
+    // «que significa because» → «¿y cómo se usa?»: un ejemplo con esa palabra (9 dic 2026).
+    if (ctx.palabra && ctx.palabra.en && /^(y |e |pero |ok |vale )?(como|cuando) (se usa|la uso|lo uso|se utiliza|la utilizo|se emplea)\b/.test(n) && n.split(' ').length <= 6) return { accion: 'ejemplo', con: String(ctx.palabra.en).toLowerCase() };
     if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
     var resto = n.replace(/\b(y|e|el|la|en|su|sus|de|cual|es|como|seria|entonces|pasado|participio|gerundio|ing|tercera|persona|forma|simple)\b/g, '').trim();
     if (ctx.verbo && /\b(pasado|participio|gerundio|ing|tercera persona)\b/.test(n) && !resto) {
@@ -727,6 +729,20 @@
           var fb6 = fr.slice(r6.index).replace(new RegExp('\\b' + sj + '\\s+' + vbe + '\\b'), suj + ' ' + bien6).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
           var regla6 = pas ? 'En pasado, «was» va con I, he, she e it; «were» va con you, we y they.' : 'En presente, «am» va con I; «is» con he, she e it; «are» con you, we y they.';
           return { texto: 'Casi. Se dice «' + suj + ' ' + bien6 + '», no «' + suj + ' ' + vbe + '». ' + regla6 + ' Bien dicha: «' + fb6 + (/[.!?]$/.test(fb6) ? '' : '.') + '»', tipo: 'regla', correcta: fb6, tema: pas ? 'was-were' : 'verbo-to-be' };
+        }
+      }
+      // 9 dic 2026: después de can, could, should, must, will, would, may o might el verbo va sin -s ni -ing («she can sings»).
+      var r7 = /\b(can|could|should|must|will|would|may|might|can't|cannot|won't|wouldn't|shouldn't|couldn't|mustn't)\s+(?:not\s+)?([a-z]+?)(ies|es|s)\b/.exec(fr);
+      if (r7) {
+        var conjug = r7[2] + r7[3], KV = root.RISO_CONOCIMIENTO || {}, BASES = {};
+        (KV.verbos || []).forEach(function (v) { if (Array.isArray(v)) BASES[v[0]] = 1; }); (KV.regulares || []).forEach(function (v) { BASES[v] = 1; });
+        // La forma base tiene que ser un verbo conocido: así «must focus», «will discuss» o «can pass» no se marcan.
+        var raiz = [r7[3] === 'ies' ? r7[2] + 'y' : null, r7[2] + (r7[3] === 'es' ? 'e' : ''), r7[3] === 'es' ? r7[2] : null, r7[3] === 's' ? r7[2] : null].filter(function (x) { return x && BASES[x] && x + 's' !== x; })[0];
+        if (raiz && raiz !== conjug && !BASES[conjug]) {
+          var antes7 = fr.slice(0, r7.index).trim().split(' '), suj7 = antes7.slice(-1);
+          if (antes7.length >= 2 && /^(the|my|your|his|her|our|their|this|that|a|an)$/.test(antes7[antes7.length - 2])) suj7 = antes7.slice(-2);
+          var fb7 = (suj7.join(' ') + ' ' + fr.slice(r7.index)).trim().replace(new RegExp('\\b' + conjug + '\\b'), raiz).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
+          return { texto: 'Casi. Después de «' + r7[1] + '» el verbo va en su forma base, sin -s: «' + r7[1] + ' ' + raiz + '», no «' + r7[1] + ' ' + conjug + '». Bien dicha: «' + fb7 + (/[.!?]$/.test(fb7) ? '' : '.') + '»', tipo: 'regla', correcta: fb7 };
         }
       }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
@@ -1176,7 +1192,10 @@
     // «cómo digo que soy puntual», «que estoy disponible (el lunes)»: adjetivo del diccionario (8 dic 2026).
     if ((m = /\b(?:como (?:se )?(?:digo|dice|le digo)|necesito decir|quiero decir)\s+(?:a alguien\s+)?que (soy|estoy) (?:muy )?([a-z]+)(?: (el|la|los|este|esta|hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo)[a-z ]*)?$/.exec(n)) && !/\b(entrevista|cv|curriculum)\b/.test(n)) {
       var dd = (root.RISO_DICCIONARIO || []).filter(function (r) { return r[0] === m[2]; })[0];
-      if (dd) { var aj = String(dd[1]).split('|')[0].toLowerCase(), muy = /que (?:soy|estoy) muy /.test(n) ? 'very ' : ''; if (/^[a-z -]+$/.test(aj) && aj.split(' ').length <= 2) return { texto: 'Se dice «I\'m ' + muy + aj + '.»' + (muy ? ' «Muy» se dice «very» y va antes del adjetivo.' : '') + (m[1] === 'soy' ? ' Con «soy» y «estoy» se usa el mismo verbo en inglés: to be.' : '') + (m[3] ? (function () { var DIAS = { lunes: 'Monday', martes: 'Tuesday', miercoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sabado: 'Saturday', domingo: 'Sunday' }; var dm = /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/.exec(n); if (dm) return ' Con el día: «I\'m ' + aj + ' on ' + DIAS[dm[1]] + '.» (los días van con on).'; if (/\bhoy\b/.test(n)) return ' Con «hoy»: «I\'m ' + aj + ' today.»'; if (/\bmanana\b/.test(n)) return ' Con «mañana»: «I\'m ' + aj + ' tomorrow.»'; return ''; })() : ''), ej: [], tipo: 'frase' }; }
+      if (dd) { var aj = String(dd[1]).split('|')[0].toLowerCase(), muy = /que (?:soy|estoy) muy /.test(n) ? 'very ' : '';
+        // «soy estudiante», «soy enfermera»: con profesiones el inglés pide a/an (9 dic 2026).
+        if (m[1] === 'soy' && !muy && PROFESIONES_EN.indexOf(aj) >= 0) return { texto: 'Se dice «I\'m ' + (/^[aeiou]/.test(aj) ? 'an ' : 'a ') + aj + '.» Ojo: en inglés la profesión o la ocupación lleva «a» o «an», aunque en español no se diga «un» ni «una».', tipo: 'frase', palabra: { en: 'I\'m ' + (/^[aeiou]/.test(aj) ? 'an ' : 'a ') + aj }, correcta: 'I\'m ' + (/^[aeiou]/.test(aj) ? 'an ' : 'a ') + aj + '.' };
+        if (/^[a-z -]+$/.test(aj) && aj.split(' ').length <= 2) return { texto: 'Se dice «I\'m ' + muy + aj + '.»' + (muy ? ' «Muy» se dice «very» y va antes del adjetivo.' : '') + (m[1] === 'soy' ? ' Con «soy» y «estoy» se usa el mismo verbo en inglés: to be.' : '') + (m[3] ? (function () { var DIAS = { lunes: 'Monday', martes: 'Tuesday', miercoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sabado: 'Saturday', domingo: 'Sunday' }; var dm = /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/.exec(n); if (dm) return ' Con el día: «I\'m ' + aj + ' on ' + DIAS[dm[1]] + '.» (los días van con on).'; if (/\bhoy\b/.test(n)) return ' Con «hoy»: «I\'m ' + aj + ' today.»'; if (/\bmanana\b/.test(n)) return ' Con «mañana»: «I\'m ' + aj + ' tomorrow.»'; return ''; })() : ''), ej: [], tipo: 'frase' }; }
     }
     // «cómo digo que tengo hambre / sed / frío / sueño / miedo / prisa / razón»: en inglés se usa TO BE, no «have» (8 dic 2026).
     if ((m = /\b(?:como (?:se )?(?:digo|dice|le digo)|necesito decir|quiero decir|como se dice)\s+(?:a alguien\s+)?(?:que )?(?:yo )?(tengo|tienes|tiene|tenemos|tienen) (?:mucha |mucho |muchisima |muchisimo )?(hambre|sed|frio|calor|sueno|miedo|prisa|razon|suerte)\b/.exec(n))) {
@@ -1416,16 +1435,19 @@
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var nq = norm(q);
     // «¿Cómo pido una mesa para dos?», «cómo pido un café»: pedir algo con cortesía = «Can I have ..., please?».
-    var mp = /^(?:(?:oye|hola|riso)\s+)*como\s+(?:pido|le pido|puedo pedir|se pide)\s+(un|una|el|la|dos|tres|cuatro)\s+([a-z]+)(?:\s+para\s+(dos|tres|cuatro|cinco|seis|uno|una persona))?(?:\s+en ingles)?$/.exec(nq);
+    var mp = /^(?:(?:oye|hola|riso)\s+)*como\s+(?:pido|le pido|puedo pedir|se pide)\s+(un|una|el|la|dos|tres|cuatro)\s+([a-z]+)(?:\s+de\s+([a-z]+))?(?:\s+para\s+(dos|tres|cuatro|cinco|seis|uno|una persona))?(?:\s+en ingles)?$/.exec(nq);
     if (mp) {
       var NUM = { uno: 'one', 'una persona': 'one', dos: 'two', tres: 'three', cuatro: 'four', cinco: 'five', seis: 'six' };
       var ep = buscarPalabra(mp[2], dic) || (mp[2].length > 4 ? buscarPalabra(mp[2].replace(/(es|s)$/, ''), dic) : null);
       if (ep && ep.palabra) { var esP = norm(String(ep.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }); if (esP.indexOf(mp[2]) < 0 && esP.indexOf(mp[2].replace(/es$/, '')) < 0 && esP.indexOf(mp[2].replace(/s$/, '')) < 0) ep = null; }
       var np = ep && ep.palabra && String(ep.palabra.en).split('|')[0].trim().toLowerCase();
+      var deY = null;   // «un vaso de agua»: el contenido también con palabra exacta del diccionario
+      if (mp[3]) { var ey = buscarPalabra(mp[3], dic); if (ey && ey.palabra && norm(String(ey.palabra.es || '')).split(/[|,;/]/).map(function (x) { return x.trim(); }).indexOf(mp[3]) >= 0) deY = String(ey.palabra.en).split('|')[0].trim().toLowerCase(); else np = null; }
       if (np && np.split(' ').length <= 2) {
         var cant = NUM[mp[1]] ? NUM[mp[1]] + ' ' + (/(s|x|ch|sh)$/.test(np) ? np + 'es' : np + 's') : /^(el|la)$/.test(mp[1]) ? 'the ' + np : (/^[aeiou]/.test(np) ? 'an ' : 'a ') + np;
-        var fp = 'Can I have ' + cant + (mp[3] ? ' for ' + NUM[mp[3]] : '') + ', please?';
-        return { texto: 'Para pedirlo con cortesía se dice: «' + fp + '» También sirve «I\'d like ' + cant + (mp[3] ? ' for ' + NUM[mp[3]] : '') + ', please.»', tipo: 'frase', palabra: { en: fp }, correcta: fp };
+        if (deY) cant += ' of ' + deY;
+        var fp = 'Can I have ' + cant + (mp[4] ? ' for ' + NUM[mp[4]] : '') + ', please?';
+        return { texto: 'Para pedirlo con cortesía se dice: «' + fp + '» También sirve «I\'d like ' + cant + (mp[4] ? ' for ' + NUM[mp[4]] : '') + ', please.»', tipo: 'frase', palabra: { en: fp }, correcta: fp };
       }
     }
     var m = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:digo|le digo|se dice|puedo decir|diria)|how do you say)\s+(?:que\s+)?(?:yo\s+)?(.+?)(?:\s+en ingles)?$/.exec(nq);

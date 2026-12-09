@@ -55,4 +55,6 @@ debilidad = weakness
 avergonzado = embarrassed
 emocionado = excited
 preocupado = worried
+porque = because
+pero = but
 `;

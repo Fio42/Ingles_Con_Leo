@@ -1,0 +1,28 @@
+/* Batería 21 (9 dic 2026, 1 a. m.): viajes, gramática explicada, números y horas, preguntas de seguimiento.
+   Escrita antes de correrla. Lo que falle se corrige con reglas generales, no con estas frases. */
+module.exports = [
+  ['como se dice maleta', /suitcase|luggage|bag/i],
+  ['como se dice aeropuerto', /airport/i],
+  ['como digo que necesito un taxi', /i need a taxi|taxi/i],
+  ['como pido un vaso de agua', /glass of water|water/i],
+  ['cuando se usa the', /the/i],
+  ['que es el presente continuo', /am|is|are|-ing|ing/i],
+  ['como se dice las 3 y media', /three thirty|half past three/i],
+  ['como se dice 45', /forty-?five/i],
+  ['como se dice 100 dolares', /hundred dollars/i],
+  [['que significa because', 'y como se usa?'], /because/i],
+  [['como se dice perro', 'otro ejemplo'], /dog/i],
+  ['diferencia entre in y on', /in|on/i],
+  ['como se dice manzana', /apple/i],
+  ['como digo que soy estudiante', /i am a student|i'?m a student/i],
+  ['como se dice el es mi hermano', /he is my brother|he'?s my brother|^nose\|/i],
+  ['esta bien dicho i have 20 years', /i am 20|i'?m 20|years old/i],
+  ['esta bien dicho she can sings', /can sing/i],
+  ['que significa nevertheless', /sin embargo|no obstante/i],
+  ['como se dice tengo frio', /i'?m cold|i am cold/i],
+  ['como se dice hace calor', /it'?s hot|it is hot/i],
+  ['pasado de think', /thought/i],
+  ['plural de mouse', /mice/i],
+  ['como se escribe 2020 en ingles', /twenty twenty|two thousand (and )?twenty/i],
+  ['como digo que me gusta el futbol', /i like soccer|i like football/i],
+];
