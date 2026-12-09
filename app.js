@@ -5137,6 +5137,59 @@ async function hydrateAcademiaDemoOffer(){
 }
 
 /* Fase 0: datos reales de la cuenta gratis para su invitación (solo lectura; si algo falla, se omite). */
+/* «Recordármelo mañana» (9 dic 2026, APAGADO). Retención del día 2: solo 16 % de las cuentas nuevas vuelve entre el día 2 y el 7,
+   y el correo del día 1 llega a casi todas sin cambiar eso. Al llegar al límite gratis del día (43 % de las cuentas nuevas),
+   la persona puede poner un recordatorio en SU calendario para mañana a la misma hora: Google Calendar o archivo .ics.
+   No pide datos, no guarda nada en el servidor. Se activa después de la lectura del experimento #3 (18 dic); para verlo
+   antes: ?recordar=1. */
+const RECORDAR_MANANA_ACTIVO = false;
+function recordarMananaOn(){ try{ return RECORDAR_MANANA_ACTIVO || /[?&]recordar=1\b/.test(location.search); }catch(e){ return false; } }
+function recordarMananaDatos(ahora){
+  const d = new Date(ahora || Date.now()); d.setDate(d.getDate() + 1);
+  const dia = d.getDate();
+  d.setSeconds(0, 0); d.setMinutes(d.getMinutes() < 30 ? 30 : 60);   // a la media hora siguiente
+  if(d.getDate() !== dia || d.getHours() < 7 || d.getHours() >= 22){ d.setDate(dia); d.setHours(19, 0, 0, 0); }   // nunca de madrugada ni de noche: 7 p. m.
+
+  const fin = new Date(d.getTime() + 10 * 60000);
+  const pad = n => String(n).padStart(2, '0');
+  const local = x => x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()) + 'T' + pad(x.getHours()) + pad(x.getMinutes()) + '00';
+  const url = 'https://inglesconleo.com/practica.html?empezar=1&utm_source=calendario&utm_medium=recordatorio&utm_campaign=dia2';
+  const titulo = '5 minutos de inglés con Leo';
+  const detalle = 'Tus ejercicios gratis de hoy ya se renovaron. Entra aquí: ' + url;
+  return { inicio: local(d), fin: local(fin), url, titulo, detalle,
+    google: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titulo) + '&dates=' + local(d) + '/' + local(fin) + '&details=' + encodeURIComponent(detalle),
+    ics: ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ingles con Leo//Recordatorio//ES', 'BEGIN:VEVENT',
+      'UID:recordatorio-' + local(d) + '@inglesconleo.com', 'DTSTAMP:' + new Date(ahora || Date.now()).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+      'DTSTART:' + local(d), 'DTEND:' + local(fin), 'SUMMARY:' + titulo, 'DESCRIPTION:' + detalle.replace(/,/g, '\\,'), 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + titulo, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') };
+}
+function recordarMananaHtml(){
+  if(!recordarMananaOn()) return '';
+  const r = recordarMananaDatos();
+  return `<div class="recordar-manana" data-recordar-manana-box>
+    <p><strong>¿Te lo recuerdo mañana?</strong> Pon 5 minutos de inglés en tu calendario, a esta misma hora.</p>
+    <div class="summary-actions">
+      <a class="btn btn-ghost" href="${r.google}" target="_blank" rel="noopener" data-recordar-manana="google">Google Calendar</a>
+      <button type="button" class="btn btn-ghost" data-recordar-manana="ics">Otro calendario</button>
+    </div>
+  </div>`;
+}
+if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-recordar-manana]') : null;
+  if(!b) return;
+  const tipo = b.getAttribute('data-recordar-manana');
+  try{ trackLeoEvent('recordar_manana', { calendario: tipo }); }catch(err){}
+  if(tipo === 'ics'){
+    e.preventDefault();
+    try{
+      const blob = new Blob([recordarMananaDatos().ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'recordatorio-ingles-con-leo.ics';
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }catch(err){}
+  }
+  const box = b.closest('[data-recordar-manana-box]');
+  if(box){ const p = document.createElement('p'); p.className = 'recordar-manana-ok'; p.textContent = tipo === 'ics' ? 'Listo. Abre el archivo descargado para guardarlo en tu calendario.' : 'Listo. Guarda el evento en Google Calendar.'; if(!box.querySelector('.recordar-manana-ok')) box.appendChild(p); }
+});
 function freeWallFacts(){
   const out = { streak: 0, answered: 0, errors: 0, topic: '' };
   try{ out.streak = computeStreak() || 0; }catch(e){}
@@ -5202,6 +5255,7 @@ function renderFreeDailyLimitReachedBlock(sessionResults){
         </div>` : ''}
         <div class="academia-demo-offer" data-academia-offer hidden></div>
         <p class="upgrade-note">Tus ${FREE_USER_DAILY_LIMIT} ejercicios gratis se renuevan mañana.</p>
+        ${recordarMananaHtml()}
       </div>`;
   }
   trackGuestFirstSession();   // el limite de 3 cerro su primera sesion (si ya conto ejercicios): una vez por navegador
