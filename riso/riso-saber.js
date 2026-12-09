@@ -127,7 +127,9 @@
     seguro: { w: 'seguro segura confiable estafa fraude legitimo legit real', f: ['es seguro', 'es confiable', 'es real'] },
     videos: { w: 'videos video youtube tiktok instagram facebook redes', f: [] },
     articulos: { w: 'articulos articulo guias guia blog', f: [] },
-    diagnostico: { w: 'diagnostico', f: ['hoy te conviene', 'plan de estudio', 'mis errores'] },
+    diagnostico: { w: 'diagnostico', f: ['hoy te conviene'] },
+    planEstudio: { w: '', f: ['plan de estudio', 'plan de estudios', 'mi plan de hoy', 'sesion de hoy'] },
+    errores: { w: '', f: ['mis errores', 'mis fallos', 'ejercicios que falle', 'ejercicios que he fallado', 'repaso de errores', 'repaso personal'] },   // 9 dic 2026: antes «mis errores» llevaba al diagnóstico
     continuar: { w: '', f: ['pierdo todo', 'se pierde todo', 'si salgo', 'pierdo lo que hice', 'se pierde lo que hice', 'si cierro la pagina', 'pierdo mi progreso', 'donde me quede', 'donde quede', 'continuar donde', 'seguir donde', 'perdi mi avance', 'se borro mi avance'] },
     juego: { w: 'juego juegos rush', f: ['english rush'] },
     habilidad: { w: 'gramatica grammar vocabulario vocabulary listening escuchar escucha speaking pronunciar writing escribir escritura lectura leer reading', f: [] }
@@ -221,6 +223,8 @@
     { id: 'evaluacion', req: [['evaluacion']], nodo: 'evaluacionInfo' },
     { id: 'progreso', req: [['progreso']], nodo: 'progress' },
     { id: 'diagnostico', req: [['diagnostico']], nodo: 'diagnosis' },
+    { id: 'errores', req: [['errores']], nodo: 'mistakesInfo' },
+    { id: 'plan_estudio', req: [['planEstudio']], nodo: 'planInfo' },
     { id: 'juego', req: [['juego']], nodo: 'practice', peso: -1 },
     { id: 'videos', req: [['videos']], nodo: 'videos', peso: -1 },
     { id: 'articulos', req: [['articulos']], nodo: 'articles', peso: -1 },
@@ -1025,6 +1029,21 @@
       var nLib = /^did$/.test(rd[1]) ? 60 : 66, xd = ix.l.filter(function (x) { return x.e[0] === nLib; })[0];
       var mal = rd[0], bien = rd[0].replace(new RegExp('\\b' + rd[3] + '\\b'), PASADOS[rd[3]]);
       if (xd) return { texto: 'Casi. Después de did o didn\'t el verbo va en su forma base: «' + bien + '», no «' + mal + '». ' + xd.e[5] + (xd.e[6] ? ' Truco: ' + xd.e[6] : ''), ej: [[xd.e[3], xd.e[4]]], tipo: 'libro', n: xd.e[0], capitulo: xd.e[1], correcta: bien };
+    }
+    // Marcador de pasado + verbo en presente («yesterday I go to the park», «last week she buy a car»): el verbo va en pasado
+    // simple (9 dic 2026). Solo con pedido de corrección y verbos de la tabla; nada de will, can o did en medio.
+    if (pideCorreccion) {
+      var MARCA_P = /\b(yesterday|last (?:night|week|month|year|weekend|summer|winter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|a few) (?:days?|weeks?|months?|years?|hours?) ago)\b/;
+      if (MARCA_P.test(fr) && !/\b(will|would|can|could|should|must|did|didn't|going to|used to|am|is|are)\b/.test(fr)) {
+        var BASE_P = {}; Object.keys(PASADOS).forEach(function (pp) { if (!/^(did|had)$/.test(pp)) BASE_P[PASADOS[pp]] = pp; });
+        var mp2 = /\b(i|you|he|she|it|we|they)\s+([a-z]+)\b/.exec(fr), vb = mp2 && mp2[2], base3 = vb && vb.replace(/(?:ies)$/, 'y').replace(/(?:ches|shes|sses|xes|oes)$/, function (m) { return m.slice(0, -2); }).replace(/([^s])s$/, '$1');
+        var vbase = vb && (BASE_P[vb] ? vb : (BASE_P[base3] ? base3 : null));
+        if (vbase) {
+          var marca = MARCA_P.exec(fr)[1], frBien = fr.replace(/^(?:corrige(?:me)?|revisa|correct)\s*/, '').replace(new RegExp('\\b' + mp2[1] + '\\s+' + vb + '\\b'), mp2[1] + ' ' + BASE_P[vbase]);
+          frBien = frBien.replace(/^i\b/, 'I').replace(/ i /g, ' I ');
+          return { texto: 'Casi. Con «' + marca + '» hablas del pasado, así que el verbo va en pasado simple (' + vbase + ' → ' + BASE_P[vbase] + '). Bien dicha: «' + frBien.charAt(0).toUpperCase() + frBien.slice(1).replace(/[.?!]*$/, '') + '.»', tipo: 'libro', tema: 'pasado-simple' };
+        }
+      }
     }
     // Fragmento corto sin palabras funcionales («more better», «two childs»): la combinación equivocada exacta del libro.
     if (pideCorreccion && en.length >= 2 && en.length <= 6) {

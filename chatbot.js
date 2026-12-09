@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261229a';
+  var RISO_V = '20261229b';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1830,7 +1830,7 @@
        «¿y para Android?», «¿y el participio?», «otro ejemplo» o «no entendí». */
     var ctxChat = {};
     var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1 };
-    var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1 };
+    var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1, mistakesInfo:1, planInfo:1 };
     /* «Quiero seguir practicando X» (pedido de Leo, 9 dic 2026): si el alumno pide práctica de un tema, una habilidad o
        el curso que acaba de terminar, Riso lo lleva directo a los recursos de ESO. Antes, «seguir practicando» o «más
        ejercicios» se leían como una pregunta por el límite diario. Las quejas de verdad («no puedo seguir», «se me

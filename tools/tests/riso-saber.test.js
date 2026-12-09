@@ -91,7 +91,7 @@ const C = [
 ['no escucho los audios','audioIssue'],
 ['el boton no funciona','reportBug'],
 ['si salgo de la leccion pierdo todo?','continueSession'],
-['mis errores donde los veo','diagnosis'],
+['mis errores donde los veo','mistakesInfo'],   // 9 dic 2026: la página Mis errores, no el diagnóstico
 ['me recomiendas una guia de verbos irregulares','articles|null'],
 ['holi, el plan anual cuanto sale?','pricing'],['aceptan visa?','pricing'],['el precio incluye todos los cursos?','pricing|members'],
 ['ya pague, por que no puedo ver los cursos','paymentIssue'],['cobro duplicado','paymentIssue'],

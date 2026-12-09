@@ -23,6 +23,9 @@ const bienDicha = r => { const m = /Bien dicha: «([^»]+)»/.exec(txt(r)); retu
 // A) Se corrige y la frase completa queda exactamente así.
 const A = [
   ['i am waiting you', 'I am waiting for you.'],
+  ['last week she buy a new phone', 'Last week she bought a new phone.'],
+  ['two days ago they eat pizza', 'Two days ago they ate pizza.'],
+  ['last night we watch a movie', 'Last night we watched a movie.'],
   ['she waited me all day', 'She waited for me all day.'],
   ['i listen the radio', 'I listen to the radio.'],
   ['we listened music', 'We listened to music.'],
@@ -53,7 +56,8 @@ const B = ['it depends on you', 'she is married to a doctor', 'they are married 
   'i listen to music', 'i go home', 'we discussed the problem', 'i am on the bus', 'i am in the bus station', 'i arrived at the airport',
   'we arrived to find the door locked', "they don't like it", 'he doesnt like it', 'i will go', 'i have lived in mexico since 2015',
   'i can swim', 'i want to go', 'i have to go', 'i am going to travel', 'she looks good in that dress', 'he is interested in music',
-  'i dont know since when', 'i have had a car since 2020', 'i used to live there', 'she is waiting for the bus'];
+  'i dont know since when', 'i have had a car since 2020', 'i used to live there', 'she is waiting for the bus',
+  'yesterday i went to the park', 'last week she bought a phone', 'i go to the park every day', 'two days ago i was sick', 'last year i lived in lima'];
 B.forEach(f => { const r = S.errorLibro('esta bien dicho ' + f); chk('B ' + f, !/^(Casi|Tu frase)/.test(txt(r)), txt(r).slice(0, 160)); });
 
 // C) Presente continuo: traducción completa revisada, parcial honesta o nada.
