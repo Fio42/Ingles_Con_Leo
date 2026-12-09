@@ -2431,6 +2431,40 @@
     inputEl.addEventListener('focus', function(){ cargarMotor().then(function(ok){ if(ok) pedirPerfil(); }); }, { once:true });   // se descarga solo cuando alguien va a escribir
     window.LeoBotAPI.preguntar = function(q){ if(!isOpen) open(false); preguntar(q); };
     window.LeoBotAPI.dispositivo = function(d){ dispositivoPedido = d || null; };
+    /* «Pregúntale a Riso por esta pregunta» (9 dic, prototipo ux19): llega el ejercicio exacto que la práctica ya corrigió
+       (pregunta, respuesta elegida, respuesta correcta y explicación del Profe Leo). Sin IA: Riso nombra el error concreto,
+       suma la regla del tema (de los cursos) y lleva a la clase y a la práctica de ESE tema. No repite la explicación que ya
+       está en pantalla. Solo existe en la práctica, después de responder: nunca en evaluaciones. */
+    window.LeoBotAPI.explicarEjercicio = function(c){
+      try{
+        if(!c || !c.pregunta || !c.correcta || busy) return;
+        if(!isOpen) open(false);
+        busy = true;
+        addUserBubble('¿Por qué está mal mi respuesta?');
+        optionsEl.innerHTML = '';
+        var typing = addTypingIndicator();
+        cargarMotor().then(function(ok){
+          var S = window.RisoSaber, K = window.RISO_CONOCIMIENTO, plan = accountPlan();
+          var t = ok && S && S.temaDe && K ? (S.temaDe(c.tema || '', K) || S.temaDe(c.pregunta + ' ' + c.correcta, K)) : null;
+          var corta = function(x, n){ x = String(x || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+          var texto = c.error
+            ? 'En «' + corta(c.pregunta, 140) + '» ' + (c.elegida ? 'tocaste «' + corta(c.elegida, 40) + '», pero ' : '') + 'la palabra que está mal es «' + corta(c.correcta, 40) + '»' + (c.fraseCorrecta ? '. Bien dicha: «' + corta(c.fraseCorrecta, 140) + '».' : '.')
+            : 'En «' + corta(c.pregunta, 140) + '» ' + (c.elegida ? 'tu respuesta fue «' + corta(c.elegida, 80) + '», pero ' : '') + 'la correcta es «' + corta(c.correcta, 120) + '».';
+          // La regla del tema solo si habla de lo que se preguntó (nombra la respuesta correcta o la elegida); una regla
+          // general del tema que no toca este caso confunde más de lo que ayuda.
+          var rg = t && window.RISO_REGLAS && window.RISO_REGLAS[t.id], regla = '';
+          var claves = (String(c.correcta || '') + ' ' + String(c.elegida || '')).toLowerCase().match(/[a-z']{2,}/g) || [];
+          (rg || []).some(function(x){ var lx = String(x).toLowerCase(); if(claves.some(function(w){ return new RegExp('(^|[^a-z])' + w.replace(/'/g, "'") + '([^a-z]|$)').test(lx); })){ regla = x; return true; } return false; });
+          if(regla && c.explicacion && regla.slice(0, 25).toLowerCase() === String(c.explicacion).slice(0, 25).toLowerCase()) regla = '';   // ya está en la corrección
+          if(regla) texto += ' La regla de «' + (t.l || t.id) + '»: ' + regla;
+          var rec = t && S.recomendar ? S.recomendar(t, plan) : null;
+          var conClase = rec && rec.links.some(function(l){ return /^Clase:/.test(l.label || ''); });
+          texto += rec ? ' Si quieres afianzarlo, aquí tienes ' + (conClase ? 'la clase del Profe Leo' : 'la explicación del Profe Leo') + ' y una práctica solo de este tema.' : ' Si quieres, escríbeme qué parte no te quedó clara y te explico con otro ejemplo.';
+          if(typing && typing.parentNode) typing.remove();
+          try{ mostrar({ tipo:'tema', texto:texto, links:rec ? rec.links : [], temaObj:t || null, intencion:'explicar-ejercicio', guia:true }); }finally{ busy = false; }
+        }, function(){ if(typing && typing.parentNode) typing.remove(); busy = false; });
+      }catch(e){ busy = false; }
+    };
 
     function restart(){
       ctxChat = {}; practicaOfrecida = {}; personalDicho = {};   // conversación nueva: la sugerencia de práctica vuelve a valer

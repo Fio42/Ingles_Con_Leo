@@ -3487,7 +3487,7 @@ function leoAiAttachFree(host, ctx){
       if(typeof LeoBackend === 'undefined' || typeof LeoBackend.askLeoAI !== 'function') return null;
       return leoAiAttachTrial(host, ctx);
     }
-    if(who === 'guest') return leoAiAttachGuestTeaser(host);
+    if(who === 'guest') return leoAiAttachGuestTeaser(host, ctx);
   }catch(e){}
   return null;
 }
@@ -3680,7 +3680,7 @@ function leoVolverActual(){
   if(!/^[a-z0-9-]+\.html$/.test(page)) page = 'practica.html';
   return leoSafeVolver(page + (window.location.search || '')) || page;
 }
-function leoAiAttachGuestTeaser(host){
+function leoAiAttachGuestTeaser(host, ctx){
   if(!LEO_AI_TRIAL_PUBLIC) return null;
   if(_leoTeaserShownThisPage) return null;
   const day = new Date().toISOString().slice(0, 10);
@@ -3704,6 +3704,18 @@ function leoAiAttachGuestTeaser(host){
     const r = document.createElement('button'); r.type = 'button'; r.className = 'ux19-riso-ask';
     r.innerHTML = '<img src="riso/img/riso-neutro.webp" alt="" width="26" height="31"><span>Pregúntale a Riso por esta pregunta</span>';
     r.addEventListener('click', ()=>{
+      // 9 dic: Riso recibe el ejercicio EXACTO (pregunta, lo que eligió, la respuesta correcta y la explicación del Profe Leo),
+      // los mismos datos que ya se muestran en la corrección; nunca se usa en evaluaciones (este botón solo sale en la práctica).
+      let pl = null; try{ pl = buildLeoAiPayload(ctx); }catch(e){}
+      if(pl && pl.question && pl.correctAnswer){
+        const it = (ctx && ctx.item) || {};
+        const datos = it.type === 'error'
+          ? { pregunta: pl.question, elegida: String(ctx.userAnswer || ''), correcta: it.wrongWord || '', fraseCorrecta: it.right || '', error: true, explicacion: pl.baseExplanation || '', tema: pl.topic || '' }
+          : { pregunta: pl.question, elegida: pl.studentAnswer || '', correcta: pl.correctAnswer, explicacion: pl.baseExplanation || '', tema: pl.topic || '', tipo: pl.exerciseType || '' };
+        let m = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.explicarEjercicio) return window.LeoBotAPI.explicarEjercicio(datos); if(++m < 40) setTimeout(intentar, 100); })();
+        if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1, exacto: 1 });
+        return;
+      }
       // El ejercicio que está en pantalla: la frase y la respuesta correcta que la corrección ya marcó en verde.
       let raiz = host; while(raiz && raiz !== document.body && !raiz.querySelector('.practice-prompt, #sentenceRow')) raiz = raiz.parentElement;
       raiz = raiz || document;
