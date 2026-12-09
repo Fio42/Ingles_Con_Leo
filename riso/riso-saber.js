@@ -651,10 +651,17 @@
     var en = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', we: 'We are', they: 'They are' }[m[1]] + ' ' + (m[2] || '') + m[3];
     return { texto: '«' + en + '» significa «' + esp + '». «' + m[3].charAt(0).toUpperCase() + m[3].slice(1) + '» = ' + aj + '; con be + este adjetivo se traduce con «estar».', tipo: 'significado', palabra: { en: m[3] } };
   }
+  var ESTADOS_I = { hungry: ['Tengo {m}hambre', 'tener'], thirsty: ['Tengo {m}sed', 'tener'], cold: ['Tengo {m}frío', 'tener', 'o'], hot: ['Tengo {m}calor', 'tener', 'o'], sleepy: ['Tengo {m}sueño', 'tener', 'o'], scared: ['Tengo {m}miedo', 'tener', 'o'], afraid: ['Tengo {m}miedo', 'tener', 'o'],
+    fine: ['Estoy bien', 'estar'], ok: ['Estoy bien', 'estar'], okay: ['Estoy bien', 'estar'], tired: ['Estoy {m}cansado o cansada', 'estar'], sick: ['Estoy {m}enfermo o enferma', 'estar'], sad: ['Estoy {m}triste', 'estar'], bored: ['Estoy {m}aburrido o aburrida', 'estar'],
+    busy: ['Estoy {m}ocupado u ocupada', 'estar'], ready: ['Estoy listo o lista', 'estar'], lost: ['Estoy perdido o perdida', 'estar'], happy: ['Estoy {m}feliz', 'estar'], sorry: ['Lo siento', 'otro'], late: ['Llego tarde (o voy tarde)', 'otro'], excited: ['Estoy {m}emocionado o emocionada', 'estar'], nervous: ['Estoy {m}nervioso o nerviosa', 'estar'], worried: ['Estoy {m}preocupado o preocupada', 'estar'] };
   function significado(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var n = norm(q), m = PIDE_SIGNIF.exec(n); if (!m) return null;
     var w = (m[1] || m[2] || '').replace(/^(the|a|an|to)\s+/, '').trim(); if (!w) return null;
+    // «¿qué significa I am hungry / I'm fine / I am tired?» (9 dic 2026): estados de todos los días. Muchos en español
+    // se dicen con «tener» (hambre, frío, miedo) o con «estar»; por eso se responde con una tabla revisada, no palabra por palabra.
+    var mi = /^i(?: am|'?m| m)(?: (very|so|really))? ([a-z]+)$/.exec(w);
+    if (mi && ESTADOS_I[mi[2]]) { var es0 = ESTADOS_I[mi[2]], muy0 = mi[1] ? (es0[1] === 'tener' ? (es0[2] === 'o' ? 'mucho ' : 'mucha ') : 'muy ') : ''; var fr0 = es0[0].replace('{m}', muy0), ing0 = w.replace(/^i(?: am|'?m| m)\b/, /^i am\b/.test(w) ? 'I am' : "I'm"); return { texto: '«' + ing0 + '» significa «' + fr0 + '».' + (es0[1] === 'tener' ? ' Ojo: en español se dice con «tener», pero en inglés se usa to be: I am ' + mi[2] + '.' : ''), tipo: 'frase', palabra: { en: ing0 } }; }
     // «¿qué significa gato?» o «¿cómo se dice gato?» son preguntas en español: no se responden como inglés
     var esEs = dic.some(function (d) { return d[0] === w; });
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés

@@ -1,0 +1,28 @@
+/* Batería 22 (9 dic 2026, 1 a. m.): correos de trabajo, faltas fuertes, preguntas seguidas y frases de todos los días.
+   Escrita antes de correrla. Lo que falle se corrige con reglas generales, no con estas frases. */
+module.exports = [
+  ['como empiezo un correo formal', /dear|i hope|correo/i],
+  ['como termino un correo formal', /regards|sincerely|correo/i],
+  ['k significa meeting', /reuni[oó]n/i],
+  ['como se dise biblioteca', /library/i],
+  ['komo se dice sapato', /shoe|^nose\|/i],
+  [['como se dice casa', 'y en plural?'], /houses/i],
+  [['pasado de eat', 'y el participio?'], /eaten/i],
+  [['pasado de swim', 'y en negativo?'], /didn'?t swim/i],
+  ['esta bien dicho i am agree with you', /i agree/i],
+  ['esta bien dicho she dont like pizza', /doesn'?t/i],
+  ['esta bien dicho they was late', /were/i],
+  ['esta bien dicho he must works', /must work/i],
+  ['como digo que trabajo en una oficina', /i work (at|in) an office/i],
+  ['como digo que vivo en colombia', /i live in colombia/i],
+  ['como digo que soy ingeniero', /i'?m an engineer|i am an engineer/i],
+  ['como pido una taza de te', /cup of tea/i],
+  ['que significa i am hungry', /hambre|^nose\|/i],
+  ['como se dice buenas noches', /good night|good evening/i],
+  ['como se dice mañana', /tomorrow|morning/i],
+  ['diferencia entre say y tell', /say|tell/i],
+  ['cuando se usa much', /much/i],
+  ['como se dice 2 de enero', /january (2nd|second)|second of january/i],
+  ['como se dice 15 dolares', /fifteen dollars/i],
+  ['que hora es en ingles', /what time is it/i],
+];
