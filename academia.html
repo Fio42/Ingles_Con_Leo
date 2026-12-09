@@ -165,7 +165,7 @@
 <script src="academia-boot.js?v=20261222a"></script>
 <script src="academia-audio.js?v=20261202p"></script>
 <script src="temas.js?v=20261211c"></script>
-<script src="academia-data.js?v=20261222a"></script>
+<script src="academia-data.js?v=20261224a"></script>
 <script src="leo-visual.js?v=20261210b"></script>
 <script src="academia.js?v=20261207e"></script>
 <!-- Ingles con Leo 2.0 (scripts) -->
@@ -190,13 +190,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261222c';
+    s.src = 'chatbot.js?v=20261222d';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261222c&r=1';
+        r.src = 'chatbot.js?v=20261222d&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

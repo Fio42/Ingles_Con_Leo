@@ -489,4 +489,12 @@ no hablo mucho inglés = I don't speak much English
 estoy buscando trabajo = I'm looking for a job / I'm looking for work
 tengo experiencia en ventas = I have experience in sales / I have sales experience
 gracias (en mensajes) = thank u / thx / ty
+
+# phrasal verbs frecuentes que faltaban (9 dic 2026, revisados a mano)
+averiguar = figure out
+resolverlo = figure it out
+descubrir cómo = figure out how
+ponerse al día = catch up
+tratar con = deal with
+llevarse bien con = get along with
 `;
