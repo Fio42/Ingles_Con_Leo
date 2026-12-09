@@ -263,6 +263,9 @@
     if (!academiaExplicita && /\b(toefl|ielts|toeic|cambridge|duolingo)\b/.test(n) && /\b(cuesta|cuestan|costo|costos|precio|precios|vale|valen|sale|cobran)\b/.test(n)) return null;
     // «me cuesta el do y el does», «se me dificulta el pasado»: es una dificultad de inglés, no una pregunta de precios.
     if (/\b(me|se me|nos|le|les|te) (cuesta|cuestan|cueste|costo|costaba|dificulta|dificultan|complica|complican|confunde|confunden)\b/.test(n) && !/\b(membresia|precio|precios|pagar|pago|plan|suscripcion|dolares|pesos|mensual|anual|cuanto)\b/.test(n) && temaDe(q)) return null;
+    // «¿qué frases me sirven para contestar el teléfono?»: pide frases en inglés para una situación, no el contacto de la
+    // academia (9 dic 2026). Solo cuando no nombra a la academia ni su cuenta.
+    if (!academiaExplicita && /\b(frases|expresiones|vocabulario)\b/.test(n) && /\b(para|me sirven|sirven|uso|usar|decir)\b/.test(n) && !/\b(con ustedes|contactar(los|te)?|soporte|leo)\b/.test(n)) return null;
     var hall = conceptos(n), mejor = null, mejorS = -99;
     I.forEach(function (it, orden) {
       var s = 0;
