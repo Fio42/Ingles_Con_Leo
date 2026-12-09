@@ -84,23 +84,24 @@
 
   // ---------- Botón «Guardar palabra» en los ejercicios de vocabulario (solo miembros verificados) ----------
   var GUARDADAS = {};
-  function botonGuardar(card, item) {
+  // isCorrect === false (9 dic 2026): si la falló, el botón invita a repasarla y se guarda con origen «error».
+  function botonGuardar(card, item, isCorrect) {
     if (!card || !item || !/^v-/.test(item.id || '') || !root.__leoMemberVerified || !sb()) return;
     if (card.querySelector('.pal-save')) return;
     var fb = card.querySelector('#fb') || card;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'btn btn-ghost btn-sm pal-save';
     function pintar(estado) {
-      b.textContent = estado === 'ok' ? '✓ Guardada en Mis palabras' : estado === 'error' ? 'No se pudo guardar. Reintentar' : '☆ Guardar en Mis palabras';
+      b.textContent = estado === 'ok' ? '✓ Guardada en Mis palabras' : estado === 'error' ? 'No se pudo guardar. Reintentar' : (isCorrect === false ? '☆ Guardarla para repasarla' : '☆ Guardar en Mis palabras');
       b.disabled = estado === 'ok' || estado === 'cargando';
       b.setAttribute('aria-pressed', estado === 'ok' ? 'true' : 'false');
     }
     pintar(GUARDADAS[item.id] ? 'ok' : '');
     b.addEventListener('click', function () {
       pintar('cargando');
-      rpc('palabra_guardar', { p_item: item.id, p_origen: 'guardada' }).then(function (r) {
+      rpc('palabra_guardar', { p_item: item.id, p_origen: isCorrect === false ? 'error' : 'guardada' }).then(function (r) {
         var ok = !r.error && r.data && r.data.ok;
-        if (ok) { GUARDADAS[item.id] = true; track('palabra_guardada', { origen: 'ejercicio' }); }
+        if (ok) { GUARDADAS[item.id] = true; track('palabra_guardada', { origen: isCorrect === false ? 'ejercicio_error' : 'ejercicio' }); }
         pintar(ok ? 'ok' : 'error');
       });
     });

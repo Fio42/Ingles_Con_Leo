@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261228x';
+  var RISO_V = '20261228y';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1988,6 +1988,37 @@
         bub.appendChild(b);
       }catch(e){}
     }
+    /* «Guardar en Mis palabras» cuando Riso explica una palabra (9 dic 2026, autorizado por Leo). Solo miembros
+       verificados y solo si la palabra está en el banco de vocabulario (Mis palabras guarda ids v-...). Va dentro de la
+       burbuja, no en los 4 botones, y se mide con su propio origen («riso»). */
+    var VOCAB_IDS = null;
+    function ofrecerGuardarPalabra(res){
+      try{
+        var en = res && res.palabra && res.palabra.en; if(!en || !isMember() || !window.LeoBackend || typeof window.LeoBackend.getClient !== 'function') return;
+        var bs = body.querySelectorAll('.leobot-msg.bot .leobot-bubble'), bub = bs[bs.length - 1]; if(!bub) return;
+        if(!VOCAB_IDS) VOCAB_IDS = (window.RISO_VOCAB_IDS ? Promise.resolve() : cargarScript(SCRIPT_BASE + 'riso/tutor/vocab-ids.js?v=' + RISO_V)).then(function(){ return window.RISO_VOCAB_IDS || null; }, function(){ VOCAB_IDS = null; return null; });
+        VOCAB_IDS.then(function(m){
+          var id = m && m[String(en).toLowerCase().replace(/[’]/g, "'").trim()]; if(!id || bub.querySelector('.leobot-guardar-palabra')) return;
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'leobot-opt-btn leobot-guardar-palabra';
+          b.setAttribute('style', 'display:inline-flex;width:auto;max-width:100%;min-height:36px;margin-top:8px;padding:6px 12px;justify-content:flex-start;');
+          b.textContent = '☆ Guardar en Mis palabras';
+          b.addEventListener('click', function(ev){
+            ev.preventDefault(); b.disabled = true; b.textContent = 'Guardando…';
+            var c = null; try{ c = window.LeoBackend.getClient(); }catch(e){}
+            if(!c){ b.disabled = false; b.textContent = 'No se pudo guardar. Reintentar'; return; }
+            c.rpc('palabra_guardar', { p_item: id, p_origen: 'riso' }).then(function(r){
+              var ok = r && !r.error && r.data && r.data.ok;
+              b.textContent = ok ? '✓ Guardada en Mis palabras' : 'No se pudo guardar. Reintentar'; b.disabled = !!ok;
+              if(ok){
+                try{ if(typeof gtag === 'function') gtag('event', 'palabra_guardada', { origen: 'riso' }); }catch(e){}
+                var a = document.createElement('a'); a.href = SCRIPT_BASE + 'palabras.html'; a.textContent = 'Ver mis palabras'; a.setAttribute('style', 'margin-left:8px;'); b.after(a);
+              }
+            }, function(){ b.disabled = false; b.textContent = 'No se pudo guardar. Reintentar'; });
+          });
+          bub.appendChild(document.createElement('br')); bub.appendChild(b);
+        });
+      }catch(e){}
+    }
     /* Menú de conversaciones: una lista dentro del chat (no en la grilla de botones), una por fila, para que quepa a 320 px. */
     function listaGuiones(l){
       addBotBubble(escapeHtmlLite(l.texto));
@@ -2400,6 +2431,7 @@
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
         addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
+        ofrecerGuardarPalabra(res);
         var op = enlaces(res.links);
         var dicho = res.hablar || (res.palabra && res.palabra.en) || (/se dice «([^»]{1,60})»/.exec(res.r.texto || '') || [])[1] || (res.r.tipo === 'libro' ? res.r.correcta : null);
         if(dicho && /^[A-Za-z0-9 ,.'’?!$%-]+$/.test(dicho) && puedeHablar()) op.unshift({ label:'🔊 Escuchar', hablar:dicho });
