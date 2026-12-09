@@ -14248,6 +14248,35 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Inversión, would rather y it's high time",
     examples:[{en:"It's time you went to bed.",es:"Ya es hora de que te acuestes."},{en:"It's high time they apologized.",es:"Ya es hora de que se disculpen."}] }
 ]}]);
 
+// 9 dic 2026: avanzado era el banco de Gramática más chico (96). Verbos que cambian de significado con gerundio o infinitivo.
+GRAMMAR_BANK.avanzado.push([{ topic:"Gerundios vs infinitivos (like doing / want to do)", items:[
+  { id:'g-avanzado-ger-1', translation:"Paré para comprar café camino al trabajo.", type:'choice', prompt:"On the way to work, I stopped ___ a coffee.",
+    options:["buying","to buy","buy"], correct:1,
+    explain:"Stop + to + verbo = detenerse PARA hacer algo. Stop + -ing = dejar de hacerlo.",
+    examples:[{en:"We stopped to look at the view.",es:"Paramos para mirar la vista."},{en:"He stopped smoking last year.",es:"Él dejó de fumar el año pasado."}] },
+  { id:'g-avanzado-ger-2', translation:"Recuerdo haber cerrado la puerta, estoy seguro.", type:'choice', prompt:"I'm sure the door is locked. I remember ___ it.",
+    options:["to lock","locking","lock"], correct:1,
+    explain:"Remember + -ing = recordar algo que ya hiciste. Remember + to = acordarse de hacer algo pendiente.",
+    examples:[{en:"I remember meeting her at the party.",es:"Recuerdo haberla conocido en la fiesta."},{en:"Remember to call your mother.",es:"Acuérdate de llamar a tu mamá."}] },
+  { id:'g-avanzado-ger-3', translation:"Lamento informarle que su vuelo fue cancelado.", type:'choice', prompt:"We regret ___ you that your flight has been cancelled.",
+    options:["informing","to inform","inform"], correct:1,
+    explain:"Regret + to = lamentar lo que vas a decir (anuncios formales). Regret + -ing = arrepentirse de algo que hiciste.",
+    examples:[{en:"We regret to announce a short delay.",es:"Lamentamos anunciar un breve retraso."},{en:"She regrets selling her car.",es:"Ella se arrepiente de haber vendido su carro."}] },
+  { id:'g-avanzado-ger-4', type:'fill', translation:"Si la app no abre, intenta reiniciar el teléfono.",
+    sentence:["If","the","app","won't","open,","try","___","your","phone","."], blankIndex:6, bank:["restarting","to restart","restart"], correct:"restarting",
+    explain:"Try + -ing = probar algo para ver si funciona. Try + to = esforzarse por lograr algo difícil.",
+    examples:[{en:"Try adding a little salt.",es:"Prueba agregar un poco de sal."},{en:"I tried to open the jar, but I couldn't.",es:"Intenté abrir el frasco, pero no pude."}] },
+  { id:'g-avanzado-ger-5', type:'error', translation:"Nunca olvidaré ver el mar por primera vez.",
+    wrong:"I'll never forget to see the sea for the first time.", wrongWord:"to see",
+    right:"I'll never forget seeing the sea for the first time.", rightWord:"seeing",
+    explain:"Forget + -ing = no olvidar un recuerdo del pasado. Forget + to = olvidarse de hacer algo.",
+    examples:[{en:"I'll never forget meeting my favorite singer.",es:"Nunca olvidaré haber conocido a mi cantante favorito."},{en:"Don't forget to bring your ID.",es:"No olvides traer tu identificación."}] },
+  { id:'g-avanzado-ger-6', translation:"Después de terminar la licenciatura, siguió estudiando una maestría.", type:'choice', prompt:"After finishing her degree, she went on ___ a master's.",
+    options:["to do","doing","do"], correct:0,
+    explain:"Go on + to = pasar a hacer algo nuevo. Go on + -ing = seguir haciendo lo mismo.",
+    examples:[{en:"He went on to become a famous chef.",es:"Después llegó a ser un chef famoso."},{en:"They went on talking for hours.",es:"Siguieron hablando durante horas."}] }
+]}]);
+
 // ============================================================
 // PILOTO FUTURO (will / going to): 20 ejercicios de práctica y 12 de comprobación.
 // Cada microtema tiene su propio bloque de 5 (con el tema "(futuro)" que el diagnóstico
