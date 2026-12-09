@@ -1,0 +1,28 @@
+/* Batería 23 (9 dic 2026, 4 a. m.): familia, casa, salud, compras y errores típicos. Escrita antes de correrla.
+   Lo que falle se corrige con reglas generales, no con estas frases. */
+module.exports = [
+  ['como se dice sobrino', /nephew/i],
+  ['como se dice cocina', /kitchen|cook/i],
+  ['como digo que tengo una hermana', /i have a sister/i],
+  ['como digo que vivo con mis padres', /i live with my parents/i],
+  ['como pido una botella de agua', /bottle of water/i],
+  ['como se dice me duele la garganta', /sore throat|throat hurts/i],
+  ['como se dice farmacia', /pharmacy|drugstore/i],
+  ['que significa i am sick', /enferm/i],
+  ["que significa it's windy", /viento/i],
+  ['esta bien dicho she have a dog', /has/i],
+  ['esta bien dicho he can drives', /can drive/i],
+  ['esta bien dicho we is friends', /are/i],
+  ['esta bien dicho i will to call you', /will call/i],
+  ['esta bien dicho my sister are tall', /is/i],
+  ['como digo que soy doctor', /i'?m a doctor|i am a doctor/i],
+  ['como se dice el es abogado', /he is a lawyer|he'?s a lawyer/i],
+  ['plural de knife', /knives/i],
+  ['pasado de bring', /brought/i],
+  ['como se dice 30 de diciembre', /december (30th|thirtieth)|thirtieth of december/i],
+  ['como se dice 250', /two hundred (and )?fifty/i],
+  ['diferencia entre home y house', /home|house/i],
+  [['como se dice ventana', 'y en plural?'], /windows/i],
+  ['como digo que necesito ayuda', /i need help/i],
+  ['quiero seguir practicando el presente continuo', /practicar.*presente continuo|presente continuo/i],
+];

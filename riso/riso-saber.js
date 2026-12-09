@@ -743,7 +743,7 @@
         }
       }
       // 9 dic 2026: después de can, could, should, must, will, would, may o might el verbo va sin -s ni -ing («she can sings»).
-      var r7 = /\b(can|could|should|must|will|would|may|might|can't|cannot|won't|wouldn't|shouldn't|couldn't|mustn't)\s+(?:not\s+)?([a-z]+?)(ies|es|s)\b/.exec(fr);
+      var r7 = /\b(can|could|should|must|will|would|may|might|can't|cannot|won't|wouldn't|shouldn't|couldn't|mustn't|does|do|did|doesn't|don't|didn't)\s+(?:not\s+)?(?:(?:he|she|it|you|we|they|i)\s+)?([a-z]+?)(ies|es|s)\b/.exec(fr);
       if (r7) {
         var conjug = r7[2] + r7[3], KV = root.RISO_CONOCIMIENTO || {}, BASES = {};
         (KV.verbos || []).forEach(function (v) { if (Array.isArray(v)) BASES[v[0]] = 1; }); (KV.regulares || []).forEach(function (v) { BASES[v] = 1; });
@@ -753,7 +753,7 @@
           var antes7 = fr.slice(0, r7.index).trim().split(' '), suj7 = antes7.slice(-1);
           if (antes7.length >= 2 && /^(the|my|your|his|her|our|their|this|that|a|an)$/.test(antes7[antes7.length - 2])) suj7 = antes7.slice(-2);
           var fb7 = (suj7.join(' ') + ' ' + fr.slice(r7.index)).trim().replace(new RegExp('\\b' + conjug + '\\b'), raiz).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
-          return { texto: 'Casi. Después de «' + r7[1] + '» el verbo va en su forma base, sin -s: «' + r7[1] + ' ' + raiz + '», no «' + r7[1] + ' ' + conjug + '». Bien dicha: «' + fb7 + (/[.!?]$/.test(fb7) ? '' : '.') + '»', tipo: 'regla', correcta: fb7 };
+          return { texto: 'Casi. Después de «' + r7[1] + '» el verbo va en su forma base, sin -s: «' + raiz + '», no «' + conjug + '». Bien dicha: «' + fb7 + (/[.!?]$/.test(fb7) ? '' : /^(do|does|did|can|could|will|would|should|may|might|must)\b/i.test(fb7) ? '?' : '.') + '»', tipo: 'regla', correcta: fb7 };
         }
       }
       // «I can to swim», «you must to go»: después de un modal no va «to» (9 dic 2026). Ought to y have to no son modales puros.
@@ -761,6 +761,15 @@
       if (r8) {
         var fb8 = fr.slice(Math.max(0, fr.lastIndexOf(' ', r8.index - 2) + 1)).replace(/\b(can|could|should|must|will|would|may|might)\s+to\s+/, '$1 ').replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
         return { texto: 'Casi. Después de «' + r8[1] + '» el verbo va directo, sin «to»: «' + r8[1] + ' ' + r8[2] + '», no «' + r8[1] + ' to ' + r8[2] + '». Bien dicha: «' + fb8 + (/[.!?]$/.test(fb8) ? '' : '.') + '»', tipo: 'regla', correcta: fb8 };
+      }
+      // «I am living here since 2020», «I live here for two years»: con since/for (tiempo que sigue hasta hoy) va el presente perfecto (9 dic 2026).
+      var r9 = /\b(i am|i'm|i m|you are|we are|they are|he is|she is|it is)\s+([a-z]+ing)\b(.*?)\b(since|for)\b(.*)$/.exec(fr);
+      if (r9 && r9[4] === 'for' && !/\b(years?|months?|weeks?|days?|hours?|a long time|ages)\b/.test(r9[5])) r9 = null;   // «for you», «for work»: no es tiempo
+      var num9 = /\b(since|for)\s+(\d+)/i.exec(q); if (r9 && num9 && !/\d/.test(r9[5])) r9[5] = ' ' + num9[2] + r9[5];
+      if (r9 && !/\b(going to|for now)\b/.test(fr)) {
+        var sj9 = r9[1].split(' ')[0], aux9 = /^(he|she|it)$/.test(sj9) ? 'has' : 'have', suj9 = sj9 === 'i' ? 'I' : sj9;
+        var fb9 = (suj9 + ' ' + aux9 + ' been ' + r9[2] + r9[3] + r9[4] + r9[5]).replace(/\s+/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); });
+        return { texto: 'Casi. Cuando algo empezó en el pasado y sigue hasta hoy (con «' + r9[4] + '»), en inglés se usa el presente perfecto: «' + fb9 + '.» También vale «' + suj9.replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + aux9 + ' ' + (r9[2] === 'living' ? 'lived' : r9[2] === 'working' ? 'worked' : r9[2] === 'studying' ? 'studied' : 'been ' + r9[2]) + r9[3] + r9[4] + r9[5] + '.»', tipo: 'regla', correcta: fb9 + '.' };
       }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
@@ -1474,6 +1483,22 @@
         return { texto: 'Para pedirlo con cortesía se dice: «' + fp + '» También sirve «I\'d like ' + cant + (mp[4] ? ' for ' + NUM[mp[4]] : '') + ', please.»', tipo: 'frase', palabra: { en: fp }, correcta: fp };
       }
     }
+    // «¿Cómo pregunto si hablas español?», «cómo pregunto dónde vives», «a qué hora trabajas» (9 dic 2026): verbo en «tú»
+    // del diccionario (hablas -> hablar -> speak) y pregunta con «do you». Si el verbo o el objeto no son exactos, no se arma.
+    var mq = /^(?:(?:oye|hola|riso)\s+)*como\s+(?:pregunto|le pregunto|se pregunta|puedo preguntar)(?: a alguien)?\s+(si|donde|cuando|a que hora|que|por que)\s+([a-z]+)(?:\s+([a-z]+))?(?:\s+en ingles)?$/.exec(nq);
+    if (mq) {
+      var tu = mq[2], infs = /as$/.test(tu) ? [tu.slice(0, -2) + 'ar'] : /es$/.test(tu) ? [tu.slice(0, -2) + 'er', tu.slice(0, -2) + 'ir'] : [];
+      var IRREG_TU = { tienes: 'tener', quieres: 'querer', puedes: 'poder', vienes: 'venir', vas: 'ir', haces: 'hacer', sabes: 'saber', prefieres: 'preferir', duermes: 'dormir', juegas: 'jugar', piensas: 'pensar', empiezas: 'empezar', vuelves: 'volver' };
+      if (IRREG_TU[tu]) infs = [IRREG_TU[tu]];
+      var vq = null; infs.some(function (x) { var d = dic.filter(function (r) { return r[0] === x; })[0]; if (d) { vq = String(d[1]).split('|')[0].trim().toLowerCase().replace(/^to /, ''); return true; } return false; });
+      if (vq && /^[a-z]+( [a-z]+)?$/.test(vq) && !/^(be|can|poder)$/.test(vq)) {
+        var oq = '';
+        if (mq[3]) { if (IDIOMAS_1P[mq[3]]) oq = ' ' + IDIOMAS_1P[mq[3]]; else { var dq = dic.filter(function (r) { return r[0] === mq[3]; })[0]; if (!dq) return null; oq = ' ' + String(dq[1]).split('|')[0].trim().toLowerCase(); } }
+        var WH = { donde: 'Where', cuando: 'When', 'a que hora': 'What time', que: 'What', 'por que': 'Why' };
+        var pq = mq[1] === 'si' ? 'Do you ' + vq + oq + '?' : WH[mq[1]] + ' do you ' + vq + oq + '?';
+        return { texto: 'Se pregunta: «' + pq + '» En presente, las preguntas con tú llevan «do» antes de «you» y el verbo sin cambios.', tipo: 'frase', palabra: { en: pq.replace(/\?$/, '') }, correcta: pq };
+      }
+    }
     var m = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:digo|le digo|se dice|puedo decir|diria)|how do you say)\s+(?:que\s+)?(?:yo\s+)?(.+?)(?:\s+en ingles)?$/.exec(nq);
     if (!m) return null;
     // «soy enfermera», «ella es doctora», «él es alto»: ser + profesión (con a/an) o + adjetivo. Palabra exacta del diccionario;
@@ -1497,6 +1522,16 @@
     Object.keys(CUANDO_1P).forEach(function (c) { var re = new RegExp('(^|\\s)' + c + '$'); if (!cuando && re.test(resto)) { cuando = CUANDO_1P[c]; resto = resto.replace(re, '').trim(); } });
     Object.keys(PAISES_1P).sort(function (a, b) { return b.length - a.length; }).some(function (p) { var re = new RegExp('(^|\\s)' + p + '$'); if (re.test(resto)) { resto = resto.replace(re, '$1__pais__' + p.replace(/ /g, '_')); return true; } return false; });
     var t = resto.split(' ').filter(Boolean), en = [], i = 0, sust = 0;
+    // «me gusta leer», «quiero aprender inglés», «necesito estudiar»: verbo en infinitivo -> «to + verbo» (9 dic 2026).
+    if (t.length && /^(me gustan?|quiero|necesito)$/.test(verbo) && /(ar|er|ir)$/.test(t[0])) {
+      var dv = dic.filter(function (d) { return d[0] === t[0]; })[0], ven = dv && String(dv[1]).split('|')[0].trim().toLowerCase().replace(/^to /, '');
+      if (!ven || !/^[a-z]+$/.test(ven)) return null;
+      var obj = t.slice(1), objEn = '';
+      if (obj.length === 1 && IDIOMAS_1P[obj[0]]) objEn = ' ' + IDIOMAS_1P[obj[0]];
+      else if (obj.length) return null;   // más palabras: no se arriesga
+      var f1 = 'I ' + VERBO_1P[verbo] + ' to ' + ven + objEn + (cuando ? ' ' + cuando : '') + '.';
+      return { texto: 'Se dice: «' + f1 + '»' + (/^me gusta/.test(verbo) && !/[^aeiou][aeiou][bdgmnprt]$/.test(ven) && !/ie$/.test(ven) ? ' También se dice «I like ' + (/[^e]e$/.test(ven) ? ven.slice(0, -1) : ven) + 'ing' + objEn + '.»' : ''), tipo: 'frase', palabra: { en: f1.replace(/\.$/, '') }, correcta: f1 };
+    }
     if (!t.length) return null;
     var PREP = { en: verbo === 'trabajo' || verbo === 'estudio' ? 'at' : 'in', con: 'with', para: 'for', de: 'from' };
     var ART = { un: 'a', una: 'a', el: 'the', la: 'the', los: 'the', las: 'the', mi: 'my', mis: 'my', tu: 'your', su: 'his' };
