@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Some y any · Inglés con Leo</title>
+<script>
+(function(){
+  var destino = "practica.html?skill=grammar&tema=some-any", video = "some-any";
+  var r = ''; try{ r = (new URLSearchParams(location.search).get('r') || '').toLowerCase(); }catch(e){}
+  var red = ({fb:'facebook',tt:'tiktok',ig:'instagram',yt:'youtube'})[r] || 'video';
+  // Origen del primer video que trajo a esta persona (30 días). Viaja en los eventos de registro y primera actividad.
+  // Solo el nombre del video y la red, nada personal. Con «No rastrear» o Global Privacy Control activado no se guarda.
+  var noRastrear = false; try{ noRastrear = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'; }catch(e){}
+  if(!noRastrear) try{ var o = JSON.parse(localStorage.getItem('icl_origen_video') || 'null'); if(!o || Date.now() - o.t > 2592e6) localStorage.setItem('icl_origen_video', JSON.stringify({ s: video, r: red, t: Date.now() })); }catch(e){}
+  location.replace('/' + destino + (destino.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + red + '&utm_medium=social&utm_campaign=' + video);
+})();
+</script></head>
+<body><p><a href="/practica.html?skill=grammar&amp;tema=some-any">Ir a Some y any</a></p></body></html>
