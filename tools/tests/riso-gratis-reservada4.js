@@ -13,7 +13,7 @@ module.exports = [
   ['komo se dice cumpleaños', /birthday/i],
   ['quisiera saber como se dice carretera', /road|highway/i],
   ['me puedes decir que significa awesome', /genial|incre|asombr|^nose\|/i],
-  ['como se pronuncia island', /ai|silencios|^nose\|/i],
+  ['como se pronuncia island', /ai|ái|silencios|^nose\|/i],   // 9 dic: «ÁI-land» con tilde no coincidía con /ai/
   // vocabulario y expresiones
   ['que significa give up', /rendir|dejar|^nose\|/i],
   ['que significa break a leg', /suerte|^nose\|/i],

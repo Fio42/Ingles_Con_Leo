@@ -57,17 +57,23 @@ Deno.serve(async (req: Request) => {
 
     if (!commentId) return json({ error: 'missing_comment_id' }, 400)
 
+    // 9 dic 2026: se avisa UNA sola vez por comentario y solo si es reciente (10 min). La marca notified_at se toma de forma
+    // atómica: si otra llamada ya la tomó, no se manda nada. Así nadie puede gastar el cupo de correo repitiendo el id.
     const { data: comment, error } = await supabase
       .from('article_comments')
-      .select('article_slug, article_title, display_name, is_member, comment_text, created_at')
+      .update({ notified_at: new Date().toISOString() })
       .eq('id', commentId)
+      .is('notified_at', null)
+      .gte('created_at', new Date(Date.now() - 10 * 60 * 1000).toISOString())
+      .select('article_slug, article_title, display_name, is_member, comment_text, created_at')
       .maybeSingle()
 
     if (error) console.error('Error buscando el comentario:', error)
-    if (!comment) return json({ error: 'not_found' }, 404)
+    if (!comment) return json({ ok: true, skipped: true }, 200)
 
-    const articleLabel = comment.article_title || comment.article_slug
-    const articleUrl = `https://inglesconleo.com/${comment.article_slug}.html`
+    const articleLabel = escapeHtml(comment.article_title || comment.article_slug)
+    const slug = /^[a-z0-9-]{1,120}$/.test(String(comment.article_slug)) ? comment.article_slug : 'articulos'
+    const articleUrl = `https://inglesconleo.com/${slug}.html`
     const who = comment.is_member
       ? `${comment.display_name} (miembro)`
       : `${comment.display_name} (invitado, sin cuenta)`
@@ -81,7 +87,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [NOTIFY_EMAIL],
-        subject: `Nuevo comentario en: ${articleLabel}`,
+        subject: `Nuevo comentario en: ${String(comment.article_title || comment.article_slug).slice(0, 120)}`,
         html: `
           <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;">
             <h2>Nuevo comentario en tu web</h2>
