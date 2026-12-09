@@ -2406,13 +2406,13 @@ function showNextButton(container, label, cb){
 // intento. Si isCorrect es true (o null, ej. Speaking que no se califica),
 // se comporta igual que showNextButton. Se usa en Gramática, Vocabulario,
 // Listening y Mixto (Miembros y Gratis).
-function showRetryOrNextButtons(container, isCorrect, onRetry, onNext, nextLabel){
+function showRetryOrNextButtons(container, isCorrect, onRetry, onNext, nextLabel, retryLabel){
   const row = container.querySelector('#nextRow');
   if(!row) return;
   const label = nextLabel || 'Continuar →';
   if(isCorrect === false){
     row.innerHTML = `
-      <button class="btn btn-ghost btn-sm retry-btn">↺ Volver a intentar</button>
+      <button class="btn btn-ghost btn-sm retry-btn">${retryLabel || '↺ Volver a intentar'}</button>
       <button class="btn btn-primary btn-sm next-btn">${label}</button>`;
     row.querySelector('.retry-btn').addEventListener('click', ()=>{ stopActiveAudioFile(); markGrammarRetry(container); onRetry(); });
     row.querySelector('.next-btn').addEventListener('click', ()=>{ stopActiveAudioFile(); onNext(); });
@@ -2420,6 +2420,20 @@ function showRetryOrNextButtons(container, isCorrect, onRetry, onNext, nextLabel
     row.innerHTML = `<button class="btn btn-primary btn-sm next-btn">${label}</button>`;
     row.querySelector('.next-btn').addEventListener('click', ()=>{ stopActiveAudioFile(); onNext(); });
   }
+}
+
+// Prototipo ux19 (apagado salvo ?ux19=1): tras un error ya se vio la respuesta, así que
+// repetir la misma pregunta no mide nada. Busca otra pregunta GRATIS del mismo tema
+// que no esté ya en la sesión. Devuelve null si no hay, y entonces se deja «Volver a intentar».
+function ux19OtraDelTema(level, item, pool){
+  try{
+    if(!leoUx19() || !item || !item.topic) return null;
+    const tema = diagTemaIdForTopic(item.topic);
+    if(!tema) return null;
+    const usados = new Set(pool.map(it => it && it.id));
+    const cands = freeGrammarItemsOfTema(level, tema).filter(it => !usados.has(it.id));
+    return cands.length ? cands[Math.floor(Math.random() * cands.length)] : null;
+  }catch(e){ return null; }
 }
 
 // Guarda/recupera una sesión de Miembros a medio terminar (localStorage),
@@ -10385,12 +10399,17 @@ function runFreeGrammarSession({ container, level, onOtherSkill, temaId, askedLe
     container.appendChild(wrap);
     renderGrammarItemInto(card, item, (isCorrect, ex)=>{
       results.push(Object.assign({ itemId:item.id, isCorrect }, respuestaElegida(ex)));
-      showRetryOrNextButtons(card, isCorrect, ()=>{ popRetried(results); renderItem(); }, ()=>{
+      const otra = isCorrect === false ? ux19OtraDelTema(level, item, pool) : null;
+      showRetryOrNextButtons(card, isCorrect, ()=>{
+        popRetried(results);
+        if(otra){ pool[idx] = otra; try{ trackLeoEvent('otra_del_tema', { proto:1 }); }catch(e){} }
+        renderItem();
+      }, ()=>{
         bumpFreeDailyExerciseCount();
           freeSessionAnswer('gramatica', level, topics.map(t=>t.topic), results[results.length-1]);
         idx++;
         if(idx < total) renderItem(); else finish();
-      }, idx+1 < total ? 'Siguiente →' : 'Ver resultado →');
+      }, idx+1 < total ? 'Siguiente →' : 'Ver resultado →', otra ? 'Otra pregunta de este tema' : null);
     });
   }
   function finish(){
