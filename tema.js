@@ -1,3 +1,18 @@
+/* Almacenamiento bloqueado (9 dic 2026): en algunos navegadores internos de Android leer localStorage o sessionStorage lanza
+   SecurityError y rompía la página (personalizeNav, Riso). Si pasa, se usa un almacén en memoria con la misma forma: la página
+   funciona y solo se pierde lo guardado al cerrar, que de todos modos no se podía guardar. */
+(function(){
+  ['localStorage', 'sessionStorage'].forEach(function(n){
+    try{ var s = window[n]; s.getItem('icl'); return; }catch(e){}
+    var m = {}, mem = {
+      getItem: function(k){ return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
+      setItem: function(k, v){ m[k] = String(v); }, removeItem: function(k){ delete m[k]; },
+      clear: function(){ m = {}; }, key: function(i){ return Object.keys(m)[i] || null; }
+    };
+    Object.defineProperty(mem, 'length', { get: function(){ return Object.keys(m).length; } });
+    try{ Object.defineProperty(window, n, { value: mem, configurable: true }); }catch(e){}
+  });
+})();
 /* Inglés con Leo · tema (Claro / Oscuro / Auto). Se carga en <head>, sin defer, antes de pintar.
    Claro es el predeterminado durante la prueba del 9 dic 2026 (sin JavaScript sigue oscuro: lo pone style.css).
    Solo se guarda una preferencia cuando la persona elige (localStorage 'icl.theme', la misma de 2.0).
