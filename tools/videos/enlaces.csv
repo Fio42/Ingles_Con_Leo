@@ -1,5 +1,6 @@
-slug,titulo,tema,destino
+slug,titulo,tema,destino,biografia
 am-is-are,"Am, is y are",to-be-presente,
+to-be,"Verbo to be",to-be-presente,,no
 in-on-at,"In, on y at",in-on-at,
 a-an,A vs An,a-an,
 then-than,Then vs Than,then-vs-than,

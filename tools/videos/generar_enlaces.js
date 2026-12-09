@@ -113,5 +113,5 @@ ${tarjetas}
 }
 const vdir = path.join(root, 'v');
 filas.forEach(f => { fs.mkdirSync(path.join(vdir, f.slug), { recursive: true }); fs.writeFileSync(path.join(vdir, f.slug, 'index.html'), redireccion(f)); });
-fs.writeFileSync(path.join(vdir, 'index.html'), biografia(filas.slice().reverse()));
+fs.writeFileSync(path.join(vdir, 'index.html'), biografia(filas.filter(f => f.biografia !== 'no').slice().reverse()));   // biografia=no: dirección corta extra (alias) que no se repite en la lista
 console.log('Generadas ' + filas.length + ' páginas en v/ y la página de biografía v/index.html');
