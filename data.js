@@ -14277,6 +14277,45 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Gerundios vs infinitivos (like doing / want
     examples:[{en:"He went on to become a famous chef.",es:"Después llegó a ser un chef famoso."},{en:"They went on talking for hours.",es:"Siguieron hablando durante horas."}] }
 ]}]);
 
+// 10 dic 2026: avanzado sigue siendo el banco más chico (102). Dos estructuras C1 que no estaban en ningún nivel: pasiva de reporte y doble comparativo.
+GRAMMAR_BANK.avanzado.push([{ topic:"Pasiva de reporte (It is said that / He is said to)", items:[
+  { id:'g-avanzado-rep-1', translation:"Se dice que el hotel es el mejor de la ciudad.", type:'choice', prompt:"The hotel ___ the best in the city.",
+    options:["is said to be","says to be","is said being"], correct:0,
+    explain:"Sujeto + is said / is believed / is thought + to + verbo. Es la forma elegante de decir «se dice que...» sin nombrar quién lo dice.",
+    examples:[{en:"She is said to be an excellent teacher.",es:"Se dice que es una excelente profesora."},{en:"The company is thought to have 500 employees.",es:"Se cree que la empresa tiene 500 empleados."}] },
+  { id:'g-avanzado-rep-2', translation:"Se cree que el ladrón escapó por la ventana.", type:'choice', prompt:"The thief is believed ___ through the window.",
+    options:["to escape","to have escaped","having escaped"], correct:1,
+    explain:"Si la acción es anterior al momento en que se dice o se cree, usamos to have + participio: is believed to have escaped.",
+    examples:[{en:"He is thought to have left the country.",es:"Se cree que salió del país."},{en:"The painting is said to have been stolen in 1990.",es:"Se dice que el cuadro fue robado en 1990."}] },
+  { id:'g-avanzado-rep-3', type:'error', translation:"Se espera que los precios suban el próximo año.",
+    wrong:"It is expected what prices will rise next year.", wrongWord:"what",
+    right:"It is expected that prices will rise next year.", rightWord:"that",
+    explain:"Con el sujeto vacío it, la estructura es It is said / expected / reported + that + oración. Nunca what.",
+    examples:[{en:"It is reported that two people were injured.",es:"Se informa que dos personas resultaron heridas."},{en:"It is known that sleep improves memory.",es:"Se sabe que dormir mejora la memoria."}] },
+  { id:'g-avanzado-rep-4', type:'fill', translation:"Se considera que ella es la mejor candidata para el puesto.",
+    sentence:["She","is","considered","___","be","the","best","candidate","for","the","job","."], blankIndex:3, bank:["to","that","for"], correct:"to",
+    explain:"Con la persona como sujeto, el verbo de reporte va seguido de to + verbo: She is considered to be...",
+    examples:[{en:"He is considered to be an expert.",es:"Se le considera un experto."},{en:"They are known to work very hard.",es:"Se sabe que trabajan muy duro."}] }
+]},{ topic:"Doble comparativo (The more..., the better)", items:[
+  { id:'g-avanzado-dcomp-1', translation:"Cuanto más practicas, más fácil se vuelve.", type:'choice', prompt:"___ you practice, the easier it gets.",
+    options:["More","The more","The most"], correct:1,
+    explain:"Cuanto más..., más... se dice con the + comparativo, the + comparativo. Las dos partes llevan the.",
+    examples:[{en:"The more you read, the more you learn.",es:"Cuanto más lees, más aprendes."},{en:"The sooner we start, the sooner we finish.",es:"Cuanto antes empecemos, antes terminamos."}] },
+  { id:'g-avanzado-dcomp-2', type:'error', translation:"Cuanto antes, mejor.",
+    wrong:"The sooner, the best.", wrongWord:"best",
+    right:"The sooner, the better.", rightWord:"better",
+    explain:"En el doble comparativo van comparativos (better, faster, more), no superlativos (best, fastest, most).",
+    examples:[{en:"The bigger, the better.",es:"Cuanto más grande, mejor."},{en:"The faster you drive, the more fuel you use.",es:"Cuanto más rápido manejas, más gasolina gastas."}] },
+  { id:'g-avanzado-dcomp-3', type:'fill', translation:"Cuanto más cansado estoy, más errores cometo.",
+    sentence:["The","more","tired","I","am,","the","___","mistakes","I","make","."], blankIndex:6, bank:["more","most","much"], correct:"more",
+    explain:"Con sustantivos también se usa the more + sustantivo: the more mistakes, the more money, the more time.",
+    examples:[{en:"The more money he earns, the more he spends.",es:"Cuanto más dinero gana, más gasta."},{en:"The less time you waste, the more you get done.",es:"Cuanto menos tiempo pierdes, más logras."}] },
+  { id:'g-avanzado-dcomp-4', translation:"Cuanto más lo pienso, menos me convence.", type:'choice', prompt:"The more I think about it, ___ convinced I am.",
+    options:["less","the less","the least"], correct:1,
+    explain:"La segunda parte también necesita the: the less, the more, the better. Sin the la frase queda incompleta.",
+    examples:[{en:"The older I get, the less I worry.",es:"Cuanto mayor me hago, menos me preocupo."},{en:"The longer you wait, the harder it becomes.",es:"Cuanto más esperas, más difícil se vuelve."}] }
+]}]);
+
 // ============================================================
 // PILOTO FUTURO (will / going to): 20 ejercicios de práctica y 12 de comprobación.
 // Cada microtema tiene su propio bloque de 5 (con el tema "(futuro)" que el diagnóstico

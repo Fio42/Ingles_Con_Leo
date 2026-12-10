@@ -47,7 +47,7 @@ const TEMAS = [
     topics:[`Question words (What / Where / When / Who)`] },
   /* ---- comparativos ---- */
   { id:'comparativos', label:'Comparativos', family:'comparativos', article:'articulo-comparativos-y-superlativos.html', glossary:null,
-    topics:[`Comparativos (-er / more ... than)`, `Comparativos de igualdad (as...as)`] },
+    topics:[`Comparativos (-er / more ... than)`, `Comparativos de igualdad (as...as)`, `Doble comparativo (The more..., the better)`] },
   /* ---- condicionales ---- */
   { id:'condicionales', prereq:['will-going-to'], label:'Condicionales', family:'condicionales', article:null, glossary:'condicionales-if',
     topics:[`Conditionals (tipo 1 y 2)`, `Condicional 1: algo probable`, `Condicional 2: algo imaginario`, `Condicional tipo 3`, `Condicionales mixtos`],
@@ -154,7 +154,7 @@ const TEMAS = [
   { id:'used-to', prereq:['pasado-regulares'], label:'Used to', family:'pasado', article:null, glossary:'used-to', topics:[`"Used to"`] },
   /* ---- pasiva ---- */
   { id:'voz-pasiva', prereq:['verbos-irregulares'], label:'Voz pasiva', family:'pasiva', article:'articulo-voz-pasiva-ingles.html', glossary:null,
-    topics:[`Voz pasiva (presente y pasado simple)`, `Voz pasiva con modales (should be / must have been)`] },
+    topics:[`Voz pasiva (presente y pasado simple)`, `Voz pasiva con modales (should be / must have been)`, `Pasiva de reporte (It is said that / He is said to)`] },
   { id:'causativos', label:'Verbos causativos (have something done)', family:'pasiva', article:null, glossary:'have-something-done', topics:[`Verbos causativos (have something done)`] },
   /* ---- perfecto ---- */
   { id:'present-perfect-vs-past', prereq:['verbos-irregulares'], label:'Presente perfecto vs pasado simple', family:'perfecto', article:'articulo-presente-perfecto.html', glossary:null,
