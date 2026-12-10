@@ -5,6 +5,7 @@
 //        solo si la compra es de esa cuenta, devuelve un enlace firmado de 10 minutos.
 //   POST { accion: 'sincronizar', dias }  con x-internal-secret: lee en Stripe (solo lectura) las sesiones
 //        pagadas de productos y las registra en public.compras (idempotente por stripe_session_id).
+//        La llama un trabajo programado cada hora: la compra queda registrada aunque no descarguen.
 // No guarda correos: solo el hash sha256 del correo del comprador (para vincular por titularidad).
 // Productos futuros: agregar una entrada en PRODUCTOS (precio de Stripe + archivo privado).
 // ============================================================
@@ -38,19 +39,19 @@ function productoDePrecio(priceId: string): string | null {
   for (const [k, p] of Object.entries(PRODUCTOS)) if ((Deno.env.get(p.priceEnv) || '') === priceId) return k
   return null
 }
-// Registra una sesión de Checkout pagada (la usa también libro-download). Devuelve el producto o null.
-export async function registrarSesion(session: any): Promise<string | null> {
+async function registrarSesion(session: any): Promise<string | null> {
   if (!session || session.mode !== 'payment' || session.payment_status !== 'paid') return null
   const items: any[] = session.line_items?.data || []
   const prod = items.map((li) => productoDePrecio(li?.price?.id || '')).find(Boolean) || null
   if (!prod) return null
   const email = session.customer_details?.email || session.customer_email || ''
-  await sb.from('compras').upsert({
+  const { error } = await sb.from('compras').upsert({
     producto: prod, proveedor: 'stripe', stripe_session_id: session.id,
     email_hash: email ? await sha256(email) : null,
     monto: (session.amount_total ?? 0) / 100, moneda: session.currency,
     comprado_at: new Date((session.created || Date.now() / 1000) * 1000).toISOString(),
   }, { onConflict: 'stripe_session_id', ignoreDuplicates: true })
+  if (error) throw new Error('registrar: ' + error.message)
   return prod
 }
 
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
   try {
     if (body.accion === 'sincronizar') {
       if (!(await secretOk(req.headers.get('x-internal-secret')))) return json({ error: 'unauthorized' }, 401)
-      const dias = Math.min(365, Math.max(1, Number(body.dias) || 120))
+      const dias = Math.min(365, Math.max(1, Number(body.dias) || 2))
       const desde = String(Math.floor(Date.now() / 1000) - dias * 86400)
       let after = '', vistas = 0, registradas = 0
       for (let pag = 0; pag < 20; pag++) {
@@ -79,6 +80,7 @@ Deno.serve(async (req) => {
     }
     if (body.accion === 'descargar') {
       const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
+      if (!jwt) return json({ error: 'no_session' }, 401)
       const { data: ud, error: ue } = await sb.auth.getUser(jwt)
       if (ue || !ud?.user) return json({ error: 'no_session' }, 401)
       const id = Number(body.id)

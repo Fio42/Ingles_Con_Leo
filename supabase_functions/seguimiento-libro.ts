@@ -1,8 +1,8 @@
 // ============================================================
 // Inglés con Leo — Edge Function: seguimiento-libro (9 dic 2026) — APAGADO
-// Un solo correo, 3 días después de comprar el libro, a quien NO es miembro: agradece y presenta la
-// academia con naturalidad (se puede empezar gratis; la membresía cuesta US$2 al mes).
-// Reglas (Leo): sin reembolsos, sin descuentos, sin insistir (un solo correo por compra), respeta la baja
+// Un solo correo, 3 días después de comprar el libro, a quien NO es miembro de pago al momento del envío:
+// agradece y presenta la academia con naturalidad (personaliza según los errores; se puede empezar gratis; US$2 al mes).
+// Reglas (Leo): sin reembolsos, sin descuentos, sin promesas de resultados en plazos, sin insistir (un solo correo por compra), respeta la baja
 // de correos comerciales, nada antes del 19 dic 2026 y nada sin su aprobación (ACTIVO = false).
 // Solo a compradores con CUENTA en el sitio (aceptaron recibir correos y tienen enlace de baja); a quien
 // compró sin cuenta no se le escribe.
@@ -31,18 +31,18 @@ async function unsubLinks(userId: string) {
 }
 const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as Record<string, string>)[c])
 
-export const ASUNTO = '¿Qué tal va el libro?'
+export const ASUNTO = 'Un consejo para seguir mejorando tu inglés'
 export function cuerpo(nombre: string, baja: string) {
   const hola = nombre ? `Hola, ${esc(nombre)}:` : 'Hola:'
-  const url = 'https://inglesconleo.com/academia.html?utm_source=correo&utm_medium=seguimiento&utm_campaign=libro'
+  const url = 'https://inglesconleo.com/practica.html?utm_source=correo&utm_medium=seguimiento&utm_campaign=libro'
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1d2233;line-height:1.55;font-size:16px">
 <p>${hola}</p>
 <p>Gracias por comprar <b>«100 errores comunes en inglés»</b>. Que confíes en lo que preparo me motiva a seguir creando material.</p>
-<p>Un consejo para aprovecharlo: elige 4 errores al día y escribe una frase tuya con cada uno. En unas semanas notas la diferencia al hablar.</p>
-<p>Si además quieres practicar esos temas con ejercicios que se corrigen al momento, puedes hacerlo en la Academia. Puedes empezar gratis, con mis explicaciones en audio y la ayuda de Riso AI, nuestro asistente.</p>
-<p style="margin:26px 0"><a href="${url}" style="background:#2b5cff;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold;display:inline-block">Empezar gratis</a></p>
+<p>Un consejo para aprovecharlo: elige pocos errores por día y escribe una frase tuya con cada uno. Escribir tus propios ejemplos ayuda a que la forma correcta se quede.</p>
+<p>Si quieres practicar esos mismos temas, en la Academia los ejercicios se adaptan a ti: cuando te equivocas, la práctica vuelve a ese punto hasta que lo dominas, con mis explicaciones y la ayuda de Riso AI, nuestro asistente. Puedes empezar gratis.</p>
+<p style="margin:26px 0"><a href="${url}" style="background:#2b5cff;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold;display:inline-block">Practicar gratis</a></p>
 <p>Y si algún día quieres todos los cursos, la práctica sin límite y Riso AI siempre a tu lado, la membresía cuesta US$2 al mes.</p>
-<p>Un abrazo,<br>Profe Leo</p>
+<p>Un abrazo,<br>Profe Leo<br><b>Inglés con Leo. Inglés sin miedo.</b></p>
 <p style="color:#8a90a0;font-size:12px;margin-top:30px">Recibes este correo porque compraste el libro y tienes una cuenta en Inglés con Leo. <a href="${baja}" style="color:#8a90a0">No quiero recibir más correos</a>.</p>
 </div>`
 }
@@ -59,7 +59,11 @@ Deno.serve(async (req) => {
   const out: any[] = []
   for (const c of compras ?? []) {
     const { data: p } = await sb.from('profiles').select('id, email, display_name, is_member, email_opt_out_at, email_invalid, email_paused_until').eq('id', c.user_id).maybeSingle()
+    // Consentimiento y estado AL MOMENTO DEL ENVÍO: miembros de pago fuera; baja de correos, correo inválido, pausa o
+    // correo suprimido (rebote o queja) también fuera.
     if (!p || p.is_member || p.email_opt_out_at || p.email_invalid || (p.email_paused_until && Date.parse(p.email_paused_until) > Date.now()) || !p.email) { out.push({ compra: c.id, omitido: true }); continue }
+    const { count: sup } = await sb.from('email_suppressions').select('email', { count: 'exact', head: true }).eq('email', String(p.email).toLowerCase())
+    if (sup) { out.push({ compra: c.id, omitido: true }); continue }
     if (prueba) { out.push({ compra: c.id, se_enviaria: true }); continue }
     // Se marca ANTES de enviar: nunca dos correos por la misma compra.
     const { data: marcada } = await sb.from('compras').update({ seguimiento_enviado_at: new Date().toISOString() }).eq('id', c.id).is('seguimiento_enviado_at', null).select('id').maybeSingle()
