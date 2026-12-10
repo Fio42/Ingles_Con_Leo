@@ -26,6 +26,16 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({}))
   const dias = Math.min(30, Math.max(1, Number(body.dias) || 3))
   try {
+    if (body.modo === 'pagos') {   // solo lectura: cobros y sesiones de pago recientes, sin correos ni nombres
+      const desdeP = String(Math.floor(Date.now() / 1000) - dias * 86400)
+      const cobros = (await listAll('charges', { 'created[gte]': desdeP }, 200)).map((c: any) => ({ creado: fecha(c.created), monto: c.amount / 100, moneda: c.currency, estado: c.status, descripcion: c.description, cliente: corto(c.customer), pais_tarjeta: c.payment_method_details?.card?.country ?? null, factura: corto(c.invoice), reembolsado: c.refunded, motivo_fallo: c.failure_code ?? null }))
+      const facturas = (await listAll('invoices', { 'created[gte]': desdeP }, 100)).map((f: any) => ({ creada: fecha(f.created), total: f.total / 100, moneda: f.currency, estado: f.status, motivo: f.billing_reason, cliente: corto(f.customer), lineas: (f.lines?.data ?? []).map((l: any) => ({ desc: l.description, monto: l.amount / 100, precio: corto(l.pricing?.price_details?.price ?? l.price?.id ?? ''), periodo_fin: fecha(l.period?.end) })) }))
+      const ses = await listAll('checkout/sessions', { 'created[gte]': desdeP }, 300)
+      const porEstado: Record<string, number> = {}, porUsuario: Record<string, number> = {}, porHora: Record<string, number> = {}
+      ses.forEach((x: any) => { const k = `${x.status}/${x.payment_status}`; porEstado[k] = (porEstado[k] || 0) + 1; const u = corto(x.client_reference_id || x.customer || x.id) as string; porUsuario[u] = (porUsuario[u] || 0) + 1; const h = new Date(x.created * 1000).toISOString().slice(0, 13); porHora[h] = (porHora[h] || 0) + 1 })
+      const muestra = ses.slice(0, 12).map((x: any) => ({ creada: fecha(x.created), estado: x.status, pago: x.payment_status, monto: (x.amount_total ?? 0) / 100, moneda: x.currency, modo: x.mode, usuario: corto(x.client_reference_id || ''), ui: x.ui_mode, origen: x.metadata?.origen ?? x.metadata?.source ?? null }))
+      return Response.json({ dias, cobros, facturas, sesiones: { total: ses.length, por_estado: porEstado, por_usuario: porUsuario, por_hora: porHora, muestra } })
+    }
     const cuenta = await get('account')
     const endpoints = (await get('webhook_endpoints', { limit: '20' })).data.map((w: any) => ({ id: corto(w.id), url: w.url, status: w.status, livemode: w.livemode, creado: fecha(w.created), api: w.api_version, eventos: w.enabled_events?.length, descripcion: w.description || null }))
     const desde = String(Math.floor(Date.now() / 1000) - dias * 86400)
