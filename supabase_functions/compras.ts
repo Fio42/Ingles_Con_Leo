@@ -3,6 +3,8 @@
 // «Mis compras»: vuelve a entregar los productos comprados y registra las compras.
 //   POST { accion: 'descargar', id }      con la sesión del alumno (Authorization: Bearer <jwt>):
 //        solo si la compra es de esa cuenta, devuelve un enlace firmado de 10 minutos.
+//   GET  ?accion=clic&c=<id>&t=<firma>   enlace del correo de seguimiento: cuenta el clic (una vez por compra
+//        para el total de «con clic»; además suma clics) y redirige a la práctica gratis.
 //   POST { accion: 'sincronizar', dias }  con x-internal-secret: lee en Stripe (solo lectura) las sesiones
 //        pagadas de productos y las registra en public.compras (idempotente por stripe_session_id).
 //        La llama un trabajo programado cada hora: la compra queda registrada aunque no descarguen.
@@ -55,8 +57,25 @@ async function registrarSesion(session: any): Promise<string | null> {
   return prod
 }
 
+// Firma del enlace de clic (misma en seguimiento-libro).
+async function firmaClic(id: number) {
+  const enc = new TextEncoder()
+  const key = await crypto.subtle.importKey('raw', enc.encode(SERVICE_ROLE), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode('clic:' + id)))
+  return Array.from(sig).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
+}
+const DESTINO = 'https://inglesconleo.com/practica.html?utm_source=correo&utm_medium=seguimiento&utm_campaign=libro'
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
+  if (req.method === 'GET') {
+    const u = new URL(req.url)
+    if (u.searchParams.get('accion') === 'clic') {
+      const id = Number(u.searchParams.get('c')), t = String(u.searchParams.get('t') || '')
+      try { if (Number.isInteger(id) && id > 0 && t === (await firmaClic(id))) await sb.rpc('compras_registrar_clic', { p_id: id }) } catch (_) {}
+    }
+    return new Response(null, { status: 302, headers: { Location: DESTINO } })   // siempre lleva a la práctica, haya o no firma válida
+  }
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405)
   const body = await req.json().catch(() => ({}))
   try {
