@@ -618,6 +618,30 @@ const LeoBackend = (function(){
      desplegada. Nota: Supabase le puso el nombre "super-service"
      a esa función en vez de "create-checkout" al crearla, por eso
      la URL de abajo usa ese nombre — es la misma función. */
+  /* «Mis compras» (9 dic 2026): vincula por correo confirmado y lista lo comprado; la descarga la firma el servidor.
+     Si la tabla o la función todavía no existen, devuelve una lista vacía y el Perfil no muestra nada. */
+  async function misCompras(){
+    try{
+      const sb = getClient(); if(!sb) return [];
+      const session = await getSession(); if(!session) return [];
+      const { data, error } = await sb.rpc('compras_mias');
+      return (!error && Array.isArray(data)) ? data : [];
+    }catch(e){ return []; }
+  }
+  async function descargarCompra(id){
+    try{
+      const session = await getSession(); if(!session) return { ok:false, error:'no_session' };
+      const res = await fetch(SUPABASE_URL + '/functions/v1/compras', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accion: 'descargar', id: id })
+      });
+      const data = await res.json().catch(() => ({}));
+      if(res.ok && data && typeof data.url === 'string' && data.url.indexOf(SUPABASE_URL + '/storage/v1/') === 0) return { ok:true, url: data.url };
+      return { ok:false, error: (data && data.error) || 'error' };
+    }catch(e){ return { ok:false, error:'network' }; }
+  }
+
   async function startCheckout(mpEmail){
     if(!isConfigured()) return { ok:false, error:'not_configured' };
     const session = await getSession();
@@ -1065,7 +1089,7 @@ const LeoBackend = (function(){
     isConfigured, getClient, getSession, signOut,
     signUp, signInWithPassword, signInWithGoogle, signInWithGoogleIdToken, sendPasswordReset, updatePassword, onPasswordRecovery,
     getMemberProfile, saveProfileToCloud, getLatestSessionLevel, syncProgressFromCloud, pushSession, pushFreeSession, requireMemberAsync, startCheckout, startStripeCheckout, markPurchaseIntent, startPaypalCheckout,
-    getArticleComments, postArticleComment, deleteArticleComment, bumpFreeDailyCount, saveDisplayName, saveObjetivo, academiaDemoOffer,
+    getArticleComments, postArticleComment, deleteArticleComment, bumpFreeDailyCount, saveDisplayName, saveObjetivo, academiaDemoOffer, misCompras, descargarCompra,
     getMistakeStats, applyMistakeResults, submitLeobotReport, askLeoAI, getLeoAiTrial,
     feedbackCardStatus, submitMemberFeedback, dismissMemberFeedback
   };

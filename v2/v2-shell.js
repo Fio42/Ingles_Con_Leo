@@ -196,6 +196,32 @@
   /* Bloque B (UX): Perfil sustituye a "Más". Reúne cuenta (nombre, suscripción, cerrar sesión: los botones REALES
      del menú de cuenta, que siguen haciendo lo mismo), preferencias (tema, sonidos, meta), ayuda (LeoBot), avisos,
      el resto de secciones y la versión clásica. Nada se pierde: solo cambia de lugar. */
+  /* «Mis compras»: nombres de los productos (el servidor decide qué archivo entrega y a quién) */
+  var PRODUCTOS = { 'libro-100-errores': { t: 'Libro: 100 errores comunes en inglés', sub: 'PDF' } };
+  function misCompras(box){
+    var el = box.querySelector('[data-compras]');
+    if(!el || typeof LeoBackend === 'undefined' || !LeoBackend.misCompras) return;
+    LeoBackend.misCompras().then(function(lista){
+      lista = (lista || []).filter(function(c){ return PRODUCTOS[c.producto]; });
+      if(!lista.length || !el.isConnected) return;
+      var f = function(iso){ try{ return new Date(iso).toLocaleDateString('es', { day:'numeric', month:'short', year:'numeric' }); }catch(_){ return ''; } };
+      el.innerHTML = '<h4 class="v2-perfil__h">Mis compras</h4><div class="card list">' + lista.map(function(c){
+        var p = PRODUCTOS[c.producto];
+        return '<div class="row"><span class="row__label">' + K.esc(p.t) + '<small>' + K.esc(p.sub + ' · comprado el ' + f(c.comprado_at)) + '</small></span>' +
+          '<button type="button" class="btn btn--sm btn--secondary" data-compra="' + (+c.id) + '">Descargar</button></div>';
+      }).join('') + '</div>';
+      el.hidden = false;
+      el.addEventListener('click', function(e){
+        var b = e.target.closest('[data-compra]'); if(!b || b.disabled) return;
+        b.disabled = true; var txt = b.textContent; b.textContent = 'Preparando…';
+        LeoBackend.descargarCompra(+b.getAttribute('data-compra')).then(function(r){
+          b.disabled = false; b.textContent = txt;
+          if(r && r.ok){ try{ gtag('event', 'compra_redescarga', { producto: 'libro' }); }catch(_){} window.location.href = r.url; }
+          else { b.textContent = 'No se pudo. Intenta de nuevo'; setTimeout(function(){ b.textContent = txt; }, 3500); }
+        });
+      });
+    });
+  }
   function openMore(){
     SND.play('open');
     var pref = window.ICL_V2.theme(), goal = window.V2D ? V2D.goal() : 10, U = A.UI;
@@ -217,6 +243,8 @@
         (!nonMember && real('navManageSubBtn') ? act('sub', I4.badge || A.ICO.days, 'Suscripción', 'Tu membresía y cómo cambiarla o cancelarla') : '') +
         (hasMenu || outBtn ? '' : row('miembros.html', I4.perfil || A.ICO.days, 'Cuenta y suscripción', 'En Inicio: nombre, suscripción y cerrar sesión')) +
       '</div>' +
+      /* «Mis compras» (9 dic 2026): discreto, solo aparece si la cuenta tiene productos comprados */
+      '<div data-compras hidden></div>' +
       '<h4 class="v2-perfil__h">Preferencias</h4>' +
       '<div class="card list v2-settings">' +
         '<div class="row">' + U.sun + '<span class="row__label">Tema</span><div class="seg" role="group" aria-label="Tema">' +
@@ -244,6 +272,7 @@
       '</div></div></details>' +
       (outBtn ? '<button type="button" class="btn btn--block btn--secondary v2-perfil__out" data-act="out">Cerrar sesión</button>' : '') +
       '<p class="v2-legal"><a href="index.html">Página principal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="index.html#contacto">Contacto</a> · <a href="eliminar-cuenta.html">Eliminar mi cuenta</a></p>' });
+    misCompras(m.box);
     m.box.addEventListener('change', function(e){ var o = e.target.closest('select.v2-obj'); if(o && typeof LeoBackend !== 'undefined' && LeoBackend.saveObjetivo){ SND.play('select'); LeoBackend.saveObjetivo(o.value); } });
     m.box.addEventListener('click', function(e){
       var t = e.target.closest('[data-t]');
