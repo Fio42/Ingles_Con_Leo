@@ -9,7 +9,11 @@ name: IndexNow ping
 # - Solo cambios reales de contenido: si lo unico que cambio es el numero de version
 #   de los scripts (?v=...), la pagina no se avisa.
 # - Paginas nuevas en el sitemap y paginas eliminadas que estaban en el sitemap.
-# - "Run workflow" a mano: manda todas las URLs del sitemap.xml.
+# - Paginas publicas eliminadas aunque ya no esten en el sitemap, y paginas que salen del sitemap.
+# - "Run workflow" a mano (Actions > IndexNow ping > Run workflow):
+#     * campo "urls": de 1 a 20 URLs del sitio (prueba manual, sin mandar todo el sitio);
+#     * casilla "sitemap_completo": manda las 438 URLs del sitemap (solo si hace falta).
+#   Si no se llena nada, el job falla con un mensaje y no manda nada.
 #
 # A quien (11 dic 2026):
 # - Principal: https://www.bing.com/indexnow con la clave b1ddb654...
@@ -27,7 +31,17 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs a enviar (1 a 20, de https://inglesconleo.com/, separadas por espacios). Para una prueba basta una.'
+        required: false
+        default: ''
+      sitemap_completo:
+        description: 'Enviar TODAS las URLs del sitemap (438). Solo si de verdad hace falta.'
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   ping-indexnow:
@@ -41,11 +55,18 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
+          URLS_MANUALES: ${{ github.event.inputs.urls }}
+          SITEMAP_COMPLETO: ${{ github.event.inputs.sitemap_completo }}
         run: |
           KEY="b1ddb6546121357827f65d0d7220126b"
           HOST="inglesconleo.com"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            urls=$(node tools/indexnow/urls.js --sitemap)
+            if [ "$SITEMAP_COMPLETO" = "true" ]; then
+              urls=$(node tools/indexnow/urls.js --sitemap)
+            else
+              # Sin URLs da error (exit 3) en lugar de enviar todo el sitio.
+              urls=$(node tools/indexnow/urls.js --manual $URLS_MANUALES) || { echo "::error::Envio manual: revisa las URLs (1 a 20, de https://inglesconleo.com/, sin parametros)."; exit 1; }
+            fi
           else
             # Un push puede traer VARIOS commits: se compara contra el estado
             # anterior del push (BEFORE_SHA). Si no existe (rama nueva, force push), HEAD~1.

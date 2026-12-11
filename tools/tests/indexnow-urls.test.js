@@ -61,9 +61,33 @@ test('nunca avisa páginas que no están en el sitemap', () => assert.ok(!res.so
 test('nunca avisa redirecciones', () => assert.ok(!res.some(u => /glosario/.test(u))));
 test('no avisa páginas que no cambiaron', () => assert.ok(!res.includes('https://inglesconleo.com/articulo-b.html') && !res.includes('https://inglesconleo.com/')));
 test('exactamente 4 URLs, sin repetidas', () => assert.strictEqual(res.length, 4, res.join(' ')));
+// Tercer push: borrar páginas que YA NO están en el sitemap y sacar una del sitemap sin borrarla
+const antesDeBorrar = g('rev-parse', 'HEAD');
+fs.unlinkSync(path.join(dir, 'privada.html'));     // pública (sin noindex) aunque nunca estuvo en el sitemap
+fs.unlinkSync(path.join(dir, 'progreso.html'));    // privada (noindex)
+w('sitemap.xml', sitemap(['', 'articulo-a.html', 'articulo-c.html', 'glosario/viejo/', 'oculta.html'])); // sale articulo-b
+g('add', '-A'); g('commit', '-qm', 'borrar');
+const res3 = urls(antesDeBorrar, g('rev-parse', 'HEAD'));
+test('avisa una página pública eliminada aunque no esté en el sitemap actual ni en el anterior', () => assert.ok(res3.includes('https://inglesconleo.com/privada.html')));
+test('no avisa una página privada (noindex) eliminada', () => assert.ok(!res3.includes('https://inglesconleo.com/progreso.html')));
+test('avisa una página que sale del sitemap (para que el buscador vuelva a pasar)', () => assert.ok(res3.includes('https://inglesconleo.com/articulo-b.html')));
+test('en ese push solo avisa esas 2 URLs', () => assert.strictEqual(res3.length, 2, res3.join(' ')));
+
+// Envío manual
+const man = (...a) => cp.spawnSync('node', [script, '--manual', ...a], { cwd: dir, encoding: 'utf8' });
+test('manual: acepta una sola URL del sitio', () => { const r = man('https://inglesconleo.com/app.html'); assert.strictEqual(r.status, 0); assert.strictEqual(r.stdout.trim(), 'https://inglesconleo.com/app.html'); });
+test('manual: acepta varias separadas por espacios o comas y quita repetidas', () => { const r = man('https://inglesconleo.com/ https://inglesconleo.com/a.html,https://inglesconleo.com/a.html'); assert.strictEqual(r.stdout.trim().split('\n').length, 2); });
+test('manual: rechaza URLs de otros sitios, sin https o con parámetros', () => {
+  for (const u of ['https://otro.com/', 'http://inglesconleo.com/', 'https://inglesconleo.com/practica.html?skill=grammar']) assert.strictEqual(man(u).status, 3, u);
+});
+test('manual: rechaza más de 20 URLs (para el sitio completo está la otra opción)', () => {
+  assert.strictEqual(man(...Array.from({ length: 21 }, (_, i) => 'https://inglesconleo.com/p' + i + '.html')).status, 3);
+});
+test('manual: vacío da error en lugar de enviar todo', () => assert.strictEqual(man('').status, 3));
+
 test('--sitemap (envío manual) lista todo el sitemap', () => {
   const s = cp.execFileSync('node', [script, '--sitemap'], { cwd: dir, encoding: 'utf8' }).trim().split('\n');
-  assert.strictEqual(s.length, 6);
+  assert.strictEqual(s.length, 5);
 });
 
 // Sitio real: el sitemap no tiene páginas noindex, redirecciones ni archivos inexistentes
