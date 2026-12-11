@@ -122,7 +122,7 @@ const TEMAS = [
       { id:'dem-elegir-demostrativo', label:'This, that, these o those según cerca/lejos y uno/varios', lesson:{ article:'articulo-this-that-these-those.html', anchor:'como-elegir' } }
     ] },
   /* ---- futuro / indirecto ---- */
-  { id:'will-going-to', prereq:['presente-simple'], label:'Will y going to', family:'futuro', article:'articulo-will-vs-going-to.html', glossary:null, topics:[`Will vs Going to (futuro)`, `Will: decisiones en el momento (futuro)`, `Going to: planes ya decididos (futuro)`, `Going to: lo que se ve venir (futuro)`, `Will + verbo base (futuro)`],
+  { id:'will-going-to', prereq:['presente-simple'], label:'Will y going to', family:'futuro', article:'articulo-will-vs-going-to.html', glossary:null, topics:[`Will vs Going to (futuro)`, `Will: decisiones en el momento (futuro)`, `Going to: planes ya decididos (futuro)`, `Going to: lo que se ve venir (futuro)`, `Will + verbo base (futuro)`, `Futuro perfecto (will have done)`, `Futuro continuo (will be doing)`],
     micros:[
       { id:'will-decision-espontanea', active:true, label:'Will: decisiones en el momento', lesson:{ article:'articulo-will-vs-going-to.html', anchor:'will-decision-espontanea' } },
       { id:'going-to-plan-decidido', active:true, label:'Going to: planes ya decididos', lesson:{ article:'articulo-will-vs-going-to.html', anchor:'going-to-plan-decidido' } },

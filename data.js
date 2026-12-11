@@ -14316,6 +14316,45 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Pasiva de reporte (It is said that / He is 
     examples:[{en:"The older I get, the less I worry.",es:"Cuanto mayor me hago, menos me preocupo."},{en:"The longer you wait, the harder it becomes.",es:"Cuanto más esperas, más difícil se vuelve."}] }
 ]}]);
 
+// 11 dic 2026: futuro perfecto y futuro continuo existían en listening, speaking y writing, pero no en gramática de ningún nivel.
+GRAMMAR_BANK.avanzado.push([{ topic:"Futuro perfecto (will have done)", items:[
+  { id:'g-avanzado-fperf-1', translation:"Para el viernes ya habré terminado el informe.", type:'choice', prompt:"By Friday, I ___ the report.",
+    options:["will finish","will have finished","have finished"], correct:1,
+    explain:"Will have + participio dice que algo ya estará terminado antes de un momento del futuro. Suele ir con by (para) o by the time.",
+    examples:[{en:"By next year, she will have finished her degree.",es:"Para el próximo año ya habrá terminado su carrera."},{en:"By 10 p.m., we will have eaten.",es:"Para las 10 de la noche ya habremos comido."}] },
+  { id:'g-avanzado-fperf-2', type:'error', translation:"Para cuando llegues, ya habremos salido.",
+    wrong:"By the time you arrive, we will have leave.", wrongWord:"leave",
+    right:"By the time you arrive, we will have left.", rightWord:"left",
+    explain:"Después de will have va el participio (left, gone, eaten), no el verbo base. Y la parte de by the time va en presente: you arrive, no you will arrive.",
+    examples:[{en:"By the time he calls, I will have gone to bed.",es:"Para cuando llame, ya me habré ido a dormir."},{en:"By June, they will have built the bridge.",es:"Para junio ya habrán construido el puente."}] },
+  { id:'g-avanzado-fperf-3', type:'fill', translation:"Para el 2030 habré vivido aquí veinte años.",
+    sentence:["By","2030,","I","will","___","lived","here","for","twenty","years","."], blankIndex:4, bank:["has","had","have"], correct:"have",
+    explain:"En el futuro perfecto siempre es will have, para todas las personas: I will have, she will have, they will have. Nunca will has.",
+    examples:[{en:"By December, he will have worked here for a year.",es:"Para diciembre habrá trabajado aquí un año."},{en:"She will have saved enough money by summer.",es:"Para el verano habrá ahorrado suficiente dinero."}] },
+  { id:'g-avanzado-fperf-4', translation:"Para el mediodía ya se habrán vendido todas las entradas.", type:'choice', prompt:"By noon, all the tickets ___.",
+    options:["will have been sold","will have sold","will be sold"], correct:0,
+    explain:"Si el sujeto recibe la acción (las entradas no venden, se venden), el futuro perfecto pasivo es will have been + participio.",
+    examples:[{en:"The work will have been done by Monday.",es:"El trabajo ya estará hecho para el lunes."},{en:"By then, the decision will have been made.",es:"Para entonces ya se habrá tomado la decisión."}] }
+]},{ topic:"Futuro continuo (will be doing)", items:[
+  { id:'g-avanzado-fcont-1', translation:"Mañana a esta hora estaré volando a Madrid.", type:'choice', prompt:"This time tomorrow, I ___ to Madrid.",
+    options:["will fly","will have flown","will be flying"], correct:2,
+    explain:"Will be + verbo con -ing describe una acción que estará en progreso en un momento concreto del futuro: this time tomorrow, at 8 p.m.",
+    examples:[{en:"At 9 tonight, we will be watching the game.",es:"Esta noche a las 9 estaremos viendo el partido."},{en:"Don't call at noon; I'll be driving.",es:"No llames al mediodía; estaré manejando."}] },
+  { id:'g-avanzado-fcont-2', type:'error', translation:"A las 8 estaré trabajando.",
+    wrong:"At 8 o'clock I will be work.", wrongWord:"work",
+    right:"At 8 o'clock I will be working.", rightWord:"working",
+    explain:"Después de will be, el verbo lleva -ing: will be working, will be sleeping. Sin -ing la frase no está completa.",
+    examples:[{en:"At midnight, she will be sleeping.",es:"A la medianoche ella estará durmiendo."},{en:"They will be waiting for us at the airport.",es:"Nos estarán esperando en el aeropuerto."}] },
+  { id:'g-avanzado-fcont-3', translation:"¿Vas a usar el carro esta noche? (pregunta amable)", type:'choice', prompt:"___ the car tonight? I need it for a moment.",
+    options:["Are you use","Will you be using","Will you have used"], correct:1,
+    explain:"Will you be + -ing sirve para preguntar con cortesía por los planes de alguien sin sonar a petición directa.",
+    examples:[{en:"Will you be staying for dinner?",es:"¿Te vas a quedar a cenar?"},{en:"Will you be needing anything else?",es:"¿Va a necesitar algo más?"}] },
+  { id:'g-avanzado-fcont-4', type:'fill', translation:"No me esperes despierta: todavía estaré trabajando.",
+    sentence:["Don't","wait","up:","I","will","still","be","___","."], blankIndex:7, bank:["worked","working","work"], correct:"working",
+    explain:"Still va entre will y be, y el verbo sigue con -ing: I will still be working.",
+    examples:[{en:"He will still be studying when you get home.",es:"Todavía estará estudiando cuando llegues a casa."},{en:"We will be living in Lima next year.",es:"El próximo año estaremos viviendo en Lima."}] }
+]}]);
+
 // ============================================================
 // PILOTO FUTURO (will / going to): 20 ejercicios de práctica y 12 de comprobación.
 // Cada microtema tiene su propio bloque de 5 (con el tema "(futuro)" que el diagnóstico
