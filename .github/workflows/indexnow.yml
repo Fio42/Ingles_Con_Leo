@@ -1,29 +1,32 @@
 name: IndexNow ping
 
-# Avisa a Bing (via api.indexnow.org) y a Yandex de las paginas .html que
-# cambiaron en este push. No hace falta ningun secreto: IndexNow solo pide
-# que el archivo de la clave este publicado en el propio sitio
-# (41c1350951c5e79e95e8a4d0b5c84112.txt en la raiz del repo).
+# Avisa a los buscadores (Bing, y a traves de IndexNow tambien Yandex, Seznam,
+# Naver y los demas participantes) de las paginas PUBLICAS que cambiaron de verdad.
 #
-# - Push normal: manda las paginas .html nuevas o modificadas de TODO el push
-#   (todos sus commits, no solo el ultimo) y espera 60 s a que Pages publique.
+# Que se avisa (tools/indexnow/urls.js, con pruebas en tools/tests/indexnow-urls.test.js):
+# - Solo URLs que estan en sitemap.xml y no tienen noindex ni son redirecciones.
+#   Las paginas privadas de alumnos (progreso, plan, practica de miembros...) nunca se avisan.
+# - Solo cambios reales de contenido: si lo unico que cambio es el numero de version
+#   de los scripts (?v=...), la pagina no se avisa.
+# - Paginas nuevas en el sitemap y paginas eliminadas que estaban en el sitemap.
 # - "Run workflow" a mano: manda todas las URLs del sitemap.xml.
-# - El job FALLA (rojo) y muestra la respuesta si algun buscador contesta
-#   4xx/5xx. 200 y 202 cuentan como exito.
-# - Cada llamada se reintenta 3 veces (curl --retry). Si aun asi no hay
-#   respuesta (HTTP 000, corte de red), sale como warning amarillo, no rojo.
-# - Excepcion: HTTP 403 de api.indexnow.org (Bing rechaza el sitio aunque la
-#   clave es valida, ver mensaje del warning) se muestra como warning amarillo
-#   y NO hace fallar el job.
 #
-# Google NO usa IndexNow (solo Bing/Yandex/Seznam/Naver), asi que esto no
-# reemplaza al sitemap.xml ni a Google Search Console.
+# A quien (11 dic 2026):
+# - Principal: https://www.bing.com/indexnow con la clave b1ddb654...
+#   La clave anterior (41c13509...) recibia 403 UserForbiddedToAccessSite en Bing
+#   desde octubre; la nueva fue aceptada (202) en la prueba del 11 dic.
+# - Respaldo: si Bing no contesta 200/202, se manda a https://yandex.com/indexnow,
+#   que comparte el aviso con los demas buscadores de IndexNow.
+# - El job FALLA (rojo) solo si los dos rechazan. Un corte de red (HTTP 000) sale amarillo.
+#
+# Google NO usa IndexNow: para Google cuentan sitemap.xml y Search Console.
 
 on:
   push:
     branches: [main]
     paths:
       - '**.html'
+      - 'sitemap.xml'
   workflow_dispatch: {}
 
 jobs:
@@ -34,56 +37,52 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Avisar a IndexNow (falla si hay 4xx/5xx)
+      - name: Avisar a IndexNow (Bing principal, Yandex de respaldo)
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
         run: |
-          KEY="41c1350951c5e79e95e8a4d0b5c84112"
+          KEY="b1ddb6546121357827f65d0d7220126b"
           HOST="inglesconleo.com"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<loc>//;s#</loc>##')
+            urls=$(node tools/indexnow/urls.js --sitemap)
           else
             # Un push puede traer VARIOS commits: se compara contra el estado
-            # anterior del push (BEFORE_SHA), no solo contra el ultimo commit.
-            # Si ese commit no existe (rama nueva, force push), se usa HEAD~1.
+            # anterior del push (BEFORE_SHA). Si no existe (rama nueva, force push), HEAD~1.
             base="$BEFORE_SHA"
             if [ -z "$base" ] || echo "$base" | grep -Eq '^0+$' || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
               base="HEAD~1"
             fi
-            urls=$(git diff --name-only --diff-filter=AM "$base" "$AFTER_SHA" -- '*.html' \
-              | sed -E 's#(^|/)index\.html$#\1#; s#^#https://'"$HOST"'/#')
-            # GitHub Pages tarda en publicar el push: se espera un poco para que
-            # el buscador no lea la version vieja de la pagina.
+            urls=$(node tools/indexnow/urls.js "$base" "$AFTER_SHA")
+            # GitHub Pages tarda en publicar: se espera para que el buscador no lea la version vieja.
             if [ -n "$urls" ]; then sleep 60; fi
           fi
           if [ -z "$urls" ]; then
-            echo "Ninguna pagina .html nueva o cambiada: nada que avisar."
+            echo "Ninguna pagina publica con cambios reales: nada que avisar."
             exit 0
           fi
-          echo "URLs a enviar:"; printf '%s\n' "$urls"
+          echo "URLs a enviar ($(printf '%s\n' "$urls" | wc -l)):"; printf '%s\n' "$urls"
           json_urls=$(printf '%s\n' "$urls" | jq -R . | jq -s .)
           payload=$(jq -n --arg host "$HOST" --arg key "$KEY" --argjson urlList "$json_urls" \
             '{host:$host, key:$key, keyLocation:("https://" + $host + "/" + $key + ".txt"), urlList:$urlList}')
-          fail=0
-          for ep in https://api.indexnow.org/indexnow https://yandex.com/indexnow; do
+          enviar() {
             rm -f resp.txt
             code=$(curl -sS --http1.1 --retry 3 --retry-all-errors --retry-delay 5 --max-time 30 \
-              -o resp.txt -w "%{http_code}" -X POST "$ep" \
+              -o resp.txt -w "%{http_code}" -X POST "$1" \
               -H "Content-Type: application/json; charset=utf-8" --data "$payload") || code=000
             [ -f resp.txt ] || : > resp.txt
-            echo "$ep -> HTTP $code"; cat resp.txt; echo
-            case "$code" in
-              200|202) ;;
-              403)
-                if [ "$ep" = "https://api.indexnow.org/indexnow" ]; then
-                  echo "::warning::Bing rechaza el sitio (HTTP 403 UserForbiddedToAccessSite) aunque la clave y el archivo https://$HOST/$KEY.txt estan bien (verificado el 2026-10-14: 200, contenido exacto, sin redirecciones; una clave inventada si recibe 202). Es una decision del lado de Bing: revisar el sitio en Bing Webmaster Tools. No se marca como fallo para no tapar a Yandex y Seznam."
-                else
-                  echo "::error::IndexNow fallo en $ep con HTTP $code"; fail=1
-                fi ;;
-              000)
-                echo "::warning::IndexNow no pudo conectar con $ep (corte de red, ya reintentado 3 veces). No se marca como fallo; el proximo push vuelve a avisar" ;;
-              *) echo "::error::IndexNow fallo en $ep con HTTP $code"; fail=1 ;;
-            esac
-          done
-          exit $fail
+            echo "$1 -> HTTP $code"; cat resp.txt; echo
+          }
+          enviar https://www.bing.com/indexnow
+          bing=$code
+          case "$bing" in
+            200|202) echo "Bing recibio el aviso (lo comparte con los demas buscadores de IndexNow)."; exit 0 ;;
+          esac
+          echo "::warning::Bing contesto HTTP $bing; se usa el respaldo (Yandex)."
+          enviar https://yandex.com/indexnow
+          case "$code" in
+            200|202) echo "Yandex recibio el aviso."; exit 0 ;;
+            000) if [ "$bing" = "000" ]; then echo "::warning::Sin conexion con Bing ni Yandex (ya reintentado). El proximo push vuelve a avisar."; exit 0; fi ;;
+          esac
+          echo "::error::IndexNow fallo: Bing HTTP $bing, Yandex HTTP $code"
+          exit 1
