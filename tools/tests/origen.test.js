@@ -30,7 +30,7 @@ test('enlace de video /v/: utm_source, medium y campaign', () => {
   const { o } = correr('https://inglesconleo.com/practica.html?skill=grammar&tema=do-does&utm_source=tiktok&utm_medium=social&utm_campaign=do-does', 'https://inglesconleo.com/v/do-does/');
   assert.deepStrictEqual([o.s, o.m, o.c, o.p], ['tiktok', 'social', 'do-does', '/practica.html']);
 });
-test('sin referente: directo · app de Play: app · IA: asistente-ia · otro sitio: ref.dominio', () => {
+test('sin referente: directo · app de Play: app · IA: nombre del asistente · otro sitio: ref.dominio', () => {
   assert.strictEqual(correr('https://inglesconleo.com/', '').o.s, 'directo');
   assert.strictEqual(correr('https://inglesconleo.com/', 'android-app://com.inglesconleo.app/').o.s, 'app');
   assert.strictEqual(correr('https://inglesconleo.com/', 'https://gemini.google.com/').o.s, 'gemini');
