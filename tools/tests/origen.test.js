@@ -33,10 +33,36 @@ test('enlace de video /v/: utm_source, medium y campaign', () => {
 test('sin referente: directo · app de Play: app · IA: asistente-ia · otro sitio: ref.dominio', () => {
   assert.strictEqual(correr('https://inglesconleo.com/', '').o.s, 'directo');
   assert.strictEqual(correr('https://inglesconleo.com/', 'android-app://com.inglesconleo.app/').o.s, 'app');
-  assert.strictEqual(correr('https://inglesconleo.com/', 'https://gemini.google.com/').o.s, 'asistente-ia');
+  assert.strictEqual(correr('https://inglesconleo.com/', 'https://gemini.google.com/').o.s, 'gemini');
   assert.strictEqual(correr('https://inglesconleo.com/', 'https://chatgpt.com/').o.s, 'chatgpt');
   assert.strictEqual(correr('https://inglesconleo.com/', 'https://l.facebook.com/l.php?u=x').o.s, 'facebook');
   assert.strictEqual(correr('https://inglesconleo.com/', 'https://blog.ejemplo.com/una/ruta?q=secreto').o.s, 'ref.blog.ejemplo.com');
+});
+test('IA (12 dic 2026): un solo nombre por asistente, venga del referente, de utm_source o de su app de Android, con medio «ia»', () => {
+  const casos = [
+    ['https://inglesconleo.com/articulo-verbo-to-be.html?utm_source=chatgpt.com', '', 'chatgpt'],
+    ['https://inglesconleo.com/', 'https://chatgpt.com/', 'chatgpt'],
+    ['https://inglesconleo.com/', 'https://chat.openai.com/c/123', 'chatgpt'],
+    ['https://inglesconleo.com/', 'android-app://com.openai.chatgpt/', 'chatgpt'],
+    ['https://inglesconleo.com/', 'https://www.perplexity.ai/search?q=x', 'perplexity'],
+    ['https://inglesconleo.com/?utm_source=perplexity', '', 'perplexity'],
+    ['https://inglesconleo.com/', 'https://gemini.google.com/app', 'gemini'],
+    ['https://inglesconleo.com/', 'https://copilot.microsoft.com/', 'copilot'],
+    ['https://inglesconleo.com/?utm_source=copilot.com', '', 'ref.copilot.com'.length ? 'copilot.com' : ''],
+    ['https://inglesconleo.com/', 'https://claude.ai/chat/1', 'claude'],
+    ['https://inglesconleo.com/', 'https://chat.deepseek.com/', 'deepseek'],
+  ];
+  for (const [url, ref, s] of casos) {
+    const o = correr(url, ref).o;
+    assert.strictEqual(o.s, s, url + ' ' + ref);
+    if (s !== 'copilot.com') assert.strictEqual(o.m, 'ia', 'medio ia: ' + url + ' ' + ref);
+  }
+  // Google y Bing siguen siendo buscadores, no IA; un utm_medium propio se respeta
+  assert.strictEqual(correr('https://inglesconleo.com/', 'https://www.google.com/').o.m, '');
+  assert.strictEqual(correr('https://inglesconleo.com/', 'https://www.bing.com/').o.s, 'bing');
+  assert.strictEqual(correr('https://inglesconleo.com/?utm_source=chatgpt.com&utm_medium=referral', '').o.m, 'referral');
+  // la app propia de Play sigue siendo «app»
+  assert.strictEqual(correr('https://inglesconleo.com/', 'android-app://com.inglesconleo.app/').o.s, 'app');
 });
 test('nada personal: no guarda la URL del referente ni la búsqueda, y limpia caracteres raros', () => {
   const { store } = correr('https://inglesconleo.com/?utm_campaign=<script>x</script>', 'https://www.google.com/search?q=mi+nombre');

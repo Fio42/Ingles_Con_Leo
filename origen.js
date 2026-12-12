@@ -1,6 +1,6 @@
 /* Origen del primer contacto con el sitio (4 dic 2026, aprobado por Leo: medir canales de adquisición).
    Guarda en este navegador, una sola vez (90 días), POR DÓNDE llegó la persona la primera vez:
-     s  canal: utm_source o el sitio que la trajo (google, tiktok, instagram, directo...)
+     s  canal: utm_source o el sitio que la trajo (google, tiktok, instagram, directo, chatgpt, perplexity, gemini, copilot...)
      m  utm_medium · c  utm_campaign (cuando la URL los trae, por ejemplo los enlaces /v/ de los videos)
      p  la página de entrada (solo la ruta, sin parámetros) · d  el día
    Nada personal: ni la URL completa del sitio anterior, ni búsquedas, ni IP. Con «No rastrear» o Global Privacy
@@ -18,13 +18,29 @@
     var limpio = function(v, n){ return String(v || '').toLowerCase().replace(/[^a-z0-9._\/-]/g, '').slice(0, n); };
     var host = '';
     try{ host = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''; }catch(e){}
+    // Asistentes de IA (12 dic 2026, aprobado por Leo): un solo nombre por asistente, venga del referente o de utm_source
+    // (ChatGPT agrega utm_source=chatgpt.com a sus enlaces). Con un nombre único se cuentan bien visitas, registros y membresías.
+    function ia(v){
+      v = String(v || '').toLowerCase().replace(/^www\./, '');
+      // Las apps de Android llegan como android-app://paquete (com.openai.chatgpt, ai.perplexity.app.android...).
+      if(/^(chatgpt(\.com)?|chat\.openai\.com|openai(\.com)?|com\.openai\.chatgpt)$/.test(v)) return 'chatgpt';
+      if(/^(perplexity(\.ai)?|pplx\.ai|ai\.perplexity\.app\.android)$/.test(v)) return 'perplexity';
+      if(/^(gemini(\.google\.com)?|bard\.google\.com|com\.google\.android\.apps\.bard)$/.test(v)) return 'gemini';
+      if(/^(copilot(\.microsoft\.com)?|copilot\.cloud\.microsoft|m365copilot\.com|com\.microsoft\.copilot)$/.test(v)) return 'copilot';
+      if(/^(claude(\.ai)?|com\.anthropic\.claude)$/.test(v)) return 'claude';
+      if(/^(chat\.)?deepseek(\.com)?$/.test(v)) return 'deepseek';
+      if(/^(grok(\.com)?)$/.test(v)) return 'grok';
+      if(/^(meta\.ai)$/.test(v)) return 'meta-ai';
+      return '';
+    }
     var fuente = limpio(q.get('utm_source'), 30);
+    if(ia(fuente)) fuente = ia(fuente);
     // Un paso dentro del mismo sitio sin dato guardado (por ejemplo, después de borrar los datos) no es un origen.
     if(!fuente && /(^|\.)inglesconleo\.com$/.test(host)) return;
 
     function canal(h){
       if(!h) return 'directo';
-      if(/(^|\.)(gemini\.google\.com|claude\.ai|copilot\.microsoft\.com)$/.test(h)) return 'asistente-ia';
+      if(ia(h)) return ia(h);
       if(/(^|\.)google\./.test(h)) return 'google';
       if(/(^|\.)bing\.com$/.test(h)) return 'bing';
       if(/(duckduckgo|yahoo|ecosia|yandex|search\.brave|qwant)\./.test(h)) return 'buscador';
@@ -34,15 +50,14 @@
       if(/(^|\.)(youtube\.com|youtu\.be)$/.test(h)) return 'youtube';
       if(/(^|\.)(whatsapp\.com|wa\.me)$/.test(h)) return 'whatsapp';
       if(/(^|\.)(t\.co|twitter\.com|x\.com)$/.test(h)) return 'x';
-      if(/(^|\.)(chatgpt\.com|openai\.com)$/.test(h)) return 'chatgpt';
-      if(/(^|\.)perplexity\.ai$/.test(h)) return 'perplexity';
       if(/^com\.|^org\.|^app\./.test(h)) return 'app';          // la app de Play (android-app://paquete)
       return limpio('ref.' + h, 30);
     }
 
     localStorage.setItem(K, JSON.stringify({
       s: fuente || canal(host),
-      m: limpio(q.get('utm_medium'), 30),
+      // Medio «ia» cuando el canal es un asistente de IA y el enlace no trae su propio utm_medium.
+      m: limpio(q.get('utm_medium'), 30) || (ia(fuente || canal(host)) ? 'ia' : ''),
       c: limpio(q.get('utm_campaign'), 60),
       p: limpio(location.pathname, 120),
       d: new Date().toISOString().slice(0, 10),
