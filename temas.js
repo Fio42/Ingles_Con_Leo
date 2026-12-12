@@ -151,7 +151,7 @@ const TEMAS = [
     topics:[`Pasado simple con verbos regulares (-ed)`] },
   { id:'verbos-irregulares', prereq:['pasado-regulares'], label:'Verbos irregulares en pasado', family:'pasado', article:'articulo-verbos-irregulares.html', glossary:null,
     topics:[`Pasado simple con verbos irregulares`] },
-  { id:'used-to', prereq:['pasado-regulares'], label:'Used to', family:'pasado', article:null, glossary:'used-to', topics:[`"Used to"`] },
+  { id:'used-to', prereq:['pasado-regulares'], label:'Used to', family:'pasado', article:null, glossary:'used-to', topics:[`"Used to"`, `Be used to / get used to (estar acostumbrado)`] },
   /* ---- pasiva ---- */
   { id:'voz-pasiva', prereq:['verbos-irregulares'], label:'Voz pasiva', family:'pasiva', article:'articulo-voz-pasiva-ingles.html', glossary:null,
     topics:[`Voz pasiva (presente y pasado simple)`, `Voz pasiva con modales (should be / must have been)`, `Pasiva de reporte (It is said that / He is said to)`] },
@@ -168,7 +168,7 @@ const TEMAS = [
       { id:'since-for-eleccion', active:true, label:'Since o for: punto en el tiempo o duración', lesson:{ article:'articulo-presente-perfecto.html', anchor:'for-since' } },
       { id:'since-for-presente-perfecto', active:true, prereq:['since-for-eleccion'], label:'Since y for van con presente perfecto (no con presente)', lesson:{ article:'articulo-presente-perfecto.html', anchor:'errores' } }
     ] },
-  { id:'past-perfect', prereq:['present-perfect-vs-past'], label:'Pasado perfecto (past perfect)', family:'perfecto', article:null, glossary:'past-perfect', topics:[`Past Perfect`] },
+  { id:'past-perfect', prereq:['present-perfect-vs-past'], label:'Pasado perfecto (past perfect)', family:'perfecto', article:null, glossary:'past-perfect', topics:[`Past Perfect`, `Pasado perfecto continuo (had been doing)`] },
   /* ---- preposiciones ---- */
   { id:'in-on-at', label:'In, on y at', family:'preposiciones', article:'articulo-in-on-at.html', glossary:null, topics:[`In / On / At`, `In / On / At con tiempo (horas, días, meses)`, `In / On / At con lugares`],
     micros:[

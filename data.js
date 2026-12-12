@@ -14355,6 +14355,45 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Futuro perfecto (will have done)", items:[
     examples:[{en:"He will still be studying when you get home.",es:"Todavía estará estudiando cuando llegues a casa."},{en:"We will be living in Lima next year.",es:"El próximo año estaremos viviendo en Lima."}] }
 ]}]);
 
+// 12 dic 2026: be used to / get used to (estar o acostumbrarse) y el pasado perfecto continuo no existían en gramática de ningún nivel.
+GRAMMAR_BANK.avanzado.push([{ topic:"Be used to / get used to (estar acostumbrado)", items:[
+  { id:'g-avanzado-beused-1', translation:"Soy de México, así que estoy acostumbrado a comer picante.", type:'choice', prompt:"I'm from Mexico, so I ___ spicy food.",
+    options:["used to eat","am used to eating","use to eat"], correct:1,
+    explain:"Be used to + verbo con -ing significa estar acostumbrado a algo hoy. Used to + verbo base (used to eat) es otra cosa: un hábito del pasado que ya no existe.",
+    examples:[{en:"She is used to working at night.",es:"Ella está acostumbrada a trabajar de noche."},{en:"I used to eat meat, but now I'm vegetarian.",es:"Antes comía carne, pero ahora soy vegetariano."}] },
+  { id:'g-avanzado-beused-2', type:'error', translation:"Estoy acostumbrado a levantarme temprano.",
+    wrong:"I'm used to get up early.", wrongWord:"get",
+    right:"I'm used to getting up early.", rightWord:"getting",
+    explain:"En be used to y get used to, el to es una preposición, así que después va un verbo con -ing o un sustantivo: used to getting up, used to the noise.",
+    examples:[{en:"He isn't used to speaking in public.",es:"Él no está acostumbrado a hablar en público."},{en:"We are used to the noise of the city.",es:"Estamos acostumbrados al ruido de la ciudad."}] },
+  { id:'g-avanzado-beused-3', type:'fill', translation:"Me está costando acostumbrarme a manejar por la izquierda.",
+    sentence:["It's","hard","to","get","used","to","___","on","the","left","."], blankIndex:6, bank:["drive","drove","driving"], correct:"driving",
+    explain:"Get used to + -ing es el proceso de acostumbrarse a algo nuevo. Igual que con be used to, el verbo que sigue lleva -ing.",
+    examples:[{en:"You'll get used to living alone.",es:"Te vas a acostumbrar a vivir solo."},{en:"It took me months to get used to the time difference.",es:"Me tomó meses acostumbrarme a la diferencia de horario."}] },
+  { id:'g-avanzado-beused-4', translation:"Cuando me mudé a Canadá, poco a poco me acostumbré al frío.", type:'choice', prompt:"When I moved to Canada, I slowly ___ the cold.",
+    options:["got used to","used to","was use to"], correct:0,
+    explain:"Got used to cuenta que te acostumbraste (el cambio). Was used to diría que ya estabas acostumbrado. Used to solo, sin be ni get, sería un hábito pasado y no tiene sentido aquí.",
+    examples:[{en:"After a week, she got used to the new schedule.",es:"Después de una semana se acostumbró al nuevo horario."},{en:"Have you got used to your new job yet?",es:"¿Ya te acostumbraste a tu nuevo trabajo?"}] }
+]},{ topic:"Pasado perfecto continuo (had been doing)", items:[
+  { id:'g-avanzado-ppcont-1', translation:"Estaba cansada porque había estado trabajando todo el día.", type:'choice', prompt:"She was tired because she ___ all day.",
+    options:["had been working","has been working","was worked"], correct:0,
+    explain:"Had been + verbo con -ing describe una actividad que duró un tiempo antes de otro momento del pasado. Muchas veces explica un resultado: estaba cansada porque había estado trabajando.",
+    examples:[{en:"His clothes were wet because he had been walking in the rain.",es:"Su ropa estaba mojada porque había estado caminando bajo la lluvia."},{en:"I had been studying for hours, so I took a break.",es:"Llevaba horas estudiando, así que tomé un descanso."}] },
+  { id:'g-avanzado-ppcont-2', type:'error', translation:"Llevábamos una hora esperando cuando llegó el autobús.",
+    wrong:"We had been wait for an hour when the bus came.", wrongWord:"wait",
+    right:"We had been waiting for an hour when the bus came.", rightWord:"waiting",
+    explain:"Después de had been, el verbo lleva -ing: had been waiting. El español «llevábamos una hora esperando» se dice así en inglés.",
+    examples:[{en:"They had been talking for twenty minutes when the call dropped.",es:"Llevaban veinte minutos hablando cuando se cortó la llamada."},{en:"How long had you been living there?",es:"¿Cuánto tiempo llevabas viviendo ahí?"}] },
+  { id:'g-avanzado-ppcont-3', type:'fill', translation:"Hacía tres años que vivían en Lima cuando nació su hija.",
+    sentence:["They","had","___","living","in","Lima","for","three","years","when","their","daughter","was","born","."], blankIndex:2, bank:["being","been","be"], correct:"been",
+    explain:"La forma es siempre had been + -ing, para todas las personas. Con for o since dices cuánto duraba la acción hasta ese momento del pasado.",
+    examples:[{en:"She had been teaching since 2010 when she got the award.",es:"Enseñaba desde 2010 cuando recibió el premio."},{en:"We had been dating for a year before we moved in together.",es:"Llevábamos un año saliendo antes de irnos a vivir juntos."}] },
+  { id:'g-avanzado-ppcont-4', translation:"Para la noche, ya había leído tres capítulos.", type:'choice', prompt:"By the evening, I ___ three chapters.",
+    options:["had been reading","had read","have read"], correct:1,
+    explain:"Cuando cuentas cuántas cosas terminaste (three chapters), usa el pasado perfecto simple: had read. El continuo (had been reading) pone el foco en cuánto duró la actividad, no en el resultado.",
+    examples:[{en:"By noon, he had sent ten emails.",es:"Para el mediodía ya había enviado diez correos."},{en:"I had been reading all afternoon, so my eyes hurt.",es:"Había estado leyendo toda la tarde, así que me dolían los ojos."}] }
+]}]);
+
 // ============================================================
 // PILOTO FUTURO (will / going to): 20 ejercicios de práctica y 12 de comprobación.
 // Cada microtema tiene su propio bloque de 5 (con el tema "(futuro)" que el diagnóstico
