@@ -77,4 +77,12 @@ test('navegador interno de redes: solo el nombre de la app, sin datos personales
   assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 musical_ly_2023 BytedanceWebview' })(), { navegador_interno: 'tiktok' });
   assert.deepStrictEqual(f({ userAgent: 'Mozilla/5.0 (Windows) Chrome/158' })(), {});
 });
+test('aviso de pago en navegador interno: solo en Facebook/Instagram/TikTok, sin descuentos ni urgencia, mide con eventos propios', ()=>{
+  assert.ok(html.includes('id="inappAviso" style="display:none;'), 'el aviso empieza oculto');
+  const i = html.indexOf("var ni = leoNavegadorInterno().navegador_interno; if(!ni) return;");
+  assert.ok(i > 0, 'solo se muestra si hay navegador interno');
+  const bloque = html.slice(html.indexOf('id="inappAviso"'), html.indexOf('id="inappCopiar"'));
+  assert.ok(!/descuento|oferta|últim|hoy solo|%/i.test(bloque), 'sin descuentos ni urgencia');
+  assert.ok(html.includes("trackLeoEvent('inapp_aviso_pago'") && html.includes("trackLeoEvent('inapp_copiar_enlace'"));
+});
 console.log('\n' + passed + ' ok, ' + failed + ' fallos'); process.exit(failed ? 1 : 0);

@@ -313,6 +313,12 @@
                Apple Pay, Google Pay, Link) se muestra directo aquí, sin el clic previo
                en "Pagar con tarjeta". Es la misma integración de siempre. -->
           <div id="stripeEmbeddedWrap" style="display:none;">
+            <!-- 12 dic 2026 (aprobado por Leo): solo dentro del navegador interno de Facebook, Instagram o TikTok, donde casi
+                 nadie termina el pago. Sin descuentos ni urgencia: solo cómo abrir el pago en el navegador del teléfono. -->
+            <div id="inappAviso" style="display:none;margin:0 0 12px;padding:12px 14px;border:1px solid #cbd5fb;border-radius:12px;background:#eef1fe;text-align:left;font-size:14px;line-height:1.5;">
+              <strong>¿No carga el pago o no te deja terminar?</strong> Estás dentro de <span id="inappApp">la app</span>. Ábrelo en el navegador de tu teléfono: toca el menú <strong>⋯</strong> y elige «Abrir en el navegador», o copia el enlace y pégalo en Chrome o Safari. Entra con el mismo correo.
+              <button type="button" id="inappCopiar" class="btn btn-ghost" style="display:block;margin-top:8px;padding:8px 14px;font-size:14px;">Copiar enlace</button>
+            </div>
             <p class="gate-hint" style="margin:0 0 10px;text-align:left;" id="stripePriceHint">El precio se ajusta automáticamente a tu país (en México: $37 MXN, equivalen a $2 USD).</p>
             <p class="gate-hint" id="stripeInlineLoading" style="margin:0 0 10px;">Preparando el pago...</p>
             <div id="stripeEmbeddedContainer"></div>
@@ -1226,6 +1232,21 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     if(!curso){ try{ const u = JSON.parse(localStorage.getItem('leo_curso_gratis_ultimo') || 'null'); if(u && u.curso && Date.now() - u.at < 30 * 86400000) curso = u.curso; }catch(e){} }
     return curso ? { curso_gratis: curso } : {};
   }
+  (function(){
+    var ni = leoNavegadorInterno().navegador_interno; if(!ni) return;
+    var box = document.getElementById('inappAviso'); if(!box) return;
+    var nombre = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok' }[ni] || 'la app';
+    var span = document.getElementById('inappApp'); if(span) span.textContent = nombre;
+    box.style.display = 'block';
+    try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('inapp_aviso_pago', { navegador_interno: ni }); }catch(e){}
+    var btn = document.getElementById('inappCopiar');
+    if(btn) btn.addEventListener('click', function(){
+      var url = 'https://inglesconleo.com/miembros.html?utm_source=' + ni + '&utm_medium=navegador_externo';
+      function ok(){ btn.textContent = 'Enlace copiado: pégalo en tu navegador'; }
+      try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(ok, function(){ window.prompt('Copia este enlace:', url); }); } else { window.prompt('Copia este enlace:', url); } }catch(e){ try{ window.prompt('Copia este enlace:', url); }catch(_){} }
+      try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('inapp_copiar_enlace', { navegador_interno: ni }); }catch(e){}
+    });
+  })();
   function getPurchaseParams(){
     let plan = 'monthly';
     try{
