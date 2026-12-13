@@ -26,6 +26,29 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({}))
   const dias = Math.min(30, Math.max(1, Number(body.dias) || 3))
   try {
+    if (body.modo === 'buscar_nombre') {   // 13 dic 2026: ¿a qué cuenta del sitio corresponde un pago con este nombre? Sin devolver nombres ni correos.
+      const sinTilde = (x: string) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      const buscado = sinTilde(body.nombre).trim(); if (buscado.length < 3) return Response.json({ error: 'nombre corto' }, { status: 400 })
+      const desdeN = String(Math.floor(Date.now() / 1000) - Math.min(730, Math.max(30, Number(body.dias_atras) || 365)) * 86400)
+      const hash = async (e: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(e.trim().toLowerCase())))).map(b => b.toString(16).padStart(2, '0')).join('')
+      const { data: perf } = await sb.from('profiles').select('id,email')
+      const porHash: Record<string, string> = {}
+      for (const p of perf ?? []) if (p.email) porHash[await hash(p.email)] = p.id
+      const out: any[] = []
+      for (const c of await listAll('charges', { 'created[gte]': desdeN }, 2000)) {
+        const nom = sinTilde(c.billing_details?.name || ''), correo = c.billing_details?.email || c.receipt_email || ''
+        if (!nom.includes(buscado)) continue
+        const h = correo ? await hash(correo) : null
+        out.push({ origen: 'cobro', creado: fecha(c.created), monto: c.amount / 100, moneda: c.currency, estado: c.status, descripcion: c.description, cliente: corto(c.customer), cuenta_sitio: h ? (porHash[h] || null) : null, tiene_correo: !!correo })
+      }
+      for (const x of await listAll('checkout/sessions', { 'created[gte]': desdeN }, 2000)) {
+        const nom = sinTilde(x.customer_details?.name || ''), correo = x.customer_details?.email || ''
+        if (!nom.includes(buscado) || x.payment_status !== 'paid') continue
+        const h = correo ? await hash(correo) : null
+        out.push({ origen: 'checkout', creado: fecha(x.created), monto: (x.amount_total ?? 0) / 100, moneda: x.currency, modo: x.mode, enlace_pago: corto(x.payment_link || ''), cuenta_sitio: h ? (porHash[h] || null) : null, cuenta_ref: x.client_reference_id || null, tiene_correo: !!correo })
+      }
+      return Response.json({ coincidencias: out })
+    }
     if (body.modo === 'pagos') {   // solo lectura: cobros y sesiones de pago recientes, sin correos ni nombres
       const desdeP = String(Math.floor(Date.now() / 1000) - dias * 86400)
       const cobros = (await listAll('charges', { 'created[gte]': desdeP }, 200)).map((c: any) => ({ creado: fecha(c.created), monto: c.amount / 100, moneda: c.currency, estado: c.status, descripcion: c.description, cliente: corto(c.customer), pais_tarjeta: c.payment_method_details?.card?.country ?? null, factura: corto(c.invoice), reembolsado: c.refunded, motivo_fallo: c.failure_code ?? null }))

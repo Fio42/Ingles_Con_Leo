@@ -729,7 +729,7 @@
         var PAR_G = { sister: 'brother', mother: 'father', mom: 'dad', daughter: 'son', wife: 'husband', girlfriend: 'boyfriend', aunt: 'uncle', grandmother: 'grandfather', grandma: 'grandpa' };
         var otro = PAR_G[mp[2]] || Object.keys(PAR_G).filter(function (k) { return PAR_G[k] === mp[2]; })[0];
         var bien1 = (suj === 'he' ? 'She is ' : 'He is ') + mp[1] + ' ' + mp[2], bien2 = (suj === 'he' ? 'He is ' : 'She is ') + mp[1] + ' ' + otro;
-        return { texto: 'Ojo: «' + cap(en) + '» no cuadra. «' + cap(mp[2]) + '» es ' + PERSONA_N[mp[2]][0] + ' y «' + suj + '» es ' + (suj === 'he' ? 'él' : 'ella') + '. Lo correcto es «' + bien1 + '» o «' + bien2 + '».', tipo: 'significado', palabra: { en: mp[2] }, correcta: bien1 + '.' };
+        return { texto: '«' + cap(en) + '» está bien armada, pero suena raro: «' + mp[2] + '» es ' + PERSONA_N[mp[2]][0] + ' y «' + suj + '» normalmente se usa para ' + (suj === 'he' ? 'un hombre' : 'una mujer') + '. Lo más común es «' + bien1 + '» (' + (suj === 'he' ? 'ella' : 'él') + ' es mi ' + PERSONA_N[mp[2]][0] + ') o «' + bien2 + '».', tipo: 'significado', palabra: { en: mp[2] }, correcta: bien1 + '.' };
       }
       var par = PERSONA_N[mp[2]], fem = FEM_N.test(mp[2]) || suj === 'she';
       var pos = POSES_C[mp[1]] === 'nuestr' ? (fem ? 'nuestra' : 'nuestro') : POSES_C[mp[1]];
@@ -1267,7 +1267,8 @@
     gorl: ['girl', 'chica'], guerl: ['girl', 'chica'], uater: ['water', 'agua'], guater: ['water', 'agua'], bleis: ['place', 'lugar'], frend: ['friend', 'amigo'], frends: ['friends', 'amigos'], tiket: ['ticket', 'boleto'], yu: ['you', 'tú, usted'] };
   // Frases de supervivencia muy comunes (8 dic 2026): «cómo digo que no entiendo», «necesito decir que llego tarde».
   // Claves sin acentos; la primera traducción es la más natural.
-  var FRASES = { 'no entiendo': ["I don't understand.", 'Más amable: «Sorry, I don\'t understand.»'], 'no te entiendo': ["I don't understand you.", ''],
+  var FRASES = { 'mi vuelo se retraso': ['My flight was delayed.', 'Si todavía no sale: «My flight is delayed.»'], 'mi vuelo esta retrasado': ['My flight is delayed.', ''], 'el vuelo se retraso': ['The flight was delayed.', ''],
+    'ayer trabaje mucho': ['I worked a lot yesterday.', 'También: «I worked really hard yesterday.»'], 'hoy trabaje mucho': ['I worked a lot today.', ''], 'no entiendo': ["I don't understand.", 'Más amable: «Sorry, I don\'t understand.»'], 'no te entiendo': ["I don't understand you.", ''],
     'no hablo mucho ingles': ["I don't speak much English.", 'También: «My English isn\'t very good.»'], 'no hablo ingles': ["I don't speak English.", ''],
     'puede repetir': ['Could you repeat that, please?', 'Más corto: «Sorry?» o «Pardon?»'], 'repita por favor': ['Could you repeat that, please?', ''],
     'mas despacio': ['Could you speak more slowly, please?', ''], 'hable mas despacio': ['Could you speak more slowly, please?', ''],
@@ -1476,7 +1477,7 @@
       return { texto: '«' + COLOQ_ES[m[1].trim()] + '» en inglés se dice «' + co[0] + '»' + (/[.!?]$/.test(co[0]) ? ' ' : '. ') + co[1], tipo: 'coloquial' };
     }
     // situaciones de viaje: «cómo pido una habitación en un hotel»
-    if (/\b(como (pido|digo|hago|me registro|reservo|pregunto|saludo|me despido|empiezo|termino|inicio|cierro|firmo|contesto|respondo|atiendo)|que (digo|le digo)|frases (para|en))\b/.test(n)) {
+    if (/\b(como (pido|digo|hago|me registro|reservo|pregunto|saludo|me despido|empiezo|termino|inicio|cierro|firmo|contesto|respondo|atiendo)|que (digo|le digo)|frases (para|en)|(frases|expresiones) (me sirven|que me sirvan|utiles)|que frases|para (contestar|atender|responder) (el|la|las|una|un)? ?(telefono|llamada|llamadas|celular))\b/.test(n)) {
       var CLAVE = [[/\bcuenta\b/, /check|bill/i], [/\bmenu\b/, /menu/i], [/\bmesa\b/, /table/i], [/\breserva/, /reservation/i], [/\bsalida|check ?out\b/, /check-out/i], [/\bmaleta|equipaje\b/, /bag/i], [/\bpuerta\b/, /gate/i], [/\blejos\b/, /far/i], [/\bmapa\b/, /map/i]];
       var priorizar = function (lst) { var c = CLAVE.filter(function (k) { return k[0].test(n); })[0]; if (!c) return lst; var a = lst.filter(function (x) { return c[1].test(x[0]); }); return a.concat(lst.filter(function (x) { return !c[1].test(x[0]); })); };
       for (var i = 0; i < SITUACION.length; i++) if (SITUACION[i][0].test(n)) { var s = SITUACION[i]; s = [s[0], s[1], priorizar(s[2]), s[3]]; return { texto: s[1], ej: s[2], ref: s[3], refTexto: s[3] ? 'Más frases útiles' : null, tipo: 'situacion' }; }

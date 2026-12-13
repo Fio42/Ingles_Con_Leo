@@ -109,6 +109,7 @@ estás ocupado = are you busy?
 # viajes: aeropuerto
 mi vuelo sale = my flight leaves
 el vuelo está retrasado = the flight is delayed
+mi vuelo se retrasó = my flight was delayed
 el vuelo fue cancelado = the flight was canceled
 perdí mi vuelo = I missed my flight
 dónde facturo = where do I check in?
