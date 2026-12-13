@@ -753,6 +753,7 @@ Deno.serve(async (req: Request) => {
     if (body && body.mode === 'chat') {
       const r = await procesarChat(user.id, body, {
         rpc: (fn: string, args: Record<string, unknown>) => supabase.rpc(fn, args),
+        perfilAlumno: () => supabase.rpc('learning_profile', { p_uid: user.id }),
         llamarModelo: (mensajes: unknown, o?: { temperatura?: number, timeoutMs?: number }) => risoLlamarCloudflare(mensajes, { fetchImpl: fetch, env, temperatura: o && o.temperatura, timeoutMs: o && o.timeoutMs }),
         obtenerIndice: () => risoIndice(env('RISO_EJERCICIOS_URL') || 'https://inglesconleo.com/supabase/functions/leo-ai/riso-ejercicios.json', fetch), ahora: () => Date.now(), log: (o: unknown) => console.log(JSON.stringify(o)),
       })

@@ -2,7 +2,7 @@
    No llama a Cloudflare ni a Supabase. Uso: node tools/tests/riso-chat-servidor.test.mjs */
 import assert from 'assert'
 import fs from 'fs'
-import { procesarChat, validarEntrada, resolverContexto, filtroServidor, validarSalida, estimarNeuronas, construirMensajes, llamarCloudflare, neuronas, quitarRecursos, corregirIdentidad, RISO_REGLAS, temaMetrica, preguntaCacheable, claveCache, estadoChat, CACHE_ACTIVA, esTrucoForma, quitarTrucosForma, repiteExplicacion, PORQUE, porqueBreve, claveEscritura, describirEjercicio, quitarEjemploVisto } from '../../supabase/functions/leo-ai/riso-chat.mjs'
+import { procesarChat, validarEntrada, resolverContexto, filtroServidor, validarSalida, estimarNeuronas, construirMensajes, llamarCloudflare, neuronas, quitarRecursos, corregirIdentidad, RISO_REGLAS, temaMetrica, preguntaCacheable, claveCache, estadoChat, CACHE_ACTIVA, resumenAlumno, esTrucoForma, quitarTrucosForma, repiteExplicacion, PORQUE, porqueBreve, claveEscritura, describirEjercicio, quitarEjemploVisto } from '../../supabase/functions/leo-ai/riso-chat.mjs'
 const indice = JSON.parse(fs.readFileSync(new URL('../../supabase/functions/leo-ai/riso-ejercicios.json', import.meta.url)))
 let p = 0, f = 0
 async function test(n, fn) { try { await fn(); p++; console.log('  ok   ' + n) } catch (e) { f++; console.log('  FAIL ' + n + '\n       ' + (e && e.message)) } }
@@ -403,4 +403,15 @@ await test('tiempos: si la primera respuesta inválida fue rápida, el segundo i
   assert.strictEqual(d.llamadas.modelo.length, 2)
   const t = d.llamadas.op[1].timeoutMs; assert.ok(t > 0 && t <= 12000, 'timeoutMs=' + t)
 })
+// 13 dic 2026: perfil del alumno en el mensaje (nivel y temas difíciles), sin datos personales y sin romper si falta.
+{
+  const r = resumenAlumno({ level: 'facil', email: 'a@b.com', difficulties: [{ label: 'Comparativos', fails: 6 }, { label: 'Since y for', fails: 2 }, { label: 'Uno', fails: 1 }, { label: 'X', fails: 9 }] })
+  assert.ok(/nivel principiante/.test(r) && /Comparativos; Since y for; X/.test(r) && !/Uno/.test(r) && !/@/.test(r), 'resumen: nivel y hasta 3 temas con 2+ fallos')
+  assert.strictEqual(resumenAlumno(null), ''); assert.strictEqual(resumenAlumno({}), ''); assert.strictEqual(resumenAlumno({ level: 'raro', difficulties: 'x' }), '')
+  const m = construirMensajes('¿Cuándo uso the?', [], null, false, r)[1].content
+  assert.ok(m.indexOf('Sobre el alumno') >= 0 && m.indexOf('Sobre el alumno') < m.indexOf('Pregunta del alumno'), 'el perfil va antes de la pregunta')
+  assert.ok(estimarNeuronas(construirMensajes('¿Cuándo uso the?', [], null, false, r)) < 90, 'costo acotado con perfil')
+  assert.ok(construirMensajes('¿Cuándo uso the?', [], null)[1].content.indexOf('Sobre el alumno') < 0, 'sin perfil, igual que antes')
+  console.log('ok perfil del alumno en Riso AI')
+}
 console.log('\n' + p + ' ok, ' + f + ' fallos'); process.exit(f ? 1 : 0)

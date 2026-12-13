@@ -11,7 +11,7 @@
   'use strict';
 
   // ---------- 1. Normalización tolerante ----------
-  var ABREV = { q: 'que', k: 'que', ke: 'que', qe: 'que', xq: 'porque', pq: 'porque', porq: 'porque', xk: 'porque', tmb: 'tambien', tb: 'tambien',
+  var ABREV = { dic: 'dice', dce: 'dice', dise: 'dice', komo: 'como', kmo: 'como', cmo: 'como', signfica: 'significa', sinifica: 'significa', sigifica: 'significa', q: 'que', k: 'que', ke: 'que', qe: 'que', xq: 'porque', pq: 'porque', porq: 'porque', xk: 'porque', tmb: 'tambien', tb: 'tambien',
     x: 'por', d: 'de', pa: 'para', cel: 'celular', cell: 'celular', compu: 'computadora', pc: 'computadora', info: 'informacion', porfa: 'por favor',
     pls: 'por favor', plis: 'por favor', xfa: 'por favor', tqm: '', ntp: '', bn: 'bien', msj: 'mensaje', grax: 'gracias', grs: 'gracias', ps: 'pues',
     aplicasion: 'aplicacion', aplicacio: 'aplicacion', aplicaion: 'aplicacion', apk: 'app', apps: 'app', aplicaciones: 'aplicacion', playstore: 'play store',
@@ -55,6 +55,8 @@
       .replace(/\s+/g, ' ').trim()
       .split(' ').map(function (t, i) { return Object.prototype.hasOwnProperty.call(ABREV, t) ? ABREV[t] : corrigeMarco(corrigeFono(t), i); }).join(' ')
       .replace(/\b(como|que|cual) s (dice|dicen|escribe|pronuncia|traduce|usa|lee)\b/g, '$1 se $2')   // «cmo s dice vaso»
+      .replace(/^(?:(?:hola+|holi|holis|buenas|buenos dias|buenas tardes|buenas noches|hey|oye|riso|amigo|profe|disculpa|perdon|una pregunta|pregunta)\s+)+(?=(?:como|que|cual|cuando|donde|por que|traduce|traduceme|diferencia|pasado|participio|plural|esta bien|es correcto|corrige|corrigeme|no entiendo|explicame)\b)/, '')   // «holaa oye cómo se dice perro», «buenas, qué significa…» (13 dic)
+      .replace(/^no (?:le )?(?:entiendo|comprendo|entendi)(?: bien| muy bien)? (?:el |la |los |las |lo de |eso de )?(?=[a-z]+ [a-z]+)(?!(?:nada|tu|tus|la respuesta|lo anterior|eso|esto|lo que|que|por que|porque|como|bien|muy|esta pagina|esta seccion|la pagina)\b)/, 'explicame ')   // «no entiendo in on at» = pide explicación (13 dic)
       .replace(/^(?:(?:necesito|quiero|quisiera|me gustaria|ocupo) saber|me (?:puedes|podrias) decir|sabes|dime|disculpa|una pregunta) (?=(?:como|que|cual|cuando|donde|por que) )/, '')   // «necesito saber cómo se dice…» (8 dic)
       .replace(/\s+/g, ' ').trim();
   }
@@ -517,7 +519,7 @@
     var mcon = /^(?:dame |me das |me puedes dar |puedes darme |quiero |pon(?:me)? |y )?(?:otro|otra|mas|un|una|algun|algunos|unos)? ?(?:ejemplo|ejemplos|frase|frases|oracion|oraciones) (?:con|usando|de) (?:el |la |la palabra |el verbo )?([a-z]+(?: [a-z]+)?)$/.exec(n);   // «dame un ejemplo con on» (8 dic)
     if (mcon) return { accion: 'ejemplo', con: mcon[1] };
     if (/^(dame |me das |me puedes dar |puedes darme |quiero |pon(me)? |y )?(otro|otra|mas|un|una|algun|algunos|unos) (ejemplo|ejemplos|frase|frases|oracion|oraciones)s?\b|^otro$|^otra$|^(mas )?ejemplos?( por favor)?$|^mas ejemplos$|^(dame|quiero) (otro|mas)$/.test(n)) return { accion: 'ejemplo' };
-    if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)\b/.test(n)) return { accion: 'aclarar' };
+    if (/^(no (le )?entendi|no entiendo|no me quedo claro|no comprendo|explicame (mejor|mas facil|de otra forma)|mas facil|mas simple|como asi)( (nada|bien|eso|esto|lo anterior|la respuesta|tu respuesta|todavia|aun|por favor|muy bien))*$/.test(n)) return { accion: 'aclarar' };
     // «que significa because» → «¿y cómo se usa?»: un ejemplo con esa palabra (9 dic 2026).
     if (ctx.palabra && ctx.palabra.en && /^(y |e |pero |ok |vale )?(como|cuando) (se usa|la uso|lo uso|se utiliza|la utilizo|se emplea)\b/.test(n) && n.split(' ').length <= 6) return { accion: 'ejemplo', con: String(ctx.palabra.en).toLowerCase() };
     if (ctx.nodo === 'app' && dispositivo(n) && (sigue || n.split(' ').length <= 4)) return { texto: 'como instalo la app en ' + dispositivo(n) };
@@ -687,6 +689,63 @@
     var en = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', we: 'We are', they: 'They are' }[m[1]] + ' ' + (m[2] || '') + m[3];
     return { texto: '«' + en + '» significa «' + esp + '». «' + m[3].charAt(0).toUpperCase() + m[3].slice(1) + '» = ' + aj + '; con be + este adjetivo se traduce con «estar».', tipo: 'significado', palabra: { en: m[3] } };
   }
+  // ---------- «she is my sister», «we are hungry», «he is a teacher» (13 dic 2026) ----------
+  // Tablas REVISADAS a mano (no el diccionario general): solo se traduce lo seguro; si falta algo, se devuelve null.
+  var SER_C = { i: 'soy', you: 'eres', he: 'él es', she: 'ella es', we: 'somos', they: 'son' };
+  var TENER_C = { i: 'tengo', you: 'tienes', he: 'él tiene', she: 'ella tiene', we: 'tenemos', they: 'tienen' };
+  var TENER_EN = { hungry: 'hambre', thirsty: 'sed', cold: 'frío', hot: 'calor', sleepy: 'sueño', scared: 'miedo', afraid: 'miedo' };
+  var EN_PERS = { i: 'I am', you: 'You are', he: 'He is', she: 'She is', we: 'We are', they: 'They are' };
+  // sustantivo -> [masculino, femenino]; [x] = invariable
+  var PERSONA_N = { sister: ['hermana', 'hermana'], brother: ['hermano', 'hermano'], mother: ['mamá', 'mamá'], mom: ['mamá', 'mamá'], father: ['papá', 'papá'], dad: ['papá', 'papá'],
+    son: ['hijo', 'hijo'], daughter: ['hija', 'hija'], wife: ['esposa', 'esposa'], husband: ['esposo', 'esposo'], boyfriend: ['novio', 'novio'], girlfriend: ['novia', 'novia'],
+    uncle: ['tío', 'tío'], aunt: ['tía', 'tía'], grandmother: ['abuela', 'abuela'], grandfather: ['abuelo', 'abuelo'], grandma: ['abuela', 'abuela'], grandpa: ['abuelo', 'abuelo'],
+    friend: ['amigo', 'amiga'], 'best friend': ['mejor amigo', 'mejor amiga'], cousin: ['primo', 'prima'], neighbor: ['vecino', 'vecina'], neighbour: ['vecino', 'vecina'],
+    teacher: ['profesor', 'profesora'], boss: ['jefe', 'jefa'], classmate: ['compañero de clase', 'compañera de clase'], coworker: ['compañero de trabajo', 'compañera de trabajo'] };
+  var FEM_N = /^(sister|mother|mom|daughter|wife|girlfriend|aunt|grandmother|grandma)$/, MASC_N = /^(brother|father|dad|son|husband|boyfriend|uncle|grandfather|grandpa)$/;
+  var OFICIO_N = { teacher: ['profesor', 'profesora'], doctor: ['médico', 'médica'], nurse: ['enfermero', 'enfermera'], student: ['estudiante', 'estudiante'], engineer: ['ingeniero', 'ingeniera'],
+    lawyer: ['abogado', 'abogada'], waiter: ['mesero', 'mesero'], waitress: ['mesera', 'mesera'], cook: ['cocinero', 'cocinera'], chef: ['chef', 'chef'], driver: ['conductor', 'conductora'],
+    dentist: ['dentista', 'dentista'], singer: ['cantante', 'cantante'], writer: ['escritor', 'escritora'], farmer: ['agricultor', 'agricultora'], accountant: ['contador', 'contadora'], programmer: ['programador', 'programadora'], secretary: ['secretario', 'secretaria'] };
+  var POSES_C = { my: 'mi', your: 'tu', his: 'su', her: 'su', their: 'su', our: 'nuestr' };
+  function generoSuj(suj, par) {   // [masc, fem] según quién habla
+    if (par[0] === par[1]) return par[0];
+    if (suj === 'she') return par[1]; if (suj === 'he') return par[0];
+    return par[0] + ' (o ' + par[1] + ')';
+  }
+  function serEn(w) {
+    var t = String(w).replace(/^(i|you|we|they)(m|re) /, '$1 $2 ').replace(/^(he|she)s /, '$1 s ').replace(/^im /, 'i m ');
+    var m = /^(i|you|he|she|we|they) (am|m|are|re|is|s) (?:(very|so|really) )?(.+)$/.exec(t);
+    if (!m || BE_OK[m[1]].indexOf(m[2]) < 0) return null;
+    var suj = m[1], resto = m[4].trim(), en = EN_PERS[suj] + ' ' + (m[3] ? m[3] + ' ' : '') + resto;
+    // tener + sustantivo: «we are hungry» = «tenemos hambre»
+    if (TENER_EN[resto]) {
+      var nom = TENER_EN[resto], muy = m[3] ? (/^(hambre|sed)$/.test(nom) ? 'mucha ' : 'mucho ') : '';
+      return { texto: '«' + en + '» significa «' + cap(TENER_C[suj] + ' ' + muy + nom) + '». En español se dice con «tener», en inglés con «be»: ' + EN_PERS[suj].toLowerCase().replace(/^i /, 'I ') + ' ' + resto + '.', tipo: 'significado', palabra: { en: resto } };
+    }
+    if (m[3]) return null;
+    // posesivo + persona: «she is my sister»
+    var mp = /^(my|your|his|her|our|their) ([a-z]+(?: friend)?)$/.exec(resto);
+    if (mp && PERSONA_N[mp[2]] && !/^(we|they)$/.test(suj)) {
+      if ((suj === 'he' && FEM_N.test(mp[2])) || (suj === 'she' && MASC_N.test(mp[2]))) {   // «he is my sister»: no cuadra, se explica
+        var PAR_G = { sister: 'brother', mother: 'father', mom: 'dad', daughter: 'son', wife: 'husband', girlfriend: 'boyfriend', aunt: 'uncle', grandmother: 'grandfather', grandma: 'grandpa' };
+        var otro = PAR_G[mp[2]] || Object.keys(PAR_G).filter(function (k) { return PAR_G[k] === mp[2]; })[0];
+        var bien1 = (suj === 'he' ? 'She is ' : 'He is ') + mp[1] + ' ' + mp[2], bien2 = (suj === 'he' ? 'He is ' : 'She is ') + mp[1] + ' ' + otro;
+        return { texto: 'Ojo: «' + cap(en) + '» no cuadra. «' + cap(mp[2]) + '» es ' + PERSONA_N[mp[2]][0] + ' y «' + suj + '» es ' + (suj === 'he' ? 'él' : 'ella') + '. Lo correcto es «' + bien1 + '» o «' + bien2 + '».', tipo: 'significado', palabra: { en: mp[2] }, correcta: bien1 + '.' };
+      }
+      var par = PERSONA_N[mp[2]], fem = FEM_N.test(mp[2]) || suj === 'she';
+      var pos = POSES_C[mp[1]] === 'nuestr' ? (fem ? 'nuestra' : 'nuestro') : POSES_C[mp[1]];
+      var nombre = generoSuj(suj, par);
+      var es = SER_C[suj] + ' ' + pos + ' ' + nombre;
+      var nota = mp[1] === 'his' || mp[1] === 'her' ? ' Ojo: «his» es de él y «her» es de ella; en español los dos son «su».' : '';
+      return { texto: '«' + cap(en) + '» significa «' + cap(es) + '».' + nota, tipo: 'significado', palabra: { en: mp[2] } };
+    }
+    // oficio: «he is a teacher» = «él es profesor» (en español sin «un»)
+    var mo = /^(a|an) ([a-z]+)$/.exec(resto);
+    if (mo && OFICIO_N[mo[2]] && !/^(we|they)$/.test(suj)) {
+      if ((mo[1] === 'an') !== /^[aeiou]/.test(mo[2])) return null;
+      return { texto: '«' + cap(en) + '» significa «' + cap(SER_C[suj] + ' ' + generoSuj(suj, OFICIO_N[mo[2]])) + '». Ojo: en inglés la profesión lleva «' + mo[1] + '»; en español no se dice «un».', tipo: 'significado', palabra: { en: mo[2] } };
+    }
+    return null;
+  }
   var ESTADOS_I = { hungry: ['Tengo {m}hambre', 'tener'], thirsty: ['Tengo {m}sed', 'tener'], cold: ['Tengo {m}frío', 'tener', 'o'], hot: ['Tengo {m}calor', 'tener', 'o'], sleepy: ['Tengo {m}sueño', 'tener', 'o'], scared: ['Tengo {m}miedo', 'tener', 'o'], afraid: ['Tengo {m}miedo', 'tener', 'o'],
     fine: ['Estoy bien', 'estar'], ok: ['Estoy bien', 'estar'], okay: ['Estoy bien', 'estar'], tired: ['Estoy {m}cansado o cansada', 'estar'], sick: ['Estoy {m}enfermo o enferma', 'estar'], sad: ['Estoy {m}triste', 'estar'], bored: ['Estoy {m}aburrido o aburrida', 'estar'],
     busy: ['Estoy {m}ocupado u ocupada', 'estar'], ready: ['Estoy listo o lista', 'estar'], lost: ['Estoy perdido o perdida', 'estar'], happy: ['Estoy {m}feliz', 'estar'], sorry: ['Lo siento', 'otro'], late: ['Llego tarde (o voy tarde)', 'otro'], excited: ['Estoy {m}emocionado o emocionada', 'estar'], nervous: ['Estoy {m}nervioso o nerviosa', 'estar'], worried: ['Estoy {m}preocupado o preocupada', 'estar'] };
@@ -751,6 +810,7 @@
     var esEs = dic.some(function (d) { return d[0] === w; });
     if (esEs && !/(en espanol|in spanish|what does|mean)/.test(n)) return buscarPalabra(w, dic);   // «¿qué significa gato?»: lo quiere en inglés
     var mcont = continuoEn(w); if (mcont) return mcont;
+    var mser = serEn(w); if (mser) return mser;
     var lista = inverso(dic)[w];
     if (!lista) {
       var est = estadoEn(w, dic); if (est) return est;
@@ -1131,6 +1191,9 @@
   // Las preguntas de gramática que más hace un principiante, con la regla completa y un ejemplo, antes que cualquier
   // búsqueda aproximada (la batería 5 mostró «cómo se forma el pasado» respondido con el pasado continuo).
   var NUCLEO = [
+    { re: /\b(participio|past participle)\b/, pide: /(que es|explica|ayuda|ayudas|ayudame|para que|cuando|como funciona|como se usa|uso|regla|entiendo|no se)/, no: /\b(de|del verbo) [a-z]+$|\b[a-z]+ en participio\b/,
+      texto: 'El participio pasado es la tercera forma del verbo: go → went → gone. En los verbos regulares termina en -ed, igual que el pasado: work → worked → worked. En los irregulares hay que aprenderlo: eat → ate → eaten, write → wrote → written. Se usa sobre todo con have o has, en el presente perfecto («I have eaten» = he comido), y en la voz pasiva («It was written» = fue escrito). Es como «comido» o «escrito» en español.',
+      ej: ['I have written three emails today.', 'He escrito tres correos hoy.'], ref: 'articulo-presente-perfecto.html', refTexto: 'Guía del presente perfecto', tema: 'present-perfect-vs-past' },
     { re: /\b(is|es)\b.*\bare\b|\bare\b.*\bis\b|\bam\b.*\b(is|are)\b/, pide: /(cuando|diferencia|uso|usa|como|explica|regla)/, no: /\bthere\b|\bwas\b|\bwere\b/,
       texto: 'Am va solo con I: I am. Is va con he, she, it y con una sola persona o cosa: she is, the car is. Are va con you, we, they y con varias personas o cosas: they are, the cars are.',
       ej: ['My sister is a nurse and my brothers are doctors.', 'Mi hermana es enfermera y mis hermanos son médicos.'], ref: 'articulo-verbo-to-be.html', refTexto: 'Guía del verbo to be', tema: 'to-be-presente' },
@@ -1913,7 +1976,7 @@
     return out;
   }
 
-  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { return continuoEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

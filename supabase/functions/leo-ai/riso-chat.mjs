@@ -206,13 +206,28 @@ export function describirEjercicio(ctx) {
   }
   return l.join('\n')
 }
-export function construirMensajes(pregunta, historial, ctx, insistencia) {
+// Lo que Riso sabe del alumno (13 dic 2026, aprobado por Leo): SOLO nivel y hasta 3 temas que más le cuestan, del perfil
+// de aprendizaje del servidor (public.learning_profile). Nada de nombre, correo ni historial. Si falta o falla, no se agrega.
+const NIVEL_ES = { facil: 'principiante', principiante: 'principiante', intermedio: 'intermedio', avanzado: 'avanzado' }
+export function resumenAlumno(lp) {
+  if (!lp || typeof lp !== 'object') return ''
+  const nivel = NIVEL_ES[String(lp.level || '').toLowerCase()] || ''
+  const dif = (Array.isArray(lp.difficulties) ? lp.difficulties : [])
+    .filter(d => d && typeof d.label === 'string' && Number(d.fails) >= 2)
+    .slice(0, 3).map(d => d.label.replace(/[«»\n]/g, '').slice(0, 60))
+  if (!nivel && !dif.length) return ''
+  return 'Sobre el alumno (solo para adaptar la explicación; no lo menciones si no conecta directamente con su pregunta y nunca digas que tienes datos suyos): ' +
+    (nivel ? `nivel ${nivel}.` : '') + (dif.length ? ` Temas que le están costando: ${dif.join('; ')}.` : '') +
+    (nivel === 'principiante' ? ' Usa frases muy cortas y vocabulario básico en los ejemplos.' : '')
+}
+export function construirMensajes(pregunta, historial, ctx, insistencia, alumno) {
   const partes = []
   if (ctx) partes.push(describirEjercicio(ctx))
   if (ctx && ctx.explicacion) partes.push(`Explicación que el alumno ya vio en la corrección (no la repitas): «${String(ctx.explicacion).slice(0, 500)}».`)
   if (ctx && ctx.ejemplos && ctx.ejemplos.length) partes.push('Ejemplos que el alumno ya vio (no los repitas ni los reutilices): ' + ctx.ejemplos.map(x => '«' + String(x).slice(0, 160) + '»').join(' · '))
   if (ctx && PORQUE.test(pregunta)) partes.push(INSTRUCCION_PORQUE(ctx, insistencia))
   if (historial.length) partes.push('Conversación reciente:\n' + historial.map(m => (m.rol === 'alumno' ? 'Alumno: ' : 'Riso: ') + m.texto).join('\n'))
+  if (alumno) partes.push(alumno)
   partes.push('Pregunta del alumno: ' + pregunta)
   return [{ role: 'system', content: RISO_REGLAS }, { role: 'user', content: partes.join('\n\n') }]
 }
@@ -443,7 +458,15 @@ export async function procesarChat(userId, body, deps) {
       }
     } catch (err) { /* sin caché (migración no aplicada o apagada): sigue igual */ }
   }
-  const mensajes = construirMensajes(R._int.limpiarPII(e.pregunta), e.historial, rc.ctx, e.insistencia)
+  // Perfil del alumno (nivel y temas difíciles): nunca en respuestas que podrían ir a la caché compartida; máx. 700 ms.
+  let alumno = ''
+  if (!cacheable && typeof deps.perfilAlumno === 'function') {
+    try {
+      const lp = await Promise.race([deps.perfilAlumno(), new Promise(r => setTimeout(() => r(null), 700))])
+      alumno = resumenAlumno(lp && lp.data !== undefined ? lp.data : lp)
+    } catch (err) { alumno = '' }
+  }
+  const mensajes = construirMensajes(R._int.limpiarPII(e.pregunta), e.historial, rc.ctx, e.insistencia, alumno)
   const est = estimarNeuronas(mensajes)
 
   const { data: res, error } = await deps.rpc('riso_chat_reserve', { p_user: userId, p_request: e.requestId, p_est_neurons: est })
@@ -483,7 +506,7 @@ export async function procesarChat(userId, body, deps) {
   const n = cortada ? est : neuronas(usage.input, usage.output)
   const salida = r && r.ok ? quitarEjemploDeEjercicio(quitarEjemploVisto(validarSalida(r.raw), rc.ctx), indice) : null
   await deps.rpc('riso_chat_finish', { p_user: userId, p_request: e.requestId, p_ok: !!salida, p_input: usage.input, p_output: usage.output, p_neurons: n, p_answer: salida })
-  log({ ev: 'riso_chat', capa: 5, ok: !!salida, motivo: salida ? null : (r && r.reason) || 'bad_output', in: usage.input, out: usage.output, neuronas: Math.round(n * 100) / 100, est, ms: deps.ahora() - t0, ctx: !!rc.ctx, hist: e.historial.length, reintentos })
+  log({ ev: 'riso_chat', capa: 5, ok: !!salida, motivo: salida ? null : (r && r.reason) || 'bad_output', in: usage.input, out: usage.output, neuronas: Math.round(n * 100) / 100, est, ms: deps.ahora() - t0, ctx: !!rc.ctx, hist: e.historial.length, alumno: !!alumno, reintentos })
   // Métrica agregada (fase 1): capa IA, intención, tema corto, tiempo, tokens y neuronas reales. Sin texto ni alumno.
   // Si la migración de métricas aún no está aplicada, el error se ignora y la respuesta sigue igual.
   const metrica = { c: 'ia', i: rc.ctx ? 'ejercicio' : R._int.intencion(R._int.norm(e.pregunta), e.historial.length > 0).tipo, t: temaMetrica(rc.ctx) }
