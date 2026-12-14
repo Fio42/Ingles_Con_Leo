@@ -88,6 +88,8 @@ main.v2-has-practice #porHabilidad{display:none}
 
 /* Las reglas de <body> del prototipo viven en .k-scope: sin alto mínimo ni fondo propio dentro de las páginas reales */
 .k-scope.k-scope{min-height:0;background:transparent}
+/* 14 dic 2026: la regla de arriba dejaba sin fondo la insignia «Combo xN» (texto blanco ilegible sobre verde claro); se le devuelve su degradado */
+.v2-combo.k-scope.k-scope{background:linear-gradient(135deg,var(--k-streak),var(--k-xp))}
 /* Reglas de elemento del sitio (section, header) que no deben tocar las pantallas v3 */
 .k-scope section{padding:0}
 .k-scope header:not(.k-topbar){position:static;top:auto;z-index:auto;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
