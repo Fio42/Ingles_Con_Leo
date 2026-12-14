@@ -108,20 +108,50 @@ select 'academia' paso, r->'desglose' desglose, r->>'total' total_esperado_10_30
 insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000006', now() - interval '5 minutes');
 set role authenticated; select set_config('request.jwt.claim.sub','11111111-0000-4000-8000-000000000006', false) is not null as sesion;
 select 'importa' paso, r->>'ok' ok, r->>'xp' xp_esperado_13 from (select xp_importar_invitado(jsonb_build_array(jsonb_build_object('dia', xp__hoy()::text, 'ejercicios', 3))) r) q;
-select 'segunda vez' paso, xp_importar_invitado(jsonb_build_array(jsonb_build_object('dia', xp__hoy()::text, 'ejercicios', 3)))->>'motivo' motivo;
+select 'repetir no duplica' paso, xp_importar_invitado(jsonb_build_array(jsonb_build_object('dia', xp__hoy()::text, 'ejercicios', 3)))->>'xp' xp_debe_ser_0;
 reset role;
 insert into progress_sessions(user_id, skill, started_at, duration_ms, results)
   values ('11111111-0000-4000-8000-000000000006','gramatica', (extract(epoch from now())*1000)::bigint - 1000, 60000,
           '[{"itemId":"q1","isCorrect":true},{"itemId":"q2","isCorrect":false},{"itemId":"q3","isCorrect":true}]');
 select 'invitado + 3 ejercicios con cuenta' paso, r->>'total' total_esperado_31, r->>'nivel' nivel_3 from (select xp__resumen('11111111-0000-4000-8000-000000000006') r) q;
+
+\echo '--- Confirmación por correo: cuenta creada hace 3 días, sigue como invitado y entra hoy'
+insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000009', now() - interval '3 days');
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-0000-4000-8000-000000000009', false) is not null as sesion;
+select 'tres dias de invitado' paso, r->>'xp' xp_esperado_59 from (select xp_importar_invitado(jsonb_build_array(
+   jsonb_build_object('dia', (xp__hoy()-4)::text, 'ejercicios', 3), jsonb_build_object('dia', (xp__hoy()-3)::text, 'ejercicios', 3), jsonb_build_object('dia', xp__hoy()::text, 'ejercicios', 3))) r) q;
+select 'otro navegador: mismos dias + uno nuevo' paso, r->>'xp' xp_solo_el_dia_nuevo_23 from (select xp_importar_invitado(jsonb_build_array(
+   jsonb_build_object('dia', (xp__hoy()-4)::text, 'ejercicios', 3), jsonb_build_object('dia', (xp__hoy()-1)::text, 'ejercicios', 3))) r) q;
+reset role;
+select 'saldo = movimientos' paso, (select total from xp_saldo where user_id='11111111-0000-4000-8000-000000000009') = (select sum(xp) from xp_movimientos where user_id='11111111-0000-4000-8000-000000000009') cuadra;
+
+\echo '--- Misma persona practicó hoy con cuenta (6 ejercicios) y antes como invitado: no se repiten bonos'
+insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000010', now() - interval '1 hour');
+insert into progress_sessions(user_id, skill, started_at, duration_ms, results)
+  select '11111111-0000-4000-8000-000000000010','gramatica', (extract(epoch from now())*1000)::bigint - 5000, 90000,
+         (select jsonb_agg(jsonb_build_object('itemId','w'||i,'isCorrect',true)) from generate_series(1,6) i);
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-0000-4000-8000-000000000010', false) is not null as sesion;
+select 'mismo dia' paso, r->>'xp' xp_solo_3_ejercicios from (select xp_importar_invitado(jsonb_build_array(jsonb_build_object('dia', xp__hoy()::text, 'ejercicios', 3))) r) q;
+reset role;
+
 insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000007', now() - interval '5 minutes');
 set role authenticated; select set_config('request.jwt.claim.sub','11111111-0000-4000-8000-000000000007', false) is not null as sesion;
-select 'inflado' paso, r->>'xp' xp_max_161 from (select xp_importar_invitado((select jsonb_agg(jsonb_build_object('dia', (xp__hoy()-i)::text, 'ejercicios', 999)) from generate_series(0,6) i)) r) q;
+select 'inflado' paso, r->>'xp' xp_max_161 from (select xp_importar_invitado((select jsonb_agg(jsonb_build_object('dia', (xp__hoy()-i)::text, 'ejercicios', 999)) from generate_series(0,14) i)) r) q;
 reset role;
-insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000008', now() - interval '3 days');
+insert into auth.users(id, created_at) values ('11111111-0000-4000-8000-000000000008', now() - interval '8 days');
 set role authenticated; select set_config('request.jwt.claim.sub','11111111-0000-4000-8000-000000000008', false) is not null as sesion;
-select 'cuenta vieja' paso, xp_importar_invitado('[{"dia":"2026-12-13","ejercicios":3}]')->>'motivo' motivo;
+select 'cuenta de mas de 7 dias' paso, xp_importar_invitado('[{"dia":"2026-12-13","ejercicios":3}]')->>'motivo' motivo;
 reset role;
+
+\echo '=== Abrir la academia no suma nada ==='
+create temp table ac0 as select coalesce(total,0) t from xp_saldo where user_id = '11111111-0000-4000-8000-000000000005';
+update academia_progress set updated_at = now() where user_id = '11111111-0000-4000-8000-000000000005';
+update academia_progress set state = state || jsonb_build_object('days', jsonb_build_array(to_char(now(),'YYYY-MM-DD')), 'last', 'a', 'resume', '{}'::jsonb, 'goal', 10)
+ where user_id = '11111111-0000-4000-8000-000000000005';
+update academia_progress set state = jsonb_set(state, '{lessons,a,doneAt}', to_jsonb((extract(epoch from now())*1000)::bigint))
+ where user_id = '11111111-0000-4000-8000-000000000005';   -- repetir una lección ya hecha
+insert into academia_progress(user_id, course_id, state) values ('11111111-0000-4000-8000-000000000005','pronombres', '{"lessons":{},"days":[]}');
+select 'abrir academia' paso, (select coalesce(total,0) from xp_saldo where user_id='11111111-0000-4000-8000-000000000005') - (select t from ac0) xp_nuevo_debe_ser_0;
 
 \echo '=== Eliminar la cuenta borra su experiencia (privacidad) ==='
 delete from auth.users where id = '11111111-0000-4000-8000-000000000002';

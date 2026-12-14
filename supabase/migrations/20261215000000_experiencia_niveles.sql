@@ -15,7 +15,8 @@
 --
 -- Reglas v1 (por día, hora de Bogotá):
 --   practicar 10 · volver otro día 10 · ejercicio respondido 1 (tope 20, una vez por ejercicio y día,
---   mismo valor acierte o falle) · meta del día 15 (6 ejercicios) · lección nueva 10 (tope 3) ·
+--   mismo valor acierte o falle) · bono de 6 ejercicios 15 (NO es la meta personal de minutos de
+--   los miembros, que no cambia) · lección nueva 10 (tope 3) ·
 --   error corregido 5 (tope 6) · tema mejorado 15 (tope 2) · examen de curso aprobado 40 (una vez por curso).
 --   Señal de respuestas demasiado rápidas: si una sesión promedia < 2 s por respuesta, cuenta como máximo
 --   1 ejercicio por cada 2 s de duración. No se castiga ni se marca al alumno: solo no se cuenta lo dudoso.
@@ -213,7 +214,8 @@ begin
   end if;
 end $$;
 
--- Meta del día: 6 ejercicios contados (misma regla para cuentas gratis y miembros).
+-- Bono de 6 ejercicios (origen 'meta'): 6 ejercicios contados en el día, misma regla para cuentas gratis y miembros.
+-- Es distinto de la meta diaria en minutos que eligen los miembros: esa meta no se toca ni da XP por sí sola.
 create or replace function public.xp__meta(p_user uuid, p_dia date)
 returns void
 language plpgsql security definer set search_path = public as $$
@@ -485,42 +487,52 @@ returns table (user_id uuid, resumen jsonb)
 language sql stable security definer set search_path = public as $$
   select u, public.xp__resumen(u) from unnest(p_users) u $$;
 
--- ---------- Fase 2: transferencia única de la experiencia de invitado ----------
+-- ---------- Fase 2: transferencia de la experiencia de invitado ----------
 -- p_dias: [{"dia":"2026-12-14","ejercicios":3}, ...] calculado en el navegador del invitado.
--- Validación: cuenta creada hace menos de 24 h, una sola importación por cuenta, máximo 7 días anteriores
--- (o el mismo) a la creación, máximo 3 ejercicios por día (el límite del invitado). XP por día =
--- 10 (practicar) + ejercicios + 10 (volver, desde el segundo día). Tope total implícito: 7 x 23 = 161.
+-- Pensado también para la confirmación por correo: la persona puede crear la cuenta, seguir practicando como
+-- invitado y entrar días después (o confirmar en otro dispositivo y volver al primero). Por eso:
+--   * se acepta durante los 7 días siguientes a crear la cuenta (antes de eso, una cuenta antigua no importa nada);
+--   * cada día se reconoce UNA sola vez (clave invitado + día): repetir la llamada o importar desde dos navegadores
+--     no duplica; lo nuevo de otro día sí se suma (no se pierde progreso);
+--   * días válidos: desde 7 días antes de crear la cuenta hasta hoy; máximo 3 ejercicios por día (límite del invitado);
+--   * no repite bonos que la cuenta ya recibió ese día (practicar, volver, 6 ejercicios) ni pasa el tope de 20 ejercicios;
+--   * tope total de experiencia de invitado: 161 XP.
 create or replace function public.xp_importar_invitado(p_dias jsonb)
 returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare u uuid := auth.uid(); creado timestamptz; dia0 date; s public.xp_saldo; r record; suma integer := 0;
-        primero boolean := true; xp integer; n integer; vistos date[] := '{}';
+declare u uuid := auth.uid(); creado timestamptz; dia0 date; r record; suma integer := 0; ya integer;
+        v_xp integer; n integer; v_dia date; d public.xp_dia; prev boolean;
 begin
   if u is null then return jsonb_build_object('ok', false, 'motivo', 'sin_sesion'); end if;
   select created_at into creado from auth.users where id = u;
-  if creado is null or creado < now() - interval '24 hours' then return jsonb_build_object('ok', false, 'motivo', 'cuenta_antigua'); end if;
-  if jsonb_typeof(p_dias) <> 'array' or jsonb_array_length(p_dias) = 0 or jsonb_array_length(p_dias) > 7 then
+  if creado is null or creado < now() - interval '7 days' then return jsonb_build_object('ok', false, 'motivo', 'cuenta_antigua'); end if;
+  if jsonb_typeof(p_dias) <> 'array' or jsonb_array_length(p_dias) = 0 or jsonb_array_length(p_dias) > 15 then
     return jsonb_build_object('ok', false, 'motivo', 'datos_invalidos');
   end if;
   insert into public.xp_saldo(user_id) values (u) on conflict do nothing;
-  select * into s from public.xp_saldo where user_id = u for update;
-  if s.invitado_importado then return jsonb_build_object('ok', false, 'motivo', 'ya_importado'); end if;
+  perform 1 from public.xp_saldo where user_id = u for update;               -- una importación a la vez por cuenta
+  select coalesce(sum(m.xp), 0) into ya from public.xp_movimientos m where m.user_id = u and m.origen = 'invitado';
   dia0 := public.xp__dia_de(creado);
-  for r in select (e->>'dia') as dia_txt, (e->>'ejercicios') as ej_txt from jsonb_array_elements(p_dias) e
-           order by e->>'dia' loop
+  for r in select distinct on (e->>'dia') (e->>'dia') as dia_txt, (e->>'ejercicios') as ej_txt
+             from jsonb_array_elements(p_dias) e where jsonb_typeof(e) = 'object' order by e->>'dia' loop
     if r.dia_txt !~ '^\d{4}-\d{2}-\d{2}$' or coalesce(r.ej_txt, '') !~ '^\d{1,3}$' then continue; end if;
-    if r.dia_txt::date > dia0 or r.dia_txt::date < dia0 - 7 or r.dia_txt::date = any (vistos) then continue; end if;
-    n := least(r.ej_txt::integer, 3);
+    v_dia := r.dia_txt::date;
+    if v_dia < dia0 - 7 or v_dia > public.xp__hoy() + 1 then continue; end if;
+    if exists (select 1 from public.xp_movimientos where user_id = u and origen = 'invitado' and origen_id = r.dia_txt) then continue; end if;
+    d := public.xp__dia_bloquear(u, v_dia);
+    n := least(r.ej_txt::integer, 3, greatest(0, 20 - d.ejercicios));
     if n <= 0 then continue; end if;
-    vistos := vistos || r.dia_txt::date;
-    xp := 10 + n + case when primero then 0 else 10 end;
-    perform public.xp__dia_bloquear(u, r.dia_txt::date);
-    if public.xp__anotar(u, 'invitado', r.dia_txt, r.dia_txt::date, xp) then
-      update public.xp_dia set practico = true, volvio = volvio or not primero, ejercicios = least(ejercicios + n, 20)
-       where user_id = u and dia = r.dia_txt::date;
-      suma := suma + xp;
+    prev := exists (select 1 from public.xp_dia where user_id = u and dia < v_dia and practico);
+    v_xp := n + case when d.practico then 0 else 10 end + case when not d.volvio and prev then 10 else 0 end;
+    v_xp := least(v_xp, 161 - ya - suma);
+    if v_xp <= 0 then exit; end if;
+    if public.xp__anotar(u, 'invitado', r.dia_txt, v_dia, v_xp) then
+      update public.xp_dia set practico = true, volvio = volvio or prev, ejercicios = least(ejercicios + n, 20)
+       where user_id = u and dia = v_dia;
+      perform public.xp__meta(u, v_dia);                                    -- si con esto llega a 6 ejercicios, su bono
+      perform public.xp__actividad(u, v_dia);                               -- y el «volver» de su siguiente día, si faltaba
+      suma := suma + v_xp;
     end if;
-    primero := false;
   end loop;
   update public.xp_saldo set invitado_importado = true where user_id = u;
   return jsonb_build_object('ok', true, 'xp', suma, 'resumen', public.xp__resumen(u));
