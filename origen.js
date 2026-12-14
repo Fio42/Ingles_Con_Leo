@@ -78,3 +78,22 @@
     document.head.appendChild(s);
   }catch(e){}
 })();
+
+/* 14 dic 2026, Experiencia y Nivel de práctica (fase 1): en las páginas de la academia carga experiencia.js,
+   que solo MUESTRA el nivel (lo calcula el servidor). Los visitantes sin cuenta no ven nada nuevo
+   hasta la fase 2 (INVITADOS en experiencia.js). No cambia nada más de la página. */
+(function(){
+  try{
+    if(window.__iclXPCargado) return;
+    var p = (location.pathname.split('/').pop() || '').toLowerCase();
+    if(p && p.indexOf('.') < 0) p += '.html';   // también /miembros (sin .html), que GitHub Pages sirve igual
+    var LISTA = ['miembros.html','academia.html','progreso.html','practica.html','practica-miembros.html','gramatica.html','vocabulario.html',
+                 'listening.html','speaking.html','writing.html','mixto.html','plan-estudio.html','errores.html','palabras.html','juego.html'];
+    if(LISTA.indexOf(p) < 0) return;
+    window.__iclXPCargado = true;
+    var s = document.createElement('script');
+    s.src = '/experiencia.js?v=20261215a';
+    s.defer = true;
+    document.head.appendChild(s);
+  }catch(e){}
+})();
