@@ -275,9 +275,11 @@
   function enAcademia(){
     var root = d.getElementById('acRoot'); if(!root) return;
     if(root.querySelector('[data-xp="franja"]')) return;
+    if(root.querySelector('.ac-exit, .ac-card-end')) return;   // nunca dentro de una lección, repaso o evaluación
     var ancla = root.querySelector('.ac-crumbs') || root.querySelector('.v2-screen');
-    if(!ancla || root.querySelector('.ac-exit, .ac-card-end')) return;   // nunca dentro de una lección, repaso o evaluación
-    ancla.parentNode.insertBefore(franja({ slim: true }), ancla);
+    if(ancla){ ancla.parentNode.insertBefore(franja({ slim: true }), ancla); return; }
+    var cab = root.querySelector(':scope > .ac-head');   // «Mi aprendizaje»: debajo del título
+    if(cab) cab.parentNode.insertBefore(franja({ slim: true }), cab.nextSibling);
   }
 
   /* ---------- Resumen al terminar: +XP y celebración ---------- */
