@@ -65,3 +65,16 @@
     }));
   }catch(e){}
 })();
+
+/* 14 dic 2026: en los artículos carga la medición de clics internos (articulo-clics.js). Va aparte del bloque de arriba,
+   que termina antes si ya hay un origen guardado o si el navegador pide «No rastrear». No cambia nada visible. */
+(function(){
+  try{
+    if(!/^\/articulo-[a-z0-9-]+\.html$/i.test(location.pathname) || window.__iclArticuloClicsCargado) return;
+    window.__iclArticuloClicsCargado = true;
+    var s = document.createElement('script');
+    s.src = '/articulo-clics.js?v=20261214a';
+    s.defer = true;
+    document.head.appendChild(s);
+  }catch(e){}
+})();
