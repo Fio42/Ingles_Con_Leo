@@ -546,7 +546,9 @@ revoke all on function public.xp__dia_valido(uuid, date), public.xp__dia_bloquea
   public.xp__resumen(uuid), public.xp_resumenes(uuid[]), public.xp__borrar_cuenta(),
   public.xp__tg_sesion(), public.xp__tg_academia(), public.xp__tg_examen(), public.xp__tg_error(), public.xp__tg_tema()
   from public, anon, authenticated;
-revoke all on function public.xp_resumen(), public.xp_importar_invitado(jsonb) from public, anon;
-grant execute on function public.xp_resumen(), public.xp_importar_invitado(jsonb) to authenticated;
+revoke all on function public.xp_resumen(), public.xp_importar_invitado(jsonb) from public, anon, authenticated;
+grant execute on function public.xp_resumen() to authenticated;
+-- xp_importar_invitado (fase 2) queda SIN permiso para el navegador hasta su publicación:
+-- la concede la migración 20261216000000_experiencia_invitados.sql.
 grant execute on function public.xp_resumenes(uuid[]), public.xp_reprocesar_usuario(uuid), public.xp_cargar_historial(integer, uuid), public.xp_cerrar_historial() to service_role;
 grant execute on function public.xp_umbral(integer), public.xp_nivel(bigint) to anon, authenticated, service_role;

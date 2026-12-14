@@ -28,6 +28,8 @@
   var HITOS = [5, 10, 25, 50, 75, 100];
   function esHito(n){ return HITOS.indexOf(n) >= 0 || (n > 100 && n % 50 === 0); }
   var FREE_LIMIT = 6, GUEST_LIMIT = 3, TOPE_EJ = 20;
+  // Fase 2 (experiencia de invitados y su transferencia): APAGADA hasta 48 h de funcionamiento estable de la fase 1.
+  var INVITADOS = false;
 
   /* ---------- Utilidades ---------- */
   // Datos personales SIEMPRE en el espacio de la cuenta (mismo formato que LeoScope: clave@@u:<id>), también en páginas sin app.js
@@ -321,7 +323,7 @@
     if(!cand) return;
     var caja = cand.closest('.ac-card-end, [data-daily-goal], .session-summary');
     if(!caja || caja.getAttribute('data-xp-resumen')) return;
-    if(!haySesion()){ caja.setAttribute('data-xp-resumen', '1'); invitadoEnResumen(caja); return; }
+    if(!haySesion()){ caja.setAttribute('data-xp-resumen', '1'); if(INVITADOS) invitadoEnResumen(caja); return; }
     var viejo = antes || R || cache();
     if(!viejo){ setTimeout(vigilarResumen, 400); return; }              // todavía no llega el saldo inicial
     caja.setAttribute('data-xp-resumen', '1');
@@ -378,6 +380,7 @@
     track('xp_invitado_visto', { xp: total });
   }
   function importarInvitado(){
+    if(!INVITADOS) return Promise.resolve(false);
     var dias = diasInvitado(); if(!dias.length) return Promise.resolve(false);
     var sb = cliente(); if(!sb || !sb.rpc) return Promise.resolve(false);
     return Promise.resolve(sb.rpc('xp_importar_invitado', { p_dias: dias })).then(function(res){
@@ -405,7 +408,7 @@
     estilos();
     var obs = new MutationObserver(alCambiar);
     obs.observe(d.body, { childList: true, subtree: true });
-    if(!haySesion()){ alCambiar(); return; }       // invitado: solo su resumen de práctica
+    if(!haySesion()){ if(INVITADOS) alCambiar(); return; }       // invitado: solo su resumen de práctica (fase 2)
     R = cache(); antes = R;
     if(R) pintar();
     var listo = function(){
