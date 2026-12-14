@@ -273,6 +273,11 @@
     scr.insertBefore(bloqueProgreso(), res);
   }
   function enAcademia(){
+    var ruta = d.querySelector('.v2-route');   // «Tu ruta de inglés» (Academia v5): debajo del título
+    if(ruta && !ruta.querySelector('[data-xp="franja"]')){
+      var hr = ruta.querySelector(':scope > header');
+      if(hr) hr.parentNode.insertBefore(franja({ slim: true }), hr.nextSibling);
+    }
     var root = d.getElementById('acRoot'); if(!root) return;
     if(root.querySelector('[data-xp="franja"]')) return;
     if(root.querySelector('.ac-exit, .ac-card-end')) return;   // nunca dentro de una lección, repaso o evaluación
