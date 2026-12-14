@@ -101,6 +101,8 @@ revoke all on public.xp_movimientos, public.xp_dia, public.xp_saldo from anon, a
 do $$ declare i int; begin
   for i in 0..15 loop
     execute format('revoke all on public.xp_movimientos_p%s, public.xp_dia_p%s from anon, authenticated', i, i);
+    execute format('alter table public.xp_movimientos_p%s enable row level security', i);   -- particiones también cerradas
+    execute format('alter table public.xp_dia_p%s enable row level security', i);
   end loop;
 end $$;
 grant select on public.xp_movimientos, public.xp_dia, public.xp_saldo to authenticated;
@@ -552,3 +554,9 @@ grant execute on function public.xp_resumen() to authenticated;
 -- la concede la migración 20261216000000_experiencia_invitados.sql.
 grant execute on function public.xp_resumenes(uuid[]), public.xp_reprocesar_usuario(uuid), public.xp_cargar_historial(integer, uuid), public.xp_cerrar_historial() to service_role;
 grant execute on function public.xp_umbral(integer), public.xp_nivel(bigint) to anon, authenticated, service_role;
+
+-- Funciones puras también con search_path fijo (aviso del asesor de seguridad de Supabase al publicar).
+alter function public.xp__hoy() set search_path = public;
+alter function public.xp__dia_de(timestamptz) set search_path = public;
+alter function public.xp_umbral(integer) set search_path = public;
+alter function public.xp_nivel(bigint) set search_path = public;

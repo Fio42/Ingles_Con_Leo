@@ -79,13 +79,14 @@
   }catch(e){}
 })();
 
-/* Experiencia y Nivel de práctica (rama experiencia-niveles): en las páginas de la academia carga experiencia.js,
-   que solo MUESTRA el nivel (lo calcula el servidor). Visitantes sin cuenta solo ven su experiencia de invitado
-   en el resumen de la práctica gratis. No cambia nada más de la página. */
+/* 14 dic 2026, Experiencia y Nivel de práctica (fase 1): en las páginas de la academia carga experiencia.js,
+   que solo MUESTRA el nivel (lo calcula el servidor). Los visitantes sin cuenta no ven nada nuevo
+   hasta la fase 2 (INVITADOS en experiencia.js). No cambia nada más de la página. */
 (function(){
   try{
     if(window.__iclXPCargado) return;
     var p = (location.pathname.split('/').pop() || '').toLowerCase();
+    if(p && p.indexOf('.') < 0) p += '.html';   // también /miembros (sin .html), que GitHub Pages sirve igual
     var LISTA = ['miembros.html','academia.html','progreso.html','practica.html','practica-miembros.html','gramatica.html','vocabulario.html',
                  'listening.html','speaking.html','writing.html','mixto.html','plan-estudio.html','errores.html','palabras.html','juego.html'];
     if(LISTA.indexOf(p) < 0) return;
