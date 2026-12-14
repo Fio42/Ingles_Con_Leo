@@ -268,7 +268,7 @@
     hd.parentNode.insertBefore(franja(), hd.nextSibling);
   }
   function enProgreso(){
-    var res = d.querySelector('.v2-res'); if(!res) return;
+    var res = d.querySelector('.v2-res') || d.querySelector('.v5-semana') || d.querySelector('.v2-res__next'); if(!res) return;   // Progreso v5: antes de «Constancia»
     var scr = res.parentNode; if(scr.querySelector('[data-xp="progreso"]')) return;
     scr.insertBefore(bloqueProgreso(), res);
   }
