@@ -233,6 +233,11 @@ import * as LC from './learning-email-core.mjs'
 // Correos personalizados v2 (grupos A, B, E y F, con grupo de control). APAGADO salvo EMAILS_PERSONAL_V2='on'.
 import * as PV from './personal-v2-core.mjs'
 const PERSONAL_V2 = PV.isOn(Deno.env.get('EMAILS_PERSONAL_V2'))
+// Experiencia y Nivel de práctica en los correos existentes (fase 3). APAGADO hasta que Leo autorice publicarlo:
+// se enciende con el secreto EMAILS_XP=1. No crea correos ni cambia la frecuencia; nunca toca correos de pago
+// ni los que están en un experimento (grupos v2, controles y la versión general de medición).
+import * as XP from './experiencia-email-core.mjs'
+const XP_CORREOS = PV.isOn(Deno.env.get('EMAILS_XP'))
 const LIMIT_RESET_PREPARADO = false   // 8 dic 2026: encender después del 18 dic (experimento 3). Ver learning-email-core.mjs
 // Grupo G: recordatorio del día siguiente («ayer practicaste, hoy sigue»), gratis y miembros. APAGADO salvo EMAILS_DAY_AFTER='on'.
 const DAY_AFTER = PV.isOn(Deno.env.get('EMAILS_DAY_AFTER'))
@@ -1519,6 +1524,19 @@ async function sendIfStillEligible(
     if (!slot || !slot.length) return false
   }
 
+  // Experiencia (fase 3): solo en el texto general de los correos elegidos, nunca en variantes de experimento.
+  let xpTotal: number | null = null
+  if (XP_CORREOS && !v2Campaign && !genMarker && XP.XP_KEYS.has(key)) {
+    try {
+      const { data: xr } = await supabase.rpc('xp_resumenes', { p_users: [userId] })
+      const resumen = Array.isArray(xr) && xr[0] ? xr[0].resumen : null
+      const ult = parseInt(freshLifecycle['xp_ultimo'] || '', 10)
+      const bloque = XP.bloqueExperiencia(key, resumen, { site: SITE, miembro: expectedIsMember, estiloP: P,
+        frase: parseInt(freshLifecycle['xp_frase'] || '0', 10) || 0, xpUltimoCorreo: Number.isFinite(ult) ? ult : null })
+      if (bloque) { content = XP.aplicarExperiencia(content, bloque) as EmailContent; xpTotal = bloque.total }
+    } catch (e) { console.error('Experiencia no disponible para el correo (sale sin ese bloque):', e) }
+  }
+
   const okToSend = await sendEmailFor(key, email, userId, personalize(content, fresh.display_name))
   if (!okToSend) {
     // Se libera la reserva para que el Cron la reintente.
@@ -1541,6 +1559,7 @@ async function sendIfStillEligible(
   // Marca de que salió la versión v2 (para medir contra el grupo de control).
   if (v2Campaign) extra[`${key}_v2`] = nowIso
   if (genMarker) extra[`${key}_gen`] = nowIso
+  if (xpTotal !== null) { extra['xp_ultimo'] = String(xpTotal); extra['xp_frase'] = String((parseInt(freshLifecycle['xp_frase'] || '0', 10) || 0) + 1) }
   if (key === 'day_after' && freshLifecycle['day_after']) extra['day_after_prev'] = freshLifecycle['day_after']
   const mergedLifecycle = Object.assign({}, freshLifecycle, extra)
   const updatePayload: Record<string, unknown> = { lifecycle_emails: mergedLifecycle }
