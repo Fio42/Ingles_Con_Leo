@@ -411,11 +411,9 @@
     if(programado) return; programado = true;
     setTimeout(function(){ programado = false; pintar(); vigilarResumen(); }, 120);
   }
-  function iniciar(){
-    estilos();
-    var obs = new MutationObserver(alCambiar);
-    obs.observe(d.body, { childList: true, subtree: true });
-    if(!haySesion()){ if(INVITADOS) alCambiar(); return; }       // invitado: solo su resumen de práctica (fase 2)
+  var conectado = false;
+  function conSesion(){
+    if(conectado) return; conectado = true;
     R = cache(); antes = R;
     if(R) pintar();
     var listo = function(){
@@ -428,6 +426,15 @@
     // backend.js puede llegar después (Academia lo carga aparte): se espera sin bloquear nada
     var n = 0;
     (function esperar(){ if(cliente()) listo(); else if(n++ < 40) setTimeout(esperar, 250); })();
+  }
+  function iniciar(){
+    estilos();
+    var obs = new MutationObserver(function(){ if(!conectado && haySesion()) conSesion(); alCambiar(); });
+    obs.observe(d.body, { childList: true, subtree: true });
+    if(haySesion()){ conSesion(); return; }
+    // Sin sesión al cargar: si el alumno inicia sesión en esta misma página (sin recargar), se activa en ese momento.
+    W.addEventListener('storage', function(){ if(!conectado && haySesion()) conSesion(); });
+    if(INVITADOS) alCambiar();       // invitado: solo su resumen de práctica (fase 2)
   }
   W.ICL_XP = { umbral: umbral, nivelDe: nivelDe, resumen: function(){ return R; }, refrescar: function(){ return pedir().then(function(r){ if(r){ R = r; pintar(); } return r; }); }, _objetivo: function(){ return R ? objetivo() : null; } };
   if(d.readyState === 'loading') d.addEventListener('DOMContentLoaded', iniciar); else iniciar();
