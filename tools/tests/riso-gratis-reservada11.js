@@ -24,5 +24,5 @@ module.exports = [
   ['como se dice me duele el estomago', /stomach/i],
   ['como digo que trabajo en una escuela', /i work (at|in) a school/i],
   ['como digo que soy maestra', /i'?m a teacher|i am a teacher/i],
-  ['como se pronuncia comfortable', /kamf|confort|^nose\|/i],
+  ['como se pronuncia comfortable', /kamf|confort|COMF|kʌmf|^nose\|/i],   // 15 dic 2026: IPA + aproximación del artículo
 ];

@@ -1415,6 +1415,19 @@
   // Letras que no se pronuncian (8 dic 2026): se agrega a la pronunciación del glosario.
   var MUDAS = { island: 's', knife: 'k', know: 'k', knee: 'k', knock: 'k', knowledge: 'k', write: 'w', wrong: 'w', wrist: 'w', answer: 'w', two: 'w', listen: 't', castle: 't', often: 't (casi siempre)',
     hour: 'h', honest: 'h', honor: 'h', wednesday: 'primera d', debt: 'b', doubt: 'b', climb: 'b', comb: 'b', thumb: 'b', lamb: 'b', psychology: 'p', receipt: 'p', half: 'l', walk: 'l', talk: 'l', could: 'l', would: 'l', should: 'l', calm: 'l', salmon: 'l', foreign: 'g', sign: 'g', design: 'g', night: 'gh', light: 'gh', daughter: 'gh', muscle: 'c', scissors: 'c', guitar: 'u', guess: 'u', build: 'u' };
+  // «¿Cómo se pronuncia X?» (15 dic 2026): IPA de EE. UU. del CMU Pronouncing Dictionary (riso/tutor/pronunciacion.js,
+  // generado por tools/tutor/generar_pronunciacion.py) para el vocabulario del sitio y palabras difíciles para hispanohablantes.
+  // La aproximación en español solo existe donde el Profe Leo la escribió (artículo de pronunciación).
+  function pronunciacion(w) {
+    var P = root.RISO_PRONUNCIACION; w = String(w || '').toLowerCase().replace(/[¿?¡!.,"«»]/g, '').replace(/^(la palabra|el verbo|la frase)\s+/, '').trim();
+    if (!P || !/^[a-z']{1,30}$/.test(w) || !P[w]) return null;
+    var e = P[w], fuerte = e.i.indexOf('ˈ') >= 0;
+    var t = '«' + w + '» se pronuncia ' + e.i + ' (inglés de Estados Unidos, en el alfabeto fonético internacional' + (fuerte ? '; la marca ˈ va antes de la sílaba fuerte' : '') + ').';
+    if (e.a) t += ' Suena aproximadamente «' + e.a + '», como lo explica el Profe Leo.';
+    var lm = letraMuda(w); if (lm) t += ' ' + lm;
+    t += ' Tócale a «Escuchar» para oírla.';
+    return { texto: t, tipo: 'pronunciacion', termino: w, ref: e.a ? 'articulo-pronunciacion-ingles.html' : null, refTexto: e.a ? 'Guía de pronunciación' : null };
+  }
   function letraMuda(w) { w = String(w || '').toLowerCase().trim(); var l = MUDAS[w]; return l ? 'Ojo: en «' + w + '» la ' + l + ' no se pronuncia.' : null; }
   // Contracciones (8 dic): «¿es mejor i am o i'm?», «¿es lo mismo don't que do not?».
   var CONTR_LARGA = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are',
@@ -1614,7 +1627,7 @@
       if (e[3] && e[3].length && e[3].indexOf(plan || 'visitante') < 0) return;   // respuesta solo para ciertas cuentas
       e[0].forEach(function (p) {
         var pt = tokL(p), s = 0; if (!pt.length) return;
-        if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 1) s = 3;   // la frase de Leo casi sola, no dentro de otra pregunta   // la frase de Leo, tal cual, dentro de la pregunta
+        if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 1) s = 3 + pt.length / 100;   // 15 dic 2026: entre dos frases exactas gana la más específica (la más larga)   // la frase de Leo casi sola, no dentro de otra pregunta   // la frase de Leo, tal cual, dentro de la pregunta
         else {
           var hit = pt.filter(function (t) { return qt.some(function (x) { return igualL(x, t); }); }).length;
           var cubre = hit / pt.length, sobra = qt.filter(function (x) { return pt.some(function (t) { return igualL(x, t); }); }).length / qt.length;
@@ -1861,7 +1874,9 @@
       strengths: lista(p.strengths, 12).map(function (x) { return { tema: x.tema, label: x.label, pct: +x.pct || 0 }; }),
       recent: lista(p.recent, 12).map(function (x) { return { tema: x.tema, label: x.label, answers: +x.answers || 0 }; }),   // answers: para que la memoria de Riso compruebe si se practicó un tema
       courses: lista(p.courses, 20).map(function (x) { return { course: x.course, title: x.title || null, free: x.free === true, lessons_done: +x.lessons_done || 0, updated_at: x.updated_at || null }; }),
-      mastered_7d: lista(p.mastered_7d, 12).filter(function (x) { return typeof x === 'string'; }) };
+      mastered_7d: lista(p.mastered_7d, 12).filter(function (x) { return typeof x === 'string'; }),
+      // 15 dic 2026: errores sin corregir de las lecciones de la Academia (mistake_stats), por curso; antes Riso solo veía la práctica.
+      academia_dificultades: lista(p.academia_dificultades, 3).filter(function (x) { return x && typeof x.tema === 'string'; }).map(function (x) { return { tema: x.tema, label: x.label || null, course: x.course || null, errores: +x.errores || 0 }; }) };
   }
   function perfilAlumno(o) {
     o = o || {};
@@ -1872,11 +1887,11 @@
       perfilHora = Date.now();
       perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
         var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
-        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 4 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 5 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
         var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
         return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
           var pr = r && !r.error ? resumenPerfil(r.data) : null;
-          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 4, p: pr })); } catch (e) {} }
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 5, p: pr })); } catch (e) {} }
           return pr;
         });
       }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min
@@ -1936,6 +1951,13 @@
     if (plan === 'visitante') return { texto: 'Para saberlo necesito ver tus ejercicios. Con una cuenta gratis guardo tu progreso y te digo qué tema te está costando más. No pide tarjeta.', link: { label: 'Crear mi cuenta gratis', href: 'miembros.html' } };
     if (!perfil) return { texto: 'Ahora no pude revisar tus ejercicios. En tu panel ves tu progreso y lo que te conviene practicar hoy.', link: { label: 'Ir a mi panel', href: 'miembros.html' } };
     var temas = (K && K.temas) || [], lista = (perfil.difficulties || []).filter(function (x) { return dificultadDe(perfil, x.tema) && temas.some(function (t) { return t.id === x.tema; }); });
+    if (!lista.length) {   // 15 dic 2026: si la práctica no muestra nada claro, se miran los errores sin corregir de las lecciones de la Academia
+      var ac = (perfil.academia_dificultades || []).filter(function (x) { return x.errores >= 2 && temas.some(function (t) { return t.id === x.tema; }); })[0];
+      if (ac) {
+        var ta = temas.filter(function (t) { return t.id === ac.tema; })[0], noma = '«' + nombreTema(ta) + '»', lim = limiteGratisHoy(plan), lk = practicaTema(ta, plan, { limite: lim });
+        return { texto: 'En tus lecciones de la Academia de los últimos 30 días, lo que más te está costando es ' + noma + ': tienes ' + ac.errores + ' respuestas sin corregir.' + (lk && lk.tipo === 'practica' ? ' Te sugiero repasarlo con una práctica corta de ese tema.' : ' Te sugiero repasar la clase y volver a la lección.'), link: lk, temaObj: ta, personal: true };
+      }
+    }
     if (!lista.length) return { texto: 'Por ahora no veo un tema que te esté costando de forma clara. Para decirlo con seguridad necesito al menos un par de errores repetidos en el mismo tema. Sigue practicando y aquí te lo digo.', link: { label: plan === 'miembro' ? 'Practicar' : 'Practicar gratis', href: 'practica.html' } };
     var x0 = lista[0], t0 = temas.filter(function (t) { return t.id === x0.tema; })[0], nom = '«' + nombreTema(t0) + '»';
     var texto = 'Según tus ejercicios de los últimos 30 días, lo que más te está costando es ' + nom + ': ' + x0.fails + ' de tus ' + x0.answers + ' respuestas tuvieron error.';
@@ -1977,7 +1999,7 @@
     return out;
   }
 
-  var api = { letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

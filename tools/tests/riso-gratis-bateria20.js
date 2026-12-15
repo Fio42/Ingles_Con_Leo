@@ -24,6 +24,6 @@ module.exports = [
   ['plural de woman', /women/i],
   ['pasado de go', /went/i],
   ['como digo que vivo en mexico', /i live in mexico|^nose\|/i],
-  ['como se pronuncia schedule', /sked|shed|^nose\|/i],
+  ['como se pronuncia schedule', /sked|shed|skɛdʒ|^nose\|/i],   // 15 dic 2026: la respuesta correcta ahora llega en IPA
   ['que significa awkward', /inc[oó]mod|torpe/i],
 ];

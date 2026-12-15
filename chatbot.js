@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231a';
+  var RISO_V = '20261231b';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1818,7 +1818,8 @@
         window.RISO_EJEMPLOS ? true : cargarScript(b + 'tutor/ejemplos.js?v=' + RISO_V).catch(function(){ return true; }),        // opcional: ejemplos de los ejercicios de la academia
         window.RISO_REGLAS ? true : cargarScript(b + 'tutor/reglas.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional: reglas rápidas por tema
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
-        window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),                  // opcional: respuestas escritas por el Profe Leo
+        window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),
+        window.RISO_PRONUNCIACION ? true : cargarScript(b + 'tutor/pronunciacion.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: IPA (15 dic 2026)                  // opcional: respuestas escritas por el Profe Leo
         cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
@@ -1830,7 +1831,7 @@
     /* Contexto de la conversación (solo en esta pestaña, nunca se envía): lo último que se habló, para entender
        «¿y para Android?», «¿y el participio?», «otro ejemplo» o «no entendí». */
     var ctxChat = {};
-    var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1 };
+    var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1, explainPage:1 };   // explainPage (15 dic 2026): «¿qué hago si me equivoco en el presente simple?» va al tema, no a «qué es esta página»
     var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1, mistakesInfo:1, planInfo:1 };
     /* «Quiero seguir practicando X» (pedido de Leo, 9 dic 2026): si el alumno pide práctica de un tema, una habilidad o
        el curso que acaba de terminar, Riso lo lleva directo a los recursos de ESO. Antes, «seguir practicando» o «más
@@ -2257,6 +2258,8 @@
             return conTema({ tipo:'tutor', r:r, verbo:verbo, pide:verbo ? ((ve ? ve.pide : it.pide) === 'todo' ? 'pasado' : (ve ? ve.pide : it.pide)) : null, palabra:r.termino ? { en:r.termino } : (function(){ var mq = /(?:^|\s)(?:que|q|ke) significa ([a-z]+(?: [a-z]+)?)$/.exec(String(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim()); return mq ? { en:mq[1] } : null; })() }, r.capa === 3 || r.tipo === 'glosario' ? t : null, plan);
           }
           if(ve) return { tipo:'tutor', r:{ texto:'«' + ve.es + '» en inglés es «' + ve.en + '».', tipo:'verbo' } };
+          var prn = (!pii && it.tipo === 'pronunciacion' && S.pronunciacion) ? S.pronunciacion(it.objeto) : null;   // IPA del vocabulario del sitio (15 dic 2026)
+          if(prn) return { tipo:'tutor', r:prn, hablar:prn.termino, palabra:{ en:prn.termino } };
           var sg2 = pii ? null : S.significado(q);
           if(sg2) return { tipo:'tutor', r:sg2, palabra:sg2.palabra, mas:sg2.mas };
           var tr = pii ? null : S.traducir(q);

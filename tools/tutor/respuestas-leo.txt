@@ -47,6 +47,16 @@ L: Cómo presentarte en una entrevista | articulo-entrevista-trabajo-ingles.html
 L: Tell me about yourself | articulo-tell-me-about-yourself-ingles.html
 L: Why should we hire you? | articulo-why-should-we-hire-you.html
 
+# 15 dic 2026: presentarse en la entrevista, con la plantilla del artículo «Tell me about yourself» (texto del Profe Leo).
+P: como me presento en una entrevista de trabajo
+P: como me presento en una entrevista
+P: como presentarme en una entrevista en ingles
+P: que digo cuando me dicen tell me about yourself
+P: como respondo tell me about yourself
+R: Usa la plantilla del Profe Leo: «I'm a [profesión] with [número] years of experience in [área]. In my last job, I [tarea principal]. I'm especially good at [habilidad]. Now I'm looking for a role where I can [meta].» Por ejemplo: «I'm a sales assistant with three years of experience in retail.» Ojo: la edad va con be («I'm 25»), nunca «I have 25 years».
+L: Tell me about yourself | articulo-tell-me-about-yourself-ingles.html
+L: Entrevista de trabajo en inglés | articulo-entrevista-trabajo-ingles.html
+
 P: entrevista para call center
 P: trabajo en call center
 P: examen de ingles call center
@@ -791,3 +801,28 @@ P: diferencia entre agenda y diary
 P: agenda o diary
 P: cuando uso agenda y cuando diary
 R: «Agenda» es la lista de temas de una reunión; la libreta para anotar citas se llama «diary» en inglés británico o «planner» en inglés estadounidense. What's on the agenda? (¿Qué temas hay en la agenda de la reunión?) I wrote it in my diary (Lo anoté en mi agenda).
+
+# ---------- 15 dic 2026: batería 27 (situaciones reales). Solo datos que ya están en el sitio. ----------
+P: tienen lecturas en ingles
+P: tienen textos para leer
+P: quiero practicar lectura
+P: lecturas en ingles
+P: textos en ingles para leer
+R: Sí: en Lectura lees un texto corto en inglés y respondes preguntas sobre lo que entendiste. Es ideal para ganar vocabulario en contexto.
+L: Cómo funciona Lectura | nodo:practice_reading
+
+P: el libro tiene ejercicios
+P: el libro trae ejercicios
+P: el libro tiene respuestas
+R: Sí: en el libro «100 errores comunes en inglés» cada error trae su corrección, una explicación en español y un ejercicio con respuestas. Cada capítulo termina con un «Tu turno» y las soluciones están al final del libro.
+L: Ver el libro | libro-100-errores-comunes-ingles.html
+
+P: no entiendo nada de ingles
+P: no se nada de ingles
+P: no se ni una palabra de ingles
+P: soy cero en ingles
+P: empiezo de cero en ingles
+R: Tranquilo: aquí se empieza desde cero y todo se explica en español. Empieza por lo más básico, el verbo TO BE, y practica unos minutos cada día. Inglés sin miedo, paso a paso.
+L: ¿Por dónde empiezo? | nodo:start
+L: Practicar gratis | practica.html
+
