@@ -157,7 +157,7 @@
     var cursos = cursosDesde(perfil, catalogo(o));
     var step = null;
     try {
-      step = SP.decide({ member: plan === 'miembro', courses: cursos, freeCourses: FREE_COURSES, badges: null, profile: perfil, hasPractice: !!perfil.last_practice_at,
+      step = SP.decide({ member: plan === 'miembro', courses: cursos, freeCourses: FREE_COURSES, badges: Array.isArray(perfil.badge_courses) ? perfil.badge_courses : null, profile: perfil, hasPractice: !!perfil.last_practice_at,
         today: o.hoy || hoyStr(), freeLeft: plan === 'miembro' ? 99 : (o.limite ? 0 : 1) });
     } catch (e) { step = null; }
     if (!step) return recomendacion(null, plan, o);
@@ -167,6 +167,11 @@
       r.corto = 'tu primera práctica'; r.boton = { label: 'Empezar mi primera práctica', href: plan === 'miembro' ? ENL.planCorto : ENL.gratis };
     } else if (c && /^(first|lesson|finish|next|eval)$/.test(step.kind)) {
       var nom = '«' + corto(c.title) + '»', left = c.total - c.done;
+      if (step.kind === 'eval') {   // 15 dic 2026: igual que el Inicio (SiguientePaso con las insignias del perfil)
+        r.texto = 'Completaste las ' + c.total + ' lecciones del curso ' + nom + '. Solo te falta la evaluación para ganar tu insignia.';
+        r.corto = 'hacer la evaluación del curso ' + nom; r.boton = { label: 'Hacer la evaluación', href: step.href || ('academia.html#/curso/' + encodeURIComponent(c.id) + '/evaluacion') };
+        return r;
+      }
       if (step.kind === 'first') r.texto = 'Todavía no tengo ejercicios tuyos para saber qué te cuesta. Hoy ya usaste tus ejercicios gratis, pero puedes empezar el curso ' + nom + ': es gratis con tu cuenta y no gasta ejercicios.';
       else if (step.kind === 'finish') r.texto = 'Te recomiendo terminar el curso ' + nom + ': llevas ' + c.done + ' de ' + c.total + ' lecciones y te ' + (left === 1 ? 'falta 1' : 'faltan ' + left) + ' para la evaluación y su insignia.';
       else if (step.start) r.texto = 'Vas bien y no veo un tema que te esté costando de forma clara. Lo nuevo para hoy es empezar el curso ' + nom + ', el siguiente de tu ruta.';

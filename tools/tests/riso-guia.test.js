@@ -42,6 +42,12 @@ test('cuenta gratis con dificultad: reforzar ese tema con práctica GRATIS de es
   // «cuenta» (la página no sabe si es miembro) y sin perfil de miembro: igual que gratis
   assert.strictEqual(G.recomendacion(P(), 'cuenta', O).boton.href, 'practica.html?tema=do-does');
 });
+test('miembro con un curso terminado sin insignia: propone la evaluación, igual que el Inicio (badge_courses, 15 dic)', () => {
+  const base = { member: true, difficulties: [], academia_dificultades: [], days_since_practice: 0, courses: [{ course: 'wh', title: 'WH-QUESTIONS', lessons_done: 5, updated_at: '2026-12-15T10:00:00Z' }] };
+  const r = G.recomendacion(P(Object.assign({}, base, { badge_courses: [] })), 'miembro', O);
+  assert.strictEqual(r.kind, 'eval', JSON.stringify(r)); assert.ok(/evaluación/.test(r.texto)); assert.ok(/evaluacion/.test(r.boton.href)); sinRaya(r.texto);
+  assert.notStrictEqual(G.recomendacion(P(Object.assign({}, base, { badge_courses: ['wh'] })), 'miembro', O).kind, 'eval');
+});
 test('miembro con dificultad: sesión de ese tema en su Plan', () => {
   const r = G.recomendacion(P({ member: true }), 'miembro', O);
   assert.deepStrictEqual(r.boton, { label: 'Practicar Do y does', href: 'plan-estudio.html?tema=do-does&empezar=1' });
