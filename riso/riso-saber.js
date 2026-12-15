@@ -858,7 +858,7 @@
   function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
     var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
-    var cita = /[«"“]([^»"”]{2,140})[»"”]/.exec(raw) || /(?:^|\s)'([^']{6,140})'(?=\s|[?.!,]|$)/.exec(raw), en = tokEn(cita ? cita[1] : raw.replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
+    var cita = /[«"“]([^»"”]{2,140})[»"”]/.exec(raw) || /(?:^|\s)'([^']{6,140})'(?=\s|[?.!,]|$)/.exec(raw), en = tokEn(cita ? cita[1] : raw.replace(/[,;]?\s*¿?\s*(?:está|esta|es)\s+(?:bien|correcto|correcta)(?:\s+(?:dicho|decir|así|asi))?\s*\?*\s*$/i, '').replace(/^[^a-zA-Z]*?(?:(?:está|esta|es) (?:bien|correcto|correcta)(?: (?:decir|dicho))?|se dice|puedo decir|se puede decir)\s*/i, ''));
     var mejor = null, ms = 0, modo = '', numU = null;
     var esIngles = en.length >= 2 && (en.join(' ').match(/\b(i|you|he|she|it|we|they|is|are|am|do|does|did|the|a|an|my|have|has|can|to|of|in|on|at|for|people|this|that|was|were|me)\b/g) || []).length >= 1;
     // 1) frase en inglés
@@ -965,6 +965,13 @@
         var fb8 = finF(fr.slice(Math.max(0, fr.lastIndexOf(' ', r8.index - 2) + 1)).replace(/\b(can|could|should|must|will|would|may|might)\s+((?:(?:i|you|he|she|we|they|it)\s+)?)to\s+/, '$1 $2')).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
         var mal8 = r8[0], bien8 = r8[0].replace(/\s+to\s+/, ' ');
         return { texto: 'Casi. Después de «' + r8[1] + '» el verbo va directo, sin «to»: «' + bien8 + '», no «' + mal8 + '». Bien dicha: «' + fb8 + '»', tipo: 'regla', correcta: fb8 };
+      }
+      // 15 dic 2026: «I don't have some money» → en negativas va «any». No se marca «some of» ni los ofrecimientos («Don't you want some...?»).
+      var r10 = /\b(don't|doesn't|didn't|do not|does not|did not|haven't|hasn't|isn't|aren't|wasn't|weren't|can't|won't|never)\s+(?:(?:have|has|need|want|buy|eat|drink|see|get|know|find)\s+)?some\s+([a-z]+)/.exec(fr);
+      if (r10 && r10[2] !== 'of' && !/^(don't|won't|wouldn't|why don't|can't) (you|we)\b/.test(fr)) {
+        var fb10 = (fr.slice(0, r10.index).replace(/^(?:is (?:it|this) (?:correct|right|ok|okay)|correct|corrige)\s+/, '') + r10[0].replace(/\bsome\b/, 'any') + fr.slice(r10.index + r10[0].length)).replace(/\bi\b/g, 'I').replace(/^./, function (c) { return c.toUpperCase(); });
+        fb10 = fb10 + (/[.!?]$/.test(fb10) ? '' : '.');
+        return { texto: 'Casi. En frases negativas se usa «any», no «some»: «' + fb10 + '» «Some» va en frases afirmativas («I have some money.») y en ofrecimientos («Would you like some tea?»).', tipo: 'regla', correcta: fb10, tema: 'some-any' };
       }
       // «I am living here since 2020», «I live here for two years»: con since/for (tiempo que sigue hasta hoy) va el presente perfecto (9 dic 2026).
       var r9 = /\b(i am|i'm|i m|you are|we are|they are|he is|she is|it is)\s+([a-z]+ing)\b(.*?)\b(since|for)\b(.*)$/.exec(fr);

@@ -191,6 +191,11 @@ t('significado (inglés → español) y «qué significa gato»', () => { assert
 const LIB = [['I have 30 years', 1, /30 years old/], ['esta bien decir "I have 18 years"', 1, /18 years old/], ['como se dice tengo 45 años', 1, /45 years old/], ['she have a car', 13, /she has/],
   ['he is doctor, esta bien?', 5, /a doctor/], ['my father dont speak english', 65, /doesn't/], ['people is happy', 4, /people are/], ['I am agree', 11, /I agree/], ['how many years do you have?', 1, /How old/], ['can you give me an advice?', 94, /advice/]];
 for (const [q, n, re] of LIB) t('libro: ' + q, () => { const r = S.errorLibro(q); assert.ok(r && r.n === n && re.test(r.texto), q + ' -> ' + (r && r.n + ' ' + r.texto)); });
+t('regla some/any en negativas (15 dic): corrige y no confunde ofrecimientos, «some of» ni frases afirmativas', () => {
+  for (const q of ["I don't have some money, está bien?", "She doesn't need some help", "is it correct: we don't have some time"]) {
+    const r = S.errorLibro(q); assert.ok(r && r.tema === 'some-any' && /\bany\b/.test(r.correcta) && !/est bien|correct/i.test(r.correcta), q + ' -> ' + (r && r.texto)); }
+  for (const q of ["Don't you want some cake?", "I didn't like some of the songs", 'I have some money, está bien?']) { const r = S.errorLibro(q); assert.ok(!r || r.tema !== 'some-any', q + ' -> ' + (r && r.texto)); }
+});
 t('libro: frases correctas o ajenas no se «corrigen»', () => { for (const q of ['I have a car', 'I have two cats', 'como se dice gato', 'hola', 'she has a dog']) assert.strictEqual(S.errorLibro(q), null, q); });
 t('clases: preguntas frecuentes del Profe Leo', () => { assert.ok(/26/.test(S.clases('cuantas letras tiene el abecedario').texto)); assert.ok(/for|since/i.test(S.clases('cuando uso for y since').texto)); assert.strictEqual(S.clases('cuanto cuesta'), null); assert.strictEqual(S.clases('que significa however'), null); });
 t('clases: del tema a su explicación', () => { for (const [q, re] of [['para que sirve will', /will/i], ['cuando se pone the', /the/i], ['cuando uso much', /much/i]]) { const r = S.claseDeTema(S.temaDe(q), q); assert.ok(r && re.test(r.texto), q); } });
