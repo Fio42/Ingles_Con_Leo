@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261231e';
+  var d = document, V = '20261231f';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -183,6 +183,7 @@
     if (!root.RisoRepaso) saber = Promise.all([saber, cargar(BASE + 'riso-repaso.js?v=' + V).catch(function () {})]);   // opcional: repasar mis errores (sin IA)
     if (!root.RisoMemoria) saber = Promise.all([saber, cargar(BASE + 'riso-memoria.js?v=' + V).catch(function () {})]); // opcional: recuerda entre días (local, por cuenta)
     if (!root.RisoTiempos) saber = Promise.all([saber, cargar(BASE + 'riso-tiempos.js?v=' + V).catch(function () {})]);   // opcional: tiempos verbales sin IA (15 dic 2026)
+    if (!root.RisoTraductor) saber = Promise.all([saber, cargar(BASE + 'riso-traductor.js?v=' + V).catch(function () {})]);   // opcional: frases sencillas ES↔EN sin IA
     if (!root.RISO_CLASES) saber = Promise.all([saber, cargar(BASE + 'tutor/clases.js?v=' + V).catch(function () {})]);   // opcional: secciones exactas de las clases
     if (root.RisoTutor && root.RISO_CONOCIMIENTO) return saber;
     return Promise.all([saber, cargar(BASE + 'tutor/conocimiento.js?v=' + V).then(function () { return cargar(BASE + 'tutor/riso-tutor.js?v=' + V); })]);
@@ -632,9 +633,10 @@
     // responde aquí: sigue a las capas de siempre (con IA si la cuenta la tiene).
     var TT = (!P.ejercicio && !reintento && root.RisoTiempos && R0 && !R0.tienePII(t)) ? root.RisoTiempos : null;
     var tm = TT ? ((P.tiempoCtx && TT.seguimiento(t, P.tiempoCtx)) || TT.responder(t, { verboEspanol: root.RisoSaber && root.RisoSaber.verboEspanol })) : null;
+    if (!tm && TT && root.RisoTraductor) { var trd = root.RisoTraductor.responder(t); if (trd && !trd.noSe) tm = { texto: trd.texto, ej: trd.ej, tema: trd.tema, tiempo: null }; }
     if (tm && !tm.pendiente) {
       clearTimeout(timer); pensando.remove(); reposo();
-      P.tiempoCtx = { tiempo: tm.tiempo, pide: tm.pide || null, verbo: tm.verbo || null, usados: tm.usados || (tm.ej || []).map(function (e) { return e[0]; }) };
+      P.tiempoCtx = !tm.tiempo ? null : { tiempo: tm.tiempo, pide: tm.pide || null, verbo: tm.verbo || null, usados: tm.usados || (tm.ej || []).map(function (e) { return e[0]; }) };
       msgRiso({ capa: 2, texto: tm.texto, ej: tm.ej, ref: tm.ref, refTexto: tm.refTexto, metrica: { c: 'codigo', i: 'tiempo', t: tm.tema || '' } });
       if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, tm.texto);
       P.ocupado = false; ajustar(); return Promise.resolve();

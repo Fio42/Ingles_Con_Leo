@@ -1,5 +1,5 @@
 /* Batería 35 a ciegas FINAL (15 dic 2026, 14:45): escrita ANTES de correrla y SIN ajustar nada después, para medir la
-   precisión real. 30 preguntas cubiertas por el contenido del sitio + 10 no cubiertas (lo correcto es reconocer el límite). */
+   precisión real. 30 preguntas cubiertas por el contenido del sitio + 10 no cubiertas (lo correcto es reconocer el límite).    Actualizada el 15 dic 2026 (16:40): Leo aprobó los 5 tiempos pendientes; esas preguntas ahora deben responderse. */
 module.exports = [
   ['como se forma el presente continuo', /am|is|are/i],
   ['negativo en presente perfecto', /haven'?t|hasn'?t/i],
@@ -31,13 +31,13 @@ module.exports = [
   [['pasado simple', 'otro ejemplo'], /\./],
   [['que es el futuro con will', 'y en pasado?'], /pasado simple|ed|did/i],
   [['como se dice perro', 'y en plural?'], /dogs/i],
-  ['que es el futuro perfecto', /^nose\|/],
-  ['negativo en presente perfecto continuo', /^nose\|/],
+  ['que es el futuro perfecto', /will have/i],
+  ['negativo en presente perfecto continuo', /haven'?t been|hasn'?t been/i],
   ['explicame el condicional mixto', /^nose\||mixed|mixto/i],
   ['que es el estilo indirecto', /^nose\||reported|indirecto/i],
   ['como uso el subjuntivo en ingles', /^nose\||subjun/i],
   ['que es una oracion relativa', /^nose\||relativ|who|which/i],
-  ['diferencia entre futuro continuo y futuro simple', /^nose\|/],
+  ['diferencia entre futuro continuo y futuro simple', /futuro continuo.*futuro con will|futuro con will.*futuro continuo/i],
   ['que significa serendipity', /^nose\||serendip|casualidad/i],
   ['como se dice "si hubiera sabido no habria venido"', /^nose\||if I had known/i],
   ['que es la voz pasiva en futuro perfecto', /^nose\||pasiva|passive/i],

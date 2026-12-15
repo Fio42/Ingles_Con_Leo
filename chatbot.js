@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231e';
+  var RISO_V = '20261231f';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1820,7 +1820,8 @@
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
         window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),
         window.RISO_PRONUNCIACION ? true : cargarScript(b + 'tutor/pronunciacion.js?v=' + RISO_V).catch(function(){ return true; }),
-        window.RisoTiempos ? true : cargarScript(b + 'riso-tiempos.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: tiempos verbales sin IA (15 dic 2026)   // opcional: IPA (15 dic 2026)                  // opcional: respuestas escritas por el Profe Leo
+        window.RisoTiempos ? true : cargarScript(b + 'riso-tiempos.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: tiempos verbales sin IA (15 dic 2026)
+        window.RisoTraductor ? true : cargarScript(b + 'riso-traductor.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: frases sencillas ES↔EN sin IA (15 dic 2026)   // opcional: IPA (15 dic 2026)                  // opcional: respuestas escritas por el Profe Leo
         cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
@@ -2118,8 +2119,9 @@
         });
       }).catch(function(){ return false; });
     }
+    var ultimaQ = '';
     function responderLocal(q0){
-      return responderBase(q0).then(function(res){ return conPractica(conCerteza(res, q0), q0); });
+      return responderBase(q0).then(function(res){ res = conPractica(conCerteza(res, q0), q0); if(res && res.tipo !== 'nose' && !/^(y|e)\b/i.test(String(q0).trim())) ultimaQ = q0; return res; });
     }
     /* Certeza (15 dic 2026): si la pregunta nombra un tema gramatical concreto (mixed conditional, reported speech, subjuntivo,
        pasiva...) y la explicación elegida no habla de él, Riso AI no responde «lo más parecido»: reconoce que aún no lo
@@ -2231,6 +2233,13 @@
         }
         if(sg && sg.accion === 'tema' && ctxChat.temaObj){ var rt = S.recomendar(ctxChat.temaObj, plan); return { tipo:'tema', texto:rt.texto, links:rt.links, temaObj:ctxChat.temaObj }; }
         if(sg && sg.texto) q = sg.texto;
+        // Regla general de seguimiento (15 dic 2026): «plural de child» → «¿y de mouse?», «significado de awesome» → «¿y de cool?»:
+        // la misma pregunta anterior con el objeto nuevo. Solo si la anterior tenía la forma «<pregunta> de <objeto>».
+        if(!sg && ultimaQ && !R.tienePII(q0)){
+          var nY = S._int.norm(q0).replace(/\s*(por favor|porfa)$/, ''), mY = /^(?:y|e)\s+(?:de |del |con |para )?([a-z']+(?: [a-z']+)?)$/.exec(nY);
+          var mP = mY && /^(.*\b(?:de|del|of)\s+)(?:el |la |los |las |un |una )?[a-z']+(?: [a-z']+)?$/.exec(S._int.norm(ultimaQ));
+          if(mP && !/^(que|como|donde|cuando|por que|cual)\b/.test(mY[1])) q = mP[1] + mY[1];
+        }
         else if(/^(y|e)\s+(el\s+|la\s+)?(pasado|participio|gerundio|tercera persona|como|que|cual|cuando|conjuga)\b/i.test(q)) q = q.replace(/^(y|e)\s+(el\s+|la\s+)?/i, '');   // «y el gerundio de swim»: se entiende sola
         var n = R.norm(q), it = R.intencion(n, false), f = R.capaFiltro(q, n, it);
         if(f && SEGURIDAD[f.tipo]) return { tipo:'texto', texto:f.texto, filtro:f.tipo };
@@ -2324,10 +2333,18 @@
           if(sg2) return { tipo:'tutor', r:sg2, palabra:sg2.palabra, mas:sg2.mas };
           var tr = pii ? null : S.traducir(q);
           if(tr) return { tipo:'tutor', r:tr, palabra:tr.palabra, mas:tr.mas };
-          var lb = pii ? null : S.errorLibro(q);
+          var pideSignif = /^(que significa|que quiere decir|traduce|traduceme|como se traduce|que es en espanol)\b/.test(S._int.norm(q));   // pide traducir, no corregir
+          var lb = pii || pideSignif ? null : S.errorLibro(q);
           if(lb) return conLibro(lb, S, K, plan);
           var fs1 = pii || !S.fraseSimple ? null : S.fraseSimple(q);   // «cómo digo que trabajo en un hospital» (9 dic)
           if(fs1) return { tipo:'tutor', r:fs1, palabra:fs1.palabra };
+          // Frases sencillas español ↔ inglés con reglas (riso/riso-traductor.js, sin IA): solo si todo es seguro.
+          var trd = pii || !window.RisoTraductor ? null : window.RisoTraductor.responder(q0);
+          if(trd && trd.noSe && !trd.frase){ var ofT = plan !== 'miembro' && !membresiaOfrecida; if(ofT) membresiaOfrecida = true; var nsT = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofT }); S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'nose', texto:nsT.texto, links:nsT.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
+          if(trd && !trd.noSe){ var tTr = trd.tema && K.temas ? K.temas.filter(function(x){ return x.id === trd.tema; })[0] : null; var rTr = { tipo:'tutor', r:{ texto:trd.texto, ej:trd.ej, tipo:'traduccion', tema:trd.tema || null }, palabra:trd.palabra || null, intencion:'traduccion' }; return tTr ? conTema(rTr, tTr, plan) : rTr; }
+          // Una frase con un verbo conjugado («juega muy bien») no se traduce palabra por palabra: el «por partes» enseñaría algo falso.
+          var conVerbo = trd && trd.noSe && trd.frase && window.RisoTraductor.tieneVerbo && (function(){ var mF = /[«"“]([^»"”]+)[»"”]/.exec(q0); return window.RisoTraductor.tieneVerbo(mF ? mF[1] : S._int.norm(q0).replace(/^(como se dice|como digo|traduce|traduceme)\s+/, '')); })();
+          if(conVerbo){ var ofV = plan !== 'miembro' && !membresiaOfrecida; if(ofV) membresiaOfrecida = true; var nsV = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofV }); S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'nose', texto:nsV.texto, links:nsV.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
           var pp = pii || !S.porPartes ? null : S.porPartes(q);
           if(pp){ S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'tutor', r:pp }; }   // pista honesta; la frase completa se anota para aprenderla
           // Pronunciación y explicaciones: las fichas revisadas de Riso con un umbral más flexible (sin IA).

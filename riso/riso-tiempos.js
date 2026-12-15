@@ -18,7 +18,8 @@
 
   // Tiempos cuyo texto ya está aprobado (sale de una clase o ficha del glosario del sitio). Para encender uno nuevo,
   // Leo lo aprueba en el documento «Riso AI: conocimientos nuevos para aprobar» y se agrega su id aquí.
-  var APROBADOS = ['presente-simple', 'presente-continuo', 'presente-perfecto', 'pasado-simple', 'pasado-continuo', 'pasado-perfecto', 'futuro-will', 'futuro-going-to'];
+  var APROBADOS = ['presente-simple', 'presente-continuo', 'presente-perfecto', 'presente-perfecto-continuo', 'pasado-simple', 'pasado-continuo', 'pasado-perfecto', 'pasado-perfecto-continuo',
+    'futuro-will', 'futuro-going-to', 'futuro-continuo', 'futuro-perfecto', 'futuro-perfecto-continuo', 'resumen', 'estado'];   // los 6 últimos: aprobados por Leo el 15 dic 2026 15:19, con sus correcciones
 
   // ---------- Formas del verbo (reutiliza riso-tutor.js y la tabla de verbos del sitio) ----------
   function T() { return (root.RisoTutor && root.RisoTutor._int) || {}; }
@@ -29,7 +30,7 @@
     if (v === 'be') return { b: 'be', s: 'is', p: 'was', pp: 'been', g: 'being', es: 'ser, estar' };
     var f = irregular(v), t = T();
     var regular = !f && (K().regulares || []).indexOf(v) >= 0;
-    if (!f && !regular) return null;   // verbo que el sitio no tiene: no se inventan sus formas
+    if (!f && !regular && ESTADO.indexOf(v) < 0) return null;   // verbo que el sitio no tiene: no se inventan sus formas (los de estado son regulares)
     var p = f ? primera(f[1]) : (t.pasadoRegular ? t.pasadoRegular(v, K(), 'us') : v + 'ed');
     return { b: v, s: t.terceraPersona ? t.terceraPersona(v) : v + 's', p: p, pp: f ? primera(f[2]) : p, g: t.gerundio ? t.gerundio(v, K(), 'us') : v + 'ing', es: f ? f[3] : '' };
   }
@@ -87,13 +88,13 @@
       c: function (F) { return ['I have ' + F.pp + ' / she has ' + F.pp, 'I haven\'t ' + F.pp + ' / she hasn\'t ' + F.pp, 'Have you ' + F.pp + '? / Has she ' + F.pp + '?']; },
       pasado: 'pasado-perfecto', futuro: 'futuro-perfecto' },
     { id: 'presente-perfecto-continuo', n: 'presente perfecto continuo', en: 'present perfect continuous', tema: null, art: null,
-      clave: 'una acción que empezó en el pasado y sigue (o acaba de terminar), destacando cuánto tiempo lleva',
-      que: 'El presente perfecto continuo habla de una acción que empezó en el pasado y sigue ahora, o que acaba de terminar, y destaca cuánto tiempo lleva. Se forma con have o has + been + verbo con -ing.',
+      clave: 'una acción que empezó en el pasado y sigue, destacando cuánto tiempo lleva, o una actividad reciente cuyos efectos se notan ahora',
+      que: 'El presente perfecto continuo habla de una acción que empezó en el pasado y sigue ahora, destacando cuánto tiempo lleva (I have been studying for two years), y también de una actividad reciente cuyos efectos se notan ahora (I\'m tired because I have been running). Se forma con have o has + been + verbo con -ing.',
       forma: 'Afirmativa: sujeto + have / has been + verbo con -ing. Negativa: sujeto + haven\'t / hasn\'t been + verbo con -ing. Pregunta: Have / Has + sujeto + been + verbo con -ing.',
       neg: 'En negativo se usa haven\'t been o hasn\'t been + verbo con -ing: I haven\'t been sleeping well.',
       preg: 'Para preguntar, Have o Has va antes del sujeto: How long have you been studying English?',
       senales: 'for, since, how long, all day, lately',
-      ej: [['I have been studying English for two years.', 'Llevo dos años estudiando inglés.'], ['She has been working all day.', 'Ella ha estado trabajando todo el día.'], ['It hasn\'t been raining much lately.', 'No ha estado lloviendo mucho últimamente.'], ['How long have you been waiting?', '¿Cuánto tiempo llevas esperando?']],
+      ej: [['I have been studying English for two years.', 'Llevo dos años estudiando inglés.'], ['I\'m tired because I have been running.', 'Estoy cansado porque he estado corriendo.'], ['The street is wet. It has been raining.', 'La calle está mojada. Ha estado lloviendo.'], ['She has been working all day.', 'Ella ha estado trabajando todo el día.'], ['It hasn\'t been raining much lately.', 'No ha estado lloviendo mucho últimamente.'], ['How long have you been waiting?', '¿Cuánto tiempo llevas esperando?']],
       c: function (F) { return ['I have been ' + F.g + ' / she has been ' + F.g, 'I haven\'t been ' + F.g + ' / she hasn\'t been ' + F.g, 'Have you been ' + F.g + '? / Has she been ' + F.g + '?']; },
       pasado: 'pasado-perfecto-continuo', futuro: 'futuro-perfecto-continuo' },
     { id: 'pasado-simple', n: 'pasado simple', en: 'past simple', tema: 'pasado-regulares', art: 'articulo-pasado-simple.html',
@@ -168,7 +169,7 @@
       pasado: 'pasado-continuo', presente: 'presente-continuo' },
     { id: 'futuro-perfecto', n: 'futuro perfecto', en: 'future perfect', tema: null, art: null,
       clave: 'algo que ya habrá terminado antes de un momento del futuro',
-      que: 'El futuro perfecto habla de algo que ya habrá terminado antes de un momento del futuro, casi siempre con by (by Friday, by 2030). Se forma con will have + participio.',
+      que: 'El futuro perfecto habla de algo que ya habrá terminado antes de un momento del futuro, frecuentemente con by (by Friday, by 2030). Se forma con will have + participio.',
       forma: 'Afirmativa: sujeto + will have + participio. Negativa: sujeto + won\'t have + participio. Pregunta: Will + sujeto + have + participio.',
       neg: 'En negativo se usa won\'t have + participio: I won\'t have finished by then.',
       preg: 'Para preguntar, Will va antes del sujeto: Will you have finished by Friday?',
@@ -178,7 +179,7 @@
       pasado: 'pasado-perfecto', presente: 'presente-perfecto' },
     { id: 'futuro-perfecto-continuo', n: 'futuro perfecto continuo', en: 'future perfect continuous', tema: null, art: null,
       clave: 'cuánto tiempo llevará una acción en progreso al llegar un momento del futuro',
-      que: 'El futuro perfecto continuo dice cuánto tiempo llevará una acción en progreso cuando llegue un momento del futuro. Se forma con will have been + verbo con -ing. Es el menos usado de los 12 tiempos.',
+      que: 'El futuro perfecto continuo dice cuánto tiempo llevará una acción en progreso cuando llegue un momento del futuro. Se forma con will have been + verbo con -ing. Es uno de los menos usados de los 12 tiempos.',
       forma: 'Afirmativa: sujeto + will have been + verbo con -ing. Negativa: sujeto + won\'t have been + verbo con -ing. Pregunta: Will + sujeto + have been + verbo con -ing.',
       neg: 'En negativo se usa won\'t have been + verbo con -ing: By six, we won\'t have been waiting for long.',
       preg: 'Para preguntar, Will va antes del sujeto: How long will you have been living here by then?',
@@ -190,6 +191,12 @@
   var POR_ID = {}; TIEMPOS.forEach(function (t) { POR_ID[t.id] = t; });
   var RESUMEN = { id: 'resumen', ok: false,
     texto: 'En inglés se suelen enseñar 12 tiempos verbales: 3 momentos (presente, pasado y futuro) por 4 aspectos (simple, continuo, perfecto y perfecto continuo). Presente: simple (I work), continuo (I\'m working), perfecto (I have worked) y perfecto continuo (I have been working). Pasado: simple (I worked), continuo (I was working), perfecto (I had worked) y perfecto continuo (I had been working). Futuro: simple (I will work), continuo (I will be working), perfecto (I will have worked) y perfecto continuo (I will have been working). Además, going to (I\'m going to work) es muy común para planes. Para empezar, los más usados son el presente simple, el presente continuo, el pasado simple, el presente perfecto y el futuro.' };
+  // Verbos de estado (aclaración aprobada por Leo el 15 dic 2026): normalmente no van en formas continuas.
+  var ESTADO = ['know', 'like', 'love', 'hate', 'want', 'need', 'prefer', 'believe', 'understand', 'remember', 'mean', 'own', 'belong', 'seem', 'agree', 'depend', 'recognize', 'contain'];
+  var ESTADO_TEXTO = 'Los verbos de estado (know, like, love, want, need, believe, understand, belong...) hablan de lo que piensas, sientes, quieres o tienes, no de una acción, y normalmente no se usan en formas continuas: se dice I know, no I\'m knowing; I want a coffee, no I\'m wanting a coffee. Algunos cambian de significado: I have a car (tengo un carro) es estado, pero I\'m having lunch (estoy almorzando) es una acción.';
+  var ESTADO_EJ = [['I know the answer.', 'Sé la respuesta.'], ['She likes chocolate.', 'A ella le gusta el chocolate.'], ['I\'m having lunch.', 'Estoy almorzando.']];
+  function esContinuo(id) { return /continuo/.test(id); }
+  function notaEstado(v) { return ESTADO.indexOf(v) >= 0 ? ' Ojo: «' + v + '» es un verbo de estado y normalmente no se usa en forma continua; lo natural es el tiempo simple (I ' + v + ').' : ''; }
   function aprobado(id) { return APROBADOS.indexOf(id) >= 0; }
 
   // ---------- Entender la pregunta ----------
@@ -273,7 +280,7 @@
     if (pide === 'forma') return resp(t, 'Así se forma el ' + t.n + '. ' + t.forma, t.ej.slice(0, 1), { pide: 'forma', ref: seccion(t, /estructura|forma afirmativa|como se forma/) || enlace(t).ref });
     if (pide === 'uso') return resp(t, 'El ' + t.n + ' se usa para ' + t.clave + '. Palabras que suelen acompañarlo: ' + t.senales + '.', t.ej.slice(0, 2), { pide: 'uso', ref: seccion(t, /cuando|usos/) || enlace(t).ref });
     if (pide === 'ejemplos') { ej = ejemplosDe(t, ctx && ctx.usados); return resp(t, 'Ejemplos del ' + t.n + ':', ej.slice(0, 2), { pide: 'ejemplos', mas: ej.slice(2) }); }
-    return resp(t, t.que + ' ' + t.forma, t.ej.slice(0, 2), { pide: 'que', mas: t.ej.slice(2) });
+    return resp(t, t.que + ' ' + t.forma + (esContinuo(t.id) ? ' Los verbos de estado (know, want, like, believe...) normalmente no se usan en forma continua.' : ''), t.ej.slice(0, 2), { pide: 'que', mas: t.ej.slice(2) });
   }
   function diferencia(a, b) {
     if (!aprobado(a.id) || !aprobado(b.id)) return pendiente(!aprobado(a.id) ? a : b, 'comparado con el ' + (!aprobado(a.id) ? b.n : a.n));
@@ -282,15 +289,24 @@
   }
   function conjugar(t, F) {
     if (!aprobado(t.id)) return pendiente(t, 'conjugado');
-    var c = t.c(F);
-    return resp(t, '«' + F.b + '»' + (F.es ? ' (' + F.es + ')' : '') + ' en ' + t.n + '. Afirmativa: ' + c[0] + '. Negativa: ' + c[1] + '. Pregunta: ' + c[2], [], { pide: 'conjugar', verbo: F.b });
+    var c = t.c(F), fin = function (x) { return /[?.!]$/.test(x) ? x : x + '.'; };
+    if (esContinuo(t.id) && ESTADO.indexOf(F.b) >= 0 && aprobado('estado')) {
+      var simple = POR_ID[t.id.replace(/-continuo$/, '').replace(/^presente$/, 'presente-simple').replace(/^pasado$/, 'pasado-simple').replace(/^futuro$/, 'futuro-will')] || POR_ID['presente-simple'];
+      return resp(t, '«' + F.b + '» es un verbo de estado: normalmente no se usa en ' + t.n + '. Lo natural es el ' + simple.n + ': ' + simple.c(F)[0] + '. (La forma continua sería ' + c[0] + ', pero casi no se usa con este verbo.)', [], { pide: 'conjugar', verbo: F.b });
+    }
+    return resp(t, '«' + F.b + '»' + (F.es ? ' (' + F.es + ')' : '') + ' en ' + t.n + '. Afirmativa: ' + c[0] + '. Negativa: ' + c[1] + '. Pregunta: ' + fin(c[2]), [], { pide: 'conjugar', verbo: F.b });
   }
 
   // ---------- Corrección de errores frecuentes con tiempos (reglas) ----------
   var SUJ = '(i|you|we|they|he|she|it|my \\w+|the \\w+|\\w+)';
   var FIN_PASADO = /\b(yesterday|ago|last (night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|weekend)|in (19|20)\d\d|when i was)\b/;
-  function frase(q) { var m = /["“«']([^"”»']{3,120})["”»']/.exec(q); return (m ? m[1] : q).trim(); }
-  function pareceFraseIngles(s) { return /\b(i|you|we|they|he|she|it|my|the)\b/i.test(s) && /\b(have|has|had|did|didn'?t|does|doesn'?t|do|don'?t|am|is|are|was|were|will|won'?t)\b/i.test(s); }
+  function frase(q) {
+    var m = /["“«]([^"”»]{3,120})["”»]/.exec(q) || /(?:^|\s)'([^']{3,120})'(?:\s|$|[?.!])/.exec(q);
+    var s = (m ? m[1] : q).trim();
+    // «está bien I am knowing», «es correcto she don't work», «corrígeme: ...»: solo la frase en inglés
+    return s.replace(/^\s*[¿¡]?\s*(est[aá] bien( dicho)?|es correcto|esta correcto|est[aá] mal|se dice|se puede decir|corr[ií]ge(me)?( esto| esta frase)?|revisa( esta frase)?|como se corrige)\s*[:,]?\s*/i, '').trim();
+  }
+  function pareceFraseIngles(s) { return /\b(i|you|we|they|he|she|it|my|the)\b/i.test(s) && /\b(have|has|had|did|didn'?t|does|doesn'?t|do|don'?t|am|is|are|was|were|will|won'?t|i'm|you're|we're|they're|he's|she's|it's)\b/i.test(s); }
   function corregir1(s0) {
     var s = ' ' + s0.toLowerCase().replace(/[.!?]+$/, '').replace(/\b(do|does|did|is|are|was|were|have|has|wo|ca)nt\b/g, "$1n't") + ' ', m, F;
     // 1) have/has + pasado irregular (I have went → I have gone)
@@ -314,6 +330,10 @@
     if (m) { var b5 = baseDe(m[2]); var noPasiva = ['put', 'cut', 'set', 'let', 'hit', 'hurt', 'shut', 'cost', 'read', 'open', 'close', 'free', 'like', 'agree', 'want', 'need', 'know', 'mean'];
       if (b5 && b5.como === 'base' && noPasiva.indexOf(b5.v) < 0 && /\b(now|right now|at the moment|today|this week|every|when|while)\b|$/.test(s)) { F = formasDe(b5.v); if (F) return { mal: m[0].trim(), bien: m[1] + ' ' + F.g, t: /was|were/.test(m[1]) ? 'pasado-continuo' : 'presente-continuo',
         porque: 'Con am, is, are, was o were la acción en progreso lleva -ing: ' + m[1] + ' ' + F.g + '. Si es una rutina, usa el presente simple sin am, is ni are.' }; } }
+    // 7) Verbo de estado en forma continua (I'm knowing → I know, she is wanting → she wants)
+    m = /\b(i am|i'm|you are|you're|we are|we're|they are|they're|he is|he's|she is|she's|it is|it's) (knowing|wanting|liking|loving|hating|needing|preferring|believing|understanding|remembering|meaning|owning|belonging|seeming)\b/.exec(s);
+    if (m && aprobado('estado')) { var b7 = null; ESTADO.forEach(function (v) { if (!b7 && formasDe(v) && formasDe(v).g === m[2]) b7 = { v: v }; }); if (b7) { F = formasDe(b7.v); if (F) { var sj = m[1].replace(/'(m|re|s)$|\s(am|are|is)$/, ''); var ter = /^(he|she|it)$/.test(sj); return { mal: m[0], bien: sj + ' ' + (ter ? F.s : F.b), t: 'presente-simple',
+      porque: '«' + F.b + '» es un verbo de estado: normalmente no se usa en forma continua, sino en presente simple.' }; } } }
     // 6) Concordancia del auxiliar con el sujeto (they has → they have, he have → he has, we was → we were, she are → she is)
     var CONC = [[/\b(i|you|we|they) has\b/, 'has', 'have', 'Con I, you, we y they se usa have; has es solo para he, she e it.', 'presente-perfecto'],
       [/\b(he|she|it) have\b/, 'have', 'has', 'Con he, she e it se usa has, no have.', 'presente-perfecto'],
@@ -332,6 +352,7 @@
     var c = corregir1(s); if (!c) return null;
     s = s.replace(/\b(do|does|did|is|are|was|were|have|has|wo|ca)nt\b/gi, "$1n't");
     var t = POR_ID[c.t], correcta = s.replace(new RegExp(c.mal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), c.bien);
+    correcta = correcta.replace(/\bi\b/g, 'I').replace(/\bi'(m|ve|ll|d)\b/g, "I'$1");
     correcta = correcta.charAt(0).toUpperCase() + correcta.slice(1);
     var r = { texto: 'Casi. Lo correcto es «' + correcta.replace(/\s+$/, '') + '». ' + c.porque, ej: [], tipo: 'tiempo-correccion', tema: t.tema || null, tiempo: t.id, correcta: correcta, termino: correcta };
     var e = enlace(t); if (e.ref && aprobado(t.id)) { r.ref = e.ref; r.refTexto = e.refTexto; }
@@ -340,11 +361,50 @@
 
   var OTRO_TEMA = /\b(reported speech|estilo indirecto|discurso indirecto|voz pasiva|pasiva|passive|condicional|condicionales|conditional|subjuntivo|subjunctive|causativ|wish|ojala|modal|modales|would have|should have|must have|could have|relative|relativ)\b/;
   var RECURSO = /\b(curso|cursos|clase|clases|leccion|lecciones|video|videos|link|enlace|pagina|tienen|tienes|hay algun|donde (esta|estan|encuentro|veo|practico)|llevame|abre|abrir|ir a|libro|examen|evaluacion|constancia|insignia)\b/;
+  // ---------- ¿Qué tiempo es esta frase? (reglas de estructura) ----------
+  var DETS = /^(a|an|the|my|your|his|her|our|their|this|that|some|any|no|two|three|lunch|breakfast|dinner|fun|time|to)$/;
+  function tiempoDeFrase(s0) {
+    var s = ' ' + String(s0).toLowerCase().replace(/[.!?]+$/, '') + ' ', m;
+    if (/\b(will|'ll) have been \w+ing\b/.test(s)) return 'futuro-perfecto-continuo';
+    if ((m = /\b(will|'ll|won't) have (\w+)\b/.exec(s)) && !DETS.test(m[2])) return 'futuro-perfecto';
+    if (/\b(will|'ll|won't) be \w+ing\b/.test(s)) return 'futuro-continuo';
+    if (/\bhad been \w+ing\b/.test(s)) return 'pasado-perfecto-continuo';
+    if ((m = /\b(had|hadn't|'d) (already |just |never |ever )?(\w+)\b/.exec(s)) && !DETS.test(m[3]) && baseDe(m[3]) && /participio|ambos/.test(baseDe(m[3]).como)) return 'pasado-perfecto';
+    if (/\b(have|has|'ve|haven't|hasn't) been \w+ing\b/.test(s)) return 'presente-perfecto-continuo';
+    if ((m = /\b(have|has|'ve|haven't|hasn't) (already |just |never |ever |not )?(\w+)\b/.exec(s)) && !DETS.test(m[3]) && (m[3] === 'been' || (baseDe(m[3]) && /participio|ambos/.test(baseDe(m[3]).como)))) return 'presente-perfecto';
+    if (/\b(am|is|are|'m|'re|'s|isn't|aren't) (not )?going to \w+/.test(s)) return 'futuro-going-to';
+    if (/\b(am|is|are|'m|'re|isn't|aren't) (not )?\w+ing\b/.test(s)) return 'presente-continuo';
+    if (/\b(was|were|wasn't|weren't) (not )?\w+ing\b/.test(s)) return 'pasado-continuo';
+    if (/\b(will|'ll|won't) \w+/.test(s)) return 'futuro-will';
+    if (/\b(did|didn't)\b/.test(s)) return 'pasado-simple';
+    if ((m = /\b(had) (\w+)\b/.exec(s)) && DETS.test(m[2])) return 'pasado-simple';
+    if ((m = /\b(has|have) (\w+)\b/.exec(s)) && DETS.test(m[2]) && m[2] !== 'to') return 'presente-simple';
+    var ws = s.trim().split(' '); if (ws.length < 2) return null;
+    if (/^(do|does|don't|doesn't)$/.test(ws[0])) return 'presente-simple';
+    if (/^(did|didn't)$/.test(ws[0])) return 'pasado-simple';
+    var w = ws[1] === 'always' || ws[1] === 'never' || ws[1] === 'usually' ? ws[2] : ws[1];
+    if (/^(was|were)$/.test(w)) return 'pasado-simple';
+    if (/^(am|is|are|'m|do|does|don't|doesn't)$/.test(w)) return 'presente-simple';
+    var b = baseDe(w); if (!b) return null;
+    if (b.como === 'pasado' || (b.como === 'ambos' && /ed$/.test(w))) return 'pasado-simple';
+    if (b.como === 'base' || b.como === 'tercera') return 'presente-simple';
+    return null;
+  }
+  function queTiempo(q) {
+    var n = norm(q), m = /^(?:y )?(?:en )?(?:que|cual|q) tiempo(?: verbal)? (?:es|esta|seria|usa)(?: la frase| esta frase| esto)?\s+(.+)$|^(?:en )?que tiempo esta (?:la frase )?(.+)$/.exec(n);
+    if (!m) return null;
+    var fr = frase(q); if (!/^[a-z' ]+$/i.test(fr.replace(/[.!?,]/g, '')) || fr.split(' ').length < 2) fr = (m[1] || m[2]);
+    var id = tiempoDeFrase(fr); if (!id) return null;
+    var tt = POR_ID[id];
+    return resp(tt, '«' + fr.replace(/^./, function (c) { return c.toUpperCase(); }) + '» está en ' + tt.n + '. ' + tt.forma.split('. ')[0] + '.', [], { pide: 'que-tiempo' });
+  }
+
   // ---------- Entrada principal ----------
   // ctx (opcional): { verbo } para «conjuga X», y RisoSaber.verboEspanol para verbos en español.
   function responder(q, o) {
     o = o || {};
     var n0 = norm(q); if (!n0 || n0.length > 160) return null;
+    var qt = queTiempo(q); if (qt) return qt;
     var cr = correccion(q); if (cr) return cr;
     // Preguntas por los recursos del sitio («¿tienen curso de pasado simple?», «link de la clase del presente perfecto»):
     // las responde el resto de Riso con el curso, la clase o la práctica.
@@ -366,13 +426,16 @@
       var mt = /\b(?:conjuga(?:r|me)?|conjugacion de)\s+(?:el\s+)?(?:verbo\s+)?([a-z]{2,15})\b/.exec(n), vt = mt ? mt[1] : null;
       if (vt && o.verboEspanol) { var vte = o.verboEspanol('conjuga ' + vt); if (vte && vte.en) vt = vte.en.split(' ')[0]; }
       var Ft = vt ? formasDe(vt) : null; if (!Ft) return null;
-      var lineas = APROBADOS.map(function (id) { var tt = POR_ID[id]; return tt.n.charAt(0).toUpperCase() + tt.n.slice(1) + ': ' + tt.c(Ft)[0].split(' / ')[0]; });
+      var lineas = APROBADOS.filter(function (id) { return POR_ID[id]; }).map(function (id) { var tt = POR_ID[id]; return tt.n.charAt(0).toUpperCase() + tt.n.slice(1) + ': ' + tt.c(Ft)[0].split(' / ')[0]; });
       return { texto: '«' + Ft.b + '»' + (Ft.es ? ' (' + Ft.es + ')' : '') + ' con I en los tiempos más usados. ' + lineas.join('. ') + '. Si quieres uno en negativo o en pregunta, dime cuál.', ej: [], tipo: 'tiempo', tema: null, verbo: Ft.b, ref: 'articulo-verbos-irregulares.html', refTexto: 'Verbos irregulares' };
     }
     var pide = null; ['diferencia', 'conjugar', 'negativo', 'pregunta', 'forma', 'uso', 'ejemplos'].some(function (k) { if (PIDE[k].test(n)) { pide = k; return true; } return false; });
     if (!ts.length) {
       // «¿cuántos tiempos verbales hay?», «lista de tiempos verbales» (sin un tiempo concreto)
-      if (PIDE.lista.test(n) && !PIDE.ejercicios.test(n)) return pendiente(null);
+      if (PIDE.lista.test(n) && !PIDE.ejercicios.test(n)) return aprobado('resumen') ? { texto: RESUMEN.texto, ej: [], tipo: 'tiempo', tema: null, tiempo: 'presente-simple', pide: 'lista' } : pendiente(null);
+      // Verbos de estado: «¿qué son los verbos de estado?», «stative verbs», «¿por qué no se dice I'm knowing?»
+      if (aprobado('estado') && /\b(verbos? de estado|stative verbs?|state verbs?|verbos estativos|non continuous verbs)\b|\b(i'?m|i am|is|are) (knowing|wanting|liking|loving|needing|believing|understanding|owning|belonging)\b.*\b(por que|porque|se puede|esta bien|correcto)\b|\b(por que|porque) no se (dice|puede decir)\b.*\b(knowing|wanting|liking|needing|understanding)\b/.test(n))
+        return { texto: ESTADO_TEXTO, ej: ESTADO_EJ.slice(0, 2), tipo: 'tiempo', tema: 'presente-continuo', tiempo: 'presente-continuo', pide: 'estado' };
       // Sueltos solo con una forma pedida: «negativo en pasado», «preguntas en presente con he», «conjuga eat en futuro».
       if (pide && /^(negativo|pregunta|forma|conjugar)$/.test(pide) && !/\b(de|del) (verbo )?[a-z]+$/.test(n)) {
         for (var i = 0; i < SUELTOS.length; i++) if (SUELTOS[i][1].test(n)) { ts = [SUELTOS[i][0]]; break; }
@@ -434,7 +497,7 @@
     return explicar(t, que, c);
   }
 
-  var api = { responder: responder, seguimiento: seguimiento, correccion: correccion, formasDe: formasDe, baseDe: baseDe, tiemposEn: function (q) { return tiemposEn(corregir(norm(q))); },
+  var api = { responder: responder, seguimiento: seguimiento, correccion: correccion, tiempoDeFrase: tiempoDeFrase, formasDe: formasDe, baseDe: baseDe, tiemposEn: function (q) { return tiemposEn(corregir(norm(q))); },
     TIEMPOS: TIEMPOS, RESUMEN: RESUMEN, APROBADOS: APROBADOS, aprobado: aprobado };
   root.RisoTiempos = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

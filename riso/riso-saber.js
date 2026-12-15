@@ -1116,7 +1116,9 @@
       if (hallado) { var eh = hallado.e; return { texto: 'Casi. Lo correcto es «' + eh[3] + '» y no «' + eh[2] + '». ' + eh[5] + (eh[6] ? ' Truco: ' + eh[6] : ''), ej: [[eh[3], eh[4]]], tipo: 'libro', n: eh[0], capitulo: eh[1], correcta: eh[3] }; }
     }
     // Falsos amigos: «embarrassed es embarazada?», «library es libreria?», «actually significa actualmente?».
-    if (/\b(es|significa|quiere decir|seria|equivale a)\b/.test(n)) {
+    // Solo cuando se pregunta por una palabra («¿embarrassed es embarazada?»), no por el significado de una frase completa
+    // («¿qué significa "I lost my keys"?», 15 dic 2026): ahí el alumno no confundió nada.
+    if (/\b(es|significa|quiere decir|seria|equivale a)\b/.test(n) && n.split(' ').length <= 6 && !/[«"“][^»"”]*\b(i|you|he|she|we|they|it)\b[^»"”]*\s\w+\s\w+/i.test(raw)) {
       var palabras = n.split(' '), ff = null;
       ix.l.forEach(function (x) { if (!ff && x.e[1] === 'Palabras confundidas' && x.malas.some(function (w) { return w.length > 3 && palabras.indexOf(w) >= 0 && palabras.indexOf(w) < palabras.length - 1; })) ff = x; });
       if (ff) { var ef = ff.e; return { texto: 'Ojo, es un falso amigo. ' + ef[5] + ' Por ejemplo: «' + ef[3] + '» (' + ef[4] + ') y no «' + ef[2] + '».' + (ef[6] ? ' Truco: ' + ef[6] : ''), ej: [[ef[3], ef[4]]], tipo: 'libro', n: ef[0], capitulo: ef[1], correcta: ef[3] }; }

@@ -17,10 +17,18 @@ const nombres = { 'presente-simple': ['presente simple', 'present simple', 'el p
 for (const id in nombres) for (const nm of nombres[id]) for (const pre of ['que es el ', 'explicame el ', 'como se forma el ', 'negativo en ', 'preguntas en ']) {
   t(pre + nm, () => { const x = r(pre + nm); assert.ok(x, 'sin respuesta'); assert.strictEqual(x.tiempo, id, 'respondió ' + x.tiempo); });
 }
-// 2) Lo que no está aprobado no se explica (honestidad)
+// 2) Los 6 conocimientos aprobados por Leo (15 dic) se explican, con sus correcciones
 for (const id of ['presente-perfecto-continuo', 'pasado-perfecto-continuo', 'futuro-continuo', 'futuro-perfecto', 'futuro-perfecto-continuo'])
-  t('pendiente ' + id, () => { const x = r('que es el ' + nombres[id][0]); assert.ok(x.pendiente, 'debía estar pendiente'); assert.ok(/no tengo una respuesta precisa/.test(x.texto)); });
-t('resumen pendiente', () => assert.ok(r('cuantos tiempos verbales hay en ingles').pendiente));
+  t('aprobado ' + id, () => { const x = r('que es el ' + nombres[id][0]); assert.ok(!x.pendiente && x.tiempo === id, 'no explica'); });
+t('resumen aprobado', () => { const x = r('cuantos tiempos verbales hay en ingles'); assert.ok(!x.pendiente && /12 tiempos/.test(x.texto)); });
+t('PPC con efectos visibles', () => assert.ok(/efectos se notan/.test(r('que es el presente perfecto continuo').texto)));
+t('futuro perfecto: frecuentemente con by', () => assert.ok(/frecuentemente con by/.test(r('que es el futuro perfecto').texto)));
+t('FPC: uno de los menos usados', () => assert.ok(/uno de los menos usados/.test(r('que es el futuro perfecto continuo').texto)));
+t('verbos de estado', () => assert.ok(/no se usan en formas continuas/.test(r('que son los verbos de estado').texto)));
+t('estado en continuo', () => assert.ok(/verbo de estado/.test(r('conjuga know en presente continuo').texto)));
+t('corrige I am knowing', () => assert.ok(/I know the answer/.test(T.correccion('esta bien I am knowing the answer').texto)));
+t('corrige I\'m liking', () => assert.ok(/I like this song/.test(T.correccion("I'm liking this song").texto)));
+t('I\'m having lunch es correcto', () => assert.ok(!T.correccion("I'm having lunch")));
 // 3) Conjugación correcta (irregulares y regulares)
 const cj = [['conjuga go en presente perfecto', /I have gone \/ she has gone/], ['conjuga eat en pasado simple', /I ate/], ['conjuga study en presente simple', /she studies/],
   ['conjuga play en pasado continuo', /I was playing/], ['conjuga write en futuro con will', /I will write/], ['conjuga swim en presente continuo', /swimming/],
@@ -55,4 +63,59 @@ t('negativo con verbo', () => assert.ok(/haven't eaten/.test(S('y en negativo?',
 t('seguimiento suelto no aplica', () => assert.strictEqual(S('cuanto cuesta', { tiempo: 'presente-simple' }), null));
 // 8) Sin rayas largas en los textos
 T.TIEMPOS.forEach(x => t('sin raya ' + x.id, () => assert.ok(!/—/.test(JSON.stringify(x)))));
+
+// 9) Verificación completa de los 12 tiempos (15 dic 2026): formas correctas con un oráculo escrito a mano
+const V = { work: ['works', 'worked', 'worked', 'working'], go: ['goes', 'went', 'gone', 'going'], eat: ['eats', 'ate', 'eaten', 'eating'], study: ['studies', 'studied', 'studied', 'studying'],
+  stop: ['stops', 'stopped', 'stopped', 'stopping'], write: ['writes', 'wrote', 'written', 'writing'], have: ['has', 'had', 'had', 'having'], make: ['makes', 'made', 'made', 'making'],
+  swim: ['swims', 'swam', 'swum', 'swimming'], watch: ['watches', 'watched', 'watched', 'watching'], try: ['tries', 'tried', 'tried', 'trying'], buy: ['buys', 'bought', 'bought', 'buying'] };
+const ORACULO = {
+  'presente-simple': (b, f) => [`I ${b} / she ${f[0]}`, `I don't ${b} / she doesn't ${b}`, `Do you ${b}? / Does she ${b}?`],
+  'presente-continuo': (b, f) => [`I'm ${f[3]} / she's ${f[3]}`, `I'm not ${f[3]} / she isn't ${f[3]}`, `Are you ${f[3]}? / Is she ${f[3]}?`],
+  'presente-perfecto': (b, f) => [`I have ${f[2]} / she has ${f[2]}`, `I haven't ${f[2]} / she hasn't ${f[2]}`, `Have you ${f[2]}? / Has she ${f[2]}?`],
+  'presente-perfecto-continuo': (b, f) => [`I have been ${f[3]} / she has been ${f[3]}`, `I haven't been ${f[3]} / she hasn't been ${f[3]}`, `Have you been ${f[3]}? / Has she been ${f[3]}?`],
+  'pasado-simple': (b, f) => [`I ${f[1]} / she ${f[1]}`, `I didn't ${b} / she didn't ${b}`, `Did you ${b}? / Did she ${b}?`],
+  'pasado-continuo': (b, f) => [`I was ${f[3]} / they were ${f[3]}`, `I wasn't ${f[3]} / they weren't ${f[3]}`, `Were you ${f[3]}? / Was she ${f[3]}?`],
+  'pasado-perfecto': (b, f) => [`I had ${f[2]} / she had ${f[2]}`, `I hadn't ${f[2]} / she hadn't ${f[2]}`, `Had you ${f[2]}? / Had she ${f[2]}?`],
+  'pasado-perfecto-continuo': (b, f) => [`I had been ${f[3]} / she had been ${f[3]}`, `I hadn't been ${f[3]} / she hadn't been ${f[3]}`, `Had you been ${f[3]}? / Had she been ${f[3]}?`],
+  'futuro-will': (b, f) => [`I will ${b} / she will ${b}`, `I won't ${b} / she won't ${b}`, `Will you ${b}? / Will she ${b}?`],
+  'futuro-going-to': (b, f) => [`I'm going to ${b} / she's going to ${b}`, `I'm not going to ${b} / she isn't going to ${b}`, `Are you going to ${b}? / Is she going to ${b}?`],
+  'futuro-continuo': (b, f) => [`I will be ${f[3]} / she will be ${f[3]}`, `I won't be ${f[3]} / she won't be ${f[3]}`, `Will you be ${f[3]}? / Will she be ${f[3]}?`],
+  'futuro-perfecto': (b, f) => [`I will have ${f[2]} / she will have ${f[2]}`, `I won't have ${f[2]} / she won't have ${f[2]}`, `Will you have ${f[2]}? / Will she have ${f[2]}?`],
+  'futuro-perfecto-continuo': (b, f) => [`I will have been ${f[3]} / she will have been ${f[3]}`, `I won't have been ${f[3]} / she won't have been ${f[3]}`, `Will you have been ${f[3]}? / Will she have been ${f[3]}?`]
+};
+for (const id in ORACULO) for (const b in V) t('oráculo ' + id + ' ' + b, () => {
+  const tt = T.TIEMPOS.find(x => x.id === id), F = T.formasDe(b); assert.ok(F, 'sin formas'); assert.deepStrictEqual(tt.c(F), ORACULO[id](b, V[b]));
+});
+// Cada tiempo responde qué es, forma, negativo, pregunta, uso y ejemplos; y sus ejemplos usan ese tiempo.
+const MARCA = { 'presente-simple': /^(?!.*\b(am|is|are|was|were|have|has|had|will|'ll|did|been)\b)|\b(do|does|don't|doesn't)\b/i, 'presente-continuo': /\b(am|is|are|'m|'re|'s|aren't|isn't)\b.*ing\b/i,
+  'presente-perfecto': /\b(have|has|'ve|haven't|hasn't)\b/i, 'presente-perfecto-continuo': /\b(have|has|haven't|hasn't)\b.*\bbeen\b.*ing\b/i, 'pasado-simple': /ed\b|\b(went|bought|didn't|did|was|were)\b/i,
+  'pasado-continuo': /\b(was|were|wasn't|weren't)\b.*ing\b/i, 'pasado-perfecto': /\bhad\b/i, 'pasado-perfecto-continuo': /\bhad\b.*\bbeen\b.*ing\b/i, 'futuro-will': /\b(will|'ll|won't)\b/i,
+  'futuro-going-to': /\bgoing to\b/i, 'futuro-continuo': /\b(will|'ll|won't)\b.*\bbe\b.*ing\b/i, 'futuro-perfecto': /\b(will|won't)\b.*\bhave\b/i, 'futuro-perfecto-continuo': /\bwill have been\b.*ing\b/i };
+for (const tt of T.TIEMPOS) {
+  for (const pide of ['que es el', 'como se forma el', 'negativo en', 'pregunta en', 'cuando se usa el', 'ejemplos del'])
+    t(pide + ' ' + tt.n, () => { const x = r(pide + ' ' + tt.n); assert.ok(x && !x.pendiente && x.tiempo === tt.id, x ? x.tiempo : 'null'); });
+  tt.ej.forEach(e => t('ejemplo de ' + tt.id + ': ' + e[0], () => { assert.ok(MARCA[tt.id].test(e[0])); assert.ok(e[1] && e[1].length > 3, 'sin traducción'); }));
+  t('negativo con ejemplo ' + tt.id, () => { const x = r('negativo en ' + tt.n); assert.ok(/n't|not/.test(x.texto)); });
+  t('pregunta ' + tt.id, () => { const x = r('pregunta en ' + tt.n); assert.ok(/antes del sujeto|al principio|Para preguntar/.test(x.texto)); });
+}
+// Diferencias entre cualquier par (excepto will vs going to, que responde la ficha aprobada del sitio)
+const ids = T.TIEMPOS.map(x => x.id);
+for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+  const a = T.TIEMPOS[i], b = T.TIEMPOS[j]; if ((a.id === 'futuro-will' && b.id === 'futuro-going-to')) continue;
+  t('diferencia ' + a.id + ' / ' + b.id, () => { const x = r('diferencia entre ' + a.n + ' y ' + b.n); assert.ok(x && !x.pendiente && x.texto.includes(a.n) && x.texto.includes(b.n), x ? x.texto.slice(0, 60) : 'null'); });
+}
+// Seguimientos para cada tiempo
+for (const tt of T.TIEMPOS) for (const q of ['y en negativo?', 'y en pregunta?', 'otro ejemplo', 'por que?', 'como se forma'])
+  t('seguimiento ' + tt.id + ' ' + q, () => { const x = T.seguimiento(q, { tiempo: tt.id, usados: [] }); assert.ok(x && !x.pendiente, 'null'); });
+for (const tt of T.TIEMPOS) for (const k of ['pasado', 'presente', 'futuro']) if (tt[k])
+  t('y en ' + k + ' desde ' + tt.id, () => { const x = T.seguimiento('y en ' + k + '?', { tiempo: tt.id, verbo: 'work' }); assert.ok(x && x.tiempo === tt[k], x ? x.tiempo : 'null'); });
+
+// 10) ¿Qué tiempo es esta frase?
+const QT = [['I will have finished', 'futuro-perfecto'], ['I had a car', 'pasado-simple'], ['I had eaten', 'pasado-perfecto'], ['she has a dog', 'presente-simple'], ['she has eaten', 'presente-perfecto'],
+  ['I have been there', 'presente-perfecto'], ['They are going to travel', 'futuro-going-to'], ['I was sleeping', 'pasado-continuo'], ['He works here', 'presente-simple'], ['We went home', 'pasado-simple'],
+  ['I will call you', 'futuro-will'], ['I have been working', 'presente-perfecto-continuo'], ['By June I will have been living here', 'futuro-perfecto-continuo'], ['I had been waiting', 'pasado-perfecto-continuo'],
+  ['Do you like it?', 'presente-simple'], ['Did you see it?', 'pasado-simple'], ['She will be working', 'futuro-continuo']];
+QT.forEach(([s, id]) => t('qué tiempo: ' + s, () => assert.strictEqual(T.tiempoDeFrase(s), id)));
+t('qué tiempo es (pregunta)', () => assert.ok(/futuro perfecto/.test(r('que tiempo es "I will have finished"').texto)));
+
 console.log(ok + ' ok, ' + mal + ' fallan'); process.exit(mal ? 1 : 0);
