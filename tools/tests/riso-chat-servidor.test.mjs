@@ -412,6 +412,9 @@ await test('tiempos: si la primera respuesta inválida fue rápida, el segundo i
   assert.ok(m.indexOf('Sobre el alumno') >= 0 && m.indexOf('Sobre el alumno') < m.indexOf('Pregunta del alumno'), 'el perfil va antes de la pregunta')
   assert.ok(estimarNeuronas(construirMensajes('¿Cuándo uso the?', [], null, false, r)) < 90, 'costo acotado con perfil')
   assert.ok(construirMensajes('¿Cuándo uso the?', [], null)[1].content.indexOf('Sobre el alumno') < 0, 'sin perfil, igual que antes')
+  const ra = resumenAlumno({ level: 'medio', difficulties: [{ label: 'Comparativos', fails: 3 }], academia_dificultades: [{ label: 'Comparativos', errores: 9 }, { label: 'Pasado simple (verbos regulares)', errores: 22 }, { label: 'Uno', errores: 1 }] })
+  assert.ok(/Academia falla sobre todo en: Pasado simple \(verbos regulares\)\./.test(ra) && !/Uno/.test(ra), 'errores de la Academia: sin repetir temas ni 1 solo error')
+  assert.ok(/Academia/.test(resumenAlumno({ academia_dificultades: [{ label: 'To be', errores: 4 }] })), 'solo con errores de la Academia también adapta')
   console.log('ok perfil del alumno en Riso AI')
 }
 console.log('\n' + p + ' ok, ' + f + ' fallos'); process.exit(f ? 1 : 0)

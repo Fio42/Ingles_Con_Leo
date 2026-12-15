@@ -216,9 +216,15 @@ export function resumenAlumno(lp) {
   const dif = (Array.isArray(lp.difficulties) ? lp.difficulties : [])
     .filter(d => d && typeof d.label === 'string' && Number(d.fails) >= 2)
     .slice(0, 3).map(d => d.label.replace(/[«»\n]/g, '').slice(0, 60))
-  if (!nivel && !dif.length) return ''
+  // 15 dic 2026: errores sin corregir de las lecciones de la Academia (learning_profile.academia_dificultades), sin repetir temas.
+  const vistos = new Set(dif.map(x => x.toLowerCase()))
+  const acad = (Array.isArray(lp.academia_dificultades) ? lp.academia_dificultades : [])
+    .filter(d => d && typeof d.label === 'string' && Number(d.errores) >= 2)
+    .map(d => d.label.replace(/[«»\n]/g, '').slice(0, 60)).filter(l => !vistos.has(l.toLowerCase())).slice(0, 2)
+  if (!nivel && !dif.length && !acad.length) return ''
   return 'Sobre el alumno (solo para adaptar la explicación; no lo menciones si no conecta directamente con su pregunta y nunca digas que tienes datos suyos): ' +
     (nivel ? `nivel ${nivel}.` : '') + (dif.length ? ` Temas que le están costando: ${dif.join('; ')}.` : '') +
+    (acad.length ? ` En las lecciones de la Academia falla sobre todo en: ${acad.join('; ')}.` : '') +
     (nivel === 'principiante' ? ' Usa frases muy cortas y vocabulario básico en los ejemplos.' : '')
 }
 export function construirMensajes(pregunta, historial, ctx, insistencia, alumno) {
