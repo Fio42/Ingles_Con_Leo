@@ -172,6 +172,12 @@ P: tienen libro
 P: venden libro
 P: libro de ingles
 P: libro del profe leo
+P: de que trata el libro
+P: que es el libro de los 100 errores
+P: libro de los 100 errores comunes
+P: que trae el libro
+P: donde compro el libro
+P: como compro el libro
 R: Sí: el Profe Leo tiene el libro «100 errores comunes en inglés», en PDF, con la explicación y un truco para cada error.
 L: Ver el libro | libro-100-errores-comunes-ingles.html
 

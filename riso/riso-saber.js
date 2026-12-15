@@ -653,11 +653,11 @@
 
 
   // ---------- 4g. Verbos en español («pasado de comer», «conjuga dormir») y significado de palabras en inglés ----------
-  var PIDE_VERBO = /^(?:(?:oye|hola|riso)\s+)*(?:(?:cual es |como es |dime )?(?:el )?(pasado|participio|gerundio|presente|tercera persona)(?: simple| perfecto| pasado)? (?:de|del verbo) |(?:conjuga(?:me)?|conjugacion de|como se conjuga|como conjugo|formas de) (?:el verbo )?)([a-z]+(?: [a-z]+)?)(?: en ingles)?$|^([a-z]+(?: [a-z]+)?) en (pasado|participio|gerundio)(?: en ingles)?$/;
+  var PIDE_VERBO = /^(?:(?:oye|hola|riso)\s+)*(?:(?:cual es |como es |dime )?(?:el )?(pasado|participio|gerundio|presente|tercera persona)(?: simple| perfecto| pasado)? (?:de|del verbo) |(?:conjuga(?:me)?|conjugacion de|como se conjuga|como conjugo|formas de) (?:el verbo )?)([a-z]+(?: [a-z]+)?)(?: en (pasado|participio|gerundio|presente))?(?: en ingles)?$|^([a-z]+(?: [a-z]+)?) en (pasado|participio|gerundio)(?: en ingles)?$/;   // «conjuga ir en pasado» (15 dic 2026)
   function verboEspanol(q, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
     var n = norm(q), m = PIDE_VERBO.exec(n); if (!m) return null;
-    var pide = m[1] || m[4] || 'todo', es = (m[2] || m[3] || '').trim();
+    var pide = m[1] || m[3] || m[5] || 'todo', es = (m[2] || m[4] || '').trim();
     if (!/(ar|er|ir|arse|erse|irse)$/.test(es.split(' ')[0])) return null;   // solo infinitivos en español
     for (var i = 0; i < dic.length; i++) {
       var d = dic[i]; if (d[0] !== es || !d[4]) continue;

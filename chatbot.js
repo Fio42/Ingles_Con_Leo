@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261230b';
+  var RISO_V = '20261231a';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1377,6 +1377,7 @@
       body.appendChild(row);
       row.querySelector('.leobot-avatar').innerHTML = buildAvatarHtml();
       scrollToBottom();
+      return row;
     }
 
     function addUserBubble(label){
@@ -2322,8 +2323,50 @@
       (r.ej || []).slice(0, 2).forEach(function(e){ if(e && e[0]) h += '<br><br><em>' + escapeHtmlLite(e[0]) + '</em>' + (e[1] ? '<br>' + escapeHtmlLite(e[1]) : ''); });
       return h;
     }
+    function intencionDe(res){ return (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')).toString().slice(0, 40); }
     function medir(res){
-      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { personal: res.personal ? 1 : 0, practica: (res.links || []).some(function(l){ return l.practica; }) ? 1 : 0, resultado: res.tipo, nodo: res.nodo || '', intencion: (res.intencion || res.filtro || (res.temaObj && res.temaObj.id) || (res.r && res.r.tipo) || (res.ingles ? 'ingles' : '')) .toString().slice(0, 40), plan: accountPlan() }); }catch(e){}
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_chat_local', { personal: res.personal ? 1 : 0, practica: (res.links || []).some(function(l){ return l.practica; }) ? 1 : 0, resultado: res.tipo, nodo: res.nodo || '', intencion: intencionDe(res), plan: accountPlan() }); }catch(e){}
+      rpcRiso('riso_contar', { p_resultado: res.tipo, p_intencion: intencionDe(res) });
+    }
+    /* Medición en Supabase (15 dic 2026): cuántas respuestas da Riso sin IA y cuántas no supo, sin el texto ni datos de la
+       cuenta (riso_contar); el plan lo decide el servidor. Con sesión, el servidor anota además que ese alumno usó a Riso ese
+       día (solo un número), para comparar activación, retención y conversión en el reporte semanal. Nunca espera la respuesta;
+       si la función no existe (404) se apaga para esta página. */
+    var medirOff = false;
+    function rpcRiso(fn, args){
+      if(medirOff) return;
+      try{
+        if(typeof LeoBackend !== 'undefined' && LeoBackend.isConfigured && LeoBackend.isConfigured() && sessionCache && LeoBackend.getClient){
+          var cl = LeoBackend.getClient();
+          if(cl && cl.rpc){ Promise.resolve(cl.rpc(fn, args)).then(function(r){ if(r && r.error && /PGRST202|404/.test(String(r.error.code || r.error.status || ''))) medirOff = true; }, function(){}); return; }
+        }
+        if(typeof SUPABASE_URL === 'undefined' || typeof SUPABASE_ANON_KEY === 'undefined' || typeof fetch !== 'function') return;
+        fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method:'POST', keepalive:true,
+          headers:{ apikey:SUPABASE_ANON_KEY, Authorization:'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type':'application/json' },   // eslint-disable-line no-undef
+          body:JSON.stringify(args) }).then(function(r){ if(r && r.status === 404) medirOff = true; }, function(){});
+      }catch(e){}
+    }
+    /* «¿Te ayudó?» bajo las respuestas de inglés sin IA (15 dic 2026). 👍 solo suma; 👎 guarda la pregunta y la respuesta,
+       limpias y sin datos de la cuenta, para que el Profe Leo las revise (riso_valorar). Una sola valoración por respuesta. */
+    var ultimaPregunta = '';
+    function ofrecerVoto(row, res){
+      try{
+        if(!row || !row.parentNode) return;
+        var pregunta = ultimaPregunta, respuesta = ((row.querySelector('.leobot-bubble') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+        var v = document.createElement('div');
+        v.className = 'riso-voto';
+        v.innerHTML = '<span>¿Te ayudó?</span><button type="button" data-v="1" aria-label="Sí, me ayudó">👍</button><button type="button" data-v="-1" aria-label="No me ayudó">👎</button>';
+        v.addEventListener('click', function(e){
+          var b = e.target && e.target.closest ? e.target.closest('button[data-v]') : null; if(!b || v.getAttribute('data-hecho')) return;
+          v.setAttribute('data-hecho', '1');
+          var voto = +b.getAttribute('data-v');
+          v.innerHTML = '<span>' + (voto > 0 ? '¡Gracias por contarme!' : 'Gracias. El Profe Leo revisará esta respuesta para mejorarla.') + '</span>';
+          rpcRiso('riso_valorar', { p_voto: voto, p_resultado: res.tipo, p_intencion: intencionDe(res), p_pregunta: voto < 0 ? pregunta.slice(0, 300) : '', p_respuesta: voto < 0 ? respuesta.slice(0, 1200) : '' });
+          try{ if(typeof gtag === 'function') gtag('event', 'riso_voto', { voto: voto > 0 ? 'si' : 'no', resultado: res.tipo, intencion: intencionDe(res), plan: accountPlan() }); }catch(e2){}
+        });
+        row.parentNode.insertBefore(v, row.nextSibling);
+        if(typeof scrollToBottom === 'function') scrollToBottom();
+      }catch(e){}
     }
     function recordar(res){
       try{
@@ -2431,7 +2474,7 @@
       if(res.tipo === 'repaso'){ correrRepaso(); return; }
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
-        addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
+        ofrecerVoto(addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : '')), res);
         ofrecerGuardarPalabra(res);
         var op = enlaces(res.links);
         var dicho = res.hablar || (res.palabra && res.palabra.en) || (/se dice «([^»]{1,60})»/.exec(res.r.texto || '') || [])[1] || (res.r.tipo === 'libro' ? res.r.correcta : null);
@@ -2446,7 +2489,7 @@
         return;
       }
       if(res.tipo === 'tema'){
-        addBotBubble(escapeHtmlLite(res.texto) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : ''));
+        ofrecerVoto(addBotBubble(escapeHtmlLite(res.texto) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : '')), res);
         var opt = primeroPractica(enlaces(res.links), res);
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); opt.unshift(inv.op); }
         renderOptions('chat', opt.slice(0, 4));
@@ -2478,6 +2521,7 @@
       if(!q || busy) return;
       if(guionEscribir){ var fg = guionEscribir; inputEl.value = ''; ajustarCampo(); optionsEl.innerHTML = ''; fg(q); return; }   // respuesta del alumno en la conversación guiada
       busy = true;
+      ultimaPregunta = q;
       addUserBubble(q);
       inputEl.value = ''; ajustarCampo();
       optionsEl.innerHTML = '';
@@ -2504,6 +2548,7 @@
         if(!c || !c.pregunta || !c.correcta || busy) return;
         if(!isOpen) open(false);
         busy = true;
+        ultimaPregunta = 'Ejercicio: ' + String(c.pregunta || '').slice(0, 200);
         addUserBubble('¿Por qué está mal mi respuesta?');
         optionsEl.innerHTML = '';
         var typing = addTypingIndicator();
