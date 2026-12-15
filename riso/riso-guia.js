@@ -62,6 +62,7 @@
   // ---------- Intenciones ----------
   var VERBO_HOY = '(practico|practicar|practique|estudio|estudiar|estudie|repaso|repasar|hago|hacer|deberia practicar|debo practicar|debo estudiar|deberia estudiar|deberia hacer|debo hacer|me toca|me toca practicar|tengo que practicar|puedo practicar|me conviene practicar|me conviene)';
   var RE_RECOMENDAR = [
+    /\b(mi|tu) primera semana\b|^(y )?(que|q) me toca (hacer |practicar )?esta semana$/,   // 15 dic 2026: «Tu primera semana» (miembros nuevos)
     new RegExp('\\b(que|cual) ' + VERBO_HOY + ' (hoy|ahora|ahorita|este dia|para hoy)\\b'),
     new RegExp('^(y )?(que|cual) (practico|estudio|repaso|deberia practicar|debo practicar|me toca practicar|me conviene practicar|tengo que practicar)$'),
     /^(y )?(que|q) me (recomiendas|recomiendes|recomendarias|aconsejas|sugieres)( (hoy|practicar|hacer|estudiar|repasar|ahora|para hoy|para practicar|que practique|que haga|que estudie))?$/,
@@ -193,7 +194,22 @@
       r.corto = da ? 'repasar la clase de «' + da.label + '»' : 'volver mañana';
       r.boton = da ? { label: 'Repasar la clase: ' + da.label, href: da.article } : { label: '¿Qué incluye la membresía?', to: 'members' };
     }
+    // 15 dic 2026 · «Tu primera semana»: el mismo plan que ve en su Inicio (primera-semana.js, guardado para toda la semana), no otro.
+    if (plan === 'miembro') {
+      var PS = o.PS || root.PrimeraSemana, ps = null;
+      try { if (PS && PS.ACTIVA) ps = PS.plan({ activa: true, hoy: o.hoy || hoyStr(), perfil: perfil, objetivo: perfil.objetivo || '', cursos: cursosPS(cursos), siguiente: step, errores: [], usadas: o.usadas || usadasLocal(), sesiones: [] }); } catch (e) { ps = null; }
+      if (ps) {
+        var falta = ps.pasos.filter(function (x) { return !x.hecho; });
+        r.primeraSemana = ps;
+        r.texto += ' Vas en el día ' + ps.dia + ' de tu primera semana' + (falta.length ? ': ' + (falta.length === 1 ? 'te falta un paso, ' : 'te faltan ' + falta.length + ' pasos: ') + falta.map(function (x) { return '«' + x.titulo + '»'; }).join(' y ') + '. Los ves también en tu Inicio.' : ' y ya hiciste todos sus pasos.');
+      }
+    }
     return r;
+  }
+  function usadasLocal() { try { var s = typeof LeoScope !== 'undefined' && LeoScope.store; return (s && (JSON.parse(s.getItem('icl_descubre_v1') || '{}').usadas)) || {}; } catch (e) { return {}; } }
+  // Los cursos de SiguientePaso, en el formato de primera-semana.js (id, title, done, total, started, finished).
+  function cursosPS(cs) {
+    return (cs || []).map(function (c) { return c && { id: c.id, title: c.title, done: +c.done || 0, total: +c.total || 0, started: (+c.done || 0) > 0, finished: !!c.finished || ((+c.total || 0) > 0 && (+c.done || 0) >= c.total), lastDay: c.lastDay || null }; }).filter(Boolean);
   }
 
   // «¿En qué estoy fallando?»: el tema con más evidencia (las mismas reglas del servidor) y UN botón según la cuenta.
@@ -765,7 +781,8 @@
   function dependencias(base, v) {
     if (DEPS) return DEPS;
     function cargar(src) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }); }
-    DEPS = Promise.all([root.SiguientePaso ? true : cargar((base || '') + 'siguiente-paso.js?v=' + v), root.ACADEMIA_CURSOS ? true : cargar((base || '') + 'academia-cursos.js?v=' + v)]).then(function () { return !!root.SiguientePaso; });
+    DEPS = Promise.all([root.SiguientePaso ? true : cargar((base || '') + 'siguiente-paso.js?v=' + v), root.ACADEMIA_CURSOS ? true : cargar((base || '') + 'academia-cursos.js?v=' + v),
+      root.PrimeraSemana ? true : cargar((base || '') + 'primera-semana.js?v=' + v)]).then(function () { return !!root.SiguientePaso; });
     return DEPS;
   }
   // ¿Terminó una sesión de práctica hace poco? (lectura local de app.js, si está en la página; nunca escribe nada)

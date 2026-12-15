@@ -1887,7 +1887,10 @@
       courses: lista(p.courses, 20).map(function (x) { return { course: x.course, title: x.title || null, free: x.free === true, lessons_done: +x.lessons_done || 0, updated_at: x.updated_at || null }; }),
       mastered_7d: lista(p.mastered_7d, 12).filter(function (x) { return typeof x === 'string'; }),
       // 15 dic 2026: errores sin corregir de las lecciones de la Academia (mistake_stats), por curso; antes Riso solo veía la práctica.
-      academia_dificultades: lista(p.academia_dificultades, 3).filter(function (x) { return x && typeof x.tema === 'string'; }).map(function (x) { return { tema: x.tema, label: x.label || null, course: x.course || null, errores: +x.errores || 0 }; }) };
+      academia_dificultades: lista(p.academia_dificultades, 3).filter(function (x) { return x && typeof x.tema === 'string'; }).map(function (x) { return { tema: x.tema, label: x.label || null, course: x.course || null, errores: +x.errores || 0 }; }),
+      // 15 dic 2026: alta de la membresía y herramientas usadas (servidor, todos los dispositivos): «Tu primera semana» y recomendaciones.
+      member_since: typeof p.member_since === 'string' ? p.member_since : null,
+      usos: p.usos && typeof p.usos === 'object' ? p.usos : {} };
   }
   function perfilAlumno(o) {
     o = o || {};
@@ -1898,11 +1901,11 @@
       perfilHora = Date.now();
       perfilProm = Promise.resolve().then(function () { return LB.getSession(); }).then(function (ses) {
         var uid = ses && ses.user && ses.user.id; if (!uid || !ses.access_token) return null;
-        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 5 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
+        try { var c = JSON.parse(root.sessionStorage.getItem(PERFIL_KEY) || 'null'); if (!o.fresco && c && c.uid === uid && c.v === 6 && Date.now() - c.t < PERFIL_TTL) return c.p; } catch (e) {}   // v3: perfil completo con las respuestas de los temas recientes
         var sb = LB.getClient(); if (!sb || typeof sb.rpc !== 'function') return null;
         return Promise.resolve(sb.rpc('my_learning_profile')).then(function (r) {
           var pr = r && !r.error ? resumenPerfil(r.data) : null;
-          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 5, p: pr })); } catch (e) {} }
+          if (pr) { try { root.sessionStorage.setItem(PERFIL_KEY, JSON.stringify({ uid: uid, t: Date.now(), v: 6, p: pr })); } catch (e) {} }
           return pr;
         });
       }).then(function (pr) { if (!pr) perfilHora = Date.now() - PERFIL_TTL + 60e3; return pr; }, function () { perfilHora = Date.now() - PERFIL_TTL + 60e3; return null; });   // sin perfil: reintenta en 1 min

@@ -3438,6 +3438,8 @@ function leoAiAttach(host, ctx){
     btn.addEventListener('click', ()=>{
       if(busy) return;            // doble toque: se ignora
       busy = true;
+      // 7 dic 2026: marca local (espacio de la cuenta) de que ya usó la ayuda de Riso; la lee «Tu primera semana» (primera-semana.js).
+      try{ const o = JSON.parse(LS_P.getItem('icl_descubre_v1') || '{}'); o.usadas = o.usadas || {}; if(!o.usadas.riso_explica){ o.usadas.riso_explica = new Date().toISOString().slice(0, 10); LS_P.setItem('icl_descubre_v1', JSON.stringify(o)); } }catch(e){}
       btn.disabled = true;
       const out = document.createElement('div');
       out.className = 'leo-ai-answer';

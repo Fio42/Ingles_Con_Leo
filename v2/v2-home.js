@@ -143,18 +143,23 @@
         '<span><small>Meta de hoy</small><b>' + p.todayMin + '<span> / ' + p.goal + ' min</span></b><em>' + (metDone ? 'Cumplida' : p.todayMin ? 'Te faltan ' + (p.goal - p.todayMin) + ' min' : 'Toca para cambiarla') + '</em></span></button>' +
       (p.any ? '<div class="v5-dia__sem">' + weekHTML(p) + (p.streak ? '<span class="v5-dia__racha">' + (A.flame ? A.flame(p.practicedToday ? 'on' : 'pending') : '') + '<b aria-label="' + p.streak + (p.streak === 1 ? ' día' : ' días') + ' de racha">' + p.streak + '</b><span class="v5-racha-t" aria-hidden="true"> ' + (p.streak === 1 ? 'día' : 'días') + ' de racha</span></span>' : '') + '</div>' : '') +
       '</section>';
-    var retoHoy = didToday('reto-diario'), errHoy = didToday('errores');
+    var retoHoy = didToday('reto-diario'), errHoy = didToday('errores'), errTask = false;
     var tasks = [task('practica-miembros.html#reto', hic('reto', I4.reto || A.STK.calendar), hc('reto', 'streak'), 'Reto diario', retoHoy ? 'Hecho hoy. Mañana hay otro.' : '5 preguntas variadas de tu nivel', retoHoy)];
     if(mis){
       var act = mis.active, quick = V2D.quickReview ? V2D.quickReview(act) : act.slice(0, 10);
+      if(quick.length || errHoy) errTask = true;
       if(quick.length || errHoy) tasks.push(task('errores.html?modo=rapido', hic('repasar', I4.mend || A.STK.mend), hc('repasar', 'mend'), quick.length ? 'Repasa ' + (quick.length === 1 ? 'tu error clave' : 'tus ' + quick.length + ' errores clave') : 'Errores clave', errHoy ? 'Repasados hoy' : 'Los que más te cuestan ahora', errHoy));
     }
     if(fresh) tasks.push(task('test-de-nivel-de-ingles.html', I4.level || A.ICO.level, 'brand', '¿No sabes tu nivel?', 'Test de nivel de unos 5 minutos', false));
     /* 7 dic 2026 · «Te puede servir» (descubre.js): como mucho UNA herramienta que todavía no usa (constancia, Mis palabras, ruta para
        trabajar, conversación guiada, listening), elegida con sus datos reales. Nunca a un alumno nuevo ni al que vuelve tras días sin
        practicar (ahí manda su acción principal y los experimentos 2 y 5). */
+    var ps = primeraSemana(data, step, mis, errTask ? ['errores'] : []);   // «Repasa tus errores» ya está en Hoy también: no se repite
+    var psHTML = ps ? '<section class="v2-stack-sm" aria-labelledby="v2PsT"><h2 class="v2-eyebrow" id="v2PsT">Tu primera semana <small>' + ps.hechos + ' de ' + ps.total + ' · día ' + ps.dia + ' de 7</small></h2>' +
+      ps.pasos.map(function(x){ return task(x.href ? esc(x.href) : '#', I4.bulb || A.ICO.level, 'brand', esc(x.titulo), esc(x.hecho ? 'Hecho.' : 'Porque ' + x.porque + '.'), !!x.hecho,
+        ' data-primera-semana="' + esc(x.id) + '"' + (x.riso ? ' data-descubre-riso="' + esc(x.riso) + '"' : '')); }).join('') + '</section>' : '';
     var desc = null;
-    if(!fresh && !back && window.Descubre){
+    if(!ps && !fresh && !back && window.Descubre){
       try{
         var titulos = {}; (acad || []).forEach(function(c){ titulos[c.id] = c.title; });
         var objetivo = ''; try{ objetivo = (typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store.getItem('icl_objetivo') : '') || ''; }catch(_){}
@@ -170,7 +175,7 @@
       '<header class="v5-hi"><p class="v5-hi__eyebrow">' + (back ? 'Hola de nuevo' : K.greeting()) + '</p><h1 class="v2-h1">' + (name ? esc(name) : 'Hola') + '</h1><p class="v2-sub">' + line + '</p></header>' +
       '<div class="v2-home__cols"><div class="v2-home__main">' + mission + '</div>' +
       '<div class="v2-home__side v2-stack-sm">' + day +
-      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') + '</section>' + descHTML + '</div></div>' +
+      '<section class="v2-stack-sm" aria-labelledby="v2HoyT"><h2 class="v2-eyebrow" id="v2HoyT">Hoy también <small>' + doneN + ' de ' + tasks.length + ' hecho' + (doneN === 1 ? '' : 's') + '</small></h2>' + tasks.join('') + '</section>' + psHTML + descHTML + '</div></div>' +
       '<div class="v2-slot-real v2-level-slot" data-real="nivel"></div>' +
       '<div class="v2-slot-real" data-real="opinion"></div>' +
       '</div>';
@@ -200,6 +205,16 @@
         var q = dsc.getAttribute('data-descubre-riso');
         if(q){ e.preventDefault(); try{ if(window.LeoBotAPI && LeoBotAPI.preguntar) LeoBotAPI.preguntar(q); }catch(_){} }
       });
+    }
+    var psEls = d.querySelectorAll('[data-primera-semana]');
+    if(psEls.length){
+      try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('primera_semana_mostrada', { pasos: Array.prototype.map.call(psEls, function(x){ return x.getAttribute('data-primera-semana'); }).join(',') }); }catch(e){}
+      Array.prototype.forEach.call(psEls, function(el){ el.addEventListener('click', function(e){
+        var id = el.getAttribute('data-primera-semana');
+        try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('primera_semana_abierta', { id: id }); }catch(_){}
+        var q = el.getAttribute('data-descubre-riso');
+        if(q){ e.preventDefault(); try{ if(window.LeoBotAPI && LeoBotAPI.preguntar) LeoBotAPI.preguntar(q); }catch(_){} }
+      }); });
     }
     var g = d.getElementById('v2Goal'); if(g) g.addEventListener('click', function(){ SND.play('open'); goalSheet(p); });
     /* La racha vive en la barra superior: en Inicio, tocarla abre su detalle (antes estaba en la fila de estadísticas) */
@@ -234,9 +249,36 @@
     var c = m.box.querySelector('[data-close]'); if(c) c.addEventListener('click', function(){ m.close(true); });
   }
 
+  /* «Tu primera semana» (primera-semana.js). El interruptor único es PrimeraSemana.ACTIVA (apagado hasta que Leo lo apruebe).
+     15 dic 2026: la fecha de alta y las herramientas usadas salen del perfil compartido (my_learning_profile), sin consultas aparte;
+     primera-semana.js solo se descarga para un miembro en sus primeros 7 días. */
+  var psP = null;
+  function cargarPS(prof){
+    if(window.PrimeraSemana) return Promise.resolve(true);
+    if(!prof || !prof.member || !prof.member_since) return Promise.resolve(false);
+    var hoy = V2D.ymd(new Date()), x = Date.parse(String(prof.member_since).slice(0, 10) + 'T12:00:00'), y = Date.parse(hoy + 'T12:00:00');
+    if(isNaN(x) || (y - x) / 864e5 >= 7 || y < x) return Promise.resolve(false);
+    if(!psP) psP = new Promise(function(ok){ var s = document.createElement('script'); s.src = 'primera-semana.js?v=20261215a'; s.async = true;
+      s.onload = function(){ ok(true); }; s.onerror = function(){ ok(false); }; document.head.appendChild(s); });
+    return psP;
+  }
+  function primeraSemana(data, step, mis, excluir){
+    var PS = window.PrimeraSemana;
+    if(!PS || !PS.ACTIVA || !data.prof) return null;
+    try{
+      var usadas = {}; try{ usadas = (JSON.parse((LeoScope.store.getItem('icl_descubre_v1')) || '{}').usadas) || {}; }catch(_){}
+      var objetivo = data.prof.objetivo || ''; try{ objetivo = objetivo || LeoScope.store.getItem('icl_objetivo') || ''; }catch(_){}
+      return PS.plan({ activa: true, hoy: V2D.ymd(new Date()), objetivo: objetivo, perfil: data.prof,
+        cursos: data.acad || [], siguiente: step || null, errores: mis ? mis.active : [], usadas: usadas, excluir: excluir || [],
+        sesiones: (loadProgress().sessions || []).map(function(x){ return { skill: x && x.skill, date: x && typeof x.date === 'string' ? x.date.slice(0, 10) : '' }; }) });
+    }catch(e){ return null; }
+  }
+
   function refresh(){
     var p = V2D.practice();
-    Promise.all([V2D.academy(), V2D.mistakes(), V2D.badges(), V2D.learningProfile ? V2D.learningProfile() : null]).then(function(r){ mount({ p: p, acad: r[0], mis: r[1], bad: r[2], prof: r[3] }); });
+    Promise.all([V2D.academy(), V2D.mistakes(), V2D.badges(), V2D.learningProfile ? V2D.learningProfile() : null]).then(function(r){
+      return cargarPS(r[3]).then(function(){ mount({ p: p, acad: r[0], mis: r[1], bad: r[2], prof: r[3] }); }, function(){ mount({ p: p, acad: r[0], mis: r[1], bad: r[2], prof: r[3] }); });
+    });
     if(window.V2SHELL) V2SHELL.paintTop();
   }
   /* Arranca con el shell (que solo existe si el área de miembro ya está visible) */
