@@ -30,7 +30,8 @@ const load = (w, files) => files.forEach(f => w.run(read(f)));
 const miembros = read('miembros.html');
 const inline = (miembros.split('<script>').find(c => c.indexOf('async function afterAuthSuccess') !== -1) || '').split('</script>')[0];
 ok(!!inline, 'se encontró el script de miembros.html');
-ok(/app\.js\?v=20261221a/.test(miembros) && /app\.js\?v=20261221a/.test(read('practica.html')), 'miembros.html y practica.html cargan la versión nueva de app.js');
+{ const vm = (miembros.match(/app\.js\?v=(\w+)/) || [])[1], vp = (read('practica.html').match(/app\.js\?v=(\w+)/) || [])[1];   // 15 dic: sin versión fija (cambia con cada publicación)
+  ok(vm && vm === vp && vm >= '20261221a', 'miembros.html y practica.html cargan la misma versión (actual) de app.js'); }
 
 async function registro({ url, profile, fromSignup, practica, primerDia }){
   const w = page(miembros.replace(/<script[\s\S]*?<\/script>/g, ''), url);
