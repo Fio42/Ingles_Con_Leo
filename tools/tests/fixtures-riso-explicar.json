@@ -59,7 +59,7 @@
    "Precio"
   ],
   "correctAnswer": "Talla o tamaño",
-  "baseExplanation": "Size = Size · talla o tamaño. “Size” significa talla o tamaño.",
+  "baseExplanation": "Size = Talla · talla o tamaño de algo. “Size” significa talla o tamaño.",
   "shownExamples": [
    "What size do you wear?",
    "This shirt is the wrong size."

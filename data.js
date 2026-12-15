@@ -467,13 +467,9 @@ const GRAMMAR_BANK = {
     "translation": "¿Cómo estás? Estoy bien, gracias.",
     "type": "choice",
     "prompt": "How are you? I am ___, thanks.",
-    "options": [
-     "well",
-     "good",
-     "the good"
-    ],
+    "options": [ "well", "goods", "the good" ],
     "correct": 0,
-    "explain": "Para hablar de salud o estado, se usa “well” (I am well).",
+    "explain": "Para hablar de salud o estado, se usa “well” (I am well). En la conversación diaria también se oye mucho “I'm good”.",
     "examples": [
      {
       "en": "They cook very well.",
@@ -678,7 +674,7 @@ const GRAMMAR_BANK = {
         topic: 'Preposiciones de movimiento (to / into / from)',
         items: [
           { id:'g-principiante-m300-5', translation:"Camino a la escuela cada mañana.", type:'choice', prompt:"I walk ___ school every morning.",
-            options:["to","from","in"], correct:0,
+            options:["to","of","on"], correct:0,
             explain:"Usamos 'to' para indicar el destino de un movimiento: hacia la escuela.",
             examples:[
               {en:"She drives to work.", es:"Ella maneja al trabajo."},
@@ -686,22 +682,22 @@ const GRAMMAR_BANK = {
             ]},
           { id:'g-principiante-m300-6', translation:"El gato saltó dentro de la caja.", type:'fill',
             sentence:["The","cat","jumped","___","the","box","."], blankIndex:3,
-            bank:["into","from","to"], correct:"into",
+            bank:["into","of","than"], correct:"into",
             explain:"'Into' indica movimiento hacia el interior de algo.",
             examples:[
               {en:"He jumped into the pool.", es:"Él saltó dentro de la piscina."},
               {en:"Water poured into the glass.", es:"El agua se vertió dentro del vaso."}
             ]},
           { id:'g-principiante-m300-7', translation:"Ellos vienen de España.", type:'error',
-            wrong:"They come to Spain.", wrongWord:"to",
+            wrong:"They come of Spain.", wrongWord:"of",
             right:"They come from Spain.", rightWord:"from",
-            explain:"'From' indica el origen o punto de partida, no 'to'.",
+            explain:"'From' indica el origen o punto de partida: venir de un lugar es 'come from', no 'come of'.",
             examples:[
               {en:"This letter is from my mother.", es:"Esta carta es de mi madre."},
               {en:"He flew from London.", es:"Él voló desde Londres."}
             ]},
           { id:'g-principiante-m300-8', translation:"Ella corrió hacia el parque.", type:'choice', prompt:"She ran ___ the park.",
-            options:["from","to","into"], correct:1,
+            options:["of","to","than"], correct:1,
             explain:"'To' indica el destino de un movimiento: hacia el parque.",
             examples:[
               {en:"We walked to the beach.", es:"Caminamos hacia la playa."},
@@ -737,7 +733,7 @@ const GRAMMAR_BANK = {
               {en:"He is a doctor.", es:"Él es doctor."},
               {en:"They are students.", es:"Ellos son estudiantes."}
             ]},
-          { id:'g-facil-tobe-4', translation:"Las llaves están en mi bolso.", type:'error', wrong:"The keys are on my bag.", wrongWord:"on",
+          { id:'g-facil-tobe-4', translation:"Las llaves están en mi bolso.", type:'error', wrong:"The keys are at my bag.", wrongWord:"at",
             right:"The keys are in my bag.", rightWord:"in",
             explain:"Usamos “in” para cosas que están dentro de algo, como una mochila.",
             examples:[
@@ -854,8 +850,8 @@ const GRAMMAR_BANK = {
         topic: 'Some / Any',
         items: [
           { id:'g-facil-some-1', micro:'some-any-afirm-neg', translation:"No tengo nada de dinero.", type:'choice', prompt:"I don't have ___ money.",
-            options:["some","any","much"], correct:1,
-            explain:"En negaciones usamos “any”, no “some”.",
+            options:["some","any","many"], correct:1,
+            explain:"En negaciones usamos “any”, no “some”. “Many” no sirve aquí porque “money” es incontable.",
             examples:[
               {en:"We don't have any chairs.", es:"No tenemos sillas."},
               {en:"There isn't any milk.", es:"No hay nada de leche."}
@@ -868,8 +864,8 @@ const GRAMMAR_BANK = {
               {en:"Would you like some coffee?", es:"¿Quieres café?"}
             ]},
           { id:'g-facil-some-3', micro:'some-any-pregunta-oferta', translation:"¿Tienes alguna pregunta?", type:'choice', prompt:"Do you have ___ questions?",
-            options:["some","any","much"], correct:1,
-            explain:"En preguntas normales usamos “any”.",
+            options:["a","any","much"], correct:1,
+            explain:"En preguntas normales usamos “any”. “Much” no va con “questions” (se pueden contar) y “a” no va con un plural.",
             examples:[
               {en:"Do you have any brothers?", es:"¿Tienes hermanos?"},
               {en:"Is there any bread left?", es:"¿Queda algo de pan?"}
@@ -955,7 +951,7 @@ const GRAMMAR_BANK = {
         topic: 'Adverbios de frecuencia (always / usually / sometimes / never)',
         items: [
           { id:'g-facil4-freq-1', micro:'ps-adverbios-frecuencia', translation:"Siempre tomo café en la mañana.", type:'choice', prompt:"I ___ drink coffee in the morning.",
-            options:["always","never","yesterday"], correct:0,
+            options:["always","yesterday","tomorrow"], correct:0,
             explain:"Los adverbios de frecuencia como “always” van antes del verbo principal.",
             examples:[
               {en:"I always brush my teeth after dinner.", es:"Siempre me cepillo los dientes después de cenar."},
@@ -990,8 +986,8 @@ const GRAMMAR_BANK = {
         topic: 'Can / Can\'t (habilidad)',
         items: [
           { id:'g-facil5-can-1', micro:'can-verbo-base', translation:"¿Sabes nadar?", type:'choice', prompt:"___ you swim?",
-            options:["Can","Do","Are"], correct:0,
-            explain:"Usamos “can” para preguntar sobre habilidad, no “do” ni “are”.",
+            options:["Can","Is","Are"], correct:0,
+            explain:"Usamos “can” para preguntar sobre habilidad: “Can you swim?”. Con “is” o “are” no puede ir “swim” solo.",
             examples:[
               {en:"Can you help me?", es:"¿Puedes ayudarme?"},
               {en:"I can ride a bike.", es:"Sé andar en bicicleta."}
@@ -1010,11 +1006,11 @@ const GRAMMAR_BANK = {
               {en:"I can't hear you.", es:"No te puedo oír."},
               {en:"We can't come tonight.", es:"No podemos ir esta noche."}
             ]},
-          { id:'g-facil5-can-4', micro:'can-verbo-base', translation:"Ella canta muy bien.", type:'error', wrong:"She can to sing very well.", wrongWord:"to",
+          { id:'g-facil5-can-4', micro:'can-verbo-base', translation:"Ella sabe cantar muy bien.", type:'error', wrong:"She can to sing very well.", wrongWord:"to",
             right:"She can sing very well.", rightWord:"",
             explain:"Después de “can” va el verbo base sin “to”: sobra la palabra “to”.",
             examples:[
-              {en:"She can sing very well.", es:"Ella canta muy bien."},
+              {en:"She can sing very well.", es:"Ella sabe cantar muy bien."},
               {en:"He can cook Italian food.", es:"Él sabe cocinar comida italiana."}
             ]}
         ]
@@ -1368,9 +1364,9 @@ const GRAMMAR_BANK = {
    },
    {
     "id": "g-facil8-thenthan-3",
-    "translation": "Prefiero café más que té.",
+    "translation": "Me gusta más el café que el té.",
     "type": "choice",
-    "prompt": "I prefer coffee more ___ tea.",
+    "prompt": "I like coffee more ___ tea.",
     "options": [
      "than",
      "then",
@@ -1566,7 +1562,7 @@ const GRAMMAR_BANK = {
               {en:"She gave me much advice.", es:"Ella me dio mucho consejo."},
               {en:"We don't have much furniture.", es:"No tenemos mucho mobiliario (en este ejemplo)."}
             ]},
-          { id:'g-facil-m300-4', micro:'little-few-matiz', translation:"Solo tengo un poco de dinero.", type:'choice', prompt:"I only have a ___ of money.",
+          { id:'g-facil-m300-4', micro:'little-few-matiz', translation:"Solo tengo un poco de dinero.", type:'choice', prompt:"I only have a ___ money.",
             options:["few","little","many"], correct:1,
             explain:"'Money' es incontable, entonces decimos 'a little', no 'a few'.",
             examples:[
@@ -1601,8 +1597,8 @@ const GRAMMAR_BANK = {
               {en:"Finally, we arrived home.", es:"Finalmente, llegamos a casa."},
               {en:"Finally, she finished her homework.", es:"Finalmente, ella terminó su tarea."}
             ]},
-          { id:'g-facil-m300-8', translation:"Luego, cocino la cena.", type:'choice', prompt:"___, I cook dinner.",
-            options:["Then","First","Finally"], correct:0,
+          { id:'g-facil-m300-8', translation:"Primero, llego a casa. Luego, cocino la cena.", type:'choice', prompt:"First, I get home. ___, I cook dinner.",
+            options:["Then","Than","That"], correct:0,
             explain:"'Then' (luego) conecta un paso con el siguiente en una secuencia.",
             examples:[
               {en:"Then, we watched a movie.", es:"Luego, vimos una película."},
@@ -1618,7 +1614,7 @@ const GRAMMAR_BANK = {
         topic: 'Past Perfect',
         items: [
           { id:'g-medio-pp-1', type:'choice', prompt:"By the time we arrived, the movie ___.",
-            options:["already started","had already started","has already started"], correct:1,
+            options:["already starts","had already started","has already started"], correct:1,
             explain:"El pasado perfecto (“had started”) muestra que algo pasó antes de otro momento pasado.",
             examples:[
               {en:"She had left before I called.", es:"Ella se había ido antes de que yo llamara."},
@@ -1638,9 +1634,9 @@ const GRAMMAR_BANK = {
               {en:"She had never traveled before she moved abroad.", es:"Nunca había viajado antes de mudarse al extranjero."},
               {en:"He had already left when I arrived.", es:"Él ya se había ido cuando yo llegué."}
             ]},
-          { id:'g-medio-pp-4', type:'error', wrong:"When I arrive, she already left.", wrongWord:"arrive",
-            right:"When I arrived, she had already left.", rightWord:"arrived",
-            explain:"Necesitamos pasado simple (“arrived”) y pasado perfecto (“had left”) para mostrar el orden de los hechos.",
+          { id:'g-medio-pp-4', type:'error', wrong:"When I arrived, she had already leave.", wrongWord:"leave",
+            right:"When I arrived, she had already left.", rightWord:"left",
+            explain:"El pasado perfecto se forma con “had” + participio: “had left”, no “had leave”. Muestra lo que pasó antes de “arrived”.",
             examples:[
               {en:"When I arrived, she had already left.", es:"Cuando llegué, ella ya se había ido."},
               {en:"When he called, we had already gone out.", es:"Cuando él llamó, ya habíamos salido."}
@@ -1699,8 +1695,8 @@ const GRAMMAR_BANK = {
               {en:"I have never been to Japan.", es:"Nunca he ido a Japón."},
               {en:"She has already seen that movie.", es:"Ella ya vio esa película."}
             ]},
-          { id:'g-medio-pps-3', micro:'pp-experiencia-sin-fecha', type:'choice', prompt:"___ you finish the report yet?",
-            options:["Did","Have","Was"], correct:1,
+          { id:'g-medio-pps-3', micro:'pp-experiencia-sin-fecha', type:'choice', prompt:"___ you finished the report yet?",
+            options:["Did","Have","Are"], correct:1,
             explain:"“Yet” en preguntas normalmente va con presente perfecto.",
             examples:[
               {en:"Have you finished the report yet?", es:"¿Ya terminaste el informe?"},
@@ -1754,7 +1750,7 @@ const GRAMMAR_BANK = {
         topic: 'Conditionals (tipo 1 y 2)',
         items: [
           { id:'g-medio-cond12-1', micro:'cond-1-probable', type:'choice', prompt:"If it rains, we ___ home.",
-            options:["stay","will stay","would stay"], correct:1,
+            options:["stayed","will stay","would stay"], correct:1,
             explain:"Condicional tipo 1: “if” + presente, “will” + verbo base, para algo probable.",
             examples:[
               {en:"If you study, you will pass the test.", es:"Si estudias, pasarás el examen."},
@@ -1787,21 +1783,21 @@ const GRAMMAR_BANK = {
         topic: 'Reported Speech',
         items: [
           { id:'g-medio-rep-1', type:'choice', prompt:"She said (that) she ___ tired.",
-            options:["is","was","be"], correct:1,
-            explain:"En estilo indirecto, el presente (“is”) cambia a pasado (“was”).",
+            options:["were","was","be"], correct:1,
+            explain:"En estilo indirecto, el presente (“is”) pasa a pasado (“was”). Con “she” el pasado de “be” es “was”, no “were”.",
             examples:[
               {en:"She said she was tired.", es:"Ella dijo que estaba cansada."},
               {en:"He said he liked pizza.", es:"Él dijo que le gustaba la pizza."}
             ]},
           { id:'g-medio-rep-2', type:'fill', sentence:["He","told","me","he","___","come","to","the","party","."], blankIndex:4,
-            bank:["would","will","can"], correct:"would",
+            bank:["would","will to","coming"], correct:"would",
             explain:"“Will” cambia a “would” en estilo indirecto.",
             examples:[
               {en:"She promised she would help me.", es:"Ella prometió que me ayudaría."},
               {en:"She said she would call later.", es:"Ella dijo que llamaría después."}
             ]},
           { id:'g-medio-rep-3', type:'choice', prompt:"She asked me where I ___.",
-            options:["live","lived","living"], correct:1,
+            options:["to live","lived","living"], correct:1,
             explain:"En preguntas indirectas también cambiamos el tiempo verbal a pasado.",
             examples:[
               {en:"He asked me what I wanted.", es:"Él me preguntó qué quería."},
@@ -1828,7 +1824,7 @@ const GRAMMAR_BANK = {
               {en:"This church was built in 1850.", es:"Esta iglesia fue construida en 1850."},
               {en:"The letter was written yesterday.", es:"La carta fue escrita ayer."}
             ]},
-          { id:'g-medio4-pass-2', type:'fill', sentence:["English","___","spoken","all","over","the","world","."], blankIndex:1,
+          { id:'g-medio4-pass-2', type:'fill', sentence:["Today,","English","___","spoken","all","over","the","world","."], blankIndex:2,
             bank:["is","was","are"], correct:"is",
             explain:"Voz pasiva en presente con sujeto singular: “is” + participio.",
             examples:[
@@ -1855,7 +1851,7 @@ const GRAMMAR_BANK = {
         topic: 'Verbos modales de obligación (must / have to / should)',
         items: [
           { id:'g-medio4-mod-1', micro:'obligacion-vs-consejo', type:'choice', prompt:"You ___ wear a seatbelt, it's the law.",
-            options:["must","should","could"], correct:0,
+            options:["must","don't have to","could"], correct:0,
             explain:"“Must” expresa una obligación fuerte, como una regla o ley.",
             examples:[
               {en:"Drivers must stop at a red light.", es:"Los conductores deben detenerse en un semáforo en rojo."},
@@ -1896,7 +1892,7 @@ const GRAMMAR_BANK = {
               {en:"They are going to build a new school.", es:"Van a construir una escuela nueva."},
               {en:"We are going to move to a new city.", es:"Nos vamos a mudar a una nueva ciudad."}
             ]},
-          { id:'g-medio5-fut-2', micro:'going-to-evidencia', type:'fill', sentence:["Look","at","those","clouds","It","___","rain","soon","."], blankIndex:5,
+          { id:'g-medio5-fut-2', micro:'going-to-evidencia', type:'fill', sentence:["Look","at","those","clouds.","It","___","rain","soon","."], blankIndex:5,
             bank:["is going to","will","would"], correct:"is going to",
             explain:"Cuando hay evidencia visible de que algo va a pasar, usamos “going to”, no “will”.",
             examples:[
@@ -2035,8 +2031,8 @@ const GRAMMAR_BANK = {
               {en:"She might come to the party.", es:"Ella podría venir a la fiesta."}
             ]},
           { id:'g-medio7-modal-2', translation:"Él podría estar en una reunión ahora.", type:'fill', sentence:["He","___","be","in","a","meeting","right","now","."], blankIndex:1,
-            bank:["could","must","is"], correct:"could",
-            explain:"“Could” también expresa posibilidad.",
+            bank:["could","does","is"], correct:"could",
+            explain:"“Could” expresa posibilidad: podría estar. Después de “does” o “is” no puede ir “be”.",
             examples:[
               {en:"That could be the answer.", es:"Esa podría ser la respuesta."},
               {en:"She could be at home.", es:"Ella podría estar en casa."}
@@ -2149,7 +2145,7 @@ const GRAMMAR_BANK = {
    },
    {
     "id": "g-medio8-whowhom-2",
-    "translation": "¿A quién viste en la tienda?",
+    "translation": "(Formal) ¿A quién viste en la tienda?",
     "type": "fill",
     "sentence": [
      "___",
@@ -2168,7 +2164,7 @@ const GRAMMAR_BANK = {
      "Whose"
     ],
     "correct": "Whom",
-    "explain": "“Whom” es el objeto de la oración (recibe la acción). Aquí “you” ve a alguien, ese alguien es “whom”.",
+    "explain": "“Whom” es el objeto de la oración (recibe la acción). Aquí “you” ve a alguien, ese alguien es “whom”. Es la forma formal; en la conversación diaria se oye mucho “Who did you see?”.",
     "examples": [
      {
       "en": "Whom did she invite to the wedding?",
@@ -2184,14 +2180,14 @@ const GRAMMAR_BANK = {
     "id": "g-medio8-whowhom-3",
     "translation": "Ese es el hombre a quien conocí ayer.",
     "type": "choice",
-    "prompt": "That is the man ___ I met yesterday.",
+    "prompt": "(Formal) That is the man ___ I met yesterday.",
     "options": [
      "whom",
      "who",
      "which"
     ],
     "correct": 0,
-    "explain": "“I met whom” (yo conocí a quien), es objeto de “met”, por eso es “whom”.",
+    "explain": "“I met whom” (yo conocí a quien), es objeto de “met”, por eso en inglés formal es “whom”. En la conversación diaria muchos nativos dicen “who” o “that”.",
     "examples": [
      {
       "en": "The woman whom I called was busy.",
@@ -2480,7 +2476,7 @@ const GRAMMAR_BANK = {
               {en:"It isn't as cold as yesterday.", es:"No hace tan frío como ayer."},
               {en:"She isn't as tired as she seems.", es:"Ella no está tan cansada como parece."}
             ]},
-          { id:'g-medio-m300-3', translation:"Corrige: no tan bueno que el original.", type:'error',
+          { id:'g-medio-m300-3', translation:"El remake no es tan bueno como el original.", type:'error',
             wrong:"The remake isn't as good than the original.", wrongWord:"than",
             right:"The remake isn't as good as the original.", rightWord:"as",
             explain:"Con 'as...as' se usa 'as' en ambos lados, nunca 'than' (eso es para comparativos con -er/more).",
@@ -2500,7 +2496,7 @@ const GRAMMAR_BANK = {
               {en:"She had her hair cut yesterday.", es:"Ella se cortó el pelo (se lo cortaron) ayer."},
               {en:"We had the house painted.", es:"Mandamos a pintar la casa."}
             ]},
-          { id:'g-medio-m300-5', translation:"Corrige: mandó a instalar el software.", type:'error',
+          { id:'g-medio-m300-5', translation:"Mandó a un técnico a instalar el software.", type:'error',
             wrong:"He had the software install by a technician.", wrongWord:"install",
             right:"He had the software installed by a technician.", rightWord:"installed",
             explain:"En la construcción causativa, el verbo va en participio pasado: installed.",
@@ -2627,8 +2623,8 @@ const GRAMMAR_BANK = {
               {en:"He is in charge of the budget.", es:"Él está a cargo del presupuesto."}
             ]},
           { id:'g-avz-prep2-2', type:'fill', sentence:["This","policy","is","different","___","the","previous","one","."], blankIndex:4,
-            bank:["from","of","than"], correct:"from",
-            explain:"“Different from” es la forma más neutral y aceptada; “than” es más informal y “of” es incorrecto.",
+            bank:["from","of","at"], correct:"from",
+            explain:"“Different from” es la forma más neutral y aceptada (en Estados Unidos también se oye “different than”, más informal). “Of” y “at” no se usan después de “different”.",
             examples:[
               {en:"My phone is different from yours.", es:"Mi teléfono es diferente al tuyo."},
               {en:"Her approach is different from mine.", es:"Su enfoque es diferente al mío."}
@@ -3104,13 +3100,9 @@ const GRAMMAR_BANK = {
     "translation": "El pueblo está más lejos que la ciudad.",
     "type": "choice",
     "prompt": "The village is ___ than the city.",
-    "options": [
-     "farther",
-     "further",
-     "father"
-    ],
+    "options": [ "farther", "farthest", "father" ],
     "correct": 0,
-    "explain": "“Farther” se usa para distancia física.",
+    "explain": "“Farther” se usa para distancia física (“further” también es aceptado). Con “than” va el comparativo, no el superlativo “farthest”.",
     "examples": [
      {
       "en": "My house is farther from the school than yours.",
@@ -3159,13 +3151,9 @@ const GRAMMAR_BANK = {
     "translation": "No podemos avanzar más lejos sin un mapa.",
     "type": "choice",
     "prompt": "We cannot go any ___ without a map.",
-    "options": [
-     "farther",
-     "further",
-     "farthest"
-    ],
+    "options": [ "farther", "father", "farthest" ],
     "correct": 0,
-    "explain": "Cuando se habla de distancia real (avanzar en el camino), se prefiere “farther”.",
+    "explain": "Cuando se habla de distancia real (avanzar en el camino), se prefiere “farther” (“further” también es aceptado). Después de “any” va el comparativo, no “farthest”.",
     "examples": [
      {
       "en": "I can't run any farther.",
@@ -3216,7 +3204,7 @@ const GRAMMAR_BANK = {
               {en:"He hates to lose.", es:"Él odia perder."}
             ]},
           { id:'g-avanzado10-2',
-            translation:"Mis zapatos se sienten sueltos hoy.",
+            translation:"Estos pantalones me quedan demasiado flojos.",
             type:'choice',
             prompt:"These pants are too ___ for me.",
             options:["loose","lose"],
@@ -3342,7 +3330,7 @@ const GRAMMAR_BANK = {
               {en:"She must have forgotten the meeting.", es:"Ella debe haber olvidado la reunión."},
               {en:"They must have left already.", es:"Ellos deben haberse ido ya."}
             ]},
-          { id:'g-avanzado-m300-2', translation:"Corrige: debería haber ido a la fiesta (arrepentimiento).", type:'error',
+          { id:'g-avanzado-m300-2', translation:"Debería haber ido a la fiesta.", type:'error',
             wrong:"I should have go to the party.", wrongWord:"go",
             right:"I should have gone to the party.", rightWord:"gone",
             explain:"Después de 'should have' se usa el participio pasado: gone, no go.",
@@ -3418,7 +3406,7 @@ const VOCAB_BANK = {
         quiz:{ prompt:"¿Qué palabra significa \"mamá\"?", options:["Mother","Father","Sister"], correct:0, explain:"“Mother” es mamá." } },
       { id:'v-principiante2-3', word:'Father', translation:'Padre · tu papá',
         examples:[{en:"This is my father.", es:"Este es mi papá."},{en:"My father works a lot.", es:"Mi papá trabaja mucho."}],
-        quiz:{ prompt:"¿Qué palabra significa \"papa\"?", options:["Father","Mother","Brother"], correct:0, explain:"“Father” es papá." } },
+        quiz:{ prompt:"¿Qué palabra significa \"papá\"?", options:["Father","Mother","Brother"], correct:0, explain:"“Father” es papá." } },
       { id:'v-principiante2-4', word:'Red', translation:'Rojo · color de un tomate maduro',
         examples:[{en:"The apple is red.", es:"La manzana es roja."},{en:"I like the red car.", es:"Me gusta el carro rojo."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"color de un tomate maduro\"?", options:["red","blue","yellow"], correct:0, explain:"“Red” es rojo." } },
@@ -3749,80 +3737,80 @@ const VOCAB_BANK = {
         quiz:{ prompt:"¿Cuál oración usa \"borrow\" correctamente?", options:["Can I borrow your pen?","Can I lend your pen, please lend?","Can I borrow to the store?"], correct:0, explain:"“Borrow” = pedir prestado (tú recibes algo); “lend” es prestar (tú das algo)." } }
     ],
     [
-      { id:'v-facil2-1', word:'Library', translation:'Library · lugar con muchos libros para leer o pedir prestados',
+      { id:'v-facil2-1', word:'Library', translation:'Biblioteca · lugar con muchos libros para leer o pedir prestados',
         examples:[{en:"I borrowed this book from the library.", es:"Pedí prestado este libro de la biblioteca."},{en:"The library closes at six.", es:"La biblioteca cierra a las seis."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"lugar con muchos libros para leer o pedir prestados\"?", options:["library","kitchen","airport"], correct:0, explain:"“Library” es la biblioteca." } },
-      { id:'v-facil2-2', word:'Expensive', translation:'Expensive · que cuesta mucho dinero',
+      { id:'v-facil2-2', word:'Expensive', translation:'Caro · que cuesta mucho dinero',
         examples:[{en:"This restaurant is too expensive.", es:"Este restaurante es muy caro."},{en:"That car is very expensive.", es:"Ese carro es muy caro."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que cuesta mucho dinero\"?", options:["expensive","cheap","free"], correct:0, explain:"“Expensive” significa caro." } },
-      { id:'v-facil2-3', word:'Hungry', translation:'Hungry · con ganas de comer',
+      { id:'v-facil2-3', word:'Hungry', translation:'Con hambre · con ganas de comer',
         examples:[{en:"I'm hungry, let's eat.", es:"Tengo hambre, comamos."},{en:"The kids are always hungry after school.", es:"Los niños siempre tienen hambre después de la escuela."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"con ganas de comer\"?", options:["hungry","tired","thirsty"], correct:0, explain:"“Hungry” es tener hambre; “thirsty” es tener sed." } },
-      { id:'v-facil2-4', word:'Homework', translation:'Homework · tarea de la escuela',
+      { id:'v-facil2-4', word:'Homework', translation:'Tarea · trabajo de la escuela para hacer en casa',
         examples:[{en:"I have a lot of homework tonight.", es:"Tengo mucha tarea esta noche."},{en:"Did you finish your homework?", es:"¿Terminaste tu tarea?"}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"tarea de la escuela\"?", options:["homework","holiday","housework"], correct:0, explain:"“Homework” es la tarea escolar." } },
-      { id:'v-facil2-5', word:'Airport', translation:'Airport · lugar donde salen y llegan los aviones',
+      { id:'v-facil2-5', word:'Airport', translation:'Aeropuerto · lugar donde salen y llegan los aviones',
         examples:[{en:"We arrived at the airport early.", es:"Llegamos temprano al aeropuerto."},{en:"The airport is far from downtown.", es:"El aeropuerto está lejos del centro."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"lugar donde salen y llegan los aviones\"?", options:["airport","station","library"], correct:0, explain:"“Airport” es el aeropuerto." } },
-      { id:'v-facil2-6', word:'Delicious', translation:'Delicious · que sabe muy bien',
+      { id:'v-facil2-6', word:'Delicious', translation:'Delicioso · que sabe muy bien',
         examples:[{en:"This soup is delicious.", es:"Esta sopa está deliciosa."},{en:"She made a delicious cake.", es:"Ella hizo un pastel delicioso."}],
         quiz:{ prompt:"¿Qué significa \"delicious\"?", options:["Que sabe mal","Que sabe muy bien","Que no tiene sabor"], correct:1, explain:"“Delicious” describe algo que sabe muy bien." } },
-      { id:'v-facil2-7', word:'Crowded', translation:'Crowded · lleno de gente',
+      { id:'v-facil2-7', word:'Crowded', translation:'Lleno de gente · con mucha gente en un mismo lugar',
         examples:[{en:"The bus was very crowded this morning.", es:"El bus estaba muy lleno esta mañana."},{en:"The beach gets crowded in summer.", es:"La playa se llena de gente en el verano."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"lleno de gente\"?", options:["crowded","empty","quiet"], correct:0, explain:"“Crowded” significa lleno de gente." } },
-      { id:'v-facil2-8', word:'Nervous', translation:'Nervous · con miedo o inquietud antes de algo',
+      { id:'v-facil2-8', word:'Nervous', translation:'Nervioso · con miedo o inquietud antes de algo',
         examples:[{en:"I'm nervous about the exam.", es:"Estoy nervioso por el examen."},{en:"She felt nervous before the interview.", es:"Ella se sintió nerviosa antes de la entrevista."}],
         quiz:{ prompt:"¿Cuál oración usa \"nervous\" correctamente?", options:["I'm nervous about the exam.","I'm nervous of the exam for.","I nervous about the exam."], correct:0, explain:"“Nervous” funciona como adjetivo: “I'm nervous about...”." } }
     ],
     [
-      { id:'v-facil3-1', word:'Suitcase', translation:'Suitcase · maleta para viajar',
+      { id:'v-facil3-1', word:'Suitcase', translation:'Maleta · para llevar tu ropa cuando viajas',
         examples:[{en:"I packed my suitcase last night.", es:"Empaqué mi maleta anoche."},{en:"Her suitcase is very heavy.", es:"Su maleta es muy pesada."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"maleta para viajar\"?", options:["suitcase","backpack","wallet"], correct:0, explain:"“Suitcase” es la maleta de viaje." } },
-      { id:'v-facil3-2', word:'Boring', translation:'Boring · que no es interesante',
+      { id:'v-facil3-2', word:'Boring', translation:'Aburrido · que no es interesante',
         examples:[{en:"The movie was so boring.", es:"La película fue muy aburrida."},{en:"He thinks math class is boring.", es:"Él piensa que la clase de matemáticas es aburrida."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que no es interesante\"?", options:["boring","exciting","delicious"], correct:0, explain:"“Boring” significa aburrido." } },
-      { id:'v-facil3-3', word:'Comfortable', translation:'Comfortable · que se siente bien, sin molestias',
+      { id:'v-facil3-3', word:'Comfortable', translation:'Cómodo · que se siente bien, sin molestias',
         examples:[{en:"This chair is very comfortable.", es:"Esta silla es muy cómoda."},{en:"I feel comfortable in these shoes.", es:"Me siento cómodo con estos zapatos."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que se siente bien, sin molestias\"?", options:["comfortable","crowded","nervous"], correct:0, explain:"“Comfortable” significa cómodo." } },
-      { id:'v-facil3-4', word:'Habit', translation:'Habit · algo que haces muy seguido, casi sin pensar',
+      { id:'v-facil3-4', word:'Habit', translation:'Hábito · algo que haces muy seguido, casi sin pensar',
         examples:[{en:"Reading before bed is a good habit.", es:"Leer antes de dormir es un buen hábito."},{en:"He has a habit of checking his phone constantly.", es:"Él tiene el hábito de revisar su teléfono constantemente."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"algo que haces muy seguido, casi sin pensar\"?", options:["habit","holiday","guess"], correct:0, explain:"“Habit” es un hábito o costumbre." } },
-      { id:'v-facil3-5', word:'Wallet', translation:'Wallet · donde guardas el dinero y las tarjetas',
+      { id:'v-facil3-5', word:'Wallet', translation:'Billetera · donde guardas el dinero y las tarjetas',
         examples:[{en:"I left my wallet at home.", es:"Dejé mi billetera en casa."},{en:"His wallet was in his back pocket.", es:"Su billetera estaba en el bolsillo trasero."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"donde guardas el dinero y las tarjetas\"?", options:["wallet","suitcase","kitchen"], correct:0, explain:"“Wallet” es la billetera." } },
-      { id:'v-facil3-6', word:'Polite', translation:'Polite · que trata bien a los demás, con buenos modales',
+      { id:'v-facil3-6', word:'Polite', translation:'Educado · que trata bien a los demás, con buenos modales',
         examples:[{en:"She's always polite to strangers.", es:"Ella siempre es amable con los desconocidos."},{en:"It's polite to say thank you.", es:"Es de buena educación decir gracias."}],
         quiz:{ prompt:"¿Qué significa \"polite\"?", options:["Grosero","Con buenos modales","Nervioso"], correct:1, explain:"“Polite” significa educado, con buenos modales." } },
-      { id:'v-facil3-7', word:'Shy', translation:'Shy · que le da pena hablar o socializar',
+      { id:'v-facil3-7', word:'Shy', translation:'Tímido · que le da pena hablar o socializar',
         examples:[{en:"He's too shy to talk to new people.", es:"Él es muy tímido para hablar con gente nueva."},{en:"She was shy as a child.", es:"Ella era tímida de niña."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que le da pena hablar o socializar\"?", options:["shy","polite","boring"], correct:0, explain:"“Shy” significa tímido." } },
-      { id:'v-facil3-8', word:'Guess', translation:'Guess · decir algo sin estar seguro',
+      { id:'v-facil3-8', word:'Guess', translation:'Adivinar · decir algo sin estar seguro',
         examples:[{en:"I don't know, but I'll guess.", es:"No sé, pero adivinaré."},{en:"Can you guess how old I am?", es:"¿Puedes adivinar cuántos años tengo?"}],
         quiz:{ prompt:"¿Cuál oración usa \"guess\" correctamente?", options:["Can you guess my age?","Can you guess of my age?","Can you guessing my age?"], correct:0, explain:"“Guess” es un verbo simple: “guess + objeto”, sin preposición extra." } }
     ],
     [
-      { id:'v-facil4-1', word:'Receipt', translation:'Receipt · papel que prueba que compraste algo',
+      { id:'v-facil4-1', word:'Receipt', translation:'Recibo · papel que prueba que compraste algo',
         examples:[{en:"Can I have the receipt, please?", es:"¿Me puede dar el recibo, por favor?"},{en:"I lost my receipt from the store.", es:"Perdí mi recibo de la tienda."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"papel que prueba que compraste algo\"?", options:["receipt","discount","change"], correct:0, explain:"“Receipt” es el recibo de compra." } },
-      { id:'v-facil4-2', word:'Discount', translation:'Discount · rebaja en el precio',
+      { id:'v-facil4-2', word:'Discount', translation:'Descuento · rebaja en el precio',
         examples:[{en:"I got a 20% discount on these shoes.", es:"Me dieron un 20% de descuento en estos zapatos."},{en:"Is there a discount for students?", es:"¿Hay descuento para estudiantes?"}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"rebaja en el precio\"?", options:["discount","refund","size"], correct:0, explain:"“Discount” es una rebaja en el precio." } },
-      { id:'v-facil4-3', word:'Refund', translation:'Refund · devolución del dinero pagado',
+      { id:'v-facil4-3', word:'Refund', translation:'Reembolso · devolución del dinero pagado',
         examples:[{en:"I want a refund for this shirt.", es:"Quiero que me devuelvan el dinero por esta camisa."},{en:"They gave me a full refund.", es:"Me devolvieron todo el dinero."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"devolución del dinero pagado\"?", options:["refund","receipt","cash"], correct:0, explain:"“Refund” es cuando te devuelven el dinero." } },
-      { id:'v-facil4-4', word:'Cash', translation:'Cash · dinero en efectivo',
+      { id:'v-facil4-4', word:'Cash', translation:'Efectivo · dinero en billetes y monedas',
         examples:[{en:"Do you accept cash?", es:"¿Aceptan efectivo?"},{en:"I only have cash, no card.", es:"Solo tengo efectivo, no tarjeta."}],
         quiz:{ prompt:"¿Cuál oración usa \"cash\" correctamente?", options:["Do you accept cash?","Do you accept cash of?","Do you cash accept?"], correct:0, explain:"“Cash” va después del verbo “accept”: “accept cash”." } },
-      { id:'v-facil4-5', word:'Change', translation:'Change · el dinero que te devuelven cuando pagas con un billete más grande',
+      { id:'v-facil4-5', word:'Change', translation:'Cambio · el dinero que te devuelven cuando pagas con un billete más grande',
         examples:[{en:"Here's your change.", es:"Aquí está tu cambio."},{en:"Keep the change.", es:"Quédate con el cambio."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"el dinero que te devuelven cuando pagas con un billete más grande\"?", options:["change","discount","refund"], correct:0, explain:"“Change” es el cambio o vuelto que te dan." } },
-      { id:'v-facil4-6', word:'Size', translation:'Size · talla o tamaño',
+      { id:'v-facil4-6', word:'Size', translation:'Talla · talla o tamaño de algo',
         examples:[{en:"What size do you wear?", es:"¿Qué talla usas?"},{en:"This shirt is the wrong size.", es:"Esta camisa es la talla equivocada."}],
         quiz:{ prompt:"¿Qué significa \"size\"?", options:["Color","Talla o tamaño","Precio"], correct:1, explain:"“Size” significa talla o tamaño." } },
-      { id:'v-facil4-7', word:'Try on', translation:'Try on · probarse ropa antes de comprarla',
+      { id:'v-facil4-7', word:'Try on', translation:'Probarse · probarse ropa antes de comprarla',
         examples:[{en:"Can I try on these pants?", es:"¿Puedo probarme estos pantalones?"},{en:"She tried on three dresses.", es:"Ella se probó tres vestidos."}],
         quiz:{ prompt:"¿Cuál oración usa \"try on\" correctamente?", options:["Can I try on this jacket?","Can I try this on of jacket?","Can I try on of this jacket?"], correct:0, explain:"“Try on” es una frase verbal: “try on + prenda”." } },
-      { id:'v-facil4-8', word:'Checkout', translation:'Checkout · caja donde pagas en una tienda',
+      { id:'v-facil4-8', word:'Checkout', translation:'Caja · lugar donde pagas en una tienda',
         examples:[{en:"The line at the checkout was long.", es:"La fila en la caja estaba larga."},{en:"Please pay at the checkout.", es:"Por favor pague en la caja."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"caja donde pagas en una tienda\"?", options:["checkout","receipt","wallet"], correct:0, explain:"“Checkout” es la caja o mostrador donde pagas." } }
     ],
@@ -4190,80 +4178,80 @@ const VOCAB_BANK = {
         quiz:{ prompt:"¿Cuál oración usa \"reliable\" correctamente?", options:["He is very reliable at work.","He is very reliable of work.","He reliable works hard."], correct:0, explain:"“Reliable” funciona como adjetivo: “is reliable”, sin preposición extra." } }
     ],
     [
-      { id:'v-medio2-1', word:'Frustrated', translation:'Frustrated · molesto porque algo no sale como quieres',
+      { id:'v-medio2-1', word:'Frustrated', translation:'Frustrado · molesto porque algo no sale como quieres',
         examples:[{en:"I felt frustrated when the internet stopped working.", es:"Me sentí frustrado cuando internet dejó de funcionar."},{en:"She was frustrated with the slow progress.", es:"Ella estaba frustrada con el progreso lento."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"molesto porque algo no sale como quieres\"?", options:["frustrated","grateful","polite"], correct:0, explain:"“Frustrated” es sentirse frustrado." } },
-      { id:'v-medio2-2', word:'Convince', translation:'Convince · lograr que alguien crea o haga algo',
+      { id:'v-medio2-2', word:'Convince', translation:'Convencer · lograr que alguien crea o haga algo',
         examples:[{en:"I couldn't convince him to come.", es:"No pude convencerlo de venir."},{en:"She convinced her boss to give her more time.", es:"Ella convenció a su jefe de darle más tiempo."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"lograr que alguien crea o haga algo\"?", options:["convince","guess","overcome"], correct:0, explain:"“Convince” es convencer." } },
-      { id:'v-medio2-3', word:'Awkward', translation:'Awkward · incómodo o extraño en una situación social',
+      { id:'v-medio2-3', word:'Awkward', translation:'Incómodo · incómodo o extraño en una situación social',
         examples:[{en:"There was an awkward silence.", es:"Hubo un silencio incómodo."},{en:"It felt awkward to ask for money.", es:"Se sintió incómodo pedir dinero."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"incómodo o extraño en una situación social\"?", options:["awkward","comfortable","reliable"], correct:0, explain:"“Awkward” describe una situación incómoda." } },
-      { id:'v-medio2-4', word:'Struggle', translation:'Struggle · esforzarte mucho para lograr algo difícil',
+      { id:'v-medio2-4', word:'Struggle', translation:'Batallar · esforzarte mucho para lograr algo difícil',
         examples:[{en:"She struggled to finish the marathon.", es:"Ella luchó para terminar el maratón."},{en:"Many families struggle to pay rent.", es:"Muchas familias luchan para pagar la renta."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"esforzarte mucho para lograr algo difícil\"?", options:["struggle","relax","postpone"], correct:0, explain:"“Struggle” es luchar o esforzarse contra una dificultad." } },
-      { id:'v-medio2-5', word:'Worthwhile', translation:'Worthwhile · que vale la pena el esfuerzo',
+      { id:'v-medio2-5', word:'Worthwhile', translation:'Que vale la pena · que vale el esfuerzo',
         examples:[{en:"The trip was worthwhile despite the cost.", es:"El viaje valió la pena a pesar del costo."},{en:"It's worthwhile to learn a new language.", es:"Vale la pena aprender un nuevo idioma."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que vale la pena el esfuerzo\"?", options:["worthwhile","boring","awkward"], correct:0, explain:"“Worthwhile” significa que vale la pena." } },
-      { id:'v-medio2-6', word:'Grateful', translation:'Grateful · agradecido por algo',
+      { id:'v-medio2-6', word:'Grateful', translation:'Agradecido · agradecido por algo',
         examples:[{en:"I'm grateful for your help.", es:"Estoy agradecido por tu ayuda."},{en:"She's grateful to have a supportive family.", es:"Ella está agradecida de tener una familia que la apoya."}],
         quiz:{ prompt:"¿Qué significa \"grateful\"?", options:["Agradecido","Frustrado","Confundido"], correct:0, explain:"“Grateful” significa agradecido." } },
-      { id:'v-medio2-7', word:'Insight', translation:'Insight · comprensión profunda de algo',
+      { id:'v-medio2-7', word:'Insight', translation:'Comprensión profunda · entender algo a fondo',
         examples:[{en:"The book gave me new insight into the topic.", es:"El libro me dio una nueva comprensión del tema."},{en:"Her insight helped us solve the problem.", es:"Su perspectiva nos ayudó a resolver el problema."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"comprensión profunda de algo\"?", options:["insight","assumption","discrepancy"], correct:0, explain:"“Insight” es una comprensión o perspectiva profunda." } },
-      { id:'v-medio2-8', word:'Overcome', translation:'Overcome · superar una dificultad',
+      { id:'v-medio2-8', word:'Overcome', translation:'Superar · superar una dificultad',
         examples:[{en:"She overcame her fear of flying.", es:"Ella superó su miedo a volar."},{en:"He worked hard to overcome the obstacles.", es:"Él trabajó duro para superar los obstáculos."}],
         quiz:{ prompt:"¿Cuál oración usa \"overcome\" correctamente?", options:["She overcame her fear.","She overcame of her fear.","She overcame to fear."], correct:0, explain:"“Overcome” es un verbo transitivo: “overcome + objeto”, sin preposición." } }
     ],
     [
-      { id:'v-medio3-1', word:'Ambiguous', translation:'Ambiguous · que se puede entender de más de una manera',
+      { id:'v-medio3-1', word:'Ambiguous', translation:'Ambiguo · que se puede entender de más de una manera',
         examples:[{en:"His answer was ambiguous.", es:"Su respuesta fue ambigua."},{en:"The instructions were ambiguous and confusing.", es:"Las instrucciones eran ambiguas y confusas."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que se puede entender de más de una manera\"?", options:["ambiguous","genuine","thorough"], correct:0, explain:"“Ambiguous” es algo confuso, con más de una interpretación." } },
-      { id:'v-medio3-2', word:'Commitment', translation:'Commitment · compromiso con algo o alguien',
+      { id:'v-medio3-2', word:'Commitment', translation:'Compromiso · compromiso con algo o alguien',
         examples:[{en:"Marriage requires real commitment.", es:"El matrimonio requiere un compromiso real."},{en:"She showed great commitment to the project.", es:"Ella mostró gran compromiso con el proyecto."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"compromiso con algo o alguien\"?", options:["commitment","habit","insight"], correct:0, explain:"“Commitment” es un compromiso." } },
-      { id:'v-medio3-3', word:'Underestimate', translation:'Underestimate · pensar que algo vale o pesa menos de lo real',
+      { id:'v-medio3-3', word:'Underestimate', translation:'Subestimar · pensar que algo vale o pesa menos de lo real',
         examples:[{en:"Don't underestimate the difficulty of the exam.", es:"No subestimes la dificultad del examen."},{en:"They underestimated how long it would take.", es:"Subestimaron cuánto tiempo tomaría."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"pensar que algo vale o pesa menos de lo real\"?", options:["underestimate","overcome","convince"], correct:0, explain:"“Underestimate” es subestimar." } },
-      { id:'v-medio3-4', word:'Adapt', translation:'Adapt · cambiar para ajustarte a una nueva situación',
+      { id:'v-medio3-4', word:'Adapt', translation:'Adaptarse · cambiar para ajustarte a una nueva situación',
         examples:[{en:"It took time to adapt to the new schedule.", es:"Tomó tiempo adaptarse al nuevo horario."},{en:"Animals adapt to their environment.", es:"Los animales se adaptan a su entorno."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"cambiar para ajustarte a una nueva situación\"?", options:["adapt","struggle","resent"], correct:0, explain:"“Adapt” es adaptarse." } },
-      { id:'v-medio3-5', word:'Genuine', translation:'Genuine · verdadero, sin fingir',
+      { id:'v-medio3-5', word:'Genuine', translation:'Genuino · verdadero, sin fingir',
         examples:[{en:"Her smile was genuine.", es:"Su sonrisa era genuina."},{en:"He gave a genuine apology.", es:"Él dio una disculpa genuina."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"verdadero, sin fingir\"?", options:["genuine","ambiguous","awkward"], correct:0, explain:"“Genuine” significa auténtico, real." } },
-      { id:'v-medio3-6', word:'Hesitate', translation:'Hesitate · dudar antes de hacer algo',
+      { id:'v-medio3-6', word:'Hesitate', translation:'Dudar · dudar antes de hacer algo',
         examples:[{en:"Don't hesitate to ask for help.", es:"No dudes en pedir ayuda."},{en:"She hesitated before answering.", es:"Ella dudó antes de responder."}],
         quiz:{ prompt:"¿Qué significa \"hesitate\"?", options:["Dudar","Convencer","Agradecer"], correct:0, explain:"“Hesitate” significa dudar o titubear." } },
-      { id:'v-medio3-7', word:'Thorough', translation:'Thorough · hecho con mucho cuidado y detalle',
+      { id:'v-medio3-7', word:'Thorough', translation:'Minucioso · hecho con mucho cuidado y detalle',
         examples:[{en:"She did a thorough review of the document.", es:"Ella hizo una revisión minuciosa del documento."},{en:"He gave a thorough explanation.", es:"Él dio una explicación minuciosa."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"hecho con mucho cuidado y detalle\"?", options:["thorough","boring","frustrated"], correct:0, explain:"“Thorough” es minucioso, detallado." } },
-      { id:'v-medio3-8', word:'Resent', translation:'Resent · sentir molestia o rencor por algo',
+      { id:'v-medio3-8', word:'Resent', translation:'Guardar rencor · sentir molestia o rencor por algo',
         examples:[{en:"She resented having to work on weekends.", es:"Ella sentía rencor por tener que trabajar los fines de semana."},{en:"He resents being told what to do.", es:"Él se molesta de que le digan qué hacer."}],
         quiz:{ prompt:"¿Cuál oración usa \"resent\" correctamente?", options:["She resents working on weekends.","She resents of working on weekends.","She resents to work on weekends."], correct:0, explain:"“Resent” va seguido de gerundio directo, sin preposición: “resent working”." } }
     ],
     [
-      { id:'v-medio4-1', word:'Itinerary', translation:'Itinerary · plan detallado de un viaje',
+      { id:'v-medio4-1', word:'Itinerary', translation:'Itinerario · plan detallado de un viaje',
         examples:[{en:"Our itinerary includes three cities.", es:"Nuestro itinerario incluye tres ciudades."},{en:"Can you send me the trip itinerary?", es:"¿Me puedes enviar el itinerario del viaje?"}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"plan detallado de un viaje\"?", options:["itinerary","luggage","departure"], correct:0, explain:"“Itinerary” es el plan del viaje." } },
-      { id:'v-medio4-2', word:'Luggage', translation:'Luggage · maletas y bolsos que llevas al viajar',
+      { id:'v-medio4-2', word:'Luggage', translation:'Equipaje · maletas y bolsos que llevas al viajar',
         examples:[{en:"My luggage didn't arrive at the airport.", es:"Mi equipaje no llegó al aeropuerto."},{en:"We packed light luggage for the trip.", es:"Empacamos equipaje ligero para el viaje."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"maletas y bolsos que llevas al viajar\"?", options:["luggage","itinerary","souvenir"], correct:0, explain:"“Luggage” es el equipaje." } },
-      { id:'v-medio4-3', word:'Layover', translation:'Layover · escala entre dos vuelos',
+      { id:'v-medio4-3', word:'Layover', translation:'Escala · parada entre dos vuelos',
         examples:[{en:"We have a two-hour layover in Miami.", es:"Tenemos una escala de dos horas en Miami."},{en:"I hate long layovers.", es:"Odio las escalas largas."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"escala entre dos vuelos\"?", options:["layover","departure","currency exchange"], correct:0, explain:"“Layover” es la escala entre vuelos." } },
-      { id:'v-medio4-4', word:'Accommodation', translation:'Accommodation · lugar donde te hospedas',
+      { id:'v-medio4-4', word:'Accommodation', translation:'Alojamiento · lugar donde te hospedas',
         examples:[{en:"We booked our accommodation online.", es:"Reservamos nuestro alojamiento en línea."},{en:"The accommodation was close to the beach.", es:"El alojamiento estaba cerca de la playa."}],
         quiz:{ prompt:"¿Cuál oración usa \"accommodation\" correctamente?", options:["We booked our accommodation online.","We booked our accommodation of online.","We accommodation booked online."], correct:0, explain:"“Accommodation” es un sustantivo incontable en inglés (sin “s”)." } },
-      { id:'v-medio4-5', word:'Departure', translation:'Departure · el momento de salir o partir',
+      { id:'v-medio4-5', word:'Departure', translation:'Salida · el momento de salir o partir',
         examples:[{en:"Our departure time is 6 a.m.", es:"Nuestra hora de salida es las 6 a.m."},{en:"Check the departure board for your gate.", es:"Revisa el tablero de salidas para tu puerta."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"el momento de salir o partir\"?", options:["departure","arrival","layover"], correct:0, explain:"“Departure” es la salida; lo opuesto es “arrival”." } },
-      { id:'v-medio4-6', word:'Currency exchange', translation:'Currency exchange · lugar o proceso para cambiar dinero de un país a otro',
+      { id:'v-medio4-6', word:'Currency exchange', translation:'Cambio de divisas · lugar o proceso para cambiar dinero de un país a otro',
         examples:[{en:"There's a currency exchange at the airport.", es:"Hay una casa de cambio en el aeropuerto."},{en:"I need to do a currency exchange before the trip.", es:"Necesito cambiar dinero antes del viaje."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"cambiar dinero de un país a otro\"?", options:["currency exchange","refund","discount"], correct:0, explain:"“Currency exchange” es cambio de moneda." } },
-      { id:'v-medio4-7', word:'Souvenir', translation:'Souvenir · recuerdo que compras en un viaje',
+      { id:'v-medio4-7', word:'Souvenir', translation:'Recuerdo · algo que compras en un viaje para recordarlo',
         examples:[{en:"I bought a souvenir for my sister.", es:"Le compré un recuerdo a mi hermana."},{en:"These souvenirs are too expensive.", es:"Estos recuerdos son muy caros."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"recuerdo que compras en un viaje\"?", options:["souvenir","luggage","itinerary"], correct:0, explain:"“Souvenir” es un recuerdo de viaje." } },
-      { id:'v-medio4-8', word:'Delayed', translation:'Delayed · retrasado, que no llega a tiempo',
+      { id:'v-medio4-8', word:'Delayed', translation:'Retrasado · que no llega a tiempo',
         examples:[{en:"Our flight was delayed by two hours.", es:"Nuestro vuelo se retrasó dos horas."},{en:"The train is delayed again.", es:"El tren está retrasado otra vez."}],
         quiz:{ prompt:"¿Cuál oración usa \"delayed\" correctamente?", options:["Our flight was delayed.","Our flight was delayed of.","Our flight delayed was."], correct:0, explain:"“Delayed” funciona como adjetivo después de “was/were”." } }
     ],
@@ -4306,7 +4294,7 @@ const VOCAB_BANK = {
       { id:'v-medio6-4', word:'Multitask', translation:'Multitarea · hacer varias cosas al mismo tiempo',
         examples:[{en:"I can't multitask when I'm tired.", es:"No puedo hacer varias cosas a la vez cuando estoy cansado."},{en:"She's great at multitasking.", es:"Ella es excelente haciendo varias cosas a la vez."}],
         quiz:{ prompt:"¿Qué verbo significa esto: \"hacer varias cosas al mismo tiempo\"?", options:["multitask","relax","delegate"], correct:0, explain:"“Multitask” es realizar varias tareas simultáneamente." } },
-      { id:'v-medio6-5', word:'Networking', translation:'Networking · hacer contactos profesionales',
+      { id:'v-medio6-5', word:'Networking', translation:'Hacer contactos · crear relaciones profesionales',
         examples:[{en:"Networking helped her find a new job.", es:"El networking la ayudó a encontrar un nuevo trabajo."},{en:"He attended the event for networking purposes.", es:"Él fue al evento para hacer contactos."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"hacer contactos profesionales\"?", options:["networking","training","recruiting"], correct:0, explain:"“Networking” es construir relaciones profesionales útiles." } },
       { id:'v-medio6-6', word:'Workload', translation:'Carga de trabajo · cantidad de trabajo que tienes',
@@ -4613,80 +4601,80 @@ const VOCAB_BANK = {
         quiz:{ prompt:"¿Cuál oración usa \"discrepancy\" correctamente?", options:["There's a discrepancy between the reports.","She felt discrepancy about the job.","He is a discrepancy person."], correct:0, explain:"“Discrepancy” es un sustantivo: una diferencia entre datos o versiones, no un sentimiento ni un adjetivo." } }
     ],
     [
-      { id:'v-avz2-1', word:'Discern', translation:'Discern · percibir o distinguir algo que no es obvio',
+      { id:'v-avz2-1', word:'Discern', translation:'Discernir · percibir o distinguir algo que no es obvio',
         examples:[{en:"It's hard to discern the difference between the two versions.", es:"Es difícil distinguir la diferencia entre las dos versiones."},{en:"She could discern a hint of sadness in his voice.", es:"Ella pudo percibir un toque de tristeza en su voz."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"percibir o distinguir algo que no es obvio\"?", options:["discern","resent","adapt"], correct:0, explain:"“Discern” es percibir algo sutil." } },
-      { id:'v-avz2-2', word:'Candid', translation:'Candid · honesto y directo, sin filtros',
+      { id:'v-avz2-2', word:'Candid', translation:'Franco · honesto y directo, sin filtros',
         examples:[{en:"He was candid about his mistakes.", es:"Él fue franco sobre sus errores."},{en:"I appreciate your candid feedback.", es:"Aprecio tu retroalimentación franca."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"honesto y directo, sin filtros\"?", options:["candid","elusive","tenuous"], correct:0, explain:"“Candid” significa franco, honesto." } },
-      { id:'v-avz2-3', word:'Elusive', translation:'Elusive · difícil de encontrar, atrapar o definir',
+      { id:'v-avz2-3', word:'Elusive', translation:'Esquivo · difícil de encontrar, atrapar o definir',
         examples:[{en:"A real solution remained elusive.", es:"Una solución real seguía siendo difícil de alcanzar."},{en:"The answer to that question is elusive.", es:"La respuesta a esa pregunta es esquiva."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"difícil de encontrar, atrapar o definir\"?", options:["elusive","candid","astute"], correct:0, explain:"“Elusive” describe algo esquivo o difícil de alcanzar." } },
-      { id:'v-avz2-4', word:'Vindicate', translation:'Vindicate · demostrar que alguien tenía razón',
+      { id:'v-avz2-4', word:'Vindicate', translation:'Dar la razón · demostrar que alguien tenía razón',
         examples:[{en:"The results vindicated her decision.", es:"Los resultados demostraron que su decisión era correcta."},{en:"He felt vindicated when the truth came out.", es:"Él se sintió reivindicado cuando salió la verdad."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"demostrar que alguien tenía razón\"?", options:["vindicate","discern","underestimate"], correct:0, explain:"“Vindicate” es reivindicar, probar que alguien tenía razón." } },
-      { id:'v-avz2-5', word:'Prolific', translation:'Prolific · que produce mucho (obras, resultados)',
+      { id:'v-avz2-5', word:'Prolific', translation:'Prolífico · que produce mucho (obras, resultados)',
         examples:[{en:"She's a prolific writer.", es:"Ella es una escritora prolífica."},{en:"He was remarkably prolific in his early career.", es:"Él fue notablemente prolífico al inicio de su carrera."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que produce mucho (obras, resultados)\"?", options:["prolific","tenuous","candid"], correct:0, explain:"“Prolific” describe a alguien muy productivo." } },
-      { id:'v-avz2-6', word:'Tenuous', translation:'Tenuous · débil, poco sólido (una conexión o argumento)',
+      { id:'v-avz2-6', word:'Tenuous', translation:'Endeble · débil, poco sólido (una conexión o argumento)',
         examples:[{en:"The connection between the two events is tenuous.", es:"La conexión entre los dos eventos es débil."},{en:"His argument was tenuous at best.", es:"Su argumento era débil, en el mejor de los casos."}],
         quiz:{ prompt:"¿Qué significa \"tenuous\"?", options:["Muy sólido","Débil, poco convincente","Extremadamente claro"], correct:1, explain:"“Tenuous” significa débil o poco sólido, especialmente un argumento." } },
-      { id:'v-avz2-7', word:'Astute', translation:'Astute · perspicaz, que juzga bien las situaciones',
+      { id:'v-avz2-7', word:'Astute', translation:'Sagaz · perspicaz, que juzga bien las situaciones',
         examples:[{en:"She made an astute observation.", es:"Ella hizo una observación perspicaz."},{en:"He's an astute businessman.", es:"Él es un hombre de negocios perspicaz."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"perspicaz, que juzga bien las situaciones\"?", options:["astute","elusive","prolific"], correct:0, explain:"“Astute” significa perspicaz, inteligente para juzgar situaciones." } },
-      { id:'v-avz2-8', word:'Deference', translation:'Deference · respeto que muestras hacia la opinión de otro',
+      { id:'v-avz2-8', word:'Deference', translation:'Deferencia · respeto que muestras hacia la opinión de otro',
         examples:[{en:"He spoke with deference to his mentor.", es:"Él habló con deferencia hacia su mentor."},{en:"She showed deference to the committee's decision.", es:"Ella mostró deferencia a la decisión del comité."}],
         quiz:{ prompt:"¿Cuál oración usa \"deference\" correctamente?", options:["He treated her with deference.","He treated her with deference of.","He deference treated her."], correct:0, explain:"“Deference” es un sustantivo: “with deference”, sin preposición adicional." } }
     ],
     [
-      { id:'v-avz3-1', word:'Conducive', translation:'Conducive · que favorece o facilita algo',
+      { id:'v-avz3-1', word:'Conducive', translation:'Propicio · que favorece o facilita algo',
         examples:[{en:"A quiet room is conducive to studying.", es:"Un cuarto tranquilo favorece el estudio."},{en:"The environment wasn't conducive to creativity.", es:"El ambiente no favorecía la creatividad."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que favorece o facilita algo\"?", options:["conducive","precarious","elusive"], correct:0, explain:"“Conducive” significa que favorece algo (siempre con “to”)." } },
-      { id:'v-avz3-2', word:'Disparage', translation:'Disparage · hablar mal de algo o alguien para desprestigiarlo',
+      { id:'v-avz3-2', word:'Disparage', translation:'Menospreciar · hablar mal de algo o alguien para desprestigiarlo',
         examples:[{en:"He tends to disparage other people's work.", es:"Él tiende a menospreciar el trabajo de otros."},{en:"She never disparages her competitors.", es:"Ella nunca desprestigia a sus competidores."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"hablar mal de algo o alguien para desprestigiarlo\"?", options:["disparage","vindicate","substantiate"], correct:0, explain:"“Disparage” es desprestigiar o menospreciar." } },
-      { id:'v-avz3-3', word:'Plausible', translation:'Plausible · que parece creíble o razonable',
+      { id:'v-avz3-3', word:'Plausible', translation:'Verosímil · que parece creíble o razonable',
         examples:[{en:"That's a plausible explanation.", es:"Esa es una explicación creíble."},{en:"His excuse sounded plausible.", es:"Su excusa sonaba creíble."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que parece creíble o razonable\"?", options:["plausible","tenuous","candid"], correct:0, explain:"“Plausible” significa creíble o razonable." } },
-      { id:'v-avz3-4', word:'Circumvent', translation:'Circumvent · evitar un obstáculo o regla de forma astuta',
+      { id:'v-avz3-4', word:'Circumvent', translation:'Sortear · evitar un obstáculo o regla de forma astuta',
         examples:[{en:"They found a way to circumvent the restriction.", es:"Encontraron una manera de evitar la restricción."},{en:"He tried to circumvent the rules.", es:"Él trató de evadir las reglas."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"evitar un obstáculo o regla de forma astuta\"?", options:["circumvent","discern","adapt"], correct:0, explain:"“Circumvent” es evadir o sortear algo, usualmente una regla." } },
-      { id:'v-avz3-5', word:'Innate', translation:'Innate · que se tiene desde que naces, no aprendido',
+      { id:'v-avz3-5', word:'Innate', translation:'Innato · que se tiene desde que naces, no aprendido',
         examples:[{en:"She has an innate talent for music.", es:"Ella tiene un talento innato para la música."},{en:"Curiosity seems innate in children.", es:"La curiosidad parece innata en los niños."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"que se tiene desde que naces, no aprendido\"?", options:["innate","prolific","astute"], correct:0, explain:"“Innate” significa innato, de nacimiento." } },
-      { id:'v-avz3-6', word:'Precarious', translation:'Precarious · inestable, en riesgo de fallar o caer',
+      { id:'v-avz3-6', word:'Precarious', translation:'Precario · inestable, en riesgo de fallar o caer',
         examples:[{en:"The company is in a precarious financial position.", es:"La empresa está en una posición financiera precaria."},{en:"He balanced on a precarious ladder.", es:"Él se balanceó en una escalera inestable."}],
         quiz:{ prompt:"¿Qué significa \"precarious\"?", options:["Muy estable","Inestable, en riesgo","Extremadamente seguro"], correct:1, explain:"“Precarious” significa inestable o arriesgado." } },
-      { id:'v-avz3-7', word:'Substantiate', translation:'Substantiate · dar pruebas o evidencia de algo',
+      { id:'v-avz3-7', word:'Substantiate', translation:'Fundamentar · dar pruebas o evidencia de algo',
         examples:[{en:"She couldn't substantiate her claims.", es:"Ella no pudo sustentar sus afirmaciones."},{en:"The report substantiates our concerns.", es:"El informe sustenta nuestras preocupaciones."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"dar pruebas o evidencia de algo\"?", options:["substantiate","disparage","circumvent"], correct:0, explain:"“Substantiate” significa sustentar o probar algo con evidencia." } },
-      { id:'v-avz3-8', word:'Unassuming', translation:'Unassuming · modesto, que no busca llamar la atención',
+      { id:'v-avz3-8', word:'Unassuming', translation:'Sencillo · modesto, que no busca llamar la atención',
         examples:[{en:"He's a brilliant but unassuming scientist.", es:"Él es un científico brillante pero modesto."},{en:"She has an unassuming manner.", es:"Ella tiene una manera modesta de ser."}],
         quiz:{ prompt:"¿Cuál oración usa \"unassuming\" correctamente?", options:["He is a brilliant, unassuming scientist.","He is a brilliant, unassuming of scientist.","He unassuming is a scientist."], correct:0, explain:"“Unassuming” es un adjetivo simple antes del sustantivo: “an unassuming scientist”." } }
     ],
     [
-      { id:'v-avz4-1', word:'Negotiate', translation:'Negotiate · llegar a un acuerdo discutiendo términos',
+      { id:'v-avz4-1', word:'Negotiate', translation:'Negociar · llegar a un acuerdo discutiendo términos',
         examples:[{en:"We need to negotiate a better price.", es:"Necesitamos negociar un mejor precio."},{en:"She negotiated her salary before accepting the job.", es:"Ella negoció su salario antes de aceptar el trabajo."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"llegar a un acuerdo discutiendo términos\"?", options:["negotiate","outsource","leverage"], correct:0, explain:"“Negotiate” es negociar un acuerdo." } },
-      { id:'v-avz4-2', word:'Deadline', translation:'Deadline · fecha límite para entregar algo',
+      { id:'v-avz4-2', word:'Deadline', translation:'Fecha límite · fecha para entregar algo',
         examples:[{en:"The deadline for the project is Friday.", es:"La fecha límite del proyecto es el viernes."},{en:"We missed the deadline.", es:"No cumplimos con la fecha límite."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"fecha límite para entregar algo\"?", options:["deadline","revenue","merger"], correct:0, explain:"“Deadline” es la fecha límite." } },
-      { id:'v-avz4-3', word:'Stakeholder', translation:'Stakeholder · persona o grupo con interés en un proyecto o empresa',
+      { id:'v-avz4-3', word:'Stakeholder', translation:'Parte interesada · persona o grupo con interés en un proyecto o empresa',
         examples:[{en:"We presented the plan to all stakeholders.", es:"Presentamos el plan a todas las partes interesadas."},{en:"Every stakeholder has different priorities.", es:"Cada parte interesada tiene prioridades distintas."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"persona o grupo con interés en un proyecto o empresa\"?", options:["stakeholder","deadline","overhead"], correct:0, explain:"“Stakeholder” es una parte interesada en el negocio." } },
-      { id:'v-avz4-4', word:'Revenue', translation:'Revenue · dinero que gana una empresa por sus ventas',
+      { id:'v-avz4-4', word:'Revenue', translation:'Ingresos · dinero que gana una empresa por sus ventas',
         examples:[{en:"The company's revenue grew by 15% this year.", es:"Los ingresos de la empresa crecieron un 15% este año."},{en:"Revenue was lower than expected.", es:"Los ingresos fueron menores de lo esperado."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"dinero que gana una empresa por sus ventas\"?", options:["revenue","overhead","merger"], correct:0, explain:"“Revenue” son los ingresos de una empresa." } },
-      { id:'v-avz4-5', word:'Merger', translation:'Merger · unión de dos empresas en una sola',
+      { id:'v-avz4-5', word:'Merger', translation:'Fusión · unión de dos empresas en una sola',
         examples:[{en:"The merger created the largest company in the industry.", es:"La fusión creó la empresa más grande de la industria."},{en:"Employees were nervous about the merger.", es:"Los empleados estaban nerviosos por la fusión."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"unión de dos empresas en una sola\"?", options:["merger","stakeholder","leverage"], correct:0, explain:"“Merger” es la fusión de dos empresas." } },
-      { id:'v-avz4-6', word:'Outsource', translation:'Outsource · contratar a otra empresa para hacer una tarea',
+      { id:'v-avz4-6', word:'Outsource', translation:'Subcontratar · contratar a otra empresa para hacer una tarea',
         examples:[{en:"We outsource our customer service to another company.", es:"Subcontratamos nuestro servicio al cliente a otra empresa."},{en:"Many companies outsource software development.", es:"Muchas empresas subcontratan el desarrollo de software."}],
         quiz:{ prompt:"¿Cuál oración usa \"outsource\" correctamente?", options:["We outsource our customer service.","We outsource of our customer service.","We outsource to our customer service to."], correct:0, explain:"“Outsource” va seguido directamente del objeto, sin preposición extra." } },
-      { id:'v-avz4-7', word:'Overhead', translation:'Overhead · gastos generales de operar un negocio',
+      { id:'v-avz4-7', word:'Overhead', translation:'Gastos generales · costos fijos de operar un negocio',
         examples:[{en:"We need to reduce our overhead costs.", es:"Necesitamos reducir nuestros gastos generales."},{en:"Rent is a big part of our overhead.", es:"El alquiler es una parte grande de nuestros gastos generales."}],
         quiz:{ prompt:"¿Qué palabra significa esto: \"gastos generales de operar un negocio\"?", options:["overhead","revenue","deadline"], correct:0, explain:"“Overhead” son los gastos generales de un negocio." } },
-      { id:'v-avz4-8', word:'Leverage', translation:'Leverage · usar algo a tu favor para lograr una ventaja',
+      { id:'v-avz4-8', word:'Leverage', translation:'Aprovechar · usar algo a tu favor para lograr una ventaja',
         examples:[{en:"They leveraged their experience to win the contract.", es:"Aprovecharon su experiencia para ganar el contrato."},{en:"We should leverage our existing network.", es:"Deberíamos aprovechar nuestra red de contactos existente."}],
         quiz:{ prompt:"¿Qué significa \"leverage\"?", options:["Ignorar algo","Aprovechar algo a tu favor","Rechazar una oferta"], correct:1, explain:"“Leverage” significa usar algo a tu favor para obtener ventaja." } }
     ],
@@ -10245,9 +10233,9 @@ GRAMMAR_BANK.facil.push([
         type: "fill",
         sentence: ["Is", "there", "___", "milk", "in", "the", "fridge", "?"],
         blankIndex: 2,
-        bank: ["any", "some", "much"],
+        bank: ["any", "many", "a"],
         correct: "any",
-        explain: "En preguntas normalmente usamos “any”.",
+        explain: "En preguntas normalmente usamos “any”. “Many” no sirve porque “milk” es incontable, y “a” tampoco va con un sustantivo incontable.",
         examples: [
           { en: "Is there any juice in the bottle?", es: "¿Hay jugo en la botella?" },
           { en: "I have some questions.", es: "Tengo algunas preguntas." }
@@ -10366,9 +10354,9 @@ GRAMMAR_BANK.medio.push([
         type: "fill",
         sentence: ["I", "___", "live", "in", "Spain", "."],
         blankIndex: 1,
-        bank: ["currently", "actually", "actual"],
+        bank: ["currently", "current", "actual"],
         correct: "currently",
-        explain: "Para decir “actualmente / en este momento” se usa “currently”.",
+        explain: "Para decir “actualmente / en este momento” se usa “currently”. Ojo: “actually” significa “en realidad”, no “actualmente”.",
         examples: [
           { en: "She currently works from home.", es: "Actualmente ella trabaja desde casa." },
           { en: "Actually, I disagree.", es: "En realidad, no estoy de acuerdo." }
@@ -10389,15 +10377,15 @@ GRAMMAR_BANK.medio.push([
       },
       {
         id: "g-medio9-actcurr-4",
-        translation: "Actualmente, ella vive en Madrid ahora mismo.",
+        translation: "Actualmente, ella vive en Madrid.",
         type: "error",
-        wrong: "Actually, she lives in Madrid right now.",
+        wrong: "Actually, she lives in Madrid.",
         wrongWord: "Actually",
-        right: "Currently, she lives in Madrid right now.",
+        right: "Currently, she lives in Madrid.",
         rightWord: "Currently",
-        explain: "Para hablar de “ahora mismo / en este momento” se usa “currently”, no “actually”.",
+        explain: "Para decir “actualmente / en este momento” se usa “currently”. “Actually” significa “en realidad”.",
         examples: [
-          { en: "Currently, she lives in Madrid right now.", es: "Actualmente, ella vive en Madrid ahora mismo." },
+          { en: "Currently, she lives in Madrid.", es: "Actualmente, ella vive en Madrid." },
           { en: "Actually, I think you're right.", es: "En realidad, creo que tienes razón." }
         ]
       }
@@ -11796,11 +11784,11 @@ GRAMMAR_BANK.medio.push(
       {
         "id": "g-medio-m100-4",
         "type": "error",
-        "wrong": "He can swim, can't he.",
-        "wrongWord": "he",
+        "wrong": "He can swim, can he?",
+        "wrongWord": "can he",
         "right": "He can swim, can't he?",
-        "rightWord": "he",
-        "explain": "Un question tag siempre termina con signo de interrogación.",
+        "rightWord": "can't he",
+        "explain": "Si la frase es afirmativa (“He can swim”), el question tag va en negativo: “can't he?”.",
         "examples": [
           {
             "en": "He can swim, can't he?",
@@ -13419,7 +13407,7 @@ GRAMMAR_BANK.medio.push(
               {en:"She sings like an angel.", es:"Ella canta como un ángel."}
             ]},
           { id:'g-medio-m200-aslike-3', translation:"Hazlo como te mostré.", type:'choice', prompt:"Do it ___ I showed you.",
-            options:["as","like","for"], correct:0,
+            options:["as","for","to"], correct:0,
             explain:"\u201cAs\u201d introduce una cláusula completa (de la forma en que...).",
             examples:[
               {en:"Please do it as your teacher said.", es:"Hazlo como dijo tu profesor."},
@@ -14104,7 +14092,7 @@ SPEAKING_BANK.facil.push([
 GRAMMAR_BANK.facil.push([
   { topic:"Conditionals (tipo 1 y 2)", items:[
     { id:'g-facil-m400-1', micro:'cond-1-probable', translation:"Si llueve mañana, nos quedaremos en casa.", type:'choice', prompt:"If it rains tomorrow, we ___ at home.",
-      options:["stay","will stay","stayed"], correct:1,
+      options:["staying","will stay","stayed"], correct:1,
       explain:"En el primer condicional: if + presente, will + verbo.",
       examples:[{en:"If you study, you will pass.",es:"Si estudias, aprobarás."},{en:"If he calls, I will answer.",es:"Si él llama, contestaré."}] }
   ]},
@@ -14184,7 +14172,7 @@ GRAMMAR_BANK.medio.push([
   ]},
   { topic:"Past Perfect", items:[
     { id:'g-medio-m400-3', translation:"Cuando llegué a la estación, el tren ya se había ido.", type:'choice', prompt:"When I got to the station, the train ___.",
-      options:["left","has left","had left"], correct:2,
+      options:["leaves","has left","had left"], correct:2,
       explain:"Acción anterior a otra en el pasado: pasado perfecto (had + participio).",
       examples:[{en:"By the time I called, she had left.",es:"Cuando llamé, ella ya se había ido."},{en:"They had eaten before we came.",es:"Habían comido antes de que llegáramos."}] }
   ]}
@@ -14263,8 +14251,8 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Gerundios vs infinitivos (like doing / want
     explain:"Regret + to = lamentar lo que vas a decir (anuncios formales). Regret + -ing = arrepentirse de algo que hiciste.",
     examples:[{en:"We regret to announce a short delay.",es:"Lamentamos anunciar un breve retraso."},{en:"She regrets selling her car.",es:"Ella se arrepiente de haber vendido su carro."}] },
   { id:'g-avanzado-ger-4', type:'fill', translation:"Si la app no abre, intenta reiniciar el teléfono.",
-    sentence:["If","the","app","won't","open,","try","___","your","phone","."], blankIndex:6, bank:["restarting","to restart","restart"], correct:"restarting",
-    explain:"Try + -ing = probar algo para ver si funciona. Try + to = esforzarse por lograr algo difícil.",
+    sentence:["If","the","app","won't","open,","try","___","your","phone","."], blankIndex:6, bank:["restarting","restarted","restart"], correct:"restarting",
+    explain:"Try + -ing = probar algo para ver si funciona (try restarting). Try + to = esforzarse por lograr algo difícil. Después de “try” nunca va el participio ni el verbo solo.",
     examples:[{en:"Try adding a little salt.",es:"Prueba agregar un poco de sal."},{en:"I tried to open the jar, but I couldn't.",es:"Intenté abrir el frasco, pero no pude."}] },
   { id:'g-avanzado-ger-5', type:'error', translation:"Nunca olvidaré ver el mar por primera vez.",
     wrong:"I'll never forget to see the sea for the first time.", wrongWord:"to see",
@@ -14409,7 +14397,7 @@ GRAMMAR_BANK.medio[6].push({
       options:["am going to have","will have","had"], correct:1,
       explain:"Decides justo al hablar, sin un plan previo: usamos “will” (I’ll have…).",
       examples:[{en:"I'll have the chicken, please.",es:"Tomaré el pollo, por favor."},{en:"I'll take the blue one.",es:"Me llevo el azul."}] },
-    { id:'g-medio-fut-willdec-2', micro:'will-decision-espontanea', translation:"Hace mucho calor aquí. Voy a abrir la ventana.", type:'fill', sentence:["It","is","very","hot","in","here",".","I","___","open","the","window","."], blankIndex:8,
+    { id:'g-medio-fut-willdec-2', micro:'will-decision-espontanea', translation:"Hace mucho calor aquí. Abriré la ventana (lo decido ahora).", type:'fill', sentence:["It","is","very","hot","in","here",".","I","___","open","the","window","."], blankIndex:8,
       bank:["will","am going to","would"], correct:"will",
       explain:"Reaccionas a algo que acabas de notar y decides en ese momento: “will”.",
       examples:[{en:"It's hot. I'll open the window.",es:"Hace calor. Abriré la ventana."},{en:"I'm tired. I'll go to bed early.",es:"Estoy cansado. Me iré a dormir temprano."}] },
@@ -15346,7 +15334,7 @@ GRAMMAR_BANK.facil[10].push({
 GRAMMAR_BANK.facil[2].push({
   topic:"Some / Any",
   items:[
-    {id:"g-facil-sap-1",micro:"some-any-pregunta-oferta",translation:"¿Quieres té?",type:"choice",prompt:"Would you like ___ tea?",options:["some","any","a"],correct:0,explain:"En un ofrecimiento usamos “some”, aunque sea una pregunta.",examples:[{en:"Would you like some tea?",es:"¿Quieres té?"},{en:"Would you like some cake?",es:"¿Quieres pastel?"}]},
+    {id:"g-facil-sap-1",micro:"some-any-pregunta-oferta",translation:"¿Quieres té?",type:"choice",prompt:"Would you like ___ tea?",options:["some","many","a few"],correct:0,explain:"En un ofrecimiento usamos “some”, aunque sea una pregunta. “Many” y “a few” son para cosas que se cuentan, y “tea” es incontable.",examples:[{en:"Would you like some tea?",es:"¿Quieres té?"},{en:"Would you like some cake?",es:"¿Quieres pastel?"}]},
     {id:"g-facil-sap-2",micro:"some-any-pregunta-oferta",translation:"¿Quieres un poco de pastel?",type:"error",wrong:"Would you like any cake?",wrongWord:"any",right:"Would you like some cake?",rightWord:"some",explain:"Cuando ofreces algo usamos “some”, no “any”.",examples:[{en:"Would you like some cake?",es:"¿Quieres un poco de pastel?"},{en:"Would you like some rice?",es:"¿Quieres arroz?"}]},
     {id:"g-facil-sap-3",micro:"some-any-pregunta-oferta",translation:"No queda sopa en la olla.",type:"fill",sentence:["There","isn't","___","soup","left","in","the","pot","."],blankIndex:2,bank:["any","some","many"],correct:"any",explain:"En una frase negativa usamos “any”: “isn't any soup”. “Some” no va aquí y “many” no se usa con “soup”, que es incontable.",examples:[{en:"There isn't any bread.",es:"No hay pan."},{en:"There isn't any rice left.",es:"No queda arroz."}]}
   ]
