@@ -1428,6 +1428,17 @@
     t += ' Tócale a «Escuchar» para oírla.';
     return { texto: t, tipo: 'pronunciacion', termino: w, ref: e.a ? 'articulo-pronunciacion-ingles.html' : null, refTexto: e.a ? 'Guía de pronunciación' : null };
   }
+  // Sustantivos incontables mal pluralizados («informations», «advices»), 15 dic 2026. Solo las palabras que explica el
+  // artículo del Profe Leo sobre contables e incontables (articulo-sustantivos-contables-incontables.html).
+  var INCONTABLES = { informations: ['information', 'a piece of information'], advices: ['advice', 'a piece of advice'], furnitures: ['furniture', 'a piece of furniture'],
+    moneys: ['money', ''], musics: ['music', ''], rices: ['rice', ''], waters: ['water', 'a glass of water'] };
+  function incontable(q) {
+    var n = norm(q), m = n.match(/\b(informations|advices|furnitures|moneys|musics|rices)\b/) || (/\b(se dice|esta bien|es correcto|plural)\b/.test(n) && n.match(/\b(waters)\b/));
+    if (!m) return null;
+    var e = INCONTABLES[m[1]];
+    return { tipo: 'incontable', texto: 'En inglés «' + e[0] + '» es un sustantivo incontable: no lleva -s ni «a/an». Lo correcto es «' + e[0] + '», nunca «' + m[1] + '».' +
+      (e[1] ? ' Para hablar de una sola, se dice «' + e[1] + '».' : ''), termino: e[0], ref: 'articulo-sustantivos-contables-incontables.html', refTexto: 'Contables e incontables' };
+  }
   function letraMuda(w) { w = String(w || '').toLowerCase().trim(); var l = MUDAS[w]; return l ? 'Ojo: en «' + w + '» la ' + l + ' no se pronuncia.' : null; }
   // Contracciones (8 dic): «¿es mejor i am o i'm?», «¿es lo mismo don't que do not?».
   var CONTR_LARGA = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are',
@@ -1999,7 +2010,7 @@
     return out;
   }
 
-  var api = { pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -33,6 +33,13 @@ const assert = require('assert'), path = require('path');
     const b = L.learningBlock(Object.assign({}, base, { strengths: [{ tema: 'to-be-presente', label: 'Verbo to be', pct: 92 }] }), P);
     assert.ok(/Felicidades/.test(b.html) && /92%/.test(b.html)); assert.ok(!b.ctaUrl);
   });
+  t('errores de la Academia (15 dic): apagado por defecto; encendido solo miembros con 3+ errores', () => {
+    const ac = { academia_dificultades: [{ tema: 'pasado-regulares', label: 'Pasado simple', errores: 5 }] };
+    assert.strictEqual(L.learningBlock(Object.assign({}, base, { member: true }, ac), P), null, 'sin la opción no cambia nada');
+    const b = L.learningBlock(Object.assign({}, base, { member: true }, ac), P, { academia: true });
+    assert.ok(b && /^academia:/.test(b.kind) && /Academia/.test(b.html));
+    assert.strictEqual(L.learningBlock(Object.assign({}, base, ac), P, { academia: true }), null, 'cuenta gratis: no');
+  });
   t('poca información: nada (se queda el correo general)', () => { assert.strictEqual(L.learningBlock(base, P), null); assert.strictEqual(L.learningBlock(null, P), null); });
   t('si ya practicó hoy, los recordatorios de volver se cancelan (el resto no)', () => {
     assert.ok(L.shouldSkipReminder('day1', Object.assign({}, base, { practiced_today: true })));

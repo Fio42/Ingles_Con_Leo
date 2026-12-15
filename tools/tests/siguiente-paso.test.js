@@ -29,6 +29,18 @@ test('El perfil del servidor con práctica (otro dispositivo) ya no lo trata com
   const s = SP.decide(base({ hasPractice: false, profile: { last_practice_at: '2026-12-02T10:00:00Z', days_since_practice: 1, difficulties: [] } }));
   assert.notStrictEqual(s.kind, 'first');
 });
+test('Errores de la Academia (15 dic 2026): miembro sin dificultad clara en la práctica refuerza el tema de sus lecciones (3+ errores)', () => {
+  const ac = [{ tema: 'pasado-regulares', label: 'Pasado simple (verbos regulares)', course: 'pasado-simple', errores: 22 }];
+  let s = SP.decide(base({ courses: [c('to-be', 2)], profile: { days_since_practice: 0, difficulties: [], academia_dificultades: ac }, familyOf: () => 'pasado' }));
+  assert.strictEqual(s.kind, 'reinforce'); assert.strictEqual(s.origen, 'academia'); assert(/22 respuestas sin corregir/.test(s.why));
+  assert.strictEqual(s.href, 'plan-estudio.html?foco=pasado&empezar=1&duracion=normal');
+  s = SP.decide(base({ courses: [c('to-be', 2)], profile: { days_since_practice: 0, difficulties: [diff()], academia_dificultades: ac }, familyOf: () => 'pasado' }));
+  assert.strictEqual(s.origen, undefined, 'la dificultad de la práctica manda: nunca dos recomendaciones distintas');
+  s = SP.decide(base({ courses: [c('to-be', 2)], profile: { days_since_practice: 0, difficulties: [], academia_dificultades: [Object.assign({}, ac[0], { errores: 2 })] } }));
+  assert.notStrictEqual(s.kind, 'reinforce', 'con 2 errores no se afirma');
+  s = SP.decide(base({ member: false, courses: [c('to-be', 2)], profile: { days_since_practice: 0, difficulties: [], academia_dificultades: ac } }));
+  assert.notStrictEqual(s.origen, 'academia', 'cuenta gratis: no (el Plan de estudio es de miembros)');
+});
 test('Lección a medias: continuar donde se quedó (gana a todo lo demás menos a «nuevo»)', () => {
   const s = SP.decide(base({ courses: [c('to-be', 4), c('pronombres', 1, { inLesson: true, lastDay: '2026-12-01' })], badges: [], profile: { days_since_practice: 9, difficulties: [diff()] } }));
   assert.strictEqual(s.kind, 'lesson'); assert.strictEqual(s.course.id, 'pronombres'); assert.strictEqual(s.n, 2);

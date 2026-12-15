@@ -121,6 +121,16 @@
         why: 'Por qué: fallaste ' + d.fails + ' de tus últimas ' + d.answers + ' respuestas de este tema. ' + (member ? 'La sesión lo mezcla con tus errores pendientes y ejercicios de tu nivel.' : 'Tu práctica de hoy repasa lo que te costó junto con ejercicios de tu nivel.') };
     }
 
+    /* 4b. Errores sin corregir de las lecciones de la Academia (learning_profile.academia_dificultades, 15 dic 2026). Solo miembros,
+       y solo si la práctica no dio una dificultad clara: así nunca se contradicen. Mínimo 3 errores del mismo curso. */
+    var acad = member && prof && Array.isArray(prof.academia_dificultades) ? prof.academia_dificultades.filter(function(a){ return a && a.label && SAFE_TEMA.test(a.tema || '') && (+a.errores || 0) >= 3; }) : [];
+    if(acad.length && canPractice){
+      var a0 = acad[0], famA = typeof x.familyOf === 'function' ? x.familyOf(a0.tema) : null;
+      return { kind: 'reinforce', origen: 'academia', tema: a0.tema, href: famA ? 'plan-estudio.html?foco=' + encodeURIComponent(famA) + '&empezar=1&duracion=normal' : 'plan-estudio.html?empezar=1&duracion=normal',
+        eyebrow: 'Refuerza lo que te cuesta', title: a0.label, cta: 'Reforzar ahora',
+        why: 'Por qué: tienes ' + a0.errores + ' respuestas sin corregir en las lecciones de este tema en la Academia. La sesión lo mezcla con tus errores pendientes y ejercicios de tu nivel.' };
+    }
+
     /* 5. Sin actividad en 3 días o más: una sesión corta para retomar */
     if(away !== null && away >= AWAY_DAYS && canPractice){
       return { kind: 'retomar', href: member ? shortPlan : freePractice, eyebrow: 'Retoma a tu ritmo', title: 'Una sesión corta para volver', cta: 'Retomar con 5 minutos',

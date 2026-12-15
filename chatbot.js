@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231b';
+  var RISO_V = '20261231c';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2243,6 +2243,8 @@
         // Una frase en inglés para revisar: primero el libro del Profe Leo (100 errores comunes).
         var libro = !pii && (it.tipo === 'correccion' || pareceIngles(q)) ? S.errorLibro(q) : null;
         if(libro) return conLibro(libro, S, K, plan);
+        var inc = pii || !S.incontable ? null : S.incontable(q);   // «se dice informations?» (15 dic 2026)
+        if(inc) return { tipo:'tutor', r:inc, hablar:inc.termino };
         // Números como los escribe la gente («15 mil», «quince mil», «$20», «25%», «3/4», «primero»).
         var num = pii ? null : S.numeros(q);
         if(num) return { tipo:'tutor', r:num };

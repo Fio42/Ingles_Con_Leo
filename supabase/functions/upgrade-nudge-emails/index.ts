@@ -1416,7 +1416,7 @@ async function sendIfStillEligible(
     // Grupo B (v2): si solo practicó un día, texto propio con su tema y un botón a continuar. Si no, lo de siempre.
     const b = PERSONAL_V2 && key === 'reactivation_3d' ? PV.contentB(lp, P) : null
     if (b) { content = b as EmailContent; v2Campaign = 'B' }
-    else content = LC.applyLearning(content, LC.learningBlock(lp, P))
+    else content = LC.applyLearning(content, LC.learningBlock(lp, P, { academia: Deno.env.get('EMAILS_ACADEMIA') === '1' }))
   }
   // «Tus ejercicios de hoy ya están» con el repaso que vio en «Para mañana» (8 dic 2026). APAGADO hasta evaluar el experimento 3
   // (segundo día, 18 dic): encenderlo antes mezclaría sus mediciones. Si el perfil no responde, sale el correo de siempre.
