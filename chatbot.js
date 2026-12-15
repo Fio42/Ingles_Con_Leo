@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231d';
+  var RISO_V = '20261231e';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -850,8 +850,8 @@
     leoAi: {
       text: function(){
         return isMember()
-          ? 'Riso AI, tu asistente de inglés con inteligencia artificial, ya está incluido en tu membresía. Usa inteligencia artificial y lo encuentras así:<br><br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso AI".<br>• Al terminar una sesión: "Analizar mi sesión con Riso AI".<br>• En Mis errores: "Analizar mis errores con Riso AI".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso AI nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
-          : 'Riso AI es tu asistente de inglés con inteligencia artificial, incluido en la membresía: te explica por qué fallaste cada ejercicio, revisa tus frases de Writing, analiza tus sesiones y tus errores, y te dice qué reforzar según tu progreso. Con una cuenta gratis también lo pruebas: te explica hasta ' + explicacionesGratis() + ' errores al día en tu práctica.';
+          ? 'Soy Riso AI, el asistente de Inglés con Leo, y como miembro tienes todas mis capacidades de inteligencia artificial. Me encuentras así:<br><br>• En tu Inicio: «Pregúntale a Riso AI», para tus dudas de inglés.<br>• Después de responder en Gramática, Vocabulario, Listening, Lectura, Mixto o el Plan: "Explícame por qué".<br>• En Writing: "Revisar mi frase con Riso AI".<br>• Al terminar una sesión: "Analizar mi sesión con Riso AI".<br>• En Mis errores: "Analizar mis errores con Riso AI".<br>• En Mi progreso: "Explícame mi progreso".<br><br>Riso AI nunca cambia tu nota ni tu progreso: solo te explica. Si algún día dice "no disponible", intenta de nuevo en un momento.'
+          : 'Soy Riso AI, el asistente de Inglés con Leo, y puedes usarme gratis: te oriento en la academia y respondo dudas de inglés (tiempos verbales, verbos, vocabulario, pronunciación, números, horas y fechas) con respuestas revisadas por el Profe Leo. Con una cuenta gratis, además, te explico con inteligencia artificial hasta ' + explicacionesGratis() + ' errores al día en tu práctica.<br><br>Con la membresía tienes todas mis capacidades de inteligencia artificial: te explico cada error de tus ejercicios, reviso tus frases de Writing, analizo tus sesiones y tus errores, y respondo dudas más avanzadas con explicaciones personalizadas.';
       },
       options: function(){
         return isMember()
@@ -1057,10 +1057,10 @@
       text: function(){
         var base = 'Soy Riso AI, la mascota y el asistente de Inglés con Leo. El Profe Leo es el profesor y creador del método; yo te acompaño. ';
         if(risoActivo()) return base + 'En tu cuenta puedo responder tus dudas de inglés con inteligencia artificial, así que a veces me equivoco: lo importante, revísalo también en las guías.';
-        var aqui = 'Aquí te oriento sobre la academia, tu cuenta y la práctica, y respondo dudas comunes de inglés (números, horas, fechas, verbos y palabras del glosario) con respuestas ya revisadas, sin inteligencia artificial.';
+        var aqui = 'Aquí te oriento sobre la academia, tu cuenta y la práctica, y respondo dudas de inglés (tiempos verbales, verbos, vocabulario, pronunciación, números, horas y fechas) con respuestas revisadas por el Profe Leo.';
         return base + aqui + (isMember()
-          ? '<br><br>Como miembro también tienes Riso AI en tus ejercicios: «Explícame por qué», la revisión de tu Writing y el análisis de tu progreso.'
-          : '<br><br>Riso AI, la parte con inteligencia artificial, te explica tus errores: con una cuenta gratis, hasta ' + explicacionesGratis() + ' al día en tu práctica; con la membresía, en todos tus ejercicios, más el chat con Riso AI, la revisión de tu Writing y el análisis de tu progreso.');
+          ? '<br><br>Como miembro tienes todas mis capacidades de inteligencia artificial: «Pregúntale a Riso AI» en tu Inicio, «Explícame por qué» en tus ejercicios, la revisión de tu Writing y el análisis de tu progreso.'
+          : '<br><br>Puedes usarme gratis. Con una cuenta gratis también te explico con inteligencia artificial hasta ' + explicacionesGratis() + ' errores al día en tu práctica; con la membresía tienes todas mis capacidades de inteligencia artificial: en todos tus ejercicios, en el chat, en la revisión de tu Writing y en el análisis de tu progreso.');
       },
       options: function(){
         return isMember() ? [{ label:'¿Cómo uso Riso AI?', to:'leoAi' }] : [{ label:'Conoce Riso AI →', href:'miembros.html#leo-ai' }, { label:'¿Qué es gratis?', to:'free' }];
@@ -1819,7 +1819,8 @@
         window.RISO_REGLAS ? true : cargarScript(b + 'tutor/reglas.js?v=' + RISO_V).catch(function(){ return true; }),            // opcional: reglas rápidas por tema
         window.RISO_MAPA ? true : cargarScript(b + 'riso-mapa.js?v=' + RISO_V).catch(function(){ return true; }),                // opcional: todos los enlaces del sitio
         window.RISO_LEO ? true : cargarScript(b + 'riso-leo.js?v=' + RISO_V).catch(function(){ return true; }),
-        window.RISO_PRONUNCIACION ? true : cargarScript(b + 'tutor/pronunciacion.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: IPA (15 dic 2026)                  // opcional: respuestas escritas por el Profe Leo
+        window.RISO_PRONUNCIACION ? true : cargarScript(b + 'tutor/pronunciacion.js?v=' + RISO_V).catch(function(){ return true; }),
+        window.RisoTiempos ? true : cargarScript(b + 'riso-tiempos.js?v=' + RISO_V).catch(function(){ return true; }),   // opcional: tiempos verbales sin IA (15 dic 2026)   // opcional: IPA (15 dic 2026)                  // opcional: respuestas escritas por el Profe Leo
         cargarExtras(),                                                                                                          // opcional: repaso de errores y memoria entre días
         (window.RisoTutor && window.RISO_CONOCIMIENTO) ? true : (window.RISO_CONOCIMIENTO ? Promise.resolve() : cargarScript(b + 'tutor/conocimiento.js?v=' + RISO_V)).then(function(){ return window.RisoTutor ? true : cargarScript(b + 'tutor/riso-tutor.js?v=' + RISO_V); })
       ]).then(function(){ return !!(window.RisoSaber && window.RisoTutor && window.RISO_CONOCIMIENTO); }, function(){ MOTOR = null; return false; });
@@ -1883,6 +1884,22 @@
           links:[{ label:'Practicar ' + sp[3], href:miembro ? sp[2] : 'practica.html?skill=' + sp[1], practica:true }], intencion:'practicar-habilidad' };
       }
       return null;
+    }
+    /* Respuesta del módulo de tiempos verbales: explicación con su clase y su práctica, o, si ese tiempo todavía no está
+       aprobado por Leo, el reconocimiento honesto de que aún no lo sabe (nunca la explicación de otro tiempo). */
+    function deTiempo(r, plan, q0){
+      var S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
+      var t = r.tema && K && K.temas ? K.temas.filter(function(x){ return x.id === r.tema; })[0] || null : null;
+      if(r.pendiente){
+        var rec = t ? S.recomendar(t, plan) : null, pr = rec && (rec.links || []).filter(function(l){ return /practica|plan-estudio/.test(l.href || ''); })[0];
+        var ofrecer = plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
+        var ns = S.noSe({ plan:plan, ingles:true, texto:r.texto, practica:pr ? { label:pr.label, href:pr.href } : null, ofrecerMembresia:ofrecer });
+        S.registrarSinRespuesta(q0, plan, 'ingles');
+        return { tipo:'nose', texto:ns.texto, links:ns.links, ingles:true, intencion:'tiempo-pendiente' };
+      }
+      var res = { tipo:'tutor', r:r, intencion:'tiempo', tiempoCtx:{ tiempo:r.tiempo, pide:r.pide || null, verbo:r.verbo || null, usados:r.usados || (r.ej || []).map(function(e){ return e[0]; }) } };
+      if(r.mas && r.mas.length) res.mas = r.mas;
+      return t ? conTema(res, t, plan) : res;
     }
     function conTema(res, t, plan){
       var S = window.RisoSaber, rec = t ? S.recomendar(t, plan) : null;
@@ -2102,7 +2119,39 @@
       }).catch(function(){ return false; });
     }
     function responderLocal(q0){
-      return responderBase(q0).then(function(res){ return conPractica(res, q0); });
+      return responderBase(q0).then(function(res){ return conPractica(conCerteza(res, q0), q0); });
+    }
+    /* Certeza (15 dic 2026): si la pregunta nombra un tema gramatical concreto (mixed conditional, reported speech, subjuntivo,
+       pasiva...) y la explicación elegida no habla de él, Riso AI no responde «lo más parecido»: reconoce que aún no lo
+       tiene. Es preferible reconocer una limitación que enseñar otra cosa. */
+    var ESPECIFICOS = [
+      [/\b(mixed|mixto|mixta|mixtos)\b/, /mixed|mixto|mixta/],
+      [/\b(reported speech|estilo indirecto|discurso indirecto)\b/, /reported|indirect/],
+      [/\b(subjuntivo|subjunctive)\b/, /subjun/],
+      [/\b(causativ\w*|have something done|get something done)\b/, /causativ|something done/],
+      [/\b(inversion|invertido|inverted|inversa)\b/, /invers|invert/],
+      [/\b(tercer condicional|third conditional|condicional 3|tercer tipo)\b/, /tercer|third|condicional 3/],
+      [/\b(condicional cero|zero conditional|condicional 0)\b/, /cero|zero/],
+      [/\b(segundo condicional|second conditional|condicional 2)\b/, /segundo|second|condicional 2/],
+      [/\b(clausula relativa|clausulas relativas|relative clause|relative clauses|pronombres relativos)\b/, /relativ/],
+      [/\b(voz pasiva|pasiva|passive)\b/, /pasiva|passive/],
+      [/\b(question tags?|tag questions?|coletillas?)\b/, /tag|coletilla/],
+      [/\b(gerundio perfecto|perfect gerund|infinitivo perfecto|perfect infinitive)\b/, /gerundio perfecto|perfect gerund|infinitivo perfecto|perfect infinitive/],
+      [/\b(aspecto perfectivo|perfective aspect)\b/, /perfectiv/],
+      [/\b(futuro en el pasado|future in the past)\b/, /futuro en el pasado|future in the past/]
+    ];
+    function conCerteza(res, q0){
+      try{
+        if(!res || (res.tipo !== 'tutor' && res.tipo !== 'tema') || res.intencion === 'tiempo' || res.guia || res.dificultades || res.intencion === 'ir' || res.intencion === 'buscar') return res;
+        var S = window.RisoSaber, n = S._int.norm(q0);
+        var txt = S._int.norm(((res.r && res.r.texto) || res.texto || '') + ' ' + ((res.r && res.r.ref) || '') + ' ' + (res.temaObj ? (res.temaObj.l || '') + ' ' + (res.temaObj.id || '') : ''));
+        var falta = ESPECIFICOS.some(function(x){ return x[0].test(n) && !x[1].test(txt); });
+        if(!falta) return res;
+        var plan = accountPlan(), ofrecer = plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
+        var ns = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofrecer });
+        S.registrarSinRespuesta(q0, plan, 'ingles');
+        return { tipo:'nose', texto:ns.texto, links:ns.links, ingles:true, intencion:'sin-certeza' };
+      }catch(e){ return res; }
     }
     /* Al final de una explicación de un tema: UNA práctica de ese tema (la que permite la cuenta) y, si el perfil muestra con
        evidencia que ese tema le cuesta, se lo dice. Una sola vez por tema en la conversación; nunca en respuestas de la
@@ -2135,6 +2184,9 @@
         var plan = accountPlan();
         if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
         var R = window.RisoTutor._int, S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
+        var TT = window.RisoTiempos, piiT = R.tienePII(q0);
+        // 0a) Seguimiento de un tiempo verbal («¿y en negativo?», «otro ejemplo», «¿y en pasado?», «¿por qué?»): 15 dic 2026.
+        if(TT && !piiT && ctxChat.tiempo){ var ts0 = TT.seguimiento(q0, ctxChat.tiempo); if(ts0) return deTiempo(ts0, plan, q0); }
         // 0) Seguimiento: la pregunta corta se completa con lo último que se habló.
         var q = q0, sg = R.tienePII(q0) ? null : S.seguimiento(q0, ctxChat);
         if(sg && sg.accion === 'ejemplo'){
@@ -2207,6 +2259,12 @@
         var soc = S.social(q);
         if(soc === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
         if(soc === 'gracias') return { tipo:'texto', texto:'¡Con gusto! Si te surge otra duda, aquí estoy. Poco a poco y todos los días: así se aprende.', mantener:true };
+        // Tiempos verbales (riso/riso-tiempos.js, sin IA): reglas revisadas, antes que cualquier coincidencia aproximada, para no
+        // contestar nunca un tiempo con la explicación de otro. Una frase que corrige el libro del Profe Leo se deja al libro.
+        if(TT && !R.tienePII(q)){
+          var tr0 = TT.responder(q, { verboEspanol:S.verboEspanol });
+          if(tr0 && !(tr0.tipo === 'tiempo-correccion' && S.errorLibro && S.errorLibro(q))) return deTiempo(tr0, plan, q0);
+        }
         // Lo que el Profe Leo le enseñó a Riso (tools/tutor/respuestas-leo.txt) y el mapa completo del sitio («todos los links», «llévame a...»).
         var sinDatos = !R.tienePII(q);
         var rl = sinDatos && S.respuestaLeo ? S.respuestaLeo(q, plan) : null;
@@ -2299,7 +2357,7 @@
             S.registrarSinRespuesta(q0, plan, 'academia');
             return { tipo:'tema', texto:'No tengo una respuesta exacta para eso, pero esto del sitio te puede servir:', links:pg.map(function(d){ return { label:d.t + (d.nota ? ' (' + d.nota + ')' : ''), href:d.u }; }), intencion:'buscar' };
           }
-          var ofrecer = ingles && plan === 'gratis' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
+          var ofrecer = ingles && plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
           var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
           S.registrarSinRespuesta(q0, plan, ingles ? 'ingles' : 'academia');
           return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
@@ -2387,7 +2445,7 @@
         var vistosE = ((res.r && res.r.ej) || []).map(function(e){ return e && e[0]; });
         masT = window.RisoSaber.ejemplosTema(res.temaObj).filter(function(e){ return vistosE.indexOf(e[0]) < 0; }).slice(0, 6);
       }
-      ctxChat = { nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null, ejUsados: (res.r && Array.isArray(res.r.ej) ? res.r.ej.map(function(e){ return e && e[0]; }).filter(Boolean) : []) };   // 8-dic: el «otro ejemplo» no repite el que ya se mostró
+      ctxChat = { tiempo: res.tiempoCtx || null, nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null, ejUsados: (res.r && Array.isArray(res.r.ej) ? res.r.ej.map(function(e){ return e && e[0]; }).filter(Boolean) : []) };   // 8-dic: el «otro ejemplo» no repite el que ya se mostró
     }
     /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
        (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */

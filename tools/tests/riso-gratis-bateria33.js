@@ -1,0 +1,23 @@
+/* Batería 33 a ciegas (15 dic 2026, 14:20): tiempos y gramática con faltas de ortografía y forma natural. Escrita ANTES de correrla. */
+module.exports = [
+  ['q es el presente continuo', /am|is|are|ing/i],
+  ['komo se forma el pasado simpl', /ed|didn'?t|did/i],
+  ['explicame el present perfect porfa', /have|has/i],
+  ['cuando se usa el pasado continuo', /was|were|progreso/i],
+  ['diferencia entre presente simple y continuo', /rutina|ahora|ing/i],
+  ['diferencia entre pasado simple y pasado continuo', /was|were|ing/i],
+  ['negativo del presente continuo', /not|isn'?t|aren'?t/i],
+  ['como pregunto en presente perfecto', /have|has/i],
+  ['como se hacen preguntas en futuro', /will/i],
+  ['pasado perfecto ejemplos', /had/i],
+  ['esta bien "I didn\'t went"', /didn'?t go/i],
+  ['esta bien "she don\'t work"', /doesn'?t/i],
+  ['es correcto "we was happy"', /were/i],
+  ['esta bien "I have been to London"', /bien|correct|London/i],
+  ['esta bien "he have a car"', /has/i],
+  ['conjuga dormir en pasado simple', /slept/i],
+  ['como se dice comer en presente perfecto', /eaten/i],
+  ['will o going to para planes', /going to/i],
+  ['para que sirve el present perfect', /have|has|experiencia/i],
+  ['tiempos verbales en ingles', /^nose\||tiempo/i],
+];

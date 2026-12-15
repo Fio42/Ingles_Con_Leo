@@ -1582,23 +1582,37 @@
   function noSe(opts) {
     opts = opts || {};
     var plan = opts.plan || 'visitante', ingles = !!opts.ingles, guia = opts.guia || null;
-    var base = (ingles ? NO_SE_INGLES : NO_SE)[cuenta++ % (ingles ? NO_SE_INGLES.length : NO_SE.length)];
     var links = [], extra = '';
+    if (ingles) {
+      // 15 dic 2026 (Leo): un solo asistente, Riso AI. Sin IA en esta parte, reconoce el límite con amabilidad y, sin
+      // insistir, cuenta qué más puede hacer con inteligencia artificial. Nunca promete respuestas infalibles.
+      var base = opts.texto || 'Por ahora no tengo una respuesta precisa para esa pregunta. ¡Sigo aprendiendo!';
+      if (guia && guia.u) links.push({ label: guia.t ? guia.t : 'Ver la guía', href: guia.u });
+      if (opts.practica) links.push(opts.practica);
+      if (plan === 'miembro') {
+        extra = opts.iaDisponible === false ? ' Hoy ya usaste tus respuestas con inteligencia artificial; mañana se renuevan.'
+          : ' Como miembro, puedes preguntármela con mis capacidades de inteligencia artificial en «Pregúntale a Riso AI», en tu Inicio.';
+        if (opts.iaDisponible !== false) links.push({ label: 'Pregúntale a Riso AI', href: 'miembros.html?riso=1' });
+      } else {
+        if (opts.ofrecerMembresia !== false) extra = ' Con tu membresía de Inglés con Leo, puedes acceder a todas mis capacidades de inteligencia artificial para resolver dudas más avanzadas y recibir explicaciones personalizadas.';
+        if (!opts.practica) links.push({ label: plan === 'visitante' ? 'Practicar gratis' : 'Practicar', href: 'practica.html' });
+        links.push({ label: 'Descubre todo lo que puedo hacer', to: 'leoAi' });
+      }
+      return { texto: base + extra, links: links.slice(0, 3), soporte: false };
+    }
+    var baseA = NO_SE[cuenta++ % NO_SE.length];
     if (guia && guia.u) { extra = ' Te dejo la guía que más se acerca a tu pregunta.'; links.push({ label: guia.t ? guia.t : 'Ver la guía', href: guia.u }); }
     if (plan === 'visitante') {
-      extra += ingles ? ' Mientras, puedes practicar gratis ahora mismo o crear tu cuenta gratis para empezar los cursos TO BE y Pasado simple.'
-        : ' Si quieres, puedes practicar gratis, ver los cursos o escribirle al equipo de Soporte.';
-      links.push({ label: 'Practicar gratis', href: 'practica.html' }, { label: ingles ? 'Crear mi cuenta gratis' : 'Ver los cursos', href: ingles ? 'miembros.html' : 'academia-de-ingles.html' });
+      extra += ' Si quieres, puedes practicar gratis, ver los cursos o escribirle al equipo de Soporte.';
+      links.push({ label: 'Practicar gratis', href: 'practica.html' }, { label: 'Ver los cursos', href: 'academia-de-ingles.html' });
     } else if (plan === 'gratis') {
-      // La membresía se menciona como mucho una vez por conversación y solo cuando de verdad ayudaría (dudas de inglés).
-      if (ingles && opts.ofrecerMembresia) extra += ' Con la membresía, Riso AI te explica cada error de tus ejercicios con inteligencia artificial.';
-      else extra += ' Puedes seguir con tu práctica o con tus cursos gratis, o escribirle al equipo de Soporte.';
+      extra += ' Puedes seguir con tu práctica o con tus cursos gratis, o escribirle al equipo de Soporte.';
       links.push({ label: 'Practicar', href: 'practica.html' }, { label: 'Mis cursos', href: 'academia.html' });
     } else {
       extra += ' Puedes revisar las guías de Aprende inglés o escribirle al equipo de Soporte.';
       links.push({ label: 'Aprende inglés', href: 'articulos.html' });
     }
-    return { texto: base + extra, links: links.slice(0, 3), soporte: !ingles };
+    return { texto: baseA + extra, links: links.slice(0, 3), soporte: true };
   }
 
   // ---------- 5. Registro anónimo de lo que no supo responder (sin cuenta, sin IP, sin datos personales) ----------

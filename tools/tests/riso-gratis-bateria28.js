@@ -29,7 +29,7 @@ module.exports = [
   ['conjuga el verbo eat en todos los tiempos', /ate|eaten|eat/i],
   ['pasado de buy', /bought/i],
   ['participio de write', /written/i],
-  ['used to que significa', /solía|solia/i],
+  ['used to que significa', /solía|solia|antes/i],
   ['condicionales en ingles', /if/i],
   ['segundo condicional', /would/i],
   ['voz pasiva', /by|was|were|is .*ed|pasiva/i],
