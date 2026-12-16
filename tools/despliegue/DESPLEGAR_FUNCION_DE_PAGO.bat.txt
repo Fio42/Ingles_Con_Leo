@@ -3,21 +3,25 @@ chcp 65001 >nul
 setlocal
 cd /d "%~dp0.."
 rem Uso: DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout      (o libro-download)
-rem Prueba sin desplegar: DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout prueba
-set FUNCION=%~1
-set MODO=%~2
+rem Prueba sin desplegar: DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout prueba     (o: prueba fallo)
+set "FUNCION=%~1"
+set "MODO=%~2"
+set "SIM="
+if /i "%MODO%"=="prueba" if /i "%~3"=="fallo" set "SIM=--simular-fallo"
 if /i not "%FUNCION%"=="stripe-checkout" if /i not "%FUNCION%"=="libro-download" (echo Indica stripe-checkout o libro-download. NO se desplego nada. & goto :fin)
 echo === Desplegar %FUNCION% (funcion de PAGO) ===
 echo Solo con autorizacion expresa de Leo. Si algo falla, se DETIENE antes de tocar el servidor.
 echo.
+if /i "%MODO%"=="prueba" (echo MODO PRUEBA: no se trae nada de GitHub y NO se despliega nada. & goto :paso2)
 echo === 1) Traer lo ultimo de GitHub ===
 git fetch origin
 if errorlevel 1 (echo No se pudo conectar con GitHub. NO se desplego nada. & goto :fin)
 git pull --ff-only origin main
 if errorlevel 1 (echo No se pudo actualizar sin riesgo. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
 echo.
+:paso2
 echo === 2) Comprobacion de las funciones de pago ===
-call node tools\despliegue\verificar_pagos.js
+call node tools\despliegue\verificar_pagos.js %SIM%
 if errorlevel 1 (echo. & echo ALTO: NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
 if /i "%MODO%"=="prueba" (echo. & echo MODO PRUEBA: la comprobacion paso. NO se desplego nada. & goto :fin)
 echo.
@@ -31,4 +35,4 @@ call npx supabase functions deploy %FUNCION% %FLAGS% --use-api --project-ref ivi
 if errorlevel 1 (echo El despliegue FALLO. El servidor sigue con la version anterior. Manda esta pantalla a Claude.)
 :fin
 echo.
-pause
+if not defined SIN_PAUSA pause

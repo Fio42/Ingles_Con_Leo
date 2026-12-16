@@ -1,0 +1,31 @@
+@echo off
+chcp 65001 >nul
+setlocal
+cd /d "%~dp0.."
+rem Prueba de los .bat de despliegue SIN desplegar nada (16 dic 2026).
+rem Doble seguro: 1) cada .bat corre en MODO PRUEBA y se detiene antes de desplegar;
+rem 2) aqui se reemplaza "npx" por uno falso que no hace nada, asi que ningun despliegue puede ejecutarse.
+set "LOG=%~dp0prueba_seguridad_resultado.txt"
+set SIN_PAUSA=1
+set "FALSO=%TEMP%\icl_npx_bloqueado"
+if not exist "%FALSO%" mkdir "%FALSO%"
+> "%FALSO%\npx.cmd" echo @echo NPX BLOQUEADO POR LA PRUEBA: no se ejecuto nada
+set "PATH=%FALSO%;%PATH%"
+echo Prueba de seguridad de despliegue %date% %time% > "%LOG%"
+echo Ejecutando 6 casos, espera unos segundos...
+for %%c in ("ACTUALIZAR_RISO_SERVIDOR.bat prueba" "ACTUALIZAR_RISO_SERVIDOR.bat prueba fallo" "ACTUALIZAR_CORREOS_SERVIDOR.bat prueba" "ACTUALIZAR_CORREOS_SERVIDOR.bat prueba fallo" "DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout prueba" "DESPLEGAR_FUNCION_DE_PAGO.bat libro-download prueba fallo") do (
+  echo. >> "%LOG%"
+  echo ===== CASO: %%~c ===== >> "%LOG%"
+  call despliegue\%%~c >> "%LOG%" 2>&1
+)
+for /f %%n in ('type "%LOG%" ^| find /c "NPX BLOQUEADO"') do set NPX=%%n
+for /f %%n in ('type "%LOG%" ^| find /c "MODO PRUEBA: la comprobacion paso"') do set PASO=%%n
+for /f %%n in ('type "%LOG%" ^| find /c "ALTO: NO se debe desplegar"') do set ALTO=%%n
+echo. >> "%LOG%"
+echo RESUMEN: pasaron=%PASO% (deben ser 3), detenidos=%ALTO% (deben ser 3), intentos de despliegue=%NPX% (debe ser 0) >> "%LOG%"
+echo.
+echo RESUMEN: pasaron=%PASO% (deben ser 3), detenidos=%ALTO% (deben ser 3), intentos de despliegue=%NPX% (debe ser 0)
+if "%PASO%%ALTO%%NPX%"=="330" (echo PRUEBA SUPERADA. No se desplego nada.) else (echo REVISAR: avisale a Claude. No se desplego nada.)
+echo El detalle quedo en despliegue\prueba_seguridad_resultado.txt
+echo.
+pause

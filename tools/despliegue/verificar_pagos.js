@@ -5,9 +5,13 @@
    - stripe-checkout: protección contra cobro doble (checkStripeAccount, stripe_unavailable, pending_payment_url).
    - libro-download: solo entrega con pago confirmado (payment_status 'paid') y registra la compra (registrarCompra).
    Sale con código 1 (el .bat se detiene sin desplegar) si algo no cuadra; 0 si todo está bien. No toca nada.
-   Uso: node tools/despliegue/verificar_pagos.js [raíz del proyecto] */
+   Uso: node tools/despliegue/verificar_pagos.js [raíz del proyecto] [--simular-fallo]
+   --simular-fallo: solo para probar los .bat. Altera EN MEMORIA la copia de stripe-checkout (no toca ningún archivo)
+   para comprobar que el .bat se detiene con ALTO. */
 const fs = require('fs'), path = require('path');
-const root = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..', '..');
+const args = process.argv.slice(2), SIMULAR = args.includes('--simular-fallo'), rutas = args.filter(x => !x.startsWith('--'));
+const root = rutas[0] ? path.resolve(rutas[0]) : path.join(__dirname, '..', '..');
+if (SIMULAR) console.log('MODO PRUEBA: se simula una copia de pago alterada (solo en memoria, ningún archivo cambia).');
 const REGLAS = {
   'stripe-checkout': [/checkStripeAccount/, /stripe_unavailable/, /pending_payment_url/],
   'libro-download': [/registrarCompra/, /payment_status !== 'paid'/]
@@ -17,7 +21,9 @@ for (const [n, reglas] of Object.entries(REGLAS)) {
   const a = path.join(root, 'supabase_functions', n + '.ts'), b = path.join(root, 'supabase', 'functions', n, 'index.ts');
   if (!fs.existsSync(a) || !fs.existsSync(b)) { mal.push(n + ': falta una de las dos copias'); continue; }
   const sinCR = t => t.replace(/\r\n/g, '\n');   // Windows (autocrlf) guarda saltos distintos: solo cuenta el contenido
-  const ta = sinCR(fs.readFileSync(a, 'utf8')), tb = sinCR(fs.readFileSync(b, 'utf8'));
+  const ta = sinCR(fs.readFileSync(a, 'utf8'));
+  let tb = sinCR(fs.readFileSync(b, 'utf8'));
+  if (SIMULAR && n === 'stripe-checkout') tb += '\n// cambio simulado para la prueba\n';
   if (ta !== tb) mal.push(n + ': la copia que se desplegaría (supabase/functions/' + n + '/index.ts) NO es igual a la probada (supabase_functions/' + n + '.ts)');
   reglas.forEach(r => { if (!r.test(tb)) mal.push(n + ': falta la protección ' + r); });
 }
