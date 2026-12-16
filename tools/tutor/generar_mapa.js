@@ -3,7 +3,7 @@
    Fuentes (nada se escribe a mano dos veces):
    - articulos.html: cada tarjeta de artículo (título, descripción, etiqueta y palabras de búsqueda);
    - el <title> y la meta description de cualquier página del sitemap que no tenga tarjeta;
-   - academia-data.js: los 16 cursos de la academia (y cuáles son gratis con cuenta);
+   - academia-data.js: los 18 cursos de la academia (y cuáles son gratis con cuenta);
    - la lista SECCIONES de abajo: las páginas principales (práctica, cuenta, app, exámenes de miembros...).
    Cada página lleva «s» (quién la puede abrir): todos | miembro. A quien no es miembro, Riso nunca le muestra
    una página «miembro» (chatbot.js además la cambia por su versión gratis con destinoPara).
@@ -113,7 +113,7 @@ try {
   // un curso oculto hasta su lanzamiento (soon: true, como los de la Etapa 4) no se anuncia
   while ((c = re2.exec(ruta))) if (!/soon:\s*true/.test(ruta.slice(c.index, ruta.indexOf('}', c.index)))) cursos.push({ id: c[1], t: c[2].slice(1, -1), d: c[3] || (c[1] === 'to-be' ? 'Am, is y are: ser y estar.' : ''), gratis: gratis.has(c[1]) });
 } catch (e) { console.error('No pude leer los cursos de academia-data.js: ' + e.message); process.exit(1); }
-if (cursos.length !== 16) { console.error('Esperaba 16 cursos y encontré ' + cursos.length); process.exit(1); }
+if (cursos.length !== 18) { console.error('Esperaba 18 cursos y encontré ' + cursos.length); process.exit(1); }
 
 const lista = [...paginas.values()].map(p => [p.u, p.g, p.t, p.d || '', (p.k || '').toLowerCase(), p.s === 'miembro' ? 1 : 0]);
 const orden = GRUPOS.map(g => g[0]);

@@ -67,10 +67,10 @@ var ACADEMIA = {
       { id: 'futuro', title: 'FUTURO', blurb: 'Will y going to: planes, decisiones y promesas.' },
       /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
       { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.' },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.', soon: true, oculto: true },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.', soon: true, oculto: true }
+      /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
+      { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.' },
+      /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
+      { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.' }
     ]
   },
 

@@ -81,6 +81,16 @@ var ACADEMIA_CURSOS = {
    "title": "SHOULD, MUST y HAVE TO: consejos y obligaciones",
    "open": true,
    "lessons": 5
+  },
+  "pasado-continuo": {
+   "title": "PASADO CONTINUO: lo que estaba pasando",
+   "open": true,
+   "lessons": 5
+  },
+  "presente-perfecto": {
+   "title": "PRESENTE PERFECTO: experiencias y cambios",
+   "open": true,
+   "lessons": 5
   }
  }
 };

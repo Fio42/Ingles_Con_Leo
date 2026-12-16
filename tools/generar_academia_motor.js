@@ -40,8 +40,8 @@ const COURSES = {
   'futuro': { tema: 'will-going-to', engineTopic: 'Will vs Going to (futuro)', level: 'medio', open: true },
   'should-must': { tema: 'modales-obligacion', engineTopic: 'Verbos modales de obligación (must / have to / should)', level: 'medio', open: true },
   /* Etapa 6 (16 dic 2026): preparados y APAGADOS hasta que Leo los apruebe. */
-  'pasado-continuo': { tema: 'pasado-continuo', engineTopic: 'Pasado continuo (was / were + -ing)', level: 'medio', open: false },
-  'presente-perfecto': { tema: 'present-perfect-vs-past', engineTopic: 'Present Perfect vs Past Simple', level: 'medio', open: false }
+  'pasado-continuo': { tema: 'pasado-continuo', engineTopic: 'Pasado continuo (was / were + -ing)', level: 'medio', open: true },
+  'presente-perfecto': { tema: 'present-perfect-vs-past', engineTopic: 'Present Perfect vs Past Simple', level: 'medio', open: true }
 };
 
 // Encendido: lo manda ACADEMIA_MOTOR_ENABLED (1/0) si existe; si no, sigue a PUBLIC de academia-lanzamiento.js, asi regenerar sin variable no apaga la academia publicada.

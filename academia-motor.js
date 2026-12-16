@@ -2780,7 +2780,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "pasado-continuo",
   "engineTopic": "Pasado continuo (was / were + -ing)",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "form": "Was / were + -ing",
    "neg": "Negativo y preguntas",
@@ -2953,7 +2953,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "present-perfect-vs-past",
   "engineTopic": "Present Perfect vs Past Simple",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "form": "Have / has + participio",
    "ever": "Experiencias: ever y never",
