@@ -20,6 +20,14 @@ try {
   for (const l of csv) { const m = /^([^,]+),/.exec(l); if (!m) continue; const voz = (l.match(/,(en-[A-Z]{2}-[A-Za-z|-]+)\s*$/) || [])[1] || 'en-US-JennyNeural'; vozLista[m[1].replace(/^audio\//, '').replace(/\.mp3$/, '')] = voz; }
 } catch (e) {}
 
+// 16 dic 2026: audios de ejercicios hechos con Kokoro (tools/lista_audios_kokoro.csv: archivo,texto,voz). Antes el catálogo los
+// marcaba como Edge sin licencia clara aunque son Kokoro (Apache-2.0).
+const vozKokoro = {};
+try {
+  const csvK = fs.readFileSync(path.join(root, 'tools', 'lista_audios_kokoro.csv'), 'utf8').split(/\r?\n/).slice(1);
+  for (const l of csvK) { const m = /^([^,]+),/.exec(l); if (!m) continue; const v = (l.match(/,([a-z]{2}_[a-z]+)\s*$/) || [])[1] || ''; vozKokoro[m[1]] = v; }
+} catch (e) {}
+
 // Texto de todas las páginas y scripts públicos, para saber qué audios se usan.
 const corpus = [];
 for (const f of fs.readdirSync(root)) if (/\.(html|js)$/.test(f)) corpus.push(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -33,6 +41,7 @@ const lista = archivos.map(p => {
   let personaje, motor, voz = '', licencia;
   if (/\/leo\//.test(r) || /^audio\/leo\//.test(r)) { personaje = 'profe-leo'; motor = 'grabacion'; voz = 'Profe Leo'; licencia = 'propia'; }
   else if (/^audio\/riso\//.test(r)) { personaje = 'riso'; motor = 'kokoro'; voz = 'riso-alex-liam-v1'; licencia = 'Apache-2.0'; }
+  else if (vozKokoro[r] !== undefined) { personaje = /sonidos|academia|aprender/.test(r) ? 'academia' : 'ejercicios'; motor = 'kokoro'; voz = vozKokoro[r]; licencia = 'Apache-2.0'; }
   else if (KOKORO.some(re => re.test(r))) { personaje = /sonidos|academia|aprender/.test(r) ? 'academia' : 'ejercicios'; motor = 'kokoro'; licencia = 'Apache-2.0'; }
   else { personaje = 'ejercicios'; motor = 'edge-tts'; voz = vozLista[sinExt] || ''; licencia = 'sin licencia comercial clara (servicio de lectura en voz alta de Microsoft Edge)'; }
   const base = path.basename(r).replace(/\.\w+$/, '');

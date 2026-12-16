@@ -324,6 +324,11 @@ t('«que es un phrasal» (incompleta) y temaAlias solo con formas claras', () =>
 // 15 dic 2026: «Me too» sola es correcta; solo es error después de una frase negativa
 t('«Me too» sola no se marca', () => { const r = S.errorLibro('Me too esta bien?'); assert.ok(!r || !/^(Casi|Tu frase)/.test(r.texto), r && r.texto); });
 t('«I don\'t like it. Me too» sí se corrige', () => { const r = S.errorLibro("I don't like it. Me too. esta bien?"); assert.ok(r && /Me neither/.test(r.texto), r && r.texto); });
+// 16 dic 2026: construcciones válidas menos habituales no se marcan como error
+['I suggest that he go home esta bien?', 'It is vital that he attend the ceremony esta bien?', 'It is vital that he attends the ceremony esta bien?', 'I saw him leave esta bien?', 'He as well as I is ready esta bien?', 'If I was rich, I would travel esta bien?', 'Were I you, I would wait esta bien?']
+  .forEach(q => t('válida: ' + q, () => { const r = S.errorLibro(q); assert.ok(!r || !/^(Casi|Tu frase)/.test(r.texto), r && r.texto); }));
+t('«she go to school» sigue corrigiéndose', () => { const r = S.errorLibro('she go to school esta bien?'); assert.ok(r && /she goes/.test(r.texto)); });
+t('«I haven\'t saw him» sigue corrigiéndose', () => { const r = S.errorLibro("I haven't saw him esta bien?"); assert.ok(r && /seen/.test(r.texto), r && r.texto); });
 (async () => {
   const mem = {}; global.sessionStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
   let llamadas = 0;

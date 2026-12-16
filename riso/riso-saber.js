@@ -879,7 +879,9 @@
         return { texto: 'Casi. Se dice «' + bien + '», no «' + vb + '». ' + x17.e[5] + (x17.e[6] ? ' Truco: ' + x17.e[6] : ''), ej: [[x17.e[3], x17.e[4]]], tipo: 'libro', n: 17, capitulo: x17.e[1], correcta: bien };
       }
       var r3 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+(have|do|go|like|want|work|live|need|play|watch|study|speak|eat|drink|know|think|say|make|take|get|come|read|write|teach)\b/.exec(fr);
-      if (r3 && !/\b(does|doesn't|did|didn't|can|will|would|should|must|to)\s+\w*\s*$/.test(fr.slice(0, r3.index))) {
+      if (r3 && !/\b(does|doesn't|did|didn't|can|will|would|should|must|to)\s+\w*\s*$/.test(fr.slice(0, r3.index))
+        // 16 dic 2026: subjuntivo («I suggest that he go», «it is vital that she be»): la forma base es correcta.
+        && !/\b(suggest|suggests|suggested|recommend|recommends|recommended|insist|insists|insisted|demand|demands|demanded|propose|proposes|proposed|request|requested|require|requires|required|vital|essential|important|necessary|crucial|imperative|urge|urged)\s+that\s+$/.test(fr.slice(0, r3.index))) {
         var x13 = ix.l.filter(function (x) { return x.e[0] === 13; })[0], v0 = r3[2];
         var v3 = v0 === 'have' ? 'has' : v0 === 'do' ? 'does' : v0 === 'go' ? 'goes' : /(ch|sh|s|x|o)$/.test(v0) ? v0 + 'es' : /[^aeiou]y$/.test(v0) ? v0.slice(0, -1) + 'ies' : v0 + 's';
         if (x13 && v0 === 'have') return { texto: 'Casi. Con he, she o it el verbo lleva -s en presente: «' + r3[1] + ' ' + v3 + '», no «' + r3[1] + ' ' + v0 + '». ' + x13.e[5] + (x13.e[6] ? ' Truco: ' + x13.e[6] : ''), ej: [[x13.e[3], x13.e[4]]], tipo: 'libro', n: 13, capitulo: x13.e[1], correcta: x13.e[3] };
@@ -888,7 +890,7 @@
       // 9 dic 2026: concordancia del verbo to be con el sujeto («they was», «we is», «he were», «I are»). Regla general, no
       // una frase aprendida. Se salta el subjuntivo («if it were», «I wish he were»).
       var r6 = /\b(they|we|you|i|he|she|it)\s+(was|is|are|am|were)\b/.exec(fr);
-      if (r6 && !/\b(if|wish|as if|as though)\s+\w*\s*$/.test(fr.slice(0, r6.index))) {
+      if (r6 && !/\b(if|wish|as if|as though)\s+\w*\s*$/.test(fr.slice(0, r6.index)) && !/\b(as well as|along with|together with|rather than|but not|than)\s+$/.test(fr.slice(0, r6.index))) {   // «He as well as I is ready» (16 dic 2026)
         var sj = r6[1], vbe = r6[2], pas = vbe === 'was' || vbe === 'were';
         var bien6 = sj === 'i' ? (pas ? 'was' : 'am') : /^(he|she|it)$/.test(sj) ? (pas ? 'was' : 'is') : (pas ? 'were' : 'are');
         if (bien6 !== vbe) {
@@ -1122,6 +1124,8 @@
       var ben = bigramas(en), hallado = null;
       var PRONF = /^(i|you|he|she|it|we|they)$/;   // «i dont know» no es el error de «He don't know» (9 dic 2026)
       ix.l.forEach(function (x) { if (!hallado && !salvedadLibro(x.e[0], en.join(' ')) && !(PRONF.test(en[0]) && PRONF.test(x.no[0]) && en[0] !== x.no[0]) && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
+      // 16 dic 2026: un pasado correcto («I saw him leave») no es el error «I haven't saw him» si no hay have/has delante.
+      if (hallado && hallado.malas.length && hallado.malas.every(function (w) { return PASADOS[w]; }) && /\b(have|has|haven't|hasn't|havent|hasnt|had)\b/.test(hallado.no.join(' ')) && !/\b(have|has|haven't|hasn't|havent|hasnt|had)\b/.test(en.join(' '))) hallado = null;
       if (hallado) { var eh = hallado.e; return { texto: 'Casi. Lo correcto es «' + eh[3] + '» y no «' + eh[2] + '». ' + eh[5] + (eh[6] ? ' Truco: ' + eh[6] : ''), ej: [[eh[3], eh[4]]], tipo: 'libro', n: eh[0], capitulo: eh[1], correcta: eh[3] }; }
     }
     // Falsos amigos: «embarrassed es embarazada?», «library es libreria?», «actually significa actualmente?».

@@ -1857,9 +1857,9 @@ const GRAMMAR_BANK = {
               {en:"Drivers must stop at a red light.", es:"Los conductores deben detenerse en un semáforo en rojo."},
               {en:"Employees must wash their hands.", es:"Los empleados deben lavarse las manos."}
             ]},
-          { id:'g-medio4-mod-2', micro:'obligacion-vs-consejo', type:'choice', prompt:"You ___ see a doctor if you feel sick. It's a good idea.",
-            options:["should","must","can"], correct:0,
-            explain:"“Should” es un consejo, no una obligación estricta como “must”.",
+          { id:'g-medio4-mod-2', micro:'obligacion-vs-consejo', type:'choice', prompt:"It isn't an obligation, just a good idea: you ___ see a doctor.",
+            options:["should","must","mustn't"], correct:0,
+            explain:"“Should” es un consejo. El contexto descarta la obligación (“must”) y la prohibición (“mustn't”).",
             examples:[
               {en:"You should rest if you have a fever.", es:"Deberías descansar si tienes fiebre."},
               {en:"You should drink more water.", es:"Deberías tomar más agua."}
@@ -1885,9 +1885,9 @@ const GRAMMAR_BANK = {
       {
         topic: 'Will vs Going to (futuro)',
         items: [
-          { id:'g-medio5-fut-1', micro:'going-to-plan-decidido', type:'choice', prompt:"I've already decided that I ___ start my own business next year.",
-            options:["will","am going to","would"], correct:1,
-            explain:"Usamos “going to” para planes ya decididos, no “will” (más para decisiones espontáneas).",
+          { id:'g-medio5-fut-1', micro:'going-to-plan-decidido', type:'choice', prompt:"I've already decided. I ___ start my own business next year.",
+            options:["am going to","would","going to"], correct:0,
+            explain:"Para un plan ya decidido usamos “am going to”. “Would” no expresa un plan, y “going to” necesita “am” delante (I am going to).",
             examples:[
               {en:"They are going to build a new school.", es:"Van a construir una escuela nueva."},
               {en:"We are going to move to a new city.", es:"Nos vamos a mudar a una nueva ciudad."}
@@ -2772,9 +2772,9 @@ const GRAMMAR_BANK = {
               {en:"If I were her, I would have said yes.", es:"Si yo fuera ella, habría dicho que sí."},
               {en:"If I were rich, I would have bought that house.", es:"Si fuera rico, habría comprado esa casa."}
             ]},
-          { id:'g-avz4-mix-4', micro:'cond-mixto', type:'error', wrong:"If I was rich, I would have bought that house years ago.", wrongWord:"was",
-            right:"If I were rich, I would have bought that house years ago.", rightWord:"were",
-            explain:"En condicionales hipotéticos, usamos “were” (no “was”) con “I/he/she”, especialmente en registro formal.",
+          { id:'g-avz4-mix-4', micro:'cond-mixto', type:'error', wrong:"If I were rich, I will have bought that house years ago.", wrongWord:"will",
+            right:"If I were rich, I would have bought that house years ago.", rightWord:"would",
+            explain:"Es un condicional mixto: la condición es irreal en el presente (no eres rico) y el resultado es un pasado imaginado (no compraste la casa hace años). Ese resultado imaginado se expresa con “would have bought”. Aquí “will have bought” no encaja porque habla de algo real que estará terminado en el futuro, y choca con “years ago”. (En el habla informal también se oye “If I was rich”.)",
             examples:[
               {en:"If I were rich, I would have bought that house years ago.", es:"Si fuera rico, habría comprado esa casa hace años."},
               {en:"If he were more careful, he wouldn't have made that mistake.", es:"Si él fuera más cuidadoso, no habría cometido ese error."}
@@ -2807,9 +2807,9 @@ const GRAMMAR_BANK = {
               {en:"It's crucial that every student submit the form.", es:"Es crucial que cada estudiante entregue el formulario."},
               {en:"It's vital that he understand the risks.", es:"Es vital que él entienda los riesgos."}
             ]},
-          { id:'g-avz5-subj-4', type:'error', wrong:"It is vital that he attends the ceremony tomorrow.", wrongWord:"attends",
-            right:"It is vital that he attend the ceremony tomorrow.", rightWord:"attend",
-            explain:"En registro formal, tras “it is vital that”, se espera la forma base “attend”, no “attends”.",
+          { id:'g-avz5-subj-4', translation:"Es vital que él asista a la ceremonia mañana.", type:'choice', prompt:"It is vital that he ___ the ceremony tomorrow.",
+            options:["attend","attended","attending"], correct:0,
+            explain:"Después de “it is vital that” se usa el subjuntivo: el verbo en forma base para todas las personas (he attend, she be). “Attended” es pasado y no va con “tomorrow”, y “attending” necesita un auxiliar. Ojo: en el inglés británico y en contextos informales también se dice “that he attends” o “that he should attend”, y es válido; el subjuntivo es la forma más formal y la habitual en Estados Unidos.",
             examples:[
               {en:"It is vital that he attend the ceremony tomorrow.", es:"Es vital que él asista a la ceremonia mañana."},
               {en:"It is crucial that she be told immediately.", es:"Es crucial que se le diga inmediatamente."}
@@ -2861,9 +2861,9 @@ const GRAMMAR_BANK = {
               {en:"My boss said the office was closed that day.", es:"Mi jefe dijo que la oficina estaba cerrada ese día."},
               {en:"He said he was busy that week.", es:"Él dijo que estaba ocupado esa semana."}
             ]},
-          { id:'g-avz6-rep-2', type:'fill', sentence:["He","told","me","he","___","finished","the","project","already","."], blankIndex:4,
+          { id:'g-avz6-rep-2', translation:"El mes pasado, él me dijo que había terminado el proyecto la semana anterior.", type:'fill', sentence:["Last","month,","he","told","me","he","___","finished","the","project","the","week","before","."], blankIndex:6,
             bank:["had","has","have"], correct:"had",
-            explain:"El presente perfecto original (“I have finished”) retrocede a pasado perfecto (“had finished”) en discurso indirecto.",
+            explain:"“The week before” es un momento anterior a cuando él lo dijo: en estilo indirecto se usa el pasado perfecto (“had finished”). “Has finished” no va con un momento pasado ya terminado, y “have” no va con “he”.",
             examples:[
               {en:"She told me she had already eaten.", es:"Ella me dijo que ya había comido."},
               {en:"She said she had never seen that movie.", es:"Ella dijo que nunca había visto esa película."}
@@ -14259,7 +14259,7 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Gerundios vs infinitivos (like doing / want
     right:"I'll never forget seeing the sea for the first time.", rightWord:"seeing",
     explain:"Forget + -ing = no olvidar un recuerdo del pasado. Forget + to = olvidarse de hacer algo.",
     examples:[{en:"I'll never forget meeting my favorite singer.",es:"Nunca olvidaré haber conocido a mi cantante favorito."},{en:"Don't forget to bring your ID.",es:"No olvides traer tu identificación."}] },
-  { id:'g-avanzado-ger-6', translation:"Después de terminar la licenciatura, siguió estudiando una maestría.", type:'choice', prompt:"After finishing her degree, she went on ___ a master's.",
+  { id:'g-avanzado-ger-6', translation:"Terminó la licenciatura en 2018 y al año siguiente pasó a hacer una maestría.", type:'choice', prompt:"She finished her degree in 2018 and the next year she went on ___ a master's.",
     options:["to do","doing","do"], correct:0,
     explain:"Go on + to = pasar a hacer algo nuevo. Go on + -ing = seguir haciendo lo mismo.",
     examples:[{en:"He went on to become a famous chef.",es:"Después llegó a ser un chef famoso."},{en:"They went on talking for hours.",es:"Siguieron hablando durante horas."}] }
@@ -14397,9 +14397,9 @@ GRAMMAR_BANK.medio[6].push({
       options:["am going to have","will have","had"], correct:1,
       explain:"Decides justo al hablar, sin un plan previo: usamos “will” (I’ll have…).",
       examples:[{en:"I'll have the chicken, please.",es:"Tomaré el pollo, por favor."},{en:"I'll take the blue one.",es:"Me llevo el azul."}] },
-    { id:'g-medio-fut-willdec-2', micro:'will-decision-espontanea', translation:"Hace mucho calor aquí. Abriré la ventana (lo decido ahora).", type:'fill', sentence:["It","is","very","hot","in","here",".","I","___","open","the","window","."], blankIndex:8,
-      bank:["will","am going to","would"], correct:"will",
-      explain:"Reaccionas a algo que acabas de notar y decides en ese momento: “will”.",
+    { id:'g-medio-fut-willdec-2', micro:'will-decision-espontanea', translation:"A: ¡Tengo mucho calor! B: Tranquilo, yo te abro la ventana.", type:'fill', sentence:["A:","I'm","so","hot!","B:","Don't","worry,","I","___","open","the","window","for","you","."], blankIndex:8,
+      bank:["will","am","was"], correct:"will",
+      explain:"Ofreces ayuda en ese momento: “will”. “Am” y “was” no pueden ir delante de un verbo en forma base como “open”.",
       examples:[{en:"It's hot. I'll open the window.",es:"Hace calor. Abriré la ventana."},{en:"I'm tired. I'll go to bed early.",es:"Estoy cansado. Me iré a dormir temprano."}] },
     { id:'g-medio-fut-willdec-3', micro:'will-decision-espontanea', translation:"A: \"No puedo abrir este frasco.\" B: \"Dámelo. Yo lo abro por ti.\"", type:'choice', prompt:"A: \"I can't open this jar.\" B: \"Give it to me. I ___ it for you.\"",
       options:["will open","am going to open","opened"], correct:0,
