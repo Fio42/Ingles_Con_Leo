@@ -1,0 +1,34 @@
+@echo off
+chcp 65001 >nul
+setlocal
+cd /d "%~dp0.."
+rem Uso: DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout      (o libro-download)
+rem Prueba sin desplegar: DESPLEGAR_FUNCION_DE_PAGO.bat stripe-checkout prueba
+set FUNCION=%~1
+set MODO=%~2
+if /i not "%FUNCION%"=="stripe-checkout" if /i not "%FUNCION%"=="libro-download" (echo Indica stripe-checkout o libro-download. NO se desplego nada. & goto :fin)
+echo === Desplegar %FUNCION% (funcion de PAGO) ===
+echo Solo con autorizacion expresa de Leo. Si algo falla, se DETIENE antes de tocar el servidor.
+echo.
+echo === 1) Traer lo ultimo de GitHub ===
+git fetch origin
+if errorlevel 1 (echo No se pudo conectar con GitHub. NO se desplego nada. & goto :fin)
+git pull --ff-only origin main
+if errorlevel 1 (echo No se pudo actualizar sin riesgo. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+echo.
+echo === 2) Comprobacion de las funciones de pago ===
+call node tools\despliegue\verificar_pagos.js
+if errorlevel 1 (echo. & echo ALTO: NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+if /i "%MODO%"=="prueba" (echo. & echo MODO PRUEBA: la comprobacion paso. NO se desplego nada. & goto :fin)
+echo.
+set /p CONFIRMA=Escribe SI para desplegar %FUNCION% en el servidor: 
+if /i not "%CONFIRMA%"=="SI" (echo Cancelado. NO se desplego nada. & goto :fin)
+echo === 3) Desplegar ===
+rem stripe-checkout se publica con verificacion de sesion (verify_jwt true, como la v43); libro-download sin ella (como la v13).
+set FLAGS=
+if /i "%FUNCION%"=="libro-download" set FLAGS=--no-verify-jwt
+call npx supabase functions deploy %FUNCION% %FLAGS% --use-api --project-ref iviksyhzhiygkuaojply
+if errorlevel 1 (echo El despliegue FALLO. El servidor sigue con la version anterior. Manda esta pantalla a Claude.)
+:fin
+echo.
+pause

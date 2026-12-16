@@ -1,0 +1,37 @@
+@echo off
+chcp 65001 >nul
+setlocal
+cd /d "%~dp0.."
+echo === Actualizar Riso AI en el servidor (version segura, 13 dic 2026) ===
+echo Si algo falla, se DETIENE y no despliega nada. Tus cambios sin subir no se tocan.
+echo.
+echo === 1) Traer lo ultimo de GitHub ===
+git fetch origin
+if errorlevel 1 (echo. & echo No se pudo conectar con GitHub. NO se desplego nada. & goto :fin)
+git pull --ff-only origin main
+if errorlevel 1 (echo. & echo No se pudo actualizar sin riesgo. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+echo.
+echo === 2) Comprobar que esta el codigo nuevo ===
+findstr /c:"resumenAlumno" supabase\functions\leo-ai\riso-chat.mjs >nul
+if errorlevel 1 (echo Falta el codigo nuevo. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+for /f "tokens=2 delims='" %%v in ('findstr /c:"RISO_SERVIDOR_VERSION =" supabase\functions\leo-ai\version.ts') do set ESPERADO=%%v
+echo Version que se va a publicar: %ESPERADO%
+echo.
+echo === Comprobacion de las funciones de pago (16 dic 2026) ===
+call node tools\despliegue\verificar_pagos.js
+if errorlevel 1 (echo. & echo ALTO: las funciones de pago no coinciden con las versiones probadas. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+echo.
+echo === 3) Desplegar ===
+call npx supabase functions deploy leo-ai --no-verify-jwt --use-api --project-ref iviksyhzhiygkuaojply
+if errorlevel 1 (echo. & echo El despliegue FALLO. El servidor sigue con la version anterior. Manda esta pantalla a Claude. & goto :fin)
+echo.
+echo === 4) Verificar en el servidor ===
+timeout /t 8 >nul
+curl -s https://iviksyhzhiygkuaojply.supabase.co/functions/v1/leo-ai > "%TEMP%\riso_sello.txt"
+type "%TEMP%\riso_sello.txt"
+echo.
+findstr /c:"%ESPERADO%" "%TEMP%\riso_sello.txt" >nul
+if errorlevel 1 (echo ATENCION: el servidor no responde la version %ESPERADO%. Manda esta pantalla a Claude.) else (echo LISTO: Riso AI quedo actualizado con la version %ESPERADO%.)
+:fin
+echo.
+pause

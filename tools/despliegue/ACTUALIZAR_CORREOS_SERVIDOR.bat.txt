@@ -1,0 +1,18 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0.."
+echo === 1) Traer lo ultimo de GitHub (tus cambios sin subir quedan guardados) ===
+git stash push -m "antes-de-desplegar-correos" >nul 2>&1
+git pull --ff-only
+git stash pop >nul 2>&1
+echo.
+echo === Comprobacion de las funciones de pago (16 dic 2026) ===
+call node tools\despliegue\verificar_pagos.js
+if errorlevel 1 (echo. & echo ALTO: las funciones de pago no coinciden con las versiones probadas. NO se desplego nada. Manda esta pantalla a Claude. & goto :fin)
+echo.
+echo === 2) Actualizar los correos automaticos ===
+call npx supabase functions deploy upgrade-nudge-emails --no-verify-jwt --use-api --project-ref iviksyhzhiygkuaojply
+echo.
+echo Listo. Copia lo que salio arriba y mandaselo a Claude si hubo algun error.
+:fin
+pause
