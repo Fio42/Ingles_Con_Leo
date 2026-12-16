@@ -1,0 +1,1 @@
+Respaldo del 16 dic 2026: copia vieja de supabase/functions/libro-download/index.ts (sin registro en public.compras). Solo historial: NO desplegar. La desplegada (v13) es supabase_functions/libro-download.ts.
