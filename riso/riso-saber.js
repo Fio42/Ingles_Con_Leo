@@ -175,7 +175,9 @@
     { id: 'corregido_mal', req: [['corregidoMal']], nodo: 'reportBug', peso: 1 },   // 16 dic 2026: «el ejercicio está mal corregido»
     { id: 'apariencia', req: [['apariencia']], nodo: 'darkMode' },
     { id: 'salir', req: [['salir']], nodo: 'logout', peso: 1 },
-    { id: 'renovar', req: [['renovar']], nodo: 'renewal', peso: -1 },   // «quitar la renovación» es cancelar: gana cancel
+    { id: 'renovar', req: [['renovar']], nodo: 'renewal', peso: -1 },
+    { id: 'renovar_membresia', req: [['renovar'], ['membresia', 'pago', 'precio']], nodo: 'renewal', peso: 0.5 },
+    { id: 'cancelar_renovacion', req: [['cancelar'], ['renovar']], nodo: 'cancel', peso: 1.5 },   // «quitar la renovación» es cancelar: gana cancel
     { id: 'devolucion', req: [['devolucion']], nodo: 'refund', peso: 1 },
     { id: 'edad', req: [['edad']], nodo: 'ages', peso: -0.5 },
     { id: 'reembolso', req: [['reembolso']], nodo: 'paymentIssue' },
@@ -568,7 +570,7 @@
     if (mn && ctx.numero && /^(\$?\d[\d .,]*\s*(mil|millones|millon|k|%|dolares|pesos)?|[a-z ]*(mil|cien|ientos|millon)[a-z ]*)$/.test(mn[1])) return { texto: 'como se dice ' + mn[1] };
     if (/\b(pagar|pago|nada|todo)?\s*(es|sera)?\s*(seguro|confiable)\b/.test(n) && /^(pricing|members|paymentIssue|free)$/.test(ctx.nodo || '')) return { texto: 'es seguro pagar' };
     // «¿y al año?», «¿y el anual?», «¿y en pesos?» después del precio (16 dic 2026): sigue siendo la pregunta del precio
-    if (/^(pricing|members|free)$/.test(ctx.nodo || '') && n.split(' ').length <= 6 && /\b(al ano|por ano|anual|el anual|plan anual|mensual|al mes|por mes|en pesos|en dolares|en mi pais|y el otro)\b/.test(n)) return { texto: 'cuanto cuesta la membresia' };
+    if (/^(pricing|members|free)$/.test(ctx.nodo || '') && n.split(' ').length <= 6 && /\b(al ano|por ano|anual|el anual|plan anual|mensual|al mes|por mes|un mes|solo un mes|un solo mes|en pesos|en dolares|en mi pais|y el otro)\b/.test(n)) return { texto: 'cuanto cuesta la membresia' };
     // «¿y abuelo?» después de una palabra, «¿y eat?» después de un verbo: misma pregunta con otra palabra
     // «¿y en plural?» después de una palabra (8 dic 2026)
     if (ctx.palabra && ctx.palabra.en && /^(?:y |e )?(?:en |el |su )?plural$/.test(n.replace(/\s*(por favor|porfa)$/, ''))) return { texto: 'plural de ' + String(ctx.palabra.en).toLowerCase() };
@@ -684,10 +686,13 @@
     ['modales-obligacion', /\b(should|must|have to|obligacion|consejos?)\b/],
     ['present-perfect-vs-past', /\b(presente perfecto|present perfect|have been|have done|has been)\b/]
   ];
+  var SIN_CURSO = /\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|condicional(es)?|conditionals?|voz pasiva|passive|estilo indirecto|reported speech)\b/;
+  function sinCurso(q) { return SIN_CURSO.test(norm(q)); }
   function cursoPedido(q) {
     var n = norm(q).replace(/\?/g, '');
     var pide = /\b(curso|cursos|clase|clases|leccion|lecciones|aprender|aprendo|estudiar|estudio|entender|ensenan|ensenen|tienen algo|hay algo)\b/.test(n);
     if (!pide || n.split(' ').length > 12) return null;
+    if (/\b(despues de|luego de|que sigue|siguiente|termine|ya hice|ya acabe)\b/.test(n)) return null;   // «¿qué curso hago después de TO BE?» no pide TO BE
     // Tiempos y temas SIN curso propio (16 dic 2026): nunca se manda al curso de otro tiempo que comparte una palabra.
     if (/\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|condicional(es)?|conditionals?|voz pasiva|passive|estilo indirecto|reported speech|used to|would)\b/.test(n)) return null;
     if (/\b(diferencia|cuando (uso|se usa)|como se (forma|usa|hace)|que es|por que|ejemplo|significa|traduce|como se dice|corrige|esta bien|mean|means|meaning|what does)\b/.test(n)) return null;
@@ -1124,8 +1129,10 @@
       }
       var r5 = /\bpeople (is|was|has)\b/.exec(fr);
       if (r5) { var x4 = ix.l.filter(function (x) { return x.e[0] === 4; })[0]; var ok5 = { is: 'are', was: 'were', has: 'have' }[r5[1]]; if (x4) return { texto: 'Casi. «People» va en plural: «people ' + ok5 + '», no «people ' + r5[1] + '». ' + x4.e[5], ej: [[x4.e[3], x4.e[4]]], tipo: 'libro', n: 4, capitulo: x4.e[1], correcta: x4.e[3] }; }
+      // 16 dic 2026: «he don't has» -> «he doesn't have» (antes dejaba «has»). Forma base de un verbo en tercera persona.
+      function base3(v) { return ({ has: 'have', does: 'do', goes: 'go', is: 'is' })[v] || v.replace(/ies$/, 'y').replace(/(sh|ch|x|ss|o)es$/, '$1').replace(/([^s])s$/, '$1'); }
       var r4 = /\b(he|she|it|my (?:mother|father|mom|dad|brother|sister|friend|boss|teacher|son|daughter))\s+don't\b/.exec(fr);
-      if (r4) { var x65 = ix.l.filter(function (x) { return x.e[0] === 65; })[0]; if (x65) return { texto: 'Casi. Con he, she o it se usa «doesn\'t»: «' + r4[1] + ' doesn\'t», no «' + r4[1] + ' don\'t». Y después de doesn\'t el verbo va sin -s: «' + finF(fr.slice(r4.index).replace(/don't/, "doesn't")) + '» ' + x65.e[5], ej: [[x65.e[3], x65.e[4]]], tipo: 'libro', n: 65, capitulo: x65.e[1], correcta: x65.e[3] }; }
+      if (r4) { var x65 = ix.l.filter(function (x) { return x.e[0] === 65; })[0]; if (x65) return { texto: 'Casi. Con he, she o it se usa «doesn\'t»: «' + r4[1] + ' doesn\'t», no «' + r4[1] + ' don\'t». Y después de doesn\'t el verbo va sin -s: «' + finF(fr.slice(r4.index).replace(/don't/, "doesn't").replace(/doesn't (\w+)/, function (m0, v) { return "doesn't " + base3(v); })) + '» ' + x65.e[5], ej: [[x65.e[3], x65.e[4]]], tipo: 'libro', n: 65, capitulo: x65.e[1], correcta: x65.e[3] }; }
       if (r1) { var x5 = ix.l.filter(function (x) { return x.e[0] === 5; })[0]; if (x5) { var art = /^[aeiou]/.test(r1[2]) ? 'an' : 'a'; return { texto: 'Casi. Con profesiones se necesita a o an: «' + r1[0].replace(r1[2], art + ' ' + r1[2]).replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x5.e[5] + ' Se usa «an» cuando la profesión empieza con sonido de vocal (an engineer, an architect).', ej: [[x5.e[3], x5.e[4]]], tipo: 'libro', n: 5, capitulo: x5.e[1], correcta: x5.e[3] }; } }
       if (/\bhow many years\b/.test(fr) && /\b(have|has)\b/.test(fr)) { var x1 = ix.l.filter(function (x) { return x.e[0] === 1; })[0]; if (x1) return { texto: 'Para preguntar la edad se dice «How old are you?» (o «How old is he?»), no «How many years do you have?». ' + x1.e[5] + ' Y se responde igual: «I\'m 30 years old.»', ej: [['How old are you? I\'m 25.', '¿Cuántos años tienes? Tengo 25.']], tipo: 'libro', n: 1, capitulo: x1.e[1], correcta: 'How old are you?' }; }
     }
@@ -2193,7 +2200,7 @@
     return out;
   }
 
-  var api = { aAn: aAn, comparativos: comparativos, gradoAdj: gradoAdj, cursoPedido: cursoPedido, incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { sinCurso: sinCurso, aAn: aAn, comparativos: comparativos, gradoAdj: gradoAdj, cursoPedido: cursoPedido, incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
