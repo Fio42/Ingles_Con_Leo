@@ -2542,7 +2542,7 @@ function playAudioFile(path, container, trigger){
    con el tono intacto (el navegador conserva el tono al cambiar la velocidad). Sin costo y sin audios nuevos.
    La preferencia se recuerda en este navegador (leo_audio_lento) y vale para listening y speaking. */
 const AUDIO_SLOW_RATE = 0.75;
-function getAudioRate(){ try{ return localStorage.getItem('leo_audio_lento') === '1' ? AUDIO_SLOW_RATE : 1; }catch(e){ return 1; } }
+function getAudioRate(){ try{ return LS_P.getItem('leo_audio_lento') === '1' ? AUDIO_SLOW_RATE : 1; }catch(e){ return 1; } }   // 16 dic 2026: preferencia de cada cuenta (antes, del navegador)
 function applyAudioRate(audio){
   if(!audio) return;
   const r = getAudioRate();
@@ -2565,7 +2565,7 @@ function wireAudioSpeed(card){
   };
   b.addEventListener('click', ()=>{
     const lento = getAudioRate() < 1;
-    try{ localStorage.setItem('leo_audio_lento', lento ? '0' : '1'); }catch(e){}
+    try{ LS_P.setItem('leo_audio_lento', lento ? '0' : '1'); }catch(e){}
     pinta();
     if(activeAudioFile && activeAudioFile.__conVelocidad) applyAudioRate(activeAudioFile);
     try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('audio_velocidad', { lento: !lento }); }catch(e){}
@@ -3489,7 +3489,7 @@ const LEO_AI_TRIAL_CREDITS_COPY = 6;  // solo para el texto del invitado; debe c
 const LEO_AI_TRIAL_KINDS = { grammar:1, vocab:1, listening:1, reading:1 };
 // Un invitado no puede preguntarle nada al servidor, asi que la invitacion que PROMETE la prueba solo sale si esto es true.
 // Activar la prueba = trial_enabled=true en la base Y poner esto en true (y publicar). Apagada por defecto a proposito.
-var LEO_AI_TRIAL_PUBLIC = true;
+var LEO_AI_TRIAL_PUBLIC = false;   // 16 dic 2026 (Leo): las cuentas gratis nunca llaman a la IA; trial_enabled=false en leo_ai_config
 const LEO_AI_TEASER_DAY_KEY = 'leo_ai_teaser_day';   // solo evita repetir la invitación el mismo día en este navegador
 let _leoTrial = null, _leoTrialPromise = null, _leoTeaserShownThisPage = false;
 
@@ -11156,13 +11156,14 @@ function initFreePractice({ levelsEl, tabsEl, headEl, bodyEl }){
   /* 5 dic 2026: recuerda dónde practica el VISITANTE (habilidad, nivel y tema), para que, si crea su cuenta desde otra página
      (menú, inicio) sin ?volver=, miembros.html lo regrese a esa misma práctica en vez de empezar de cero. Solo la dirección
      de la práctica y la hora; ningún dato personal. Las cuentas no lo necesitan: su avance ya se guarda. */
+  const GUEST_LAST_PRACTICE_KEY = 'leo_ultima_practica';   // del dispositivo a propósito: el visitante aún no tiene cuenta (miembros.html la lee al registrarse)
   function rememberGuestPractice(){
     try{
       if(_leoAccessTier === 'free' || _leoAccessTier === 'member') return;
       const sk = Object.keys(SKILL_URL_TO_KEY).find(k => SKILL_URL_TO_KEY[k] === currentSkill) || 'grammar';
       const tema = (focusTema && (TEMA_SKILL_KEY[TEMA_BY_ID[focusTema].skill] || 'gramatica') === currentSkill) ? focusTema : '';
       const u = leoSafeVolver('practica.html?skill=' + sk + (tema ? '&tema=' + tema : '') + '&level=' + currentLevel);
-      if(u) localStorage.setItem('leo_ultima_practica', JSON.stringify({ u: u, t: Date.now() }));
+      if(u) localStorage.setItem(GUEST_LAST_PRACTICE_KEY, JSON.stringify({ u: u, t: Date.now() }));
     }catch(e){}
   }
   const onPickLevel = (lvl)=>{ currentLevel = lvl; askedLevel = lvl; renderCurrent(); focusTabs(); };
