@@ -117,9 +117,10 @@
     oferta: { w: '', f: ['que ofrecen', 'que ofrece', 'que tienen', 'que me ofrecen', 'que hay', 'que dan', 'que puedo aprender', 'que enseñan', 'que ensenan'] },
     meta: { w: 'trabajo chamba empleo entrevista entrevistas oficina reunion reuniones viajar viaje viajes vacaciones turismo aeropuerto conversar fluido fluidez acento', f: ['para el trabajo', 'para mi trabajo', 'para viajar', 'para conversar', 'hablar ingles', 'quiero hablar ingles', 'aprender a hablar', 'perder el miedo', 'soltarme', 'hablar con fluidez', 'mejorar mi pronunciacion', 'mejorar la pronunciacion', 'mi pronunciacion', 'mejorar mi acento'] },
     contacto: { w: 'soporte contacto contactar contactarlos whatsapp correo email mail humano persona telefono atencion support contact', f: ['contact you', 'talk to someone', 'hablar con alguien', 'hablar con una persona', 'hablar con leo', 'servicio al cliente', 'atencion al cliente'] },
+    carga: { w: '', f: ['no carga', 'no me carga', 'no cargan', 'no abre', 'no se abre', 'no me abre', 'se queda cargando', 'queda cargando', 'pantalla en blanco', 'pagina en blanco', 'se ve en blanco', 'no se ve nada', 'muy lenta', 'muy lento', 'tarda mucho en cargar', 'no aparece nada'] },   // 16 dic 2026: la página o la app no cargan
     audio: { w: 'audio audios sonido volumen', f: ['no suena', 'no se escucha', 'no oigo', 'sin sonido', 'no se oye', 'no escucho nada', 'no se oye nada'] },
     practicar: { w: 'practicar practica ejercicios ejercicio ejercitar', f: [] },
-    empezar: { w: 'empezar empiezo comenzar comienzo iniciar inicio arranco arrancar', f: ['por donde empiezo', 'por donde empezar', 'desde cero', 'no se nada', 'nunca he estudiado', 'soy nuevo', 'soy nueva', 'que hago primero'] },
+    empezar: { w: 'empezar empiezo comenzar comienzo iniciar inicio arranco arrancar', f: ['aprender ingles', 'aprendo ingles', 'aprenda ingles', 'mejorar mi ingles', 'mejorar el ingles', 'estudiar ingles', 'learn english', 'por donde empiezo', 'por donde empezar', 'desde cero', 'no se nada', 'nunca he estudiado', 'soy nuevo', 'soy nueva', 'que hago primero'] },
     evaluacion: { w: 'evaluacion evaluaciones repruebo reprobar repruebe reprobe reprobado repruebas apruebo aprobar intentos', f: ['examen final', 'examen del curso', 'no apruebo', 'no paso el examen'] },   // evaluaciones de la Academia (batería 11)
     progreso: { w: 'progreso avance avances estadisticas', f: ['mi progreso', 'se guarda', 'se pierde mi progreso'] },
     racha: { w: 'racha rachas', f: [] },
@@ -171,6 +172,9 @@
     { id: 'eliminar_cuenta', req: [['eliminar'], ['cuenta', 'datos']], nodo: 'deleteAccount' },
     { id: 'eliminar_cuenta2', req: [['eliminar'], ['membresia', 'contrasena', 'entrar']], nodo: 'deleteAccount', peso: -1 },
     { id: 'contrasena', req: [['contrasena']], nodo: 'access' },
+    { id: 'entrar_academia', req: [['entrar'], ['curso']], nodo: 'enterAcademy', peso: -0.5 },   // «¿cómo entro a la academia?» (16 dic 2026)
+    { id: 'carga_audio', req: [['carga'], ['audio']], nodo: 'audioIssue' },
+    { id: 'carga', req: [['carga']], nodo: 'loadIssue' },
     { id: 'entrar', req: [['entrar']], nodo: 'access' },
     { id: 'registro', req: [['registro', 'crear'], ['cuenta']], nodo: 'signup' },
     { id: 'registro_gratis', req: [['registro'], ['gratis']], nodo: 'signup' },

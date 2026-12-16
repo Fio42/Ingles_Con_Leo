@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231r';
+  var RISO_V = '20261231s';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1134,6 +1134,21 @@
       ]
     },
 
+    enterAcademy: {
+      text:'La academia se abre desde «Academia» en el menú, o aquí abajo. Con una cuenta gratis puedes hacer completos los cursos TO BE y Pasado simple, con su evaluación e insignia; los demás cursos son para miembros. Si ya tienes cuenta y no ves tu avance, primero inicia sesión en Miembros con el mismo método con el que te registraste.',
+      options: function(){
+        return [{ label:'Abrir la academia →', href:'academia.html' }, accountPlan() === 'visitante' ? { label:'Crear cuenta o iniciar sesión →', href:'miembros.html' } : { label:'¿Con qué curso empiezo?', to:'pasoCurso' }, { label:'No puedo entrar a mi cuenta', to:'access' }];
+      }
+    },
+
+    loadIssue: {
+      text:'Prueba esto, en orden: 1) recarga la página; 2) revisa tu conexión (si puedes, cambia de wifi a datos o al revés); 3) actualiza tu navegador o prueba en Chrome; 4) si sigue igual, cierra y vuelve a abrir el navegador. Tu avance no se pierde: se guarda en tu cuenta. Si después de eso sigue sin cargar, cuéntame qué página es y lo reviso.',
+      options:[
+        { label:'Reportar el problema', to:'reportBug' },
+        { label:'Ir al inicio →', href:'index.html' }
+      ]
+    },
+
     audioIssue: {
       text:'Revisa primero que el volumen esté arriba y que el celular no esté en modo silencio. Si un audio dice "Audio próximamente.", es porque ese archivo todavía no está disponible: no es un error tuyo ni de tu navegador. Si ninguno suena, repórtalo y lo reviso.',
       options:[
@@ -1834,7 +1849,7 @@
        «¿y para Android?», «¿y el participio?», «otro ejemplo» o «no entendí». */
     var ctxChat = {};
     var NODOS_GENERALES = { courses:1, practice:1, articles:1, start:1, explainPage:1 };   // explainPage (15 dic 2026): «¿qué hago si me equivoco en el presente simple?» va al tema, no a «qué es esta página»
-    var OFICIAL_GANA = { videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1, mistakesInfo:1, planInfo:1 };
+    var OFICIAL_GANA = { enterAcademy:1, loadIssue:1, videos:1, progress:1, streakInfo:1, limits:1, free:1, pricing:1, app:1, contact:1, signup:1, access:1, cancel:1, members:1, howLong:1, start:1, schedule:1, deleteAccount:1, paymentIssue:1, diagnosis:1, mistakesInfo:1, planInfo:1 };
     /* «Quiero seguir practicando X» (pedido de Leo, 9 dic 2026): si el alumno pide práctica de un tema, una habilidad o
        el curso que acaba de terminar, Riso lo lleva directo a los recursos de ESO. Antes, «seguir practicando» o «más
        ejercicios» se leían como una pregunta por el límite diario. Las quejas de verdad («no puedo seguir», «se me
