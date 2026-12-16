@@ -1,0 +1,3 @@
+Respaldo del 16 dic 2026: index.ANTIGUA-2026-12-16.ts.txt es la copia vieja que había en supabase/functions/stripe-checkout/index.ts
+(172 líneas, sin checkStripeAccount ni el «miembro no cuenta como intento»). Se conserva solo como historial: NO desplegar.
+La versión buena es supabase_functions/stripe-checkout.ts (desplegada v43). tools/tests/stripe-copias-sync.test.js exige que las dos copias sean idénticas.
