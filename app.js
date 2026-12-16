@@ -5409,9 +5409,14 @@ const PLAN_KIND_TO_SKILL = { grammar:'gramatica', vocab:'vocabulario', listening
 // el archivo (incluyendo initArticleComments). Plan de estudio, que
 // es quien de verdad usa PLAN_BANK_BY_SKILL, siempre carga data.js,
 // asi que no pierde nada con este guardado.
-const PLAN_BANK_BY_SKILL = (typeof GRAMMAR_BANK !== 'undefined')
-  ? { gramatica:GRAMMAR_BANK, vocabulario:VOCAB_BANK, listening:LISTENING_BANK, writing:WRITING_BANK, speaking:SPEAKING_BANK }
-  : {};
+// 16 dic 2026: con getters (no una copia al cargar app.js), porque miembros.html carga data.js en diferido.
+const PLAN_BANK_BY_SKILL = {
+  get gramatica(){ return typeof GRAMMAR_BANK !== 'undefined' ? GRAMMAR_BANK : undefined; },
+  get vocabulario(){ return typeof VOCAB_BANK !== 'undefined' ? VOCAB_BANK : undefined; },
+  get listening(){ return typeof LISTENING_BANK !== 'undefined' ? LISTENING_BANK : undefined; },
+  get writing(){ return typeof WRITING_BANK !== 'undefined' ? WRITING_BANK : undefined; },
+  get speaking(){ return typeof SPEAKING_BANK !== 'undefined' ? SPEAKING_BANK : undefined; }
+};
 
 // % de aciertos de una habilidad (0-100) usando el mismo historial de
 // siempre (p.sessions[].results), o null si nunca se calificó nada en

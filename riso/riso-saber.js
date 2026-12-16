@@ -102,7 +102,7 @@
     entrar: { w: 'entrar entro ingresar ingreso acceder accedo login iniciar sesion acceso signin', f: ['sign in', 'log in', 'cant log in', 'cannot log in', 'iniciar sesion', 'inicio de sesion', 'no puedo entrar', 'no puedo acceder', 'no puedo ingresar'] },
     contrasena: { w: 'contrasena contrasenas password clave passwd', f: ['forgot my password', 'reset my password', 'reset password', 'olvide mi', 'cambiar mi correo', 'cambiar el correo', 'correo de confirmacion', 'confirmar mi correo', 'confirmar correo', 'verificar mi correo', 'codigo de verificacion'] },
     eliminar: { w: 'eliminar borrar elimino borro borren eliminen', f: ['eliminar mi cuenta', 'borrar mi cuenta', 'borrar mis datos', 'eliminar mis datos'] },
-    curso: { w: 'curso cursos temario temas lecciones leccion academia modulos modulo programa contenido contenidos', f: [] },
+    curso: { w: 'courses curso cursos temario temas lecciones leccion academia modulos modulo programa contenido contenidos', f: [] },
     palabrasMias: { w: 'flashcards', f: ['mis palabras', 'guardar palabras', 'guardar una palabra', 'guardar palabra', 'guardo palabras', 'palabras guardadas', 'tarjetas de memoria', 'repeticion espaciada', 'repaso espaciado', 'vocabulario personal', 'palabras que olvido', 'palabras que se me olvidan'] },
     certificado: { w: 'certificado certificados certificacion diploma constancia insignia insignias medalla titulo', f: [] },
     nivel: { w: 'nivel niveles test a1 a2 b1 b2 c1 c2 principiante principiantes intermedio avanzado', f: ['test de nivel', 'examen de nivel', 'prueba de nivel', 'que nivel', 'mi nivel'] },
@@ -135,6 +135,12 @@
     errores: { w: '', f: ['mis errores', 'mis fallos', 'ejercicios que falle', 'ejercicios que he fallado', 'repaso de errores', 'repaso personal'] },   // 9 dic 2026: antes «mis errores» llevaba al diagnóstico
     continuar: { w: '', f: ['pierdo todo', 'se pierde todo', 'si salgo', 'pierdo lo que hice', 'se pierde lo que hice', 'si cierro la pagina', 'pierdo mi progreso', 'donde me quede', 'donde quede', 'continuar donde', 'seguir donde', 'perdi mi avance', 'se borro mi avance'] },
     juego: { w: 'juego juegos rush', f: ['english rush'] },
+    apariencia: { w: 'oscuro oscura nocturno claro claridad', f: ['modo oscuro', 'modo noche', 'modo nocturno', 'tema oscuro', 'dark mode', 'modo claro', 'cambiar los colores', 'cambiar el color', 'fondo negro', 'fondo oscuro', 'me molesta la luz', 'pantalla oscura'] },   // 16 dic 2026
+    salir: { w: 'logout', f: ['cerrar sesion', 'cierro sesion', 'cierro mi sesion', 'cerrar mi sesion', 'cerrar la sesion', 'salir de mi cuenta', 'salgo de mi cuenta', 'salirme de mi cuenta', 'log out', 'sign out', 'desconectarme'] },
+    renovar: { w: 'renueva renovacion renovar renuevan renueve automatico automatica automaticamente recurrente', f: ['cada mes', 'me van a cobrar', 'me cobran cada', 'se cobra solo', 'cobro automatico', 'debito automatico'] },
+    edad: { w: 'nino nina ninos ninas hijo hija hijos hijas menor menores adolescente adolescentes edad kids', f: ['para ninos', 'anos puede', 'mi hijo', 'mi hija', 'que edad'] },
+    devolucion: { w: 'refund', f: ['devuelven el dinero', 'devuelven mi dinero', 'dinero de vuelta', 'me devuelven', 'devolucion del dinero', 'garantia de devolucion', 'si no me gusta', 'politica de reembolso', 'piden reembolso', 'pedir reembolso', 'hay reembolso', 'dan reembolso', 'tienen reembolso', 'reembolso si'] },
+    corregidoMal: { w: '', f: ['mal corregido', 'mal corregida', 'esta mal corregido', 'corrigio mal', 'me lo marco mal', 'me marco mal', 'marco incorrecta', 'marco incorrecto', 'error en un ejercicio', 'error en el ejercicio', 'encontre un error', 'la respuesta esta mal', 'respuesta correcta esta mal', 'ejercicio esta mal', 'ejercicio mal'] },
     habilidad: { w: 'gramatica grammar vocabulario vocabulary listening escuchar escucha speaking pronunciar writing escribir escritura lectura leer reading', f: [] }
   };
   // Índices: palabra exacta → conceptos; lista para búsqueda aproximada.
@@ -144,7 +150,7 @@
     C[k].f = C[k].f.map(norm);
   });
   // Palabras que NUNCA se corrigen hacia otra (evita «cursi» → «curso», «pague» → «pagina», etc.). También las muy comunes.
-  var COMUNES = ' window ventana person people que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
+  var COMUNES = ' adios adio chao mejor mejorar window ventana person people que como para por con una uno los las del el la de en es se mi tu su me te lo le al y o no si ya hay muy mas pero cual cuando donde quien porque este esta eso esa ese son hola gracias quiero puedo tengo hacer saber necesito ayuda pagina paginas carga cargar cargan sale salio caso casa pase paso mes meses the and you how what is are ';
 
   function conceptos(n) {
     var hall = {}, toks = n.split(' ').filter(Boolean), sp = ' ' + n + ' ';
@@ -166,6 +172,12 @@
   // ---------- 3. Intenciones (la más específica gana) ----------
   // req: grupos que deben cumplirse (en cada grupo basta un concepto). nodo: respuesta oficial de chatbot.js.
   var I = [
+    { id: 'corregido_mal', req: [['corregidoMal']], nodo: 'reportBug', peso: 1 },   // 16 dic 2026: «el ejercicio está mal corregido»
+    { id: 'apariencia', req: [['apariencia']], nodo: 'darkMode' },
+    { id: 'salir', req: [['salir']], nodo: 'logout', peso: 1 },
+    { id: 'renovar', req: [['renovar']], nodo: 'renewal', peso: -1 },   // «quitar la renovación» es cancelar: gana cancel
+    { id: 'devolucion', req: [['devolucion']], nodo: 'refund', peso: 1 },
+    { id: 'edad', req: [['edad']], nodo: 'ages', peso: -0.5 },
     { id: 'reembolso', req: [['reembolso']], nodo: 'paymentIssue' },
     { id: 'pago_problema', req: [['pago', 'membresia'], ['problema']], nodo: 'paymentIssue' },
     { id: 'cancelar', req: [['cancelar']], nodo: 'cancel' },
@@ -256,7 +268,8 @@
     // preguntas de la academia aunque una palabra se parezca a «precio» o «efectivo» (4 dic 2026). Siguen a la capa de inglés.
     var academiaExplicita = /\b(membresia|membresias|academia|suscripcion|inglesconleo|ingles con leo|mi cuenta|mi plan)\b/.test(n)
       // 16 dic 2026: soporte preguntado en inglés («how do I sign up», «how much is the membership», «I forgot my password»)
-      || (/\b(membership|subscription|sign up|signup|sign in|log in|login|register|password|refund|unsubscribe)\b/.test(n) && !/\b(como se dice|que significa|traduce|significado|means|mean)\b/.test(n));
+      || (/\b(membership|subscription|sign up|signup|sign in|log in|login|register|password|refund|unsubscribe)\b/.test(n) && !/\b(como se dice|que significa|traduce|significado|means|mean)\b/.test(n))
+      || /^(?:what|which) (?:courses|lessons|classes) (?:do you have|are there|can i take)|^do you have (?:courses|lessons|classes)\b/.test(n);
     if (!academiaExplicita && /\b(how|much|many|which|what|the|does|effective|efficient|some|any|few|little|than)\b/.test(n)) return null;
     // Una ORACIÓN en inglés («i am waiting for you», «i love speaking english») es una duda de inglés, no una pregunta por
     // la academia: antes «waiting» se corregía a una palabra de la lista y llevaba a Lectura (9 dic 2026). Solo sigue a la
@@ -571,7 +584,88 @@
   // ---------- 4e. Formas coloquiales de saludar y agradecer ----------
   var HOLA = /^(ola|holi|holis|holaa*|q onda|que onda|que hubo|quiubo|wena|wenas|buenas|saludos|hey|hi|hello|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas|como vas)( riso| amigo| profe)?$/;
   var GRACIAS = /^(gracias|grax|mil gracias|muchas gracias|thanks|thank you|thank u|ty|genial|perfecto|excelente|ok gracias|listo|vale|ok|okey|okay|dale|entendido|super|bien|muy bien|chevere|chido|bacano)( riso| amigo| profe)?$/;
-  function social(q) { var n = norm(q); if (HOLA.test(n)) return 'saludo'; if (GRACIAS.test(n)) return 'gracias'; return null; }
+  var ADIOS = /^(adios|adio|chao|chau|bye|bye bye|goodbye|good bye|see you|hasta luego|hasta pronto|hasta manana|nos vemos|me voy|ya me voy|cuidate|bendiciones|feliz dia|buenas noches riso)( riso| amigo| profe)?$/;
+  function social(q) { var n = norm(q); if (HOLA.test(n)) return 'saludo'; if (GRACIAS.test(n)) return 'gracias'; if (ADIOS.test(n)) return 'adios'; return null; }
+
+  // ---------- 4e2. Gramática que se calcula (16 dic 2026): a/an por sonido y comparativos/superlativos de cualquier adjetivo ----------
+  // Reglas generales, no respuestas sueltas: sirven para palabras que nadie preguntó antes. Excepciones conocidas en listas cortas.
+  var H_MUDA = /^(hour|hours|honest|honestly|honor|honour|honorable|heir|herb)$/;
+  var U_YU = /^(uni|use|usu|ute|uti|ura|uro|eu|ewe|one|once|ufo|uk\b)/;
+  function sonidoVocal(w) { w = String(w).toLowerCase(); if (H_MUDA.test(w)) return true; if (/^(one|once)/.test(w)) return false; if (U_YU.test(w)) return false; return /^[aeiou]/.test(w); }
+  function aAn(q) {
+    var n = norm(q).replace(/\?/g, ''), m = /\b(?:a|an)\s+([a-z]+)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n) || /\b(?:a|an)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n)
+      || /^(?:se dice|es|va|lleva|uso|pongo|como se dice)\s+(?:a|an)\s+([a-z]+)\s*(?:o|or)\s*(?:a|an)?$/.exec(n) || /^(?:lleva|va con|se usa|uso|pongo)\s+(?:a|an)\s+(?:o|u)\s+(?:a|an)\s+(?:con|en|para|antes de)\s+([a-z]+)$/.exec(n);
+    if (!m) return null;
+    var w = m[1]; if (m[2] && m[2] !== m[1]) return null;
+    if (!/^[a-z]{2,}$/.test(w) || /^(a|an|the|o|or)$/.test(w)) return null;
+    var an = sonidoVocal(w), art = an ? 'an' : 'a', por;
+    if (H_MUDA.test(w)) por = 'En «' + w + '» la h no suena: la palabra empieza con sonido de vocal.';
+    else if (/^[aeiou]/.test(w) && !an) por = 'Aunque se escribe con vocal, «' + w + '» empieza con sonido de consonante (' + (/^(one|once)/.test(w) ? '«uan»' : '«iu»') + ').';
+    else if (an) por = '«' + w + '» empieza con sonido de vocal.';
+    else por = '«' + w + '» empieza con sonido de consonante.';
+    return { texto: 'Se dice «' + art + ' ' + w + '». ' + por + ' La regla: «an» va antes de un SONIDO de vocal y «a» antes de un sonido de consonante; cuenta cómo suena, no cómo se escribe (an hour, a university).', tipo: 'a-an', tema: 'a-an' };
+  }
+  var GRADO_IRR = { good: ['better', 'the best'], well: ['better', 'the best'], bad: ['worse', 'the worst'], badly: ['worse', 'the worst'], far: ['farther / further', 'the farthest / the furthest'],
+    little: ['less', 'the least'], much: ['more', 'the most'], many: ['more', 'the most'], old: ['older (o elder para familia)', 'the oldest (o the eldest)'] };
+  var DOS_ER = /^(quiet|simple|narrow|clever|gentle|shallow|polite|common)$/;   // de dos sílabas que también aceptan -er
+  function silabas(w) { var extra = /[^aeiou]le$/.test(w) ? 1 : 0; var x = w.replace(/e$/, '').replace(/[^aeiouy]+/g, ' ').trim(); return (x ? x.split(' ').length : 1) + extra; }
+  function gradoAdj(w) {
+    w = String(w).toLowerCase();
+    if (GRADO_IRR[w]) return { c: GRADO_IRR[w][0], s: GRADO_IRR[w][1], regla: 'Es irregular: no sigue la regla de -er/-est.' };
+    var sil = silabas(w);
+    if (sil === 1) {
+      if (/e$/.test(w)) return { c: w + 'r', s: 'the ' + w + 'st', regla: 'Una sílaba que termina en e: solo se agrega -r y -st.' };
+      if (/[^aeiou][aeiou][bdgklmnprt]$/.test(w) && !/[wxy]$/.test(w)) { var d = w + w.slice(-1); return { c: d + 'er', s: 'the ' + d + 'est', regla: 'Una sílaba que termina en consonante + vocal + consonante: se duplica la última letra (' + w + ' → ' + d + 'er).' }; }
+      if (/[^aeiou]y$/.test(w)) return { c: w.slice(0, -1) + 'ier', s: 'the ' + w.slice(0, -1) + 'iest', regla: 'Termina en consonante + y: la y cambia a i.' };
+      return { c: w + 'er', s: 'the ' + w + 'est', regla: 'Una sílaba: se agrega -er y -est.' };
+    }
+    if (sil === 2 && /[^aeiou]y$/.test(w)) return { c: w.slice(0, -1) + 'ier', s: 'the ' + w.slice(0, -1) + 'iest', regla: 'Dos sílabas terminadas en -y: la y cambia a i y se agrega -er / -est.' };
+    if (sil === 2 && DOS_ER.test(w)) { var b = /e$/.test(w) ? w : w; return { c: b + (/e$/.test(w) ? 'r' : 'er') + ' (o more ' + w + ')', s: 'the ' + b + (/e$/.test(w) ? 'st' : 'est') + ' (o the most ' + w + ')', regla: 'Algunos adjetivos de dos sílabas aceptan las dos formas.' }; }
+    return { c: 'more ' + w, s: 'the most ' + w, regla: 'Adjetivo largo (dos sílabas o más): se usa more y the most delante, sin cambiar la palabra.' };
+  }
+  function comparativos(q) {
+    var n = norm(q).replace(/\?/g, '');
+    var m = /^(?:cual es |como es |como se hace |dime )?(?:el |la )?(comparativo|superlativo|comparativos|superlativos|comparativo y superlativo|grado comparativo)\s+(?:de|del adjetivo|of)\s+([a-z]+)$/.exec(n);
+    if (!m) return null;
+    var w = m[2]; if (!/^[a-z]{2,}$/.test(w)) return null;
+    var es = enSet(); if (es && Object.keys(es).length && !es[w] && !GRADO_IRR[w] && !/(y|ful|ous|ive|ent|ant|ic|al|ble|er|ish|less|ing|ed|e|t|d|g|n|l|k|p|m|w|r|h)$/.test(w)) return null;
+    var g = gradoAdj(w), cual = m[1];
+    var txt = /superlativo/.test(cual) && !/compar/.test(cual) ? 'El superlativo de «' + w + '» es «' + g.s + '».'
+      : /comparativo y superlativo|comparativos|superlativos/.test(cual) ? '«' + w + '» → comparativo «' + g.c + '», superlativo «' + g.s + '».'
+      : 'El comparativo de «' + w + '» es «' + g.c + '» (y el superlativo, «' + g.s + '»).';
+    var cBase = g.c.split(' (')[0], sBase = g.s.split(' (')[0];
+    return { texto: txt + ' ' + g.regla, ej: [], tipo: 'comparativo', tema: 'comparativos', palabra: w };
+  }
+  // ---------- 4e3. Cursos de la academia por nombre (16 dic 2026): «¿tienen curso de can?», «quiero aprender el futuro» ----------
+  // Se arma desde temas.js/academia (los 18 cursos), con alias de cómo lo pregunta la gente. Devuelve el id de tema con curso.
+  var CURSO_ALIAS = [
+    ['to-be-presente', /\b(to be|verbo ser|ser o estar|ser y estar|am is are)\b/],
+    ['pronombres', /\b(pronombres?( personales)?|i you he she)\b/],
+    ['a-an', /\b(articulos?|a y an|a o an|plurales?)\b/],
+    ['posesivos', /\b(posesivos?|demostrativos?|this that|these those|my your)\b/],
+    ['there-is-are', /\b(there is|there are|decir hay)\b/],
+    ['can-cant', /\b(can|cant|can t|puedo y no puedo)\b/],
+    ['presente-simple', /\bpresente simple\b/],
+    ['do-does', /\b(do y does|do does|do o does|doesnt|dont|negaciones con)\b/],
+    ['in-on-at', /\b(in on at|in,? on y at|preposiciones)\b/],
+    ['question-words', /\b(wh|what where|preguntas con what|palabras de pregunta|wh questions)\b/],
+    ['presente-continuo', /\b(presente continuo|presente progresivo|el ing)\b/],
+    ['pasado-continuo', /\b(pasado continuo|pasado progresivo|was doing|were doing|was ing)\b/],
+    ['pasado-regulares', /\b(pasado simple|pasado|verbos en pasado|past simple)\b/],
+    ['much-many', /\b(much|many|cuanto y cuantos)\b/],
+    ['comparativos', /\b(comparativos?|superlativos?|comparar)\b/],
+    ['will-going-to', /\b(futuro|will|going to)\b/],
+    ['modales-obligacion', /\b(should|must|have to|obligacion|consejos?)\b/],
+    ['present-perfect-vs-past', /\b(presente perfecto|present perfect|have been|have done|has been)\b/]
+  ];
+  function cursoPedido(q) {
+    var n = norm(q).replace(/\?/g, '');
+    var pide = /\b(curso|cursos|clase|clases|leccion|lecciones|aprender|aprendo|estudiar|estudio|entender|ensenan|ensenen|tienen algo|hay algo)\b/.test(n);
+    if (!pide || n.split(' ').length > 12) return null;
+    if (/\b(diferencia|cuando (uso|se usa)|como se (forma|usa|hace)|que es|por que|ejemplo|significa|traduce|como se dice|corrige|esta bien|mean|means|meaning|what does)\b/.test(n)) return null;
+    for (var i = 0; i < CURSO_ALIAS.length; i++) if (CURSO_ALIAS[i][1].test(n)) return CURSO_ALIAS[i][0];
+    return null;
+  }
 
 
   // ---------- 4f. Números escritos como los escribe la gente (sin IA) ----------
@@ -1498,6 +1592,15 @@
     var sg0 = /^(?:que|q|k|ke)\s+(?:significa|quiere decir|es)\s+([a-z]{2,4})$|^significado de ([a-z]{2,4})$/.exec(norm(q));
     if (sg0 && SIGLAS[sg0[1] || sg0[2]]) { var sg1 = SIGLAS[sg0[1] || sg0[2]], ab = (sg0[1] || sg0[2]).toUpperCase(); return { texto: '«' + ab + '» es una abreviatura de «' + sg1[0] + '»: ' + sg1[1] + '. Se usa en mensajes y redes; en un correo formal es mejor escribirlo completo.', tipo: 'sigla', palabra: { en: sg1[0] } }; }
     var ct = contraccion(q); if (ct) return ct;
+    var nc = norm(q);   // «contracciones de to be», «contracciones negativas», «contracciones en inglés» (16 dic 2026)
+    if (/\bcontraccion(es)?\b/.test(nc) && nc.split(' ').length <= 8 && !/[«"']/.test(q)) {
+      var G = [['to be', /\b(to be|ser|estar|am|is|are|verbo ser)\b/, "I'm, you're, he's, she's, it's, we're, they're; en negativo: I'm not, isn't, aren't"],
+        ['have', /\b(have|has|haber|tener)\b/, "I've, you've, he's (he has), we've, they've; en negativo: haven't, hasn't"],
+        ['will y would', /\b(will|would|futuro)\b/, "I'll, you'll, she'll (will) y I'd, you'd (would); en negativo: won't, wouldn't"],
+        ['do', /\b(do|does|did|negativas?|negativo)\b/, "don't, doesn't, didn't; también can't, isn't, aren't, wasn't, weren't"]];
+      var pedidas = G.filter(function (g) { return g[1].test(nc); }); if (!pedidas.length) pedidas = G;
+      return { texto: 'Contracciones' + (pedidas.length === 1 ? ' con ' + pedidas[0][0] : ' más usadas') + ': ' + pedidas.map(function (g) { return (pedidas.length > 1 ? g[0] + ': ' : '') + g[2]; }).join('. ') + '. Son normales al hablar y en mensajes; en textos formales se usa más la forma completa.', ref: 'articulo-contracciones-ingles.html', refTexto: 'Guía de contracciones', tipo: 'contracciones' };
+    }
     var npl = norm(q), mpl = /^(?:cual es el |como es el |como se dice el |el )?plural de ([a-z]+)$/.exec(npl);
     if (mpl) { var pl = pluralDe(mpl[1]); if (pl) return { texto: 'El plural de «' + mpl[1] + '» es «' + pl.p + '». ' + pl.regla, tipo: 'plural' }; }
     var mph = /^(?:que|q|k|ke)\s+(?:significa|quiere decir)\s+([a-z]+ [a-z]+(?: [a-z]+)?)$/.exec(npl);
@@ -2062,7 +2165,7 @@
     return out;
   }
 
-  var api = { incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { aAn: aAn, comparativos: comparativos, gradoAdj: gradoAdj, cursoPedido: cursoPedido, incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

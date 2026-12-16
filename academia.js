@@ -1971,8 +1971,12 @@
     var free = isFreeCourse();
     if(mode === 'member'){
       var nl = nextLesson(), r = pendingResume(), t = r || nl, dc = doneCount();
+      /* 16 dic 2026: «¿Ya lo sabes? Haz la evaluación». Quien no ha empezado el curso ni lo ha evaluado puede ir directo a la
+         evaluación (ya se podía, pero no estaba a la vista): no se obliga a nadie a repetir lo que ya domina. Si la aprueba, gana la
+         insignia como cualquiera; si no, el curso le muestra por dónde empezar. */
+      var sinEval = dc === 0 && !r && loadState().exam.best === null;
       if(t) return { href: CB + '/leccion/' + t.n, text: (!r && dc === 0) ? (OPEN_FREE ? 'Empezar curso gratis' : 'Empezar curso') : 'Continuar curso',
-        sub: 'Lección ' + t.n + ': ' + t.title + (r ? ' · la dejaste a medias' : '') };
+        sub: 'Lección ' + t.n + ': ' + t.title + (r ? ' · la dejaste a medias' : ''), alt: sinEval ? { href: CB + '/evaluacion', text: '¿Ya lo sabes? Haz la evaluación', yaLoSe: true } : null };
       return { href: CB + '/evaluacion', text: 'Hacer la evaluación final', sub: 'Terminaste las ' + COURSE.lessons.length + ' lecciones' };
     }
     if(mode === 'anon' && free) return { href: 'miembros.html?modo=registro&volver=' + encodeURIComponent('academia.html?curso=' + courseId + '&empezar=1'), text: 'Empezar curso gratis',
@@ -2031,6 +2035,7 @@
       var subP = cta.sub ? el('p', { class: 'ac-cover-sub', text: cta.sub }) : null, altA = cta.alt ? link(cta.alt.href, cta.alt.text, 'ac-cover-alt') : null;
       if(subP) foot.appendChild(subP);
       if(altA) foot.appendChild(altA);
+      if(altA && cta.alt.yaLoSe){ altA.setAttribute('data-ya-lo-se', ''); altA.addEventListener('click', function(){ track('ya_lo_se', { curso: courseId }); }); }
       /* Fase 7: la insignia de TO BE la confirma el servidor (asíncrono); si ya la tiene, el texto lo reconoce */
       if(cta.tobe === 1 && altA && SHELL.apps['to-be']){
         SHELL.apps['to-be'].badge().then(function(b){ if(!b) return;

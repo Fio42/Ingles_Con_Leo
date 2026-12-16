@@ -13,8 +13,10 @@
    repetir inmediatamente la última usada (ver pickVariantIndex).
    ============================================================ */
 
-const LEVELS = ['principiante', 'facil', 'medio', 'avanzado'];
-const LEVEL_META = {
+/* LEVELS y LEVEL_META van con var (no const): niveles.js los declara igual para las páginas que cargan data.js
+   en diferido (miembros.html). Deben ser idénticos; lo comprueba tools/tests/niveles-sync.test.js. */
+var LEVELS = ['principiante', 'facil', 'medio', 'avanzado'];
+var LEVEL_META = {
   principiante: { label: 'Principiante', range: 'A0',    audioFolder: 'a0', desc: 'Lo más básico: saludos, números, colores y palabras simples.' },
   facil:    { label: 'Fácil',    range: 'A1–A2', audioFolder: 'a1', desc: 'Palabras y frases del día a día.' },
   medio:    { label: 'Medio',    range: 'B1–B2', audioFolder: 'b1', desc: 'Conversaciones más largas y matices.' },

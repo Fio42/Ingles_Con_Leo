@@ -69,7 +69,7 @@
   /* Texto legible de un ejercicio fallado (si el banco está cargado en la página) */
   var IDX = null;
   function itemLabel(id){
-    if(!IDX){
+    if(!IDX && typeof GRAMMAR_BANK !== 'undefined'){   /* sin data.js todavía (miembros.html lo carga en diferido): no se fija un índice vacío */
       IDX = {};
       try{
         [typeof GRAMMAR_BANK !== 'undefined' ? GRAMMAR_BANK : null].forEach(function(B){
@@ -79,7 +79,7 @@
         if(typeof VOCAB_BANK !== 'undefined') Object.keys(VOCAB_BANK).forEach(function(l){ (VOCAB_BANK[l] || []).forEach(function(v){ (v || []).forEach(function(it){ IDX[it.id] = it.word ? it.word + ' = ' + (it.translation || '') : ''; }); }); });
       }catch(e){}
     }
-    var t = String(IDX[id] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    var t = String((IDX && IDX[id]) || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     return t.length > 64 ? t.slice(0, 61) + '...' : t;
   }
 

@@ -101,7 +101,10 @@ test('Resumen de sesión: errores de DO/DOES ofrecen explicación, practicar y e
   assert(/Curso: <a href="academia\.html#\/curso\/do-does"/.test(html) && /con membresía/.test(html));
 });
 test('Un tema sin curso publicado no muestra curso; to-be se marca como gratis con tu cuenta', () => {
-  assert.strictEqual(T.academiaCourseForTema('pasado-continuo'), null);
+  assert.strictEqual(T.academiaCourseForTema('past-perfect'), null);   // sin curso
+  // pasado-continuo tiene curso desde el 16 dic 2026 (Etapa 6), de miembros; since-for no (un curso = un tema: va por present-perfect-vs-past).
+  assert.strictEqual(plain(T.academiaCourseForTema('pasado-continuo')).course, 'pasado-continuo');
+  assert.strictEqual(T.academiaCourseForTema('since-for'), null);
   // comparativos y much-many se publicaron el 4 dic 2026 (PUBLICAR_4): cursos de miembros, no gratis.
   assert.strictEqual(plain(T.academiaCourseForTema('comparativos')).course, 'comparativos');
   assert.strictEqual(plain(T.academiaCourseForTema('comparativos')).gratis, false);

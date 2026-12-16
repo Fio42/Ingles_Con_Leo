@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231s';
+  var RISO_V = '20261216t';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1182,6 +1182,48 @@
       }
     },
 
+    /* Soporte que faltaba (16 dic 2026, batería 42). Textos según terminos.html, privacidad.html, tema.js y Perfil. */
+    darkMode: {
+      text:'Arriba, en la barra, está el botón del tema (el sol o la luna). Tócalo y elige Oscuro, Claro o Automático (sigue el modo de tu celular o computadora). Se guarda en ese navegador.',
+      options:[{ label:'Ir al inicio →', href:'index.html' }]
+    },
+    logout: {
+      text: function(){ return accountPlan() === 'visitante' ? 'Ahora mismo no tienes una sesión iniciada en este navegador, así que no hay nada que cerrar. Cuando entres, la sesión se cierra desde tu Perfil, con el botón «Cerrar sesión» al final.' : 'Para cerrar sesión, entra a tu Perfil y toca «Cerrar sesión», al final. Tu progreso queda guardado en tu cuenta.'; },
+      options: function(){ return accountPlan() === 'visitante' ? [{ label:'Iniciar sesión →', href:'miembros.html' }] : [{ label:'Ir a mi panel →', href:'miembros.html' }]; }
+    },
+    renewal: {
+      text:'Sí, la renovación es automática: el plan mensual (US$2) se cobra solo cada mes y el anual (US$20) se renueva cada año, hasta que pidas la cancelación escribiendo a hola@inglesconleo.com. Al cancelar se detienen los próximos cobros y conservas el acceso hasta el final del período que ya pagaste.',
+      options:[{ label:'Ver los términos →', href:'terminos.html#cancelacion-y-reembolsos' }, { label:'¿Cuánto cuesta y cómo pago?', to:'pricing' }]
+    },
+    refund: {
+      text:'Según los términos, cancelar por decisión personal o por falta de uso no genera reembolso del período ya pagado, salvo cuando la ley lo exija. Al cancelar se detienen los próximos cobros y conservas el acceso hasta el final de ese período. Si tienes un caso especial o un cobro que no reconoces, escribe a hola@inglesconleo.com. Antes de pagar puedes probar gratis: 6 ejercicios al día y los cursos TO BE y Pasado simple con tu cuenta.',
+      options:[{ label:'Ver los términos →', href:'terminos.html#cancelacion-y-reembolsos' }, { label:'¿Qué es gratis?', to:'free' }, { label:'Escribir a Soporte', to:'contact' }]
+    },
+    ages: {
+      text:'Inglés con Leo está pensado para jóvenes y adultos que hablan español y quieren aprender inglés desde cero o mejorar. Si quien lo va a usar es menor de edad, debe hacerlo con permiso de su madre, padre o tutor, y la cuenta y cualquier pago los maneja un adulto.',
+      options:[{ label:'¿Por dónde empiezo?', to:'primerosPasos' }, { label:'Aviso de privacidad →', href:'privacidad.html' }]
+    },
+
+    /* Ayuda contextual (16 dic 2026): nodos a los que lleva la burbuja pequeña según lo que la persona está haciendo. */
+    ayudaContacto: {
+      text:'Antes de escribir: muchas dudas tienen respuesta inmediata aquí mismo. ¿Tu mensaje es sobre alguno de estos temas? Si no, sigue con el formulario y el equipo te responde por correo.',
+      options:[
+        { label:'Precios y formas de pago', to:'pricing' },
+        { label:'No puedo entrar a mi cuenta', to:'access' },
+        { label:'Problema con un pago', to:'paymentIssue' },
+        { label:'¿Por dónde empiezo?', to:'primerosPasos' },
+        { label:'Algo no funciona', to:'reportBug' }
+      ]
+    },
+    ayudaRegistro: {
+      text:'¿Algo no te deja crear tu cuenta o entrar? Lo más común: 1) si ya tienes cuenta, usa «Iniciar sesión» en vez de crear otra; 2) si la creaste con Google, entra con «Continuar con Google»; 3) la contraseña necesita al menos 6 caracteres; 4) si te pidió confirmar el correo, búscalo también en spam.',
+      options:[
+        { label:'Olvidé mi contraseña', to:'access' },
+        { label:'¿Crear la cuenta cuesta algo?', to:'signup' },
+        { label:'Hablar con Soporte', to:'contact' }
+      ]
+    },
+
     contact: {
       text:'¿Tienes una duda que no alcancé a resolver, una pregunta sobre tu pago o algo que no es exactamente un problema técnico? Cuéntamelo aquí y te respondemos. También puedes escribir a hola@inglesconleo.com.',
       form: {
@@ -1307,7 +1349,10 @@
       if(fabDot) fabDot.hidden = true;
     }
 
+    var ctxPendiente = null;   // ayuda contextual en el celular: el próximo toque en Riso abre ese tema (60 s)
     function open(isAutomatic, startNode){
+      if(!isAutomatic && !startNode && ctxPendiente && Date.now() - ctxPendiente.t < 60000){ startNode = ctxPendiente.nodo; try{ if(typeof gtag === 'function') gtag('event', 'riso_ayuda_contextual', { contexto: ctxPendiente.ctx, accion: 'abierta' }); }catch(e){} }
+      ctxPendiente = null;
       if(risoActivo()){
         if(isAutomatic) return;   // con Riso no hay saludos automáticos de un segundo asistente
         if(!startNode || startNode === 'root'){ try{ window.RisoAcademia.abrir({ ayuda:true }); }catch(e){} return; }
@@ -1903,6 +1948,17 @@
     }
     /* Respuesta del módulo de tiempos verbales: explicación con su clase y su práctica, o, si ese tiempo todavía no está
        aprobado por Leo, el reconocimiento honesto de que aún no lo sabe (nunca la explicación de otro tiempo). */
+    /* Razón de la última corrección, para «¿por qué?» (16 dic 2026). Libro: su explicación; tiempos: c.porque; si no, la frase del texto. */
+    function porqueDe(res){
+      try{
+        var r = res && res.r; if(!r) return null;
+        if(r.porque) return r.porque;
+        if(r.tipo === 'libro' && r.n != null){ var E = (window.RISO_ERRORES || []).filter(function(e){ return e[0] === r.n; })[0]; if(E && E[5]) return String(E[5]); }
+        var t = String(r.texto || ''); if(!/^(Casi|En inglés estándar|Ojo)\b/.test(t)) return null;
+        t = t.replace(/^Casi\.\s*(Lo correcto es «[^»]*»\.\s*)?/, '').replace(/^En inglés estándar lo natural es «[^»]*»\.\s*/, '').replace(/\s*Bien dicha:.*$/, '').trim();
+        return t || null;
+      }catch(e){ return null; }
+    }
     function deTiempo(r, plan, q0){
       var S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
       var t = r.tema && K && K.temas ? K.temas.filter(function(x){ return x.id === r.tema; })[0] || null : null;
@@ -2202,6 +2258,14 @@
         if(!ok) return { tipo:'texto', texto:'No pude cargar mis respuestas. Revisa tu conexión e inténtalo de nuevo en un momento.', opciones:[{ label:'Hablar con Soporte', to:'contact' }] };
         var R = window.RisoTutor._int, S = window.RisoSaber, K = window.RISO_CONOCIMIENTO;
         var TT = window.RisoTiempos, piiT = R.tienePII(q0);
+        // 0-) «¿Por qué?» justo después de una corrección (16 dic 2026): se da la razón de ESA corrección, no la teoría general.
+        var nPq = S._int.norm(q0);
+        if(ctxChat.porque && /^(?:y |pero |ok |vale |y eso )?(?:por que|porque|why|y por que|por que es asi|por que asi|cual es la razon|por que no|y la razon)(?: es asi| no| asi| se dice asi| esta mal)?$/.test(nPq)){
+          return { tipo:'tutor', r:{ texto:'La razón: ' + ctxChat.porque + (ctxChat.correcta ? ' Por eso queda: «' + ctxChat.correcta + '».' : ''), tipo:'porque' }, temaObj:ctxChat.temaObj || null, mantener:true };
+        }
+        // «comparativo de big» → «¿y el superlativo?», «plural de child» → «¿y el pasado?»: la misma palabra con otra forma (16 dic 2026).
+        var mFo = /^(?:y|e)\s+(?:el |la |en |su )?(comparativo|superlativo|plural|pasado|participio|gerundio|significado|pronunciacion)$/.exec(nPq);
+        if(mFo && ultimaQ){ var mObj = /\b(?:de|del|of)\s+([a-z']+)$/.exec(S._int.norm(ultimaQ)); if(mObj) q0 = mFo[1] + ' de ' + mObj[1]; }
         // 0a) Seguimiento de un tiempo verbal («¿y en negativo?», «otro ejemplo», «¿y en pasado?», «¿por qué?»): 15 dic 2026.
         if(TT && !piiT && ctxChat.tiempo){ var ts0 = TT.seguimiento(q0, ctxChat.tiempo); if(ts0) return deTiempo(ts0, plan, q0); }
         // 0) Seguimiento: la pregunta corta se completa con lo último que se habló.
@@ -2283,6 +2347,20 @@
         var soc = S.social(q);
         if(soc === 'saludo') return { tipo:'texto', texto:'¡Hola! 👋 Cuéntame qué necesitas: puedo orientarte sobre la academia, tu cuenta y los pagos, y ayudarte con dudas de inglés.' };
         if(soc === 'gracias') return { tipo:'texto', texto:'¡Con gusto! Si te surge otra duda, aquí estoy. Poco a poco y todos los días: así se aprende.', mantener:true };
+        if(soc === 'adios') return { tipo:'texto', texto:'¡Hasta pronto! 👋 Cuando vuelvas, aquí estoy. Un poquito de práctica cada día hace la diferencia.' };
+        // Gramática que se calcula para cualquier palabra (riso-saber.js, 16 dic 2026): a/an por sonido y comparativos.
+        if(!R.tienePII(q)){
+          var gc = (S.aAn && S.aAn(q)) || (S.comparativos && S.comparativos(q));
+          if(gc){ var tg = K.temas.filter(function(x){ return x.id === gc.tema; })[0] || null; var rg0 = { tipo:'tutor', r:gc, palabra:gc.palabra ? { en:gc.palabra } : null }; return tg ? conTema(rg0, tg, plan) : rg0; }
+          var cp = S.cursoPedido ? S.cursoPedido(q) : null, tc = cp ? K.temas.filter(function(x){ return x.id === cp && x.c; })[0] : null;
+          if(tc){
+            var rc = S.recomendar(tc, plan), gratisC = !!tc.c[2];
+            var txC = 'Sí: en la academia está el curso «' + tc.c[1] + '», 5 lecciones cortas con el Profe Leo, con evaluación e insignia al final. ' +
+              (gratisC ? (plan === 'visitante' ? 'Es gratis completo con una cuenta gratis.' : 'Lo tienes gratis completo con tu cuenta.') : plan === 'miembro' ? 'Lo tienes incluido en tu membresía.' : 'Es para miembros; mientras tanto puedes practicar el tema gratis.');
+            var lc = (rc && rc.links || []).slice(); if(!lc.some(function(l){ return /academia/.test(l.href || ''); })) lc.unshift({ label:'Ver la academia →', href:'academia.html' });
+            return { tipo:'tema', texto:txC, links:lc, temaObj:tc, intencion:'curso-pedido' };
+          }
+        }
         // Tiempos verbales (riso/riso-tiempos.js, sin IA): reglas revisadas, antes que cualquier coincidencia aproximada, para no
         // contestar nunca un tiempo con la explicación de otro. Una frase que corrige el libro del Profe Leo se deja al libro.
         if(TT && !R.tienePII(q)){
@@ -2303,7 +2381,7 @@
         var esLengua = /^(?:cual es el |el )?plural de /.test(n) || (S.esFrase && S.esFrase(q)) || /^(?:y )?como (?:le |les )?(?:pregunto|digo|explico|aviso|se pregunta|puedo preguntar|puedo decir)\b/.test(n);   // pide una frase en inglés: nunca es Soporte (8 dic)   // «plural de apple» no es la app; «¿cómo pregunto a qué hora cierran?» no es el horario de la academia (8 dic)
         var s = (R.tienePII(q) || esLengua) ? null : S.responder(q);
         if(s && NODES[s.nodo]){
-          var t0 = NODOS_GENERALES[s.nodo] ? S.temaDe(q, K) : null;   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
+          var t0 = NODOS_GENERALES[s.nodo] && !/\b(do you have|what (courses|lessons|classes))\b/i.test(q) ? S.temaDe(q, K) : null;   // «what courses do you have»: have no es el tema   // «¿tienen curso de pasado simple?»: lo concreto, no la lista general
           if(t0){ var r0 = S.recomendar(t0, plan); return { tipo:'tema', texto:r0.texto, links:r0.links, temaObj:t0, intencion:s.intencion }; }
           return { tipo:'nodo', nodo:s.nodo, intencion:s.intencion, dispositivo:S.dispositivo(q) };
         }
@@ -2477,7 +2555,7 @@
         var vistosE = ((res.r && res.r.ej) || []).map(function(e){ return e && e[0]; });
         masT = window.RisoSaber.ejemplosTema(res.temaObj).filter(function(e){ return vistosE.indexOf(e[0]) < 0; }).slice(0, 6);
       }
-      ctxChat = { tiempo: res.tiempoCtx || null, nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null, ejUsados: (res.r && Array.isArray(res.r.ej) ? res.r.ej.map(function(e){ return e && e[0]; }).filter(Boolean) : []) };   // 8-dic: el «otro ejemplo» no repite el que ya se mostró
+      ctxChat = { tiempo: res.tiempoCtx || null, nodo: res.tipo === 'nodo' ? res.nodo : null, temaObj: res.temaObj || null, palabra: res.palabra || null, verbo: res.verbo || null, pide: res.pide || null, mas: masT, numero: !!(res.r && res.r.tipo === 'numero'), libro: res.r && res.r.tipo === 'libro' ? { n: res.r.n } : null, porque: porqueDe(res), correcta: res.r && (res.r.correcta || null), ejUsados: (res.r && Array.isArray(res.r.ej) ? res.r.ej.map(function(e){ return e && e[0]; }).filter(Boolean) : []) };   // 8-dic: el «otro ejemplo» no repite el que ya se mostró
     }
     /* Invitación a registrarse o a la membresía: UNA vez por visita, solo después de que Riso ya ayudó varias veces
        (3 respuestas útiles para un visitante, 4 para una cuenta gratis). Nunca a miembros ni dentro de la app de Android. */
@@ -2872,6 +2950,56 @@
         showErrorPrompt();
       }
     });
+
+    /* Ayuda contextual (16 dic 2026, prioridad de Leo): Riso se ofrece, sin abrirse solo, cuando la persona (1) empieza a
+       escribir en el formulario de contacto, (2) tiene problemas para crear su cuenta o entrar (2 errores seguidos) o
+       (3) está en su panel sin práctica y lleva 40 s sin tocar nada. Como mucho UNA de estas burbujas por sesión de pestaña;
+       nunca con Riso oculto, abierto o con un ejercicio en pantalla. En el celular no tapa el formulario: solo el guiño y
+       el punto, y el próximo toque en Riso abre ese tema. No llama a la IA. */
+    var CTX_KEY = 'riso_ayuda_ctx_v1';
+    function ayudaContextual(ctx, texto, nodo){
+      try{ if(sessionStorage.getItem(CTX_KEY)) return; }catch(e){}
+      if(isOpen || localStorage.getItem(HIDDEN_KEY) === '1' || document.body.classList.contains('leobot-away') || !greet) return;
+      try{ sessionStorage.setItem(CTX_KEY, ctx); }catch(e){}
+      try{ if(typeof gtag === 'function') gtag('event', 'riso_ayuda_contextual', { contexto: ctx, accion: 'mostrada' }); }catch(e){}
+      var movil = window.matchMedia && window.matchMedia('(max-width:899px)').matches;
+      if(movil){
+        ctxPendiente = { nodo: nodo, ctx: ctx, t: Date.now() };
+        setAvatarState(fabAvatar, 'wink', 1600); if(fabDot) fabDot.hidden = false;
+        setTimeout(function(){ if(fabDot) fabDot.hidden = true; }, 10000);
+        return;
+      }
+      promptGreet(texto, nodo, 10000);
+    }
+    window.RisoAyudaContextual = ayudaContextual;   // para pruebas
+    (function(){
+      var pag = currentPage();
+      var form = document.getElementById('contactForm');
+      if(form){
+        var alEscribir = function(e){ if(!e.target || !/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || /^(hidden|checkbox)$/.test(e.target.type)) return; form.removeEventListener('focusin', alEscribir); ayudaContextual('contacto', '¿Tu duda es de pagos, tu cuenta o cómo empezar? Quizá te respondo al instante 👋', 'ayudaContacto'); };
+        form.addEventListener('focusin', alEscribir);
+      }
+      var err = pag === 'miembros.html' ? document.getElementById('loginError') : null;
+      if(err && 'MutationObserver' in window){
+        var nErr = 0, ultimo = '';
+        new MutationObserver(function(){
+          var t = (err.textContent || '').trim(), visible = err.offsetParent !== null && getComputedStyle(err).visibility !== 'hidden';
+          if(!t || !visible || t === ultimo) return; ultimo = t;
+          if(++nErr >= 2) ayudaContextual('registro', '¿Problemas para crear tu cuenta o entrar? Te ayudo 👋', 'ayudaRegistro');
+        }).observe(err, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+      }
+      if(pag === 'miembros.html'){
+        var sinPractica = function(){ try{ if(typeof loadProgress !== 'function') return false; var p = loadProgress(); return !p || !(p.sessions || []).length; }catch(e){ return false; } };
+        var quieto = null, rearmar = function(){ if(quieto) clearTimeout(quieto); quieto = setTimeout(revisar, 40000); };
+        var revisar = function(){
+          var panel = document.getElementById('memberContent'), prev = document.getElementById('memberPreview');
+          var viendo = (panel && panel.style.display === 'block') || (prev && prev.style.display !== 'none' && prev.offsetParent !== null);
+          if(viendo && sinPractica()) ayudaContextual('empezar', '¿No sabes por dónde empezar? Te digo tu primer paso 👋', 'primerosPasos');
+        };
+        ['pointerdown', 'keydown', 'scroll'].forEach(function(ev){ window.addEventListener(ev, rearmar, { passive: true, capture: true }); });
+        rearmar();
+      }
+    })();
   }
 
   function renderReopenPill(){

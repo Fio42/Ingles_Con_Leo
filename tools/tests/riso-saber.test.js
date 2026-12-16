@@ -75,7 +75,7 @@ const C = [
 ['sin cuenta puedo practicar?','free|limits'],['me dice que llegue al limite diario','limits'],
 ['tienen aplicacion para el telefono','app'],['se puede descargar?','app'],['como agrego el icono al celular','app'],
 ['quiero registrarme gratis','signup'],['abrir cuenta','signup'],
-['restablecer contraseña','access'],['el link para cambiar la contraseña no llega','access'],['como cierro sesion','access'],
+['restablecer contraseña','access'],['el link para cambiar la contraseña no llega','access'],['como cierro sesion','logout'],
 ['borrar todos mis datos','deleteAccount'],
 ['que aprendo en el curso de presente simple','courses'],['los cursos tienen examen?','courses|insigniaInfo'],
 ['me dan algo al terminar el curso','insigniaInfo|courses'],

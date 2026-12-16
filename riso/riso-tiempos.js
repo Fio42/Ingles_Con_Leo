@@ -367,7 +367,7 @@
     var t = POR_ID[c.t], correcta = s.replace(new RegExp(c.mal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), c.bien);
     correcta = correcta.replace(/\bi\b/g, 'I').replace(/\bi'(m|ve|ll|d)\b/g, "I'$1");
     correcta = correcta.charAt(0).toUpperCase() + correcta.slice(1);
-    var r = { texto: (c.suave ? 'En inglés estándar lo natural es «' : 'Casi. Lo correcto es «') + correcta.replace(/\s+$/, '') + '». ' + c.porque, ej: [], tipo: 'tiempo-correccion', tema: t.tema || null, tiempo: t.id, correcta: correcta, termino: correcta };
+    var r = { texto: (c.suave ? 'En inglés estándar lo natural es «' : 'Casi. Lo correcto es «') + correcta.replace(/\s+$/, '') + '». ' + c.porque, ej: [], tipo: 'tiempo-correccion', tema: t.tema || null, tiempo: t.id, correcta: correcta, termino: correcta, porque: c.porque };
     var e = enlace(t); if (e.ref && aprobado(t.id)) { r.ref = e.ref; r.refTexto = e.refTexto; }
     return r;
   }

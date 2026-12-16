@@ -177,6 +177,13 @@ async function until(fn, ms, what){
 
     /* 2. Miembro con canario a 360 px: leccion 1 completa y evaluacion */
     const A = await newDevice(id + ' miembro-360', UID, true);
+    /* 16 dic 2026: «¿Ya lo sabes? Haz la evaluación» en la portada de quien no ha empezado ni evaluado el curso. */
+    await test(id + ': portada sin empezar: «¿Ya lo sabes? Haz la evaluación» lleva a la evaluación, sin desborde', async () => {
+      await A.page.goto(base + '/academia.html?nube=1#/curso/' + id); await A.page.reload(); await A.page.waitForSelector('#acRoot');
+      await until(async () => !!(await A.page.$('[data-ya-lo-se]')), 9000, 'botón ¿Ya lo sabes?');
+      assert.strictEqual(await A.page.$eval('[data-ya-lo-se]', a => a.getAttribute('href') + '|' + a.textContent.trim()), '#/curso/' + id + '/evaluacion|¿Ya lo sabes? Haz la evaluación');
+      assert.deepStrictEqual(bad([['portada', await overflow(A.page)]]), []);
+    });
     await test(id + ': lección 1 completa a 360 px (5 pantallas y 8 ejercicios, 1 error que vuelve al final), sin desborde, progreso y errores guardados', async () => {
       const r = await doLesson(A.page, id, 1, [2]);
       assert.strictEqual(r.n, 9, 'ocho ejercicios y el fallado vuelve a salir: ' + r.n);
@@ -214,6 +221,7 @@ async function until(fn, ms, what){
       await A.page.goto(base + '/academia.html?nube=1#/curso/' + id); await A.page.reload(); await A.page.waitForSelector('#acRoot'); await new Promise(r => setTimeout(r, 600));
       assert.deepStrictEqual(bad([['temario', await overflow(A.page)]]), []);
       assert((await A.page.innerText('#acRoot')).indexOf(await A.page.evaluate(i => ACADEMIA.courses[i].lessons[0].title, id)) !== -1, 'se ve la leccion 1');
+      assert.strictEqual(await A.page.$('[data-ya-lo-se]'), null, 'con el curso empezado ya no sale «¿Ya lo sabes?»');
       if(process.env.SHOTS) await A.page.screenshot({ path: path.join(process.env.SHOTS, id + '-temario-360.png'), fullPage: true });
     });
     await A.ctx.close();
