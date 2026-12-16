@@ -114,6 +114,8 @@ const COURSE_ART = {
   'pasado-simple':     {glyph:'-ed',  c:'#FF7A1A'},
   'much-many':         {glyph:'how?', c:'#14B26A'},
   'comparativos':      {glyph:'-er',  c:'#1C93D6'},
+  'futuro':            {glyph:'will', c:'#7A5AF8'},
+  'should-must':       {glyph:'must', c:'#E0567A'},
 };
 const SHAPES = {
   circle:'M40 6a34 34 0 1 1 0 68 34 34 0 0 1 0-68Z',

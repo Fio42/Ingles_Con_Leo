@@ -62,7 +62,11 @@ var ACADEMIA = {
       /* Etapa 4 (curso 13): lanzado el 4-dic-2026 con autorización de Leo. Solo miembros. */
       { id: 'much-many', title: 'MUCH / MANY', blurb: 'Cuánto y cuántos: cantidades y precios.' },
       /* Etapa 4 (curso 14): lanzado el 4-dic-2026 con autorización de Leo. Solo miembros. */
-      { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.' }
+      { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.' },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'futuro', title: 'FUTURO', blurb: 'Will y going to: planes, decisiones y promesas.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.', soon: true, oculto: true }
     ]
   },
 
@@ -3678,6 +3682,484 @@ var ACADEMIA = {
           {
             "id": "x-t6",
             "topic": "todo"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'futuro': {
+      "id": "futuro",
+      "title": "FUTURO: will y going to",
+      "name": "FUTURO",
+      "short": "Lo que viene",
+      "nivel": "A2",
+      "tagline": "Habla de tus planes, toma decisiones, haz promesas y di lo que va a pasar.",
+      "goal": "Al terminar podrás usar will y going to sin errores de forma, decidir cuál de los dos usar en los casos claros, hacer preguntas y negaciones en futuro y contar tus planes.",
+      "protected": true,
+      "topics": {
+        "will": "Will + verbo",
+        "dec": "Decisiones, ofertas y promesas",
+        "go": "Going to: planes",
+        "comp": "Will o going to",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "fu-will",
+          "n": 1,
+          "minutes": 7,
+          "topic": "will",
+          "title": "Will + verbo",
+          "summary": "Will antes del verbo, la forma corta ’ll, won’t y las preguntas con will.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "fu-dec",
+          "n": 2,
+          "minutes": 7,
+          "topic": "dec",
+          "title": "Decisiones, ofertas y promesas",
+          "summary": "Will para decidir en el momento, ofrecer ayuda, prometer y pedir algo.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "fu-go",
+          "n": 3,
+          "minutes": 7,
+          "topic": "go",
+          "title": "Going to: planes",
+          "summary": "Am, is o are + going to + verbo para los planes que ya decidiste.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "fu-comp",
+          "n": 4,
+          "minutes": 8,
+          "topic": "comp",
+          "title": "Will o going to",
+          "summary": "Cuándo se usa cada uno: plan o decisión del momento, señal u opinión.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "fu-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto: habla de tu futuro",
+          "summary": "Planes, decisiones, promesas y señales en conversaciones reales.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "futuro-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-w1",
+            "topic": "will"
+          },
+          {
+            "id": "x-w2",
+            "topic": "will"
+          },
+          {
+            "id": "x-w3",
+            "topic": "will"
+          },
+          {
+            "id": "x-w4",
+            "topic": "will"
+          },
+          {
+            "id": "x-w5",
+            "topic": "will"
+          },
+          {
+            "id": "x-w6",
+            "topic": "will"
+          },
+          {
+            "id": "x-d1",
+            "topic": "dec"
+          },
+          {
+            "id": "x-d2",
+            "topic": "dec"
+          },
+          {
+            "id": "x-d3",
+            "topic": "dec"
+          },
+          {
+            "id": "x-d4",
+            "topic": "dec"
+          },
+          {
+            "id": "x-d5",
+            "topic": "dec"
+          },
+          {
+            "id": "x-d6",
+            "topic": "dec"
+          },
+          {
+            "id": "x-g1",
+            "topic": "go"
+          },
+          {
+            "id": "x-g2",
+            "topic": "go"
+          },
+          {
+            "id": "x-g3",
+            "topic": "go"
+          },
+          {
+            "id": "x-g4",
+            "topic": "go"
+          },
+          {
+            "id": "x-g5",
+            "topic": "go"
+          },
+          {
+            "id": "x-g6",
+            "topic": "go"
+          },
+          {
+            "id": "x-c1",
+            "topic": "comp"
+          },
+          {
+            "id": "x-c2",
+            "topic": "comp"
+          },
+          {
+            "id": "x-c3",
+            "topic": "comp"
+          },
+          {
+            "id": "x-c4",
+            "topic": "comp"
+          },
+          {
+            "id": "x-c5",
+            "topic": "comp"
+          },
+          {
+            "id": "x-c6",
+            "topic": "comp"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'should-must': {
+      "id": "should-must",
+      "title": "SHOULD, MUST y HAVE TO: consejos y obligaciones",
+      "name": "SHOULD / MUST / HAVE TO",
+      "short": "Consejos y reglas",
+      "nivel": "A2",
+      "tagline": "Da consejos, explica reglas y di lo que tienes que hacer y lo que no hace falta.",
+      "goal": "Al terminar podrás dar y pedir consejos con should, explicar reglas con must y mustn’t, usar have to y has to en afirmativo, negativo y preguntas, y distinguir lo prohibido de lo que no es necesario.",
+      "protected": true,
+      "topics": {
+        "should": "Should: consejos",
+        "must": "Must: reglas",
+        "have": "Have to y has to",
+        "neg": "Mustn't o don't have to",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "sm-should",
+          "n": 1,
+          "minutes": 7,
+          "topic": "should",
+          "title": "Should: dar consejos",
+          "summary": "Should y shouldn’t para aconsejar, y Should I...? para pedir un consejo.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "sm-must",
+          "n": 2,
+          "minutes": 7,
+          "topic": "must",
+          "title": "Must: reglas y obligaciones",
+          "summary": "Must para reglas y obligaciones fuertes, y mustn’t para lo que está prohibido.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "sm-have",
+          "n": 3,
+          "minutes": 7,
+          "topic": "have",
+          "title": "Have to y has to",
+          "summary": "Have to y has to según la persona, preguntas con do y does, y had to para el pasado.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "sm-neg",
+          "n": 4,
+          "minutes": 8,
+          "topic": "neg",
+          "title": "Mustn't o don't have to",
+          "summary": "Dos negativos muy distintos: prohibido o no es necesario.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "sm-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto: consejos, reglas y obligaciones",
+          "summary": "Elige la forma correcta en situaciones reales: en el médico, en el trabajo y en casa.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "should-must-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-s1",
+            "topic": "should"
+          },
+          {
+            "id": "x-s2",
+            "topic": "should"
+          },
+          {
+            "id": "x-s3",
+            "topic": "should"
+          },
+          {
+            "id": "x-s4",
+            "topic": "should"
+          },
+          {
+            "id": "x-s5",
+            "topic": "should"
+          },
+          {
+            "id": "x-s6",
+            "topic": "should"
+          },
+          {
+            "id": "x-m1",
+            "topic": "must"
+          },
+          {
+            "id": "x-m2",
+            "topic": "must"
+          },
+          {
+            "id": "x-m3",
+            "topic": "must"
+          },
+          {
+            "id": "x-m4",
+            "topic": "must"
+          },
+          {
+            "id": "x-m5",
+            "topic": "must"
+          },
+          {
+            "id": "x-m6",
+            "topic": "must"
+          },
+          {
+            "id": "x-h1",
+            "topic": "have"
+          },
+          {
+            "id": "x-h2",
+            "topic": "have"
+          },
+          {
+            "id": "x-h3",
+            "topic": "have"
+          },
+          {
+            "id": "x-h4",
+            "topic": "have"
+          },
+          {
+            "id": "x-h5",
+            "topic": "have"
+          },
+          {
+            "id": "x-h6",
+            "topic": "have"
+          },
+          {
+            "id": "x-n1",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n2",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n3",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n4",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n5",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n6",
+            "topic": "neg"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
           }
         ]
       }

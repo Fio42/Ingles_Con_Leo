@@ -124,4 +124,11 @@ t('«I\'m loving this song» se matiza (no es «Casi»)', () => { const x = T.co
 t('«I\'m knowing the answer» sigue siendo error', () => { const x = T.correccion("I'm knowing the answer"); assert.ok(x && /^Casi/.test(x.texto), x && x.texto); });
 ['I wish I were rich', 'I wish he were here', 'If she were taller', 'It is as if it were new'].forEach(s => t('subjuntivo válido: ' + s, () => { const x = T.correccion(s); assert.ok(!x, x && x.texto); }));
 t('«I were happy yesterday» sigue siendo error', () => { const x = T.correccion('I were happy yesterday'); assert.ok(x && /I was happy/.test(x.texto)); });
+// 16 dic 2026 (cursos FUTURO y SHOULD, MUST y HAVE TO): corrige la forma y confirma solo la estructura
+[['esta bien "I going to buy a car"?', /I'm going to buy a car/], ['esta bien "She is going to buys a car"?', /going to buy/], ['esta bien "He doesn\'t has to pay"?', /doesn't have to pay/],
+ ['esta bien "She shoulds rest"?', /She should rest/], ['esta bien "Do I should wait here?"', /should va primero/], ['esta bien "She hasn\'t to pay"', /doesn't have to pay/], ['esta bien "You should to rest"', /You should rest/]]
+  .forEach(([q, re]) => t('corrige: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && /^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
+[['esta bien "We are going to eat at home"?', /bien armada/], ['esta bien "You mustn\'t smoke here"?', /prohibido/], ['esta bien "You should see a doctor"', /consejo/], ['esta bien "She has to leave early"', /obligaci/]]
+  .forEach(([q, re]) => t('confirma la estructura: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && !/^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
+['Are you going to come?', 'Is she going to call?', 'What are you going to do?', 'You must be tired', 'He must have left', 'I had to go', 'Should I call her?', 'Do you have to work?', 'Does she have to pay?', 'I will have to leave early', 'They are going to the beach'].forEach(v => t('válida, no se corrige: ' + v, () => { const x = T.responder('esta bien "' + v + '"?', {}); assert.ok(!x || !/^Casi/.test(x.texto), x && x.texto); }));
 console.log(ok + ' ok, ' + mal + ' fallan'); process.exit(mal ? 1 : 0);

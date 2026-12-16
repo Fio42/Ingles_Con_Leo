@@ -306,7 +306,7 @@
     // «está bien I am knowing», «es correcto she don't work», «corrígeme: ...»: solo la frase en inglés
     return s.replace(/^\s*[¿¡]?\s*(est[aá] bien( dicho)?|es correcto|esta correcto|est[aá] mal|se dice|se puede decir|corr[ií]ge(me)?( esto| esta frase)?|revisa( esta frase)?|como se corrige)\s*[:,]?\s*/i, '').trim();
   }
-  function pareceFraseIngles(s) { return /\b(i|you|we|they|he|she|it|my|the)\b/i.test(s) && /\b(have|has|had|did|didn'?t|does|doesn'?t|do|don'?t|am|is|are|was|were|will|won'?t|i'm|you're|we're|they're|he's|she's|it's)\b/i.test(s); }
+  function pareceFraseIngles(s) { return /\b(i|you|we|they|he|she|it|my|the)\b/i.test(s) && /\b(have|has|had|did|didn'?t|does|doesn'?t|do|don'?t|am|is|are|was|were|will|won'?t|i'm|you're|we're|they're|he's|she's|it's|going to)\b/i.test(s); }
   function corregir1(s0) {
     var s = ' ' + s0.toLowerCase().replace(/[.!?]+$/, '').replace(/\b(do|does|did|is|are|was|were|have|has|wo|ca)nt\b/g, "$1n't") + ' ', m, F;
     // 1) have/has + pasado irregular (I have went → I have gone)
@@ -325,6 +325,14 @@
     m = /\b(will|won't)( to)? (\w+)\b/.exec(s);
     if (m && m[3] !== 'be' && m[3] !== 'have' && m[3] !== 'not') { var b4 = baseDe(m[3]); if (m[2] || (b4 && b4.como !== 'base' && b4.v !== m[3])) { var vb = b4 ? b4.v : m[3]; return { mal: m[0].trim(), bien: m[1] + ' ' + vb, t: 'futuro-will',
       porque: 'Después de will el verbo va en forma base: sin to, sin -s y sin -ed.' }; } }
+    // 4b) going to sin am / is / are (I going to buy → I'm going to buy). 16 dic 2026, curso FUTURO de la Academia.
+    m = /(^|\s)(i|you|we|they|he|she|it) (not )?going to (\w+)\b/.exec(s);
+    if (m && /\b(am|is|are|isn't|aren't|was|were|what|where|when|why|how)\s+$/.test(s.slice(0, m.index + m[1].length))) m = null;   // pregunta: Are you going to...?
+    if (m && aprobado('futuro-going-to')) { var b4b = baseDe(m[4]); var vb4b = b4b ? b4b.v : m[4]; var be4b = { i: "I'm", you: "you're", we: "we're", they: "they're", he: "he's", she: "she's", it: "it's" }[m[2]];
+      return { mal: m[0].trim(), bien: be4b + ' ' + (m[3] ? 'not ' : '') + 'going to ' + vb4b, t: 'futuro-going-to', porque: 'Going to necesita am, is o are delante: I\'m going to, she\'s going to, they\'re going to.' }; }
+    // 4c) going to + verbo con -s, en pasado o con -ing (she is going to buys → she is going to buy)
+    m = /\b(am|is|are|'m|'re|'s|isn't|aren't)( not)? going to (\w+)\b/.exec(s);
+    if (m && aprobado('futuro-going-to')) { var b4c = baseDe(m[3]); if (b4c && b4c.como !== 'base' && b4c.v !== m[3]) return { mal: 'going to ' + m[3], bien: 'going to ' + b4c.v, t: 'futuro-going-to', porque: 'Después de going to el verbo va en forma base: sin -s, sin -ed y sin -ing.' }; }
     // 5) am/is/are/was/were + verbo base de acción (she is work now → she is working now)
     m = /\b(i am|i'm|you are|you're|we are|we're|they are|they're|he is|he's|she is|she's|it is|it's|i was|he was|she was|it was|you were|we were|they were) (\w+)\b/.exec(s);
     if (m) { var b5 = baseDe(m[2]); var noPasiva = ['put', 'cut', 'set', 'let', 'hit', 'hurt', 'shut', 'cost', 'read', 'open', 'close', 'free', 'like', 'agree', 'want', 'need', 'know', 'mean',
@@ -345,7 +353,8 @@
       [/\b(you|we|they) is\b/, 'is', 'are', 'Con you, we y they se usa are.', 'presente-simple'],
       [/\b(i|you|we|they) does\b/, 'does', 'do', 'Con I, you, we y they se usa do; does es solo para he, she e it.', 'presente-simple'],
       [/\b(he|she|it) do\b(?! not| n't)/, 'do', 'does', 'Con he, she e it se usa does.', 'presente-simple']];
-    if (!/\b(if|wish|wished|as if|as though|if only)\s+(i|he|she|it)\s+were\b|\bwere (i|he|she|it)\b/.test(s)) for (var k = 0; k < CONC.length; k++) { var mc = CONC[k][0].exec(s); if (mc) return { mal: mc[0], bien: mc[0].replace(new RegExp('\\b' + CONC[k][1] + '$'), CONC[k][2]), t: CONC[k][4], porque: CONC[k][3] }; }
+    if (!/\b(if|wish|wished|as if|as though|if only)\s+(i|he|she|it)\s+were\b|\bwere (i|he|she|it)\b/.test(s)) for (var k = 0; k < CONC.length; k++) { var mc = CONC[k][0].exec(s); if (mc && /\b(do|does|did|don't|doesn't|didn't|will|won't|would|can|can't|could|should|must|might|may|to|let|make|made|help|helped)\s+$/.test(s.slice(0, mc.index))) mc = null;   // «Does she have to...», «let him go»: el verbo va en forma base (16 dic 2026)
+      if (mc) return { mal: mc[0], bien: mc[0].replace(new RegExp('\\b' + CONC[k][1] + '$'), CONC[k][2]), t: CONC[k][4], porque: CONC[k][3] }; }
     return null;
   }
   function correccion(q) {
@@ -401,6 +410,57 @@
     return resp(tt, '«' + fr.replace(/^./, function (c) { return c.toUpperCase(); }) + '» está en ' + tt.n + '. ' + tt.forma.split('. ')[0] + '.', [], { pide: 'que-tiempo' });
   }
 
+  // ---------- «¿Está bien...?» con una frase en futuro bien armada (16 dic 2026, curso FUTURO) ----------
+  // Solo confirma la ESTRUCTURA del futuro (will + verbo base, am/is/are + going to + verbo base, con la persona correcta):
+  // no dice que todo lo demás de la frase esté bien.
+  function confirmaFuturo(q) {
+    if (!/\b(esta bien|es correcto|esta correcto|is (this|it) correct|se dice asi)\b/.test(norm(q))) return null;
+    var s0 = frase(q); if (!pareceFraseIngles(s0) || s0.split(' ').length > 14) return null;
+    var s = ' ' + s0.toLowerCase().replace(/[.!?]+$/, '') + ' ', m, id = null;
+    if ((m = /(^|\s)(i'm|i am|you're|you are|we're|we are|they're|they are|he's|he is|she's|she is|it's|it is)( not)? going to (\w+)\b/.exec(s)) && baseDe(m[4]) && baseDe(m[4]).como === 'base') id = 'futuro-going-to';
+    else if ((m = /(^|\s)(i|you|we|they|he|she|it)('ll| will| won't| will not) (\w+)\b/.exec(s)) && baseDe(m[4]) && baseDe(m[4]).como === 'base') id = 'futuro-will';
+    else if ((m = /^\s*(will|won't) (i|you|we|they|he|she|it) (\w+)\b/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base') id = 'futuro-will';
+    if (!id || !aprobado(id)) return null;
+    var tt = POR_ID[id]; if (!tt) return null;
+    var fr = s0.replace(/^./, function (c) { return c.toUpperCase(); });
+    var partes = tt.forma.split('. '), parte = /\?\s*$/.test(s0) ? (partes.filter(function (x) { return /^Pregunta/.test(x); })[0] || partes[0]) : /\b(not|won't|isn't|aren't)\b/.test(s) ? (partes.filter(function (x) { return /^Negativa/.test(x); })[0] || partes[0]) : partes[0];
+    return resp(tt, 'La estructura del futuro está bien armada en «' + fr + '»: es ' + tt.n + '. ' + parte.replace(/\.$/, '') + '.', [], { pide: 'confirma' });
+  }
+
+  // ---------- Should, must y have to en una frase para revisar (16 dic 2026, curso SHOULD, MUST y HAVE TO) ----------
+  // Corrige los errores de forma que enseña el curso y, si no hay ninguno, confirma solo la ESTRUCTURA del modal.
+  var REF_MOD = { ref: 'articulo-verbos-modales.html', refTexto: 'Clase: verbos modales' };
+  function modalResp(texto, corr) { var r = { texto: texto, ej: [], tipo: corr ? 'tiempo-correccion' : 'modal', tema: 'modales-obligacion', tiempo: null, ref: REF_MOD.ref, refTexto: REF_MOD.refTexto }; if (corr) r.correccion = corr; return r; }
+  function modales(q) {
+    var pide = /\b(esta bien|es correcto|esta correcto|is (this|it) correct|se dice asi|corrige|corrigeme)\b/.test(norm(q));
+    var s0 = frase(q); if (!/\b(should|shoulds|must|musts|mustn'?t|shouldn'?t|have to|has to|had to|hasn'?t to|haven'?t to)\b/i.test(s0) || s0.split(' ').length > 14) return null;
+    if (!/\b(i|you|we|they|he|she|it|my|the|your|his|her|our|their|everyone|students|visitors)\b/i.test(s0)) return null;
+    var s = ' ' + s0.toLowerCase().replace(/[.!?]+$/, '').replace(/\b(do|does|did|has|have|should|must)nt\b/g, "$1n't") + ' ', m;
+    var bien = function (mal, ok) { var c = s0.replace(new RegExp(mal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), ok); c = c.replace(/\bi\b/g, 'I'); return c.charAt(0).toUpperCase() + c.slice(1); };
+    if ((m = /\b(should|must)s\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0], m[1]) + '». ' + m[1].replace(/^./, function (c) { return c.toUpperCase(); }) + ' es igual con todas las personas: nunca lleva -s.', m[0]);
+    if ((m = /\b(do|does|did) (i|you|we|they|he|she|it) (should|must)\b/.exec(s))) return modalResp('Casi. ' + m[3].replace(/^./, function (c) { return c.toUpperCase(); }) + ' no va con do: para preguntar, ' + m[3] + ' va primero («' + m[3].replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + (m[2] === 'i' ? 'I' : m[2]) + '...?»).', m[0]);
+    if ((m = /\b(don't|do not|doesn't|does not) (must|should)\b/.exec(s))) return modalResp('Casi. ' + m[2].replace(/^./, function (c) { return c.toUpperCase(); }) + ' se niega con not después: ' + m[2] + "n't" + (m[2] === 'must' ? ' (está prohibido). Si quieres decir que no es necesario, usa don\'t have to.' : '.'), m[0]);
+    if ((m = /\b(should|must|shouldn't|mustn't)( to)? (\w+)\b/.exec(s)) && m[3] !== 'not' && m[3] !== 'have') { var bm = baseDe(m[3]); if (m[2] || (bm && bm.como !== 'base' && bm.v !== m[3])) { var vb = bm ? bm.v : m[3]; return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + ' ' + vb) + '». Después de ' + m[1].replace(/n't$/, '') + ' el verbo va directo y sin cambios: sin to, sin -s y sin -ed.', m[0].trim()); } }
+    if ((m = /\b(doesn't|does not|does|did|didn't|don't|do not|do)( \w+)? has to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[0].trim().replace(/has to$/, 'have to')) + '». Después de do, does o did va have to, nunca has to.', m[0].trim());
+    if ((m = /\b(he|she|it|[a-z]+) (hasn't|has not) to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + " doesn't have to") + "». Have to se niega con don't o doesn't: " + m[1] + " doesn't have to.", m[0].trim());
+    if ((m = /\b(i|you|we|they) (haven't|have not) to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + " don't have to") + "». Have to se niega con don't o doesn't.", m[0].trim());
+    var SING_N = 'mother|father|mom|dad|sister|brother|son|daughter|boss|teacher|friend|aunt|uncle|cousin|wife|husband|grandmother|grandfather|grandma|grandpa|baby|doctor|neighbor|manager|nurse|driver|student';
+    if ((m = new RegExp('\\b(my|your|his|her|our|their|the) (' + SING_N + ') have to\\b').exec(s)) && !/\b(do|does|did|doesn't|didn't|will|would|can|could|might|may)\s+$/.test(s.slice(0, m.index))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + ' ' + m[2] + ' has to') + '». Con una sola persona, como he o she, se usa has to.', m[0].trim());
+    if ((m = /\b(have|has|had) to (\w+)\b/.exec(s))) { var bh = baseDe(m[2]); if (bh && bh.como !== 'base' && bh.v !== m[2]) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + ' to ' + bh.v) + '». Después de to el verbo va en forma base.', m[0].trim()); }
+    if (!pide) return null;
+    // Sin errores de forma: se confirma la estructura (no todo lo demás de la frase).
+    var fr = s0.replace(/^./, function (c) { return c.toUpperCase(); }), qu = null;
+    if ((m = /\b(mustn't|must not) (\w+)/.exec(s)) && baseDe(m[2]) && baseDe(m[2]).como === 'base') qu = 'mustn\'t + verbo base: está prohibido';
+    else if ((m = /\b(don't|doesn't) have to (\w+)/.exec(s)) && baseDe(m[2]) && baseDe(m[2]).como === 'base') qu = 'don\'t / doesn\'t have to + verbo base: no es necesario';
+    else if ((m = /\b(shouldn't|should not) (\w+)/.exec(s)) && baseDe(m[2]) && baseDe(m[2]).como === 'base') qu = 'shouldn\'t + verbo base: un consejo de no hacerlo';
+    else if ((m = /\bshould (\w+)/.exec(s)) && baseDe(m[1]) && baseDe(m[1]).como === 'base') qu = 'should + verbo base: un consejo';
+    else if ((m = /\bmust (\w+)/.exec(s)) && baseDe(m[1]) && baseDe(m[1]).como === 'base') qu = 'must + verbo base: una obligación o una regla';
+    else if ((m = /(^|\s)(i|you|we|they|he|she|it) (have|has|had) to (\w+)/.exec(s)) && baseDe(m[4]) && baseDe(m[4]).como === 'base' && (m[3] === 'had' || (m[3] === 'has') === /^(he|she|it)$/.test(m[2]))) qu = m[3] + ' to + verbo base: una obligación';
+    else if ((m = /^\s*(do|does) (i|you|we|they|he|she|it) have to (\w+)/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base' && (m[1] === 'does') === /^(he|she|it)$/.test(m[2])) qu = m[1] + ' + have to + verbo base: una pregunta sobre una obligación';
+    if (!qu) return null;
+    return modalResp('La estructura está bien armada en «' + fr + '»: ' + qu + '.', null);
+  }
+
   // ---------- Entrada principal ----------
   // ctx (opcional): { verbo } para «conjuga X», y RisoSaber.verboEspanol para verbos en español.
   function responder(q, o) {
@@ -408,6 +468,8 @@
     var n0 = norm(q); if (!n0 || n0.length > 160) return null;
     var qt = queTiempo(q); if (qt) return qt;
     var cr = correccion(q); if (cr) return cr;
+    var cf = confirmaFuturo(q); if (cf) return cf;
+    var md = modales(q); if (md) return md;
     // Preguntas por los recursos del sitio («¿tienen curso de pasado simple?», «link de la clase del presente perfecto»):
     // las responde el resto de Riso con el curso, la clase o la práctica.
     if (RECURSO.test(n0)) return null;

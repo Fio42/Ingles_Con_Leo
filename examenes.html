@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css?v=20261221b">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0 (paginas privadas). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261231h"></script>
+<script src="v2/v2-init.js?v=20261231i"></script>
 <link rel="stylesheet" href="v2/v2-tokens.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-base.css?v=20261201a">
 <link rel="stylesheet" href="v2/v2-dark-auto.css?v=20261201a">
@@ -186,7 +186,7 @@
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-<script src="data.js?v=20261224g"></script>
+<script src="data.js?v=20261224h"></script>
 <script src="temas.js?v=20261211f"></script>
 <script src="app.js?v=20261231a"></script>
 <script src="backend.js?v=20261209c"></script>
@@ -203,13 +203,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261231k';
+    s.src = 'chatbot.js?v=20261231l';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261231k&r=1';
+        r.src = 'chatbot.js?v=20261231l&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -229,7 +229,7 @@
   (typeof guardMemberPage==='function'?guardMemberPage:function(){var m=document.querySelector('main')||document.body,p=document.createElement('p');p.style.cssText='margin:24px auto;max-width:520px;padding:16px;text-align:center;border-radius:12px;background:#fff7e6;color:#5a3d00';p.innerHTML='La página no terminó de cargar (puede ser la conexión). <a href="#" onclick="location.reload();return false" style="font-weight:700">Toca aquí para recargar</a>.';m.insertBefore(p,m.firstChild);})(function(){});
 </script>
 
-<script src="v2/v3-art.js?v=20261222a" defer></script>
+<script src="v2/v3-art.js?v=20261222b" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261204k" defer></script>

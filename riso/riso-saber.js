@@ -410,7 +410,9 @@
   // Formas de preguntar por un tema sin nombrarlo (3 dic 2026). Van después del filtro de frases en inglés. [regla, tema, excepción]
   var ALIAS_T2 = [
     [/\b(palabras? (wh|interrogativas?)|preguntas? (con |de )?(palabras? )?wh|wh questions?)\b/, 'question-words'],
-    [/\b(doesnt|doesn t|dont|don t)\b/, 'do-does', /\b(didnt|didn t)\b/],
+    // 16 dic 2026 (curso SHOULD, MUST y HAVE TO): must, mustn't, should, have to van a su tema antes que «don't» a do / does.
+    [/\b(mustn t|mustnt|must not|must|should|shouldn t|shouldnt|have to|has to|had to)\b/, 'modales-obligacion', /\b(should have|must have|shouldve|mustve)\b/],
+    [/\b(doesnt|doesn t|dont|don t)\b/, 'do-does', /\b(didnt|didn t|have to|has to)\b/],
     [/\b(pregunta|preguntas|preguntar|negar|niego|negativo|negativa|negacion|negaciones)\b.*\b(do|does)\b|\b(do|does)\b.*\b(pregunta|preguntas|preguntar|negar|negativo|negativa|negacion)\b/, 'do-does'],
     [/\b(am|is|are)\b.*\b(am|is|are)\b/, 'to-be-presente', /\b(there|was|were|ing)\b/],
     [/\b(cuando|como) (uso|se usa|pongo|se pone|va|utilizo) (el |la )?(am|is|are)\b/, 'to-be-presente', /\bthere\b/],
@@ -425,6 +427,7 @@
   function temaAlias(q, K) {
     K = K || root.RISO_CONOCIMIENTO; if (!K || !K.temas) return null;
     var na = corregirTema(norm(q), K);
+    if (/\b(esta bien|es correcto|esta correcto|is (this|it) correct|corrige|corrigeme)\b/.test(na)) return null;   // una frase para revisar no es una pregunta por el tema (16 dic 2026)
     for (var i = 0; i < ALIAS_T2.length; i++) if (ALIAS_T2[i][0].test(na) && !(ALIAS_T2[i][2] && ALIAS_T2[i][2].test(na))) { var id = ALIAS_T2[i][1], t = K.temas.filter(function (x) { return x.id === id; })[0]; if (t) return t; }
     return null;
   }
@@ -855,7 +858,9 @@
   function salvedadLibro(num, fr) {
     return (num === 33 && /\bmarried with (two|three|four|five|\d+|kids|children|a (son|daughter|baby|child|kid))\b/.test(fr)) || (num === 34 && /\barriv(e|es|ed|ing) to (find|see|discover|hear|learn|meet)\b/.test(fr))
       // 15 dic 2026: «Me too» solo es error como respuesta a una frase negativa; sola es correcta.
-      || (num === 83 && !/\b(not|no|never|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|dont|doesnt|didnt|cant|wont)\b/.test(fr));
+      || (num === 83 && !/\b(not|no|never|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|dont|doesnt|didnt|cant|wont)\b/.test(fr))
+      // 16 dic 2026: «If it will rain» solo es error con if; «I cut me» solo con un verbo que se hace a uno mismo y me/him/her de objeto.
+      || (num === 80 && !/\bif\b/.test(fr)) || (num === 50 && !/\b(cut|hurt|burn|burned|burnt|introduce|enjoy|look at|see|saw|blame|teach|taught|dress|wash|dry)\b/.test(fr));
   }
   function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;

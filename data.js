@@ -1887,7 +1887,7 @@ const GRAMMAR_BANK = {
         items: [
           { id:'g-medio5-fut-1', micro:'going-to-plan-decidido', type:'choice', prompt:"I've already decided. I ___ start my own business next year.",
             options:["am going to","would","going to"], correct:0,
-            explain:"Para un plan ya decidido usamos “am going to”. “Would” no expresa un plan, y “going to” necesita “am” delante (I am going to).",
+            explain:"Para un plan ya decidido usamos “am going to”: el plan ya existe antes de hablar (I am going to start my own business). “Would” no expresa un plan, y “going to” sin “am” queda incompleto.",
             examples:[
               {en:"They are going to build a new school.", es:"Van a construir una escuela nueva."},
               {en:"We are going to move to a new city.", es:"Nos vamos a mudar a una nueva ciudad."}
