@@ -1277,7 +1277,14 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('inapp_aviso_pago', { navegador_interno: ni }); }catch(e){}
     var btn = document.getElementById('inappCopiar');
     if(btn) btn.addEventListener('click', function(){
-      var url = 'https://inglesconleo.com/miembros.html?utm_source=' + ni + '&utm_medium=navegador_externo';
+      /* 16 dic 2026 (preparado, publicar después de la lectura del 19 dic): el enlace copiado conserva el origen ORIGINAL
+         (utm de la URL o el primer origen guardado por origen.js), para que una cuenta que vino de un anuncio no quede como
+         «navegador_externo». Solo si no hay ninguno se marca la red social con medio navegador_externo. */
+      var qs = new URLSearchParams(location.search), o = null; try{ o = JSON.parse(localStorage.getItem('icl_origen') || 'null'); }catch(e){}
+      var src = qs.get('utm_source') || (o && o.s && o.s !== 'directo' ? o.s : '') || ni;
+      var med = qs.get('utm_medium') || (o && o.m) || 'navegador_externo', camp = qs.get('utm_campaign') || (o && o.c) || '';
+      var extra = ['pagar', 'plan', 'volver', 'modo'].filter(function(k){ return qs.get(k); }).map(function(k){ return '&' + k + '=' + encodeURIComponent(qs.get(k)); }).join('');
+      var url = 'https://inglesconleo.com/miembros.html?utm_source=' + encodeURIComponent(src) + '&utm_medium=' + encodeURIComponent(med) + (camp ? '&utm_campaign=' + encodeURIComponent(camp) : '') + '&utm_content=navegador_externo' + extra;
       function ok(){ btn.textContent = 'Enlace copiado: pégalo en tu navegador'; }
       try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(ok, function(){ window.prompt('Copia este enlace:', url); }); } else { window.prompt('Copia este enlace:', url); } }catch(e){ try{ window.prompt('Copia este enlace:', url); }catch(_){} }
       try{ if(typeof trackLeoEvent === 'function') trackLeoEvent('inapp_copiar_enlace', { navegador_interno: ni }); }catch(e){}
