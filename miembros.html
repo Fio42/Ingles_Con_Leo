@@ -1103,7 +1103,12 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     } else if(volverATema && !volverSoloMiembros){
       irAlDestino(false);
     } else if(fromSignup){
-      if(typeof trackLeoEvent === 'function') trackLeoEvent('free_signup_completed', leoCursoOrigen());
+      /* 16 dic 2026 (preparado, publicar después de las lecturas del 19 dic): el registro se cuenta UNA vez por cuenta. Al volver
+         de Google, recargar o volver atrás antes de 10 min repetía free_signup_completed (y CompleteRegistration en Meta). */
+      let yaContado = false, idCuenta = (profile && profile.id) || '';
+      try{ yaContado = !!idCuenta && localStorage.getItem('leo_registro_contado_' + idCuenta) === '1'; }catch(e){}
+      if(!yaContado && typeof trackLeoEvent === 'function') trackLeoEvent('free_signup_completed', leoCursoOrigen());
+      try{ if(idCuenta) localStorage.setItem('leo_registro_contado_' + idCuenta, '1'); }catch(e){}
       // Si creo la cuenta desde una pagina de practica (?volver=...),
       // la regresamos ahi para que siga practicando con su cuenta
       // gratis, en vez de mostrarle primero la pantalla de pago. La
@@ -1770,6 +1775,8 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   const cameFromGoogle = (function(){
     try{ return new URLSearchParams(window.location.search).get('oauth') === 'google'; }catch(e){ return false; }
   })();
+  /* 16 dic 2026: se limpia ?oauth=google de la dirección una vez leído, para que recargar no lo procese como un regreso nuevo. */
+  if(cameFromGoogle){ try{ const u = new URL(location.href); u.searchParams.delete('oauth'); history.replaceState(history.state, '', u.pathname + (u.search ? u.search : '') + u.hash); }catch(e){} }
   persistWantsPay();
 
   // Si el enlace con el que llegó a la página trae "type=recovery"
