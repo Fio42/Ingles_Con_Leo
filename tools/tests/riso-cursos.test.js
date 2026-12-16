@@ -34,3 +34,11 @@ console.log('riso-cursos: ' + ok + ' ok (' + abiertos.length + ' cursos publicad
     .forEach(q => { assert.strictEqual(S.cursoPedido(q), null, q); ok2++; });
 }
 console.log('riso-cursos (siglas, adjetivos, tiempos sin curso): ' + ok2 + ' ok');
+// 16 dic 2026: comparativos mal formados, regla general.
+{
+  let ok3 = 0; const c = q => (S.comparativos(q) || {}).texto || '';
+  [['"he is more taller than me" esta bien?', /«taller»/], ['corrige: she is more good than him', /«better»/], ['es more easy o easier', /«easier»/], ['the most biggest house', /«the biggest»/]]
+    .forEach(([q, re]) => { assert(re.test(c(q)), q + ' -> ' + c(q)); ok3++; });
+  assert.strictEqual(S.comparativos('I like more coffee'), null); ok3++;
+  console.log('riso-cursos (comparativos mal formados): ' + ok3 + ' ok');
+}

@@ -651,7 +651,35 @@
     if (ADJ_SET[w] || GRADO_IRR[w]) return true;
     return w.length >= 7 && /(ful|ous|ive|able|ible|ic|al|less|ish|ent|ant|ary)$/.test(w) && !/(tion|ment|ness|ship|ism)$/.test(w);
   }
+  // Comparativos mal formados, para cualquier adjetivo (16 dic 2026): «more taller», «more good», «the most biggest»,
+  // «es more easy o easier», «funner». Se calcula con gradoAdj; solo con adjetivos reconocidos.
+  var COMP_IRR_INV = { better: 'good', worse: 'bad', best: 'good', worst: 'bad' };
+  function baseDeComp(x) {
+    if (COMP_IRR_INV[x]) return COMP_IRR_INV[x];
+    var cands = [x.replace(/(.)\1(er|est)$/, '$1'), x.replace(/ier$|iest$/, 'y'), x.replace(/r$|st$/, ''), x.replace(/er$|est$/, '')];
+    for (var i = 0; i < cands.length; i++) if (cands[i] !== x && esAdjetivo(cands[i])) return cands[i];
+    return null;
+  }
+  function comparativoMal(q) {
+    var n = norm(q).replace(/[?"«»]/g, ' ').replace(/\s+/g, ' ').trim(), m, w, g;
+    if ((m = /\b(more|most) ([a-z]+(?:er|est)|better|worse|best|worst)\b/.exec(n)) && (w = baseDeComp(m[2]))) {
+      g = gradoAdj(w); var sup = m[1] === 'most' || /est$|best|worst/.test(m[2]);
+      var bien = sup ? g.s.split(' (')[0] : g.c.split(' (')[0];
+      return { texto: 'Casi: no se dice «' + m[0] + '», se dice «' + bien + '». «' + m[2] + '» ya es ' + (sup ? 'superlativo' : 'comparativo') + ', así que no lleva ' + m[1] + ' delante. ' + g.regla, tipo: 'comparativo', tema: 'comparativos', correcta: bien, porque: 'con «' + w + '» el ' + (sup ? 'superlativo' : 'comparativo') + ' es «' + bien + '»: ' + g.regla };
+    }
+    if ((m = /\b(more|most) (good|bad|well|far)\b/.exec(n))) {
+      g = gradoAdj(m[2]); var s2 = m[1] === 'most', b2 = (s2 ? g.s : g.c).split(' (')[0];
+      return { texto: 'Casi: «' + m[2] + '» es irregular: se dice «' + b2 + '», no «' + m[0] + '».', tipo: 'comparativo', tema: 'comparativos', correcta: b2, porque: '«' + m[2] + '» tiene comparativo y superlativo propios (' + g.c + ', ' + g.s + ').' };
+    }
+    if ((m = /\bmore ([a-z]+) (?:o|or) ([a-z]+er)\b/.exec(n)) && esAdjetivo(m[1])) {
+      g = gradoAdj(m[1]); var c3 = g.c.split(' (')[0];
+      return { texto: 'Se dice «' + c3 + '». ' + g.regla + (c3.indexOf('more ') === 0 ? '' : ' «more ' + m[1] + '» no es la forma normal.'), tipo: 'comparativo', tema: 'comparativos', correcta: c3 };
+    }
+    if ((m = /\b(funner|funnest)\b/.exec(n))) return { texto: 'Lo estándar es «more fun» y «the most fun»: «fun» funciona como sustantivo y adjetivo, y «funner» se oye solo en lenguaje muy informal.', tipo: 'comparativo', tema: 'comparativos', correcta: 'more fun' };
+    return null;
+  }
   function comparativos(q) {
+    var mal = comparativoMal(q); if (mal) return mal;
     var n = norm(q).replace(/\?/g, '');
     var m = /^(?:cual es |como es |como se hace |dime )?(?:el |la )?(comparativo|superlativo|comparativos|superlativos|comparativo y superlativo|grado comparativo)\s+(?:de|del adjetivo|of)\s+([a-z]+)$/.exec(n);
     if (!m) return null;

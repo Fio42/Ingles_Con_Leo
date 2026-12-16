@@ -393,13 +393,13 @@ Ana Torres</pre>
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261216x';
+    s.src = 'chatbot.js?v=20261216y';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261216x&r=1';
+        r.src = 'chatbot.js?v=20261216y&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
