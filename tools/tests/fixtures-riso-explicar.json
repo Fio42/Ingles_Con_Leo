@@ -105,7 +105,7 @@
   ],
   "correctAnswer": "The waiter",
   "baseExplanation": "El texto dice 'The waiter brought them the menu'.",
-  "context": "Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the invoice and paid with cash. They enjoyed the free delivery on their next order too.",
+  "context": "Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the bill and paid with cash. They enjoyed the free delivery on their next order too.",
   "riso": {
    "item": "r-facil-m300-1",
    "respuesta": "The cook"

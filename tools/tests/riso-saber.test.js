@@ -321,6 +321,9 @@ t('«que es un phrasal» (incompleta) y temaAlias solo con formas claras', () =>
   assert.strictEqual(S.temaAlias('el verbo to be'), null);
 });
 // perfil: una sola llamada guardada en la sesión; si falla, null en silencio
+// 15 dic 2026: «Me too» sola es correcta; solo es error después de una frase negativa
+t('«Me too» sola no se marca', () => { const r = S.errorLibro('Me too esta bien?'); assert.ok(!r || !/^(Casi|Tu frase)/.test(r.texto), r && r.texto); });
+t('«I don\'t like it. Me too» sí se corrige', () => { const r = S.errorLibro("I don't like it. Me too. esta bien?"); assert.ok(r && /Me neither/.test(r.texto), r && r.texto); });
 (async () => {
   const mem = {}; global.sessionStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
   let llamadas = 0;

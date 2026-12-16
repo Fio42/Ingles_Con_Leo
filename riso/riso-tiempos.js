@@ -327,13 +327,15 @@
       porque: 'Después de will el verbo va en forma base: sin to, sin -s y sin -ed.' }; } }
     // 5) am/is/are/was/were + verbo base de acción (she is work now → she is working now)
     m = /\b(i am|i'm|you are|you're|we are|we're|they are|they're|he is|he's|she is|she's|it is|it's|i was|he was|she was|it was|you were|we were|they were) (\w+)\b/.exec(s);
-    if (m) { var b5 = baseDe(m[2]); var noPasiva = ['put', 'cut', 'set', 'let', 'hit', 'hurt', 'shut', 'cost', 'read', 'open', 'close', 'free', 'like', 'agree', 'want', 'need', 'know', 'mean'];
+    if (m) { var b5 = baseDe(m[2]); var noPasiva = ['put', 'cut', 'set', 'let', 'hit', 'hurt', 'shut', 'cost', 'read', 'open', 'close', 'free', 'like', 'agree', 'want', 'need', 'know', 'mean',
+        // 15 dic 2026: palabras que también son adjetivos («it's clean», «it's light», «the room is empty»): no son un verbo sin -ing.
+        'clean', 'clear', 'light', 'dry', 'empty', 'warm', 'cool', 'quiet', 'calm', 'slow', 'wet', 'tidy', 'present', 'fine', 'smooth', 'ready', 'right', 'wrong', 'last', 'fit', 'busy', 'better', 'double', 'separate', 'perfect', 'correct', 'complete', 'live', 'still', 'even', 'fast', 'level', 'secure', 'safe', 'blind', 'narrow', 'open', 'round', 'square', 'total', 'equal', 'average', 'clean', 'loose', 'tight', 'sharp', 'brown', 'yellow', 'green', 'black', 'white', 'red', 'blue', 'gray', 'grey', 'cold', 'hot', 'dark', 'bright', 'short', 'long', 'low', 'high', 'mean', 'kind', 'cross', 'upset', 'sick', 'close'];
       if (b5 && b5.como === 'base' && noPasiva.indexOf(b5.v) < 0 && /\b(now|right now|at the moment|today|this week|every|when|while)\b|$/.test(s)) { F = formasDe(b5.v); if (F) return { mal: m[0].trim(), bien: m[1] + ' ' + F.g, t: /was|were/.test(m[1]) ? 'pasado-continuo' : 'presente-continuo',
         porque: 'Con am, is, are, was o were la acción en progreso lleva -ing: ' + m[1] + ' ' + F.g + '. Si es una rutina, usa el presente simple sin am, is ni are.' }; } }
     // 7) Verbo de estado en forma continua (I'm knowing → I know, she is wanting → she wants)
     m = /\b(i am|i'm|you are|you're|we are|we're|they are|they're|he is|he's|she is|she's|it is|it's) (knowing|wanting|liking|loving|hating|needing|preferring|believing|understanding|remembering|meaning|owning|belonging|seeming)\b/.exec(s);
     if (m && aprobado('estado')) { var b7 = null; ESTADO.forEach(function (v) { if (!b7 && formasDe(v) && formasDe(v).g === m[2]) b7 = { v: v }; }); if (b7) { F = formasDe(b7.v); if (F) { var sj = m[1].replace(/'(m|re|s)$|\s(am|are|is)$/, ''); var ter = /^(he|she|it)$/.test(sj); return { mal: m[0], bien: sj + ' ' + (ter ? F.s : F.b), t: 'presente-simple',
-      porque: '«' + F.b + '» es un verbo de estado: normalmente no se usa en forma continua, sino en presente simple.' }; } } }
+      porque: '«' + F.b + '» es un verbo de estado: normalmente no se usa en forma continua, sino en presente simple.' + (F.b === 'love' || F.b === 'like' ? ' «I\'m loving...» se oye en la conversación informal y en la publicidad para decir que algo te encanta en este momento, pero al escribir o en un examen usa el presente simple.' : ''), suave: F.b === 'love' || F.b === 'like' }; } } }
     // 6) Concordancia del auxiliar con el sujeto (they has → they have, he have → he has, we was → we were, she are → she is)
     var CONC = [[/\b(i|you|we|they) has\b/, 'has', 'have', 'Con I, you, we y they se usa have; has es solo para he, she e it.', 'presente-perfecto'],
       [/\b(he|she|it) have\b/, 'have', 'has', 'Con he, she e it se usa has, no have.', 'presente-perfecto'],
@@ -343,7 +345,7 @@
       [/\b(you|we|they) is\b/, 'is', 'are', 'Con you, we y they se usa are.', 'presente-simple'],
       [/\b(i|you|we|they) does\b/, 'does', 'do', 'Con I, you, we y they se usa do; does es solo para he, she e it.', 'presente-simple'],
       [/\b(he|she|it) do\b(?! not| n't)/, 'do', 'does', 'Con he, she e it se usa does.', 'presente-simple']];
-    if (!/\bif i were\b/.test(s)) for (var k = 0; k < CONC.length; k++) { var mc = CONC[k][0].exec(s); if (mc) return { mal: mc[0], bien: mc[0].replace(new RegExp('\\b' + CONC[k][1] + '$'), CONC[k][2]), t: CONC[k][4], porque: CONC[k][3] }; }
+    if (!/\b(if|wish|wished|as if|as though|if only)\s+(i|he|she|it)\s+were\b|\bwere (i|he|she|it)\b/.test(s)) for (var k = 0; k < CONC.length; k++) { var mc = CONC[k][0].exec(s); if (mc) return { mal: mc[0], bien: mc[0].replace(new RegExp('\\b' + CONC[k][1] + '$'), CONC[k][2]), t: CONC[k][4], porque: CONC[k][3] }; }
     return null;
   }
   function correccion(q) {
@@ -354,7 +356,7 @@
     var t = POR_ID[c.t], correcta = s.replace(new RegExp(c.mal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), c.bien);
     correcta = correcta.replace(/\bi\b/g, 'I').replace(/\bi'(m|ve|ll|d)\b/g, "I'$1");
     correcta = correcta.charAt(0).toUpperCase() + correcta.slice(1);
-    var r = { texto: 'Casi. Lo correcto es «' + correcta.replace(/\s+$/, '') + '». ' + c.porque, ej: [], tipo: 'tiempo-correccion', tema: t.tema || null, tiempo: t.id, correcta: correcta, termino: correcta };
+    var r = { texto: (c.suave ? 'En inglés estándar lo natural es «' : 'Casi. Lo correcto es «') + correcta.replace(/\s+$/, '') + '». ' + c.porque, ej: [], tipo: 'tiempo-correccion', tema: t.tema || null, tiempo: t.id, correcta: correcta, termino: correcta };
     var e = enlace(t); if (e.ref && aprobado(t.id)) { r.ref = e.ref; r.refTexto = e.refTexto; }
     return r;
   }

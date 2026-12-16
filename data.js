@@ -320,7 +320,7 @@ const GRAMMAR_BANK = {
     "examples": [
      {
       "en": "Can I borrow your pen?",
-      "es": "¿Me prestas tu lápiz? (yo lo pido)"
+      "es": "¿Me prestas tu pluma? (yo lo pido)"
      },
      {
       "en": "I will lend you my book.",
@@ -3903,7 +3903,7 @@ const VOCAB_BANK = {
   "examples": [
    {
     "en": "I will lend you my pen.",
-    "es": "Te prestaré mi lápiz."
+    "es": "Te prestaré mi pluma."
    },
    {
     "en": "Banks lend money.",
@@ -5081,7 +5081,7 @@ const LISTENING_BANK = {
   "id": "l-principiante7-1",
   "audioFile": "audio/a0/a0listening-017.mp3",
   "transcript": "Can I borrow your pen?",
-  "translation": "¿Me prestas tu lápiz?",
+  "translation": "¿Me prestas tu pluma?",
   "question": "What does the speaker want?",
   "options": [
    "To borrow a pen",
@@ -5137,7 +5137,7 @@ const LISTENING_BANK = {
     [
       { id:'l-principiante-m300-1', audioFile:'audio/miembros300/l-principiante-m300-1.mp3',
         transcript:"My grandmother lives with us.", translation:"Mi abuela vive con nosotros.",
-        question:"Who lives with the speaker?", options:["Her grandmother","Her sister","Her friend"], correct:0,
+        question:"Who lives with the speaker?", options:["The grandmother","The sister","A friend"], correct:0,
         explain:"El audio dice 'my grandmother lives with us'." },
       { id:'l-principiante-m300-2', audioFile:'audio/miembros300/l-principiante-m300-2.mp3',
         transcript:"I ride my bicycle to school every day.", translation:"Voy en bicicleta a la escuela todos los días.",
@@ -5603,7 +5603,7 @@ const LISTENING_BANK = {
     [
       { id:'l-avz-1', audioFile:'audio/c1/c1listening-001.mp3',
         transcript:"Had I known about the delay, I would have acted differently.", translation:"Si hubiera sabido sobre el retraso, habría actuado diferente.",
-        question:"What is implied?", options:["He knew about the delay","He did not know about the delay","He caused the delay"], correct:1,
+        question:"What is implied?", options:["The speaker knew about the delay","The speaker did not know about the delay","The speaker caused the delay"], correct:1,
         explain:"El condicional tipo 3 implica que NO lo sabía." },
       { id:'l-avz-2', audioFile:'audio/c1/c1listening-002.mp3',
         transcript:"No sooner had she arrived than it started raining.", translation:"Apenas había llegado cuando empezó a llover.",
@@ -5706,7 +5706,7 @@ const LISTENING_BANK = {
         question:"What happened during the lecture?", options:["Half the students left early","Everyone stayed until the end","The lecture was canceled"], correct:0,
         explain:"“Half the students left early” describe lo que pasó." },
       { id:"l-avanzado8-2", audioFile:"audio/c1/c1listening-023.mp3",
-        transcript:"It is essential that the report be submitted by Friday.", translation:"Es esencial que el informe se entregue antes del viernes.",
+        transcript:"It is essential that the report be submitted by Friday.", translation:"Es esencial que el informe se entregue a más tardar el viernes.",
         question:"When must the report be submitted?", options:["By Friday","By Monday","There's no deadline"], correct:0,
         explain:"“By Friday” es la fecha límite mencionada." },
       { id:"l-avanzado8-3", audioFile:"audio/c1/c1listening-024.mp3",
@@ -6013,18 +6013,18 @@ const READING_BANK = {
     ],
     [
       { id:"r-facil-m300-1", passageId:"r-facil-m300-p1", title:"A Day at the Restaurant",
-        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the invoice and paid with cash. They enjoyed the free delivery on their next order too.",
-        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la factura y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
+        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the bill and paid with cash. They enjoyed the free delivery on their next order too.",
+        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la cuenta y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
         question:"Who brought the menu?", options:["The customer","The waiter","The cook"], correct:1,
         explain:"El texto dice 'The waiter brought them the menu'." },
       { id:"r-facil-m300-2", passageId:"r-facil-m300-p1", title:"A Day at the Restaurant",
-        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the invoice and paid with cash. They enjoyed the free delivery on their next order too.",
-        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la factura y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
+        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the bill and paid with cash. They enjoyed the free delivery on their next order too.",
+        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la cuenta y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
         question:"How did Maria pay?", options:["With cash","With a card","With a voucher"], correct:0,
         explain:"El texto dice 'paid with cash'." },
       { id:"r-facil-m300-3", passageId:"r-facil-m300-p1", title:"A Day at the Restaurant",
-        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the invoice and paid with cash. They enjoyed the free delivery on their next order too.",
-        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la factura y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
+        passage:"Last Saturday, Maria and her friend went to a new restaurant downtown. The waiter brought them the menu quickly and was very polite. They ordered soup and coffee. When they finished, Maria asked for the bill and paid with cash. They enjoyed the free delivery on their next order too.",
+        translation:"El sábado pasado, María y su amiga fueron a un restaurante nuevo en el centro. El mesero les trajo el menú rápidamente y fue muy amable. Pidieron sopa y café. Cuando terminaron, María pidió la cuenta y pagó en efectivo. También disfrutaron del envío gratis en su siguiente pedido.",
         question:"What did they get for free on their next order?", options:["A discount","Delivery","A dessert"], correct:1,
         explain:"El texto dice 'the free delivery on their next order'." }
     ]
@@ -6614,7 +6614,7 @@ const WRITING_BANK = {
   "hint": "Estás pidiendo algo prestado. En el hueco va la cosa (a pen, your book, a charger) y la frase es una pregunta. Ejemplo: Can I borrow your charger?",
   "example": {
    "en": "Can I borrow your pen?",
-   "es": "¿Me prestas tu lápiz?"
+   "es": "¿Me prestas tu pluma?"
   },
   "checklist": [
    "¿Empezaste con “Can I borrow”?",
@@ -14180,7 +14180,7 @@ GRAMMAR_BANK.medio.push([
 LISTENING_BANK.avanzado.push([
   { id:'l-avanzado-m400-1', audioFile:'audio/miembros400/l-avanzado-m400-1.mp3',
     transcript:"Had I known about the delay, I would have booked an earlier flight.", translation:"Si hubiera sabido del retraso, habría reservado un vuelo más temprano.",
-    question:"What does the speaker imply?", options:["He booked an earlier flight","He did not know about the delay","He missed the flight on purpose"], correct:1,
+    question:"What does the speaker imply?", options:["The speaker booked an earlier flight","The speaker did not know about the delay","The speaker missed the flight on purpose"], correct:1,
     explain:"'Had I known' implica que no lo sabía." },
   { id:'l-avanzado-m400-2', audioFile:'audio/miembros400/l-avanzado-m400-2.mp3',
     transcript:"The proposal, while ambitious, overlooks several practical constraints.", translation:"La propuesta, aunque ambiciosa, pasa por alto varias limitaciones prácticas.",

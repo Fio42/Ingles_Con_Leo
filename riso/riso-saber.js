@@ -853,7 +853,9 @@
     IDX_ERR = { E: E, l: l }; return IDX_ERR;
   }
   function salvedadLibro(num, fr) {
-    return (num === 33 && /\bmarried with (two|three|four|five|\d+|kids|children|a (son|daughter|baby|child|kid))\b/.test(fr)) || (num === 34 && /\barriv(e|es|ed|ing) to (find|see|discover|hear|learn|meet)\b/.test(fr));
+    return (num === 33 && /\bmarried with (two|three|four|five|\d+|kids|children|a (son|daughter|baby|child|kid))\b/.test(fr)) || (num === 34 && /\barriv(e|es|ed|ing) to (find|see|discover|hear|learn|meet)\b/.test(fr))
+      // 15 dic 2026: «Me too» solo es error como respuesta a una frase negativa; sola es correcta.
+      || (num === 83 && !/\b(not|no|never|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|dont|doesnt|didnt|cant|wont)\b/.test(fr));
   }
   function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;

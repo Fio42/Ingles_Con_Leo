@@ -118,4 +118,10 @@ const QT = [['I will have finished', 'futuro-perfecto'], ['I had a car', 'pasado
 QT.forEach(([s, id]) => t('qué tiempo: ' + s, () => assert.strictEqual(T.tiempoDeFrase(s), id)));
 t('qué tiempo es (pregunta)', () => assert.ok(/futuro perfecto/.test(r('que tiempo es "I will have finished"').texto)));
 
+// 15 dic 2026: adjetivos que parecen verbos no se corrigen como si faltara -ing, y «I'm loving» no se trata como error absoluto
+["It's clean now", "It's light", 'The room is empty', 'The towels are dry', 'He is quiet today', 'The road is clear'].forEach(s => t('adjetivo válido: ' + s, () => { const x = T.correccion(s); assert.ok(!x, x && x.texto); }));
+t('«I\'m loving this song» se matiza (no es «Casi»)', () => { const x = T.correccion("I'm loving this song"); assert.ok(x && /^En inglés estándar/.test(x.texto) && /informal/.test(x.texto), x && x.texto); });
+t('«I\'m knowing the answer» sigue siendo error', () => { const x = T.correccion("I'm knowing the answer"); assert.ok(x && /^Casi/.test(x.texto), x && x.texto); });
+['I wish I were rich', 'I wish he were here', 'If she were taller', 'It is as if it were new'].forEach(s => t('subjuntivo válido: ' + s, () => { const x = T.correccion(s); assert.ok(!x, x && x.texto); }));
+t('«I were happy yesterday» sigue siendo error', () => { const x = T.correccion('I were happy yesterday'); assert.ok(x && /I was happy/.test(x.texto)); });
 console.log(ok + ' ok, ' + mal + ' fallan'); process.exit(mal ? 1 : 0);
