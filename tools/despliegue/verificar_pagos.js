@@ -16,7 +16,8 @@ let mal = [];
 for (const [n, reglas] of Object.entries(REGLAS)) {
   const a = path.join(root, 'supabase_functions', n + '.ts'), b = path.join(root, 'supabase', 'functions', n, 'index.ts');
   if (!fs.existsSync(a) || !fs.existsSync(b)) { mal.push(n + ': falta una de las dos copias'); continue; }
-  const ta = fs.readFileSync(a, 'utf8'), tb = fs.readFileSync(b, 'utf8');
+  const sinCR = t => t.replace(/\r\n/g, '\n');   // Windows (autocrlf) guarda saltos distintos: solo cuenta el contenido
+  const ta = sinCR(fs.readFileSync(a, 'utf8')), tb = sinCR(fs.readFileSync(b, 'utf8'));
   if (ta !== tb) mal.push(n + ': la copia que se desplegaría (supabase/functions/' + n + '/index.ts) NO es igual a la probada (supabase_functions/' + n + '.ts)');
   reglas.forEach(r => { if (!r.test(tb)) mal.push(n + ': falta la protección ' + r); });
 }

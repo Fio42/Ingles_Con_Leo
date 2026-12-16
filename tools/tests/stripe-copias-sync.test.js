@@ -5,7 +5,8 @@
    perdería la protección. Esta prueba falla en cuanto difieran. */
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
-const par = n => [fs.readFileSync(path.join(root, 'supabase_functions', n + '.ts'), 'utf8'), fs.readFileSync(path.join(root, 'supabase', 'functions', n, 'index.ts'), 'utf8')];
+const sinCR = t => t.replace(/\r\n/g, '\n');
+const par = n => [sinCR(fs.readFileSync(path.join(root, 'supabase_functions', n + '.ts'), 'utf8')), sinCR(fs.readFileSync(path.join(root, 'supabase', 'functions', n, 'index.ts'), 'utf8'))];
 const [a, b] = par('stripe-checkout');
 assert.strictEqual(b, a, 'supabase/functions/stripe-checkout/index.ts difiere de supabase_functions/stripe-checkout.ts');
 // libro-download (pago único del libro): la desplegada (v13) es la de supabase_functions, con el registro en public.compras.
