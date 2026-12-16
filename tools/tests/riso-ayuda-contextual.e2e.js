@@ -58,7 +58,10 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
     const { ctx, page, errs } = await abrir('index.html', 390);
     await page.focus('#contactForm textarea');
     await page.waitForTimeout(300);
-    assert(!(await page.$eval('.leobot-greet', g => g.classList.contains('show'))), 'en el celular salió la burbuja grande');
+    const tapa = await page.evaluate(() => { const g = document.querySelector('.leobot-greet'); if(!g.classList.contains('show')) return false; const r = g.getBoundingClientRect();
+      return Array.from(document.querySelectorAll('input, textarea, button, a')).filter(e => !e.closest('.leobot-greet, .leobot-fab, #leobotRoot')).some(e => { const q = e.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; }); });
+    assert(!tapa, 'en el celular la burbuja tapa un campo o botón');
+    assert(/pagos/.test(await page.$eval('#leobotFab', f => f.getAttribute('aria-label') || '')), 'el botón de Riso explica qué ofrece');
     await page.evaluate(() => document.getElementById('leobotFab').click());
     await page.waitForSelector('#leobotPanel.open');
     assert(/Antes de escribir/.test(await page.innerText('#leobotPanel')), 'el toque no llevó a ayudaContacto');
@@ -78,10 +81,14 @@ async function test(name, fn){ try{ await fn(); passed++; console.log('  ok  ' +
 
   await test('Registro: tras 2 errores distintos al crear la cuenta o entrar, ofrece ayuda (y no con el primero)', async()=>{
     const { ctx, page, ia } = await abrir('miembros.html', 1280);
-    const errorVisible = txt => page.evaluate(t => { const e = document.getElementById('loginError'); e.style.display = 'block'; e.classList.add('show'); e.textContent = t; }, txt);
-    await errorVisible('Escribe un correo válido.'); await page.waitForTimeout(150);
+    /* Dos intentos fallidos con el MISMO mensaje (el caso que antes no contaba). El clic real del botón se neutraliza: solo se
+       simula el error visible que dejaría el intento. */
+    /* Sin correo: la propia página muestra dos veces el MISMO error («Escribe un correo válido.»), el caso que antes no contaba. */
+    await page.evaluate(() => { const x = document.getElementById('loginError'); for(let a = x.parentElement; a && a !== document.body; a = a.parentElement){ if(getComputedStyle(a).display === 'none') a.style.display = 'block'; } });
+    await page.evaluate(() => document.getElementById('gate') && (document.getElementById('gate').style.display = 'block'));
+    await page.evaluate(() => document.getElementById('authBtn').click()); await page.waitForTimeout(1700);
     assert.deepStrictEqual(await ev(page), [], 'salió con el primer error');
-    await errorVisible('Correo o contraseña incorrectos.'); await page.waitForTimeout(250);
+    await page.evaluate(() => document.getElementById('authBtn').click()); await page.waitForTimeout(1700);
     assert.deepStrictEqual(await ev(page), ['registro:mostrada']);
     await page.click('.leobot-greet'); await page.waitForSelector('#leobotPanel.open');
     assert(/6 caracteres/.test(await page.innerText('#leobotPanel')), 'no llevó a ayudaRegistro');

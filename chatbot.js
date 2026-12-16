@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216t';
+  var RISO_V = '20261216w';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -2964,9 +2964,15 @@
       try{ if(typeof gtag === 'function') gtag('event', 'riso_ayuda_contextual', { contexto: ctx, accion: 'mostrada' }); }catch(e){}
       var movil = window.matchMedia && window.matchMedia('(max-width:899px)').matches;
       if(movil){
+        /* Celular (16 dic, corregido): el siguiente toque en Riso abre el tema; la burbuja corta se muestra solo si no tapa
+           ningún campo ni botón (zonaLibre) y se retira sola a los 7 s; si taparía algo, queda el punto con una etiqueta
+           accesible que explica qué ofrece. Nunca bloquea el formulario. */
         ctxPendiente = { nodo: nodo, ctx: ctx, t: Date.now() };
         setAvatarState(fabAvatar, 'wink', 1600); if(fabDot) fabDot.hidden = false;
-        setTimeout(function(){ if(fabDot) fabDot.hidden = true; }, 10000);
+        try{ fab.setAttribute('aria-label', 'Riso AI: ' + texto.replace(/\s*👋$/, '')); fab.title = texto.replace(/\s*👋$/, ''); }catch(e){}
+        if(greetTextEl) greetTextEl.textContent = texto; greetPendingNode = nodo;
+        if(greet){ greet.classList.add('show'); if(!zonaLibre(greet)) greet.classList.remove('show'); else setTimeout(hideGreet, 7000); }
+        setTimeout(function(){ if(fabDot) fabDot.hidden = true; }, 12000);
         return;
       }
       promptGreet(texto, nodo, 10000);
@@ -2979,14 +2985,14 @@
         var alEscribir = function(e){ if(!e.target || !/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || /^(hidden|checkbox)$/.test(e.target.type)) return; form.removeEventListener('focusin', alEscribir); ayudaContextual('contacto', '¿Tu duda es de pagos, tu cuenta o cómo empezar? Quizá te respondo al instante 👋', 'ayudaContacto'); };
         form.addEventListener('focusin', alEscribir);
       }
-      var err = pag === 'miembros.html' ? document.getElementById('loginError') : null;
-      if(err && 'MutationObserver' in window){
-        var nErr = 0, ultimo = '';
-        new MutationObserver(function(){
-          var t = (err.textContent || '').trim(), visible = err.offsetParent !== null && getComputedStyle(err).visibility !== 'hidden';
-          if(!t || !visible || t === ultimo) return; ultimo = t;
-          if(++nErr >= 2) ayudaContextual('registro', '¿Problemas para crear tu cuenta o entrar? Te ayudo 👋', 'ayudaRegistro');
-        }).observe(err, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+      /* Errores al crear la cuenta o entrar (16 dic 2026, corregido): cuenta INTENTOS fallidos, no cambios de texto, así dos
+         errores seguidos con el mismo mensaje también cuentan. Un intento = clic en el botón de acceso; 1,5 s después se mira
+         si el error está visible. */
+      var err = pag === 'miembros.html' ? document.getElementById('loginError') : null, authB = err ? document.getElementById('authBtn') : null;
+      if(err && authB){
+        var nErr = 0;
+        var errorVisible = function(){ var t = (err.textContent || '').trim(); return !!t && err.offsetParent !== null && getComputedStyle(err).visibility !== 'hidden' && getComputedStyle(err).display !== 'none'; };
+        authB.addEventListener('click', function(){ setTimeout(function(){ if(errorVisible() && ++nErr >= 2) ayudaContextual('registro', '¿Problemas para crear tu cuenta o entrar? Te ayudo 👋', 'ayudaRegistro'); }, 1500); });
       }
       if(pag === 'miembros.html'){
         var sinPractica = function(){ try{ if(typeof loadProgress !== 'function') return false; var p = loadProgress(); return !p || !(p.sessions || []).length; }catch(e){ return false; } };

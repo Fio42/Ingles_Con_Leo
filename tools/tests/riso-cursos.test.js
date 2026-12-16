@@ -9,7 +9,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'academia-motor.js'), 'utf8') + 
 const abiertos = Object.keys(ctx.M.courses).filter(id => ctx.M.courses[id].open).sort();
 global.window = global; require(path.join(root, 'riso/tutor/conocimiento.js'));
 const K = global.RISO_CONOCIMIENTO, enK = [...new Set(K.temas.filter(t => t.c).map(t => t.c[0]))].sort();
-let ok = 0;
+let ok = 0, ok2 = 0;
 assert.deepStrictEqual(enK, abiertos, 'Riso no conoce todos los cursos publicados: regenera riso/tutor/conocimiento.js'); ok++;
 const S = require(path.join(root, 'riso/riso-saber.js'));
 const preguntas = { 'to-be': 'tienen curso del verbo to be', pronombres: 'hay curso de pronombres', articulos: 'curso de articulos', posesivos: 'quiero aprender los posesivos',
@@ -21,3 +21,16 @@ const temaCurso = {}; K.temas.filter(t => t.c).forEach(t => { temaCurso[t.id] = 
 abiertos.forEach(id => { const q = preguntas[id]; assert(q, 'falta una pregunta de prueba para el curso ' + id); const t = S.cursoPedido(q); assert.strictEqual(temaCurso[t], id, q + ' -> ' + t); ok++; });
 ['diferencia entre will y going to', 'quiero aprender ingles', 'como se dice curso', 'que es el presente perfecto'].forEach(q => { assert.strictEqual(S.cursoPedido(q), null, q); ok++; });
 console.log('riso-cursos: ' + ok + ' ok (' + abiertos.length + ' cursos publicados)');
+// 16 dic 2026 (auditoría externa): siglas, palabras que no son adjetivos y tiempos sin curso.
+{
+  const a = q => (S.aAn(q) || {}).texto || '';
+  [['a MRI o an MRI', /«an MRI»/], ['a FBI agent o an FBI agent', /«an FBI»/], ['a UFO o an UFO', /«a UFO»/], ['a USB o an USB', /«a USB»/],
+   ['a SOS o an SOS', /«an SOS»/], ['a hour o an hour', /«an hour»/], ['a university o an university', /«a university»/], ['a apple o an apple', /«an apple»/]]
+    .forEach(([q, re]) => { assert(re.test(a(q)), q + ' -> ' + a(q)); ok2++; });
+  ['comparativo de cat', 'comparativo de run', 'superlativo de table', 'comparativo de information'].forEach(q => { assert.strictEqual(S.comparativos(q), null, q); ok2++; });
+  [['comparativo de big', /bigger/], ['superlativo de happy', /happiest/], ['comparativo de beautiful', /more beautiful/], ['superlativo de good', /the best/]]
+    .forEach(([q, re]) => { assert(re.test((S.comparativos(q) || {}).texto || ''), q); ok2++; });
+  ['tienen curso de futuro perfecto', 'curso de pasado perfecto', 'quiero aprender el presente perfecto continuo', 'curso de condicionales', 'curso de voz pasiva']
+    .forEach(q => { assert.strictEqual(S.cursoPedido(q), null, q); ok2++; });
+}
+console.log('riso-cursos (siglas, adjetivos, tiempos sin curso): ' + ok2 + ' ok');

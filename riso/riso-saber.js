@@ -592,12 +592,26 @@
   var H_MUDA = /^(hour|hours|honest|honestly|honor|honour|honorable|heir|herb)$/;
   var U_YU = /^(uni|use|usu|ute|uti|ura|uro|eu|ewe|one|once|ufo|uk\b)/;
   function sonidoVocal(w) { w = String(w).toLowerCase(); if (H_MUDA.test(w)) return true; if (/^(one|once)/.test(w)) return false; if (U_YU.test(w)) return false; return /^[aeiou]/.test(w); }
+  // Siglas que se leen letra por letra (16 dic 2026): cuenta el sonido del NOMBRE de la primera letra (an MRI, an FBI, a UFO).
+  var SIGLA_LETRAS = /^(fbi|mri|sos|mba|hr|html|url|sms|ufo|usb|atm|mvp|ceo|cia|ngo|nfl|nba|fm|lcd|suv|cv|pdf|dj|tv|iq|it|id|vip|faq|ny|uk|us|usa|eu|un|mp3|dvd|cd|gps|pc|ai)$/;
+  var SIGLA_PALABRA = /^(nasa|nato|unicef|unesco|fifa|opec|laser|radar|scuba|pin|sim|gif)$/;
+  function siglaDe(q, w) {
+    var m = new RegExp('\\b(' + w + ')\\b', 'i').exec(String(q || '')), orig = m ? m[1] : w;
+    if (SIGLA_PALABRA.test(w)) return null;
+    if ((/^[A-Z0-9]{2,5}$/.test(orig) && !/^(I|A)$/.test(orig)) || SIGLA_LETRAS.test(w)) return w.charAt(0);
+    return null;
+  }
   function aAn(q) {
-    var n = norm(q).replace(/\?/g, ''), m = /\b(?:a|an)\s+([a-z]+)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n) || /\b(?:a|an)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n)
+    var n = norm(q).replace(/\?/g, ''), m = /\b(?:a|an)\s+([a-z0-9]+)(?:\s+[a-z]+)?\s+(?:o|or|u)\s+(?:a|an)\s+([a-z0-9]+)\b/.exec(n) || /\b(?:a|an)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n)
       || /^(?:se dice|es|va|lleva|uso|pongo|como se dice)\s+(?:a|an)\s+([a-z]+)\s*(?:o|or)\s*(?:a|an)?$/.exec(n) || /^(?:lleva|va con|se usa|uso|pongo)\s+(?:a|an)\s+(?:o|u)\s+(?:a|an)\s+(?:con|en|para|antes de)\s+([a-z]+)$/.exec(n);
     if (!m) return null;
     var w = m[1]; if (m[2] && m[2] !== m[1]) return null;
     if (!/^[a-z]{2,}$/.test(w) || /^(a|an|the|o|or)$/.test(w)) return null;
+    var sig = siglaDe(q, w);
+    if (sig) {
+      var anS = /^[aefhilmnorsx]$/.test(sig), W = w.toUpperCase();
+      return { texto: 'Se dice «' + (anS ? 'an' : 'a') + ' ' + W + '». ' + W + ' se lee letra por letra y la primera letra, «' + sig.toUpperCase() + '», se pronuncia ' + (anS ? 'con sonido de vocal (' + ({ a: 'ei', e: 'i', f: 'ef', h: 'eich', i: 'ai', l: 'el', m: 'em', n: 'en', o: 'ou', r: 'ar', s: 'es', x: 'ex' }[sig]) + ')' : 'con sonido de consonante' + (sig === 'u' ? ' («yu»)' : '')) + '. La regla: «an» va antes de un SONIDO de vocal y «a» antes de un sonido de consonante; cuenta cómo suena, no cómo se escribe.', tipo: 'a-an', tema: 'a-an' };
+    }
     var an = sonidoVocal(w), art = an ? 'an' : 'a', por;
     if (H_MUDA.test(w)) por = 'En «' + w + '» la h no suena: la palabra empieza con sonido de vocal.';
     else if (/^[aeiou]/.test(w) && !an) por = 'Aunque se escribe con vocal, «' + w + '» empieza con sonido de consonante (' + (/^(one|once)/.test(w) ? '«uan»' : '«iu»') + ').';
@@ -623,12 +637,24 @@
     if (sil === 2 && DOS_ER.test(w)) { var b = /e$/.test(w) ? w : w; return { c: b + (/e$/.test(w) ? 'r' : 'er') + ' (o more ' + w + ')', s: 'the ' + b + (/e$/.test(w) ? 'st' : 'est') + ' (o the most ' + w + ')', regla: 'Algunos adjetivos de dos sílabas aceptan las dos formas.' }; }
     return { c: 'more ' + w, s: 'the most ' + w, regla: 'Adjetivo largo (dos sílabas o más): se usa more y the most delante, sin cambiar la palabra.' };
   }
+  // Adjetivos graduables: lista de los comunes + terminaciones típicas de adjetivo en palabras largas. Si no es seguro, null.
+  var ADJ = ('big small tall short long old young new good bad nice fast slow hot cold warm cool high low rich poor cheap expensive easy hard difficult '
+    + 'happy sad angry busy funny pretty ugly beautiful clean dirty strong weak heavy light dark bright smart clever stupid quiet loud noisy safe dangerous '
+    + 'early late near far close wide narrow thick thin fat deep shallow full empty dry wet sweet sour bitter fresh simple large tiny huge brave kind polite rude '
+    + 'friendly lazy healthy sick crazy lucky busy tidy easy-going interesting boring important famous popular comfortable modern ancient common rare quick slow '
+    + 'great fine bad sure true real free wise calm rough smooth soft tough tight loose sharp flat proud fair cute gentle humble noble mean nervous serious useful '
+    + 'careful honest intelligent expensive delicious tasty spicy salty fancy cozy lonely ready right wrong little much many well badly').split(' ');
+  var ADJ_SET = {}; ADJ.forEach(function (a) { ADJ_SET[a] = 1; });
+  function esAdjetivo(w) {
+    if (ADJ_SET[w] || GRADO_IRR[w]) return true;
+    return w.length >= 7 && /(ful|ous|ive|able|ible|ic|al|less|ish|ent|ant|ary)$/.test(w) && !/(tion|ment|ness|ship|ism)$/.test(w);
+  }
   function comparativos(q) {
     var n = norm(q).replace(/\?/g, '');
     var m = /^(?:cual es |como es |como se hace |dime )?(?:el |la )?(comparativo|superlativo|comparativos|superlativos|comparativo y superlativo|grado comparativo)\s+(?:de|del adjetivo|of)\s+([a-z]+)$/.exec(n);
     if (!m) return null;
     var w = m[2]; if (!/^[a-z]{2,}$/.test(w)) return null;
-    var es = enSet(); if (es && Object.keys(es).length && !es[w] && !GRADO_IRR[w] && !/(y|ful|ous|ive|ent|ant|ic|al|ble|er|ish|less|ing|ed|e|t|d|g|n|l|k|p|m|w|r|h)$/.test(w)) return null;
+    if (!esAdjetivo(w)) return null;   // 16 dic: cat, run, table... no tienen comparativo: no se inventa («catter»)
     var g = gradoAdj(w), cual = m[1];
     var txt = /superlativo/.test(cual) && !/compar/.test(cual) ? 'El superlativo de «' + w + '» es «' + g.s + '».'
       : /comparativo y superlativo|comparativos|superlativos/.test(cual) ? '«' + w + '» → comparativo «' + g.c + '», superlativo «' + g.s + '».'
@@ -662,6 +688,8 @@
     var n = norm(q).replace(/\?/g, '');
     var pide = /\b(curso|cursos|clase|clases|leccion|lecciones|aprender|aprendo|estudiar|estudio|entender|ensenan|ensenen|tienen algo|hay algo)\b/.test(n);
     if (!pide || n.split(' ').length > 12) return null;
+    // Tiempos y temas SIN curso propio (16 dic 2026): nunca se manda al curso de otro tiempo que comparte una palabra.
+    if (/\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|condicional(es)?|conditionals?|voz pasiva|passive|estilo indirecto|reported speech|used to|would)\b/.test(n)) return null;
     if (/\b(diferencia|cuando (uso|se usa)|como se (forma|usa|hace)|que es|por que|ejemplo|significa|traduce|como se dice|corrige|esta bien|mean|means|meaning|what does)\b/.test(n)) return null;
     for (var i = 0; i < CURSO_ALIAS.length; i++) if (CURSO_ALIAS[i][1].test(n)) return CURSO_ALIAS[i][0];
     return null;

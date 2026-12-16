@@ -682,8 +682,16 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   function cargar(extra){ return new Promise(function(ok, ko){ var s = document.createElement('script'); s.src = SRC + extra; s.onload = function(){ ok(); }; s.onerror = function(){ ko(); }; document.body.appendChild(s); }); }
   window.leoCargarDatos = function(){
     if(!prom) prom = cargar('').catch(function(){ return new Promise(function(r){ setTimeout(r, 1500); }).then(function(){ return cargar('&r=1'); }); })
-      .then(function(){ window.__leoDatosListos = true; }, function(){ window.__leoDatosError = true; });
+      .then(function(){ window.__leoDatosListos = true; window.__leoDatosError = false; }, function(){ window.__leoDatosError = true; prom = null; });
     return prom;
+  };
+  /* Sin conexión al descargar data.js (16 dic 2026): el panel de miembro NO sigue sin sus ejercicios; muestra un aviso con
+     «Reintentar» en el mismo lugar de «Preparando tu panel…» y vuelve a intentar. */
+  window.leoErrorDatos = function(reintentar){
+    var g = document.getElementById('gateLoading'); if(!g) return;
+    g.style.display = 'block';
+    g.innerHTML = '<p style="font-weight:700;margin:0 0 6px;">No pudimos cargar tus ejercicios</p><p style="color:var(--ink-faint);margin:0 0 14px;">Revisa tu conexión a internet y vuelve a intentarlo.</p><button type="button" class="btn btn-primary" id="datosReintentar">Reintentar</button>';
+    document.getElementById('datosReintentar').addEventListener('click', function(){ g.innerHTML = '<p style="color:var(--ink-faint);font-weight:600;">Preparando tu panel…</p>'; window.__leoDatosError = false; reintentar(); });
   };
   var conSesion = false;
   try{ for(var i = 0; i < localStorage.length; i++){ if(/^sb-.*-auth-token$/.test(localStorage.key(i))){ conSesion = true; break; } } }catch(e){}
@@ -717,13 +725,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261216t';
+    s.src = 'chatbot.js?v=20261216w';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261216t&r=1';
+        r.src = 'chatbot.js?v=20261216w&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -1041,7 +1049,10 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 
   function unlock(){
     /* El panel de miembro usa los bancos de ejercicios (diagnóstico, errores): se espera a data.js (diferido, ver arriba). */
-    if(!window.__leoDatosListos && !window.__leoDatosError && typeof window.leoCargarDatos === 'function'){ window.leoCargarDatos().then(unlock); return; }
+    if(!window.__leoDatosListos && typeof window.leoCargarDatos === 'function'){
+      if(window.__leoDatosError){ window.leoErrorDatos(unlock); return; }
+      window.leoCargarDatos().then(unlock); return;
+    }
     window.__leoMemberVerified = true; // lo usa Leo AI (app.js) para mostrarse solo a miembros
     hideLoading();
     gate.style.display = 'none';
