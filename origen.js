@@ -92,7 +92,7 @@
     if(LISTA.indexOf(p) < 0) return;
     window.__iclXPCargado = true;
     var s = document.createElement('script');
-    s.src = '/experiencia.js?v=20261214e';
+    s.src = '/experiencia.js?v=20261216a';
     s.defer = true;
     document.head.appendChild(s);
   }catch(e){}
