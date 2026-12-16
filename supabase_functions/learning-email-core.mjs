@@ -61,7 +61,10 @@ export function preparadoBlock(profile, P) {
 }
 
 // Devuelve { kind, html, ctaText?, ctaUrl? } o null. member=false: solo lo que una cuenta gratis puede abrir.
-export function learningBlock(profile, P) {
+// opts.academia (15 dic 2026, APAGADO por defecto): usa también los errores sin corregir de las lecciones de la Academia
+// (learning_profile.academia_dificultades). Se enciende con el secreto EMAILS_ACADEMIA=1 solo después de las lecturas de
+// correos del 18-19 dic, para no mezclar esos experimentos.
+export function learningBlock(profile, P, opts) {
   if (!profile || typeof profile !== 'object') return null
   const member = profile.member === true
   const p = (txt) => `<p class="icl-text" style="${P}">${txt}</p>`
@@ -76,6 +79,20 @@ export function learningBlock(profile, P) {
       html: p(`Notamos que <strong>${esc(d.label)}</strong> te costó un poquito en tus últimas prácticas. Te preparamos ejercicios para reforzar este tema. ¿Te animas?`),
       ctaText: 'Reforzar este tema',
       ctaUrl: url,
+    }
+  }
+  // 1b. Errores sin corregir de las lecciones de la Academia (solo miembros, 3 o más del mismo curso)
+  if (opts && opts.academia && member) {
+    for (const a of profile.academia_dificultades || []) {
+      if (!a || !a.tema || !a.label || (Number(a.errores) || 0) < 3) continue
+      const url = practiceUrl(a.tema)
+      if (!url) continue
+      return {
+        kind: 'academia:' + a.tema,
+        html: p(`En tus lecciones de la Academia, <strong>${esc(a.label)}</strong> te está costando un poquito. Te preparamos un repaso corto de ese tema. ¿Te animas?`),
+        ctaText: 'Repasar este tema',
+        ctaUrl: url,
+      }
     }
   }
   // 2. Curso empezado sin terminar

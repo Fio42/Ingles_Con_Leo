@@ -19,8 +19,9 @@ for (const tema of K.temas) {
   for (const tp in topics) { const b = norm(tp); const s = b.filter(x => a.has(x)).length / Math.max(b.length, 1); if (s > bs) { bs = s; best = tp; } }
   // 16 dic 2026: temas cuyo nombre de ejercicio está fijado a mano. Con las palabras clave nuevas de conocimiento.js, «voz-pasiva»
   // empataba con «Presente simple y "to be"» y ganaba el primero (reglas de la hora y de «is»). Se fija al tema correcto.
-  const FIJOS = { 'voz-pasiva': 'Voz pasiva (presente y pasado simple)' };
+  const FIJOS = { 'voz-pasiva': 'Voz pasiva (presente y pasado simple)', 'present-perfect-vs-past': ['Present Perfect vs Past Simple', 'Presente perfecto o pasado simple: con fecha terminada', 'Presente perfecto: experiencias sin fecha'] };   // 16 dic: curso 18 (Presente perfecto)
   if (FIJOS[tema.id] && topics[FIJOS[tema.id]]) { best = FIJOS[tema.id]; bs = 1; }
+  if (Array.isArray(FIJOS[tema.id])) { best = '__' + tema.id; topics[best] = [].concat.apply([], FIJOS[tema.id].map(x => topics[x] || [])); bs = 1; }   // varios temas de ejercicios para un tema de Riso
   // Solo reglas generales (no la explicación de un ejemplo concreto como «Cats es el plural de cat»).
   const GENERAL = /^(Usamos|En |Para |Con |Cuando |Si |Se usa|Después de|Antes de|Despues de|“[^”]+” (se usa|significa|va|es para|indica)|Despite|Although)/;
   const reglas = bs >= 1 ? topics[best].filter(r => GENERAL.test(r)) : [];

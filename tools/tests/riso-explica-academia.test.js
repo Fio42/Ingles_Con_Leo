@@ -54,7 +54,8 @@ const BASE = { miembro: true, tipo: 'choice', item: ITEM, mine: 'are', right: 'i
     assert(/refuerzoNode\(true\)/.test(before), 'en la rama del segundo fallo (después del refuerzo)');
     const exam = ACJS.indexOf("if(opts.mode === 'exam'){");
     assert(exam > 0 && exam < i && /step\(\); return;/.test(ACJS.slice(exam, exam + 200)), 'el examen vuelve antes de corregir');
-    assert(/academia\.js\?v=20261207[d-z]/.test(fs.readFileSync(path.join(root, 'academia.html'), 'utf8')), 'versión nueva en academia.html');
+    const vAc = (/academia\.js\?v=(\d{8}[a-z])/.exec(fs.readFileSync(path.join(root, 'academia.html'), 'utf8')) || [])[1] || '';
+    assert(vAc >= '20261207d', 'versión nueva en academia.html (la de esta función, 20261207d, o una posterior): ' + vAc);
   });
   await test('academia.js: la revisión con Riso solo vive en las pantallas de RESULTADO (práctica y oficial), nunca en runActivities', ()=>{
     const i0 = ACJS.indexOf('function runActivities('), ra = ACJS.slice(i0, ACJS.indexOf('function finish()', i0) + 200);

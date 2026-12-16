@@ -895,6 +895,7 @@
       // 9 dic 2026: concordancia del verbo to be con el sujeto («they was», «we is», «he were», «I are»). Regla general, no
       // una frase aprendida. Se salta el subjuntivo («if it were», «I wish he were»).
       var r6 = /\b(they|we|you|i|he|she|it)\s+(was|is|are|am|were)\b/.exec(fr);
+      if (r6 && r6[1] === 'i' && r6[2] === 'were' && /\band\s+$/.test(fr.slice(0, r6.index))) r6 = null;   // «My brother and I were»: sujeto plural (16 dic 2026)
       if (r6 && !/\b(if|wish|as if|as though)\s+\w*\s*$/.test(fr.slice(0, r6.index)) && !/\b(as well as|along with|together with|rather than|but not|than)\s+$/.test(fr.slice(0, r6.index))) {   // «He as well as I is ready» (16 dic 2026)
         var sj = r6[1], vbe = r6[2], pas = vbe === 'was' || vbe === 'were';
         var bien6 = sj === 'i' ? (pas ? 'was' : 'am') : /^(he|she|it)$/.test(sj) ? (pas ? 'was' : 'is') : (pas ? 'were' : 'are');
@@ -998,7 +999,10 @@
       if (r1) { var x5 = ix.l.filter(function (x) { return x.e[0] === 5; })[0]; if (x5) { var art = /^[aeiou]/.test(r1[2]) ? 'an' : 'a'; return { texto: 'Casi. Con profesiones se necesita a o an: «' + r1[0].replace(r1[2], art + ' ' + r1[2]).replace(/^./, function (c) { return c.toUpperCase(); }) + '». ' + x5.e[5] + ' Se usa «an» cuando la profesión empieza con sonido de vocal (an engineer, an architect).', ej: [[x5.e[3], x5.e[4]]], tipo: 'libro', n: 5, capitulo: x5.e[1], correcta: x5.e[3] }; } }
       if (/\bhow many years\b/.test(fr) && /\b(have|has)\b/.test(fr)) { var x1 = ix.l.filter(function (x) { return x.e[0] === 1; })[0]; if (x1) return { texto: 'Para preguntar la edad se dice «How old are you?» (o «How old is he?»), no «How many years do you have?». ' + x1.e[5] + ' Y se responde igual: «I\'m 30 years old.»', ej: [['How old are you? I\'m 25.', '¿Cuántos años tienes? Tengo 25.']], tipo: 'libro', n: 1, capitulo: x1.e[1], correcta: 'How old are you?' }; }
     }
+    // 16 dic 2026: un error del libro que es una pregunta («When you arrived?») solo se compara con preguntas: «I was sleeping when you arrived.» está bien.
+    var citaTxt = cita ? cita[1] : raw, esPreg = /\?\s*$/.test(citaTxt.trim()) || (!cita && /^\W*(what|where|when|who|why|how|do|does|did|is|are|was|were|have|has|can|will)\b/i.test(en.join(' ')));
     if (esIngles) ix.l.forEach(function (x) {
+      if (/\?\s*$/.test(x.e[2]) && (!esPreg || en[0] !== x.no[0])) return;
       var pNo = parecido(en, x.no), pSi = parecido(en, x.si);
       var p = Math.max(pNo, pSi);
       // La misma equivocación en otra frase («she have a car» ~ «She have two cats»): están las palabras incorrectas y
@@ -1128,7 +1132,8 @@
     if (pideCorreccion && en.length >= 2 && en.length <= 6) {
       var ben = bigramas(en), hallado = null;
       var PRONF = /^(i|you|he|she|it|we|they)$/;   // «i dont know» no es el error de «He don't know» (9 dic 2026)
-      ix.l.forEach(function (x) { if (!hallado && !salvedadLibro(x.e[0], en.join(' ')) && !(PRONF.test(en[0]) && PRONF.test(x.no[0]) && en[0] !== x.no[0]) && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
+      // 16 dic 2026: la frase tiene que traer TODAS las palabras equivocadas del libro (si son pocas): «I knew her name» no es «a friend that her name».
+      ix.l.forEach(function (x) { if (!hallado && !(x.malas.length && x.malas.length <= 3 && !x.malas.every(function (w) { return en.indexOf(w) >= 0; })) && !salvedadLibro(x.e[0], en.join(' ')) && !(PRONF.test(en[0]) && PRONF.test(x.no[0]) && en[0] !== x.no[0]) && x.bMalos.some(function (b) { return ben.indexOf(b) >= 0 && b.split(' ').every(function (w) { return !/^(is|are|am|was|were|be|the|a|an|to|of|in|on|at|for|i|you|he|she|it|we|they|my|your|this|that|and|or|do|does|did|have|has)$/.test(w); }); })) hallado = x; });
       // 16 dic 2026: un pasado correcto («I saw him leave») no es el error «I haven't saw him» si no hay have/has delante.
       if (hallado && hallado.malas.length && hallado.malas.every(function (w) { return PASADOS[w]; }) && /\b(have|has|haven't|hasn't|havent|hasnt|had)\b/.test(hallado.no.join(' ')) && !/\b(have|has|haven't|hasn't|havent|hasnt|had)\b/.test(en.join(' '))) hallado = null;
       if (hallado) { var eh = hallado.e; return { texto: 'Casi. Lo correcto es «' + eh[3] + '» y no «' + eh[2] + '». ' + eh[5] + (eh[6] ? ' Truco: ' + eh[6] : ''), ej: [[eh[3], eh[4]]], tipo: 'libro', n: eh[0], capitulo: eh[1], correcta: eh[3] }; }

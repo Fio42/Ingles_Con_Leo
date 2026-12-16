@@ -12,7 +12,8 @@ const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
 try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
-const CURSOS = ['futuro', 'should-must'];
+const CURSOS = process.env.LEO_CURSOS ? process.env.LEO_CURSOS.split(',') : ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto'];   // Etapas 5 y 6
+const RX_CURSOS = CURSOS.map(c => c.replace(/-/g, '\\-')).join('|');
 const W = 360;
 
 /* mp3 de silencio para los audios que Leo aun no genero (solo dentro de la prueba) */
@@ -25,7 +26,7 @@ function serve(){
       const u = decodeURIComponent(req.url.split('?')[0]);
       const isPriv = u.startsWith('/private-audio/');
       const p = isPriv ? path.join(root, 'private', 'audio', u.slice(15)) : path.join(root, u);
-      if(isPriv && !fs.existsSync(p) && SILENCIO && /^\/private-audio\/(futuro|should-must)\//.test(u)){ silencios++; rsp.writeHead(200, { 'content-type': 'audio/mpeg' }); return rsp.end(SILENCIO); }
+      if(isPriv && !fs.existsSync(p) && SILENCIO && new RegExp('^/private-audio/(' + RX_CURSOS + ')/').test(u)){ silencios++; rsp.writeHead(200, { 'content-type': 'audio/mpeg' }); return rsp.end(SILENCIO); }
       if(!p.startsWith(root) || (!isPriv && /^\/private\//.test(u)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()){ rsp.writeHead(404); return rsp.end(); }
       rsp.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(rsp);
     }).listen(0, '127.0.0.1', () => res(srv));
@@ -62,19 +63,20 @@ async function until(fn, ms, what){
 (async () => {
   const PGlite = await H.loadPglite();
   if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
-  console.log('Etapa 5 en el navegador a ' + W + ' px (PGlite): FUTURO y SHOULD, MUST y HAVE TO');
+  console.log('Etapa 5 en el navegador a ' + W + ' px (PGlite): ' + CURSOS.join(', '));
   for(const id of CURSOS) if(!fs.existsSync(path.join(root, 'private', 'contenido', id + '.json'))){ require('./omitir.js')('omitida: falta private/contenido/' + id + '.json'); return; }
 
   const db = await H.freshDb(PGlite, []);
   for(const m of ['20261028180000_academia_contenido_protegido.sql', '20261129120000_academia_to_be_gratis.sql']) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(fs.readFileSync(path.join(root, 'private', 'despliegue', 'etapa5', '01_cursos_etapa5_apagados.sql'), 'utf8'));
+  await db.exec(fs.readFileSync(path.join(root, 'private', 'despliegue', 'etapa6', '01_cursos_etapa6_apagados.sql'), 'utf8'));
   const EXAM = {}, BYID = {};
   for(const id of CURSOS){
     await db.exec(fs.readFileSync(path.join(root, 'private', 'seed-academia-contenido-' + id + '.sql'), 'utf8'));
     await db.exec(fs.readFileSync(path.join(root, 'private', 'seed-academia-examen-' + id + '.sql'), 'utf8'));
     EXAM[id] = JSON.parse(fs.readFileSync(path.join(root, 'private', 'academia-examen-' + id + '.json'), 'utf8')).items; BYID[id] = {}; EXAM[id].forEach(b => { BYID[id][b.id] = b; });
   }
-  await db.exec(`update public.academia_courses set max_attempts_day = 8 where course_id in ('futuro', 'should-must')`);
+  await db.exec('update public.academia_courses set max_attempts_day = 8 where course_id in (' + CURSOS.map(c => "'" + c + "'").join(', ') + ')');
   const UID = H.U.a, F = H.U.free;
   let client = H.fakeClient(db, UID, {});
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -125,7 +127,10 @@ async function until(fn, ms, what){
       const tw = await p.evaluate(() => Array.from(document.querySelectorAll('#acRoot .ac-table-wrap')).map(w => w.scrollWidth - w.clientWidth)); tw.forEach(d => ov.push(['tabla de la pantalla ' + (g + 1) + ' (se tendria que deslizar)', d]));
       if(process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, id + '-l' + L + '-p' + (g + 1) + '.png'), fullPage: true });
       audioBtns.push((await p.$$('#acRoot .ac-listen, #acRoot .ac-item-play, #acRoot .ac-cell-play')).length);
-      assert.strictEqual(await p.$('.ac-profe'), null, 'sin grabacion del Profe Leo no aparece su tarjeta');
+      // Con las grabaciones de Leo (private/audio/<curso>/leo/), la primera pantalla de cada lección lleva su tarjeta; sin ellas, ninguna.
+      const conLeo = g === 0 && fs.existsSync(path.join(root, 'private', 'audio', id, 'leo', 'exp-0' + L + '.mp3'));
+      if(conLeo) assert(await p.$('.ac-profe'), 'la tarjeta «Escuchar al Profe Leo» aparece en la primera pantalla de la lección ' + L);
+      else assert.strictEqual(await p.$('.ac-profe'), null, 'sin grabacion del Profe Leo no aparece su tarjeta');
       const btn = await p.$('#acRoot button:text-is("Practicar")') || await p.$('#acRoot button:text-is("Siguiente →")'); if(!btn) break; await btn.click();
     }
     await p.waitForSelector('.ac-card-act');
@@ -166,7 +171,7 @@ async function until(fn, ms, what){
       assert.strictEqual(await N.page.$('a[href="#/curso/' + id + '"]'), null, 'sin enlace');
       await N.page.goto(base + '/academia.html?nube=1#/curso/' + id + '/leccion/1'); await new Promise(r => setTimeout(r, 900));
       assert.strictEqual(await N.page.$('.ac-card-act'), null, 'no se puede estudiar sin canario');
-      assert(!/curso\/(futuro|should-must)/.test(await N.page.evaluate(() => location.hash)), 'vuelve al inicio: ' + await N.page.evaluate(() => location.hash));
+      assert(!new RegExp('curso/(' + RX_CURSOS + ')').test(await N.page.evaluate(() => location.hash)), 'vuelve al inicio: ' + await N.page.evaluate(() => location.hash));
     });
     await N.ctx.close();
 

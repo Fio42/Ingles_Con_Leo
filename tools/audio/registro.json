@@ -14021,5 +14021,5457 @@
    "academia-futuro"
   ],
   "fecha": "2026-12-15"
+ },
+ "8b59fb111ae833": {
+  "texto": "I was working",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz wˈɜːkɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/40ebaf6a56.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8b59fb111ae833.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f73bf674477755": {
+  "texto": "she was working",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː wʌz wˈɜːkɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/2162c8e05d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f73bf674477755.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "edc0960139ff6d": {
+  "texto": "they were working",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wɜː wˈɜːkɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0006592ff4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/edc0960139ff6d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3ceaafc542fc0e": {
+  "texto": "My sister was reading in her room.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪstɚ wʌz ɹˈiːdɪŋ ɪn hɜː ɹˈuːm.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/e85a1bbf6f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3ceaafc542fc0e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "da1a8833d73658": {
+  "texto": "The kids were playing in the yard.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə kˈɪdz wɜː plˈeɪɪŋ ɪnðə jˈɑːɹd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/6501455148.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/da1a8833d73658.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "35d942ef620d2a": {
+  "texto": "making",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "mˈeɪkɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1c5b12b82e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/35d942ef620d2a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.32,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "121ad5247df6f5": {
+  "texto": "running",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɹˈʌnɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f373de02f9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/121ad5247df6f5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "bce393de662f1a": {
+  "texto": "studying",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "stˈʌdiɪŋ",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/dfa0c4638a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bce393de662f1a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b9f27a38c54e77": {
+  "texto": "I am fixing my bike.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪɐm fˈɪksɪŋ maɪ bˈaɪk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0deb279cc9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b9f27a38c54e77.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e76161a57b1d2d": {
+  "texto": "I was fixing my bike.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz fˈɪksɪŋ maɪ bˈaɪk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/e41ce324ce.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e76161a57b1d2d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a0e8f46b557f3a": {
+  "texto": "They are sleeping upstairs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ ɑːɹ slˈiːpɪŋ ʌpstˈɛɹz.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/ccf99de4e6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a0e8f46b557f3a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d0be224de277d9": {
+  "texto": "They were sleeping upstairs.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wɜː slˈiːpɪŋ ʌpstˈɛɹz.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/719a75be39.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d0be224de277d9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "7f89ae8ade95ca": {
+  "texto": "I was waiting for the elevator.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz wˈeɪɾɪŋ fɚðɪ ˈɛlɪvˌeɪɾɚ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0c190d381e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7f89ae8ade95ca.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6c7227e647af8a": {
+  "texto": "They were fixing the fence.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wɜː fˈɪksɪŋ ðə fˈɛns.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/13eb3be948.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6c7227e647af8a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "928f7240940be3": {
+  "texto": "She was cooking pasta for everyone.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː wʌz kˈʊkɪŋ pˈɑːstə fɔːɹ ˈɛvɹɪwˌʌn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/33675c5491.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/928f7240940be3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "9d84760aa45069": {
+  "texto": "I was studying in my room.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz stˈʌdiɪŋ ɪn maɪ ɹˈuːm.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/d14dbeb6de.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9d84760aa45069.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c648fcef0c3fe9": {
+  "texto": "My friends were dancing at the party.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ fɹˈɛndz wɜː dˈænsɪŋ æt ðə pˈɑːɹɾi.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/fd25abdea9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c648fcef0c3fe9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b8bd715eca19fb": {
+  "texto": "It was raining when we got to the beach.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌz ɹˈeɪnɪŋ wɛn wiː ɡɑːt tə ðə bˈiːtʃ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/5044fc4015.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b8bd715eca19fb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3d8157d4647dc2": {
+  "texto": "My brother was sleeping on the sofa.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bɹˈʌðɚ wʌz slˈiːpɪŋ ɔnðə sˈoʊfə.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/3df77eaf05.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3d8157d4647dc2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6da100309c28d4": {
+  "texto": "My parents were watching a scary movie.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ pˈɛɹənts wɜː wˈɑːtʃɪŋ ɐ skˈɛɹi mˈuːvi.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/201dac6166.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6da100309c28d4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "96c7762e6302c0": {
+  "texto": "She was driving home after work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː wʌz dɹˈaɪvɪŋ hˈoʊm ˈæftɚ wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/db98482c2b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/96c7762e6302c0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5cfbee5a5f3f9b": {
+  "texto": "We were waiting for the train.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wɜː wˈeɪɾɪŋ fɚðə tɹˈeɪn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/20a9563f73.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5cfbee5a5f3f9b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c825550a18de41": {
+  "texto": "The neighbors were painting their garage all afternoon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə nˈeɪbɚz wɜː pˈeɪntɪŋ ðɛɹ ɡɚɹˈɑːʒ ˈɔːl ˌæftɚnˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/45eca96d1e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c825550a18de41.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "124b77bd800667": {
+  "texto": "The dogs were barking all night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə dˈɑːɡz wɜː bˈɑːɹkɪŋ ˈɔːl nˈaɪt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/405720ec6a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/124b77bd800667.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "588093d3d302a7": {
+  "texto": "The baby was crying in the car.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə bˈeɪbi wʌz kɹˈaɪɪŋ ɪnðə kˈɑːɹ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a0b80c2797.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/588093d3d302a7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1c1e4b42bca52d": {
+  "texto": "I was not paying attention.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz nˌɑːt pˈeɪɪŋ ɐtˈɛnʃən.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/90949a5f77.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1c1e4b42bca52d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "507b5719631d26": {
+  "texto": "I wasn't paying attention.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈʌznt pˈeɪɪŋ ɐtˈɛnʃən.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/ef870575ba.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/507b5719631d26.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0e3c4c7287eb26": {
+  "texto": "They were not working that day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wɜː nˌɑːt wˈɜːkɪŋ ðæt dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/05467cacae.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0e3c4c7287eb26.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "025e4ed9432aab": {
+  "texto": "They weren't working that day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wˌɜːnt wˈɜːkɪŋ ðæt dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/2d4b4761b2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/025e4ed9432aab.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f52a42336eb561": {
+  "texto": "Was your brother sleeping?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz jʊɹ bɹˈʌðɚ slˈiːpɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/fb07e070d5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f52a42336eb561.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b1041d41c4941d": {
+  "texto": "Were you driving at that time?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wɜː juː dɹˈaɪvɪŋ æt ðæt tˈaɪm?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0637a9a2cc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b1041d41c4941d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5d0aca131e3295": {
+  "texto": "What were you doing at ten?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ æt tˈɛn?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1f9213424c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5d0aca131e3295.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d90a027d860b5d": {
+  "texto": "Where was she going so early?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛɹ wʌz ʃiː ɡˌoʊɪŋ sˌoʊ ˈɜːli?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/687013e949.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d90a027d860b5d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "43fd558a445c5b": {
+  "texto": "Why were they laughing?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪ wɜː ðeɪ lˈæfɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0390522f61.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/43fd558a445c5b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4bad0abe825e05": {
+  "texto": "Were you sleeping?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wɜː juː slˈiːpɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/dfa80ba3a3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4bad0abe825e05.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "fe77cd1ddb29ed": {
+  "texto": "Yes, I was.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪ wʌz.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/4489b3d7af.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fe77cd1ddb29ed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.46,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a27c1ebfac718f": {
+  "texto": "Was it snowing?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz ɪt snˈoʊɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/caf2b704ee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a27c1ebfac718f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "13238f57792dea": {
+  "texto": "No, it wasn't.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, ɪt wˈʌznt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/4c5b30e643.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/13238f57792dea.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "75200721306b5d": {
+  "texto": "Was she crying?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz ʃiː kɹˈaɪɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/64438e4d29.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/75200721306b5d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.39,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e8d7fbee5c3714": {
+  "texto": "I wasn't listening.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈʌznt lˈɪsənɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0b1671e246.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e8d7fbee5c3714.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.61,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "75064b15128cf1": {
+  "texto": "What were you doing?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˈuːɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/e91bc4b05b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/75064b15128cf1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "96899996440409": {
+  "texto": "What were you doing yesterday at five?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ jˈɛstɚdˌeɪ æt fˈaɪv?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/04dd067f41.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/96899996440409.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1de1c924584b4c": {
+  "texto": "We weren't expecting you!",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wˌɜːnt ɛkspˈɛktɪŋ juː!",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/c229e339ec.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1de1c924584b4c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c30f7324266972": {
+  "texto": "Was it raining when you left?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz ɪt ɹˈeɪnɪŋ wɛn juː lˈɛft?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f4ca7681ab.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c30f7324266972.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "69724272d7af73": {
+  "texto": "I wasn't looking at my phone.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wˈʌznt lˈʊkɪŋ æt maɪ fˈoʊn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/39a4251b72.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/69724272d7af73.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "448a0e58d632d4": {
+  "texto": "They weren't working on Monday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wˌɜːnt wˈɜːkɪŋ ˌɔn mˈʌndeɪ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/d70fb82a4f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/448a0e58d632d4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "61641c950b517a": {
+  "texto": "Was your friend crying?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz jʊɹ fɹˈɛnd kɹˈaɪɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/de501e164d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/61641c950b517a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2b40a0577a009c": {
+  "texto": "What were they eating?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː ðeɪ ˈiːɾɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/5e15063d24.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2b40a0577a009c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.49,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e71f854ac6a970": {
+  "texto": "We weren't expecting so many guests.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wˌɜːnt ɛkspˈɛktɪŋ sˌoʊ mˈɛni ɡˈɛsts.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/45b1e2f97d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e71f854ac6a970.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2234ac1624d2e9": {
+  "texto": "Was he waiting outside?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz hiː wˈeɪɾɪŋ aʊtsˈaɪd?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f1732f78fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2234ac1624d2e9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "7bc3d616ee73fe": {
+  "texto": "Where were you going last night?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛɹ wɜː juː ɡˌoʊɪŋ lˈæst nˈaɪt?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/4f959ab117.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7bc3d616ee73fe.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "44d44f40d9f9a2": {
+  "texto": "At eight o'clock, I was having breakfast.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "æɾ ˈeɪt əklˈɑːk, aɪ wʌz hˌævɪŋ bɹˈɛkfəst.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/ba891b8c83.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/44d44f40d9f9a2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "90c75c216b9ed1": {
+  "texto": "Yesterday at noon, we were cleaning the garage.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛstɚdˌeɪ æt nˈuːn, wiː wɜː klˈiːnɪŋ ðə ɡɚɹˈɑːʒ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/3ee7d4a92f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/90c75c216b9ed1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b0bf4720826a0b": {
+  "texto": "It was snowing all night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌz snˈoʊɪŋ ˈɔːl nˈaɪt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a9637188d2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b0bf4720826a0b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a5e9948d058000": {
+  "texto": "She was working on her project all day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "proyecto",
+  "fonemas": "ʃiː wʌz wˈɜːkɪŋ ˌɔn hɜː pɹˈɑːdʒɛkt ˈɔːl dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/93e7cfb80f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a5e9948d058000.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8482ef14b3da91": {
+  "texto": "The sun was shining and the birds were singing.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə sˈʌn wʌz ʃˈaɪnɪŋ ænd ðə bˈɜːdz wɜː sˈɪŋɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/732b149f28.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8482ef14b3da91.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4f6cc18a6c0896": {
+  "texto": "People were walking along the beach.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "pˈiːpəl wɜː wˈɔːkɪŋ ɐlˈɔŋ ðə bˈiːtʃ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/65431936ad.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4f6cc18a6c0896.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "26e525aa59ee6f": {
+  "texto": "She wanted a new bike.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː wˈɔntᵻd ɐ nˈuː bˈaɪk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f7d93e888c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/26e525aa59ee6f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "82509faa54bcaf": {
+  "texto": "We needed more time.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː nˈiːdᵻd mˈɔːɹ tˈaɪm.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/fe7ad4353a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/82509faa54bcaf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d2ccf0b350840c": {
+  "texto": "Yesterday at noon we were eating lunch.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛstɚdˌeɪ æt nˈuːn wiː wɜːɹ ˈiːɾɪŋ lˈʌntʃ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/b82fac4033.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d2ccf0b350840c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8b9d8fba4f2c47": {
+  "texto": "I knew her name.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ nˈuː hɜː nˈeɪm.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/25da159120.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8b9d8fba4f2c47.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "29804dab52a051": {
+  "texto": "It was raining all afternoon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌz ɹˈeɪnɪŋ ˈɔːl ˌæftɚnˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/9e83505c4f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/29804dab52a051.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2a2d0d06de531e": {
+  "texto": "At nine I was driving to work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "æt nˈaɪn aɪ wʌz dɹˈaɪvɪŋ tə wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/c37bedb522.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2a2d0d06de531e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "ad7d310811249c": {
+  "texto": "It was snowing all morning.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌz snˈoʊɪŋ ˈɔːl mˈɔːɹnɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/cb883e5051.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ad7d310811249c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "88228ea38852f1": {
+  "texto": "We were sitting in the garden after lunch.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wɜː sˈɪɾɪŋ ɪnðə ɡˈɑːɹdən ˈæftɚ lˈʌntʃ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/c0f67578f8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/88228ea38852f1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "13d9a4a3d1aba3": {
+  "texto": "At nine o’clock I was sitting in class.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "æt nˈaɪn əklˈɑːk aɪ wʌz sˈɪɾɪŋ ɪn klˈæs.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1a9489c862.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/13d9a4a3d1aba3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "413aae20eb87d9": {
+  "texto": "It was raining all morning.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌz ɹˈeɪnɪŋ ˈɔːl mˈɔːɹnɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/096a4d0eb4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/413aae20eb87d9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2da2f91cf951e0": {
+  "texto": "She knew the answer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː nˈuː ðɪ ˈænsɚ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/cef18543ad.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2da2f91cf951e0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "442da753b0f04d": {
+  "texto": "Yesterday at five we were playing soccer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛstɚdˌeɪ æt fˈaɪv wiː wɜː plˈeɪɪŋ sˈɑːkɚ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/b759718ec0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/442da753b0f04d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "66a4345866f65c": {
+  "texto": "We were having dinner at eight.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wɜː hˌævɪŋ dˈɪnɚɹ æɾ ˈeɪt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/d4f6887b75.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/66a4345866f65c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "eef142432eef5c": {
+  "texto": "At noon, she was cooking lunch.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "æt nˈuːn, ʃiː wʌz kˈʊkɪŋ lˈʌntʃ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1883ab1481.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eef142432eef5c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "63654db38e0b40": {
+  "texto": "I was taking a shower when the phone rang.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz tˈeɪkɪŋ ɐ ʃˈaʊɚ wɛn ðə fˈoʊn ɹˈæŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/3a50c3dfcc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/63654db38e0b40.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5b651614343a58": {
+  "texto": "We were having lunch when the lights went out.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wɜː hˌævɪŋ lˈʌntʃ wɛn ðə lˈaɪts wɛnt ˈaʊt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/c2b15a33ae.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5b651614343a58.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2172cfb74b0988": {
+  "texto": "While I was walking home, I saw an old friend.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl aɪ wʌz wˈɔːkɪŋ hˈoʊm, aɪ sˈɔː ɐn ˈoʊld fɹˈɛnd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/fd46d65a86.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2172cfb74b0988.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8d299e2c627ddf": {
+  "texto": "My phone rang while I was driving.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ fˈoʊn ɹˈæŋ wˌaɪl aɪ wʌz dɹˈaɪvɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/ba58a6b5ce.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8d299e2c627ddf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0d75042110e732": {
+  "texto": "While I was cooking, my brother was setting the table.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl aɪ wʌz kˈʊkɪŋ, maɪ bɹˈʌðɚ wʌz sˈɛɾɪŋ ðə tˈeɪbəl.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/4b94ebf7c5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0d75042110e732.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.1,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "84090ce71a4787": {
+  "texto": "The kids were swimming while their parents were reading.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə kˈɪdz wɜː swˈɪmɪŋ wˌaɪl ðɛɹ pˈɛɹənts wɜː ɹˈiːdɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/4e8b314154.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/84090ce71a4787.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "91d853be21b1c5": {
+  "texto": "I was reading when he arrived.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz ɹˈiːdɪŋ wɛn hiː ɚɹˈaɪvd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/58ed4f4e21.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/91d853be21b1c5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5c2a8199b7a763": {
+  "texto": "When he arrived, I made coffee.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn hiː ɚɹˈaɪvd, aɪ mˌeɪd kˈɔfi.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/800407f966.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5c2a8199b7a763.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c86442ee27210d": {
+  "texto": "While I was cooking, the doorbell rang.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl aɪ wʌz kˈʊkɪŋ, ðə dˈɔːɹbɛl ɹˈæŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/0728b6c8a5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c86442ee27210d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "77e1df9a5cd754": {
+  "texto": "When I arrived, they were eating.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn aɪ ɚɹˈaɪvd, ðeɪ wɜːɹ ˈiːɾɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1f10f2f2c5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/77e1df9a5cd754.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "66fca5d8deb978": {
+  "texto": "I was walking to school when it started to rain.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz wˈɔːkɪŋ tə skˈuːl wɛn ɪt stˈɑːɹɾᵻd tə ɹˈeɪn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/5f7c16fa34.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/66fca5d8deb978.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0c5569d4cf7428": {
+  "texto": "I was cooking when you called.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz kˈʊkɪŋ wɛn juː kˈɔːld.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/e769b3dfb8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0c5569d4cf7428.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "fb755ccdb12355": {
+  "texto": "While we were talking, it started to rain.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl wiː wɜː tˈɔːkɪŋ, ɪt stˈɑːɹɾᵻd tə ɹˈeɪn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/74edb09932.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fb755ccdb12355.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "927493d4f76c73": {
+  "texto": "What were you doing when the alarm went off?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ wɛn ðɪ ɐlˈɑːɹm wɛnt ˈɔf?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a4a8b98c6c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/927493d4f76c73.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "90c84ea1863750": {
+  "texto": "I was reading a magazine when he arrived.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz ɹˈiːdɪŋ ɐ mˌæɡɐzˈiːn wɛn hiː ɚɹˈaɪvd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/62d96bd60c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/90c84ea1863750.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "cac4b828e9525c": {
+  "texto": "The power went out while we were watching TV.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə pˈaʊɚ wɛnt ˈaʊt wˌaɪl wiː wɜː wˈɑːtʃɪŋ tˌiːvˈiː.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1672c5d5da.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cac4b828e9525c.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene siglas"
+  ],
+  "segundos": 3.07,
+  "aprobado": false,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a7eee26ca79e25": {
+  "texto": "While she was sleeping, someone knocked on the door.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl ʃiː wʌz slˈiːpɪŋ, sˈʌmwʌn nˈɑːkt ɔnðə dˈɔːɹ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/612d67bf7e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a7eee26ca79e25.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.05,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b01c6205140dd0": {
+  "texto": "I saw my teacher when I was buying bread.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː maɪ tˈiːtʃɚ wɛn aɪ wʌz bˈaɪɪŋ bɹˈɛd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/d24ea6ff58.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b01c6205140dd0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "177b84462b78a4": {
+  "texto": "While my parents were shopping, I cleaned the whole house.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "casa",
+  "fonemas": "wˌaɪl maɪ pˈɛɹənts wɜː ʃˈɑːpɪŋ, aɪ klˈiːnd ðə hˈoʊl hˈaʊs.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/cc491a81f8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/177b84462b78a4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b67c08bb68f120": {
+  "texto": "They were playing cards when we arrived.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ wɜː plˈeɪɪŋ kˈɑːɹdz wɛn wiː ɚɹˈaɪvd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/d4910be21b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b67c08bb68f120.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "136546bf81243f": {
+  "texto": "The car broke down while we were driving.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə kˈɑːɹ bɹˈoʊk dˌaʊn wˌaɪl wiː wɜː dɹˈaɪvɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/efec7324eb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/136546bf81243f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b538b396445821": {
+  "texto": "It was a cold night and everyone was sleeping.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt wʌzɐ kˈoʊld nˈaɪt ænd ˈɛvɹɪwˌʌn wʌz slˈiːpɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/b2f9e8297f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b538b396445821.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "40cb5d4e3a5283": {
+  "texto": "Suddenly, a loud noise woke us up.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈʌdənli, ɐ lˈaʊd nˈɔɪz wˈoʊk ˌʌs ˈʌp.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1197b1d3d4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/40cb5d4e3a5283.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5a8d35ee97a6a6": {
+  "texto": "What were you doing when I texted you?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ wɛn aɪ tˈɛkstᵻd juː?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/fb85c16c1f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5a8d35ee97a6a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "ba291856574422": {
+  "texto": "I was waiting for the bus, so I didn't see it.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz wˈeɪɾɪŋ fɚðə bˈʌs, sˌoʊ aɪ dˈɪdnt sˈiː ɪt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/ba862fbc97.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ba291856574422.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6dbd487758f902": {
+  "texto": "No problem, I was just checking on you.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ pɹˈɑːbləm, aɪ wʌz dʒˈʌst tʃˈɛkɪŋ ˈɔn juː.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/7325afa365.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6dbd487758f902.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c06fe1ebc9edfb": {
+  "texto": "The manager was talking to a client when I came in.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈænɪdʒɚ wʌz tˈɔːkɪŋ tʊ ɐ klˈaɪənt wɛn aɪ kˈeɪm ˈɪn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/54c3f14728.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c06fe1ebc9edfb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.12,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "ae72fae6d7c4ab": {
+  "texto": "We weren't using the printer, so we turned it off.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː wˌɜːnt jˈuːzɪŋ ðə pɹˈɪntɚ, sˌoʊ wiː tˈɜːnd ɪɾ ˈɔf.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/1542cf65d6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae72fae6d7c4ab.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5b67afde0faf6a": {
+  "texto": "I was reading when you knocked.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz ɹˈiːdɪŋ wɛn juː nˈɑːkt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/af1a93e88e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5b67afde0faf6a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d5879ac450a899": {
+  "texto": "Were you working yesterday?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wɜː juː wˈɜːkɪŋ jˈɛstɚdˌeɪ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/cd7100d321.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d5879ac450a899.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b73b0ca122523f": {
+  "texto": "While she was singing, the music stopped.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl ʃiː wʌz sˈɪŋɪŋ, ðə mjˈuːzɪk stˈɑːpt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/30ab878fe0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b73b0ca122523f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "774584599bdd2c": {
+  "texto": "Last Sunday at noon, I was visiting my grandparents.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst sˈʌndeɪ æt nˈuːn, aɪ wʌz vˈɪzɪɾɪŋ maɪ ɡɹˈændpɛɹənts.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f57ea3e35d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/774584599bdd2c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.58,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b24ffbb1e3f550": {
+  "texto": "When you called, I was making dinner.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn juː kˈɔːld, aɪ wʌz mˌeɪkɪŋ dˈɪnɚ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/650cc8e7f8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b24ffbb1e3f550.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "09494c71a0b2a7": {
+  "texto": "Last night I was watching a series when my sister called.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst nˈaɪt aɪ wʌz wˈɑːtʃɪŋ ɐ sˈɪɹiz wɛn maɪ sˈɪstɚ kˈɔːld.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a7037ebc1b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/09494c71a0b2a7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.65,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1d859fd5fd8140": {
+  "texto": "The streets were empty and it was getting dark.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə stɹˈiːts wɜːɹ ˈɛmpti ænd ɪt wʌz ɡˌɛɾɪŋ dˈɑːɹk.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/673e95bfc6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1d859fd5fd8140.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.95,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3a37a76ffd60cc": {
+  "texto": "Sorry, I was working, so I missed your message.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɑːɹi, aɪ wʌz wˈɜːkɪŋ, sˌoʊ aɪ mˈɪst jʊɹ mˈɛsɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/04c4a77572.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3a37a76ffd60cc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4985f301d197fa": {
+  "texto": "What were you doing at midnight?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ æt mˈɪdnaɪt?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/9e5005e369.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4985f301d197fa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "048af684b9f020": {
+  "texto": "My neighbors were having a party.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ nˈeɪbɚz wɜː hˌævɪŋ ɐ pˈɑːɹɾi.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/081f9ea184.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/048af684b9f020.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2faa785061e2a9": {
+  "texto": "While I was walking, it started to rain.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌaɪl aɪ wʌz wˈɔːkɪŋ, ɪt stˈɑːɹɾᵻd tə ɹˈeɪn.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/67d7b8cebb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2faa785061e2a9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8dd3564233a119": {
+  "texto": "She wasn't listening.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː wˈʌznt lˈɪsənɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/64b81c588f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8dd3564233a119.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "028b77b9aa764d": {
+  "texto": "Sorry, I was watching the game, so I missed your call.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈɑːɹi, aɪ wʌz wˈɑːtʃɪŋ ðə ɡˈeɪm, sˌoʊ aɪ mˈɪst jʊɹ kˈɔːl.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/cb07ac11c4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/028b77b9aa764d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6fe963bc4c1e13": {
+  "texto": "My friends were waiting outside.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ fɹˈɛndz wɜː wˈeɪɾɪŋ aʊtsˈaɪd.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a45a0dfec5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6fe963bc4c1e13.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "572d8bc337f78e": {
+  "texto": "I have worked",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv wˈɜːkt",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a495efaf76.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/572d8bc337f78e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5cec2a59666a5f": {
+  "texto": "she has worked",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0ce5344623.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5cec2a59666a5f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.37,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e12bff9690ad75": {
+  "texto": "they have worked",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ hæv wˈɜːkt",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/59e7162d89.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e12bff9690ad75.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.39,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "88014e651b98df": {
+  "texto": "I've lost my keys.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv lˈɔst maɪ kˈiːz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a7b6a2367e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/88014e651b98df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "50d7d017fa293a": {
+  "texto": "They've moved to Miami.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪv mˈuːvd tə maɪˈæmi.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/2a624a114b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/50d7d017fa293a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1e702b5a0b3bee": {
+  "texto": "gone",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɡˈɔn",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/473bd3a05f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1e702b5a0b3bee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "58b3b2b4f0444f": {
+  "texto": "seen",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "sˈiːn",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a7a16d6aa5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/58b3b2b4f0444f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "248a0aabbabed7": {
+  "texto": "eaten",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈiːʔn",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/5bb010f2ff.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/248a0aabbabed7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.15,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1fd30f15b3979f": {
+  "texto": "I haven't finished the report.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt fˈɪnɪʃt ðə ɹᵻpˈɔːɹt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/c240dc96f9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1fd30f15b3979f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "70ed4bcd1255d7": {
+  "texto": "Has your brother called?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hɐz jʊɹ bɹˈʌðɚ kˈɔːld?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d2da73e6d3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/70ed4bcd1255d7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d82eedd70221d7": {
+  "texto": "She has lost her wallet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz lˈɔst hɜː wˈɔlɪt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/c887b52e3a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d82eedd70221d7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f02357e899f65b": {
+  "texto": "We have seen this movie.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv sˈiːn ðɪs mˈuːvi.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/25b012acc3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f02357e899f65b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "fe9a4defe0355d": {
+  "texto": "They have eaten all the cookies.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ hæv ˈiːʔn ˈɔːl ðə kˈʊkiz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0c1ae7b287.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fe9a4defe0355d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "22f7b01f253dd0": {
+  "texto": "I've finished my homework.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv fˈɪnɪʃt maɪ hˈoʊmwɜːk.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/353d925538.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/22f7b01f253dd0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d31fbdb894f873": {
+  "texto": "My best friend has moved to Canada.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bˈɛst fɹˈɛnd hɐz mˈuːvd tə kˈænədə.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/8a449b4c35.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d31fbdb894f873.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "dcef960628f113": {
+  "texto": "Have you seen my phone?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː sˈiːn maɪ fˈoʊn?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e03aa373c0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/dcef960628f113.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "47ded3d2b5acf9": {
+  "texto": "My sister has finished college.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪstɚ hɐz fˈɪnɪʃt kˈɑːlɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ef416ca334.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/47ded3d2b5acf9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6e33d60666449e": {
+  "texto": "We have seen that series.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv sˈiːn ðæt sˈɪɹiz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0f093b6936.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6e33d60666449e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "50e795b4dcd81e": {
+  "texto": "My cousins have moved to Texas.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ kˈʌzənz hæv mˈuːvd tə tˈɛksəs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/88a715775e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/50e795b4dcd81e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "41ca53b849b3ab": {
+  "texto": "He has written three books.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː hɐz ɹˈɪʔn θɹˈiː bˈʊks.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e08632b895.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/41ca53b849b3ab.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0eea2a23dd0250": {
+  "texto": "My parents have bought a new car.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ pˈɛɹənts hæv bˈɔːt ɐ nˈuː kˈɑːɹ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/aceb6c75b3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0eea2a23dd0250.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "534bc39310f417": {
+  "texto": "He has broken his arm.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː hɐz bɹˈoʊkən hɪz ˈɑːɹm.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fa7e457270.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/534bc39310f417.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2cc4e05f4775ee": {
+  "texto": "She has taken the bus.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz tˈeɪkən ðə bˈʌs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/bd82a735d0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2cc4e05f4775ee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "91766c244a2d86": {
+  "texto": "I have visited Mexico twice.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv vˈɪzɪɾᵻd mˈɛksɪkˌoʊ twˈaɪs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/adef2746de.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/91766c244a2d86.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "889049ae039d5f": {
+  "texto": "She has worked in a hotel.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt ɪn ɐ hoʊtˈɛl.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d2f6aee574.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/889049ae039d5f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "9c572f8e2cca69": {
+  "texto": "Have you ever eaten sushi?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚɹ ˈiːʔn sˈuːʃi?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/77336815d4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9c572f8e2cca69.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4d38b371eef310": {
+  "texto": "Has your mom ever been on a plane?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hɐz jʊɹ mˈɑːm ˈɛvɚ bˌɪn ˌɔn ɐ plˈeɪn?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/beb77e9e93.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4d38b371eef310.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f1f6b7bb83f956": {
+  "texto": "I have never seen snow.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ sˈiːn snˈoʊ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/8692ec6716.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f1f6b7bb83f956.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a1a87d9132c7b6": {
+  "texto": "We've never played golf.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiːv nˈɛvɚ plˈeɪd ɡˈɑːlf.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ffcc9b6a17.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a1a87d9132c7b6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5484574bbf4717": {
+  "texto": "She has been to Paris.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hˈæzbiːn tə pˈæɹɪs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ac6cb94d66.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5484574bbf4717.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c2a96cbca50a0d": {
+  "texto": "She has gone to Paris.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɡɔn tə pˈæɹɪs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/9e56242d2a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c2a96cbca50a0d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "517d7ee0771061": {
+  "texto": "I have never tried it.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ tɹˈaɪd ɪt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/55652f7014.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/517d7ee0771061.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "eaddf47252bd31": {
+  "texto": "Have you ever eaten tacos?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚɹ ˈiːʔn tˈɑːkoʊz?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0a9de1db88.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eaddf47252bd31.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1724b59ccfd80c": {
+  "texto": "He has been to Rome.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː hˈæzbiːn tə ɹˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/5da423283c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1724b59ccfd80c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "22a6ed17d53bc5": {
+  "texto": "I've never been to Japan.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv nˈɛvɚ bˌɪn tə dʒəpˈæn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/90f94206ad.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/22a6ed17d53bc5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "34eed5d9832e7c": {
+  "texto": "Have you ever tried mango with chili?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ tɹˈaɪd mˈæŋɡoʊ wɪð tʃˈɪli?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/476ddfecbe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/34eed5d9832e7c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5ef9605869b763": {
+  "texto": "My dad has visited ten countries.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ dˈæd hɐz vˈɪzɪɾᵻd tˈɛn kˈʌntɹiz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/33608f471e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5ef9605869b763.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f26df583d4e8e6": {
+  "texto": "¿Alguna vez has montado a caballo? Have you ever ridden a horse?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ælɡˈuːnə vˈɛz hɐz mɔntˈɑːdoʊ ɐ kæbˈæloʊ? hæv juː ˈɛvɚ ɹˈɪdən ɐ hˈɔːɹs?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/75c8d11861.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f26df583d4e8e6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 4.32,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "7f52a525dc4d2b": {
+  "texto": "I have never been to Europe.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ bˌɪn tə jˈʊɹɹəp.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/6bee6888c2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7f52a525dc4d2b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "35a97f7300cdaa": {
+  "texto": "She has traveled a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz tɹˈævəld ɐ lˈɑːt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/633c541043.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/35a97f7300cdaa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "481f82f958c269": {
+  "texto": "Have you ever lost your passport?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ lˈɔst jʊɹ pˈæspɔːɹt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/3656df1a0b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/481f82f958c269.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e523e61f6eaedc": {
+  "texto": "Have you ever drunk coconut water?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ dɹˈʌŋk kˈoʊkənˌʌt wˈɔːɾɚ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a396391c70.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e523e61f6eaedc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8a56dcda086fdc": {
+  "texto": "We have never been to a concert.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv nˈɛvɚ bˌɪn tʊ ɐ kˈɑːnsɚt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0b07648474.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8a56dcda086fdc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6d91ecb62e28ba": {
+  "texto": "Have you ever been to Chile?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ bˌɪn tə tʃˈɪli?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0a0de24351.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6d91ecb62e28ba.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "78d0c11effe673": {
+  "texto": "I've just arrived at the airport.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv dʒˈʌst ɚɹˈaɪvd æt ðɪ ˈɛɹpɔːɹt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/8516a78c29.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/78d0c11effe673.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "90b4b2639933ca": {
+  "texto": "The movie has just started.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə mˈuːvi hɐz dʒˈʌst stˈɑːɹɾᵻd.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fd1d926852.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/90b4b2639933ca.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "398aa1ca0dabd4": {
+  "texto": "We've already paid the bill.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiːv ɔːlɹˌɛdi pˈeɪd ðə bˈɪl.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/261e9c9c48.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/398aa1ca0dabd4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "83c3ac8736fede": {
+  "texto": "She has already left.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɔːlɹˌɛdi lˈɛft.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0613b8c5a6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/83c3ac8736fede.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8321720eaedd09": {
+  "texto": "I haven't called him yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt kˈɔːld hˌɪm jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/1e99733999.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8321720eaedd09.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "04dafdc7d76d2d": {
+  "texto": "Have you finished yet?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː fˈɪnɪʃt jˈɛt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/312da2d0f1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/04dafdc7d76d2d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2c8095a02dbdcc": {
+  "texto": "I already ate.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ ɔːlɹˌɛdi ˈeɪt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/dc048fa9f7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2c8095a02dbdcc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6071d34d84da2c": {
+  "texto": "I've already eaten.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv ɔːlɹˌɛdi ˈiːʔn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e54255123b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6071d34d84da2c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.61,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "afa11cd1eed7be": {
+  "texto": "I haven't finished yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt fˈɪnɪʃt jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/2c6f4475ac.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/afa11cd1eed7be.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "11973b40c10d63": {
+  "texto": "She has just called me.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz dʒˈʌst kˈɔːld mˌiː.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/712d4118c0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/11973b40c10d63.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "58ba72fcb6a649": {
+  "texto": "Have you already eaten?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ɔːlɹˌɛdi ˈiːʔn?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e954ca21ae.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/58ba72fcb6a649.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "20c9cedbd8cf85": {
+  "texto": "I've just had breakfast.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv dʒˈʌst hæd bɹˈɛkfəst.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/298b8eb4a4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/20c9cedbd8cf85.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "332ac467e4bb88": {
+  "texto": "Have you done your homework yet?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː dˈʌn jʊɹ hˈoʊmwɜːk jˈɛt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ecb3da3899.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/332ac467e4bb88.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4ec62292331f9e": {
+  "texto": "She has already booked the hotel.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɔːlɹˌɛdi bˈʊkt ðə hoʊtˈɛl.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/5dd6e526ec.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4ec62292331f9e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5894509d674691": {
+  "texto": "The train has just left.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə tɹˈeɪn hɐz dʒˈʌst lˈɛft.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d4e6e08439.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5894509d674691.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4fab43f4ac1fff": {
+  "texto": "I haven’t read the message yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "leer",
+  "fonemas": "aɪ hˈævənt ɹˈɛd ðə mˈɛsɪdʒ jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fd8e77d0d2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4fab43f4ac1fff.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4b6280421d0544": {
+  "texto": "We have already ordered the food.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv ɔːlɹˌɛdi ˈɔːɹdɚd ðə fˈuːd.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/afe1eb4d75.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4b6280421d0544.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f24d5959803ff2": {
+  "texto": "Has he finished his homework yet?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hɐz hiː fˈɪnɪʃt hɪz hˈoʊmwɜːk jˈɛt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/2f65b065c6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f24d5959803ff2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b88d63e1800301": {
+  "texto": "I haven't packed my suitcase yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt pˈækt maɪ sˈuːtkeɪs jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a4338b408a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b88d63e1800301.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "58e0390afc044d": {
+  "texto": "I have already done my homework.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv ɔːlɹˌɛdi dˈʌn maɪ hˈoʊmwɜːk.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/2ca2060971.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/58e0390afc044d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e6eb9541dfb3aa": {
+  "texto": "We have just finished dinner.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv dʒˈʌst fˈɪnɪʃt dˈɪnɚ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/b7b5e0d512.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e6eb9541dfb3aa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "299ae5581df304": {
+  "texto": "I have lived here for five years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd hˈɪɹ fɔːɹ fˈaɪv jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/a8837e338d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/299ae5581df304.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "7d4b3ca46d97ff": {
+  "texto": "We've known each other for a long time.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiːv nˈoʊn ˈiːtʃ ˈʌðɚ fɚɹə lˈɔŋ tˈaɪm.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/96a73d8159.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7d4b3ca46d97ff.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a84e0637ce176c": {
+  "texto": "She has worked here since 2021.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns tˈuː θˈaʊzənd twˈɛnti wˈʌn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/67d7bd290b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a84e0637ce176c.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.88,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d9faa5b137ee74": {
+  "texto": "He's been sick since Friday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiːz bˌɪn sˈɪk sˈɪns fɹˈaɪdeɪ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d778a9cc6f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d9faa5b137ee74.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "ce074610f033e7": {
+  "texto": "How long have you had this car?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ hæv juː hæd ðɪs kˈɑːɹ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/74ac93e5ce.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ce074610f033e7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "91a177dfca73b7": {
+  "texto": "How long has she been a nurse?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ hɐz ʃiː bˌɪn ɐ nˈɜːs?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e622e61f31.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/91a177dfca73b7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "36dfdff0911e37": {
+  "texto": "I have lived here for two years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd hˈɪɹ fɔːɹ tˈuː jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fcc0b1b1f3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/36dfdff0911e37.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "729837854061ab": {
+  "texto": "I have known him since 2019.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈoʊn hˌɪm sˈɪns tˈuː θˈaʊzənd nˈaɪntiːn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/05eca9173d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/729837854061ab.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.71,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5b022813845d66": {
+  "texto": "I have lived here for three years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd hˈɪɹ fɔːɹ θɹˈiː jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/2c2cd72871.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5b022813845d66.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "47afbac4cb2c01": {
+  "texto": "She has worked here since 2018.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns tˈuː θˈaʊzənd ˈeɪtiːn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/27b488e6a5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/47afbac4cb2c01.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.71,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4eb3b4512eb5f8": {
+  "texto": "I have lived here since 2015.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd hˈɪɹ sˈɪns tˈuː θˈaʊzənd fˈɪftiːn.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/1c32d1080b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4eb3b4512eb5f8.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.81,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c5075506f5cac7": {
+  "texto": "I've lived in this city for six years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv lˈɪvd ɪn ðɪs sˈɪɾi fɔːɹ sˈɪks jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/50615254b1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c5075506f5cac7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.47,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "cdbbd25b7f8f1a": {
+  "texto": "We've been friends since college.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiːv bˌɪn fɹˈɛndz sˈɪns kˈɑːlɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/73edb124cd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cdbbd25b7f8f1a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "faa1f02fc47626": {
+  "texto": "How long have you had your dog?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ hæv juː hæd jʊɹ dˈɑːɡ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fafbb32265.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/faa1f02fc47626.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8a544706ab3e5b": {
+  "texto": "We have lived here since March.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː hæv lˈɪvd hˈɪɹ sˈɪns mˈɑːɹtʃ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/df77b28d8f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8a544706ab3e5b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6a243a0a9b2d90": {
+  "texto": "I have known him for ten years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈoʊn hˌɪm fɔːɹ tˈɛn jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/c8b502b121.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6a243a0a9b2d90.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "82e90f273d9937": {
+  "texto": "She has worked here since 2022.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns tˈuː θˈaʊzənd twˈɛnti tˈuː.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e38ea3cfa6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/82e90f273d9937.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.88,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8e8d57ff56bc64": {
+  "texto": "How long have you studied English?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ hæv juː stˈʌdid ˈɪŋɡlɪʃ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/b3e00fd4bf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8e8d57ff56bc64.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b697dbde6a0919": {
+  "texto": "My grandparents have been married since 1985.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ɡɹˈændpɛɹənts hɐvbɪn mˈæɹid sˈɪns nˈaɪntiːnhˈʌndɹɪd ˈeɪɾi fˈaɪv.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/6bbc7c3d4f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b697dbde6a0919.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 3.86,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "05f3095bedf99e": {
+  "texto": "He has lived in Lima for six months.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː hɐz lˈɪvd ɪn lˈiːmɐ fɔːɹ sˈɪks mˈʌnθs.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ced9cbe67a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/05f3095bedf99e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1f8cb34d39d2bb": {
+  "texto": "How long have you worked here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hˌaʊ lˈɔŋ hæv juː wˈɜːkt hˈɪɹ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/980e9c6ce0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f8cb34d39d2bb.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "e82a075d9e532a": {
+  "texto": "I have seen that movie.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv sˈiːn ðæt mˈuːvi.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/cd4b3e1a4e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e82a075d9e532a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "95f805a8ac60cf": {
+  "texto": "I saw that movie last week.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː ðæt mˈuːvi lˈæst wˈiːk.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/317c00a12a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/95f805a8ac60cf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "6af0828efa85cf": {
+  "texto": "When did you arrive?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn dˈɪd juː ɚɹˈaɪv?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/c7703ea663.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6af0828efa85cf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0fccd5105cb783": {
+  "texto": "When did she start her new job?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn dˈɪd ʃiː stˈɑːɹt hɜː nˈuː dʒˈɑːb?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/5d6d238be8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0fccd5105cb783.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "defd3f0ad7c064": {
+  "texto": "Have you ever been to Cartagena?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ bˌɪn tə kˌɑːɹɾədʒˈiːnə?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e21b140ea6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/defd3f0ad7c064.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "583a3a56149f86": {
+  "texto": "Yes, I went there last summer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪ wɛnt ðɛɹ lˈæst sˈʌmɚ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/353be018ab.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/583a3a56149f86.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5b40a4040600fe": {
+  "texto": "Did you like it?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈɪd juː lˈaɪk ɪt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/156d7ea679.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5b40a4040600fe.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "69f74042f74205": {
+  "texto": "I saw her yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː hɜː jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0bf8419f0f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/69f74042f74205.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.75,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "f79c791558a3ab": {
+  "texto": "When did they buy the house?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "casa",
+  "fonemas": "wˌɛn dˈɪd ðeɪ bˈaɪ ðə hˈaʊs?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ac005cdd68.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f79c791558a3ab.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1f470036177704": {
+  "texto": "She has gone home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz ɡɔn hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/b503c3e03f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f470036177704.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.56,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "236a7e823382e1": {
+  "texto": "I have never ridden a motorcycle.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ ɹˈɪdən ɐ mˈoʊɾɚsˌaɪkəl.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0db168cac6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/236a7e823382e1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3734dfbec0892d": {
+  "texto": "I started this course two weeks ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ stˈɑːɹɾᵻd ðɪs kˈɔːɹs tˈuː wˈiːks ɐɡˈoʊ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/5e4857fe83.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3734dfbec0892d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "0ca73eb82a340f": {
+  "texto": "I have read that book, but I read it a long time ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "leer",
+  "fonemas": "aɪ hæv ɹˈɛd ðæt bˈʊk, bˌʌt aɪ ɹˈɛd ɪɾ ɐ lˈɔŋ tˈaɪm ɐɡˈoʊ.",
+  "corregido": true,
+  "destino": "private/audio/presente-perfecto/dc05f46837.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0ca73eb82a340f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.41,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "630ff6a2bd5f80": {
+  "texto": "When did you start working here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn dˈɪd juː stˈɑːɹt wˈɜːkɪŋ hˈɪɹ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/706087c337.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/630ff6a2bd5f80.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2356de879134c4": {
+  "texto": "I've been to Cusco. I went there in 2022.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv bˌɪn tə kˈʌskoʊ. aɪ wɛnt ðɛɹ ɪn tˈuː θˈaʊzənd twˈɛnti tˈuː.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/4e90e65f52.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2356de879134c4.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 3.86,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "67bb867c862484": {
+  "texto": "I saw your brother yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː jʊɹ bɹˈʌðɚ jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/017b37453f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/67bb867c862484.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3cdd1c37e95858": {
+  "texto": "¿Cuándo llegó tu vuelo? When did your flight arrive?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "kjuːˈændoʊ lˈiːɡoʊ tˈuː vjˈuːəlˌoʊ? wˌɛn dˈɪd jʊɹ flˈaɪt ɚɹˈaɪv?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/9cae1b74f8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3cdd1c37e95858.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d69846df3ddbe9": {
+  "texto": "I moved two years ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ mˈuːvd tˈuː jˈɪɹz ɐɡˈoʊ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/13e4150899.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d69846df3ddbe9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "8e4fc1fc0ae4d5": {
+  "texto": "I have never tried Colombian coffee.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ tɹˈaɪd kəlˈʌmbiən kˈɔfi.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/bd78e44772.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8e4fc1fc0ae4d5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.45,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "45e5e8e6393352": {
+  "texto": "We met in 2015 at a concert.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː mˈɛt ɪn tˈuː θˈaʊzənd fˈɪftiːn æɾə kˈɑːnsɚt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/55dce85139.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/45e5e8e6393352.mp3",
+  "estado": "revisar",
+  "motivos": [
+   "tiene números"
+  ],
+  "segundos": 2.88,
+  "aprobado": false,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b7b97476b25654": {
+  "texto": "I bought these shoes last week.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ bˈɔːt ðiːz ʃˈuːz lˈæst wˈiːk.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/60c18af1be.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b7b97476b25654.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1bd91a2e6d99c9": {
+  "texto": "Was your sister sleeping?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz jʊɹ sˈɪstɚ slˈiːpɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/474430b321.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1bd91a2e6d99c9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.85,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2234b6590088e8": {
+  "texto": "Yes, she was.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, ʃiː wʌz.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/f635068786.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2234b6590088e8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.44,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "d6ac5eafa5c23b": {
+  "texto": "Was your dad driving?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wʌz jʊɹ dˈæd dɹˈaɪvɪŋ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/50df735f42.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d6ac5eafa5c23b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "cdff1413dc77f0": {
+  "texto": "No, he wasn't.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, hiː wˈʌznt.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/a16ba7e175.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cdff1413dc77f0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5a48554428232b": {
+  "texto": "What were you doing there?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɜː juː dˌuːɪŋ ðˈɛɹ?",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/52b3d0868a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5a48554428232b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "9e9eb5e3acfea6": {
+  "texto": "I was cooking when my phone rang.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wʌz kˈʊkɪŋ wɛn maɪ fˈoʊn ɹˈæŋ.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/c3cab029ad.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9e9eb5e3acfea6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "858addbe8b4757": {
+  "texto": "The power went out while we were watching a movie.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə pˈaʊɚ wɛnt ˈaʊt wˌaɪl wiː wɜː wˈɑːtʃɪŋ ɐ mˈuːvi.",
+  "corregido": false,
+  "destino": "private/audio/pasado-continuo/e74f68e85d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/858addbe8b4757.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.98,
+  "aprobado": true,
+  "lotes": [
+   "academia-pasado-continuo"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "cac55663cf7c5e": {
+  "texto": "I haven't finished my essay.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt fˈɪnɪʃt maɪ ˈɛseɪ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/bce0bf20fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cac55663cf7c5e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "7a50c802681f7a": {
+  "texto": "I have never seen a volcano.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈɛvɚ sˈiːn ɐ vɑːlkˈeɪnoʊ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/b831e7322a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7a50c802681f7a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "a9d1e123fb2716": {
+  "texto": "Have you ever ridden a horse?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː ˈɛvɚ ɹˈɪdən ɐ hˈɔːɹs?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/1a052a0ea2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a9d1e123fb2716.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "2dd821066e2ae1": {
+  "texto": "My boss has already gone home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bˈɔs hɐz ɔːlɹˌɛdi ɡɔn hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/457c2e66f1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2dd821066e2ae1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "648b72e64ae78f": {
+  "texto": "Have you finished your lunch yet?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hæv juː fˈɪnɪʃt jʊɹ lˈʌntʃ jˈɛt?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d7e8649b8d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/648b72e64ae78f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "1f2fbfda76447e": {
+  "texto": "I haven't packed yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hˈævənt pˈækt jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/dd3931c490.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f2fbfda76447e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "3af4fa18e4d7c4": {
+  "texto": "I have lived in this city for five years.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd ɪn ðɪs sˈɪɾi fɔːɹ fˈaɪv jˈɪɹz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e91fe4ecf5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3af4fa18e4d7c4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "c0dcfb6d5af991": {
+  "texto": "She has worked here since January.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns dʒˈænjuːˌɛɹi.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/785d75d034.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c0dcfb6d5af991.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "84ad661c1b88d6": {
+  "texto": "I have known her since high school.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv nˈoʊn hɜː sˈɪns hˈaɪ skˈuːl.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/25c3292ffe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/84ad661c1b88d6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "b96cbe4dcfe89e": {
+  "texto": "She has worked here since March.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns mˈɑːɹtʃ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/fbd84aa5f1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b96cbe4dcfe89e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "74490a4b966c6d": {
+  "texto": "I have lived here since last summer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv lˈɪvd hˈɪɹ sˈɪns lˈæst sˈʌmɚ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ceb5c00c66.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/74490a4b966c6d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "01701121ef2f5d": {
+  "texto": "She has worked here since October.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː hɐz wˈɜːkt hˈɪɹ sˈɪns ɑːktˈoʊbɚ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/ea1c008f17.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/01701121ef2f5d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "706c9c989e40bd": {
+  "texto": "My grandparents have been married since the eighties.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ɡɹˈændpɛɹənts hɐvbɪn mˈæɹid sˈɪns ðɪ ˈeɪɾiz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/cfcbd5c6ca.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/706c9c989e40bd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "49203428646f3b": {
+  "texto": "I have seen that new series.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ hæv sˈiːn ðæt nˈuː sˈɪɹiz.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/bf40e8a88c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/49203428646f3b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "716782cc2a86f4": {
+  "texto": "I saw that new series last week.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː ðæt nˈuː sˈɪɹiz lˈæst wˈiːk.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/e6afbd4825.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/716782cc2a86f4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "5ca7cc967c793b": {
+  "texto": "Did you like the food there?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈɪd juː lˈaɪk ðə fˈuːd ðˈɛɹ?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/0a8f2f224b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5ca7cc967c793b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "107c231c4ac0df": {
+  "texto": "I saw her at the mall yesterday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ sˈɔː hɜːɹ æt ðə mˈɔːl jˈɛstɚdˌeɪ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/9ce30469dc.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/107c231c4ac0df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "ba7c3764b4eeed": {
+  "texto": "I've been to Cusco. I went there two years ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪv bˌɪn tə kˈʌskoʊ. aɪ wɛnt ðɛɹ tˈuː jˈɪɹz ɐɡˈoʊ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/cdc5aa0fae.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ba7c3764b4eeed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "608d0863da3375": {
+  "texto": "When did your flight arrive?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn dˈɪd jʊɹ flˈaɪt ɚɹˈaɪv?",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/d5900ea254.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/608d0863da3375.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
+ },
+ "4e77b63132b66f": {
+  "texto": "We met at a concert last spring.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː mˈɛt æɾə kˈɑːnsɚt lˈæst spɹˈɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/presente-perfecto/6404436e52.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4e77b63132b66f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-presente-perfecto"
+  ],
+  "fecha": "2026-12-16"
  }
 }

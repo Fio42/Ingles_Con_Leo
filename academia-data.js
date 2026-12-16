@@ -66,7 +66,11 @@ var ACADEMIA = {
       /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
       { id: 'futuro', title: 'FUTURO', blurb: 'Will y going to: planes, decisiones y promesas.', soon: true, oculto: true },
       /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.', soon: true, oculto: true }
+      { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.', soon: true, oculto: true }
     ]
   },
 
@@ -3697,6 +3701,7 @@ var ACADEMIA = {
       "tagline": "Habla de tus planes, toma decisiones, haz promesas y di lo que va a pasar.",
       "goal": "Al terminar podrás usar will y going to sin errores de forma, decidir cuál de los dos usar en los casos claros, hacer preguntas y negaciones en futuro y contar tus planes.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "will": "Will + verbo",
         "dec": "Decisiones, ofertas y promesas",
@@ -3936,6 +3941,7 @@ var ACADEMIA = {
       "tagline": "Da consejos, explica reglas y di lo que tienes que hacer y lo que no hace falta.",
       "goal": "Al terminar podrás dar y pedir consejos con should, explicar reglas con must y mustn’t, usar have to y has to en afirmativo, negativo y preguntas, y distinguir lo prohibido de lo que no es necesario.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "should": "Should: consejos",
         "must": "Must: reglas",
@@ -4160,6 +4166,484 @@ var ACADEMIA = {
           {
             "id": "x-r6",
             "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'pasado-continuo': {
+      "id": "pasado-continuo",
+      "title": "PASADO CONTINUO: lo que estaba pasando",
+      "name": "PASADO CONTINUO",
+      "short": "Lo que estaba pasando",
+      "nivel": "A2",
+      "tagline": "Cuenta lo que estaba pasando, describe una escena y di qué te interrumpió.",
+      "goal": "Al terminar podrás formar el pasado continuo con was y were, negar y preguntar, hablar de un momento del pasado y combinarlo con el pasado simple usando when y while.",
+      "protected": true,
+      "topics": {
+        "form": "Was / were + -ing",
+        "neg": "Negativo y preguntas",
+        "mom": "Un momento del pasado",
+        "wh": "When y while",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "pc-form",
+          "n": 1,
+          "minutes": 7,
+          "topic": "form",
+          "title": "Was / were + -ing",
+          "summary": "Was o were y el verbo con -ing para contar lo que estaba pasando.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "pc-neg",
+          "n": 2,
+          "minutes": 7,
+          "topic": "neg",
+          "title": "Negativo y preguntas",
+          "summary": "Wasn’t, weren’t y las preguntas con was y were.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "pc-mom",
+          "n": 3,
+          "minutes": 7,
+          "topic": "mom",
+          "title": "Un momento del pasado",
+          "summary": "A una hora exacta, toda la mañana y para describir una escena.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "pc-wh",
+          "n": 4,
+          "minutes": 8,
+          "topic": "wh",
+          "title": "When y while",
+          "summary": "Una acción larga interrumpida por una corta, y dos acciones al mismo tiempo.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "pc-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Contar una historia con el pasado continuo y el pasado simple.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "pasado-continuo-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-f1",
+            "topic": "form"
+          },
+          {
+            "id": "x-f2",
+            "topic": "form"
+          },
+          {
+            "id": "x-f3",
+            "topic": "form"
+          },
+          {
+            "id": "x-f4",
+            "topic": "form"
+          },
+          {
+            "id": "x-f5",
+            "topic": "form"
+          },
+          {
+            "id": "x-f6",
+            "topic": "form"
+          },
+          {
+            "id": "x-n1",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n2",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n3",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n4",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n5",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n6",
+            "topic": "neg"
+          },
+          {
+            "id": "x-m1",
+            "topic": "mom"
+          },
+          {
+            "id": "x-m2",
+            "topic": "mom"
+          },
+          {
+            "id": "x-m3",
+            "topic": "mom"
+          },
+          {
+            "id": "x-m4",
+            "topic": "mom"
+          },
+          {
+            "id": "x-m5",
+            "topic": "mom"
+          },
+          {
+            "id": "x-m6",
+            "topic": "mom"
+          },
+          {
+            "id": "x-w1",
+            "topic": "wh"
+          },
+          {
+            "id": "x-w2",
+            "topic": "wh"
+          },
+          {
+            "id": "x-w3",
+            "topic": "wh"
+          },
+          {
+            "id": "x-w4",
+            "topic": "wh"
+          },
+          {
+            "id": "x-w5",
+            "topic": "wh"
+          },
+          {
+            "id": "x-w6",
+            "topic": "wh"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'presente-perfecto': {
+      "id": "presente-perfecto",
+      "title": "PRESENTE PERFECTO: experiencias y cambios",
+      "name": "PRESENTE PERFECTO",
+      "short": "Experiencias y cambios",
+      "nivel": "A2-B1",
+      "tagline": "Habla de tus experiencias, de lo que acaba de pasar y de lo que empezó antes y sigue hoy.",
+      "goal": "Al terminar podrás formar el presente perfecto con have y has y los participios más usados, hablar de experiencias con ever y never, usar just, already, yet, for y since, y saber cuándo va el pasado simple.",
+      "protected": true,
+      "topics": {
+        "form": "Have / has + participio",
+        "ever": "Experiencias: ever y never",
+        "just": "Just, already y yet",
+        "since": "For y since",
+        "past": "Perfecto o pasado simple"
+      },
+      "lessons": [
+        {
+          "id": "pp-form",
+          "n": 1,
+          "minutes": 8,
+          "topic": "form",
+          "title": "Have / has + participio",
+          "summary": "Have o has y el participio: formas cortas, negativo y preguntas.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "pp-ever",
+          "n": 2,
+          "minutes": 7,
+          "topic": "ever",
+          "title": "Experiencias: ever y never",
+          "summary": "Have you ever...?, never y la diferencia entre been y gone.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "pp-just",
+          "n": 3,
+          "minutes": 8,
+          "topic": "just",
+          "title": "Just, already y yet",
+          "summary": "Lo que acaba de pasar, lo que ya pasó y lo que todavía no.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "pp-since",
+          "n": 4,
+          "minutes": 8,
+          "topic": "since",
+          "title": "For y since",
+          "summary": "Cuánto tiempo lleva algo y desde cuándo; How long...?",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "pp-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "past",
+          "title": "Perfecto o pasado simple",
+          "summary": "Cuando dices cuándo pasó va el pasado simple; todo junto.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "presente-perfecto-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-f1",
+            "topic": "form"
+          },
+          {
+            "id": "x-f2",
+            "topic": "form"
+          },
+          {
+            "id": "x-f3",
+            "topic": "form"
+          },
+          {
+            "id": "x-f4",
+            "topic": "form"
+          },
+          {
+            "id": "x-f5",
+            "topic": "form"
+          },
+          {
+            "id": "x-f6",
+            "topic": "form"
+          },
+          {
+            "id": "x-e1",
+            "topic": "ever"
+          },
+          {
+            "id": "x-e2",
+            "topic": "ever"
+          },
+          {
+            "id": "x-e3",
+            "topic": "ever"
+          },
+          {
+            "id": "x-e4",
+            "topic": "ever"
+          },
+          {
+            "id": "x-e5",
+            "topic": "ever"
+          },
+          {
+            "id": "x-e6",
+            "topic": "ever"
+          },
+          {
+            "id": "x-j1",
+            "topic": "just"
+          },
+          {
+            "id": "x-j2",
+            "topic": "just"
+          },
+          {
+            "id": "x-j3",
+            "topic": "just"
+          },
+          {
+            "id": "x-j4",
+            "topic": "just"
+          },
+          {
+            "id": "x-j5",
+            "topic": "just"
+          },
+          {
+            "id": "x-j6",
+            "topic": "just"
+          },
+          {
+            "id": "x-s1",
+            "topic": "since"
+          },
+          {
+            "id": "x-s2",
+            "topic": "since"
+          },
+          {
+            "id": "x-s3",
+            "topic": "since"
+          },
+          {
+            "id": "x-s4",
+            "topic": "since"
+          },
+          {
+            "id": "x-s5",
+            "topic": "since"
+          },
+          {
+            "id": "x-s6",
+            "topic": "since"
+          },
+          {
+            "id": "x-p1",
+            "topic": "past"
+          },
+          {
+            "id": "x-p2",
+            "topic": "past"
+          },
+          {
+            "id": "x-p3",
+            "topic": "past"
+          },
+          {
+            "id": "x-p4",
+            "topic": "past"
+          },
+          {
+            "id": "x-p5",
+            "topic": "past"
+          },
+          {
+            "id": "x-p6",
+            "topic": "past"
           }
         ]
       }

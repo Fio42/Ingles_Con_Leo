@@ -185,7 +185,7 @@
 <script src="data.js?v=20261224h"></script>
 <script src="temas.js?v=20261211f"></script>
 <script src="sonidos-data.js?v=20261224e"></script>
-<script src="app.js?v=20261231a"></script>
+<script src="app.js?v=20261226a"></script>
 <script src="backend.js?v=20261209c"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -200,13 +200,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261231m';
+    s.src = 'chatbot.js?v=20261231n';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261231m&r=1';
+        r.src = 'chatbot.js?v=20261231n&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -235,7 +235,7 @@
 </script>
 
 <!-- Ingles con Leo 2.0 (scripts) -->
-<script src="v2/v3-art.js?v=20261222b" defer></script>
+<script src="v2/v3-art.js?v=20261226a" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261204k" defer></script>

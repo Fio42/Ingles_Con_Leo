@@ -315,8 +315,9 @@
       porque: 'Después de ' + m[1] + ' va el participio, no el pasado: ' + F.b + ' → ' + F.p + ' → ' + F.pp + '.' }; } }
     // 2) presente perfecto + momento terminado (I have seen him yesterday → I saw him yesterday)
     m = /\b(i|you|we|they|he|she|it)( have| has|'ve|'s) (\w+)\b/.exec(s);
-    if (m && FIN_PASADO.test(s)) { var b2 = baseDe(m[3]); if (b2 && (b2.como === 'participio' || b2.como === 'ambos')) { F = formasDe(b2.v); if (F) return { mal: m[0].trim(), bien: m[1] + ' ' + F.p, t: 'pasado-simple',
-      porque: 'Con un momento terminado del pasado (' + FIN_PASADO.exec(s)[0] + ') se usa el pasado simple, no el presente perfecto.' }; } }
+    var sinDesde = s.replace(/\bsince (last \w+|\w+ \w+ ago)\b/g, ' ');   // since last summer: punto de partida, va bien con el presente perfecto
+    if (m && FIN_PASADO.test(sinDesde)) { var b2 = baseDe(m[3]); if (b2 && (b2.como === 'participio' || b2.como === 'ambos')) { F = formasDe(b2.v); if (F) return { mal: m[0].trim(), bien: m[1] + ' ' + F.p, t: 'pasado-simple',
+      porque: 'Con un momento terminado del pasado (' + FIN_PASADO.exec(sinDesde)[0] + ') se usa el pasado simple, no el presente perfecto.' }; } }
     // 3) did / didn't / does / doesn't / do / don't + verbo conjugado (didn't went, does she works)
     m = /\b(did|didn't|did not|does|doesn't|does not|do|don't|do not)( (i|you|we|they|he|she|it))? (\w+)\b/.exec(s);
     if (m && m[4] !== 'not') { var b3 = baseDe(m[4]); if (b3 && b3.como !== 'base' && b3.v !== m[4] && b3.como !== 'gerundio') return { mal: m[0].trim(), bien: m[0].trim().replace(new RegExp('\\b' + m[4] + '$'), b3.v), t: /^did/.test(m[1]) ? 'pasado-simple' : 'presente-simple',
@@ -354,6 +355,7 @@
       [/\b(i|you|we|they) does\b/, 'does', 'do', 'Con I, you, we y they se usa do; does es solo para he, she e it.', 'presente-simple'],
       [/\b(he|she|it) do\b(?! not| n't)/, 'do', 'does', 'Con he, she e it se usa does.', 'presente-simple']];
     if (!/\b(if|wish|wished|as if|as though|if only)\s+(i|he|she|it)\s+were\b|\bwere (i|he|she|it)\b/.test(s)) for (var k = 0; k < CONC.length; k++) { var mc = CONC[k][0].exec(s); if (mc && /\b(do|does|did|don't|doesn't|didn't|will|won't|would|can|can't|could|should|must|might|may|to|let|make|made|help|helped)\s+$/.test(s.slice(0, mc.index))) mc = null;   // «Does she have to...», «let him go»: el verbo va en forma base (16 dic 2026)
+      if (mc && k === 3 && mc[1] === 'i' && /\band\s*$/.test(s.slice(0, mc.index))) mc = null;   // «My brother and I were»: sujeto plural (16 dic 2026; sin lookbehind por Safari viejo)
       if (mc) return { mal: mc[0], bien: mc[0].replace(new RegExp('\\b' + CONC[k][1] + '$'), CONC[k][2]), t: CONC[k][4], porque: CONC[k][3] }; }
     return null;
   }

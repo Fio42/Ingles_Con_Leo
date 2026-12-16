@@ -411,10 +411,14 @@ test('cada clase del registro carga temas.js, backend.js y app.js (si no, el bot
   const arts = [...new Set(T.TEMAS.filter(t => t.article).map(t => t.article))];
   assert(arts.length >= 9);
   arts.forEach(f=>{
-    const h = fs.readFileSync(path.join(root, f), 'utf8');
+    const h0 = fs.readFileSync(path.join(root, f), 'utf8');
+    // articulo-diferido.js (16 dic, igual que ruta-base): las clases pueden cargar estos scripts en orden despues de la primera
+    // interaccion, listados en data-cargar. Cuenta como cargarlos; el orden de la lista es el orden de carga.
+    const dif = /articulo-diferido\.js\?v=[^"]*" data-cargar="([^"]+)"/.exec(h0);
+    const h = h0 + (dif ? dif[1].split('|').map(x => '<script src="' + x + '"></script>').join('') : '');
     assert(/<script src="temas\.js\?v=/.test(h), f + ' sin temas.js');
     assert(/<script src="backend\.js\?v=/.test(h) && /<script src="app\.js\?v=/.test(h), f + ' sin backend/app');
-    assert(h.indexOf('temas.js') < h.indexOf('app.js?v='), f + ': temas.js debe cargar antes de app.js');
+    assert(h.indexOf('temas.js?v=') < h.indexOf('app.js?v='), f + ': temas.js debe cargar antes de app.js');
   });
 });
 test('glosario: cada entrada que es el glosario de un tema ofrece practicarlo (oculto para visitantes), sin duplicar la clase', ()=>{

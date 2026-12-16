@@ -82,9 +82,10 @@ function existingSentences(exclude){
 }
 
 /* ---------------- Pruebas comunes ---------------- */
+const etapaDe = id => (['pasado-continuo', 'presente-perfecto'].indexOf(id) !== -1 ? '6' : '5');   // carpeta private/despliegue/etapa<N>/
 function pruebas(K, test, opts){
-  const id = K.id, TOPICS = opts.topics;
-  const ETAPA4 = ['futuro', 'should-must'];
+  const id = K.id, TOPICS = opts.topics, ET = etapaDe(id);
+  const ETAPA4 = ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto'];   // Etapas 5 y 6
 
   test('estructura: 5 lecciones de 5 pantallas y 8 ejercicios (4 elegir, relacionar, escribir, error y ordenar; en la 5, escritura libre), 3 frases «vas a poder decir», 30 de práctica y 50 de examen', () => {
     assert.strictEqual(K.lessons.length, 5); assert.deepStrictEqual(K.lessons.map(l => l.activities[0].topic), TOPICS);
@@ -154,10 +155,10 @@ function pruebas(K, test, opts){
       else if(n.split(' ').length >= 4 && /[.?!]$/.test(t)){ const h = EX.hay.find(x => x[1].indexOf(' ' + n + ' ') !== -1); if(h) rep.push(t + ' (' + k + ') ya está dentro de ' + h[0]); } });
     assert.deepStrictEqual(Array.from(new Set(rep)), []);
   });
-  test('los cursos de la Etapa 5 no comparten frases entre sí', () => {
-    const otro = ETAPA4.find(x => x !== id); const O = cargar(otro); if(!O) return;
-    const mine = new Set(allCorrectSentences(K).map(x => norm(x[1])).filter(n => n.split(' ').length >= 3));
-    const rep = allCorrectSentences(O).map(x => x[1]).filter(t => mine.has(norm(t))); assert.deepStrictEqual(rep, []);
+  test('los cursos nuevos (Etapas 5 y 6) no comparten frases entre sí', () => {
+    const mine = new Set(allCorrectSentences(K).map(x => norm(x[1])).filter(n => n.split(' ').length >= 3)); const rep = [];
+    ETAPA4.filter(x => x !== id).forEach(otro => { const O = cargar(otro); if(!O) return; allCorrectSentences(O).map(x => x[1]).filter(t => mine.has(norm(t))).forEach(t => rep.push(otro + ': ' + t)); });
+    assert.deepStrictEqual(rep, []);
   });
 
   /* ---- Audio ---- */
@@ -216,7 +217,9 @@ function pruebas(K, test, opts){
   test('curso de MIEMBROS: APAGADO (preparado) o, después de abrir_en_el_sitio.js, LANZADO; nunca a medias', () => {
     const A = vm.runInNewContext(read('academia-data.js') + ';ACADEMIA');
     const r = A.route.courses.find(x => x.id === id); assert(r, 'en la ruta');
-    const c = A.courses[id]; assert(!c.gratis && !c.demo && !c.vocesLeo, 'solo miembros, sin demo y sin vocesLeo hasta que existan las grabaciones');
+    const c = A.courses[id]; assert(!c.gratis && !c.demo, 'solo miembros, sin demo');
+    const leoDir = priv('audio/' + id + '/leo'); const nLeo = fs.existsSync(leoDir) ? fs.readdirSync(leoDir).filter(f => /^exp-\d+\.mp3$/.test(f)).length : 0;
+    assert.strictEqual(c.vocesLeo || 0, nLeo, 'vocesLeo cuenta exactamente las grabaciones de Leo que existen (' + nLeo + ')');
     assert(!/"correct"|"answer"|"accepted"|"options"|"screens"|"activities"/.test(JSON.stringify(c)), 'el esqueleto publico no trae contenido ni respuestas');
     c.lessons.forEach(l => assert.strictEqual(l.activityIds.length, 8)); assert.strictEqual(c.exam.practiceIds.length, 30);
     const M = vm.runInNewContext(read('academia-motor.js') + ';ACADEMIA_MOTOR'), CU = vm.runInNewContext(read('academia-cursos.js') + ';ACADEMIA_CURSOS');
@@ -238,10 +241,10 @@ function pruebas(K, test, opts){
     }
   });
   test('SQL de despliegue: fila APAGADA y solo miembros; encender solo comentado; nada privado en git', () => {
-    const sql = fs.readFileSync(priv('despliegue/etapa5/01_cursos_etapa5_apagados.sql'), 'utf8'); const code = sql.replace(/^--.*$/mg, '');
+    const sql = fs.readFileSync(priv('despliegue/etapa' + ET + '/01_cursos_etapa' + ET + '_apagados.sql'), 'utf8'); const code = sql.replace(/^--.*$/mg, '');
     assert(new RegExp("values \\('" + id + "', '[^']+', false, true, 80, 15, 3, 3, '[^']+', '\\{\\}'\\)").test(code), 'enabled=false, members_only=true');
     assert(!/enabled\s*=\s*true|drop |delete |truncate |update /i.test(code), 'solo inserta');
-    const on = fs.readFileSync(priv('despliegue/etapa5/03_encender_SOLO_CON_APROBACION_DE_LEO.sql'), 'utf8'); assert.strictEqual(on.replace(/^--.*$/mg, '').trim(), '', 'encender: todo comentado');
+    const on = fs.readFileSync(priv('despliegue/etapa' + ET + '/03_encender_SOLO_CON_APROBACION_DE_LEO.sql'), 'utf8'); assert.strictEqual(on.replace(/^--.*$/mg, '').trim(), '', 'encender: todo comentado');
     assert(fs.existsSync(priv('seed-academia-examen-' + id + '.sql')) && fs.existsSync(priv('seed-academia-contenido-' + id + '.sql')), 'semillas');
     assert(/^private\/$/m.test(read('.gitignore')), 'private/ fuera de git');
     assert(!fs.readdirSync(path.join(root, 'supabase', 'migrations')).some(f => f.indexOf(id.replace(/-/g, '_')) !== -1), 'sin migracion publica nueva (va en private/despliegue)');
@@ -251,7 +254,8 @@ function pruebas(K, test, opts){
     try{
     ['riso/tutor/conocimiento.js', 'riso/tutor/errores.js', 'riso/tutor/riso-tutor.js', 'riso/tutor/diccionario.js', 'riso/riso-saber.js', 'riso/riso-tiempos.js'].forEach(f => require(path.join(root, f)));
     const T = global.window.RisoTiempos, S = global.window.RisoSaber; const bad = [];
-    allCorrectSentences(K).forEach(([k, t]) => { if(!/[.?!]$/.test(t)) return; const q = 'esta bien "' + t + '"?';
+    allCorrectSentences(K).forEach(([k, t0]) => { const t = t0.replace(/\([a-z]+\)\s*/gi, '');   // la pista «(have)» del ejercicio no es parte de la frase del alumno
+      if(!/[.?!]$/.test(t)) return; const q = 'esta bien "' + t + '"?';
       const r = T.responder(q, {}), r2 = S.errorLibro(q);
       if((r && /^Casi/.test(r.texto)) || (r2 && /^(Casi|Tu frase)/.test(r2.texto))) bad.push(t + ' -> ' + ((r && /^Casi/.test(r.texto)) ? r.texto : r2.texto).slice(0, 90)); });
     assert.deepStrictEqual(bad, []);
@@ -269,12 +273,13 @@ function pruebas(K, test, opts){
 
 /* Servidor (PGlite): apagado no entrega nada; encendido, contenido solo para miembros; examen de 15 de 50 */
 async function servidor(id, test){
+  const ET = etapaDe(id);
   const H = require('./academia-pg-helpers.js'); const PGlite = await H.loadPglite();
   if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite (NODE_PATH o LEO_PGLITE_DIR)'); return; }
   const db = await H.freshDb(PGlite, []);
   for(const m of ['20261028180000_academia_contenido_protegido.sql', '20261129120000_academia_to_be_gratis.sql', '20261130120000_academia_curso_pasado_simple.sql', '20261130130000_academia_pasado_simple_gratis.sql']) await db.exec(H.read('supabase/migrations/' + m));
-  await db.exec(fs.readFileSync(priv('despliegue/etapa5/01_cursos_etapa5_apagados.sql'), 'utf8'));
-  await db.exec(fs.readFileSync(priv('despliegue/etapa5/01_cursos_etapa5_apagados.sql'), 'utf8'));   // repetible
+  await db.exec(fs.readFileSync(priv('despliegue/etapa' + ET + '/01_cursos_etapa' + ET + '_apagados.sql'), 'utf8'));
+  await db.exec(fs.readFileSync(priv('despliegue/etapa' + ET + '/01_cursos_etapa' + ET + '_apagados.sql'), 'utf8'));   // repetible
   await db.exec(fs.readFileSync(priv('seed-academia-examen-' + id + '.sql'), 'utf8'));
   await db.exec(fs.readFileSync(priv('seed-academia-contenido-' + id + '.sql'), 'utf8'));
   const call = (uid, sql) => H.asUser(db, uid, () => db.query(sql)).then(r => r.rows[0].r);

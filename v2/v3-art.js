@@ -116,6 +116,8 @@ const COURSE_ART = {
   'comparativos':      {glyph:'-er',  c:'#1C93D6'},
   'futuro':            {glyph:'will', c:'#7A5AF8'},
   'should-must':       {glyph:'must', c:'#E0567A'},
+  'pasado-continuo':   {glyph:'was', c:'#2F9E8F'},
+  'presente-perfecto': {glyph:'have', c:'#D9822B'},
 };
 const SHAPES = {
   circle:'M40 6a34 34 0 1 1 0 68 34 34 0 0 1 0-68Z',

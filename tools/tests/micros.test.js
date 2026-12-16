@@ -47,7 +47,7 @@ test('los ejercicios sin micro siguen siendo los de siempre (solo 234 declaran m
 
 test('fusión de cuantificadores: los ids antiguos siguen existiendo tal cual (enlaces, Writing, Listening, historial)', () => {
   const frozen = {
-    'contables-incontables': { family:'cuantificadores', topics:['Sustantivos contables e incontables'] },
+    'contables-incontables': { family:'cuantificadores', topics:['Sustantivos contables e incontables', 'Contables e incontables: más práctica'] },   // auditoría: solo se SUMÓ una etiqueta (4 ejercicios gratis de nivel medio)
     'much-many': { family:'cuantificadores', topics:['Much / Many', 'Cuantificadores (a lot of / much / many / few / little)'], glossary:'much-vs-many' },
     'little-few': { family:'cuantificadores', topics:['A little / Little / A few / Few'] },
     'some-any': { family:'cuantificadores', topics:['Some / Any', 'Some / Any en frases afirmativas y negativas'] },   // ampliación: solo se SUMÓ una etiqueta

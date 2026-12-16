@@ -37,7 +37,7 @@ test('tema con ejercicios gratis: "Practicar este tema" abre practica.html?skill
   });
 });
 test('tema con clase pero sin ejercicios gratis (todo de Miembros): ofrece la explicacion y NO una practica general', () => {
-  ['pasado-continuo', 'pasado-regulares', 'your-vs-youre'].forEach(id => {   /* there-is-are ya tiene muestra gratis (fase 7) */
+  ['pasado-regulares', 'your-vs-youre'].forEach(id => {   /* there-is-are ya tiene muestra gratis (fase 7); pasado-continuo también (4 de nivel medio) */
     const h = free(id);
     assert(/data-rf="lesson"/.test(h), id + ' debe ofrecer la explicacion');
     assert.strictEqual(practiceLinks(h).length, 0, id + ' no debe ofrecer practica');

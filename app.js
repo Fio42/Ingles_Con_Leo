@@ -7916,7 +7916,7 @@ const DIAG_GRAMMAR_FAMILIES = [
   { id:'presente-simple', label:'Presente simple', re:/presente simple|do \/ does|frecuencia/i, article:'articulo-presente-simple.html' },
   { id:'to-be', label:'Verbo to be', re:/to be|is \/ are/i, article:'articulo-verbo-to-be.html' },
   { id:'pasado', label:'Pasado simple', re:/pasado simple|used to/i, article:'articulo-pasado-simple.html' },
-  { id:'continuo', label:'Presente y pasado continuo', re:/continuo/i, article:'articulo-presente-continuo.html' },
+  { id:'continuo', label:'Presente y pasado continuo', re:/^(?!.*futuro).*continuo/i, article:'articulo-presente-continuo.html' },
   { id:'futuro', label:'Futuro (will y going to)', re:/futuro|going to/i, article:'articulo-will-vs-going-to.html' },
   { id:'relativas', label:'Cláusulas relativas', re:/relativ|whom/i },
   { id:'cuantificadores', label:'Some, any, much y many', re:/some \/ any|much \/ many|little|few|cuantificador|contables|fewer/i },

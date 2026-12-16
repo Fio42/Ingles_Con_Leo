@@ -165,11 +165,11 @@
 <script src="academia-boot.js?v=20261222b"></script>
 <script src="academia-audio.js?v=20261202p"></script>
 <script src="temas.js?v=20261211f"></script>
-<script src="academia-data.js?v=20261224f"></script>
+<script src="academia-data.js?v=20261226a"></script>
 <script src="leo-visual.js?v=20261210b"></script>
-<script src="academia.js?v=20261215a"></script>
+<script src="academia.js?v=20261226a"></script>
 <!-- Ingles con Leo 2.0 (scripts) -->
-<script src="v2/v3-art.js?v=20261222b" defer></script>
+<script src="v2/v3-art.js?v=20261226a" defer></script>
 <script src="v2/v4-icons.js?v=20261213a" defer></script>
 <script src="v2/v3-sound.js?v=20261201a" defer></script>
 <script src="v2/v2-kit.js?v=20261204k" defer></script>
@@ -190,13 +190,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261231m';
+    s.src = 'chatbot.js?v=20261231n';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261231m&r=1';
+        r.src = 'chatbot.js?v=20261231n&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

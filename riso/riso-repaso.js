@@ -14,7 +14,7 @@
   'use strict';
   if (root.RisoRepaso) return;
   var N_ITEMS = 5;
-  var DATA_V = '20261129m';   // la versión de data.js que cargan las páginas (lo comprueba tools/tests/riso-repaso.test.js)
+  var DATA_V = '20261224h';   // la versión de data.js que cargan las páginas (lo comprueba tools/tests/riso-repaso.test.js)
   var ENL = { repaso: 'errores.html?modo=rapido', hoy: 'plan-estudio.html?empezar=1', gratis: 'practica.html', cuenta: 'miembros.html' };
 
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’`´]/g, '\'').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); }

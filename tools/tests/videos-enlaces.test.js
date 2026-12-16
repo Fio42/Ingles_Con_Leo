@@ -39,7 +39,13 @@ test('con «No rastrear» o Global Privacy Control no se guarda el origen, pero 
 });
 test('la página de biografía enlaza todos los videos', () => {
   const h = fs.readFileSync(path.join(root, 'v', 'index.html'), 'utf8');
-  slugs.forEach(s => assert(h.includes('href="/v/' + s + '/"'), s));
+  // Las direcciones cortas extra (alias, columna biografia=no en tools/videos/enlaces.csv) no se repiten en la lista; deben ser pocas y
+  // llevar al mismo destino que otro video que sí está en la lista.
+  const csv = fs.readFileSync(path.join(root, 'tools', 'videos', 'enlaces.csv'), 'utf8').trim().split('\n').slice(1);
+  const alias = new Set(csv.map(l => l.split(',')).filter(c => (c[c.length - 1] || '').trim() === 'no').map(c => c[0]));
+  assert(alias.size <= 3, 'alias: ' + [...alias].join(','));
+  slugs.filter(s => !alias.has(s)).forEach(s => assert(h.includes('href="/v/' + s + '/"'), s));
+  alias.forEach(s => assert(!h.includes('href="/v/' + s + '/"'), 'el alias no se repite: ' + s));
   assert(/noindex/.test(h));
   assert(h.indexOf('class="cta" href="/practica.html?empezar=1"') !== -1 && h.indexOf('class="cta"') < h.indexOf('class="v"'), 'practicar ya, antes de los videos');
 });
