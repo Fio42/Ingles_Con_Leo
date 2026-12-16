@@ -57,6 +57,8 @@ function errors1(sentence, errs){
       if(i === q0 && j < t.length && !BASE.has(t[j])) j = skipAdv(t, subjectEnd(t, j));   // Will you... / What will they...
       const v = t[j];
       if(v === undefined){ if(BASE.has(prev) && prev !== 'be') E1('orden: el verbo va despues de will'); return; }   // respuesta corta: Yes, I will.
+      if(i === q0 && /\?\s*$/.test(sentence) && BASE.has(t[i + 1])) E1('falta el sujeto despues de will');
+      if(i > 0 && BASE.has(prev) && prev !== 'be' && (i !== q0)) E1('falta el sujeto antes de will');
       if(v === 'to') E1('will to'); else if(v === 'going') E1('will y going to juntos'); else if(!BASE.has(v)) E1('despues de will va un verbo base, no ' + v);
       if((t[q0] === 'do' || t[q0] === 'does') && /\?\s*$/.test(sentence)) E1('will con do');
       if(prev === 'not' && t[i - 2] !== 'do' && t[i - 2] !== 'does') E1('not va despues de will');
@@ -112,7 +114,8 @@ const CONTEXTO = { 'e-w5': 'Yes, I will.', 'e-r6': "No, they won't." };
   await test('el oráculo detecta los errores típicos (control del propio oráculo)', () => {
     ['She will goes to the bank.', 'I will to study tonight.', 'Will he comes with us?', 'I going to buy some shoes.', 'She is going to visits her aunt.', 'They are going cook pasta.',
      'I will going to call him.', "It's going rain.", 'Do you will come?', 'He will travels next month.', 'We going to eat out tonight.', 'You is going to love it.',
-     'They will calling you later.', "I don't think it will rains.", 'Are you going to watched the game?', 'Does she going to call?', "My boss won't is in the office tomorrow."]
+     'They will calling you later.', "I don't think it will rains.", 'Are you going to watched the game?', 'Does she going to call?', "My boss won't is in the office tomorrow.",
+     'Will be hot tomorrow?', "I don't think will rain.", 'Will it is hot tomorrow?', "It won't works.", 'It not will work.', "I'm going share mine."]
       .forEach(s => assert(!ok(s), 'debio fallar: ' + s));
     ['She will go to the bank.', "I'll call you later.", 'Will he come with us?', "I'm going to buy some shoes.", 'Are you going to watch the game?', 'Is your brother going to drive?',
      "I don't think it will snow.", 'Yes, I will.', "No, it won't.", "We aren't going to take the car.", "I'm going to the park.", 'What are you going to do?']

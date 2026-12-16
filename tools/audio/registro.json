@@ -13999,5 +13999,27 @@
    "academia-should-must"
   ],
   "fecha": "2026-12-15"
+ },
+ "45e9686342037b": {
+  "texto": "Don’t worry, I'll share mine.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "dˈoʊnt wˈʌɹi, aɪl ʃˈɛɹ mˈaɪn.",
+  "corregido": false,
+  "destino": "private/audio/futuro/567ae071bb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/45e9686342037b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-futuro"
+  ],
+  "fecha": "2026-12-15"
  }
 }

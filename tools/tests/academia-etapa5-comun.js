@@ -193,7 +193,7 @@ function pruebas(K, test, opts){
   });
 
   /* ---- Guion del Profe Leo ---- */
-  test('guion de grabación por partes: una parte por lección (5, la primera pantalla de cada una), de 20 a 60 segundos, con su archivo exacto, y el curso funciona sin las grabaciones', () => {
+  test('guion de grabación por partes: una parte por lección (5, la primera pantalla de cada una), de 15 a 25 segundos (regla de Leo del 16 dic), con su archivo exacto, y el curso funciona sin las grabaciones', () => {
     const G = JSON.parse(fs.readFileSync(priv('grabaciones/' + id + '/guion-' + id + '.json'), 'utf8'));
     assert.strictEqual(G.curso, id); assert.strictEqual(G.items.length, 5); G.items.forEach((it, i) => { assert.strictEqual(it.leccion, K.lessons[i].id); assert.strictEqual(it.pantalla, 1); });
     const md = fs.readFileSync(priv('despliegue/GUION_GRABACION_' + id.toUpperCase().replace(/-/g, '_') + '.md'), 'utf8');
@@ -202,7 +202,7 @@ function pruebas(K, test, opts){
       const L = K.lessons.find(l => l.id === it.leccion); assert(L && L.screens[it.pantalla - 1], it.id + ' pantalla');
       assert.strictEqual(it.id, 'exp-' + String(i + 1).padStart(2, '0')); assert.strictEqual(it.clave, 'leo:' + id + ':' + it.id); assert.strictEqual(it.archivo, id + '/leo/' + it.id + '.mp3');
       assert.strictEqual(L.screens[it.pantalla - 1].title, it.titulo);
-      const seg = it.palabras / 2.0; assert(seg >= 20 && seg <= 60, it.id + ': ' + seg + ' s');
+      const seg = it.palabras / 2.0; assert(seg >= 15 && seg <= 25, it.id + ': ' + seg + ' s (deben ser 15-25 s)');
       assert(!/[—–]/.test(it.texto), 'raya larga ' + it.id);
       assert(md.indexOf(it.id + '.mp3') !== -1, 'el guion nombra ' + it.id + '.mp3');
       // sin grabacion la pantalla no tiene audio (no aparece «Escuchar al Profe Leo»); con grabacion, el mapa la trae

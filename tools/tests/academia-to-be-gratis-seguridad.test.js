@@ -17,7 +17,7 @@ const bank = course => Array.from({ length: 30 }, (_, i) => ({ id: course + '-x'
 
 async function dbBase(PGlite){
   const db = await H.freshDb(PGlite, bank('to-be'));
-  const migs = fs.readdirSync(path.join(H.root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f) && f < '20261129').sort();
+  const migs = fs.readdirSync(path.join(H.root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/learning_profile/.test(f) && !/^20261026120000|^20261027180000/.test(f) && f < '20261129').sort();
   for(const m of migs) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(`update public.academia_courses set enabled = true`);
   for(const b of bank('can')) await db.query('insert into public.academia_exam_items (course_id, id, topic, type, public, answer) values ($1,$2,$3,$4,$5,$6) on conflict do nothing',

@@ -131,4 +131,15 @@ t('«I were happy yesterday» sigue siendo error', () => { const x = T.correccio
 [['esta bien "We are going to eat at home"?', /bien armada/], ['esta bien "You mustn\'t smoke here"?', /prohibido/], ['esta bien "You should see a doctor"', /consejo/], ['esta bien "She has to leave early"', /obligaci/]]
   .forEach(([q, re]) => t('confirma la estructura: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && !/^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
 ['Are you going to come?', 'Is she going to call?', 'What are you going to do?', 'You must be tired', 'He must have left', 'I had to go', 'Should I call her?', 'Do you have to work?', 'Does she have to pay?', 'I will have to leave early', 'They are going to the beach'].forEach(v => t('válida, no se corrige: ' + v, () => { const x = T.responder('esta bien "' + v + '"?', {}); assert.ok(!x || !/^Casi/.test(x.texto), x && x.texto); }));
+// 16 dic 2026 (pedido de Leo): have to completo, afirmativo, negativo, pregunta y pasado
+[["She don't have to pay", /She doesn't have to pay/], ["My brother don't have to study", /doesn't have to study/], ["They doesn't have to pay", /They don't have to pay/],
+ ['Do she have to come?', /Does she have to come/], ['Does they have to come?', /Do they have to come/], ['Last week I must work late', /had to work/],
+ ["I didn't had to pay", /didn't have to pay/], ['Did you had to wait?', /Did you have to wait/], ['I had to worked yesterday', /had to work/]]
+  .forEach(([q, re]) => t('have to, corrige: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && /^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
+[['Have you to go?', /Do you have to go/], ['Has she to work today?', /Does she have to work today/]]
+  .forEach(([q, re]) => t('have to, pregunta antigua sin decir que es error: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && !/^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
+[["I didn't have to pay, esta bien?", /no fue necesario/], ['Did you have to wait? es correcto?', /si fue necesario/], ['I had to work yesterday, esta bien?', /pasado/], ['Do you have to work on Sunday? esta bien?', /pregunta/]]
+  .forEach(([q, re]) => t('have to, confirma: ' + q, () => { const x = T.responder(q, {}); assert.ok(x && !/^Casi/.test(x.texto) && re.test(x.texto), x && x.texto); }));
+['You must be tired', 'I must have left my keys at home', "You don't have to come if you're busy", 'Do I have to pay now?', 'Yesterday I had to work', 'Did she have to leave?']
+  .forEach(v => t('have to, válida, no se corrige: ' + v, () => { const x = T.responder(v, {}); assert.ok(!x || !/^Casi/.test(x.texto), x && x.texto); }));
 console.log(ok + ' ok, ' + mal + ' fallan'); process.exit(mal ? 1 : 0);

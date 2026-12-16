@@ -57,6 +57,7 @@ function errors1(sentence, errs){
       if(v === 'to') E1(x + ' to'); else if(!BASE.has(v)) E1('despues de ' + x + ' va un verbo base, no ' + v);
       if(prev === 'do' || prev === 'does' || prev === 'did' || (prev === 'not' && (t[i - 2] === 'do' || t[i - 2] === 'does')) || ((t[q0] === 'do' || t[q0] === 'does') && isQ)) E1(x + ' con do');
       if(prev === 'not') E1('not va despues de ' + x);
+      if(['am', 'is', 'are', 'was', 'were', 'has', 'have', 'had'].indexOf(prev) !== -1) E1(prev + ' ' + x + ' (el modal va solo)');
     }
     if((x === 'have' || x === 'has' || x === 'had') && next === 'to'){
       const v = t[i + 2];
@@ -73,6 +74,7 @@ function errors1(sentence, errs){
     }
     if((x === 'has' || x === 'have') && i === q0 && isQ && t.indexOf('to') > i) E1(x + ' al principio de la pregunta (se usa do / does)');
     if((x === 'has' || x === 'have') && next === 'not' && t[i + 2] === 'to') E1(x + "n't to");
+    if((x === 'has' || x === 'have') && BASE.has(next) && next !== 'to') E1(x + ' + verbo base sin to');
     if((x === 'am' || x === 'is' || x === 'are') && i === q0 && isQ){ const j = skipAdv(t, subjectEnd(t, i + 1)); if(BASE.has(t[j])) E1(x + ' + sujeto + verbo base'); }
     const ingVerb = w => /ing$/.test(w || '') && (BASE.has(w.slice(0, -3)) || BASE.has(w.slice(0, -3) + 'e') || BASE.has(w.slice(0, -4)) || w === 'having');
     if((SING.has(x) || PLUR.has(x)) && ingVerb(next) && ['am', 'is', 'are', 'was', 'were'].indexOf(prev) === -1) E1(x + ' ' + next + ' sin be');
@@ -109,7 +111,8 @@ const ok = s => errors(s).length === 0;
   await test('el oráculo detecta los errores típicos (control del propio oráculo)', () => {
     ['You should to sleep more.', 'She shoulds see a dentist.', 'Do I should wait here?', 'You must to show your ID.', 'He musts wear a helmet.', 'She must takes the pill.',
      'She have to leave early.', 'Does he has to pay?', 'We have to cleaning the house.', "He don't have to work today.", "She hasn't to pay.", "You don't must touch it.",
-     'I has to go.', 'They has to wait.', 'Do she have to work?', 'Does they have to pay?', 'Have I to bring my passport?', 'You should calls her.', "She doesn't should go.", 'Yes, I does.']
+     'I has to go.', 'They has to wait.', 'Do she have to work?', 'Does they have to pay?', 'Have I to bring my passport?', 'You should calls her.', "She doesn't should go.", 'Yes, I does.',
+     'Every worker has must wear gloves.', 'Every student is must wear the uniform.', 'You are should ask for help.', "She doesn't has to pay.", 'Do we must wait?', 'Do we have bring anything?', "You don't have wait for me.", 'Do I have to brings my passport?', 'Should I to call the doctor?']
       .forEach(s => assert(!ok(s), 'debio fallar: ' + s));
     ['You should sleep more.', 'Should I wait here?', 'You must show your ID.', 'She has to leave early.', 'Does he have to pay?', "He doesn't have to work today.", "You mustn't touch it.",
      'I had to wait for an hour.', 'What should I do?', 'Do you have to work on Saturdays?', 'Yes, he does.', 'should', "don't have to", 'Everyone must leave the building now.']

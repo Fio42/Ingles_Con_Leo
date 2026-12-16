@@ -22,7 +22,7 @@ const fnSrc = async (db) => JSON.stringify((await db.query(`select p.proname, md
   if(!PGlite){ require('./omitir.js')('omitida: falta @electric-sql/pglite'); return; }
   console.log('Pasado simple gratis para cuentas registradas: seguridad en el servidor');
   const db = await H.freshDb(PGlite, []);
-  const migs = fs.readdirSync(path.join(H.root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f) && f < '20261130130000').sort();
+  const migs = fs.readdirSync(path.join(H.root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/learning_profile/.test(f) && !/^20261026120000|^20261027180000/.test(f) && f < '20261130130000').sort();
   for(const m of migs) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(`update public.academia_courses set enabled = true where course_id <> 'pasado-simple'`);
   for(const c of ['pasado-simple', 'can']){

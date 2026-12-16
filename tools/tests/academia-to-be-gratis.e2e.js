@@ -34,7 +34,7 @@ const CAP = process.env.CAP;
   console.log('TO BE completo para cuentas registradas (navegador + PGlite)');
   const exam = []; ['forma', 'afirm', 'neg', 'preg', 'vida'].forEach(t => { for(let i = 1; i <= 6; i++) exam.push({ id: 'e-' + t + i, topic: t, type: 'choice', public: { q: 'Pregunta ' + t + i + ': She ___ here.', options: ['is', 'are'] }, answer: { correct: 'is', why: 'She va con is.' } }); });
   const db = await H.freshDb(PGlite, exam);
-  for(const m of fs.readdirSync(path.join(root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f)).sort()) await db.exec(H.read('supabase/migrations/' + m));
+  for(const m of fs.readdirSync(path.join(root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/learning_profile/.test(f) && !/^20261026120000|^20261027180000/.test(f)).sort()) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(`update public.academia_courses set enabled = true`);
   const q = async (s, p) => (await db.query(s, p)).rows;
   const srv = await serve(), base = 'http://127.0.0.1:' + srv.address().port, browser = await chromium.launch();

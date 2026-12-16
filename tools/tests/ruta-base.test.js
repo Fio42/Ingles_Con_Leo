@@ -177,7 +177,8 @@ test('los 29 ejercicios que ya existían conservan su id y su texto y solo ganar
 });
 
 test('el banco de práctica solo creció en 18 ejercicios (454 -> 472) y en 25 más en la auditoría (-> 497), luego hasta 505 y 12 más el 5 dic 2026 (its/it\'s, there/their/they\'re, borrow/lend -> 517), luego 8 más (have/has y question tags -> 525, y 4 de pasado continuo -> 529, y 4 de contables y 4 de do/does -> 537) y ninguna etiqueta existente cambió de nombre', () => {
-  assert.strictEqual(real.practice.length, 537);
+  // 537 -> 567 entre el 9 y el 12 dic 2026: ejercicios de gramática avanzada aprobados y publicados (DEVLOG: +6 gerundio/infinitivo el 9 dic, +8 futuro perfecto/continuo el 11 dic, banco 559, y los siguientes). Ninguna etiqueta cambió de nombre (lo comprueba abajo).
+  assert.strictEqual(real.practice.length, 567);
   const topics = new Set(real.practice.map(r => r.topic));
   ['Presente simple y "to be"', 'Adverbios de frecuencia (always / usually / sometimes / never)', 'Do / Does', 'Preguntas con Do/Does en presente simple', 'Is / Are (singular y plural)',
     'Verbo "to be": am / is / are', 'Can / Can\'t (habilidad)', 'A / An'].forEach(t => assert.ok(topics.has(t), 'desapareció la etiqueta ' + t));
@@ -216,7 +217,10 @@ test('las clases conectadas corresponden de verdad a su tema y cargan los script
     assert.strictEqual(t.article, w.file, id);
     const h = html(w.file), low = h.toLowerCase();
     w.keys.forEach(k => assert.ok(low.indexOf(k) !== -1, id + ': la clase no menciona "' + k + '"'));
-    assert.ok(/<script src="temas\.js\?v=/.test(h) && /<script src="backend\.js\?v=/.test(h) && /<script src="app\.js\?v=/.test(h), w.file + ' sin los scripts de miembros');
+    // Desde el 8 dic 2026 los artículos pueden cargar estos scripts en diferido (articulo-diferido.js, atributo data-cargar) para mostrar antes el texto.
+    const dif = (/<script[^>]*articulo-diferido\.js[^>]*data-cargar="([^"]*)"/.exec(h) || /<script[^>]*data-cargar="([^"]*)"[^>]*articulo-diferido\.js/.exec(h) || [])[1] || '';
+    const carga = f => new RegExp('<script src="' + f.replace('.', '\\.') + '\\?v=').test(h) || new RegExp('(^|\\|)' + f.replace('.', '\\.') + '\\?v=').test(dif);
+    assert.ok(carga('temas.js') && carga('backend.js') && carga('app.js'), w.file + ' sin los scripts de miembros');
     assert.ok(h.indexOf('temas.js') < h.indexOf('app.js?v='), w.file + ': temas.js antes de app.js');
     assert.ok(h.indexOf('article-body') !== -1, w.file + ': sin article-body');
   });

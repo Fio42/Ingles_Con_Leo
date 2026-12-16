@@ -60,7 +60,7 @@ async function until(fn, ms, what){
 
   const db = await H.freshDb(PGlite, []);
   /* Todas las migraciones reales de la academia, en orden (TO BE gratis, curso 12 y Pasado simple gratis incluidos). */
-  for(const m of fs.readdirSync(path.join(root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/^20261026120000|^20261027180000/.test(f)).sort()) await db.exec(H.read('supabase/migrations/' + m));
+  for(const m of fs.readdirSync(path.join(root, 'supabase/migrations')).filter(f => /academia/.test(f) && !/learning_profile/.test(f) && !/^20261026120000|^20261027180000/.test(f)).sort()) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(`update public.academia_courses set enabled = true where course_id = 'to-be'`);
   { const cj = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pasado-simple.json'), 'utf8')); cj.audio = JSON.parse(fs.readFileSync(path.join(root, 'private', 'contenido', 'pasado-simple.audio.json'), 'utf8'));
     /* Fase 8: las 25 explicaciones grabadas por el Profe Leo (30-nov) ya están en el contenido PROTEGIDO, privadas y firmadas como el resto del audio. */

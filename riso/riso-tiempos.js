@@ -433,7 +433,7 @@
   function modalResp(texto, corr) { var r = { texto: texto, ej: [], tipo: corr ? 'tiempo-correccion' : 'modal', tema: 'modales-obligacion', tiempo: null, ref: REF_MOD.ref, refTexto: REF_MOD.refTexto }; if (corr) r.correccion = corr; return r; }
   function modales(q) {
     var pide = /\b(esta bien|es correcto|esta correcto|is (this|it) correct|se dice asi|corrige|corrigeme)\b/.test(norm(q));
-    var s0 = frase(q); if (!/\b(should|shoulds|must|musts|mustn'?t|shouldn'?t|have to|has to|had to|hasn'?t to|haven'?t to)\b/i.test(s0) || s0.split(' ').length > 14) return null;
+    var s0 = frase(q); if (!/\b(should|shoulds|must|musts|mustn'?t|shouldn'?t|have to|has to|had to|hasn'?t to|haven'?t to|(?:have|has) (?:i|you|we|they|he|she|it) to)\b/i.test(s0) || s0.split(' ').length > 14) return null;
     if (!/\b(i|you|we|they|he|she|it|my|the|your|his|her|our|their|everyone|students|visitors)\b/i.test(s0)) return null;
     var s = ' ' + s0.toLowerCase().replace(/[.!?]+$/, '').replace(/\b(do|does|did|has|have|should|must)nt\b/g, "$1n't") + ' ', m;
     var bien = function (mal, ok) { var c = s0.replace(new RegExp(mal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), ok); c = c.replace(/\bi\b/g, 'I'); return c.charAt(0).toUpperCase() + c.slice(1); };
@@ -445,6 +445,14 @@
     if ((m = /\b(he|she|it|[a-z]+) (hasn't|has not) to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + " doesn't have to") + "». Have to se niega con don't o doesn't: " + m[1] + " doesn't have to.", m[0].trim());
     if ((m = /\b(i|you|we|they) (haven't|have not) to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + " don't have to") + "». Have to se niega con don't o doesn't.", m[0].trim());
     var SING_N = 'mother|father|mom|dad|sister|brother|son|daughter|boss|teacher|friend|aunt|uncle|cousin|wife|husband|grandmother|grandfather|grandma|grandpa|baby|doctor|neighbor|manager|nurse|driver|student';
+    // have to completo (16 dic 2026, pedido de Leo): concordancia de don't/doesn't y do/does, preguntas con have al principio y must en pasado.
+    var SUJ3 = '(?:he|she|it|(?:my|your|his|her|our|their|the) (?:' + SING_N + '))';
+    if ((m = new RegExp('(^|\\s)(' + SUJ3 + ") (don't|do not) have to\\b").exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[2] + " doesn't have to") + "». Con he, she, it (o una sola persona) se usa doesn't have to.", m[0].trim());
+    if ((m = /(^|\s)(i|you|we|they) (doesn't|does not) have to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[2] + " don't have to") + "». Con I, you, we y they se usa don't have to.", m[0].trim());
+    if ((m = new RegExp('^\\s*do (' + SUJ3 + ') have to\\b').exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), 'does ' + m[1] + ' have to') + '». Con he, she, it (o una sola persona) la pregunta empieza con does.', m[0].trim());
+    if ((m = /^\s*does (i|you|we|they) have to\b/.exec(s))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), 'do ' + m[1] + ' have to') + '». Con I, you, we y they la pregunta empieza con do.', m[0].trim());
+    if ((m = /^\s*(have|has) (i|you|we|they|he|she|it) to (\w+)\b/.exec(s))) { var aux = /^(he|she|it)$/.test(m[2]) ? 'does' : 'do'; return modalResp('En el inglés de hoy esta pregunta se hace con ' + aux + ': «' + bien(m[0].trim(), aux + ' ' + m[2] + ' have to ' + m[3]) + '».', m[0].trim()); }
+    if ((m = /\b(yesterday|last (?:night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\w+ ago)\b/.exec(s)) && (m = /\bmust (\w+)\b/.exec(s)) && m[1] !== 'have' && m[1] !== 'be' && baseDe(m[1]) && baseDe(m[1]).como === 'base') return modalResp('Casi. Para una obligación en el pasado se usa had to: «' + bien(m[0], 'had to ' + m[1]) + '». Must no tiene una forma de pasado para esto.', m[0]);
     if ((m = new RegExp('\\b(my|your|his|her|our|their|the) (' + SING_N + ') have to\\b').exec(s)) && !/\b(do|does|did|doesn't|didn't|will|would|can|could|might|may)\s+$/.test(s.slice(0, m.index))) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + ' ' + m[2] + ' has to') + '». Con una sola persona, como he o she, se usa has to.', m[0].trim());
     if ((m = /\b(have|has|had) to (\w+)\b/.exec(s))) { var bh = baseDe(m[2]); if (bh && bh.como !== 'base' && bh.v !== m[2]) return modalResp('Casi. Lo correcto es «' + bien(m[0].trim(), m[1] + ' to ' + bh.v) + '». Después de to el verbo va en forma base.', m[0].trim()); }
     if (!pide) return null;
@@ -455,6 +463,10 @@
     else if ((m = /\b(shouldn't|should not) (\w+)/.exec(s)) && baseDe(m[2]) && baseDe(m[2]).como === 'base') qu = 'shouldn\'t + verbo base: un consejo de no hacerlo';
     else if ((m = /\bshould (\w+)/.exec(s)) && baseDe(m[1]) && baseDe(m[1]).como === 'base') qu = 'should + verbo base: un consejo';
     else if ((m = /\bmust (\w+)/.exec(s)) && baseDe(m[1]) && baseDe(m[1]).como === 'base') qu = 'must + verbo base: una obligación o una regla';
+    else if ((m = /(^|\s)(i|you|we|they|he|she|it) didn't have to (\w+)/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base') qu = 'didn\'t have to + verbo base: no fue necesario (con todas las personas)';
+    else if ((m = /^\s*did (i|you|we|they|he|she|it) have to (\w+)/.exec(s)) && baseDe(m[2]) && baseDe(m[2]).como === 'base') qu = 'did + have to + verbo base: pregunta si fue necesario (con todas las personas)';
+    else if ((m = /^\s*(do|does) (i|you|we|they|he|she|it) have to (\w+)/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base' && (m[1] === 'does') === /^(he|she|it)$/.test(m[2])) qu = m[1] + ' + have to + verbo base: una pregunta sobre una obligación';
+    else if ((m = /(^|\s)(i|you|we|they|he|she|it) had to (\w+)/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base') qu = 'had to + verbo base: una obligación en el pasado (con todas las personas)';
     else if ((m = /(^|\s)(i|you|we|they|he|she|it) (have|has|had) to (\w+)/.exec(s)) && baseDe(m[4]) && baseDe(m[4]).como === 'base' && (m[3] === 'had' || (m[3] === 'has') === /^(he|she|it)$/.test(m[2]))) qu = m[3] + ' to + verbo base: una obligación';
     else if ((m = /^\s*(do|does) (i|you|we|they|he|she|it) have to (\w+)/.exec(s)) && baseDe(m[3]) && baseDe(m[3]).como === 'base' && (m[1] === 'does') === /^(he|she|it)$/.test(m[2])) qu = m[1] + ' + have to + verbo base: una pregunta sobre una obligación';
     if (!qu) return null;
