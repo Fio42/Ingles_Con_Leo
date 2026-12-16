@@ -37,8 +37,8 @@ const COURSES = {
   'comparativos': { tema: 'comparativos', engineTopic: 'Comparativos (-er / more ... than)', level: 'facil', open: true },
   // Etapa 5 (15-dic-2026): cursos de MIEMBROS construidos y APAGADOS. open=false: el sitio no los recomienda hasta que Leo los apruebe.
   // Al lanzarlos: open: true (lo hace private/despliegue/etapa5/abrir_en_el_sitio.js; ver private/despliegue/ETAPA5_LANZAMIENTO.md).
-  'futuro': { tema: 'will-going-to', engineTopic: 'Will vs Going to (futuro)', level: 'medio', open: false },
-  'should-must': { tema: 'modales-obligacion', engineTopic: 'Verbos modales de obligación (must / have to / should)', level: 'medio', open: false },
+  'futuro': { tema: 'will-going-to', engineTopic: 'Will vs Going to (futuro)', level: 'medio', open: true },
+  'should-must': { tema: 'modales-obligacion', engineTopic: 'Verbos modales de obligación (must / have to / should)', level: 'medio', open: true },
   /* Etapa 6 (16 dic 2026): preparados y APAGADOS hasta que Leo los apruebe. */
   'pasado-continuo': { tema: 'pasado-continuo', engineTopic: 'Pasado continuo (was / were + -ing)', level: 'medio', open: false },
   'presente-perfecto': { tema: 'present-perfect-vs-past', engineTopic: 'Present Perfect vs Past Simple', level: 'medio', open: false }

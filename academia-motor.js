@@ -2434,7 +2434,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "will-going-to",
   "engineTopic": "Will vs Going to (futuro)",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "will": "Will + verbo",
    "dec": "Decisiones, ofertas y promesas",
@@ -2607,7 +2607,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "modales-obligacion",
   "engineTopic": "Verbos modales de obligación (must / have to / should)",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "should": "Should: consejos",
    "must": "Must: reglas",

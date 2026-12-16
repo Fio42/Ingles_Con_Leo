@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261231n';
+  var RISO_V = '20261231p';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1047,7 +1047,7 @@
     },
 
     courses: {
-      text:'La academia del Profe Leo tiene la ruta «Fundamentos del inglés», con estos cursos cortos: Pronombres personales, TO BE, Artículos y plurales, Posesivos y demostrativos, There is / There are, Can / Can\'t, Presente simple, Do / Does, In / On / At, Wh-questions, Presente continuo, Pasado simple, Much / Many y Comparativos y superlativos.<br><br>Cada curso tiene lecciones, práctica corregida y una evaluación con insignia. TO BE y Pasado simple son gratis con tu cuenta; los demás son parte de la membresía.',
+      text:'La academia del Profe Leo tiene la ruta «Fundamentos del inglés», con estos cursos cortos: Pronombres personales, TO BE, Artículos y plurales, Posesivos y demostrativos, There is / There are, Can / Can\'t, Presente simple, Do / Does, In / On / At, Wh-questions, Presente continuo, Pasado simple, Much / Many, Comparativos y superlativos, Futuro: will y going to y Should / Must / Have to.<br><br>Cada curso tiene lecciones, práctica corregida y una evaluación con insignia. TO BE y Pasado simple son gratis con tu cuenta; los demás son parte de la membresía.',
       options: function(){
         return [{ label:'Ver la academia →', href: accountPlan() === 'visitante' ? 'academia-de-ingles.html' : 'academia.html' }, { label:'¿Con qué curso empiezo?', to:'pasoCurso' }, { label:'¿Qué es una insignia?', to:'insigniaInfo' }];
       }

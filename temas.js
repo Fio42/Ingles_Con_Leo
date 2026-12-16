@@ -434,7 +434,9 @@ const ACADEMIA_COURSE_BY_TEMA = {
   'in-on-at':       { course:'in-on-at', title:'IN / ON / AT: lugar y tiempo' },
   'pasado-regulares': { course:'pasado-simple', title:'Pasado simple: cuenta lo que pasó', gratis:true },
   'much-many':      { course:'much-many', title:'MUCH / MANY: cuánto y cuántos' },
-  'comparativos':   { course:'comparativos', title:'Comparativos y superlativos: compara y elige' }
+  'comparativos':   { course:'comparativos', title:'Comparativos y superlativos: compara y elige' },
+  'will-going-to': { course:'futuro', title:'FUTURO: will y going to' },
+  'modales-obligacion': { course:'should-must', title:'SHOULD, MUST y HAVE TO: consejos y obligaciones' }
 };
 /* ARTICLE_QUIZ_CATALOG:BEGIN (generado por tools/gen-article-quiz-catalog.js, no editar a mano) */
 const ARTICLE_QUIZ_CATALOG = {

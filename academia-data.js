@@ -63,10 +63,10 @@ var ACADEMIA = {
       { id: 'much-many', title: 'MUCH / MANY', blurb: 'Cuánto y cuántos: cantidades y precios.' },
       /* Etapa 4 (curso 14): lanzado el 4-dic-2026 con autorización de Leo. Solo miembros. */
       { id: 'comparativos', title: 'COMPARATIVOS Y SUPERLATIVOS', blurb: 'Comparar y decir cuál es el mejor.' },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'futuro', title: 'FUTURO', blurb: 'Will y going to: planes, decisiones y promesas.', soon: true, oculto: true },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.', soon: true, oculto: true },
+      /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
+      { id: 'futuro', title: 'FUTURO', blurb: 'Will y going to: planes, decisiones y promesas.' },
+      /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
+      { id: 'should-must', title: 'SHOULD / MUST / HAVE TO', blurb: 'Consejos, reglas y obligaciones.' },
       /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
       { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.', soon: true, oculto: true },
       /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
@@ -4181,6 +4181,7 @@ var ACADEMIA = {
       "tagline": "Cuenta lo que estaba pasando, describe una escena y di qué te interrumpió.",
       "goal": "Al terminar podrás formar el pasado continuo con was y were, negar y preguntar, hablar de un momento del pasado y combinarlo con el pasado simple usando when y while.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "form": "Was / were + -ing",
         "neg": "Negativo y preguntas",
@@ -4420,6 +4421,7 @@ var ACADEMIA = {
       "tagline": "Habla de tus experiencias, de lo que acaba de pasar y de lo que empezó antes y sigue hoy.",
       "goal": "Al terminar podrás formar el presente perfecto con have y has y los participios más usados, hablar de experiencias con ever y never, usar just, already, yet, for y since, y saber cuándo va el pasado simple.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "form": "Have / has + participio",
         "ever": "Experiencias: ever y never",

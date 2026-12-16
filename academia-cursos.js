@@ -71,6 +71,16 @@ var ACADEMIA_CURSOS = {
    "title": "Comparativos y superlativos: compara y elige",
    "open": true,
    "lessons": 5
+  },
+  "futuro": {
+   "title": "FUTURO: will y going to",
+   "open": true,
+   "lessons": 5
+  },
+  "should-must": {
+   "title": "SHOULD, MUST y HAVE TO: consejos y obligaciones",
+   "open": true,
+   "lessons": 5
   }
  }
 };

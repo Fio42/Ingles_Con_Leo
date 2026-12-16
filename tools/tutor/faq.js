@@ -10,7 +10,9 @@
 const APROBADAS_POR_LEO = ['make-do', 'say-tell', 'be-used-to', 'presente-continuo-futuro', 'will-would', 'people', 'the', 'phrasal-verbs', 'sonido-th',
   'presente-perfecto', 'will-going-to', 'comparativos', 'used-to',
   // Aprobadas por Leo el 7 dic 2026 (batería 7 de Riso).
-  'plurales-irregulares', 'preguntas-pasado', 'edad', 'preguntar-hora', 'atender-clientes', 'numeros-basicos', 'pronombres'];
+  'plurales-irregulares', 'preguntas-pasado', 'edad', 'preguntar-hora', 'atender-clientes', 'numeros-basicos', 'pronombres',
+  // Aprobada por Leo el 16 dic 2026 (11:48): ficha de have to.
+  'have-to'];
 const fichas = [
 {"id":"do-does","temas":[["do","does"]],"variantes":["cuando uso do y does","diferencia entre do y does","por que se usa does con she","do o does","cuando se usa does"],"r":"Do y does ayudan al verbo en presente simple para hacer preguntas y negaciones. Usa does con he, she e it (y con un solo nombre: my mom, the store). Usa do con I, you, we y they. Con does, el verbo principal va sin -s.","ej":[["Does she work on Saturdays?","¿Ella trabaja los sábados?"],["They don't live here.","Ellos no viven aquí."]],"ref":"articulo-do-vs-does.html"},
 {"id":"did","temas":[["did"]],"variantes":["cuando se usa did","para que sirve did","did en pasado","como uso did"],"r":"Did es el auxiliar del pasado simple para preguntas y negaciones, con todas las personas. Después de did el verbo vuelve a su forma base: no se dice \"did you went\", sino \"did you go\". Excepción: con el verbo to be no se usa did; se dice \"Were you tired?\" y \"I wasn't there\".","ej":[["Did you call her yesterday?","¿La llamaste ayer?"],["Were you at home?","¿Estabas en casa?"]],"ref":"articulo-did-was-were.html"},
