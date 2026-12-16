@@ -29,7 +29,7 @@
   function esHito(n){ return HITOS.indexOf(n) >= 0 || (n > 100 && n % 50 === 0); }
   var FREE_LIMIT = 6, GUEST_LIMIT = 3, TOPE_EJ = 20;
   // Fase 2 (experiencia de invitados y su transferencia): APAGADA hasta 48 h de funcionamiento estable de la fase 1.
-  var INVITADOS = false;
+  var INVITADOS = true;
 
   /* ---------- Utilidades ---------- */
   // Datos personales SIEMPRE en el espacio de la cuenta (mismo formato que LeoScope: clave@@u:<id>), también en páginas sin app.js
