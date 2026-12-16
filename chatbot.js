@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216y';
+  var RISO_V = '20261216z';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1204,6 +1204,10 @@
       options:[{ label:'¿Por dónde empiezo?', to:'primerosPasos' }, { label:'Aviso de privacidad →', href:'privacidad.html' }]
     },
 
+    lessonHelp: {
+      text:'Si una lección no te queda clara: 1) vuelve a ver la explicación del Profe Leo al inicio de la lección (puedes repetirla las veces que quieras); 2) pregúntame aquí la duda concreta, por ejemplo «¿cuándo uso does?», y te la explico con ejemplos; 3) repite la lección: el avance no se pierde. Si sigue sin quedar claro, escríbele al equipo y el Profe Leo lo revisa.',
+      options:[{ label:'Abrir la academia →', href:'academia.html' }, { label:'Hablar con Soporte', to:'contact' }]
+    },
     /* Ayuda contextual (16 dic 2026): nodos a los que lleva la burbuja pequeña según lo que la persona está haciendo. */
     ayudaContacto: {
       text:'Antes de escribir: muchas dudas tienen respuesta inmediata aquí mismo. ¿Tu mensaje es sobre alguno de estos temas? Si no, sigue con el formulario y el equipo te responde por correo.',

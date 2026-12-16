@@ -135,6 +135,8 @@
     errores: { w: '', f: ['mis errores', 'mis fallos', 'ejercicios que falle', 'ejercicios que he fallado', 'repaso de errores', 'repaso personal'] },   // 9 dic 2026: antes «mis errores» llevaba al diagnóstico
     continuar: { w: '', f: ['pierdo todo', 'se pierde todo', 'si salgo', 'pierdo lo que hice', 'se pierde lo que hice', 'si cierro la pagina', 'pierdo mi progreso', 'donde me quede', 'donde quede', 'continuar donde', 'seguir donde', 'perdi mi avance', 'se borro mi avance'] },
     juego: { w: 'juego juegos rush', f: ['english rush'] },
+    sinAcceso: { w: 'bloqueado bloqueados bloqueada bloqueadas candado', f: ['sigo viendo', 'sigue bloqueado', 'siguen bloqueados', 'no se activo', 'no se activa', 'no tengo acceso', 'no me deja entrar a los cursos', 'no me aparece la membresia', 'sigo sin acceso', 'me sigue pidiendo pagar', 'me pide pagar otra vez'] },   // 16 dic 2026
+    noEntiendo: { w: '', f: ['no entiendo una leccion', 'no entiendo la leccion', 'no entendi la leccion', 'no entiendo el ejercicio', 'no entiendo un ejercicio', 'no entendi el ejercicio', 'no entiendo el tema', 'me cuesta entender la leccion', 'no le entiendo a la leccion', 'si no entiendo una leccion'] },
     apariencia: { w: 'oscuro oscura nocturno claro claridad', f: ['modo oscuro', 'modo noche', 'modo nocturno', 'tema oscuro', 'dark mode', 'modo claro', 'cambiar los colores', 'cambiar el color', 'fondo negro', 'fondo oscuro', 'me molesta la luz', 'pantalla oscura'] },   // 16 dic 2026
     salir: { w: 'logout', f: ['cerrar sesion', 'cierro sesion', 'cierro mi sesion', 'cerrar mi sesion', 'cerrar la sesion', 'salir de mi cuenta', 'salgo de mi cuenta', 'salirme de mi cuenta', 'log out', 'sign out', 'desconectarme'] },
     renovar: { w: 'renueva renovacion renovar renuevan renueve automatico automatica automaticamente recurrente', f: ['cada mes', 'me van a cobrar', 'me cobran cada', 'se cobra solo', 'cobro automatico', 'debito automatico'] },
@@ -172,7 +174,9 @@
   // ---------- 3. Intenciones (la más específica gana) ----------
   // req: grupos que deben cumplirse (en cada grupo basta un concepto). nodo: respuesta oficial de chatbot.js.
   var I = [
-    { id: 'corregido_mal', req: [['corregidoMal']], nodo: 'reportBug', peso: 1 },   // 16 dic 2026: «el ejercicio está mal corregido»
+    { id: 'corregido_mal', req: [['corregidoMal']], nodo: 'reportBug', peso: 1 },
+    { id: 'pagado_sin_acceso', req: [['pago', 'membresia', 'precio'], ['sinAcceso']], nodo: 'paymentIssue', peso: 2 },   // «pagué y sigo viendo los cursos bloqueados»
+    { id: 'no_entiendo_leccion', req: [['noEntiendo']], nodo: 'lessonHelp', peso: 1 },   // 16 dic 2026: «el ejercicio está mal corregido»
     { id: 'apariencia', req: [['apariencia']], nodo: 'darkMode' },
     { id: 'salir', req: [['salir']], nodo: 'logout', peso: 1 },
     { id: 'renovar', req: [['renovar']], nodo: 'renewal', peso: -1 },
@@ -188,7 +192,7 @@
     { id: 'contrasena', req: [['contrasena']], nodo: 'access' },
     { id: 'entrar_academia', req: [['entrar'], ['curso']], nodo: 'enterAcademy', peso: -0.5 },   // «¿cómo entro a la academia?» (16 dic 2026)
     { id: 'carga_audio', req: [['carga'], ['audio']], nodo: 'audioIssue' },
-    { id: 'carga', req: [['carga']], nodo: 'loadIssue' },
+    { id: 'carga', req: [['carga']], nodo: 'loadIssue', peso: 1 },   // «la página no carga los ejercicios» es carga, no un reporte
     { id: 'entrar', req: [['entrar']], nodo: 'access' },
     { id: 'registro', req: [['registro', 'crear'], ['cuenta']], nodo: 'signup' },
     { id: 'registro_gratis', req: [['registro'], ['gratis']], nodo: 'signup' },
