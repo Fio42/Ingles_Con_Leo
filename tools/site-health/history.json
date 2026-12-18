@@ -1,9 +1,8 @@
 {
-  "lastRun": "2026-12-17T17:31:03.483Z",
+  "lastRun": "2026-12-18T17:14:02.931Z",
   "findingKeys": [
     "WARNING|orphan|https://inglesconleo.com/app.html|No se encontró ningún enlace interno hacia esta página durante el rastreo.",
-    "IMPORTANT|lighthouse-bestPractices|https://inglesconleo.com/miembros.html|Lighthouse Best Practices = #/#.",
-    "INFO|lighthouse-meta-pixel|https://inglesconleo.com|Best Practices se calculó sin la cookie de terceros del Meta Pixel (# página(s))."
+    "IMPORTANT|lighthouse-bestPractices|https://inglesconleo.com/miembros.html|Lighthouse Best Practices = #/#."
   ],
   "pageSizes": {
     "https://inglesconleo.com/": 48518,
@@ -170,38 +169,38 @@
   "lighthouse": {
     "https://inglesconleo.com/": {
       "label": "Home",
-      "performance": 94,
+      "performance": 95,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 1268.9060000000002,
-      "cls": 0.10037651500191637,
-      "tbt": 198.5,
+      "metaPixelIgnored": false,
+      "lcp": 1457.766,
+      "cls": 0.02100398668763701,
+      "tbt": 248,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/practica.html": {
       "label": "Práctica (gratis)",
-      "performance": 94,
+      "performance": 93,
       "seo": 100,
       "accessibility": 99,
       "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 1493.6239999999998,
+      "metaPixelIgnored": false,
+      "lcp": 1442.337,
       "cls": 0,
-      "tbt": 269,
+      "tbt": 311.96649999999863,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulos.html": {
       "label": "Artículos (índice)",
-      "performance": 98,
+      "performance": 92,
       "seo": 100,
       "accessibility": 96,
       "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 1294.8720000000003,
+      "metaPixelIgnored": false,
+      "lcp": 2368.9519999999998,
       "cls": 0.0002025481672463685,
-      "tbt": 142.5,
+      "tbt": 197.5,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulo-verbo-to-be.html": {
@@ -209,47 +208,47 @@
       "performance": 92,
       "seo": 100,
       "accessibility": 100,
-      "bestPractices": 95,
-      "metaPixelIgnored": true,
-      "lcp": 1163.8305,
+      "bestPractices": 96,
+      "metaPixelIgnored": false,
+      "lcp": 1246.6425,
       "cls": 0.0008729899738101776,
-      "tbt": 348.0000000000009,
+      "tbt": 340.5,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulo-presente-simple.html": {
       "label": "Artículo: presente simple",
-      "performance": 91,
+      "performance": 93,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 2432.1755,
+      "metaPixelIgnored": false,
+      "lcp": 2310.614,
       "cls": 0.008559208850739628,
-      "tbt": 215,
+      "tbt": 186,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html": {
       "label": "Artículo: cómo aprender desde cero",
-      "performance": 95,
+      "performance": 92,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 1128.8585,
-      "cls": 0.006143986157391755,
-      "tbt": 260,
+      "metaPixelIgnored": false,
+      "lcp": 2303.9790000000003,
+      "cls": 0,
+      "tbt": 217.80050000000028,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/miembros.html": {
       "label": "Miembros (landing de pago)",
-      "performance": 84,
+      "performance": 82,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 77,
       "metaPixelIgnored": false,
-      "lcp": 1318.4915,
+      "lcp": 1429.5285,
       "cls": 0.17281772643378612,
-      "tbt": 345.5,
+      "tbt": 397,
       "consoleErrors": 0
     }
   }
