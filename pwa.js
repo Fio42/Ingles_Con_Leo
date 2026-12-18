@@ -16,7 +16,9 @@
   var mode = null;
   var q = qs.get('app');
   if(q === 'android' || q === 'pwa') mode = q;
-  if(document.referrer && document.referrer.indexOf('android-app://') === 0) mode = 'android';
+  /* 18 dic 2026: solo NUESTRA app (android-app://com.inglesconleo.app). Antes cualquier app de Android que abriera el sitio
+     (ChatGPT, Gmail, WhatsApp... con android-app://otro.paquete) quedaba marcada como la app de Google Play. */
+  if(document.referrer && document.referrer.indexOf('android-app://com.inglesconleo.app') === 0) mode = 'android';
   if(!mode && ss){ try{ mode = ss.getItem('icl_app'); }catch(e){} }
   var standalone = false;
   try{ standalone = matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }catch(e){}
@@ -40,6 +42,7 @@
     mode: mode,
     isApp: !!mode,
     isAndroidApp: mode === 'android',
+    plataforma: mode === 'android' ? 'android_app' : (mode === 'pwa' ? 'pwa' : 'web'),
     canInstall: function(){ return !!deferred; },
     install: function(){
       if(!deferred) return Promise.resolve('unavailable');
@@ -63,9 +66,34 @@
     var sent = null; try{ sent = ss.getItem(k); }catch(e){}
     if(!sent){
       try{ ss.setItem(k, '1'); }catch(e){}
-      window.addEventListener('load', function(){ setTimeout(function(){ track('app_open', { app_mode: mode }); }, 1500); });
+      window.addEventListener('load', function(){ setTimeout(function(){ track('app_open', { app_mode: mode, plataforma: api.plataforma }); }, 1500); });
     }
   }
+
+  /* --- plataforma (18 dic 2026, pedido de Leo: separar app de Google Play, PWA instalada y navegador) ---
+     GA4: propiedad de usuario «plataforma» (android_app, pwa, web) para separar usuarios, aperturas y lecciones.
+     Supabase: UNA fila por alumno con sesión, día y plataforma (registrar_plataforma; repetir no duplica). No cambia nada visible. */
+  (function(){
+    var plat = api.plataforma;
+    function ga(){ try{ if(typeof window.gtag === 'function'){ window.gtag('set', 'user_properties', { plataforma: plat }); return true; } }catch(e){} return false; }
+    if(!ga()) window.addEventListener('load', ga);
+    function hoy(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    var intentos = 0;
+    function registrar(){
+      var B = null; try{ B = (typeof LeoBackend !== 'undefined') ? LeoBackend : null; }catch(e){}
+      if(!B || typeof B.getSession !== 'function' || typeof B.getClient !== 'function'){ if(++intentos < 6) setTimeout(registrar, 3000); return; }
+      B.getSession().then(function(s){
+        var uid = s && s.user && s.user.id; if(!uid) return;
+        var dia = hoy(), k = 'icl_plat_' + uid.slice(0, 8) + '_' + dia + '_' + plat, ls = null;
+        try{ ls = window.localStorage; if(ls.getItem(k)) return; }catch(e){}
+        var sb = B.getClient(); if(!sb || typeof sb.rpc !== 'function') return;
+        sb.rpc('registrar_plataforma', { p_plataforma: plat, p_dia: dia }).then(function(r){
+          if(r && !r.error && ls){ try{ ls.setItem(k, '1'); }catch(e){} }
+        }, function(){});
+      }, function(){});
+    }
+    if(document.readyState === 'complete') setTimeout(registrar, 2500); else window.addEventListener('load', function(){ setTimeout(registrar, 2500); });
+  })();
 
   /* --- service worker --- */
   if(!('serviceWorker' in navigator)) return;
