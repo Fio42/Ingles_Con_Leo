@@ -132,7 +132,7 @@ test('visitante: ninguna variante elegida para una sesion gratis es de m100 ni m
     assert.deepStrictEqual(Array.from(seen).sort((x, y) => x - y), freeIdx, s + '/' + l + ': el visitante debe poder recibir TODAS las variantes gratis');
     // entre los gratis previstos estan los lotes m200 y m400 (y numeros donde existen)
     const freeIds = freeIdx.reduce((acc2, i) => acc2.concat(ids(b[i])), []);
-    assert.ok(freeIds.some(id => /-m200-/.test(id)) && freeIds.some(id => /-m400-/.test(id)) || s === 'writing', s + '/' + l + ': faltan m200/m400 en lo gratis');
+    assert.ok(freeIds.some(id => /-m200-/.test(id)) && freeIds.some(id => /-m400-/.test(id)) || s === 'writing' || (s === 'gramatica' && l === 'avanzado' && freeIds.some(id => /-m400-/.test(id))), s + '/' + l + ': faltan m200/m400 en lo gratis'); // 19 dic 2026: Bring vs Take (m200) pasó a Medio; Avanzado conserva m400
   }));
 });
 

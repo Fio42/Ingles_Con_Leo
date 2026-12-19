@@ -277,16 +277,19 @@ const TEMAS = [
     ] },
   { id:'listening-conversaciones', skill:'listening', label:'Conversaciones entre dos personas', family:null, article:null, glossary:null, topics:[],
     items:[
+    'medio-std-2', 'medio-std-4', 'medio-std-6', 'medio-std-8', 'medio-std-10', /* 19 dic 2026: piloto Medio */
     'principiante-m400-4', 'facil-m300-5', 'facil-m400-4', 'facil-m400-5', 'medio-m300-3', 'medio-m400-4', 'medio-m400-5', 'avanzado-m300-2',
     'avanzado-m400-4', 'avanzado-m400-5'
     ] },
   { id:'listening-condicionales', skill:'listening', label:'Condicionales y frases con "would have"', family:null, article:null, glossary:null, topics:[],
     items:[
+    'medio-std-1', /* 19 dic 2026: piloto Medio */
     'facil-m200-2', 'medio-3', 'medio3-1', 'medio4-3', 'medio5-1', 'medio6-3', 'medio8-1', 'medio11-3', 'medio-m200-3', 'medio-m400-2', 'avz-1',
     'avz4-3', 'avz5-2', 'avz6-3', 'avz7-3', 'avanzado-m200-2', 'avanzado-m400-1'
     ] },
   { id:'listening-contraste', skill:'listening', label:'Negaciones y contrastes (not, but, although)', family:null, article:null, glossary:'although', topics:[],
     items:[
+    'medio-std-3', 'medio-std-5', 'medio-std-7', /* 19 dic 2026: piloto Medio */
     'principiante8-4', 'facil-2', 'facil2-1', 'facil5-1', 'facil5-3', 'facil7-2', 'facil12-3', 'facil-m200-3', 'medio3-2', 'medio4-1', 'medio6-1',
     'medio7-3', 'medio11-1', 'medio10-2', 'medio-m200-1', 'medio-m400-3', 'avz2-1', 'avz4-1', 'avz6-4', 'avz7-1', 'avanzado11-2',
     'avanzado10-2', 'avanzado-m100-4', 'avanzado-m200-1', 'avanzado-m400-3'

@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261216z';
+  var RISO_V = '20261219na';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -758,7 +758,7 @@
     },
 
     level: {
-      text:'Depende de tu experiencia actual:<br><br><strong>Principiante (A0)</strong>: si nunca has estudiado inglés.<br><strong style="color:var(--green)">Fácil (A1–A2)</strong>: si estás empezando o usas frases sencillas.<br><strong style="color:var(--amber)">Medio (B1–B2)</strong>: si ya entiendes bastante y quieres expresarte mejor.<br><strong style="color:var(--coral)">Avanzado (C1+)</strong>: para trabajar matices, precisión y estructuras más complejas.<br><br>Si no estás seguro, el test de nivel gratis te lo dice en pocos minutos. Puedes cambiar de nivel cuando quieras.',
+      text:'Depende de tu experiencia actual:<br><br><strong>Principiante (A0)</strong>: si nunca has estudiado inglés.<br><strong style="color:var(--green)">Fácil (A1–A2)</strong>: si estás empezando o usas frases sencillas.<br><strong style="color:var(--amber)">Medio (B1–B2)</strong>: si ya entiendes bastante y quieres expresarte mejor.<br><strong style="color:var(--coral)">Avanzado (B2+)</strong>: para trabajar matices, precisión y estructuras más complejas.<br><br>Si no estás seguro, el test de nivel gratis te lo dice en pocos minutos. Puedes cambiar de nivel cuando quieras.',
       options:[
         { label:'Hacer el test de nivel →', href:'test-de-nivel-de-ingles.html' },
         { label:'Ver práctica →', href:'practica.html' }

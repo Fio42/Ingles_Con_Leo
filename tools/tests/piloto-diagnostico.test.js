@@ -57,7 +57,7 @@ const legacyBase = A.computeSkillAccuracy(base.p, 'gramatica'), legacyFalla = A.
 ok(legacyBase === legacyFalla, 'el porcentaje historico por habilidad tampoco cambia (' + legacyBase + ' / ' + legacyFalla + ')');
 
 // 7. Proporcion: pocos fallos de otro nivel NO disparan refuerzos; hacen falta intentos suficientes y repetidos (mismas reglas que siempre)
-[3, 6].forEach(n => { const r = diagWith(T, 0, n, { xt: 1 }); ok(!r.d.weak && /foco=confusiones/.test(r.d.today.href) && r.gram.current === base.gram.current, 'fallar ' + n + ' de ' + n + ' en otro nivel no crea ningun refuerzo nuevo ni cambia la recomendacion de hoy'); });
+[3, 6].forEach(n => { const r = diagWith(T, 0, n, { xt: 1 }); ok(!r.d.weak && r.d.today.href === base.d.today.href /* 19 dic 2026: antes fijo «confusiones»; Borrow/Lend y Good/Well ya no están en Principiante */ && r.gram.current === base.gram.current, 'fallar ' + n + ' de ' + n + ' en otro nivel no crea ningun refuerzo nuevo ni cambia la recomendacion de hoy'); });
 { const fam = A.TEMA_BY_ID[T].family;
   const otro = Object.keys(A.TEMA_BY_ID).find(id => id !== T && A.TEMA_BY_ID[id].family === fam && temaItems('facil', id).length >= 5);
   const res = [];

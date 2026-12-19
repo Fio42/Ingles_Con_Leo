@@ -15,7 +15,7 @@ const { createCloud, makeDevice } = require('../e2e/lib/sim.js');
 // Los arreglos vienen de otro contexto (vm): se comparan por contenido.
 const eq = (a, b, msg) => assert.strictEqual(JSON.stringify(Array.from(a)), JSON.stringify(Array.from(b)), msg);
 const LEVELS = ['principiante', 'facil', 'medio', 'avanzado'];
-const MEMBERS_ONLY = { principiante:[2,4,5,6], facil:[6,8,9,10], medio:[6,8,9,10], avanzado:[6,8,9,10] };
+const MEMBERS_ONLY = { principiante:[2,3,4,5], facil:[6,8,9,10], medio:[6,8,9,10], avanzado:[6,8,9,10] }; // 19 dic 2026: principiante -1 desde el índice 3 (su variante quedó vacía al mover Borrow/Lend y Good/Well a Fácil)
 
 function newCloud(level){ const c = createCloud(); c.profile.level = level || 'facil'; return c; }
 function device(cloud, level){

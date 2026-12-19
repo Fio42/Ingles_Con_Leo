@@ -20,7 +20,7 @@ var LEVEL_META = {
   principiante: { label: 'Principiante', range: 'A0',    audioFolder: 'a0', desc: 'Lo más básico: saludos, números, colores y palabras simples.' },
   facil:    { label: 'Fácil',    range: 'A1–A2', audioFolder: 'a1', desc: 'Palabras y frases del día a día.' },
   medio:    { label: 'Medio',    range: 'B1–B2', audioFolder: 'b1', desc: 'Conversaciones más largas y matices.' },
-  avanzado: { label: 'Avanzado', range: 'C1+',   audioFolder: 'c1', desc: 'Matices y precisión de nativo.' }
+  avanzado: { label: 'Avanzado', range: 'B2+',   audioFolder: 'c1', desc: 'Matices y precisión de nativo.' }
 };
 
 /* ---------------------------------------------------------
@@ -304,207 +304,7 @@ const GRAMMAR_BANK = {
     ]
   ,
   [
- {
-  "topic": "Borrow vs Lend (prestar)",
-  "items": [
-   {
-    "id": "g-principiante4-borrowlend-1",
-    "translation": "¿Cómo se dice \"pedir prestado\" en inglés?",
-    "type": "choice",
-    "prompt": "How do you say \"pedir algo prestado\" in English?",
-    "options": [
-     "Borrow",
-     "Lend",
-     "Buy"
-    ],
-    "correct": 0,
-    "explain": "“Borrow” es pedir prestado (yo lo recibo). “Lend” es prestar (yo lo doy).",
-    "examples": [
-     {
-      "en": "Can I borrow your pen?",
-      "es": "¿Me prestas tu pluma? (yo lo pido)"
-     },
-     {
-      "en": "I will lend you my book.",
-      "es": "Te prestaré mi libro. (yo lo doy)"
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-borrowlend-2",
-    "translation": "Ella me prestó su bicicleta.",
-    "type": "fill",
-    "sentence": [
-     "She",
-     "___",
-     "me",
-     "her",
-     "bike",
-     "."
-    ],
-    "blankIndex": 1,
-    "bank": [
-     "lent",
-     "borrowed",
-     "bought"
-    ],
-    "correct": "lent",
-    "explain": "“Lend” (dar prestado) en pasado es “lent”. Ella me lo dio a mí.",
-    "examples": [
-     {
-      "en": "My uncle lent me his car.",
-      "es": "Mi tío me prestó su carro."
-     },
-     {
-      "en": "I lent him five dollars.",
-      "es": "Le presté cinco dólares."
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-borrowlend-3",
-    "translation": "¿Puedo pedirte prestado tu paraguas?",
-    "type": "choice",
-    "prompt": "Can I ___ your umbrella?",
-    "options": [
-     "borrow",
-     "lend",
-     "sell"
-    ],
-    "correct": 0,
-    "explain": "Cuando yo pido algo para usarlo, uso “borrow”.",
-    "examples": [
-     {
-      "en": "Can I borrow a pencil?",
-      "es": "¿Puedo pedir prestado un lápiz?"
-     },
-     {
-      "en": "He borrowed my jacket.",
-      "es": "Él me pidió prestada mi chaqueta."
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-borrowlend-4",
-    "translation": "Yo le presto dinero a mi hermano.",
-    "type": "error",
-    "wrong": "I borrow money to my brother.",
-    "wrongWord": "borrow",
-    "right": "I lend money to my brother.",
-    "rightWord": "lend",
-    "explain": "Cuando YO doy algo a otra persona, es “lend”, no “borrow”.",
-    "examples": [
-     {
-      "en": "I lend money to my brother.",
-      "es": "Yo le presto dinero a mi hermano."
-     },
-     {
-      "en": "Banks lend money to people.",
-      "es": "Los bancos prestan dinero a las personas."
-     }
-    ]
-   }
-  ]
- },
-{"topic": "Borrow vs Lend: más práctica", "items": [{"id": "g-principiante4-borrowlend-5", "translation": "¿Me puedes prestar algo de dinero hasta el viernes?", "type": "choice", "prompt": "Can you ___ me some money until Friday?", "options": ["borrow", "lend", "buy"], "correct": 1, "explain": "La otra persona me da el dinero: eso es “lend”.", "examples": [{"en": "Can you lend me your charger?", "es": "¿Me prestas tu cargador?"}, {"en": "She lends books to her students.", "es": "Ella les presta libros a sus alumnos."}]}, {"id": "g-principiante4-borrowlend-6", "translation": "Ella le pidió prestado un vestido a su prima.", "type": "fill", "sentence": ["She", "___", "a", "dress", "from", "her", "cousin", "."], "blankIndex": 1, "bank": ["lent", "borrowed", "sold"], "correct": "borrowed", "explain": "Yo lo recibo, así que es “borrow”. En pasado: “borrowed”. Con “borrow” se usa “from”.", "examples": [{"en": "We borrowed chairs from the school.", "es": "Pedimos sillas prestadas a la escuela."}, {"en": "He borrowed a ladder from his neighbor.", "es": "Le pidió prestada una escalera a su vecino."}]}, {"id": "g-principiante4-borrowlend-7", "translation": "Mi hermana siempre me pide prestada la ropa.", "type": "choice", "prompt": "My sister always ___ my clothes.", "options": ["lends", "sells", "borrows"], "correct": 2, "explain": "Mi hermana recibe la ropa para usarla: “borrows”.", "examples": [{"en": "My brother borrows my headphones.", "es": "Mi hermano me pide prestados los audífonos."}, {"en": "Can I borrow your notebook for a minute?", "es": "¿Me prestas tu cuaderno un minuto?"}]}, {"id": "g-principiante4-borrowlend-8", "translation": "¿Me puedes prestar tu carro?", "type": "error", "wrong": "Can you borrow me your car?", "wrongWord": "borrow", "right": "Can you lend me your car?", "rightWord": "lend", "explain": "Le pides a otra persona que TE dé algo: es “lend me”. Nunca se dice “borrow me”.", "examples": [{"en": "Can you lend me your car?", "es": "¿Me puedes prestar tu carro?"}, {"en": "Could you lend me a hand?", "es": "¿Me echas una mano?"}]}]},
- {
-  "topic": "Good vs Well",
-  "items": [
-   {
-    "id": "g-principiante4-goodwell-1",
-    "translation": "Ella canta bien.",
-    "type": "choice",
-    "prompt": "She sings ___.",
-    "options": [
-     "well",
-     "good",
-     "goods"
-    ],
-    "correct": 0,
-    "explain": "“Well” describe cómo se hace una acción (verbo + well). “Good” describe una cosa o persona.",
-    "examples": [
-     {
-      "en": "My mom cooks well.",
-      "es": "Mi mamá cocina bien."
-     },
-     {
-      "en": "She is a good singer.",
-      "es": "Ella es una buena cantante."
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-goodwell-2",
-    "translation": "Es un buen libro.",
-    "type": "fill",
-    "sentence": [
-     "It",
-     "is",
-     "a",
-     "___",
-     "book",
-     "."
-    ],
-    "blankIndex": 3,
-    "bank": [
-     "good",
-     "well",
-     "goods"
-    ],
-    "correct": "good",
-    "explain": "“Good” va antes de un sustantivo como “book”.",
-    "examples": [
-     {
-      "en": "She is a good teacher.",
-      "es": "Ella es una buena profesora."
-     },
-     {
-      "en": "This is a good idea.",
-      "es": "Esta es una buena idea."
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-goodwell-3",
-    "translation": "¿Cómo estás? Estoy bien, gracias.",
-    "type": "choice",
-    "prompt": "How are you? I am ___, thanks.",
-    "options": [ "well", "goods", "the good" ],
-    "correct": 0,
-    "explain": "Para hablar de salud o estado, se usa “well” (I am well). En la conversación diaria también se oye mucho “I'm good”.",
-    "examples": [
-     {
-      "en": "They cook very well.",
-      "es": "Ellos cocinan muy bien."
-     },
-     {
-      "en": "He is not feeling well.",
-      "es": "Él no se siente bien."
-     }
-    ]
-   },
-   {
-    "id": "g-principiante4-goodwell-4",
-    "translation": "Él juega bien al fútbol.",
-    "type": "error",
-    "wrong": "He plays soccer good.",
-    "wrongWord": "good",
-    "right": "He plays soccer well.",
-    "rightWord": "well",
-    "explain": "Con un verbo como “plays” se necesita el adverbio “well”, no el adjetivo “good”.",
-    "examples": [
-     {
-      "en": "He plays soccer well.",
-      "es": "Él juega bien al fútbol."
-     },
-     {
-      "en": "They work well together.",
-      "es": "Ellos trabajan bien juntos."
-     }
-    ]
-   }
-  ]
- }
+ 
 ],
     [
       {
@@ -2993,108 +2793,6 @@ const GRAMMAR_BANK = {
   ,
   [
  {
-  "topic": "Quiet vs Quite vs Quit",
-  "items": [
-   {
-    "id": "g-avanzado8-quietquite-1",
-    "translation": "Por favor, guarda silencio en la biblioteca.",
-    "type": "choice",
-    "prompt": "Please be ___ in the library.",
-    "options": [
-     "quiet",
-     "quite",
-     "quit"
-    ],
-    "correct": 0,
-    "explain": "“Quiet” significa silencioso, tranquilo.",
-    "examples": [
-     {
-      "en": "The street is quiet at night.",
-      "es": "La calle está tranquila de noche."
-     },
-     {
-      "en": "The room was very quiet.",
-      "es": "La habitación estaba muy silenciosa."
-     }
-    ]
-   },
-   {
-    "id": "g-avanzado8-quietquite-2",
-    "translation": "Estoy bastante cansado hoy.",
-    "type": "fill",
-    "sentence": [
-     "I",
-     "am",
-     "___",
-     "tired",
-     "today",
-     "."
-    ],
-    "blankIndex": 2,
-    "bank": [
-     "quite",
-     "quiet",
-     "quit"
-    ],
-    "correct": "quite",
-    "explain": "“Quite” significa bastante, un adverbio de grado.",
-    "examples": [
-     {
-      "en": "The film was quite good.",
-      "es": "La película estuvo bastante bien."
-     },
-     {
-      "en": "It's quite cold outside.",
-      "es": "Hace bastante frío afuera."
-     }
-    ]
-   },
-   {
-    "id": "g-avanzado8-quietquite-3",
-    "translation": "Él renunció a su trabajo el mes pasado.",
-    "type": "choice",
-    "prompt": "He ___ his job last month.",
-    "options": [
-     "quit",
-     "quiet",
-     "quite"
-    ],
-    "correct": 0,
-    "explain": "“Quit” es el verbo dejar/renunciar (pasado y presente tienen la misma forma).",
-    "examples": [
-     {
-      "en": "She quit her job to travel.",
-      "es": "Ella dejó su trabajo para viajar."
-     },
-     {
-      "en": "She wants to quit smoking.",
-      "es": "Ella quiere dejar de fumar."
-     }
-    ]
-   },
-   {
-    "id": "g-avanzado8-quietquite-4",
-    "translation": "La calle estaba bastante tranquila esta noche.",
-    "type": "error",
-    "wrong": "The street was quit quiet tonight.",
-    "wrongWord": "quit",
-    "right": "The street was quite quiet tonight.",
-    "rightWord": "quite",
-    "explain": "Se necesita “quite” (bastante) para modificar el adjetivo “quiet” (tranquila), no “quit” (renunciar).",
-    "examples": [
-     {
-      "en": "The street was quite quiet tonight.",
-      "es": "La calle estaba bastante tranquila esta noche."
-     },
-     {
-      "en": "She was quite quiet during the meeting.",
-      "es": "Ella estuvo bastante callada durante la reunión."
-     }
-    ]
-   }
-  ]
- },
- {
   "topic": "Farther vs Further",
   "items": [
    {
@@ -3191,57 +2889,6 @@ const GRAMMAR_BANK = {
  }
 ],
     [
-      {
-        topic: "\"Lose\" vs \"Loose\"",
-        items: [
-          { id:'g-avanzado10-1',
-            translation:"Por favor no pierdas tu pasaporte otra vez.",
-            type:'choice',
-            prompt:"Please don't ___ your passport again.",
-            options:["lose","loose"],
-            correct:0,
-            explain:"“Lose” es un verbo: perder algo.",
-              examples:[
-              {en:"Be careful not to lose your keys.", es:"Ten cuidado de no perder tus llaves."},
-              {en:"He hates to lose.", es:"Él odia perder."}
-            ]},
-          { id:'g-avanzado10-2',
-            translation:"Estos pantalones me quedan demasiado flojos.",
-            type:'choice',
-            prompt:"These pants are too ___ for me.",
-            options:["loose","lose"],
-            correct:0,
-            explain:"“Loose” es un adjetivo: suelto, flojo.",
-              examples:[
-              {en:"My shoes feel loose today.", es:"Mis zapatos se sienten sueltos hoy."},
-              {en:"The screw is loose.", es:"El tornillo está flojo."}
-            ]},
-          { id:'g-avanzado10-3',
-            translation:"No quiero perder el juego.",
-            type:'fill',
-            sentence:["I","don't","want","to","___","the","game","."],
-            blankIndex:4,
-            bank:["lose","loose"],
-            correct:"lose",
-            explain:"“Lose” es el verbo perder.",
-              examples:[
-              {en:"Our team could lose the final.", es:"Nuestro equipo podría perder la final."},
-              {en:"We can't afford to lose this client.", es:"No podemos darnos el lujo de perder a este cliente."}
-            ]},
-          { id:'g-avanzado10-4',
-            translation:"Siempre pierdo mis llaves.",
-            type:'error',
-            wrong:"I always loose my keys.",
-            wrongWord:"loose",
-            right:"I always lose my keys.",
-            rightWord:"lose",
-            explain:"Aquí se necesita el verbo “lose” (perder), no el adjetivo “loose”.",
-              examples:[
-              {en:"I always lose my keys.", es:"Siempre pierdo mis llaves."},
-              {en:"She never loses her temper.", es:"Ella nunca pierde la calma."}
-            ]}
-        ]
-      },
       {
         topic: "\"Beside\" vs \"Besides\"",
         items: [
@@ -13433,37 +13080,12 @@ GRAMMAR_BANK.medio.push(
               {en:"She stayed until the meeting ended.", es:"Ella se quedó hasta que terminó la reunión."}
             ]}
         ]},
-    {"topic": "Question tags: más práctica", "items": [{"id": "g-medio13-qtags-1", "translation": "Vienes a la reunión, ¿verdad?", "type": "choice", "prompt": "You're coming to the meeting, ___?", "options": ["aren't you", "don't you", "isn't it"], "correct": 0, "explain": "La frase es afirmativa con “are”, así que la cola va en negativo con el mismo verbo: “aren't you?”.", "examples": [{"en": "You're tired, aren't you?", "es": "Estás cansado, ¿verdad?"}, {"en": "We're late, aren't we?", "es": "Vamos tarde, ¿no?"}]}, {"id": "g-medio13-qtags-2", "translation": "Ella no toma café, ¿verdad?", "type": "fill", "sentence": ["She", "doesn't", "drink", "coffee", ",", "___", "she", "?"], "blankIndex": 5, "bank": ["doesn't", "does", "is"], "correct": "does", "explain": "La frase es negativa con “doesn't”, así que la cola va en positivo: “does she?”.", "examples": [{"en": "He doesn't smoke, does he?", "es": "Él no fuma, ¿verdad?"}, {"en": "It doesn't work, does it?", "es": "No funciona, ¿verdad?"}]}, {"id": "g-medio13-qtags-3", "translation": "Fueron a Cancún el año pasado, ¿no?", "type": "choice", "prompt": "They went to Cancún last year, ___?", "options": ["did they", "weren't they", "didn't they"], "correct": 2, "explain": "“Went” es pasado simple afirmativo: la cola usa “didn't” y el sujeto.", "examples": [{"en": "You called him, didn't you?", "es": "Lo llamaste, ¿verdad?"}, {"en": "She bought tickets, didn't she?", "es": "Ella compró boletos, ¿no?"}]}, {"id": "g-medio13-qtags-4", "translation": "Tu hermana vive en Bogotá, ¿verdad?", "type": "error", "wrong": "Your sister lives in Bogotá, don't she?", "wrongWord": "don't", "right": "Your sister lives in Bogotá, doesn't she?", "rightWord": "doesn't", "explain": "“Your sister” es she y el verbo es “lives”: la cola es “doesn't she?”.", "examples": [{"en": "Your sister lives in Bogotá, doesn't she?", "es": "Tu hermana vive en Bogotá, ¿verdad?"}, {"en": "The bus is late, isn't it?", "es": "El bus llega tarde, ¿no?"}]}]},
-    {"topic": "Pasado continuo: más práctica", "items": [{"id": "g-medio13-pastcont-1", "translation": "A medianoche, mis vecinos estaban haciendo una fiesta.", "type": "choice", "prompt": "At midnight, my neighbors ___ a party.", "options": ["were having", "was having", "had"], "correct": 0, "explain": "A una hora exacta del pasado, la acción estaba en progreso: were + -ing. My neighbors es plural, por eso were.", "examples": [{"en": "At six, the kids were doing their homework.", "es": "A las seis, los niños estaban haciendo la tarea."}, {"en": "At noon, we were driving to the beach.", "es": "Al mediodía íbamos manejando a la playa."}]}, {"id": "g-medio13-pastcont-2", "translation": "Tom estaba hablando por teléfono cuando llegó el autobús.", "type": "fill", "sentence": ["Tom", "was", "___", "on", "the", "phone", "when", "the", "bus", "arrived", "."], "blankIndex": 2, "bank": ["talked", "talking", "talk"], "correct": "talking", "explain": "Después de was va el verbo con -ing: was talking. La llegada del autobús interrumpe esa acción.", "examples": [{"en": "I was cooking when my cousin knocked.", "es": "Estaba cocinando cuando tocó mi primo."}, {"en": "She was driving when it started to snow.", "es": "Ella iba manejando cuando empezó a nevar."}]}, {"id": "g-medio13-pastcont-3", "translation": "¿Estabas durmiendo cuando te escribí?", "type": "choice", "prompt": "___ you sleeping when I texted you?", "options": ["Was", "Did", "Were"], "correct": 2, "explain": "En la pregunta, was o were va antes del sujeto. Con you siempre es were.", "examples": [{"en": "Were they working on Saturday?", "es": "¿Estaban trabajando el sábado?"}, {"en": "Was it raining in the city?", "es": "¿Estaba lloviendo en la ciudad?"}]}, {"id": "g-medio13-pastcont-4", "translation": "Te estábamos esperando afuera.", "type": "error", "wrong": "We was waiting for you outside.", "wrongWord": "was", "right": "We were waiting for you outside.", "rightWord": "were", "explain": "Con we se usa were, nunca was: We were waiting.", "examples": [{"en": "We were waiting for you outside.", "es": "Te estábamos esperando afuera."}, {"en": "You were laughing a lot at the party.", "es": "Te estabas riendo mucho en la fiesta."}]}]},
-    {"topic": "Contables e incontables: más práctica", "items": [{"id": "g-medio13-contables-1", "translation": "Necesito un consejo sobre mi visa.", "type": "choice", "prompt": "I need ___ advice about my visa.", "options": ["an", "some", "a"], "correct": 1, "explain": "Advice es incontable: no lleva a ni an. Se dice some advice o a piece of advice.", "examples": [{"en": "Can you give me some advice?", "es": "¿Me puedes dar un consejo?"}, {"en": "He asked his teacher for advice.", "es": "Le pidió consejo a su profesor."}]}, {"id": "g-medio13-contables-2", "translation": "No tenemos mucho queso para la pizza.", "type": "fill", "sentence": ["We", "don't", "have", "___", "cheese", "for", "the", "pizza", "."], "blankIndex": 3, "bank": ["many", "much", "a"], "correct": "much", "explain": "Cheese es incontable: en negativas y preguntas se usa much, no many.", "examples": [{"en": "There isn't much sugar left.", "es": "No queda mucha azúcar."}, {"en": "How much juice do you want?", "es": "¿Cuánto jugo quieres?"}]}, {"id": "g-medio13-contables-3", "translation": "Hay demasiados autobuses en esta ruta.", "type": "choice", "prompt": "There are too ___ buses on this route.", "options": ["much", "many", "a lot"], "correct": 1, "explain": "Buses es contable y plural: too many. A lot necesita of, y much es para incontables.", "examples": [{"en": "I have too many tabs open.", "es": "Tengo demasiadas pestañas abiertas."}, {"en": "I have too many emails today.", "es": "Hoy tengo demasiados correos."}]}, {"id": "g-medio13-contables-4", "translation": "Ella me dio buena información.", "type": "error", "wrong": "She gave me some good informations.", "wrongWord": "informations", "right": "She gave me some good information.", "rightWord": "information", "explain": "Information es incontable: nunca lleva -s. Para contarla se dice a piece of information.", "examples": [{"en": "Thanks for the information.", "es": "Gracias por la información."}, {"en": "I need more information about the course.", "es": "Necesito más información sobre el curso."}]}]}
+      {"topic": "Question tags: más práctica", "items": [{"id": "g-medio13-qtags-1", "translation": "Vienes a la reunión, ¿verdad?", "type": "choice", "prompt": "You're coming to the meeting, ___?", "options": ["aren't you", "don't you", "isn't it"], "correct": 0, "explain": "La frase es afirmativa con “are”, así que la cola va en negativo con el mismo verbo: “aren't you?”.", "examples": [{"en": "You're tired, aren't you?", "es": "Estás cansado, ¿verdad?"}, {"en": "We're late, aren't we?", "es": "Vamos tarde, ¿no?"}]}, {"id": "g-medio13-qtags-2", "translation": "Ella no toma café, ¿verdad?", "type": "fill", "sentence": ["She", "doesn't", "drink", "coffee", ",", "___", "she", "?"], "blankIndex": 5, "bank": ["doesn't", "does", "is"], "correct": "does", "explain": "La frase es negativa con “doesn't”, así que la cola va en positivo: “does she?”.", "examples": [{"en": "He doesn't smoke, does he?", "es": "Él no fuma, ¿verdad?"}, {"en": "It doesn't work, does it?", "es": "No funciona, ¿verdad?"}]}, {"id": "g-medio13-qtags-3", "translation": "Fueron a Cancún el año pasado, ¿no?", "type": "choice", "prompt": "They went to Cancún last year, ___?", "options": ["did they", "weren't they", "didn't they"], "correct": 2, "explain": "“Went” es pasado simple afirmativo: la cola usa “didn't” y el sujeto.", "examples": [{"en": "You called him, didn't you?", "es": "Lo llamaste, ¿verdad?"}, {"en": "She bought tickets, didn't she?", "es": "Ella compró boletos, ¿no?"}]}, {"id": "g-medio13-qtags-4", "translation": "Tu hermana vive en Bogotá, ¿verdad?", "type": "error", "wrong": "Your sister lives in Bogotá, don't she?", "wrongWord": "don't", "right": "Your sister lives in Bogotá, doesn't she?", "rightWord": "doesn't", "explain": "“Your sister” es she y el verbo es “lives”: la cola es “doesn't she?”.", "examples": [{"en": "Your sister lives in Bogotá, doesn't she?", "es": "Tu hermana vive en Bogotá, ¿verdad?"}, {"en": "The bus is late, isn't it?", "es": "El bus llega tarde, ¿no?"}]}]}
     ]
 );
 GRAMMAR_BANK.avanzado.push(
 [
-      { topic:'Bring vs Take',
-        items:[
-          { id:'g-avanzado-m200-bringtake-1', translation:"¿Puedes traer tu laptop cuando vengas a mi oficina?", type:'choice', prompt:"Can you ___ your laptop when you come to my office?",
-            options:["bring","take","carry"], correct:0,
-            explain:"\u201cBring\u201d se usa cuando algo se mueve hacia donde está o estará quien habla.",
-            examples:[
-              {en:"Please bring your ID to the exam.", es:"Trae tu identificación al examen."},
-              {en:"Please bring a gift to the party.", es:"Por favor trae un regalo a la fiesta."}
-            ]},
-          { id:'g-avanzado-m200-bringtake-2', translation:"Necesito llevar este paquete a la oficina de correos.", type:'choice', prompt:"I need to ___ this package to the post office.",
-            options:["take","bring","carry"], correct:0,
-            explain:"\u201cTake\u201d se usa cuando algo se mueve lejos de donde está quien habla.",
-            examples:[
-              {en:"Take this form to the front desk.", es:"Lleva este formulario a la recepción."},
-              {en:"She took the dog for a walk.", es:"Ella llevó al perro a pasear."}
-            ]},
-          { id:'g-avanzado-m200-bringtake-3', translation:"No olvides llevar tu paraguas cuando salgas de casa.", type:'choice', prompt:"Don't forget to ___ your umbrella when you leave home.",
-            options:["take","bring","hold"], correct:0,
-            explain:"Al alejarte de tu casa, usas \u201ctake\u201d.",
-            examples:[
-              {en:"Remember to take your medicine after lunch.", es:"Recuerda tomar tu medicina después del almuerzo."},
-              {en:"He took his keys and left.", es:"Él tomó sus llaves y se fue."}
-            ]}
-        ]}
+      
     ]
 );
 VOCAB_BANK.principiante.push(
@@ -14383,6 +14005,394 @@ GRAMMAR_BANK.avanzado.push([{ topic:"Be used to / get used to (estar acostumbrad
     explain:"Cuando cuentas cuántas cosas terminaste (three chapters), usa el pasado perfecto simple: had read. El continuo (had been reading) pone el foco en cuánto duró la actividad, no en el resultado.",
     examples:[{en:"By noon, he had sent ten emails.",es:"Para el mediodía ya había enviado diez correos."},{en:"I had been reading all afternoon, so my eyes hurt.",es:"Había estado leyendo toda la tarde, así que me dolían los ojos."}] }
 ]}]);
+
+// 19 dic 2026: temas que estaban en otro nivel, movidos por su nivel MCER (ids, temas, traducciones y audios sin cambios)
+GRAMMAR_BANK.facil.push([
+  {
+  "topic": "Borrow vs Lend (prestar)",
+  "items": [
+   {
+    "id": "g-principiante4-borrowlend-1",
+    "translation": "¿Cómo se dice \"pedir prestado\" en inglés?",
+    "type": "choice",
+    "prompt": "How do you say \"pedir algo prestado\" in English?",
+    "options": [
+     "Borrow",
+     "Lend",
+     "Buy"
+    ],
+    "correct": 0,
+    "explain": "“Borrow” es pedir prestado (yo lo recibo). “Lend” es prestar (yo lo doy).",
+    "examples": [
+     {
+      "en": "Can I borrow your pen?",
+      "es": "¿Me prestas tu pluma? (yo lo pido)"
+     },
+     {
+      "en": "I will lend you my book.",
+      "es": "Te prestaré mi libro. (yo lo doy)"
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-borrowlend-2",
+    "translation": "Ella me prestó su bicicleta.",
+    "type": "fill",
+    "sentence": [
+     "She",
+     "___",
+     "me",
+     "her",
+     "bike",
+     "."
+    ],
+    "blankIndex": 1,
+    "bank": [
+     "lent",
+     "borrowed",
+     "bought"
+    ],
+    "correct": "lent",
+    "explain": "“Lend” (dar prestado) en pasado es “lent”. Ella me lo dio a mí.",
+    "examples": [
+     {
+      "en": "My uncle lent me his car.",
+      "es": "Mi tío me prestó su carro."
+     },
+     {
+      "en": "I lent him five dollars.",
+      "es": "Le presté cinco dólares."
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-borrowlend-3",
+    "translation": "¿Puedo pedirte prestado tu paraguas?",
+    "type": "choice",
+    "prompt": "Can I ___ your umbrella?",
+    "options": [
+     "borrow",
+     "lend",
+     "sell"
+    ],
+    "correct": 0,
+    "explain": "Cuando yo pido algo para usarlo, uso “borrow”.",
+    "examples": [
+     {
+      "en": "Can I borrow a pencil?",
+      "es": "¿Puedo pedir prestado un lápiz?"
+     },
+     {
+      "en": "He borrowed my jacket.",
+      "es": "Él me pidió prestada mi chaqueta."
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-borrowlend-4",
+    "translation": "Yo le presto dinero a mi hermano.",
+    "type": "error",
+    "wrong": "I borrow money to my brother.",
+    "wrongWord": "borrow",
+    "right": "I lend money to my brother.",
+    "rightWord": "lend",
+    "explain": "Cuando YO doy algo a otra persona, es “lend”, no “borrow”.",
+    "examples": [
+     {
+      "en": "I lend money to my brother.",
+      "es": "Yo le presto dinero a mi hermano."
+     },
+     {
+      "en": "Banks lend money to people.",
+      "es": "Los bancos prestan dinero a las personas."
+     }
+    ]
+   }
+  ]
+ },
+  {"topic": "Borrow vs Lend: más práctica", "items": [{"id": "g-principiante4-borrowlend-5", "translation": "¿Me puedes prestar algo de dinero hasta el viernes?", "type": "choice", "prompt": "Can you ___ me some money until Friday?", "options": ["borrow", "lend", "buy"], "correct": 1, "explain": "La otra persona me da el dinero: eso es “lend”.", "examples": [{"en": "Can you lend me your charger?", "es": "¿Me prestas tu cargador?"}, {"en": "She lends books to her students.", "es": "Ella les presta libros a sus alumnos."}]}, {"id": "g-principiante4-borrowlend-6", "translation": "Ella le pidió prestado un vestido a su prima.", "type": "fill", "sentence": ["She", "___", "a", "dress", "from", "her", "cousin", "."], "blankIndex": 1, "bank": ["lent", "borrowed", "sold"], "correct": "borrowed", "explain": "Yo lo recibo, así que es “borrow”. En pasado: “borrowed”. Con “borrow” se usa “from”.", "examples": [{"en": "We borrowed chairs from the school.", "es": "Pedimos sillas prestadas a la escuela."}, {"en": "He borrowed a ladder from his neighbor.", "es": "Le pidió prestada una escalera a su vecino."}]}, {"id": "g-principiante4-borrowlend-7", "translation": "Mi hermana siempre me pide prestada la ropa.", "type": "choice", "prompt": "My sister always ___ my clothes.", "options": ["lends", "sells", "borrows"], "correct": 2, "explain": "Mi hermana recibe la ropa para usarla: “borrows”.", "examples": [{"en": "My brother borrows my headphones.", "es": "Mi hermano me pide prestados los audífonos."}, {"en": "Can I borrow your notebook for a minute?", "es": "¿Me prestas tu cuaderno un minuto?"}]}, {"id": "g-principiante4-borrowlend-8", "translation": "¿Me puedes prestar tu carro?", "type": "error", "wrong": "Can you borrow me your car?", "wrongWord": "borrow", "right": "Can you lend me your car?", "rightWord": "lend", "explain": "Le pides a otra persona que TE dé algo: es “lend me”. Nunca se dice “borrow me”.", "examples": [{"en": "Can you lend me your car?", "es": "¿Me puedes prestar tu carro?"}, {"en": "Could you lend me a hand?", "es": "¿Me echas una mano?"}]}]},
+  {
+  "topic": "Good vs Well",
+  "items": [
+   {
+    "id": "g-principiante4-goodwell-1",
+    "translation": "Ella canta bien.",
+    "type": "choice",
+    "prompt": "She sings ___.",
+    "options": [
+     "well",
+     "good",
+     "goods"
+    ],
+    "correct": 0,
+    "explain": "“Well” describe cómo se hace una acción (verbo + well). “Good” describe una cosa o persona.",
+    "examples": [
+     {
+      "en": "My mom cooks well.",
+      "es": "Mi mamá cocina bien."
+     },
+     {
+      "en": "She is a good singer.",
+      "es": "Ella es una buena cantante."
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-goodwell-2",
+    "translation": "Es un buen libro.",
+    "type": "fill",
+    "sentence": [
+     "It",
+     "is",
+     "a",
+     "___",
+     "book",
+     "."
+    ],
+    "blankIndex": 3,
+    "bank": [
+     "good",
+     "well",
+     "goods"
+    ],
+    "correct": "good",
+    "explain": "“Good” va antes de un sustantivo como “book”.",
+    "examples": [
+     {
+      "en": "She is a good teacher.",
+      "es": "Ella es una buena profesora."
+     },
+     {
+      "en": "This is a good idea.",
+      "es": "Esta es una buena idea."
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-goodwell-3",
+    "translation": "¿Cómo estás? Estoy bien, gracias.",
+    "type": "choice",
+    "prompt": "How are you? I am ___, thanks.",
+    "options": [ "well", "goods", "the good" ],
+    "correct": 0,
+    "explain": "Para hablar de salud o estado, se usa “well” (I am well). En la conversación diaria también se oye mucho “I'm good”.",
+    "examples": [
+     {
+      "en": "They cook very well.",
+      "es": "Ellos cocinan muy bien."
+     },
+     {
+      "en": "He is not feeling well.",
+      "es": "Él no se siente bien."
+     }
+    ]
+   },
+   {
+    "id": "g-principiante4-goodwell-4",
+    "translation": "Él juega bien al fútbol.",
+    "type": "error",
+    "wrong": "He plays soccer good.",
+    "wrongWord": "good",
+    "right": "He plays soccer well.",
+    "rightWord": "well",
+    "explain": "Con un verbo como “plays” se necesita el adverbio “well”, no el adjetivo “good”.",
+    "examples": [
+     {
+      "en": "He plays soccer well.",
+      "es": "Él juega bien al fútbol."
+     },
+     {
+      "en": "They work well together.",
+      "es": "Ellos trabajan bien juntos."
+     }
+    ]
+   }
+  ]
+ },
+  {"topic": "Pasado continuo: más práctica", "items": [{"id": "g-medio13-pastcont-1", "translation": "A medianoche, mis vecinos estaban haciendo una fiesta.", "type": "choice", "prompt": "At midnight, my neighbors ___ a party.", "options": ["were having", "was having", "had"], "correct": 0, "explain": "A una hora exacta del pasado, la acción estaba en progreso: were + -ing. My neighbors es plural, por eso were.", "examples": [{"en": "At six, the kids were doing their homework.", "es": "A las seis, los niños estaban haciendo la tarea."}, {"en": "At noon, we were driving to the beach.", "es": "Al mediodía íbamos manejando a la playa."}]}, {"id": "g-medio13-pastcont-2", "translation": "Tom estaba hablando por teléfono cuando llegó el autobús.", "type": "fill", "sentence": ["Tom", "was", "___", "on", "the", "phone", "when", "the", "bus", "arrived", "."], "blankIndex": 2, "bank": ["talked", "talking", "talk"], "correct": "talking", "explain": "Después de was va el verbo con -ing: was talking. La llegada del autobús interrumpe esa acción.", "examples": [{"en": "I was cooking when my cousin knocked.", "es": "Estaba cocinando cuando tocó mi primo."}, {"en": "She was driving when it started to snow.", "es": "Ella iba manejando cuando empezó a nevar."}]}, {"id": "g-medio13-pastcont-3", "translation": "¿Estabas durmiendo cuando te escribí?", "type": "choice", "prompt": "___ you sleeping when I texted you?", "options": ["Was", "Did", "Were"], "correct": 2, "explain": "En la pregunta, was o were va antes del sujeto. Con you siempre es were.", "examples": [{"en": "Were they working on Saturday?", "es": "¿Estaban trabajando el sábado?"}, {"en": "Was it raining in the city?", "es": "¿Estaba lloviendo en la ciudad?"}]}, {"id": "g-medio13-pastcont-4", "translation": "Te estábamos esperando afuera.", "type": "error", "wrong": "We was waiting for you outside.", "wrongWord": "was", "right": "We were waiting for you outside.", "rightWord": "were", "explain": "Con we se usa were, nunca was: We were waiting.", "examples": [{"en": "We were waiting for you outside.", "es": "Te estábamos esperando afuera."}, {"en": "You were laughing a lot at the party.", "es": "Te estabas riendo mucho en la fiesta."}]}]},
+  {"topic": "Contables e incontables: más práctica", "items": [{"id": "g-medio13-contables-1", "translation": "Necesito un consejo sobre mi visa.", "type": "choice", "prompt": "I need ___ advice about my visa.", "options": ["an", "some", "a"], "correct": 1, "explain": "Advice es incontable: no lleva a ni an. Se dice some advice o a piece of advice.", "examples": [{"en": "Can you give me some advice?", "es": "¿Me puedes dar un consejo?"}, {"en": "He asked his teacher for advice.", "es": "Le pidió consejo a su profesor."}]}, {"id": "g-medio13-contables-2", "translation": "No tenemos mucho queso para la pizza.", "type": "fill", "sentence": ["We", "don't", "have", "___", "cheese", "for", "the", "pizza", "."], "blankIndex": 3, "bank": ["many", "much", "a"], "correct": "much", "explain": "Cheese es incontable: en negativas y preguntas se usa much, no many.", "examples": [{"en": "There isn't much sugar left.", "es": "No queda mucha azúcar."}, {"en": "How much juice do you want?", "es": "¿Cuánto jugo quieres?"}]}, {"id": "g-medio13-contables-3", "translation": "Hay demasiados autobuses en esta ruta.", "type": "choice", "prompt": "There are too ___ buses on this route.", "options": ["much", "many", "a lot"], "correct": 1, "explain": "Buses es contable y plural: too many. A lot necesita of, y much es para incontables.", "examples": [{"en": "I have too many tabs open.", "es": "Tengo demasiadas pestañas abiertas."}, {"en": "I have too many emails today.", "es": "Hoy tengo demasiados correos."}]}, {"id": "g-medio13-contables-4", "translation": "Ella me dio buena información.", "type": "error", "wrong": "She gave me some good informations.", "wrongWord": "informations", "right": "She gave me some good information.", "rightWord": "information", "explain": "Information es incontable: nunca lleva -s. Para contarla se dice a piece of information.", "examples": [{"en": "Thanks for the information.", "es": "Gracias por la información."}, {"en": "I need more information about the course.", "es": "Necesito más información sobre el curso."}]}]}
+]);
+GRAMMAR_BANK.medio.push([
+  {
+  "topic": "Quiet vs Quite vs Quit",
+  "items": [
+   {
+    "id": "g-avanzado8-quietquite-1",
+    "translation": "Por favor, guarda silencio en la biblioteca.",
+    "type": "choice",
+    "prompt": "Please be ___ in the library.",
+    "options": [
+     "quiet",
+     "quite",
+     "quit"
+    ],
+    "correct": 0,
+    "explain": "“Quiet” significa silencioso, tranquilo.",
+    "examples": [
+     {
+      "en": "The street is quiet at night.",
+      "es": "La calle está tranquila de noche."
+     },
+     {
+      "en": "The room was very quiet.",
+      "es": "La habitación estaba muy silenciosa."
+     }
+    ]
+   },
+   {
+    "id": "g-avanzado8-quietquite-2",
+    "translation": "Estoy bastante cansado hoy.",
+    "type": "fill",
+    "sentence": [
+     "I",
+     "am",
+     "___",
+     "tired",
+     "today",
+     "."
+    ],
+    "blankIndex": 2,
+    "bank": [
+     "quite",
+     "quiet",
+     "quit"
+    ],
+    "correct": "quite",
+    "explain": "“Quite” significa bastante, un adverbio de grado.",
+    "examples": [
+     {
+      "en": "The film was quite good.",
+      "es": "La película estuvo bastante bien."
+     },
+     {
+      "en": "It's quite cold outside.",
+      "es": "Hace bastante frío afuera."
+     }
+    ]
+   },
+   {
+    "id": "g-avanzado8-quietquite-3",
+    "translation": "Él renunció a su trabajo el mes pasado.",
+    "type": "choice",
+    "prompt": "He ___ his job last month.",
+    "options": [
+     "quit",
+     "quiet",
+     "quite"
+    ],
+    "correct": 0,
+    "explain": "“Quit” es el verbo dejar/renunciar (pasado y presente tienen la misma forma).",
+    "examples": [
+     {
+      "en": "She quit her job to travel.",
+      "es": "Ella dejó su trabajo para viajar."
+     },
+     {
+      "en": "She wants to quit smoking.",
+      "es": "Ella quiere dejar de fumar."
+     }
+    ]
+   },
+   {
+    "id": "g-avanzado8-quietquite-4",
+    "translation": "La calle estaba bastante tranquila esta noche.",
+    "type": "error",
+    "wrong": "The street was quit quiet tonight.",
+    "wrongWord": "quit",
+    "right": "The street was quite quiet tonight.",
+    "rightWord": "quite",
+    "explain": "Se necesita “quite” (bastante) para modificar el adjetivo “quiet” (tranquila), no “quit” (renunciar).",
+    "examples": [
+     {
+      "en": "The street was quite quiet tonight.",
+      "es": "La calle estaba bastante tranquila esta noche."
+     },
+     {
+      "en": "She was quite quiet during the meeting.",
+      "es": "Ella estuvo bastante callada durante la reunión."
+     }
+    ]
+   }
+  ]
+ },
+  { topic:'Bring vs Take',
+        items:[
+          { id:'g-avanzado-m200-bringtake-1', translation:"¿Puedes traer tu laptop cuando vengas a mi oficina?", type:'choice', prompt:"Can you ___ your laptop when you come to my office?",
+            options:["bring","take","carry"], correct:0,
+            explain:"\u201cBring\u201d se usa cuando algo se mueve hacia donde está o estará quien habla.",
+            examples:[
+              {en:"Please bring your ID to the exam.", es:"Trae tu identificación al examen."},
+              {en:"Please bring a gift to the party.", es:"Por favor trae un regalo a la fiesta."}
+            ]},
+          { id:'g-avanzado-m200-bringtake-2', translation:"Necesito llevar este paquete a la oficina de correos.", type:'choice', prompt:"I need to ___ this package to the post office.",
+            options:["take","bring","carry"], correct:0,
+            explain:"\u201cTake\u201d se usa cuando algo se mueve lejos de donde está quien habla.",
+            examples:[
+              {en:"Take this form to the front desk.", es:"Lleva este formulario a la recepción."},
+              {en:"She took the dog for a walk.", es:"Ella llevó al perro a pasear."}
+            ]},
+          { id:'g-avanzado-m200-bringtake-3', translation:"No olvides llevar tu paraguas cuando salgas de casa.", type:'choice', prompt:"Don't forget to ___ your umbrella when you leave home.",
+            options:["take","bring","hold"], correct:0,
+            explain:"Al alejarte de tu casa, usas \u201ctake\u201d.",
+            examples:[
+              {en:"Remember to take your medicine after lunch.", es:"Recuerda tomar tu medicina después del almuerzo."},
+              {en:"He took his keys and left.", es:"Él tomó sus llaves y se fue."}
+            ]}
+        ]}
+]);
+GRAMMAR_BANK.medio.push([
+  {
+        topic: "\"Lose\" vs \"Loose\"",
+        items: [
+          { id:'g-avanzado10-1',
+            translation:"Por favor no pierdas tu pasaporte otra vez.",
+            type:'choice',
+            prompt:"Please don't ___ your passport again.",
+            options:["lose","loose"],
+            correct:0,
+            explain:"“Lose” es un verbo: perder algo.",
+              examples:[
+              {en:"Be careful not to lose your keys.", es:"Ten cuidado de no perder tus llaves."},
+              {en:"He hates to lose.", es:"Él odia perder."}
+            ]},
+          { id:'g-avanzado10-2',
+            translation:"Estos pantalones me quedan demasiado flojos.",
+            type:'choice',
+            prompt:"These pants are too ___ for me.",
+            options:["loose","lose"],
+            correct:0,
+            explain:"“Loose” es un adjetivo: suelto, flojo.",
+              examples:[
+              {en:"My shoes feel loose today.", es:"Mis zapatos se sienten sueltos hoy."},
+              {en:"The screw is loose.", es:"El tornillo está flojo."}
+            ]},
+          { id:'g-avanzado10-3',
+            translation:"No quiero perder el juego.",
+            type:'fill',
+            sentence:["I","don't","want","to","___","the","game","."],
+            blankIndex:4,
+            bank:["lose","loose"],
+            correct:"lose",
+            explain:"“Lose” es el verbo perder.",
+              examples:[
+              {en:"Our team could lose the final.", es:"Nuestro equipo podría perder la final."},
+              {en:"We can't afford to lose this client.", es:"No podemos darnos el lujo de perder a este cliente."}
+            ]},
+          { id:'g-avanzado10-4',
+            translation:"Siempre pierdo mis llaves.",
+            type:'error',
+            wrong:"I always loose my keys.",
+            wrongWord:"loose",
+            right:"I always lose my keys.",
+            rightWord:"lose",
+            explain:"Aquí se necesita el verbo “lose” (perder), no el adjetivo “loose”.",
+              examples:[
+              {en:"I always lose my keys.", es:"Siempre pierdo mis llaves."},
+              {en:"She never loses her temper.", es:"Ella nunca pierde la calma."}
+            ]}
+        ]
+      }
+]);
 
 // ============================================================
 // PILOTO FUTURO (will / going to): 20 ejercicios de práctica y 12 de comprobación.
@@ -15357,6 +15367,45 @@ GRAMMAR_CHECK_BANK.push(
     {id:"g-chk-sap-6",micro:"some-any-pregunta-oferta",translation:"¿Cuál de estas preguntas es un ofrecimiento?",type:"choice",prompt:"Which question is an offer?",options:["Would you like some juice?","Do you have any juice?","Is there any juice?"],correct:0,explain:"Un ofrecimiento usa “some”. Las otras dos preguntan si existe jugo.",examples:[{en:"Would you like some juice?",es:"¿Quieres jugo?"},{en:"Would you like some soup?",es:"¿Quieres sopa?"}]}
 );
 
+/* 19 dic 2026: quita las variantes de gramática que quedaron vacías al mover temas de nivel. Va aquí, después de todos los GRAMMAR_BANK.x[n].push(...) por índice. */
+Object.keys(GRAMMAR_BANK).forEach(function(l){ for(var i=GRAMMAR_BANK[l].length-1;i>=0;i--){ if(!GRAMMAR_BANK[l][i].length) GRAMMAR_BANK[l].splice(i,1); } });
+/* 19 dic 2026: piloto del estándar de nivel Medio (B1-B2, MCER). 10 Listening, 10 Speaking y 10 Writing aprobados por Leo; audios Kokoro en audio/medio-std/. */
+LISTENING_BANK.medio.push([
+  {"id":"l-medio-std-1","audioFile":"audio/medio-std/l-medio-std-1.mp3","transcript":"Hi, it's Carla from the dental clinic. I'm calling to move your appointment from Tuesday to Thursday at ten, because the dentist has a training course. If that doesn't work for you, please call us back before Monday.","translation":"Hola, soy Carla de la clínica dental. Te llamo para pasar tu cita del martes al jueves a las diez, porque el dentista tiene un curso. Si no te sirve, devuélvenos la llamada antes del lunes.","question":"Why is the appointment changing?","options":["You asked to change it","The dentist has a training course","The clinic is closed on Tuesday"],"correct":1,"explain":"Dice «because the dentist has a training course»: el cambio es por el curso del dentista."},
+  {"id":"l-medio-std-2","audioFile":"audio/medio-std/l-medio-std-2.mp3","transcript":"— Have you sent the invoice to the client yet?\n— Not yet. I'm still waiting for Sofia to check the prices.\n— Okay, but please send it today. They want to pay before Friday.","translation":"— ¿Ya le mandaste la factura al cliente?\n— Todavía no. Sigo esperando que Sofía revise los precios.\n— Bien, pero mándala hoy, por favor. Quieren pagar antes del viernes.","question":"What is delaying the invoice?","options":["Sofia has to check the prices","The client hasn't paid yet","The printer isn't working"],"correct":0,"explain":"«I'm still waiting for Sofia to check the prices»: falta que Sofía revise los precios."},
+  {"id":"l-medio-std-3","audioFile":"audio/medio-std/l-medio-std-3.mp3","transcript":"Attention, please. The six fifteen train to Boston has been delayed by about twenty minutes due to a signal problem. Passengers for Boston should now go to platform four instead of platform two.","translation":"Atención, por favor. El tren de las seis y quince a Boston tiene un retraso de unos veinte minutos por un problema de señales. Los pasajeros a Boston deben ir ahora al andén cuatro en lugar del andén dos.","question":"What should passengers for Boston do?","options":["Wait on platform two","Take a bus instead","Go to platform four"],"correct":2,"explain":"«Should now go to platform four instead of platform two»: cambian de andén."},
+  {"id":"l-medio-std-4","audioFile":"audio/medio-std/l-medio-std-4.mp3","transcript":"— Excuse me, I ordered the chicken without cheese, but this one has cheese on it.\n— Oh, I'm so sorry about that. I'll bring you a new one right away.\n— Thanks. I'm allergic, so it's really important.","translation":"— Disculpe, pedí el pollo sin queso, pero este tiene queso.\n— Ay, lo siento mucho. Le traigo uno nuevo enseguida.\n— Gracias. Tengo alergia, así que es muy importante.","question":"Why does the customer need a new dish?","options":["The food is cold","The customer is allergic to cheese","It is the wrong size"],"correct":1,"explain":"Pidió sin queso y dice «I'm allergic»: tiene alergia y no puede comerlo."},
+  {"id":"l-medio-std-5","audioFile":"audio/medio-std/l-medio-std-5.mp3","transcript":"I used to drive to work every day, but the traffic was terrible and parking was expensive. Since I started taking the train, I read a lot more, and I actually arrive at the office less stressed.","translation":"Antes manejaba al trabajo todos los días, pero el tráfico era terrible y el estacionamiento caro. Desde que empecé a ir en tren, leo mucho más y de hecho llego a la oficina con menos estrés.","question":"What does the speaker think about taking the train?","options":["It is more expensive than driving","It is slower and more tiring","It is better than driving"],"correct":2,"explain":"Cuenta ventajas: lee más y llega «less stressed». Para él, el tren es mejor."},
+  {"id":"l-medio-std-6","audioFile":"audio/medio-std/l-medio-std-6.mp3","transcript":"— How's the new apartment?\n— I love the location. It's really close to my office. The only problem is that the walls are thin, so I can hear my neighbors at night.","translation":"— ¿Qué tal el apartamento nuevo?\n— Me encanta la ubicación. Está muy cerca de mi oficina. El único problema es que las paredes son delgadas, así que oigo a mis vecinos de noche.","question":"What is the problem with the apartment?","options":["It is noisy at night","It is far from the office","It is too expensive"],"correct":0,"explain":"«The walls are thin, so I can hear my neighbors»: el problema es el ruido."},
+  {"id":"l-medio-std-7","audioFile":"audio/medio-std/l-medio-std-7.mp3","transcript":"Hi, thanks for getting back to us. Your package was sent yesterday, but the address on your order is missing the apartment number. Could you confirm it, so the delivery isn't returned to us?","translation":"Hola, gracias por respondernos. Tu paquete se envió ayer, pero a la dirección del pedido le falta el número de apartamento. ¿Podrías confirmarlo para que el envío no nos sea devuelto?","question":"What does the company need from the customer?","options":["A new payment","A different delivery day","The apartment number"],"correct":2,"explain":"«The address is missing the apartment number. Could you confirm it?»"},
+  {"id":"l-medio-std-8","audioFile":"audio/medio-std/l-medio-std-8.mp3","transcript":"— Are you coming to Ana's party on Saturday?\n— I'd love to, but I promised my parents I'd help them move. If we finish early, I'll stop by for a while.","translation":"— ¿Vienes a la fiesta de Ana el sábado?\n— Me encantaría, pero les prometí a mis padres ayudarlos con la mudanza. Si terminamos temprano, paso un rato.","question":"Is the second speaker going to the party?","options":["Yes, for the whole night","Maybe, if the move ends early","No, because of a work trip"],"correct":1,"explain":"«If we finish early, I'll stop by»: depende de si termina la mudanza."},
+  {"id":"l-medio-std-9","audioFile":"audio/medio-std/l-medio-std-9.mp3","transcript":"To reset your password, click on Forgot password and enter the email you used to register. You'll receive a link that expires after thirty minutes, so make sure you use it right away.","translation":"Para restablecer tu contraseña, haz clic en «Olvidé mi contraseña» y escribe el correo con el que te registraste. Recibirás un enlace que vence a los treinta minutos, así que úsalo enseguida.","question":"Why should you use the link quickly?","options":["It stops working after thirty minutes","It only works once a day","It may go to your spam folder"],"correct":0,"explain":"«A link that expires after thirty minutes»: si esperas, deja de funcionar."},
+  {"id":"l-medio-std-10","audioFile":"audio/medio-std/l-medio-std-10.mp3","transcript":"— So, what did you think of the training?\n— To be honest, the first part was a bit slow, but the practical exercises in the afternoon were really useful.\n— Good to know. We're planning to make the morning shorter next time.","translation":"— Bueno, ¿qué te pareció la capacitación?\n— Sinceramente, la primera parte fue un poco lenta, pero los ejercicios prácticos de la tarde fueron muy útiles.\n— Bueno saberlo. Pensamos acortar la mañana la próxima vez.","question":"What did the second speaker find most useful about the training?","options":["The morning session","The lunch break","The practical exercises"],"correct":2,"explain":"«The practical exercises in the afternoon were really useful»."}
+]);
+SPEAKING_BANK.medio.push([
+  {"id":"s-medio-std-1","sentence":"Sorry I'm late. The traffic was terrible, and I couldn't find a place to park.","translation":"Perdón por llegar tarde. El tráfico estaba terrible y no encontré dónde estacionar.","audioFile":"audio/medio-std/s-medio-std-1.mp3"},
+  {"id":"s-medio-std-2","sentence":"Would it be possible to change my reservation to next Friday instead of this weekend?","translation":"¿Sería posible cambiar mi reserva al próximo viernes en lugar de este fin de semana?","audioFile":"audio/medio-std/s-medio-std-2.mp3"},
+  {"id":"s-medio-std-3","sentence":"I've been working here for three years, and I've learned a lot about customer service.","translation":"Llevo tres años trabajando aquí y he aprendido mucho sobre atención al cliente.","audioFile":"audio/medio-std/s-medio-std-3.mp3"},
+  {"id":"s-medio-std-4","sentence":"If I had more free time, I'd definitely take a cooking class on the weekends.","translation":"Si tuviera más tiempo libre, sin duda tomaría una clase de cocina los fines de semana.","audioFile":"audio/medio-std/s-medio-std-4.mp3"},
+  {"id":"s-medio-std-5","sentence":"The movie was better than I expected, although the ending was a bit confusing.","translation":"La película fue mejor de lo que esperaba, aunque el final fue un poco confuso.","audioFile":"audio/medio-std/s-medio-std-5.mp3"},
+  {"id":"s-medio-std-6","sentence":"Could you tell me how long it takes to get to the airport from here?","translation":"¿Me podría decir cuánto se tarda en llegar al aeropuerto desde aquí?","audioFile":"audio/medio-std/s-medio-std-6.mp3"},
+  {"id":"s-medio-std-7","sentence":"I'm not sure I agree with you, but I understand why you see it that way.","translation":"No sé si estoy de acuerdo, pero entiendo por qué lo ves así.","audioFile":"audio/medio-std/s-medio-std-7.mp3"},
+  {"id":"s-medio-std-8","sentence":"We were about to leave when it started raining, so we decided to stay inside.","translation":"Estábamos a punto de salir cuando empezó a llover, así que decidimos quedarnos adentro.","audioFile":"audio/medio-std/s-medio-std-8.mp3"},
+  {"id":"s-medio-std-9","sentence":"It's the first time I've traveled abroad on my own, and I'm a little nervous.","translation":"Es la primera vez que viajo al extranjero sin compañía y tengo un poco de nervios.","audioFile":"audio/medio-std/s-medio-std-9.mp3"},
+  {"id":"s-medio-std-10","sentence":"Let me know if you need any help with the presentation before the meeting tomorrow.","translation":"Avísame si necesitas ayuda con la presentación antes de la reunión de mañana.","audioFile":"audio/medio-std/s-medio-std-10.mp3"}
+]);
+WRITING_BANK.medio.push([
+  {"id":"w-medio-std-1","prompt":"Escribe 2 frases a un compañero para cambiar una reunión: di por qué no puedes y propón otro día.","target":"because + propuesta (Could we…? / How about…?)","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(because|since|as|due to)\\b)(?=.*\\b(could we|can we|how about|what about|would .{1,40} work|would it be possible|is it possible|shall we|let's|why don't we|maybe we could|we could|would you mind)\\b)","hint":"Explica el motivo con because y propón otro día con Could we…? o How about…? Ejemplo: I can't come to the meeting on Monday because I'm traveling. Could we meet on Wednesday instead?","example":{"en":"I'm sorry, but I can't make it to the meeting on Monday because I have a doctor's appointment. Could we meet on Tuesday morning instead?","es":"Lo siento, pero no puedo ir a la reunión del lunes porque tengo cita con el médico. ¿Podríamos vernos el martes por la mañana?"},"checklist":["¿Dijiste por qué no puedes (because)?","¿Propusiste otro día con una pregunta amable?","¿Escribiste al menos 2 frases?"]},
+  {"id":"w-medio-std-2","prompt":"Cuenta una experiencia que has vivido (have/has + participio) y di cómo te sentiste. Escribe 2 o 3 frases.","target":"I have / I've + participio + cómo te sentiste","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(i've|i have|i haven't|i have not|we've|we have)\\s+(never |ever |already |just |not |)\\w+)(?=.*\\b(felt|feel|was|were|loved|enjoyed|liked|hated|happy|excited|nervous|scared|scary|fun|amazing|great|proud|surprised|tired|sad)\\b)","hint":"Empieza con I have / I've + participio (visited, tried, been…) y luego cuenta cómo te sentiste con felt o was. Ejemplo: I've tried sushi once, at a friend's house. I felt a bit nervous at first, but I loved it.","example":{"en":"I have visited Cartagena twice. The first time I went with my family, and I loved the old city because it was so colorful.","es":"He visitado Cartagena dos veces. La primera vez fui con mi familia y me encantó la ciudad antigua porque era muy colorida."},"checklist":["¿Usaste have/has + participio?","¿Dijiste cómo te sentiste?","¿Escribiste al menos 2 frases?"]},
+  {"id":"w-medio-std-3","prompt":"Da tu opinión sobre trabajar desde casa: una razón a favor y una en contra.","target":"I think / In my opinion + because + however / but","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(but|however|although|though|on the other hand|while|whereas|even if)\\b)","hint":"Da tu opinión (I think…), una razón (because…) y lo contrario con However o but. Ejemplo: I think working from home is great because I save a lot of time. However, I really miss my coworkers.","example":{"en":"I think working from home is great because you save a lot of time. However, it can feel lonely if you never see your coworkers.","es":"Creo que trabajar desde casa es genial porque ahorras mucho tiempo. Sin embargo, puede sentirse solitario si nunca ves a tus compañeros."},"checklist":["¿Diste tu opinión (I think / In my opinion)?","¿Diste una razón a favor y una en contra?","¿Usaste however, but o although?"]},
+  {"id":"w-medio-std-4","prompt":"Escribe un mensaje a una tienda: tu pedido llegó dañado. Explica el problema y pide una solución.","target":"arrived broken/damaged + Could you…? / I'd like…","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(broken|damaged|cracked|scratched|smashed|torn|dented|ripped|not working|doesn't work|don't work|does not work|do not work|didn't work|won't work|won't turn on|isn't working|stopped working|missing|wrong)\\b)(?=.*\\b(could you|would you|can you|i'd like|i would like|i want|please|refund|replace|replacement|exchange|send me)\\b)","hint":"Di qué llegó mal (arrived broken, damaged…) y pide algo con Could you…? o I'd like… Ejemplo: The mug I ordered arrived broken and the handle is missing. Could you send me a new one, please?","example":{"en":"Hi, I received my order yesterday, but the lamp arrived broken. Could you send me a new one or give me a refund, please?","es":"Hola, recibí mi pedido ayer, pero la lámpara llegó rota. ¿Me podrían enviar una nueva o devolverme el dinero, por favor?"},"checklist":["¿Explicaste qué llegó mal?","¿Pediste una solución con cortesía?","¿Escribiste al menos 2 frases?"]},
+  {"id":"w-medio-std-5","prompt":"Cuenta algo que pasó mientras hacías otra cosa (was/were + -ing … when …) y qué hiciste después.","target":"was/were + -ing + when + pasado simple","checkPattern":"^(?=(?:\\S+\\s+){11}\\S)(?=.*\\b(was|were)\\s+\\w+ing\\b)(?=.*\\b(when|while)\\b)","hint":"La acción larga va con was/were + -ing y la corta con when + pasado. Ejemplo: I was cooking when the lights went out, so we ate by candlelight.","example":{"en":"I was cooking dinner when the lights went out. We ate by candlelight and told stories until they came back.","es":"Estaba cocinando la cena cuando se fue la luz. Comimos a la luz de las velas y contamos historias hasta que volvió."},"checklist":["¿Usaste was/were + -ing?","¿La acción corta va después de when?","¿Contaste qué pasó después?"]},
+  {"id":"w-medio-std-6","prompt":"Escribe tus planes para el próximo año (going to) y una predicción sobre ellos (will).","target":"going to + verbo, will + verbo","checkPattern":"^(?=(?:\\S+\\s+){11}\\S)(?=.*\\b(going to|gonna) \\w+)(?=.*(\\bwill\\b|'ll\\b|\\bwon't\\b))","hint":"Planes ya decididos con going to; predicciones con will. Ejemplo: I'm going to study for the B2 exam. I think it will be hard, but I'll be ready.","example":{"en":"Next year I'm going to study for the B2 exam. I think it will be hard, but I'm sure I'll be ready.","es":"El próximo año voy a estudiar para el examen B2. Creo que será difícil, pero estoy seguro de que estaré listo."},"checklist":["¿Usaste going to para un plan?","¿Usaste will para una predicción?","¿Escribiste al menos 2 frases?"]},
+  {"id":"w-medio-std-7","prompt":"Un amigo no duerme bien. Dale dos consejos con should o shouldn't y explica por qué.","target":"should / shouldn't + verbo base (2 veces) + because / so","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=(?:.*\\b(should(?:n't| not)?|ought to)\\b){2})(?=.*\\b(because|so|since|as|that way|it helps|it will help|in order to|to help)\\b)","rejectPattern":"\\bshould(n't| not)? to\\b","rejectHint":"Después de should va el verbo sin to: You should sleep, no You should to sleep.","hint":"Usa should o shouldn't + verbo sin to, dos veces, y explica con because. Ejemplo: You should go to bed earlier because you need more rest. You shouldn't drink coffee at night since it keeps you awake.","example":{"en":"You should stop drinking coffee after lunch because it keeps you awake. You also shouldn't use your phone in bed, since the bright screen makes it harder to fall asleep.","es":"Deberías dejar de tomar café después del almuerzo porque te quita el sueño. Tampoco deberías usar el celular en la cama, ya que la luz de la pantalla hace más difícil dormirse."},"checklist":["¿Diste dos consejos con should o shouldn't?","¿Explicaste por qué?","¿El verbo va sin to después de should?"]},
+  {"id":"w-medio-std-8","prompt":"Compara dos ciudades o lugares que conoces con comparativos y di cuál prefieres y por qué.","target":"-er than / more … than + I prefer … because","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(\\w+er|more \\w+|less \\w+|worse|better) than\\b)(?=.*\\b(prefer|i'd rather|i would rather|like .{1,30}(more|better)|my favorite|my favourite|i'd choose|i would choose|i love .{1,30} more)\\b)","rejectPattern":"\\bmore \\w+er than\\b","rejectHint":"No uses more con -er: es bigger than, no more bigger than.","hint":"Compara con -er than o more … than y di cuál prefieres con I prefer … because. Ejemplo: Lima is bigger than Cusco, but I prefer Cusco because it's quieter and the people are friendlier.","example":{"en":"Bogotá is bigger than Medellín, but Medellín is warmer and less crowded. I prefer Medellín because of the weather.","es":"Bogotá es más grande que Medellín, pero Medellín es más cálida y menos congestionada. Prefiero Medellín por el clima."},"checklist":["¿Usaste un comparativo con than?","¿Dijiste cuál prefieres y por qué?","¿Evitaste more + -er?"]},
+  {"id":"w-medio-std-9","prompt":"Explica qué harás el fin de semana si llueve y qué harás si hace sol.","target":"If + presente, will / 'll + verbo (2 situaciones)","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\bif\\b.*(\\bwill\\b|'ll\\b|\\bwon't\\b|going to|gonna|\\bmight\\b|\\bmay\\b|\\bcan\\b))","rejectPattern":"\\bif (it|i|we|you) will\\b","rejectHint":"Después de if va el presente: If it rains, no If it will rain.","hint":"Usa If + presente y luego will o 'll. Ejemplo: If it rains tomorrow, I'll stay home and watch a movie. If it's sunny, I'll go to the park with my friends.","example":{"en":"If it rains this weekend, I'll stay home and watch a series. If it's sunny, I'll go for a long walk in the park.","es":"Si llueve este fin de semana, me quedaré en casa viendo una serie. Si hace sol, daré un paseo largo por el parque."},"checklist":["¿Usaste If + presente?","¿Usaste will o 'll en la otra parte?","¿Escribiste las dos situaciones?"]},
+  {"id":"w-medio-std-10","prompt":"Escribe a una academia para preguntar por un curso: el horario y el precio. Usa preguntas indirectas (Could you tell me… / I'd like to know…).","target":"Could you tell me / I'd like to know + what / when / how much…","checkPattern":"^(?=(?:\\S+\\s+){14}\\S)(?=.*\\b(could you tell me|can you tell me|could you let me know|can you let me know|please let me know|i'd like to know|i would like to know|i want to know|do you know|i was wondering|i'm wondering)\\b)","rejectPattern":"\\b(tell me|to know)\\s+(what|when|where|how much|how)\\s+(\\w+\\s+)?(do|does|did|is|are)\\s+(the|you|it|they)\\b","rejectHint":"En una pregunta indirecta no se invierte el orden: Could you tell me when the course starts, no when does the course start.","hint":"Después de Could you tell me va el orden normal de la frase: what time the classes start (no what time do the classes start). Ejemplo: Could you tell me how much the course costs and when the next group starts?","example":{"en":"Hello, I'm interested in your evening English course. Could you tell me what time the classes start and how much the course costs?","es":"Hola, me interesa su curso de inglés por la noche. ¿Me podrían decir a qué hora empiezan las clases y cuánto cuesta el curso?"},"checklist":["¿Usaste una pregunta indirecta?","¿Preguntaste por el horario y el precio?","¿Mantuviste el orden sujeto + verbo después de what/when/how?"]}
+]);
 /* ICL_CONTEXTOS:inicio (generado por tools/personalizacion/clasificar_items.js; no editar a mano) */
-var ICL_CONTEXTOS = {"g-principiante3-days-1":"estudios","g-principiante3-days-3":"estudios","g-principiante4-goodwell-2":"estudios","g-principiante6-2":"estudios","g-principiante6-7":"estudios","g-principiante6-10":"estudios","g-principiante-m300-1":"estudios","g-principiante-m300-5":"estudios","g-principiante5-dodoes-6":"estudios","g-principiante-m500-thereis-7":"viajes","g-principiante-m500-thereis-5":"viajes","g-principiante-m200-tobe-1":"estudios","g-principiante-m200-tobe-4":"estudios","g-principiante-m200-tobepast-4":"estudios","g-principiante-numeros-3":"estudios","g-facil-tobe-3":"estudios","g-facil-art-2":"estudios","g-facil5-poss-3":"estudios","g-facil5-poss-4":"trabajo","g-facil7-dodoes-6":"estudios","g-facil8-itsits-3":"trabajo","g-facil8-thenthan-4":"estudios","g-facil10-5":"estudios","g-facil-m300-7":"estudios","g-facil-aan-2":"estudios","g-facil-alo-1":"estudios","g-facil-m100-1":"estudios","g-facil-m200-byuntil-1":"estudios","g-facil-m200-byuntil-4":"estudios","g-medio-used-4":"estudios","g-medio-cond12-2":"viajes","g-medio-cond12-4":"trabajo","g-medio4-mod-1":"trabajo","g-medio5-fut-1":"estudios","g-medio5-ger-2":"viajes","g-medio5-ger-3":"trabajo","g-medio6-rel-3":"estudios","g-medio6-phr-1":"trabajo","g-medio6-phr-2":"estudios","g-medio6-phr-4":"trabajo","g-medio7-modal-2":"trabajo","g-medio7-modal-3":"viajes","g-medio7-quant-6":"estudios","g-medio7-quant-8":"viajes","g-medio-fut-willdec-4":"trabajo","g-medio-cond2-1":"viajes","g-medio-sfp-2":"trabajo","g-medio-sfp-3":"estudios","g-medio8-whowhom-3":"estudios","g-medio10-2":"trabajo","g-medio10-5":"estudios","g-medio-fl-3":"estudios","g-medio-m300-2":"trabajo","g-medio-cond1-1":"estudios","g-medio-ms-3":"trabajo","g-medio-ms-4":"trabajo","g-medio-fut-willform-2":"estudios","g-medio-fut-willform-4":"trabajo","g-medio-ppe-2":"estudios","g-medio-mnt-2":"estudios","g-medio-m200-aslike-1":"estudios","g-medio-m200-aslike-3":"estudios","g-medio-m200-byuntilwork-2":"trabajo","g-avz-c3-1":"estudios","g-avz-c3-2":"viajes","g-avz-redrel-4":"trabajo","g-avz-formal-4":"trabajo","g-avz4-wish-1":"viajes","g-avz4-wish-2":"trabajo","g-avz5-subj-1":"trabajo","g-avz5-subj-3":"estudios","g-avz5-coll-2":"estudios","g-avz6-rep-1":"trabajo","g-avz6-hedge-1":"trabajo","g-avanzado7-edng-4":"trabajo","g-avanzado7-cleft-1":"trabajo","g-avanzado8-quietquite-4":"trabajo","g-avanzado8-fartherfurther-1":"estudios","g-avanzado10-1":"viajes","g-avanzado10-3":"trabajo","g-avanzado10-5":"viajes","g-avanzado-m300-1":"trabajo","g-avanzado-m300-3":"viajes","g-avanzado9-whowhom-2":"viajes","g-avanzado-m100-5":"viajes","v-principiante2-8":"estudios","v-principiante4-2":"estudios","v-principiante-m300-4":"estudios","v-principiante5-5":"estudios","v-principiante5-6":"estudios","v-facil-6":"estudios","v-facil-7":"trabajo","v-facil2-3":"estudios","v-facil2-4":"estudios","v-facil2-5":"viajes","v-facil3-1":"viajes","v-facil4-2":"estudios","v-facil5-3":"trabajo","v-facil7-3":"trabajo","v-facil7-4":"trabajo","v-facil8-8":"estudios","v-facil10-4":"viajes","v-facil10-7":"viajes","v-facil10-9":"trabajo","v-facil-m300-3":"trabajo","v-facil9-1":"estudios","v-facil9-2":"estudios","v-facil9-5":"viajes","v-facil9-6":"viajes","v-facil9-7":"trabajo","v-facil9-8":"trabajo","v-facil-m100-5":"trabajo","v-facil-m200-1":"estudios","v-facil-m200-4":"viajes","v-facil-numeros-2":"viajes","v-facil-m400-2":"viajes","v-medio-8":"trabajo","v-medio2-2":"trabajo","v-medio2-5":"viajes","v-medio3-3":"estudios","v-medio4-1":"viajes","v-medio4-2":"viajes","v-medio4-5":"viajes","v-medio4-6":"viajes","v-medio4-8":"viajes","v-medio5-6":"trabajo","v-medio5-7":"estudios","v-medio5-8":"trabajo","v-medio6-1":"trabajo","v-medio6-2":"trabajo","v-medio6-3":"trabajo","v-medio6-5":"trabajo","v-medio6-7":"trabajo","v-medio7-1":"trabajo","v-medio10-2":"trabajo","v-medio10-8":"trabajo","v-medio-m300-3":"trabajo","v-medio9-2":"viajes","v-medio9-7":"trabajo","v-medio-m200-1":"trabajo","v-medio-m400-1":"trabajo","v-avz-3":"trabajo","v-avz3-6":"trabajo","v-avz4-1":"trabajo","v-avz4-2":"trabajo","v-avz4-5":"trabajo","v-avz4-6":"trabajo","v-avanzado8-1":"estudios","v-avanzado8-6":"trabajo","v-avanzado10-1":"trabajo","v-avanzado10-2":"trabajo","v-avanzado10-9":"estudios","v-avanzado10-10":"trabajo","l-principiante-m300-2":"estudios","l-principiante8-2":"estudios","l-principiante-m100-4":"estudios","l-principiante-m200-1":"estudios","l-facil11-1":"trabajo","l-facil14-1":"trabajo","l-facil14-3":"trabajo","l-facil-m300-5":"trabajo","l-facil13-3":"trabajo","l-facil-m100-2":"trabajo","l-facil-m200-2":"estudios","l-facil-m200-3":"viajes","l-facil-m200-5":"trabajo","l-facil-m400-5":"viajes","l-medio-3":"trabajo","l-medio2-2":"estudios","l-medio4-4":"trabajo","l-medio5-2":"trabajo","l-medio5-3":"trabajo","l-medio6-3":"viajes","l-medio6-4":"trabajo","l-medio7-2":"viajes","l-medio8-1":"viajes","l-medio8-2":"trabajo","l-medio11-2":"trabajo","l-medio-m300-1":"trabajo","l-medio-m300-2":"trabajo","l-medio-m200-2":"trabajo","l-avz4-4":"trabajo","l-avz7-1":"trabajo","l-avanzado8-1":"estudios","l-avanzado-m100-2":"viajes","l-avanzado-m400-1":"viajes","l-avanzado-m400-3":"trabajo","l-avanzado-m400-5":"trabajo","w-principiante-m300-2":"estudios","w-principiante5-4":"estudios","w-facil4-1":"estudios","w-facil10-6":"viajes","w-facil9-3":"estudios","w-facil9-5":"trabajo","w-medio-2":"estudios","w-medio3-2":"estudios","w-medio4-2":"trabajo","w-medio4-4":"trabajo","w-medio6-1":"trabajo","w-medio6-3":"estudios","w-medio7-1":"viajes","w-medio10-4":"trabajo","w-medio-m300-3":"viajes","w-medio-m100-4":"viajes","w-medio-m200-1":"estudios","w-medio-m200-2":"viajes","w-avz-1":"estudios","w-avz2-3":"trabajo","w-avz3-4":"trabajo","w-avanzado7-2":"trabajo","w-avanzado8-3":"estudios","w-avanzado10-6":"trabajo","w-avanzado-m100-2":"trabajo","w-avanzado-m100-4":"trabajo","s-principiante3-3":"estudios","s-principiante-m100-5":"estudios","s-facil6-3":"estudios","s-facil-m100-2":"trabajo","s-medio3-1":"estudios","s-medio5-2":"trabajo","s-medio5-3":"estudios","s-medio7-2":"estudios","s-medio8-1":"viajes","s-medio-m100-4":"viajes","s-medio-m200-1":"trabajo","s-avz-1":"viajes","s-avz2-2":"trabajo","s-avz3-1":"trabajo","s-avz7-2":"trabajo","s-avanzado-m100-2":"trabajo","s-avanzado-m100-4":"trabajo","s-avanzado-m200-1":"trabajo"};
+var ICL_CONTEXTOS = {"g-principiante3-days-1":"estudios","g-principiante3-days-3":"estudios","g-principiante4-goodwell-2":"estudios","g-principiante6-2":"estudios","g-principiante6-7":"estudios","g-principiante6-10":"estudios","g-principiante-m300-1":"estudios","g-principiante-m300-5":"estudios","g-principiante5-dodoes-6":"estudios","g-principiante-m500-thereis-7":"viajes","g-principiante-m500-thereis-5":"viajes","g-principiante-m200-tobe-1":"estudios","g-principiante-m200-tobe-4":"estudios","g-principiante-m200-tobepast-4":"estudios","g-principiante-numeros-3":"estudios","g-facil-tobe-3":"estudios","g-facil-art-2":"estudios","g-facil5-poss-3":"estudios","g-facil5-poss-4":"trabajo","g-facil7-dodoes-6":"estudios","g-facil8-itsits-3":"trabajo","g-facil8-thenthan-4":"estudios","g-facil10-5":"estudios","g-facil-m300-7":"estudios","g-facil-aan-2":"estudios","g-facil-alo-1":"estudios","g-facil-m100-1":"estudios","g-facil-m200-byuntil-1":"estudios","g-facil-m200-byuntil-4":"estudios","g-medio-used-4":"estudios","g-medio-cond12-2":"viajes","g-medio-cond12-4":"trabajo","g-medio4-mod-1":"trabajo","g-medio5-fut-1":"estudios","g-medio5-ger-2":"viajes","g-medio5-ger-3":"trabajo","g-medio6-rel-3":"estudios","g-medio6-phr-1":"trabajo","g-medio6-phr-2":"estudios","g-medio6-phr-4":"trabajo","g-medio7-modal-2":"trabajo","g-medio7-modal-3":"viajes","g-medio7-quant-6":"estudios","g-medio7-quant-8":"viajes","g-medio-fut-willdec-4":"trabajo","g-medio-cond2-1":"viajes","g-medio-sfp-2":"trabajo","g-medio-sfp-3":"estudios","g-medio8-whowhom-3":"estudios","g-medio10-2":"trabajo","g-medio10-5":"estudios","g-medio-fl-3":"estudios","g-medio-m300-2":"trabajo","g-medio-cond1-1":"estudios","g-medio-ms-3":"trabajo","g-medio-ms-4":"trabajo","g-medio-fut-willform-2":"estudios","g-medio-fut-willform-4":"trabajo","g-medio-ppe-2":"estudios","g-medio-mnt-2":"estudios","g-medio-m200-aslike-1":"estudios","g-medio-m200-aslike-3":"estudios","g-medio-m200-byuntilwork-2":"trabajo","g-avz-c3-1":"estudios","g-avz-c3-2":"viajes","g-avz-redrel-4":"trabajo","g-avz-formal-4":"trabajo","g-avz4-wish-1":"viajes","g-avz4-wish-2":"trabajo","g-avz5-subj-1":"trabajo","g-avz5-subj-3":"estudios","g-avz5-coll-2":"estudios","g-avz6-rep-1":"trabajo","g-avz6-hedge-1":"trabajo","g-avanzado7-edng-4":"trabajo","g-avanzado7-cleft-1":"trabajo","g-avanzado8-quietquite-4":"trabajo","g-avanzado8-fartherfurther-1":"estudios","g-avanzado10-1":"viajes","g-avanzado10-3":"trabajo","g-avanzado10-5":"viajes","g-avanzado-m300-1":"trabajo","g-avanzado-m300-3":"viajes","g-avanzado9-whowhom-2":"viajes","g-avanzado-m100-5":"viajes","v-principiante2-8":"estudios","v-principiante4-2":"estudios","v-principiante-m300-4":"estudios","v-principiante5-5":"estudios","v-principiante5-6":"estudios","v-facil-6":"estudios","v-facil-7":"trabajo","v-facil2-3":"estudios","v-facil2-4":"estudios","v-facil2-5":"viajes","v-facil3-1":"viajes","v-facil4-2":"estudios","v-facil5-3":"trabajo","v-facil7-3":"trabajo","v-facil7-4":"trabajo","v-facil8-8":"estudios","v-facil10-4":"viajes","v-facil10-7":"viajes","v-facil10-9":"trabajo","v-facil-m300-3":"trabajo","v-facil9-1":"estudios","v-facil9-2":"estudios","v-facil9-5":"viajes","v-facil9-6":"viajes","v-facil9-7":"trabajo","v-facil9-8":"trabajo","v-facil-m100-5":"trabajo","v-facil-m200-1":"estudios","v-facil-m200-4":"viajes","v-facil-numeros-2":"viajes","v-facil-m400-2":"viajes","v-medio-8":"trabajo","v-medio2-2":"trabajo","v-medio2-5":"viajes","v-medio3-3":"estudios","v-medio4-1":"viajes","v-medio4-2":"viajes","v-medio4-5":"viajes","v-medio4-6":"viajes","v-medio4-8":"viajes","v-medio5-6":"trabajo","v-medio5-7":"estudios","v-medio5-8":"trabajo","v-medio6-1":"trabajo","v-medio6-2":"trabajo","v-medio6-3":"trabajo","v-medio6-5":"trabajo","v-medio6-7":"trabajo","v-medio7-1":"trabajo","v-medio10-2":"trabajo","v-medio10-8":"trabajo","v-medio-m300-3":"trabajo","v-medio9-2":"viajes","v-medio9-7":"trabajo","v-medio-m200-1":"trabajo","v-medio-m400-1":"trabajo","v-avz-3":"trabajo","v-avz3-6":"trabajo","v-avz4-1":"trabajo","v-avz4-2":"trabajo","v-avz4-5":"trabajo","v-avz4-6":"trabajo","v-avanzado8-1":"estudios","v-avanzado8-6":"trabajo","v-avanzado10-1":"trabajo","v-avanzado10-2":"trabajo","v-avanzado10-9":"estudios","v-avanzado10-10":"trabajo","l-principiante-m300-2":"estudios","l-principiante8-2":"estudios","l-principiante-m100-4":"estudios","l-principiante-m200-1":"estudios","l-facil11-1":"trabajo","l-facil14-1":"trabajo","l-facil14-3":"trabajo","l-facil-m300-5":"trabajo","l-facil13-3":"trabajo","l-facil-m100-2":"trabajo","l-facil-m200-2":"estudios","l-facil-m200-3":"viajes","l-facil-m200-5":"trabajo","l-facil-m400-5":"viajes","l-medio-3":"trabajo","l-medio2-2":"estudios","l-medio4-4":"trabajo","l-medio5-2":"trabajo","l-medio5-3":"trabajo","l-medio6-3":"viajes","l-medio6-4":"trabajo","l-medio7-2":"viajes","l-medio8-1":"viajes","l-medio8-2":"trabajo","l-medio11-2":"trabajo","l-medio-m300-1":"trabajo","l-medio-m300-2":"trabajo","l-medio-m200-2":"trabajo","l-avz4-4":"trabajo","l-avz7-1":"trabajo","l-avanzado8-1":"estudios","l-avanzado-m100-2":"viajes","l-avanzado-m400-1":"viajes","l-avanzado-m400-3":"trabajo","l-avanzado-m400-5":"trabajo","w-principiante-m300-2":"estudios","w-principiante5-4":"estudios","w-facil4-1":"estudios","w-facil10-6":"viajes","w-facil9-3":"estudios","w-facil9-5":"trabajo","w-medio-2":"estudios","w-medio3-2":"estudios","w-medio4-2":"trabajo","w-medio4-4":"trabajo","w-medio6-1":"trabajo","w-medio6-3":"estudios","w-medio7-1":"viajes","w-medio10-4":"trabajo","w-medio-m300-3":"viajes","w-medio-m100-4":"viajes","w-medio-m200-1":"estudios","w-medio-m200-2":"viajes","w-avz-1":"estudios","w-avz2-3":"trabajo","w-avz3-4":"trabajo","w-avanzado7-2":"trabajo","w-avanzado8-3":"estudios","w-avanzado10-6":"trabajo","w-avanzado-m100-2":"trabajo","w-avanzado-m100-4":"trabajo","s-principiante3-3":"estudios","s-principiante-m100-5":"estudios","s-facil6-3":"estudios","s-facil-m100-2":"trabajo","s-medio3-1":"estudios","s-medio5-2":"trabajo","s-medio5-3":"estudios","s-medio7-2":"estudios","s-medio8-1":"viajes","s-medio-m100-4":"viajes","s-medio-m200-1":"trabajo","s-avz-1":"viajes","s-avz2-2":"trabajo","s-avz3-1":"trabajo","s-avz7-2":"trabajo","s-avanzado-m100-2":"trabajo","s-avanzado-m100-4":"trabajo","s-avanzado-m200-1":"trabajo","l-medio-std-7":"trabajo","l-medio-std-6":"trabajo","l-medio-std-2":"trabajo","s-medio-std-6":"viajes","s-medio-std-10":"trabajo","l-medio-std-4":"trabajo","w-medio-std-3":"trabajo","s-medio-std-2":"viajes","w-medio-std-6":"estudios","s-medio-std-3":"trabajo","w-medio-std-1":"trabajo","l-medio-std-5":"trabajo"};
 /* ICL_CONTEXTOS:fin */

@@ -34,6 +34,8 @@ EN_FRASE = [
     (lambda t: re.search(r"\bclose (the|your|my|his|her|our|their|it|this|that|a|an)\b", t, re.I), 'klˈoʊs', 'klˈoʊz'),
     # «use» como verbo después de sujeto, modal o «to»
     (lambda t: re.search(r"\b(i|you|we|they|to|can|can't|will|should|must|don't|do|please)\s+use\b", t, re.I), 'jˈuːs', 'jˈuːz'),
+    # «Excuse me» es verbo (/ɪkˈskjuːz/); eSpeak lo lee como el sustantivo «una excusa» (19 dic 2026)
+    (lambda t: re.search(r"\bexcuse me\b", t, re.I), 'ɛkskjˈuːs', 'ɪkskjˈuːz'),
 ]
 
 def corregir(texto_en, fonemas, significado=None):

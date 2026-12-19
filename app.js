@@ -1675,8 +1675,9 @@ function saveLastVariantMap(map){
    protege todo esto. Las herramientas de tools/ leen este bloque entre ACCESS-START y ACCESS-END. */
 const MEMBERS_ONLY_BATCHES = ['m100', 'm300'];
 const MEMBERS_ONLY_MARKER = new RegExp('-(' + MEMBERS_ONLY_BATCHES.join('|') + ')-');
+// 19 dic 2026: g-avanzado10-1 (Lose/Loose, ahora en Medio) y g-avanzado10-5 (Beside/Lay en Avanzado) siguen solo para miembros tras mover temas de nivel.
 const MEMBERS_ONLY_LEGACY_VARIANT_IDS = {
-  gramatica:   { principiante:['g-principiante3-days-1','g-principiante6-1','g-principiante5-thisthese-1'], facil:['g-facil7-ed-1','g-facil10-1','g-facil9-someany-1'], medio:['g-medio7-modal-1','g-medio10-1','g-medio9-actcurr-1'], avanzado:['g-avanzado7-edng-1','g-avanzado10-1','g-avanzado9-whowhom-1'] },
+  gramatica:   { principiante:['g-principiante3-days-1','g-principiante6-1','g-principiante5-thisthese-1'], facil:['g-facil7-ed-1','g-facil10-1','g-facil9-someany-1'], medio:['g-medio7-modal-1','g-medio10-1','g-medio9-actcurr-1','g-avanzado10-1'], avanzado:['g-avanzado7-edng-1','g-avanzado10-5','g-avanzado9-whowhom-1'] },
   vocabulario: { principiante:['v-principiante3-1','v-principiante6-1','v-principiante5-1'], facil:['v-facil7-1','v-facil10-1','v-facil9-1'], medio:['v-medio7-1','v-medio10-1','v-medio9-1'], avanzado:['v-avanzado7-1','v-avanzado10-1','v-avanzado9-1'] },
   listening:   { principiante:['l-principiante6-1','l-principiante9-1','l-principiante8-1'], facil:['l-facil11-1','l-facil14-1','l-facil13-1'], medio:['l-medio8-1','l-medio11-1','l-medio10-1'], avanzado:['l-avanzado8-1','l-avanzado11-1','l-avanzado10-1'] },
   writing:     { principiante:['w-principiante3-1','w-principiante6-1','w-principiante5-1'], facil:['w-facil7-1','w-facil10-1','w-facil9-1'], medio:['w-medio7-1','w-medio10-1','w-medio9-1'], avanzado:['w-avanzado7-1','w-avanzado10-1','w-avanzado9-1'] },
@@ -2107,7 +2108,9 @@ function topicsOfPool(skill, pool){
 function resolveMemberPool({ skill, level, bankLevel, saved }){
   if(saved && Array.isArray(saved.itemIds)){
     const byId = new Map(memberBankItems(skill, bankLevel).map(i => [i.id, i]));
-    const pool = saved.itemIds.map(id => byId.get(id)).filter(Boolean);
+    // 19 dic 2026: si un ejercicio cambió de nivel, la sesión empezada se retoma igual (se busca por su id en todos los niveles).
+    const porId = id => { if(byId.has(id)) return byId.get(id); try{ const f = getTrackedFound(id); if(f && f.item) return skill === 'gramatica' ? Object.assign({ topic: f.topic }, f.item) : f.item; }catch(e){} return undefined; };
+    const pool = saved.itemIds.map(porId).filter(Boolean);
     if(pool.length === saved.total && pool.length){
       return { pool, topics: topicsOfPool(skill, pool), itemIds: saved.itemIds.slice(), variantIdxs: [], resumed: true };
     }

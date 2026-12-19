@@ -35,7 +35,7 @@ for (const d of ['v2', 'riso', 'glosario', 'glosario-ingles', 'v']) { const p = 
 function caminar2(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) caminar2(p); else if (/\.(html|js|json)$/.test(f.name)) corpus.push(fs.readFileSync(p, 'utf8')); } }
 const todo = corpus.join('\n');
 
-const KOKORO = [/^audio\/academia\//, /^audio\/aprender\//, /^audio\/sonidos\/(?!leo\/)/, /^audio\/articulos\/contracciones-ingles\//, /^audio\/articulos\/ingles-reuniones-trabajo\/dialogo-reunion/];
+const KOKORO = [/^audio\/academia\//, /^audio\/aprender\//, /^audio\/sonidos\/(?!leo\/)/, /^audio\/articulos\/contracciones-ingles\//, /^audio\/articulos\/ingles-reuniones-trabajo\/dialogo-reunion/, /^audio\/medio-std\// /* 19 dic 2026: piloto Medio, Kokoro af_bella, am_fenrir, am_puck */];
 const lista = archivos.map(p => {
   const r = rel(p), sinExt = r.replace(/^audio\//, '').replace(/\.\w+$/, '');
   let personaje, motor, voz = '', licencia;

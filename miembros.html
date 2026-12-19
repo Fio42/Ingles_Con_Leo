@@ -672,13 +672,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-<script src="niveles.js?v=20261216n"></script>
+<script src="niveles.js?v=20261219na"></script>
 <script>
 /* 16 dic 2026 (velocidad): data.js (1,1 MB, 256 KB comprimido) ya no bloquea la página. El registro, el inicio de sesión, el
    pago y la vista gratis solo usan LEVELS/LEVEL_META (niveles.js). Con una sesión guardada se descarga enseguida, en paralelo
    con la verificación de la cuenta; sin sesión, cuando el navegador queda libre. unlock() espera a que esté (leoCargarDatos). */
 (function(){
-  var prom = null, SRC = 'data.js?v=20261216m';
+  var prom = null, SRC = 'data.js?v=20261219na';
   function cargar(extra){ return new Promise(function(ok, ko){ var s = document.createElement('script'); s.src = SRC + extra; s.onload = function(){ ok(); }; s.onerror = function(){ ko(); }; document.body.appendChild(s); }); }
   window.leoCargarDatos = function(){
     if(!prom) prom = cargar('').catch(function(){ return new Promise(function(r){ setTimeout(r, 1500); }).then(function(){ return cargar('&r=1'); }); })
@@ -704,13 +704,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   }
 })();
 </script>
-<script src="temas.js?v=20261216u"></script>
+<script src="temas.js?v=20261219na"></script>
 <script src="academia-cursos.js?v=20261231d"></script>
 <script src="inicio-alumno.js?v=20261219d"></script>
 <script src="siguiente-paso.js?v=20261231a"></script>
 <script src="descubre.js?v=20261207a"></script>
-<script src="sonidos-data.js?v=20261224e"></script>
-<script src="app.js?v=20261216q"></script>
+<script src="sonidos-data.js?v=20261219na"></script>
+<script src="app.js?v=20261219na"></script>
 <script src="backend.js?v=20261209c"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -725,13 +725,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261216z';
+    s.src = 'chatbot.js?v=20261219na';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261216z&r=1';
+        r.src = 'chatbot.js?v=20261219na&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
