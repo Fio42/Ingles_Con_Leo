@@ -119,6 +119,13 @@ function loadTs(file){
     src = src.replace(/^import \* as PV .*$/m, '');
     src = 'const PV = (() => {\n' + pv.replace(/^export /gm, '') + '\nreturn { ' + pvNames.join(', ') + ' };\n})();\n' + src;
   }
+  // Experiencia en los correos (fase 3, 19 dic 2026): experiencia-email-core.mjs se inyecta igual, como objeto XP.
+  if(/^import \* as XP /m.test(src)){
+    const xp = read('supabase_functions/experiencia-email-core.mjs');
+    const xpNames = [...xp.matchAll(/^export (?:function|const) (\w+)/gm)].map(m => m[1]);
+    src = src.replace(/^import \* as XP .*$/m, '');
+    src = 'const XP = (() => {\n' + xp.replace(/^export /gm, '') + '\nreturn { ' + xpNames.join(', ') + ' };\n})();\n' + src;
+  }
   const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText;
   const served = [];
   const sb = makeSupabase();
