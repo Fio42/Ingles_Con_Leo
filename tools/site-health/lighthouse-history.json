@@ -5,119 +5,6 @@
    {
     "slug": "home",
     "url": "https://inglesconleo.com/",
-    "fetchTime": "2026-11-08T17:26:01.551Z",
-    "performance": 90,
-    "seo": 100,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "metrics": {
-     "fcp": 1062,
-     "lcp": 1062,
-     "tbt": 396,
-     "cls": 0.002,
-     "speedIndex": 1062,
-     "ttfb": 19,
-     "pageKb": 888
-    },
-    "lcpElement": {
-     "selector": "section.hero-v2 > div.wrap > div.hero-v2-copy > p.hero-v2-sub",
-     "snippet": "<p class=\"hero-v2-sub ac-live-only\">",
-     "label": "Cursos interactivos, explicaciones sencillas, ejercicios y un sistema que detec…"
-    },
-    "lcpPhases": {
-     "timeToFirstByte": 36,
-     "elementRenderDelay": 150
-    },
-    "renderBlocking": [
-     {
-      "url": "inglesconleo.com/error-monitor.js",
-      "wastedMs": null,
-      "bytes": 6224
-     },
-     {
-      "url": "inglesconleo.com/style.css",
-      "wastedMs": 303,
-      "bytes": 36695
-     },
-     {
-      "url": "inglesconleo.com/academia-lanzamiento.js",
-      "wastedMs": null,
-      "bytes": 749
-     }
-    ],
-    "bestPracticesFails": [
-     {
-      "id": "third-party-cookies",
-      "title": "Uses third-party cookies",
-      "items": 1
-     },
-     {
-      "id": "inspector-issues",
-      "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
-      "items": 1
-     }
-    ],
-    "slowestRequests": [
-     {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 99,
-      "kb": 177,
-      "type": "Script",
-      "status": 200,
-      "thirdParty": true
-     },
-     {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 76,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
-      "thirdParty": true
-     },
-     {
-      "url": "inglesconleo.com/audio/leo/bienvenida.mp3",
-      "ms": 50,
-      "kb": 0,
-      "type": "Fetch",
-      "status": 200,
-      "thirdParty": false
-     },
-     {
-      "url": "fonts.googleapis.com/css2",
-      "ms": 45,
-      "kb": 1,
-      "type": "Stylesheet",
-      "status": 200,
-      "thirdParty": true
-     },
-     {
-      "url": "cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
-      "ms": 43,
-      "kb": 47,
-      "type": "Script",
-      "status": 200,
-      "thirdParty": true
-     }
-    ],
-    "thirdParties": [],
-    "conditions": {
-     "lighthouse": "13.6.0",
-     "formFactor": "mobile",
-     "throttlingMethod": "simulate",
-     "rttMs": 150,
-     "throughputKbps": 1638,
-     "cpuSlowdown": 4,
-     "benchmarkIndex": 2419,
-     "chrome": "Chrome/156.0.0.0",
-     "warnings": [],
-     "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/",
-     "durationMs": 8111
-    }
-   },
-   {
-    "slug": "home",
-    "url": "https://inglesconleo.com/",
     "fetchTime": "2026-11-09T21:46:54.418Z",
     "performance": 98,
     "seo": 100,
@@ -4912,55 +4799,58 @@
      "finalUrl": "https://inglesconleo.com/",
      "durationMs": 7701
     }
-   }
-  ],
-  "practica": [
+   },
    {
-    "slug": "practica",
-    "url": "https://inglesconleo.com/practica.html",
-    "fetchTime": "2026-11-08T17:26:50.200Z",
-    "performance": 83,
+    "slug": "home",
+    "url": "https://inglesconleo.com/",
+    "fetchTime": "2026-12-19T16:18:25.610Z",
+    "performance": 96,
     "seo": 100,
-    "accessibility": 93,
+    "accessibility": 100,
     "bestPractices": 100,
     "metrics": {
-     "fcp": 2404,
-     "lcp": 2404,
-     "tbt": 478,
-     "cls": 0.002,
-     "speedIndex": 2404,
-     "ttfb": 6,
-     "pageKb": 1066
+     "fcp": 1364,
+     "lcp": 1364,
+     "tbt": 206,
+     "cls": 0.008,
+     "speedIndex": 2002,
+     "ttfb": 4,
+     "pageKb": 1258
     },
     "lcpElement": {
-     "selector": "main#practicaMain > section.page-hero > div.wrap > h1",
-     "snippet": "<h1 style=\"margin-top:14px;\">",
-     "label": "Elige tu nivel y practica"
+     "selector": "section.hm-hero > div.wrap > div.hm-hero-copy > h1",
+     "snippet": "<h1>",
+     "label": "Aprende inglés y habla sin miedo a equivocarte."
     },
     "lcpPhases": {
-     "timeToFirstByte": 21,
-     "elementRenderDelay": 143
+     "timeToFirstByte": 16,
+     "elementRenderDelay": 178
     },
     "renderBlocking": [
      {
-      "url": "inglesconleo.com/academia-lanzamiento.js",
-      "wastedMs": null,
-      "bytes": 774
+      "url": "inglesconleo.com/error-monitor.js",
+      "wastedMs": 152,
+      "bytes": 6246
      },
      {
-      "url": "inglesconleo.com/error-monitor.js",
+      "url": "inglesconleo.com/inicio.css",
       "wastedMs": null,
-      "bytes": 6243
+      "bytes": 7446
+     },
+     {
+      "url": "inglesconleo.com/academia-lanzamiento.js",
+      "wastedMs": null,
+      "bytes": 921
      },
      {
       "url": "inglesconleo.com/style.css",
-      "wastedMs": 304,
-      "bytes": 36697
+      "wastedMs": 303,
+      "bytes": 45799
      },
      {
-      "url": "inglesconleo.com/meta-pixel.js",
+      "url": "inglesconleo.com/tema.js",
       "wastedMs": null,
-      "bytes": 1132
+      "bytes": 3191
      }
     ],
     "bestPracticesFails": [
@@ -4982,24 +4872,8 @@
     ],
     "slowestRequests": [
      {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 97,
-      "kb": 177,
-      "type": "Script",
-      "status": 200,
-      "thirdParty": true
-     },
-     {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 78,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
-      "thirdParty": true
-     },
-     {
       "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
-      "ms": 45,
+      "ms": 82,
       "kb": 0,
       "type": "Fetch",
       "status": 200,
@@ -5007,37 +4881,55 @@
      },
      {
       "url": "fonts.googleapis.com/css2",
-      "ms": 39,
+      "ms": 81,
       "kb": 1,
       "type": "Stylesheet",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "inglesconleo.com/data.js",
-      "ms": 38,
-      "kb": 234,
+      "url": "www.googletagmanager.com/gtag/js",
+      "ms": 78,
+      "kb": 182,
       "type": "Script",
       "status": 200,
-      "thirdParty": false
+      "thirdParty": true
+     },
+     {
+      "url": "www.facebook.com/tr/",
+      "ms": 49,
+      "kb": 0,
+      "type": "Image",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "www.google-analytics.com/g/collect",
+      "ms": 37,
+      "kb": 1,
+      "type": "Fetch",
+      "status": 204,
+      "thirdParty": true
      }
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2466,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 2891,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/practica.html",
-     "durationMs": 7667
+     "finalUrl": "https://inglesconleo.com/",
+     "durationMs": 6519
     }
-   },
+   }
+  ],
+  "practica": [
    {
     "slug": "practica",
     "url": "https://inglesconleo.com/practica.html",
@@ -10004,55 +9896,63 @@
      "finalUrl": "https://inglesconleo.com/practica.html",
      "durationMs": 6968
     }
-   }
-  ],
-  "articulos": [
+   },
    {
-    "slug": "articulos",
-    "url": "https://inglesconleo.com/articulos.html",
-    "fetchTime": "2026-11-08T17:27:27.186Z",
-    "performance": 90,
+    "slug": "practica",
+    "url": "https://inglesconleo.com/practica.html",
+    "fetchTime": "2026-12-19T16:18:57.422Z",
+    "performance": 86,
     "seo": 100,
-    "accessibility": 96,
+    "accessibility": 99,
     "bestPractices": 100,
     "metrics": {
-     "fcp": 1884,
-     "lcp": 1884,
-     "tbt": 340,
-     "cls": 0.004,
-     "speedIndex": 2258,
+     "fcp": 2808,
+     "lcp": 2808,
+     "tbt": 238,
+     "cls": 0,
+     "speedIndex": 2808,
      "ttfb": 4,
-     "pageKb": 998
+     "pageKb": 1609
     },
     "lcpElement": {
-     "selector": "div.wrap > a.article-featured > div.article-featured-body > p",
-     "snippet": "<p>",
-     "label": "La ruta completa de A1 a C1, qué aprender primero en cada habilidad y un plan d…"
+     "selector": "main#practicaMain > section.page-hero > div.wrap > p#practicaLead",
+     "snippet": "<p class=\"lead\" id=\"practicaLead\">",
+     "label": "Elige tu nivel y una habilidad y empieza ahora. Sin registrarte, sin tarjeta."
     },
     "lcpPhases": {
-     "timeToFirstByte": 19,
-     "elementRenderDelay": 149
+     "timeToFirstByte": 15,
+     "elementRenderDelay": 157
     },
     "renderBlocking": [
      {
-      "url": "inglesconleo.com/style.css",
-      "wastedMs": 152,
-      "bytes": 36899
-     },
-     {
-      "url": "inglesconleo.com/academia-lanzamiento.js",
-      "wastedMs": null,
-      "bytes": 777
-     },
-     {
       "url": "inglesconleo.com/meta-pixel.js",
       "wastedMs": null,
-      "bytes": 1314
+      "bytes": 1248
+     },
+     {
+      "url": "inglesconleo.com/v2/v2-init.js",
+      "wastedMs": null,
+      "bytes": 4080
      },
      {
       "url": "inglesconleo.com/error-monitor.js",
       "wastedMs": null,
-      "bytes": 6218
+      "bytes": 6387
+     },
+     {
+      "url": "inglesconleo.com/v2/v5-ui.css",
+      "wastedMs": 152,
+      "bytes": 9300
+     },
+     {
+      "url": "inglesconleo.com/style.css",
+      "wastedMs": 304,
+      "bytes": 45781
+     },
+     {
+      "url": "inglesconleo.com/v2/v2-botones.css",
+      "wastedMs": null,
+      "bytes": 3662
      }
     ],
     "bestPracticesFails": [
@@ -10062,6 +9962,11 @@
       "items": 1
      },
      {
+      "id": "valid-source-maps",
+      "title": "Missing source maps for large first-party JavaScript",
+      "items": 2
+     },
+     {
       "id": "inspector-issues",
       "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
       "items": 1
@@ -10069,62 +9974,64 @@
     ],
     "slowestRequests": [
      {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 92,
-      "kb": 178,
-      "type": "Script",
-      "status": 200,
-      "thirdParty": true
-     },
-     {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 79,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
-      "thirdParty": true
-     },
-     {
       "url": "fonts.googleapis.com/css2",
-      "ms": 54,
+      "ms": 94,
       "kb": 1,
       "type": "Stylesheet",
       "status": 200,
       "thirdParty": true
      },
      {
+      "url": "www.googletagmanager.com/gtag/js",
+      "ms": 91,
+      "kb": 182,
+      "type": "Script",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
       "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
-      "ms": 45,
+      "ms": 79,
       "kb": 0,
       "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
-      "ms": 40,
-      "kb": 47,
-      "type": "Script",
+      "url": "inglesconleo.com/assets/libro/libro-portada.webp",
+      "ms": 55,
+      "kb": 60,
+      "type": "Image",
+      "status": 200,
+      "thirdParty": false
+     },
+     {
+      "url": "www.facebook.com/tr/",
+      "ms": 51,
+      "kb": 0,
+      "type": "Image",
       "status": 200,
       "thirdParty": true
      }
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2458,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 2941,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/articulos.html",
-     "durationMs": 8501
+     "finalUrl": "https://inglesconleo.com/practica.html",
+     "durationMs": 6277
     }
-   },
+   }
+  ],
+  "articulos": [
    {
     "slug": "articulos",
     "url": "https://inglesconleo.com/articulos.html",
@@ -14986,61 +14893,69 @@
      "finalUrl": "https://inglesconleo.com/articulos.html",
      "durationMs": 7316
     }
-   }
-  ],
-  "articulo-verbo-to-be": [
+   },
    {
-    "slug": "articulo-verbo-to-be",
-    "url": "https://inglesconleo.com/articulo-verbo-to-be.html",
-    "fetchTime": "2026-11-08T17:27:39.648Z",
-    "performance": 89,
+    "slug": "articulos",
+    "url": "https://inglesconleo.com/articulos.html",
+    "fetchTime": "2026-12-19T16:19:21.323Z",
+    "performance": 91,
     "seo": 100,
-    "accessibility": 100,
+    "accessibility": 96,
     "bestPractices": 100,
     "metrics": {
-     "fcp": 1061,
-     "lcp": 1061,
-     "tbt": 460,
-     "cls": 0.004,
-     "speedIndex": 1253,
-     "ttfb": 59,
-     "pageKb": 828
+     "fcp": 2333,
+     "lcp": 2333,
+     "tbt": 238,
+     "cls": 0,
+     "speedIndex": 2333,
+     "ttfb": 4,
+     "pageKb": 1194
     },
     "lcpElement": {
-     "selector": "body > main > article.article-body > p",
+     "selector": "div.wrap > a.article-featured > div.article-featured-body > p",
      "snippet": "<p>",
-     "label": "Usa am con I, is con he, she e it, y are con you, we y they. El verbo to be sig…"
+     "label": "La ruta completa de A1 a C1, qué aprender primero en cada habilidad y un plan d…"
     },
     "lcpPhases": {
-     "timeToFirstByte": 70,
+     "timeToFirstByte": 15,
      "elementRenderDelay": 123
     },
     "renderBlocking": [
      {
       "url": "inglesconleo.com/meta-pixel.js",
       "wastedMs": null,
-      "bytes": 1153
-     },
-     {
-      "url": "inglesconleo.com/error-monitor.js",
-      "wastedMs": null,
-      "bytes": 6231
-     },
-     {
-      "url": "inglesconleo.com/style.css",
-      "wastedMs": 303,
-      "bytes": 36729
+      "bytes": 1393
      },
      {
       "url": "inglesconleo.com/academia-lanzamiento.js",
       "wastedMs": null,
-      "bytes": 899
+      "bytes": 750
+     },
+     {
+      "url": "inglesconleo.com/error-monitor.js",
+      "wastedMs": null,
+      "bytes": 6254
+     },
+     {
+      "url": "inglesconleo.com/style.css",
+      "wastedMs": 304,
+      "bytes": 45815
+     },
+     {
+      "url": "inglesconleo.com/tema.js",
+      "wastedMs": null,
+      "bytes": 3191
      }
     ],
     "bestPracticesFails": [
      {
       "id": "third-party-cookies",
       "title": "Uses third-party cookies",
+      "items": 1
+     },
+     {
+      "id": "valid-source-maps",
+      "title": "Missing source maps for large first-party JavaScript",
       "items": 1
      },
      {
@@ -15051,62 +14966,64 @@
     ],
     "slowestRequests": [
      {
-      "url": "iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments",
-      "ms": 738,
-      "kb": 1,
+      "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
+      "ms": 105,
+      "kb": 0,
       "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments",
-      "ms": 146,
-      "kb": 0,
-      "type": "Preflight",
+      "url": "fonts.googleapis.com/css2",
+      "ms": 87,
+      "kb": 1,
+      "type": "Stylesheet",
       "status": 200,
       "thirdParty": true
      },
      {
       "url": "www.googletagmanager.com/gtag/js",
-      "ms": 86,
-      "kb": 177,
+      "ms": 70,
+      "kb": 182,
       "type": "Script",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 82,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
+      "url": "www.facebook.com/tr/",
+      "ms": 48,
+      "kb": 0,
+      "type": "Image",
+      "status": 200,
       "thirdParty": true
      },
      {
-      "url": "inglesconleo.com/articulo-verbo-to-be.html",
-      "ms": 69,
-      "kb": 9,
-      "type": "Document",
+      "url": "img.youtube.com/vi/JPq1KBBsbtI/hqdefault.jpg",
+      "ms": 45,
+      "kb": 19,
+      "type": "Image",
       "status": 200,
-      "thirdParty": false
+      "thirdParty": true
      }
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2490,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 2936,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/articulo-verbo-to-be.html",
-     "durationMs": 8681
+     "finalUrl": "https://inglesconleo.com/articulos.html",
+     "durationMs": 6704
     }
-   },
+   }
+  ],
+  "articulo-verbo-to-be": [
    {
     "slug": "articulo-verbo-to-be",
     "url": "https://inglesconleo.com/articulo-verbo-to-be.html",
@@ -20123,61 +20040,74 @@
      "finalUrl": "https://inglesconleo.com/articulo-verbo-to-be.html",
      "durationMs": 7742
     }
-   }
-  ],
-  "articulo-presente-simple": [
+   },
    {
-    "slug": "articulo-presente-simple",
-    "url": "https://inglesconleo.com/articulo-presente-simple.html",
-    "fetchTime": "2026-11-08T17:28:16.962Z",
-    "performance": 88,
+    "slug": "articulo-verbo-to-be",
+    "url": "https://inglesconleo.com/articulo-verbo-to-be.html",
+    "fetchTime": "2026-12-19T16:19:38.603Z",
+    "performance": 85,
     "seo": 100,
     "accessibility": 100,
-    "bestPractices": 100,
+    "bestPractices": 95,
     "metrics": {
-     "fcp": 1901,
-     "lcp": 1901,
-     "tbt": 405,
-     "cls": 0.022,
-     "speedIndex": 1901,
-     "ttfb": 46,
-     "pageKb": 828
+     "fcp": 2354,
+     "lcp": 2354,
+     "tbt": 431,
+     "cls": 0.001,
+     "speedIndex": 2354,
+     "ttfb": 2,
+     "pageKb": 2280
     },
     "lcpElement": {
      "selector": "body > main > article.article-body > p",
      "snippet": "<p>",
-     "label": "El presente simple es el tiempo verbal que más vas a usar en inglés cotidiano: …"
+     "label": "Usa am con I, is con he, she e it, y are con you, we y they. El verbo to be sig…"
     },
     "lcpPhases": {
-     "timeToFirstByte": 60,
-     "elementRenderDelay": 149
+     "timeToFirstByte": 14,
+     "elementRenderDelay": 153
     },
     "renderBlocking": [
      {
+      "url": "inglesconleo.com/academia-lanzamiento.js",
+      "wastedMs": null,
+      "bytes": 752
+     },
+     {
       "url": "inglesconleo.com/meta-pixel.js",
       "wastedMs": null,
-      "bytes": 1159
+      "bytes": 1428
+     },
+     {
+      "url": "inglesconleo.com/tema.js",
+      "wastedMs": null,
+      "bytes": 3207
+     },
+     {
+      "url": "inglesconleo.com/video-guia.css",
+      "wastedMs": null,
+      "bytes": 708
      },
      {
       "url": "inglesconleo.com/error-monitor.js",
       "wastedMs": null,
-      "bytes": 6240
+      "bytes": 6367
      },
      {
       "url": "inglesconleo.com/style.css",
-      "wastedMs": 307,
-      "bytes": 36729
-     },
-     {
-      "url": "inglesconleo.com/academia-lanzamiento.js",
-      "wastedMs": null,
-      "bytes": 777
+      "wastedMs": 304,
+      "bytes": 45828
      }
     ],
     "bestPracticesFails": [
      {
       "id": "third-party-cookies",
       "title": "Uses third-party cookies",
+      "items": 1
+     },
+     {
+      "id": "valid-source-maps",
+      "title": "Missing source maps for large first-party JavaScript",
       "items": 1
      },
      {
@@ -20189,39 +20119,39 @@
     "slowestRequests": [
      {
       "url": "iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments",
-      "ms": 277,
+      "ms": 327,
       "kb": 1,
       "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 85,
-      "kb": 177,
+      "url": "www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.Utds8w-IF10.2021.O/ck=ytembeds.bas",
+      "ms": 141,
+      "kb": 4,
       "type": "Script",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 79,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
+      "url": "www.youtube.com/embed/HBq0uVtB4VA",
+      "ms": 122,
+      "kb": 68,
+      "type": "Document",
+      "status": 200,
       "thirdParty": true
      },
      {
-      "url": "inglesconleo.com/articulo-presente-simple.html",
-      "ms": 59,
-      "kb": 9,
-      "type": "Document",
+      "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
+      "ms": 84,
+      "kb": 0,
+      "type": "Fetch",
       "status": 200,
-      "thirdParty": false
+      "thirdParty": true
      },
      {
       "url": "fonts.googleapis.com/css2",
-      "ms": 53,
+      "ms": 82,
       "kb": 1,
       "type": "Stylesheet",
       "status": 200,
@@ -20230,20 +20160,22 @@
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2453,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 3091,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/articulo-presente-simple.html",
-     "durationMs": 8015
+     "finalUrl": "https://inglesconleo.com/articulo-verbo-to-be.html",
+     "durationMs": 7835
     }
-   },
+   }
+  ],
+  "articulo-presente-simple": [
    {
     "slug": "articulo-presente-simple",
     "url": "https://inglesconleo.com/articulo-presente-simple.html",
@@ -25105,61 +25037,69 @@
      "finalUrl": "https://inglesconleo.com/articulo-presente-simple.html",
      "durationMs": 6729
     }
-   }
-  ],
-  "articulo-como-aprender-desde-cero": [
+   },
    {
-    "slug": "articulo-como-aprender-desde-cero",
-    "url": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
-    "fetchTime": "2026-11-08T17:29:18.340Z",
-    "performance": 86,
+    "slug": "articulo-presente-simple",
+    "url": "https://inglesconleo.com/articulo-presente-simple.html",
+    "fetchTime": "2026-12-19T16:20:12.717Z",
+    "performance": 91,
     "seo": 100,
     "accessibility": 100,
     "bestPractices": 100,
     "metrics": {
-     "fcp": 1875,
-     "lcp": 1875,
-     "tbt": 502,
-     "cls": 0.002,
-     "speedIndex": 1875,
+     "fcp": 2325,
+     "lcp": 2325,
+     "tbt": 229,
+     "cls": 0.009,
+     "speedIndex": 2325,
      "ttfb": 3,
-     "pageKb": 820
+     "pageKb": 1024
     },
     "lcpElement": {
      "selector": "body > main > article.article-body > p",
      "snippet": "<p>",
-     "label": "Si estás en cero (no reconoces estructuras básicas, no tienes vocabulario funci…"
+     "label": "El presente simple es el tiempo verbal que más vas a usar en inglés cotidiano: …"
     },
     "lcpPhases": {
      "timeToFirstByte": 15,
-     "elementRenderDelay": 133
+     "elementRenderDelay": 83
     },
     "renderBlocking": [
      {
+      "url": "inglesconleo.com/meta-pixel.js",
+      "wastedMs": null,
+      "bytes": 1438
+     },
+     {
       "url": "inglesconleo.com/error-monitor.js",
       "wastedMs": null,
-      "bytes": 6247
+      "bytes": 6271
      },
      {
       "url": "inglesconleo.com/style.css",
-      "wastedMs": 303,
-      "bytes": 36718
+      "wastedMs": 304,
+      "bytes": 45798
      },
      {
       "url": "inglesconleo.com/academia-lanzamiento.js",
       "wastedMs": null,
-      "bytes": 730
+      "bytes": 789
      },
      {
-      "url": "inglesconleo.com/meta-pixel.js",
+      "url": "inglesconleo.com/tema.js",
       "wastedMs": null,
-      "bytes": 1162
+      "bytes": 3219
      }
     ],
     "bestPracticesFails": [
      {
       "id": "third-party-cookies",
       "title": "Uses third-party cookies",
+      "items": 1
+     },
+     {
+      "id": "valid-source-maps",
+      "title": "Missing source maps for large first-party JavaScript",
       "items": 1
      },
      {
@@ -25171,61 +25111,63 @@
     "slowestRequests": [
      {
       "url": "iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments",
-      "ms": 315,
+      "ms": 191,
       "kb": 1,
       "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 99,
-      "kb": 177,
+      "url": "connect.facebook.net/en_US/fbevents.js",
+      "ms": 107,
+      "kb": 100,
       "type": "Script",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 83,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
-      "thirdParty": true
-     },
-     {
       "url": "fonts.googleapis.com/css2",
-      "ms": 50,
+      "ms": 101,
       "kb": 1,
       "type": "Stylesheet",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.facebook.com/tr/",
-      "ms": 48,
+      "url": "www.googletagmanager.com/gtag/js",
+      "ms": 81,
+      "kb": 182,
+      "type": "Script",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
+      "ms": 80,
       "kb": 0,
-      "type": "Image",
+      "type": "Fetch",
       "status": 200,
       "thirdParty": true
      }
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2460,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 2968,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
-     "durationMs": 8254
+     "finalUrl": "https://inglesconleo.com/articulo-presente-simple.html",
+     "durationMs": 6403
     }
-   },
+   }
+  ],
+  "articulo-como-aprender-desde-cero": [
    {
     "slug": "articulo-como-aprender-desde-cero",
     "url": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
@@ -30087,62 +30029,65 @@
      "finalUrl": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
      "durationMs": 6993
     }
-   }
-  ],
-  "miembros": [
+   },
    {
-    "slug": "miembros",
-    "url": "https://inglesconleo.com/miembros.html",
-    "fetchTime": "2026-11-08T17:29:49.329Z",
-    "performance": 74,
+    "slug": "articulo-como-aprender-desde-cero",
+    "url": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
+    "fetchTime": "2026-12-19T16:20:28.449Z",
+    "performance": 92,
     "seo": 100,
-    "accessibility": 98,
-    "bestPractices": 77,
+    "accessibility": 100,
+    "bestPractices": 100,
     "metrics": {
-     "fcp": 2415,
-     "lcp": 2415,
-     "tbt": 830,
-     "cls": 0.079,
-     "speedIndex": 2415,
-     "ttfb": 6,
-     "pageKb": 1600
+     "fcp": 2322,
+     "lcp": 2322,
+     "tbt": 218,
+     "cls": 0,
+     "speedIndex": 2322,
+     "ttfb": 2,
+     "pageKb": 1016
     },
     "lcpElement": {
-     "selector": "main > div#gate > div > h1",
-     "snippet": "<h1 style=\"margin-top:14px;\">",
-     "label": "Un sistema que aprende contigo. El Profe Leo que te enseña."
+     "selector": "body > main > article.article-body > p",
+     "snippet": "<p>",
+     "label": "Si estás en cero (no reconoces estructuras básicas, no tienes vocabulario funci…"
     },
     "lcpPhases": {
-     "timeToFirstByte": 18,
-     "elementRenderDelay": 172
+     "timeToFirstByte": 13,
+     "elementRenderDelay": 93
     },
     "renderBlocking": [
      {
-      "url": "inglesconleo.com/style.css",
-      "wastedMs": 152,
-      "bytes": 36729
-     },
-     {
-      "url": "inglesconleo.com/academia-lanzamiento.js",
+      "url": "inglesconleo.com/error-monitor.js",
       "wastedMs": null,
-      "bytes": 845
+      "bytes": 6357
      },
      {
       "url": "inglesconleo.com/meta-pixel.js",
       "wastedMs": null,
-      "bytes": 1184
+      "bytes": 1313
      },
      {
-      "url": "inglesconleo.com/error-monitor.js",
+      "url": "inglesconleo.com/style.css",
+      "wastedMs": 304,
+      "bytes": 45918
+     },
+     {
+      "url": "inglesconleo.com/academia-lanzamiento.js",
       "wastedMs": null,
-      "bytes": 6278
+      "bytes": 724
+     },
+     {
+      "url": "inglesconleo.com/tema.js",
+      "wastedMs": null,
+      "bytes": 3220
      }
     ],
     "bestPracticesFails": [
      {
       "id": "third-party-cookies",
       "title": "Uses third-party cookies",
-      "items": 2
+      "items": 1
      },
      {
       "id": "valid-source-maps",
@@ -30157,62 +30102,64 @@
     ],
     "slowestRequests": [
      {
-      "url": "m.stripe.com/6",
-      "ms": 247,
+      "url": "iviksyhzhiygkuaojply.supabase.co/rest/v1/article_comments",
+      "ms": 255,
       "kb": 1,
-      "type": "XHR",
+      "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "www.google-analytics.com/g/collect",
-      "ms": 144,
-      "kb": 1,
-      "type": "Fetch",
-      "status": 204,
-      "thirdParty": true
-     },
-     {
-      "url": "www.googletagmanager.com/gtag/js",
-      "ms": 100,
-      "kb": 177,
+      "url": "connect.facebook.net/en_US/fbevents.js",
+      "ms": 95,
+      "kb": 100,
       "type": "Script",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "accounts.google.com/gsi/button",
-      "ms": 100,
-      "kb": 56,
-      "type": "Document",
+      "url": "xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws/events",
+      "ms": 85,
+      "kb": 0,
+      "type": "Fetch",
       "status": 200,
       "thirdParty": true
      },
      {
-      "url": "iviksyhzhiygkuaojply.supabase.co/functions/v1/stripe-checkout",
-      "ms": 78,
-      "kb": 0,
-      "type": "Preflight",
+      "url": "fonts.googleapis.com/css2",
+      "ms": 82,
+      "kb": 1,
+      "type": "Stylesheet",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "www.googletagmanager.com/gtag/js",
+      "ms": 73,
+      "kb": 182,
+      "type": "Script",
       "status": 200,
       "thirdParty": true
      }
     ],
     "thirdParties": [],
     "conditions": {
-     "lighthouse": "13.6.0",
+     "lighthouse": "13.9.1",
      "formFactor": "mobile",
      "throttlingMethod": "simulate",
      "rttMs": 150,
      "throughputKbps": 1638,
      "cpuSlowdown": 4,
-     "benchmarkIndex": 2470,
-     "chrome": "Chrome/156.0.0.0",
+     "benchmarkIndex": 2952,
+     "chrome": "Chrome/159.0.0.0",
      "warnings": [],
      "runtimeError": null,
-     "finalUrl": "https://inglesconleo.com/miembros.html",
-     "durationMs": 14129
+     "finalUrl": "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html",
+     "durationMs": 6599
     }
-   },
+   }
+  ],
+  "miembros": [
    {
     "slug": "miembros",
     "url": "https://inglesconleo.com/miembros.html",
@@ -35218,6 +35165,139 @@
      "runtimeError": null,
      "finalUrl": "https://inglesconleo.com/miembros.html",
      "durationMs": 12739
+    }
+   },
+   {
+    "slug": "miembros",
+    "url": "https://inglesconleo.com/miembros.html",
+    "fetchTime": "2026-12-19T16:20:44.320Z",
+    "performance": 82,
+    "seo": 100,
+    "accessibility": 100,
+    "bestPractices": 77,
+    "metrics": {
+     "fcp": 1390,
+     "lcp": 1390,
+     "tbt": 432,
+     "cls": 0.167,
+     "speedIndex": 1827,
+     "ttfb": 94,
+     "pageKb": 1678
+    },
+    "lcpElement": {
+     "selector": "main > div#gate > div > h1",
+     "snippet": "<h1 style=\"margin-top:14px;\">",
+     "label": "Un sistema que aprende contigo. El Profe Leo que te enseña."
+    },
+    "lcpPhases": {
+     "timeToFirstByte": 105,
+     "elementRenderDelay": 169
+    },
+    "renderBlocking": [
+     {
+      "url": "inglesconleo.com/v2/v2-init.js",
+      "wastedMs": null,
+      "bytes": 4210
+     },
+     {
+      "url": "inglesconleo.com/error-monitor.js",
+      "wastedMs": null,
+      "bytes": 6394
+     },
+     {
+      "url": "inglesconleo.com/meta-pixel.js",
+      "wastedMs": null,
+      "bytes": 1289
+     },
+     {
+      "url": "inglesconleo.com/style.css",
+      "wastedMs": 304,
+      "bytes": 45838
+     },
+     {
+      "url": "inglesconleo.com/tema.js",
+      "wastedMs": 152,
+      "bytes": 3313
+     },
+     {
+      "url": "inglesconleo.com/academia-lanzamiento.js",
+      "wastedMs": null,
+      "bytes": 751
+     }
+    ],
+    "bestPracticesFails": [
+     {
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies",
+      "items": 2
+     },
+     {
+      "id": "valid-source-maps",
+      "title": "Missing source maps for large first-party JavaScript",
+      "items": 1
+     },
+     {
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+      "items": 1
+     }
+    ],
+    "slowestRequests": [
+     {
+      "url": "m.stripe.com/6",
+      "ms": 197,
+      "kb": 1,
+      "type": "XHR",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "iviksyhzhiygkuaojply.supabase.co/functions/v1/stripe-checkout",
+      "ms": 187,
+      "kb": 0,
+      "type": "Preflight",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "accounts.google.com/gsi/button",
+      "ms": 130,
+      "kb": 60,
+      "type": "Document",
+      "status": 200,
+      "thirdParty": true
+     },
+     {
+      "url": "inglesconleo.com/miembros.html",
+      "ms": 104,
+      "kb": 32,
+      "type": "Document",
+      "status": 200,
+      "thirdParty": false
+     },
+     {
+      "url": "fonts.googleapis.com/css2",
+      "ms": 79,
+      "kb": 1,
+      "type": "Stylesheet",
+      "status": 200,
+      "thirdParty": true
+     }
+    ],
+    "thirdParties": [],
+    "conditions": {
+     "lighthouse": "13.9.1",
+     "formFactor": "mobile",
+     "throttlingMethod": "simulate",
+     "rttMs": 150,
+     "throughputKbps": 1638,
+     "cpuSlowdown": 4,
+     "benchmarkIndex": 2942,
+     "chrome": "Chrome/159.0.0.0",
+     "warnings": [],
+     "runtimeError": null,
+     "finalUrl": "https://inglesconleo.com/miembros.html",
+     "durationMs": 12743
     }
    }
   ]
