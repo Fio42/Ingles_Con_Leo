@@ -258,7 +258,7 @@
     if(!prof || !prof.member || !prof.member_since) return Promise.resolve(false);
     var hoy = V2D.ymd(new Date()), x = Date.parse(String(prof.member_since).slice(0, 10) + 'T12:00:00'), y = Date.parse(hoy + 'T12:00:00');
     if(isNaN(x) || (y - x) / 864e5 >= 7 || y < x) return Promise.resolve(false);
-    if(!psP) psP = new Promise(function(ok){ var s = document.createElement('script'); s.src = 'primera-semana.js?v=20261215a'; s.async = true;
+    if(!psP) psP = new Promise(function(ok){ var s = document.createElement('script'); s.src = 'primera-semana.js?v=20261219ps'; s.async = true;
       s.onload = function(){ ok(true); }; s.onerror = function(){ ok(false); }; document.head.appendChild(s); });
     return psP;
   }

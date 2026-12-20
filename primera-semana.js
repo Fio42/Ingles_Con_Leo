@@ -18,7 +18,7 @@
   var KEY = 'icl_primera_semana_v1', DIAS = 7, MAX = 3;
   /* ÚNICO interruptor (15 dic 2026): lo leen el Inicio (v2/v2-home.js) y Riso (riso/riso-guia.js). Encender = cambiar a true
      con la aprobación de Leo, después de las lecturas de experimentos del 18-19 dic. */
-  var ACTIVA = false;
+  var ACTIVA = true;   // 19 dic 2026: encendida con la aprobación de Leo (miembros nuevos, días 1-7). Línea base en EXPERIMENTOS_ACTIVOS.
   function store(){ try{ return typeof LeoScope !== 'undefined' && LeoScope.store ? LeoScope.store : null; }catch(e){ return null; } }
   function ymd(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function dias(a, b){ var x = Date.parse(String(a).slice(0, 10) + 'T12:00:00'), y = Date.parse(String(b).slice(0, 10) + 'T12:00:00'); return isNaN(x) || isNaN(y) ? null : Math.round((y - x) / 864e5); }
