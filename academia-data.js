@@ -4905,7 +4905,7 @@ var ACADEMIA = {
       "tagline": "Cuenta lo que hacías antes y ya no, y di a qué ya estás acostumbrado.",
       "goal": "Al terminar podrás contar costumbres y situaciones del pasado con used to, negar y preguntar con use to, distinguirlo del pasado simple y no confundirlo con be used to y get used to.",
       "protected": true,
-      "vocesLeo": 4,
+      "vocesLeo": 5,
       "topics": {
         "form": "Used to + verbo",
         "neg": "Negativo y preguntas",
