@@ -27,6 +27,7 @@ EXACTO = {
 import re
 _PASADO = r"\b(yesterday|last (night|week|month|year|time)|ago|this morning|when i was|in 19\d\d|in 20\d\d)\b"
 _NO_PASADO = r"\b(did|didn't|do|does|don't|doesn't|to|will|won't|can|can't|'ll|should|must|could|would)\s+(\w+\s+)?read\b"
+_PASIVA_USED = r"\b(is|are|was|were|be|been|being|can be)\s+used\s+to\s+(make|cut|clean|open|measure|describe|store|keep|hold|cook|treat|pay|build|create|find|show|help|carry|fix|teach|test|send|check|protect|wash|heat|cool|light|mark|write|draw|play)\b"
 EN_FRASE = [
     # «read» en pasado (/rɛd/) cuando la frase habla del pasado y no va después de did/to/will...
     (lambda t: re.search(_PASADO, t, re.I) and not re.search(_NO_PASADO, t, re.I), 'ɹˈiːd', 'ɹˈɛd'),
@@ -36,6 +37,10 @@ EN_FRASE = [
     (lambda t: re.search(r"\b(i|you|we|they|to|can|can't|will|should|must|don't|do|please)\s+use\b", t, re.I), 'jˈuːs', 'jˈuːz'),
     # «Excuse me» es verbo (/ɪkˈskjuːz/); eSpeak lo lee como el sustantivo «una excusa» (19 dic 2026)
     (lambda t: re.search(r"\bexcuse me\b", t, re.I), 'ɛkskjˈuːs', 'ɪkskjˈuːz'),
+    # «used to» y «use to» (solía, estar acostumbrado) se dicen /ˈjuːstə/, con s; eSpeak lee /juːzd tə/ como «usado para» (21 dic 2026).
+    # No se aplica a la pasiva «is used to + verbo» (se usa para), que sí lleva z.
+    (lambda t: re.search(r"\bused? to\b", t, re.I) and not re.search(_PASIVA_USED, t, re.I), 'jˈuːzd tə', 'jˈuːs tə'),
+    (lambda t: re.search(r"\bused? to\b", t, re.I) and not re.search(_PASIVA_USED, t, re.I), 'jˈuːz tə', 'jˈuːs tə'),
 ]
 
 def corregir(texto_en, fonemas, significado=None):

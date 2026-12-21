@@ -12,7 +12,7 @@ const H = require('./academia-pg-helpers.js');
 const root = H.root;
 let chromium;
 try{ chromium = require('playwright').chromium; }catch(e){ require('./omitir.js')('omitida: falta playwright (NODE_PATH=$(npm root -g))'); process.exit(0); }
-const CURSOS = process.env.LEO_CURSOS ? process.env.LEO_CURSOS.split(',') : ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto'];   // Etapas 5 y 6
+const CURSOS = process.env.LEO_CURSOS ? process.env.LEO_CURSOS.split(',') : ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto'];   // Etapas 5 y 6 (Etapa 7: LEO_CURSOS=condicionales,used-to)
 const RX_CURSOS = CURSOS.map(c => c.replace(/-/g, '\\-')).join('|');
 const W = 360;
 
@@ -70,6 +70,7 @@ async function until(fn, ms, what){
   for(const m of ['20261028180000_academia_contenido_protegido.sql', '20261129120000_academia_to_be_gratis.sql']) await db.exec(H.read('supabase/migrations/' + m));
   await db.exec(fs.readFileSync(path.join(root, 'private', 'despliegue', 'etapa5', '01_cursos_etapa5_apagados.sql'), 'utf8'));
   await db.exec(fs.readFileSync(path.join(root, 'private', 'despliegue', 'etapa6', '01_cursos_etapa6_apagados.sql'), 'utf8'));
+  { const f7 = path.join(root, 'private', 'despliegue', 'etapa7', '01_cursos_etapa7_apagados.sql'); if(fs.existsSync(f7)) await db.exec(fs.readFileSync(f7, 'utf8')); }   // Etapa 7 (21 dic 2026): condicionales y used-to
   const EXAM = {}, BYID = {};
   for(const id of CURSOS){
     await db.exec(fs.readFileSync(path.join(root, 'private', 'seed-academia-contenido-' + id + '.sql'), 'utf8'));

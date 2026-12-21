@@ -19473,5 +19473,4669 @@
    "academia-presente-perfecto"
   ],
   "fecha": "2026-12-16"
+ },
+ "d5a619c0f9ba7a": {
+  "texto": "If you heat ice, it melts.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː hˈiːt ˈaɪs, ɪt mˈɛlts.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/08e3e8aaf2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d5a619c0f9ba7a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "faa8b5fba9a304": {
+  "texto": "If I drink coffee at night, I can't sleep.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ dɹˈɪŋk kˈɔfi æt nˈaɪt, aɪ kˈænt slˈiːp.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/b8518295a1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/faa8b5fba9a304.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "87e77a0c5b99f1": {
+  "texto": "If my phone battery dies, the screen goes black.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ fˈoʊn bˈæɾɚɹi dˈaɪz, ðə skɹˈiːn ɡoʊz blˈæk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/97741776df.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/87e77a0c5b99f1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "479c8746cfd2e7": {
+  "texto": "If Mia works late, she takes a taxi home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf mˈiə wˈɜːks lˈeɪt, ʃiː tˈeɪks ɐ tˈæksi hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/4b6f8dded2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/479c8746cfd2e7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9b9d025ac87545": {
+  "texto": "If it snows, the school closes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt snˈoʊz, ðə skˈuːl klˈoʊzᵻz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/caaa637739.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9b9d025ac87545.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "8fb4e6223fef5a": {
+  "texto": "When it snows, the school closes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn ɪt snˈoʊz, ðə skˈuːl klˈoʊzᵻz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/8f6be52e35.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8fb4e6223fef5a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "f3a49efa1ad7d0": {
+  "texto": "If the baby cries, her dad sings to her.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə bˈeɪbi kɹˈaɪz, hɜː dˈæd sˈɪŋz tə hɜː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/27eaa8d359.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f3a49efa1ad7d0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "bfb33173097042": {
+  "texto": "If my cat hears the can opener, it runs to the kitchen.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ kˈæt hˈɪɹz ðə kæn ˈoʊpənɚ, ɪt ɹˈʌnz tə ðə kˈɪtʃən.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/f90af90653.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bfb33173097042.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.72,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5bd98672c46d18": {
+  "texto": "If you heat butter, it melts.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː hˈiːt bˈʌɾɚ, ɪt mˈɛlts.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/dcf3a7c68f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5bd98672c46d18.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d7b76dc7252f07": {
+  "texto": "If I eat late, I sleep badly.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ ˈiːt lˈeɪt, aɪ slˈiːp bˈædli.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/36b3f76c4e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d7b76dc7252f07.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ee2c3f7ed26c64": {
+  "texto": "If you mix red and blue, you get purple.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː mˈɪks ɹˈɛd ænd blˈuː, juː ɡɛt pˈɜːpəl.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/1ba5a3ec82.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ee2c3f7ed26c64.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9efcc6c166b3fd": {
+  "texto": "If I sleep well, I feel great all day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ slˈiːp wˈɛl, aɪ fˈiːl ɡɹˈeɪt ˈɔːl dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/b9427cf2f2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9efcc6c166b3fd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a11e1cf1f6e84d": {
+  "texto": "If you press this button, the light turns on.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː pɹˈɛs ðɪs bˈʌʔn, ðə lˈaɪt tˈɜːnz ˈɔn.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0a7b9fab59.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a11e1cf1f6e84d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "68bb416355251c": {
+  "texto": "If it rains on Sundays, we watch movies at home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz ˌɔn sˈʌndeɪz, wiː wˈɑːtʃ mˈuːvɪz æt hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/c544de6805.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/68bb416355251c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.34,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5ed8c5c210504a": {
+  "texto": "If you mix red and yellow, you get orange.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː mˈɪks ɹˈɛd ænd jˈɛloʊ, juː ɡɛt ˈɔɹɪndʒ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/3aea76cded.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5ed8c5c210504a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a131c7d07c135c": {
+  "texto": "If my dog sees a squirrel, it barks.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ dˈɑːɡ sˈiːz ɐ skwˈɜːl, ɪt bˈɑːɹks.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/e4bf66ed3c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a131c7d07c135c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "71367f398b5ff7": {
+  "texto": "If I don’t water the plants, they dry up.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ dˈoʊnt wˈɔːɾɚ ðə plˈænts, ðeɪ dɹˈaɪ ˈʌp.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/2c2a44ed06.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/71367f398b5ff7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "bc44818c9ff7e4": {
+  "texto": "If it rains, the floor gets slippery.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz, ðə flˈɔːɹ ɡˈɛts slˈɪpɚɹi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/56b64fada5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bc44818c9ff7e4.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.57,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "e4afdc9792f6ca": {
+  "texto": "If Sam forgets his keys, he calls his sister.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf sˈæm fɚɡˈɛts hɪz kˈiːz, hiː kˈɔːlz hɪz sˈɪstɚ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/588903e911.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e4afdc9792f6ca.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9e686eb8645a7b": {
+  "texto": "If the bus is late, I walk to work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə bˈʌs ɪz lˈeɪt, aɪ wˈɔːk tə wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/ec51847014.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9e686eb8645a7b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.52,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "8268c4d88ba9b5": {
+  "texto": "If you press here, the door opens.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː pɹˈɛs hˈɪɹ, ðə dˈɔːɹ ˈoʊpənz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/a42d99f90e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8268c4d88ba9b5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "01195200836852": {
+  "texto": "If it rains tomorrow, we will stay in and bake.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz təmˈɑːɹoʊ, wiː wɪl stˈeɪ ɪn ænd bˈeɪk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/dfba0f3043.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/01195200836852.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "355bc3a7d4acf3": {
+  "texto": "If you call me, I'll pick you up at the station.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː kˈɔːl mˌiː, aɪl pˈɪk juː ˌʌp æt ðə stˈeɪʃən.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/b1e39a4cbf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/355bc3a7d4acf3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.98,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ce5ffbd2eabe2d": {
+  "texto": "If I finish early, I will help you.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ fˈɪnɪʃ ˈɜːli, aɪ wɪl hˈɛlp juː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/f44c157bfa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ce5ffbd2eabe2d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "06fb69be72bc41": {
+  "texto": "If she gets the job, she'll move to Lima.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ʃiː ɡˈɛts ðə dʒˈɑːb, ʃiːl mˈuːv tə lˈiːmɐ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/116b4cdd61.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/06fb69be72bc41.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "44cccb1588ffe2": {
+  "texto": "If you don't hurry, you'll miss the bus.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː dˈoʊnt hˈɜːɹi, juːl mˈɪs ðə bˈʌs.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/7c60769e3f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/44cccb1588ffe2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b740cc392980f5": {
+  "texto": "If it's cold, I won't go swimming.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪts kˈoʊld, aɪ woʊnt ɡˌoʊ swˈɪmɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0ba41b7ec7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b740cc392980f5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "95227e20a170bf": {
+  "texto": "If you need help, call me.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː nˈiːd hˈɛlp, kˈɔːl mˌiː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/3c5de6252d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/95227e20a170bf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a4b8557f943b46": {
+  "texto": "If the store is open, we can buy bread.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə stˈɔːɹ ɪz ˈoʊpən, wiː kæn bˈaɪ bɹˈɛd.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/84ea0e7525.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a4b8557f943b46.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "80fd6310025ca8": {
+  "texto": "If it rains, we will cancel the picnic.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz, wiː wɪl kˈænsəl ðə pˈɪknɪk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0bfc949ca2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/80fd6310025ca8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "1e8cf8e351e837": {
+  "texto": "If she calls me, I will answer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ʃiː kˈɔːlz mˌiː, aɪ wɪl ˈænsɚ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/8f2e3e9cf4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1e8cf8e351e837.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "4a84efac425339": {
+  "texto": "If I have time tomorrow, I will visit you.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæv tˈaɪm təmˈɑːɹoʊ, aɪ wɪl vˈɪzɪt juː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/2761b2bd05.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4a84efac425339.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "71d608c57257f9": {
+  "texto": "If I get paid on Friday, I will buy new shoes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ ɡɛt pˈeɪd ˌɔn fɹˈaɪdeɪ, aɪ wɪl bˈaɪ nˈuː ʃˈuːz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/26ad2661cb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/71d608c57257f9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7f89e1c8837131": {
+  "texto": "If you don't like it, we can change it.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː dˈoʊnt lˈaɪk ɪt, wiː kæn tʃˈeɪndʒ ɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/5a3cac9165.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7f89e1c8837131.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "412a6a9342e3d2": {
+  "texto": "If the weather is nice, we will go to the lake.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə wˈɛðɚɹ ɪz nˈaɪs, wiː wɪl ɡˌoʊ tə ðə lˈeɪk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/9a1d7934db.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/412a6a9342e3d2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "be5957015dc000": {
+  "texto": "If it rains tomorrow, we will stay inside.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz təmˈɑːɹoʊ, wiː wɪl stˈeɪ ɪnsˈaɪd.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/530d8d0674.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/be5957015dc000.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "e991968bda8ad5": {
+  "texto": "If I get tickets, we will go to the concert.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ ɡɛt tˈɪkɪts, wiː wɪl ɡˌoʊ tə ðə kˈɑːnsɚt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0b15b3d7a3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e991968bda8ad5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.98,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "694a129fde2c8a": {
+  "texto": "If you don’t wear a jacket, you will be cold.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː dˈoʊnt wˈɛɹ ɐ dʒˈækɪt, juː wɪl biː kˈoʊld.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/19ad382957.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/694a129fde2c8a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d797566bf8e8e6": {
+  "texto": "If she calls me, I will answer her.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ʃiː kˈɔːlz mˌiː, aɪ wɪl ˈænsɚ hɜː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/5cc9106c4a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d797566bf8e8e6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "74faf036b51034": {
+  "texto": "If my brother passes his driving test, he will buy a car.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ bɹˈʌðɚ pˈæsᵻz hɪz dɹˈaɪvɪŋ tˈɛst, hiː wɪl bˈaɪ ɐ kˈɑːɹ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/d22bcfe190.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/74faf036b51034.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.84,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "72ec6060aec1f6": {
+  "texto": "If we win, we will celebrate.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf wiː wˈɪn, wiː wɪl sˈɛləbɹˌeɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/204068279a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/72ec6060aec1f6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "558acd8bd8b2a6": {
+  "texto": "If Tom studies, he will pass.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf tˈɑːm stˈʌdiz, hiː wɪl pˈæs.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/cc3b9de20d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/558acd8bd8b2a6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9711950c48680b": {
+  "texto": "If I had more time, I would learn the guitar.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd mˈɔːɹ tˈaɪm, aɪ wʊd lˈɜːn ðə ɡɪtˈɑːɹ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/acd5bcc289.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9711950c48680b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.1,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "25522aaf45e948": {
+  "texto": "If we lived near the beach, we'd swim every day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf wiː lˈɪvd nˌɪɹ ðə bˈiːtʃ, wiːd swˈɪm ˈɛvɹi dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/7b0922505c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/25522aaf45e948.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.19,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d84276595b64e6": {
+  "texto": "If I had a car, I'd drive to work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ kˈɑːɹ, aɪd dɹˈaɪv tə wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/4a47be4091.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d84276595b64e6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "16d09c261c488a": {
+  "texto": "If she spoke Japanese, she would work in Tokyo.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ʃiː spˈoʊk dʒˌæpənˈiːz, ʃiː wʊd wˈɜːk ɪn tˈoʊkɪˌoʊ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/490dac3c6f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/16d09c261c488a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.41,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9b327ba7622ab7": {
+  "texto": "If I were you, I would talk to her.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wɜː juː, aɪ wʊd tˈɔːk tə hɜː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0e71beb36e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9b327ba7622ab7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7ac3e410b61ddd": {
+  "texto": "If my grandpa were here, he would fix it in a minute.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "minuto",
+  "fonemas": "ɪf maɪ ɡɹˈændpɑː wɜː hˈɪɹ, hiː wʊd fˈɪks ɪɾ ɪn ɐ mˈɪnɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/6dd47f0805.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7ac3e410b61ddd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "4e3a50cbc53e58": {
+  "texto": "If I didn't have to work, I would sleep until noon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ dˈɪdnt hæv tə wˈɜːk, aɪ wʊd slˈiːp ʌntˈɪl nˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/a6ead7125b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4e3a50cbc53e58.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.19,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "861dccfc85fa4e": {
+  "texto": "What would you do if you won the lottery?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wʊd juː dˈuː ɪf juː wˈʌn ðə lˈɑːɾɚɹi?",
+  "corregido": false,
+  "destino": "private/audio/condicionales/626cfe5b4b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/861dccfc85fa4e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "43536b1e14bf5a": {
+  "texto": "If I had money, I would travel.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd mˈʌni, aɪ wʊd tɹˈævəl.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/8dfe433035.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/43536b1e14bf5a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9cbdbab0f3c865": {
+  "texto": "If I had a dog, I would take it to the park every day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ dˈɑːɡ, aɪ wʊd tˈeɪk ɪt tə ðə pˈɑːɹk ˈɛvɹi dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/22e01ba481.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9cbdbab0f3c865.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.53,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6eca4c92e09e27": {
+  "texto": "If she knew the answer, she would tell us.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ʃiː nˈuː ðɪ ˈænsɚ, ʃiː wʊd tˈɛl ˌʌs.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/c31d08ba18.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6eca4c92e09e27.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "1c15db1d5715c2": {
+  "texto": "If I won a trip, I would go to Japan.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wˈʌn ɐ tɹˈɪp, aɪ wʊd ɡˌoʊ tə dʒəpˈæn.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/3f8cca6b09.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1c15db1d5715c2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7a6490d534ae99": {
+  "texto": "If I were you, I'd ask for help.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wɜː juː, aɪd ˈæsk fɔːɹ hˈɛlp.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/4f783c06b8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7a6490d534ae99.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0571031734450c": {
+  "texto": "What would you do if you lost your phone?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wʊd juː dˈuː ɪf juː lˈɔst jʊɹ fˈoʊn?",
+  "corregido": false,
+  "destino": "private/audio/condicionales/3455b4f2b1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0571031734450c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b7410b039108a3": {
+  "texto": "If I had wings, I would fly over the city.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd wˈɪŋz, aɪ wʊd flˈaɪ ˌoʊvɚ ðə sˈɪɾi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0377f5d9e3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b7410b039108a3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.98,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "bebea9842c8acc": {
+  "texto": "If we lived by the ocean, we would swim every morning.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf wiː lˈɪvd baɪ ðɪ ˈoʊʃən, wiː wʊd swˈɪm ˈɛvɹi mˈɔːɹnɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/573a7d7a4d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bebea9842c8acc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.65,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5d4cc70b3968c7": {
+  "texto": "If I were you, I would accept the offer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wɜː juː, aɪ wʊd ɐksˈɛpt ðɪ ˈɔfɚ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/98174d59df.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5d4cc70b3968c7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5aba2b0fa9f8b9": {
+  "texto": "If I knew her number, I would call her.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ nˈuː hɜː nˈʌmbɚ, aɪ wʊd kˈɔːl hɜː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/e9a2d497b1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5aba2b0fa9f8b9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "3718f7b9c77787": {
+  "texto": "If my grandma lived closer, I would visit her every week.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ ɡɹˈændmɑː lˈɪvd klˈoʊsɚ, aɪ wʊd vˈɪzɪt hɜːɹ ˈɛvɹi wˈiːk.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/1f232e5ece.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3718f7b9c77787.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.89,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6b2acf71cf5772": {
+  "texto": "If they had a garden, they would grow tomatoes.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðeɪ hæd ɐ ɡˈɑːɹdən, ðeɪ wʊd ɡɹˈoʊ təmˈeɪɾoʊz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/31e4258c93.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6b2acf71cf5772.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.95,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d050749b4e0140": {
+  "texto": "If I won, we would celebrate.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wˈʌn, wiː wʊd sˈɛləbɹˌeɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/613eddd964.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d050749b4e0140.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2974b223c05922": {
+  "texto": "If it rains, I will take an umbrella.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪt ɹˈeɪnz, aɪ wɪl tˈeɪk ɐn ʌmbɹˈɛlə.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/fd915130b2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2974b223c05922.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "4c09f4f4ce0126": {
+  "texto": "If I had a garden, I would plant roses.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ ɡˈɑːɹdən, aɪ wʊd plˈænt ɹˈoʊzᵻz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/d971a3bb0d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4c09f4f4ce0126.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.88,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5df370c90a8bb1": {
+  "texto": "If I see Ana at the party, I will say hi.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ sˈiː ˈɑːnə æt ðə pˈɑːɹɾi, aɪ wɪl sˈeɪ hˈaɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/2e907b5cff.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5df370c90a8bb1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5f5b0236335530": {
+  "texto": "If I saw a ghost, I would scream.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ sˈɔː ɐ ɡˈoʊst, aɪ wʊd skɹˈiːm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0523a86feb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5f5b0236335530.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0b6f25449dcb4f": {
+  "texto": "If you're hungry, there's pizza in the fridge.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf jʊɹ hˈʌŋɡɹi, ðɛɹz pˈiːtsə ɪnðə fɹˈɪdʒ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/28d9e8e8d3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0b6f25449dcb4f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "4fe6b4a1002220": {
+  "texto": "There's pizza in the fridge if you're hungry.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹz pˈiːtsə ɪnðə fɹˈɪdʒ ɪf jʊɹ hˈʌŋɡɹi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/5e65283563.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4fe6b4a1002220.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "8515711a92efb0": {
+  "texto": "We'll miss the flight unless we leave now.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiːl mˈɪs ðə flˈaɪt ʌnlˈɛs wiː lˈiːv nˈaʊ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/74c8f20542.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8515711a92efb0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d036f12d1c5c47": {
+  "texto": "Unless you practice, you won't improve.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʌnlˈɛs juː pɹˈæktɪs, juː woʊnt ɪmpɹˈuːv.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/e929ec77ee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d036f12d1c5c47.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d0267a7b7246fa": {
+  "texto": "If I had a million dollars, I would buy an island.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ mˈɪliən dˈɑːlɚz, aɪ wʊd bˈaɪ ɐn ˈaɪlənd.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/bd741126e4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d0267a7b7246fa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "450b4d17243371": {
+  "texto": "Unless you hurry, we'll be late.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʌnlˈɛs juː hˈɜːɹi, wiːl biː lˈeɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/2392cec51f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/450b4d17243371.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "beb6cf21b77229": {
+  "texto": "If I see him, I will tell him.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ sˈiː hˌɪm, aɪ wɪl tˈɛl hˌɪm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/2321a6b2df.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/beb6cf21b77229.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "625767db9fa20a": {
+  "texto": "If I get the job, I'll celebrate with my family.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ ɡɛt ðə dʒˈɑːb, aɪl sˈɛləbɹˌeɪt wɪð maɪ fˈæmɪli.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/fa54e54f61.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/625767db9fa20a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.36,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "f44436c6f212ef": {
+  "texto": "If I could fly, I would visit every country.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ kʊd flˈaɪ, aɪ wʊd vˈɪzɪt ˈɛvɹi kˈʌntɹi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/4d70b6b716.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f44436c6f212ef.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "8e70a2ea9e459d": {
+  "texto": "I won't go unless you come with me.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ woʊnt ɡˌoʊ ʌnlˈɛs juː kˈʌm wɪð mˌiː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0afc02904c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8e70a2ea9e459d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2844f6b36e3a2b": {
+  "texto": "If Sara comes, we will order pizza.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf sˈɛɹə kˈʌmz, wiː wɪl ˈɔːɹdɚ pˈiːtsə.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/5a64d9627b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2844f6b36e3a2b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "dd49ff7afee5ad": {
+  "texto": "If I had a dog, I would call it Max.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ dˈɑːɡ, aɪ wʊd kˈɔːl ɪt mˈæks.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/484749f653.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/dd49ff7afee5ad.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9cb5b0d2da5ff5": {
+  "texto": "You won’t pass unless you study.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "juː woʊnt pˈæs ʌnlˈɛs juː stˈʌdi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/b267693488.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9cb5b0d2da5ff5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "141473bdc71788": {
+  "texto": "If I were you, I wouldn't buy that phone.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wɜː juː, aɪ wˈʊdənt bˈaɪ ðæt fˈoʊn.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/d1e37f164a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/141473bdc71788.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7babf49df5119e": {
+  "texto": "If my boss agrees, I will take Friday off.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ bˈɔs ɐɡɹˈiːz, aɪ wɪl tˈeɪk fɹˈaɪdeɪ ˈɔf.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/e5a9700c31.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7babf49df5119e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.12,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "493b81f68ddb01": {
+  "texto": "Unless you call, I'll wait at home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʌnlˈɛs juː kˈɔːl, aɪl wˈeɪt æt hˈoʊm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/f1bf670964.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/493b81f68ddb01.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7a1c14ec8a5edf": {
+  "texto": "There is soup if you're hungry.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ ɪz sˈuːp ɪf jʊɹ hˈʌŋɡɹi.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/cfdfb352e6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7a1c14ec8a5edf.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d50d9eaa3e03b0": {
+  "texto": "If you mix blue and yellow, you get green.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː mˈɪks blˈuː ænd jˈɛloʊ, juː ɡɛt ɡɹˈiːn.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/f1477318dd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d50d9eaa3e03b0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "eea966dc9cd53d": {
+  "texto": "If I see a sale, I will buy a jacket.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ sˈiː ɐ sˈeɪl, aɪ wɪl bˈaɪ ɐ dʒˈækɪt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/46f59ec39d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eea966dc9cd53d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "cae5c8e0d1a7da": {
+  "texto": "If I lived in Paris, I would eat croissants every day.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ lˈɪvd ɪn pˈæɹɪs, aɪ wʊd ˈiːt kwˈɑːsɑ̃s ˈɛvɹi dˈeɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/a61e80881b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cae5c8e0d1a7da.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.62,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6233a2f20295d0": {
+  "texto": "What will you do if it rains on Saturday?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wɪl juː dˈuː ɪf ɪt ɹˈeɪnz ˌɔn sˈæɾɚdˌeɪ?",
+  "corregido": false,
+  "destino": "private/audio/condicionales/e237f20fa1.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6233a2f20295d0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "f2378476e40dcd": {
+  "texto": "If it rains, I'll stay home and read.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "leer",
+  "fonemas": "ɪf ɪt ɹˈeɪnz, aɪl stˈeɪ hˈoʊm ænd ɹˈiːd.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/39ac1ca940.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f2378476e40dcd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a7fd1db79e1d15": {
+  "texto": "And what would you do if you had a whole week off?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ænd wʌt wʊd juː dˈuː ɪf juː hæd ɐ hˈoʊl wˈiːk ˈɔf?",
+  "corregido": false,
+  "destino": "private/audio/condicionales/d7e472bbdf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a7fd1db79e1d15.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.83,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "e058a554bb37db": {
+  "texto": "If the client approves the design, we will start on Monday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə klˈaɪənt ɐpɹˈuːvz ðə dɪzˈaɪn, wiː wɪl stˈɑːɹt ˌɔn mˈʌndeɪ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/9f48a54eb9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e058a554bb37db.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b5bbae8ea049d1": {
+  "texto": "If we had more staff, we would answer emails faster.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf wiː hæd mˈɔːɹ stˈæf, wiː wʊd ˈænsɚɹ ˈiːmeɪlz fˈæstɚ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0b5164c5cd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b5bbae8ea049d1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.46,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2f10b23e16a76a": {
+  "texto": "If it is sunny, we will go hiking.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ɪɾ ɪz sˈʌni, wiː wɪl ɡˌoʊ hˈaɪkɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/9ce6371cb0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2f10b23e16a76a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d5acac12c56647": {
+  "texto": "If I knew, I would tell you.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ nˈuː, aɪ wʊd tˈɛl juː.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0efda03855.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d5acac12c56647.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "38f4c7aa2a3ea2": {
+  "texto": "If you freeze water, it becomes ice.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː fɹˈiːz wˈɔːɾɚ, ɪt bɪkˌʌmz ˈaɪs.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/fb3cdead1a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/38f4c7aa2a3ea2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "3e3a6ee89df6c6": {
+  "texto": "If I had a day off, I would go to the mountains.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ dˈeɪ ˈɔf, aɪ wʊd ɡˌoʊ tə ðə mˈaʊntɪnz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/5e7e519b3f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3e3a6ee89df6c6.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "73d9d1a1c4efe9": {
+  "texto": "If I finish my work early today, I will call my mom.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ fˈɪnɪʃ maɪ wˈɜːk ˈɜːli tədˈeɪ, aɪ wɪl kˈɔːl maɪ mˈɑːm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/86cd24ba18.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/73d9d1a1c4efe9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.6,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0421dec1c1022a": {
+  "texto": "If I had a free afternoon, I would paint.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ hæd ɐ fɹˈiː ˌæftɚnˈuːn, aɪ wʊd pˈeɪnt.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/24376dccbb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0421dec1c1022a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "672145905e70ca": {
+  "texto": "If my team wins, I will buy everyone ice cream.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf maɪ tˈiːm wˈɪnz, aɪ wɪl bˈaɪ ˈɛvɹɪwˌʌn ˈaɪs kɹˈiːm.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0b4c357c01.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/672145905e70ca.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "597877d1ec12ee": {
+  "texto": "If you heat chocolate, it melts.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː hˈiːt tʃˈɑːklət, ɪt mˈɛlts.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/f0adcf074b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/597877d1ec12ee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0f6379cb4acfe2": {
+  "texto": "If you drop a glass on the floor, it breaks.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː dɹˈɑːp ɐ ɡlˈæs ɔnðə flˈɔːɹ, ɪt bɹˈeɪks.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/68e97f724c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0f6379cb4acfe2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b7ff2677bde735": {
+  "texto": "If the bakery is open, I will buy some bread.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf ðə bˈeɪkɚɹi ɪz ˈoʊpən, aɪ wɪl bˈaɪ sˌʌm bɹˈɛd.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/d3e3c659cd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b7ff2677bde735.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "f9bfe69fb3e9fa": {
+  "texto": "If I were a famous singer, I would sing on television.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf aɪ wɜːɹ ɐ fˈeɪməs sˈɪŋɚ, aɪ wʊd sˈɪŋ ˌɔn tˈɛlᵻvˌɪʒən.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/30d07f9730.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f9bfe69fb3e9fa.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.53,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "302b392b70ce0c": {
+  "texto": "What would you do if you found money on the street?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌʌt wʊd juː dˈuː ɪf juː fˈaʊnd mˈʌni ɔnðə stɹˈiːt?",
+  "corregido": false,
+  "destino": "private/audio/condicionales/0b2bedfa5f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/302b392b70ce0c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.69,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2b98be7a2b1a98": {
+  "texto": "If we had a boat, we would sail to the islands.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf wiː hæd ɐ bˈoʊt, wiː wʊd sˈeɪl tə ðɪ ˈaɪləndz.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/a97cae6140.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2b98be7a2b1a98.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "e01bf1545b50c1": {
+  "texto": "If you stretch every day, your back will improve.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪf juː stɹˈɛtʃ ˈɛvɹi dˈeɪ, jʊɹ bˈæk wɪl ɪmpɹˈuːv.",
+  "corregido": false,
+  "destino": "private/audio/condicionales/740b4c2879.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e01bf1545b50c1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.05,
+  "aprobado": true,
+  "lotes": [
+   "academia-condicionales"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9f7297653ef2e8": {
+  "texto": "Where did your family use to live?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "wˌɛɹ dˈɪd jʊɹ fˈæmɪli jˈuːs tə lˈɪv?",
+  "corregido": false,
+  "destino": "private/audio/used-to/a983b3d8b5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9f7297653ef2e8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "639885d6c90d67": {
+  "texto": "Yes, I did, in high school.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛs, aɪ dˈɪd, ɪn hˈaɪ skˈuːl.",
+  "corregido": false,
+  "destino": "private/audio/used-to/92949dad63.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/639885d6c90d67.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "033a2847508736": {
+  "texto": "Did he use to smoke?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd hiː jˈuːs tə smˈoʊk?",
+  "corregido": false,
+  "destino": "private/audio/used-to/546396ba7e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/033a2847508736.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "cc3b31a05b16df": {
+  "texto": "No, he never did.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "nˈoʊ, hiː nˈɛvɚ dˈɪd.",
+  "corregido": false,
+  "destino": "private/audio/used-to/c74941e11d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/cc3b31a05b16df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9a01bfc6d585b7": {
+  "texto": "I didn't use to eat meat.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "aɪ dˈɪdnt jˈuːz tʊ ˈiːt mˈiːt.",
+  "corregido": false,
+  "destino": "private/audio/used-to/b2b67882d4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9a01bfc6d585b7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a92d899b3a20ab": {
+  "texto": "What did you use to eat for breakfast?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "wˌʌt dˈɪd juː jˈuːz tʊ ˈiːt fɔːɹ bɹˈɛkfəst?",
+  "corregido": false,
+  "destino": "private/audio/used-to/f96a20e67e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a92d899b3a20ab.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5e05a4eb224a41": {
+  "texto": "She never used to exercise.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː nˈɛvɚ jˈuːzd tʊ ˈɛksɚsˌaɪz.",
+  "corregido": false,
+  "destino": "private/audio/used-to/8129600d54.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5e05a4eb224a41.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "426b51ddcf9c05": {
+  "texto": "Did your mom use to sew?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd jʊɹ mˈɑːm jˈuːs tə sˈoʊ?",
+  "corregido": false,
+  "destino": "private/audio/used-to/c697b168a0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/426b51ddcf9c05.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a3c43d8754a201": {
+  "texto": "I went to the gym last Monday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ wɛnt tə ðə dʒˈɪm lˈæst mˈʌndeɪ.",
+  "corregido": false,
+  "destino": "private/audio/used-to/4a58b69084.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a3c43d8754a201.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.16,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0e54d46852913f": {
+  "texto": "When I was a kid, I played tag every afternoon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn aɪ wʌzɐ kˈɪd, aɪ plˈeɪd tˈæɡ ˈɛvɹi ˌæftɚnˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/used-to/f96cf86d0e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0e54d46852913f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.29,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "42e6c5605cc192": {
+  "texto": "Last week I ran into my old teacher.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst wˈiːk aɪ ɹˈæn ˌɪntʊ maɪ ˈoʊld tˈiːtʃɚ.",
+  "corregido": false,
+  "destino": "private/audio/used-to/edf72f12da.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/42e6c5605cc192.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5737519f7d1f2a": {
+  "texto": "We moved to this city three years ago.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː mˈuːvd tə ðɪs sˈɪɾi θɹˈiː jˈɪɹz ɐɡˈoʊ.",
+  "corregido": false,
+  "destino": "private/audio/used-to/10301d4375.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5737519f7d1f2a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d43291c71bc90c": {
+  "texto": "Every summer, my grandpa would take us fishing.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ˈɛvɹi sˈʌmɚ, maɪ ɡɹˈændpɑː wʊd tˈeɪk ˌʌs fˈɪʃɪŋ.",
+  "corregido": false,
+  "destino": "private/audio/used-to/9bc655d35e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d43291c71bc90c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.05,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d5c94d165f9b82": {
+  "texto": "Yesterday I called my sister.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛstɚdˌeɪ aɪ kˈɔːld maɪ sˈɪstɚ.",
+  "corregido": false,
+  "destino": "private/audio/used-to/795132b637.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d5c94d165f9b82.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "682b74c5494266": {
+  "texto": "Last night we watched a great movie.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst nˈaɪt wiː wˈɑːtʃt ɐ ɡɹˈeɪt mˈuːvi.",
+  "corregido": false,
+  "destino": "private/audio/used-to/f9d65348b4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/682b74c5494266.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a6b77bcafc4357": {
+  "texto": "Last Sunday I went hiking with friends.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst sˈʌndeɪ aɪ wɛnt hˈaɪkɪŋ wɪð fɹˈɛndz.",
+  "corregido": false,
+  "destino": "private/audio/used-to/44e0e35b13.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a6b77bcafc4357.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.76,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2da50264dccbf8": {
+  "texto": "Yesterday I left my keys at work.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "jˈɛstɚdˌeɪ aɪ lˈɛft maɪ kˈiːz æt wˈɜːk.",
+  "corregido": false,
+  "destino": "private/audio/used-to/b5915b27ef.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2da50264dccbf8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "235e8863a699e9": {
+  "texto": "Last month we bought a new sofa.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst mˈʌnθ wiː bˈɔːt ɐ nˈuː sˈoʊfə.",
+  "corregido": false,
+  "destino": "private/audio/used-to/a3386685ee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/235e8863a699e9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d460560643dc7d": {
+  "texto": "Two days ago my brother broke his phone.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "tˈuː dˈeɪz ɐɡˈoʊ maɪ bɹˈʌðɚ bɹˈoʊk hɪz fˈoʊn.",
+  "corregido": false,
+  "destino": "private/audio/used-to/279bae3af2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d460560643dc7d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "dc1f21d077b82d": {
+  "texto": "Last Friday I met my boss.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst fɹˈaɪdeɪ aɪ mˈɛt maɪ bˈɔs.",
+  "corregido": false,
+  "destino": "private/audio/used-to/7eba309a56.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/dc1f21d077b82d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "a3268a859344ae": {
+  "texto": "We aren't used to eating so late.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː ˌɑːɹnt jˈuːzd tʊ ˈiːɾɪŋ sˌoʊ lˈeɪt.",
+  "corregido": false,
+  "destino": "private/audio/used-to/6d783b63ab.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/a3268a859344ae.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b899c12bbd27ed": {
+  "texto": "The new staff aren't used to our software yet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðə nˈuː stˈæf ˌɑːɹnt jˈuːzd tʊ ˌaʊɚ sˈɔftwɛɹ jˈɛt.",
+  "corregido": false,
+  "destino": "private/audio/used-to/52e553c64b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b899c12bbd27ed.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.81,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0d201343def608": {
+  "texto": "I am used to eating with chopsticks.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪɐm jˈuːzd tʊ ˈiːɾɪŋ wɪð tʃˈɑːpstɪks.",
+  "corregido": false,
+  "destino": "private/audio/used-to/6f68cdca54.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0d201343def608.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "af7e7d809f4c17": {
+  "texto": "You will get used to it soon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "juː wɪl ɡɛt jˈuːzd tʊ ɪt sˈuːn.",
+  "corregido": false,
+  "destino": "private/audio/used-to/5bb49a7467.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/af7e7d809f4c17.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "639496183dd42a": {
+  "texto": "Last weekend I visited my old school.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "lˈæst wˈiːkɛnd aɪ vˈɪzɪɾᵻd maɪ ˈoʊld skˈuːl.",
+  "corregido": false,
+  "destino": "private/audio/used-to/f2b2ac9b57.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/639496183dd42a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "87cdc680b569a9": {
+  "texto": "Did your teachers use to give a lot of homework?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd jʊɹ tˈiːtʃɚz jˈuːs tə ɡˈɪv ɐ lˈɑːt ʌv hˈoʊmwɜːk?",
+  "corregido": false,
+  "destino": "private/audio/used-to/ec9558fa51.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/87cdc680b569a9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.93,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "aa9097b4932ef5": {
+  "texto": "I used to swim",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə swˈɪm",
+  "corregido": true,
+  "destino": "private/audio/used-to/6c27ac8b9b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/aa9097b4932ef5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.51,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7ecb502c35f286": {
+  "texto": "she used to swim",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə swˈɪm",
+  "corregido": true,
+  "destino": "private/audio/used-to/b1f102bf21.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7ecb502c35f286.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ae07941f81f35c": {
+  "texto": "they used to swim",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðeɪ jˈuːs tə swˈɪm",
+  "corregido": true,
+  "destino": "private/audio/used-to/059ec6b3fa.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae07941f81f35c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d41a17bd0cc3f0": {
+  "texto": "I used to walk to school with my cousins.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə wˈɔːk tə skˈuːl wɪð maɪ kˈʌzənz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/e73d02d7a9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d41a17bd0cc3f0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "51a6d0dd8d81bc": {
+  "texto": "My dad used to work at a hotel.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ dˈæd jˈuːs tə wˈɜːk æɾə hoʊtˈɛl.",
+  "corregido": true,
+  "destino": "private/audio/used-to/2c4b42430a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/51a6d0dd8d81bc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ab82e3c937dbbd": {
+  "texto": "This street used to be very quiet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɪs stɹˈiːt jˈuːs təbi vˈɛɹi kwˈaɪət.",
+  "corregido": true,
+  "destino": "private/audio/used-to/a06ccab0f7.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ab82e3c937dbbd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b0d00b121aec5c": {
+  "texto": "She used to have long hair.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə hæv lˈɔŋ hˈɛɹ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/9b44052892.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b0d00b121aec5c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5ffc9a807f0cf7": {
+  "texto": "We used to play outside until dark.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə plˈeɪ aʊtsˈaɪd ʌntˈɪl dˈɑːɹk.",
+  "corregido": true,
+  "destino": "private/audio/used-to/79c4c99ae9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5ffc9a807f0cf7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "681d6cf7475461": {
+  "texto": "I used to live in Bogotá.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "vivir",
+  "fonemas": "aɪ jˈuːs tə lˈɪv ɪn bˌoʊɡətˈɑː.",
+  "corregido": true,
+  "destino": "private/audio/used-to/cf46676823.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/681d6cf7475461.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2914508eadd1c3": {
+  "texto": "She used to play the piano.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə plˈeɪ ðə piˈænoʊ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/8b559263b6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2914508eadd1c3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "29156717d85d75": {
+  "texto": "We used to go camping.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə ɡˌoʊ kˈæmpɪŋ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/fa8edf299c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/29156717d85d75.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.8,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "fc5751a779749f": {
+  "texto": "I used to be very shy.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs təbi vˈɛɹi ʃˈaɪ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/ef2ec305de.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fc5751a779749f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.87,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "fd46950d11b96d": {
+  "texto": "We used to visit my grandparents every summer.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə vˈɪzɪt maɪ ɡɹˈændpɛɹənts ˈɛvɹi sˈʌmɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/4e1783db67.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fd46950d11b96d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "c22b4d37119ae5": {
+  "texto": "My town used to have a big market.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ tˈaʊn jˈuːs tə hæv ɐ bˈɪɡ mˈɑːɹkɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/6d71a3b3cd.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c22b4d37119ae5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5c0b5cad21ff74": {
+  "texto": "I used to live on a farm.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "vivir",
+  "fonemas": "aɪ jˈuːs tə lˈɪv ˌɔn ɐ fˈɑːɹm.",
+  "corregido": true,
+  "destino": "private/audio/used-to/fba565299d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5c0b5cad21ff74.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.97,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "380a8a3c2a2ef8": {
+  "texto": "She used to work at night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə wˈɜːk æt nˈaɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/871879795f.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/380a8a3c2a2ef8.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.82,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "38a2daac52b969": {
+  "texto": "There used to be a park here.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ðɛɹ jˈuːs təbi ɐ pˈɑːɹk hˈɪɹ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/87adefae9a.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/38a2daac52b969.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "315748e0c3191c": {
+  "texto": "My brothers used to fight a lot.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ bɹˈʌðɚz jˈuːs tə fˈaɪt ɐ lˈɑːt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/835af2c148.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/315748e0c3191c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "022bfac1e3eea7": {
+  "texto": "My grandma used to make bread every Sunday.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ ɡɹˈændmɑː jˈuːs tə mˌeɪk bɹˈɛd ˈɛvɹi sˈʌndeɪ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/bd9e70e06c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/022bfac1e3eea7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7cb2f9cd7c86e1": {
+  "texto": "They used to live near the river.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "vivir",
+  "fonemas": "ðeɪ jˈuːs tə lˈɪv nˌɪɹ ðə ɹˈɪvɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/13948703bf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7cb2f9cd7c86e1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "14020cf988b47b": {
+  "texto": "We used to play in the street.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə plˈeɪ ɪnðə stɹˈiːt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/1c997ee583.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/14020cf988b47b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "70980ee982b07e": {
+  "texto": "I didn't use to like black coffee.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "aɪ dˈɪdnt jˈuːs tə lˈaɪk blˈæk kˈɔfi.",
+  "corregido": true,
+  "destino": "private/audio/used-to/588d2ce40c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/70980ee982b07e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7a8c00b5a72155": {
+  "texto": "She never used to cook.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː nˈɛvɚ jˈuːs tə kˈʊk.",
+  "corregido": true,
+  "destino": "private/audio/used-to/b1e0b395d9.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7a8c00b5a72155.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "96554603350f25": {
+  "texto": "Did you use to play an instrument?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə plˈeɪ ɐn ˈɪnstɹəmənt?",
+  "corregido": true,
+  "destino": "private/audio/used-to/cd2d812324.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/96554603350f25.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ce025610d2bfa0": {
+  "texto": "Did you use to wear a uniform?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə wˈɛɹ ɐ jˈuːnɪfˌɔːɹm?",
+  "corregido": true,
+  "destino": "private/audio/used-to/a672e60e12.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ce025610d2bfa0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.14,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "0a35cda19380ee": {
+  "texto": "We didn't use to have internet at home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "wiː dˈɪdnt jˈuːs tə hæv ˈɪntɚnˌɛt æt hˈoʊm.",
+  "corregido": true,
+  "destino": "private/audio/used-to/8b6c9e3930.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/0a35cda19380ee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.47,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "04217b8ad068bc": {
+  "texto": "Did you use to live here?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə lˈɪv hˈɪɹ?",
+  "corregido": true,
+  "destino": "private/audio/used-to/81ddb29557.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/04217b8ad068bc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "3ecf78c4d2d741": {
+  "texto": "She didn't use to drink tea.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "ʃiː dˈɪdnt jˈuːs tə dɹˈɪŋk tˈiː.",
+  "corregido": true,
+  "destino": "private/audio/used-to/ce061a83de.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3ecf78c4d2d741.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "2317cf2ecfdb43": {
+  "texto": "I didn't use to like vegetables.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "aɪ dˈɪdnt jˈuːs tə lˈaɪk vˈɛdʒɪɾəbəlz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/8cd8bd43e6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/2317cf2ecfdb43.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.26,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "1f97840f4d53f0": {
+  "texto": "Did you use to have a pet?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə hæv ɐ pˈɛt?",
+  "corregido": true,
+  "destino": "private/audio/used-to/723ad025ba.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1f97840f4d53f0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d2bba75e4d90e3": {
+  "texto": "Where did you use to work?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "wˌɛɹ dˈɪd juː jˈuːs tə wˈɜːk?",
+  "corregido": true,
+  "destino": "private/audio/used-to/22a0ab42da.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d2bba75e4d90e3.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "01f04d354c6366": {
+  "texto": "I didn’t use to like getting up early.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "aɪ dˈɪdnt jˈuːs tə lˈaɪk ɡˌɛɾɪŋ ˌʌp ˈɜːli.",
+  "corregido": true,
+  "destino": "private/audio/used-to/315b830b84.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/01f04d354c6366.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "17e6cb2d653eec": {
+  "texto": "Where did you use to live?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "wˌɛɹ dˈɪd juː jˈuːs tə lˈɪv?",
+  "corregido": true,
+  "destino": "private/audio/used-to/45ec26d26e.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/17e6cb2d653eec.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.68,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "813231bcae9b74": {
+  "texto": "My parents didn't use to let me go out at night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "maɪ pˈɛɹənts dˈɪdnt jˈuːs tə lˈɛt mˌiː ɡˌoʊ ˈaʊt æt nˈaɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/265a596fcb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/813231bcae9b74.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "bfa6c4a223a8a9": {
+  "texto": "He didn't use to call me.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "hiː dˈɪdnt jˈuːs tə kˈɔːl mˌiː.",
+  "corregido": true,
+  "destino": "private/audio/used-to/330ea57467.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bfa6c4a223a8a9.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.78,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6f15e04f137088": {
+  "texto": "I used to go to the gym.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə ɡˌoʊ tə ðə dʒˈɪm.",
+  "corregido": true,
+  "destino": "private/audio/used-to/bddf048d8d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6f15e04f137088.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "8d96403c2202df": {
+  "texto": "When I was a kid, I used to play tag every afternoon.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn aɪ wʌzɐ kˈɪd, aɪ jˈuːs tə plˈeɪ tˈæɡ ˈɛvɹi ˌæftɚnˈuːn.",
+  "corregido": true,
+  "destino": "private/audio/used-to/0de275cfdb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/8d96403c2202df.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.7,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7254dfbfec8992": {
+  "texto": "In my last job I used to start at seven.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪn maɪ lˈæst dʒˈɑːb aɪ jˈuːs tə stˈɑːɹt æt sˈɛvən.",
+  "corregido": true,
+  "destino": "private/audio/used-to/336046d648.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7254dfbfec8992.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.07,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ffff2fd7fe8ae1": {
+  "texto": "I used to take the bus, but now I ride a bike.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə tˈeɪk ðə bˈʌs, bˌʌt nˈaʊ aɪ ɹˈaɪd ɐ bˈaɪk.",
+  "corregido": true,
+  "destino": "private/audio/used-to/eb89408174.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ffff2fd7fe8ae1.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.38,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "77092364b6ed1c": {
+  "texto": "We used to have dinner together every night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə hæv dˈɪnɚ təɡˌɛðɚɹ ˈɛvɹi nˈaɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/57af11aa4b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/77092364b6ed1c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "f5a4ec840e5d1b": {
+  "texto": "I used to drink a lot of soda, but now I drink water.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə dɹˈɪŋk ɐ lˈɑːt ʌv sˈoʊdə, bˌʌt nˈaʊ aɪ dɹˈɪŋk wˈɔːɾɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/0049317f30.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/f5a4ec840e5d1b.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.79,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "65b73811807011": {
+  "texto": "I used to have curly hair.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə hæv kˈɜːli hˈɛɹ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/9348041ff4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/65b73811807011.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "5adce71303d149": {
+  "texto": "I used to hate broccoli.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə hˈeɪt bɹˈɑːkəli.",
+  "corregido": true,
+  "destino": "private/audio/used-to/a2d72c9ccf.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/5adce71303d149.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.02,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "c3ce778f96598f": {
+  "texto": "I'm used to the noise.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə ðə nˈɔɪz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/fa06b061df.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c3ce778f96598f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.73,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "06e40684650a28": {
+  "texto": "She is used to working the night shift.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ɪz jˈuːs tə wˈɜːkɪŋ ðə nˈaɪt ʃˈɪft.",
+  "corregido": true,
+  "destino": "private/audio/used-to/fa43c93efe.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/06e40684650a28.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b212b1e5dd92fd": {
+  "texto": "I used to drive at night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə dɹˈaɪv æt nˈaɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/41b27c0c33.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b212b1e5dd92fd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "bd6e19780a8105": {
+  "texto": "I'm used to driving at night.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə dɹˈaɪvɪŋ æt nˈaɪt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/5401855aae.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/bd6e19780a8105.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "032b467517b895": {
+  "texto": "You'll get used to the cold weather.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "juːl ɡɛt jˈuːs tə ðə kˈoʊld wˈɛðɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/525b4ce0de.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/032b467517b895.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "54f1f17651e06f": {
+  "texto": "It took me a month to get used to my new glasses.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt tˈʊk mˌiː ɐ mˈʌnθ tə ɡɛt jˈuːs tə maɪ nˈuː ɡlˈæsᵻz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/01642d8e02.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/54f1f17651e06f.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.17,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ff094de630cf9d": {
+  "texto": "Are you used to speaking English at work?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɑːɹ juː jˈuːs tə spˈiːkɪŋ ˈɪŋɡlɪʃ æt wˈɜːk?",
+  "corregido": true,
+  "destino": "private/audio/used-to/243413a2ca.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ff094de630cf9d.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.42,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6daa6e1c442bbd": {
+  "texto": "I'm used to waking up early.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə wˈeɪkɪŋ ˌʌp ˈɜːli.",
+  "corregido": true,
+  "destino": "private/audio/used-to/592bbbed09.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6daa6e1c442bbd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.09,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d73213c7db8df7": {
+  "texto": "She used to work here.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə wˈɜːk hˈɪɹ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/719bc572fb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d73213c7db8df7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.66,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "9b690ca2422b27": {
+  "texto": "I can't get used to driving on the left.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ kˈænt ɡɛt jˈuːs tə dɹˈaɪvɪŋ ɔnðə lˈɛft.",
+  "corregido": true,
+  "destino": "private/audio/used-to/ffcbb59271.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/9b690ca2422b27.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.54,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ae1e1abbe9b0da": {
+  "texto": "I'm used to working from home.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə wˈɜːkɪŋ fɹʌm hˈoʊm.",
+  "corregido": true,
+  "destino": "private/audio/used-to/449ef4afe2.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae1e1abbe9b0da.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "83deac37ba7ed2": {
+  "texto": "I'm getting used to my new schedule.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm ɡˌɛɾɪŋ jˈuːs tə maɪ nˈuː skˈɛdʒuːl.",
+  "corregido": true,
+  "destino": "private/audio/used-to/b4546010ee.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/83deac37ba7ed2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.33,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "60075da0208204": {
+  "texto": "My kids aren't used to cold weather.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ kˈɪdz ˌɑːɹnt jˈuːs tə kˈoʊld wˈɛðɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/7e6d96e5ec.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/60075da0208204.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "1ae6b73c2eade0": {
+  "texto": "I’m used to getting up early on weekdays.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə ɡˌɛɾɪŋ ˌʌp ˈɜːli ˌɔn wˈiːkdeɪz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/a9c0184971.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/1ae6b73c2eade0.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.64,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "c14f50b7b6c29e": {
+  "texto": "I used to live in another city.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "vivir",
+  "fonemas": "aɪ jˈuːs tə lˈɪv ɪn ɐnˈʌðɚ sˈɪɾi.",
+  "corregido": true,
+  "destino": "private/audio/used-to/07cbc63eb4.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c14f50b7b6c29e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "442c11c82ce9f5": {
+  "texto": "You’ll get used to working in English.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "juːl ɡɛt jˈuːs tə wˈɜːkɪŋ ɪn ˈɪŋɡlɪʃ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/5e4c6fbe3c.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/442c11c82ce9f5.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.23,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "ae55b3a890612a": {
+  "texto": "She isn't used to the cold.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː ˌɪzənt jˈuːs tə ðə kˈoʊld.",
+  "corregido": true,
+  "destino": "private/audio/used-to/cefd91bd61.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/ae55b3a890612a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.92,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "11f179c103401c": {
+  "texto": "My cousin is used to sleeping with the lights on.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ kˈʌzən ɪz jˈuːs tə slˈiːpɪŋ wɪððə lˈaɪts ˈɔn.",
+  "corregido": true,
+  "destino": "private/audio/used-to/7ebaa83bbb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/11f179c103401c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.17,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "6c24301fac4002": {
+  "texto": "He is used to working long hours.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "hiː ɪz jˈuːs tə wˈɜːkɪŋ lˈɔŋ ˈaʊɚz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/3f360bf4d0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/6c24301fac4002.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "3b676925488b9a": {
+  "texto": "I'm not used to spicy food.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm nˌɑːt jˈuːs tə spˈaɪsi fˈuːd.",
+  "corregido": true,
+  "destino": "private/audio/used-to/f94d49f85d.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/3b676925488b9a.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "03f922ae04fc1c": {
+  "texto": "I used to bite my nails.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə bˈaɪt maɪ nˈeɪlz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/357d508921.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/03f922ae04fc1c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "c4c6a962947c33": {
+  "texto": "I'm used to living near the airport.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə lˈɪvɪŋ nˌɪɹ ðɪ ˈɛɹpɔːɹt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/8b2de7b7e3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c4c6a962947c33.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.3,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "22c459255eb837": {
+  "texto": "I'm getting used to wearing a suit.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm ɡˌɛɾɪŋ jˈuːs tə wˈɛɹɪŋ ɐ sˈuːt.",
+  "corregido": true,
+  "destino": "private/audio/used-to/34ca8f2bf8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/22c459255eb837.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.28,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "eae50bee231e38": {
+  "texto": "Did you use to live in this neighborhood?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə lˈɪv ɪn ðɪs nˈeɪbɚhˌʊd?",
+  "corregido": true,
+  "destino": "private/audio/used-to/a3de125207.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/eae50bee231e38.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.35,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "390998313bbc62": {
+  "texto": "Yes, I used to live two blocks away.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "vivir",
+  "fonemas": "jˈɛs, aɪ jˈuːs tə lˈɪv tˈuː blˈɑːks ɐwˈeɪ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/bd58d06fb0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/390998313bbc62.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.59,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "e55c3671bb3a7e": {
+  "texto": "It used to be much quieter, right?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪt jˈuːs təbi mˈʌtʃ kwˈaɪəɾɚ, ɹˈaɪt?",
+  "corregido": true,
+  "destino": "private/audio/used-to/73326b52ab.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/e55c3671bb3a7e.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.18,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "500bb1a6b9f1db": {
+  "texto": "We used to print every report, but now we share them online.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wiː jˈuːs tə pɹˈɪnt ˈɛvɹi ɹᵻpˈɔːɹt, bˌʌt nˈaʊ wiː ʃˈɛɹ ðˌɛm ˈɑːnlaɪn.",
+  "corregido": true,
+  "destino": "private/audio/used-to/5c1169dde5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/500bb1a6b9f1db.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.94,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "c5db59c82f1f5c": {
+  "texto": "I used to work in a bank.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪ jˈuːs tə wˈɜːk ɪn ɐ bˈæŋk.",
+  "corregido": true,
+  "destino": "private/audio/used-to/222aa95fe6.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/c5db59c82f1f5c.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.9,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "b8baea56cc76dc": {
+  "texto": "She used to sing in a choir.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ʃiː jˈuːs tə sˈɪŋ ɪn ɐ kwˈaɪɚ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/928b991ee8.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/b8baea56cc76dc.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 1.99,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "104e5233e1f4e7": {
+  "texto": "In elementary school, I used to collect stickers.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "ɪn ˌɛlɪmˈɛntɚɹi skˈuːl, aɪ jˈuːs tə kəlˈɛkt stˈɪkɚz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/b835518640.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/104e5233e1f4e7.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 3.22,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "4f2b079989d062": {
+  "texto": "I'm used to waking up at six now.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə wˈeɪkɪŋ ˌʌp æt sˈɪks nˈaʊ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/c88480c02b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/4f2b079989d062.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.4,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "744d280a0369bd": {
+  "texto": "When I was little, I used to collect coins.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "wˌɛn aɪ wʌz lˈɪɾəl, aɪ jˈuːs tə kəlˈɛkt kˈɔɪnz.",
+  "corregido": true,
+  "destino": "private/audio/used-to/609de2c6d0.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/744d280a0369bd.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.86,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "d0f9f832c0c094": {
+  "texto": "I'm used to working with people.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə wˈɜːkɪŋ wɪð pˈiːpəl.",
+  "corregido": true,
+  "destino": "private/audio/used-to/c994f023e3.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/d0f9f832c0c094.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.04,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "19df9b0ff431ee": {
+  "texto": "My sister used to dance ballet.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "maɪ sˈɪstɚ jˈuːs tə dˈæns bælˈeɪ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/aa0b6c0012.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/19df9b0ff431ee.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.21,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "fb41c3acbaeb26": {
+  "texto": "I’m used to working in a small office.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə wˈɜːkɪŋ ɪn ɐ smˈɔːl ˈɑːfɪs.",
+  "corregido": true,
+  "destino": "private/audio/used-to/a6dc97d6cb.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/fb41c3acbaeb26.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.5,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "7242177bcfafc2": {
+  "texto": "Did you use to wear glasses?",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": "usar",
+  "fonemas": "dˈɪd juː jˈuːs tə wˈɛɹ ɡlˈæsᵻz?",
+  "corregido": true,
+  "destino": "private/audio/used-to/90e9d62fe5.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/7242177bcfafc2.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.06,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
+ },
+ "718472a1cd9273": {
+  "texto": "I'm used to taking the subway.",
+  "voz": "academia-f",
+  "personaje": "academia",
+  "significado": null,
+  "fonemas": "aɪm jˈuːs tə tˈeɪkɪŋ ðə sˈʌbweɪ.",
+  "corregido": true,
+  "destino": "private/audio/used-to/dd9b00853b.mp3",
+  "opciones": {
+   "velocidad": 0.9,
+   "formato": "academia"
+  },
+  "staging": "private/audio-staging/718472a1cd9273.mp3",
+  "estado": "ok",
+  "motivos": [],
+  "segundos": 2.11,
+  "aprobado": true,
+  "lotes": [
+   "academia-used-to"
+  ],
+  "fecha": "2026-12-21"
  }
 }
