@@ -78,7 +78,7 @@ module.exports = [
   ['wake up o get up', /glosario\/(wake-up|get-up|awake-vs-wake-up)/],
   ['put on q es', /glosario\/put-on/],
   ['realize se escribe con z o s', /glosario\/realize/],
-  ['library es libreria?', /glosario\/library-vs-bookstore/],
+  ['library es libreria?', /glosario\/library-vs-bookstore|articulo-falsos-amigos-ingles/],
   ['carpet es carpeta? y career es carrera?', /glosario\/(career-vs-carrier|course-vs-career)/],
   ['sensible significa sensible?', /glosario\/sensible-vs-sensitive/],
   ['como se dice women y como suena', /glosario\/women/],

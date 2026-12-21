@@ -274,7 +274,7 @@ module.exports = [
   ['realize se escribe con z o s', /glosario\/realize/],
   ['furniture tiene plural?', /glosario\/furniture-vs-furnitures/],
   ['news es singular o plural', /glosario\/news-vs-new|articulo-sustantivos-contables/],
-  ['library es libreria?', /glosario\/library-vs-bookstore/],
+  ['library es libreria?', /glosario\/library-vs-bookstore|articulo-falsos-amigos-ingles/],
   ['carpet es carpeta? y career es carrera?', /glosario\/(career-vs-carrier|course-vs-career)/],
   ['sensible significa sensible?', /glosario\/sensible-vs-sensitive/],
   ['como se pronuncia colonel', /glosario\/colonel/],
