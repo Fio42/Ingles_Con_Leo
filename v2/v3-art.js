@@ -98,27 +98,33 @@ function chest(tier='wood', open=false, size=64){
   </svg>`;
 }
 
-/* ---------- Emblemas de curso (identidad gráfica por curso) ---------- */
+/* ---------- Emblemas de curso (identidad gráfica por curso) ----------
+   21 dic 2026 (pedido de Leo): cada insignia muestra el inglés que enseña el curso, en una o dos líneas que se leen
+   como una frase real («I am», «an apple», «if I could»), en vez de una sola sílaba («be»). Brillo, degradado y
+   destellos al ganarla; gris y sin destellos mientras está bloqueada. glyph = texto de una línea (compatibilidad). */
 const COURSE_ART = {
-  'to-be':             {glyph:'be',   c:'#2D4BF0'},
-  'pronombres':        {glyph:'I',    c:'#7656F5'},
-  'articulos':         {glyph:'a/an', c:'#0EA396'},
-  'posesivos':         {glyph:'my',   c:'#EE4B3A'},
-  'there-is-are':      {glyph:'there',c:'#1C93D6'},
-  'can':               {glyph:'can',  c:'#14B26A'},
-  'presente-simple':   {glyph:'-s',   c:'#FF7A1A'},
-  'do-does':           {glyph:'do?',  c:'#2D4BF0'},
-  'in-on-at':          {glyph:'in',   c:'#7656F5'},
-  'wh':                {glyph:'wh?',  c:'#EE4B3A'},
-  'presente-continuo': {glyph:'-ing', c:'#0EA396'},
-  'pasado-simple':     {glyph:'-ed',  c:'#FF7A1A'},
-  'much-many':         {glyph:'how?', c:'#14B26A'},
-  'comparativos':      {glyph:'-er',  c:'#1C93D6'},
-  'futuro':            {glyph:'will', c:'#7A5AF8'},
-  'should-must':       {glyph:'must', c:'#E0567A'},
-  'pasado-continuo':   {glyph:'was', c:'#2F9E8F'},
-  'presente-perfecto': {glyph:'have', c:'#D9822B'},
+  'to-be':             {lines:['I am'],          c:'#2D4BF0'},
+  'pronombres':        {lines:['you','& me'],    c:'#7656F5'},
+  'articulos':         {lines:['an','apple'],    c:'#0EA396'},
+  'posesivos':         {lines:['my','book'],     c:'#EE4B3A'},
+  'there-is-are':      {lines:['there','is'],    c:'#1C93D6'},
+  'can':               {lines:['I can!'],        c:'#14B26A'},
+  'presente-simple':   {lines:['she','works'],   c:'#FF7A1A'},
+  'do-does':           {lines:['do','you?'],     c:'#2D4BF0'},
+  'in-on-at':          {lines:['at','home'],     c:'#7656F5'},
+  'wh':                {lines:['where?'],        c:'#EE4B3A'},
+  'presente-continuo': {lines:["I'm","going"],   c:'#0EA396'},
+  'pasado-simple':     {lines:['I','played'],    c:'#FF7A1A'},
+  'much-many':         {lines:['how','many?'],   c:'#14B26A'},
+  'comparativos':      {lines:['bigger'],        c:'#1C93D6'},
+  'futuro':            {lines:['I will'],        c:'#7A5AF8'},
+  'should-must':       {lines:['you','should'],  c:'#E0567A'},
+  'pasado-continuo':   {lines:['I was','going'], c:'#2F9E8F'},
+  'presente-perfecto': {lines:['I have','been'], c:'#D9822B'},
+  'condicionales':     {lines:['if I','could'],  c:'#0F8FB8'},
+  'used-to':           {lines:['I used','to'],   c:'#8B5CF6'},
 };
+Object.keys(COURSE_ART).forEach(k => { COURSE_ART[k].glyph = COURSE_ART[k].lines.join(' '); });
 const SHAPES = {
   circle:'M40 6a34 34 0 1 1 0 68 34 34 0 0 1 0-68Z',
   hex:'M40 4 72 22v36L40 76 8 58V22Z',
@@ -126,14 +132,26 @@ const SHAPES = {
   star:'M40 3l9 9 13-2 2 13 11 8-7 11 3 13-13 3-6 12-12-6-12 6-6-12-13-3 3-13-7-11 11-8 2-13 13 2Z',
   rosette:'M40 4l7 6 9-2 4 8 9 3-1 9 6 7-6 7 1 9-9 3-4 8-9-2-7 6-7-6-9 2-4-8-9-3 1-9-6-7 6-7-1-9 9-3 4-8 9 2Z',
 };
+let EMB_N = 0;
+/* Tamaño de letra según la línea más larga, para que quepa dentro de la forma más estrecha (estrella). */
+const embFs = (n, two) => two ? (n <= 2 ? 24 : n <= 3 ? 22 : n <= 4 ? 19.5 : n <= 5 ? 16.5 : n <= 6 ? 14.5 : 13) : (n <= 2 ? 28 : n <= 4 ? 23 : n <= 5 ? 20 : n <= 6 ? 17 : 15);
 function emblem(key, {shape='circle', locked=false, size=64, ribbon=false}={}){
-  const a = COURSE_ART[key]; const fill = locked ? 'var(--k-surface-3)' : a.c;
-  const fs = a.glyph.length > 3 ? 18 : a.glyph.length > 2 ? 22 : 28;
+  const a = COURSE_ART[key]; const lines = a.lines || [a.glyph]; const two = lines.length > 1;
+  const fs = embFs(Math.max.apply(null, lines.map(l => l.length)), two);
+  const id = 'emb' + (++EMB_N);
+  const fill = locked ? 'var(--k-surface-3)' : `url(#${id}g)`;
+  const ink = locked ? 'var(--k-text-3)' : '#fff';
+  const ys = two ? [40 - fs * 0.16, 40 + fs * 0.84] : [40 + fs * 0.36];
+  const txt = lines.map((l, i) => `<text x="40" y="${ys[i].toFixed(1)}" text-anchor="middle" font-family="Baloo 2 V2,system-ui" font-weight="800" font-size="${fs}" letter-spacing="-.2" fill="${ink}" ${locked?'':`stroke="${O}" stroke-width="1.6" paint-order="stroke"`}>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`).join('');
+  const spark = (x, y, r) => `<path d="M${x} ${y-r}l${r*.28} ${r*.72} ${r*.72} ${r*.28}-${r*.72} ${r*.28}-${r*.28} ${r*.72}-${r*.28}-${r*.72}-${r*.72}-${r*.28} ${r*.72}-${r*.28}Z" fill="#FFE27A" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>`;
   return `<svg class="emblem ${locked?'is-locked':''}" viewBox="0 0 80 ${ribbon?92:80}" width="${size}" height="${size*(ribbon?92:80)/80}" aria-hidden="true">
+    ${locked?'':`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.c}" stop-opacity=".78"/><stop offset=".45" stop-color="${a.c}"/><stop offset="1" stop-color="${a.c}"/></linearGradient><radialGradient id="${id}s" cx=".32" cy=".18" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`}
     ${ribbon?`<path d="M24 62 18 88l10-5 6 8 6-20M56 62l6 26-10-5-6 8-6-20" fill="var(--k-xp)" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`:''}
     <path d="${SHAPES[shape]}" fill="${fill}" stroke="${locked?'var(--k-line-strong)':O}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="${SHAPES[shape]}" fill="none" stroke="#fff" stroke-opacity="${locked?0:.35}" stroke-width="3" transform="translate(40 40) scale(.78) translate(-40 -40)"/>
-    <text x="40" y="${40+fs*0.36}" text-anchor="middle" font-family="Baloo 2 V2,system-ui" font-weight="800" font-size="${fs}" fill="${locked?'var(--k-text-3)':'#fff'}" ${locked?'':`stroke="${O}" stroke-width="1.4" paint-order="stroke"`}>${a.glyph}</text>
+    ${locked?'':`<path d="${SHAPES[shape]}" fill="url(#${id}s)"/>`}
+    <path d="${SHAPES[shape]}" fill="none" stroke="#fff" stroke-opacity="${locked?0:.4}" stroke-width="2.5" stroke-dasharray="${locked?'0':'1 0'}" transform="translate(40 40) scale(.8) translate(-40 -40)"/>
+    ${txt}
+    ${ribbon?spark(65,14,6)+spark(15,20,4):''}
   </svg>`;
 }
 

@@ -155,7 +155,9 @@
   var STAGES = [
     { n: 'Etapa 1', t: 'Primeros pasos', c: 'var(--k-ok)', from: 0, to: 4, shape: 'circle', goal: 'Presentarte y hablar de ti' },
     { n: 'Etapa 2', t: 'Tu día a día', c: 'var(--k-info)', from: 4, to: 8, shape: 'hex', goal: 'Contar tu rutina y hacer preguntas' },
-    { n: 'Etapa 3', t: 'Conversaciones reales', c: 'var(--k-award)', from: 8, to: 14, shape: 'shield', goal: 'Sostener una conversación sencilla' }   /* 4-dic-2026: 6 cursos, con Much / Many y Comparativos */
+    { n: 'Etapa 3', t: 'Conversaciones reales', c: 'var(--k-award)', from: 8, to: 14, shape: 'shield', goal: 'Sostener una conversación sencilla' },   /* 4-dic-2026: 6 cursos, con Much / Many y Comparativos */
+    /* 21 dic 2026: Etapa 4 (cursos 15 a 20 y los que vengan). Sin ella, los cursos lanzados desde el 16 dic no salían en «Etapas y cursos» ni en la colección de insignias. */
+    { n: 'Etapa 4', t: 'Historias y planes', c: 'var(--k-brand)', from: 14, to: 99, shape: 'rosette', goal: 'Contar lo que pasó, tus planes y lo que harías' }
   ];
   function emblem(id, o){ try{ return (A.COURSE_ART && A.COURSE_ART[id]) ? A.emblem(id, o || {}) : A.STK.book; }catch(e){ return ''; } }
 
