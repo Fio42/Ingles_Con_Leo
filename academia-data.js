@@ -4665,6 +4665,7 @@ var ACADEMIA = {
       "tagline": "Habla de lo que siempre pasa, de lo que puede pasar y de lo que imaginas.",
       "goal": "Al terminar podrás usar el condicional cero para hechos y rutinas, el condicional 1 para algo posible, el condicional 2 para algo imaginario, elegir entre el 1 y el 2 según la situación y usar unless.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "zero": "Condicional cero",
         "first": "Condicional 1: algo posible",
@@ -4904,6 +4905,7 @@ var ACADEMIA = {
       "tagline": "Cuenta lo que hacías antes y ya no, y di a qué ya estás acostumbrado.",
       "goal": "Al terminar podrás contar costumbres y situaciones del pasado con used to, negar y preguntar con use to, distinguirlo del pasado simple y no confundirlo con be used to y get used to.",
       "protected": true,
+      "vocesLeo": 5,
       "topics": {
         "form": "Used to + verbo",
         "neg": "Negativo y preguntas",
