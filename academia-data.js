@@ -70,7 +70,11 @@ var ACADEMIA = {
       /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
       { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.' },
       /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
-      { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.' }
+      { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.' },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'condicionales', title: 'CONDICIONALES', blurb: 'If: lo que siempre pasa, lo posible y lo imaginario.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'used-to', title: 'USED TO', blurb: 'Lo que hacías antes y ya no.', soon: true, oculto: true }
     ]
   },
 
@@ -4646,6 +4650,484 @@ var ACADEMIA = {
           {
             "id": "x-p6",
             "topic": "past"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'condicionales': {
+      "id": "condicionales",
+      "title": "CONDICIONALES 0, 1 y 2: si pasa, si pasara",
+      "name": "CONDICIONALES",
+      "short": "Si pasa, si pasara",
+      "nivel": "A2-B1",
+      "tagline": "Habla de lo que siempre pasa, de lo que puede pasar y de lo que imaginas.",
+      "goal": "Al terminar podrás usar el condicional cero para hechos y rutinas, el condicional 1 para algo posible, el condicional 2 para algo imaginario, elegir entre el 1 y el 2 según la situación y usar unless.",
+      "protected": true,
+      "topics": {
+        "zero": "Condicional cero",
+        "first": "Condicional 1: algo posible",
+        "second": "Condicional 2: algo imaginario",
+        "choose": "Posible o imaginario",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "cd-zero",
+          "n": 1,
+          "minutes": 7,
+          "topic": "zero",
+          "title": "Condicional cero",
+          "summary": "If + presente para lo que siempre pasa: hechos, reglas y rutinas.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "cd-first",
+          "n": 2,
+          "minutes": 7,
+          "topic": "first",
+          "title": "Condicional 1: algo posible",
+          "summary": "If + presente y will para algo que puede pasar en el futuro.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "cd-second",
+          "n": 3,
+          "minutes": 8,
+          "topic": "second",
+          "title": "Condicional 2: algo imaginario",
+          "summary": "If + pasado y would para algo imaginario o poco probable.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "cd-choose",
+          "n": 4,
+          "minutes": 8,
+          "topic": "choose",
+          "title": "Posible o imaginario",
+          "summary": "Elegir entre el condicional 1 y el 2, la posición de if y unless.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "cd-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Los tres condicionales en conversaciones, en el trabajo y en tu propia frase.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "condicionales-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-z1",
+            "topic": "zero"
+          },
+          {
+            "id": "x-z2",
+            "topic": "zero"
+          },
+          {
+            "id": "x-z3",
+            "topic": "zero"
+          },
+          {
+            "id": "x-z4",
+            "topic": "zero"
+          },
+          {
+            "id": "x-z5",
+            "topic": "zero"
+          },
+          {
+            "id": "x-z6",
+            "topic": "zero"
+          },
+          {
+            "id": "x-f1",
+            "topic": "first"
+          },
+          {
+            "id": "x-f2",
+            "topic": "first"
+          },
+          {
+            "id": "x-f3",
+            "topic": "first"
+          },
+          {
+            "id": "x-f4",
+            "topic": "first"
+          },
+          {
+            "id": "x-f5",
+            "topic": "first"
+          },
+          {
+            "id": "x-f6",
+            "topic": "first"
+          },
+          {
+            "id": "x-s1",
+            "topic": "second"
+          },
+          {
+            "id": "x-s2",
+            "topic": "second"
+          },
+          {
+            "id": "x-s3",
+            "topic": "second"
+          },
+          {
+            "id": "x-s4",
+            "topic": "second"
+          },
+          {
+            "id": "x-s5",
+            "topic": "second"
+          },
+          {
+            "id": "x-s6",
+            "topic": "second"
+          },
+          {
+            "id": "x-c1",
+            "topic": "choose"
+          },
+          {
+            "id": "x-c2",
+            "topic": "choose"
+          },
+          {
+            "id": "x-c3",
+            "topic": "choose"
+          },
+          {
+            "id": "x-c4",
+            "topic": "choose"
+          },
+          {
+            "id": "x-c5",
+            "topic": "choose"
+          },
+          {
+            "id": "x-c6",
+            "topic": "choose"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'used-to': {
+      "id": "used-to",
+      "title": "USED TO: lo que hacías antes",
+      "name": "USED TO",
+      "short": "Lo que hacías antes",
+      "nivel": "A2",
+      "tagline": "Cuenta lo que hacías antes y ya no, y di a qué ya estás acostumbrado.",
+      "goal": "Al terminar podrás contar costumbres y situaciones del pasado con used to, negar y preguntar con use to, distinguirlo del pasado simple y no confundirlo con be used to y get used to.",
+      "protected": true,
+      "topics": {
+        "form": "Used to + verbo",
+        "neg": "Negativo y preguntas",
+        "past": "Used to o pasado simple",
+        "be": "Be used to y get used to",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "ut-form",
+          "n": 1,
+          "minutes": 7,
+          "topic": "form",
+          "title": "Used to + verbo",
+          "summary": "Used to y el verbo para lo que hacías antes y ya no.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "ut-neg",
+          "n": 2,
+          "minutes": 7,
+          "topic": "neg",
+          "title": "Negativo y preguntas",
+          "summary": "Didn’t use to, never used to y did you use to.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "ut-past",
+          "n": 3,
+          "minutes": 7,
+          "topic": "past",
+          "title": "Used to o pasado simple",
+          "summary": "Used to para costumbres que ya no tienes; pasado simple para una sola vez.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "ut-be",
+          "n": 4,
+          "minutes": 8,
+          "topic": "be",
+          "title": "Be used to y get used to",
+          "summary": "Estar acostumbrado y acostumbrarse: con un sustantivo o un verbo con -ing.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "ut-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Used to, be used to y get used to en conversaciones, en el trabajo y en tu propia frase.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "used-to-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-f1",
+            "topic": "form"
+          },
+          {
+            "id": "x-f2",
+            "topic": "form"
+          },
+          {
+            "id": "x-f3",
+            "topic": "form"
+          },
+          {
+            "id": "x-f4",
+            "topic": "form"
+          },
+          {
+            "id": "x-f5",
+            "topic": "form"
+          },
+          {
+            "id": "x-f6",
+            "topic": "form"
+          },
+          {
+            "id": "x-n1",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n2",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n3",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n4",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n5",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n6",
+            "topic": "neg"
+          },
+          {
+            "id": "x-p1",
+            "topic": "past"
+          },
+          {
+            "id": "x-p2",
+            "topic": "past"
+          },
+          {
+            "id": "x-p3",
+            "topic": "past"
+          },
+          {
+            "id": "x-p4",
+            "topic": "past"
+          },
+          {
+            "id": "x-p5",
+            "topic": "past"
+          },
+          {
+            "id": "x-p6",
+            "topic": "past"
+          },
+          {
+            "id": "x-b1",
+            "topic": "be"
+          },
+          {
+            "id": "x-b2",
+            "topic": "be"
+          },
+          {
+            "id": "x-b3",
+            "topic": "be"
+          },
+          {
+            "id": "x-b4",
+            "topic": "be"
+          },
+          {
+            "id": "x-b5",
+            "topic": "be"
+          },
+          {
+            "id": "x-b6",
+            "topic": "be"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
           }
         ]
       }

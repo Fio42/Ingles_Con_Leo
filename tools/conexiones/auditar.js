@@ -126,6 +126,7 @@ function pageHasId(file, id){
 function resolve(origin, href){
   let h = href.trim().replace(/&amp;/g, '&').replace(/^https?:\/\/(www\.)?inglesconleo\.com/i, '');
   if(/^(https?:|mailto:|tel:|javascript:|data:|sms:|whatsapp:|\/\/)/i.test(h)) return null;
+  if(/^'\s*\+|\+\s*'$/.test(h)) return null;   // 21 dic 2026: href armado en JavaScript (' + practicaHref(s) + '), se revisa en el código, no aquí
   let hash = '', query = '';
   const hi = h.indexOf('#'); if(hi !== -1){ hash = h.slice(hi + 1); h = h.slice(0, hi); }
   const qi = h.indexOf('?'); if(qi !== -1){ query = h.slice(qi + 1); h = h.slice(0, qi); }

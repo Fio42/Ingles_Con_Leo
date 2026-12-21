@@ -1,5 +1,5 @@
 {
- "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 5 dic 2026 (bloque 9: 904 ejercicios, 63 prácticas gratis). Actualizar si cambia el catálogo.",
+ "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 21 dic 2026. Actualizar si cambia el catálogo.",
  "temas": [
   {
    "tema": "a-an",
@@ -201,7 +201,7 @@
   },
   {
    "tema": "modales-obligacion",
-   "course": null,
+   "course": "should-must",
    "free": false,
    "article": "articulo-verbos-modales.html"
   },
@@ -237,7 +237,7 @@
   },
   {
    "tema": "pasado-continuo",
-   "course": null,
+   "course": "pasado-continuo",
    "free": false,
    "article": "articulo-pasado-continuo.html"
   },
@@ -279,7 +279,7 @@
   },
   {
    "tema": "present-perfect-vs-past",
-   "course": null,
+   "course": "presente-perfecto",
    "free": false,
    "article": "articulo-presente-perfecto.html"
   },
@@ -459,7 +459,7 @@
   },
   {
    "tema": "will-going-to",
-   "course": null,
+   "course": "futuro",
    "free": false,
    "article": "articulo-will-vs-going-to.html"
   },
@@ -495,11 +495,11 @@
   },
   {
    "tema": "borrow-vs-lend",
-   "level": "principiante"
+   "level": "facil"
   },
   {
    "tema": "bring-vs-take",
-   "level": "avanzado"
+   "level": "medio"
   },
   {
    "tema": "by-until",
@@ -515,6 +515,10 @@
   },
   {
    "tema": "colocaciones",
+   "level": "avanzado"
+  },
+  {
+   "tema": "comparativos",
    "level": "avanzado"
   },
   {
@@ -539,7 +543,7 @@
   },
   {
    "tema": "contables-incontables",
-   "level": "medio"
+   "level": "facil"
   },
   {
    "tema": "do-does",
@@ -559,11 +563,15 @@
   },
   {
    "tema": "gerundios-infinitivos",
+   "level": "avanzado"
+  },
+  {
+   "tema": "gerundios-infinitivos",
    "level": "medio"
   },
   {
    "tema": "good-vs-well",
-   "level": "principiante"
+   "level": "facil"
   },
   {
    "tema": "hedging",
@@ -602,8 +610,16 @@
    "level": "avanzado"
   },
   {
-   "tema": "pasado-continuo",
+   "tema": "palabras-parecidas",
    "level": "medio"
+  },
+  {
+   "tema": "pasado-continuo",
+   "level": "facil"
+  },
+  {
+   "tema": "past-perfect",
+   "level": "avanzado"
   },
   {
    "tema": "past-perfect",
@@ -695,6 +711,10 @@
   },
   {
    "tema": "used-to",
+   "level": "avanzado"
+  },
+  {
+   "tema": "used-to",
    "level": "medio"
   },
   {
@@ -707,6 +727,10 @@
   },
   {
    "tema": "voz-pasiva",
+   "level": "avanzado"
+  },
+  {
+   "tema": "voz-pasiva",
    "level": "medio"
   },
   {
@@ -716,6 +740,10 @@
   {
    "tema": "who-whom",
    "level": "medio"
+  },
+  {
+   "tema": "will-going-to",
+   "level": "avanzado"
   },
   {
    "tema": "will-going-to",

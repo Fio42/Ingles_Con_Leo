@@ -96,3 +96,7 @@ _video_index/
 
 # Salida generada por tools/personalizacion/clasificar_items.js (se regenera; no va a git)
 tools/personalizacion/contextos.sql
+
+# Documentos privados de trabajo de Leo (21 dic 2026)
+ESTADO.md
+MAPA.md

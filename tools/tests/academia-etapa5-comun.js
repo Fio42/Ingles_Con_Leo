@@ -82,10 +82,10 @@ function existingSentences(exclude){
 }
 
 /* ---------------- Pruebas comunes ---------------- */
-const etapaDe = id => (['pasado-continuo', 'presente-perfecto'].indexOf(id) !== -1 ? '6' : '5');   // carpeta private/despliegue/etapa<N>/
+const etapaDe = id => (['condicionales', 'used-to'].indexOf(id) !== -1 ? '7' : ['pasado-continuo', 'presente-perfecto'].indexOf(id) !== -1 ? '6' : '5');   // carpeta private/despliegue/etapa<N>/
 function pruebas(K, test, opts){
   const id = K.id, TOPICS = opts.topics, ET = etapaDe(id);
-  const ETAPA4 = ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto'];   // Etapas 5 y 6
+  const ETAPA4 = ['futuro', 'should-must', 'pasado-continuo', 'presente-perfecto', 'condicionales', 'used-to'];   // Etapas 5, 6 y 7
 
   test('estructura: 5 lecciones de 5 pantallas y 8 ejercicios (4 elegir, relacionar, escribir, error y ordenar; en la 5, escritura libre), 3 frases «vas a poder decir», 30 de práctica y 50 de examen', () => {
     assert.strictEqual(K.lessons.length, 5); assert.deepStrictEqual(K.lessons.map(l => l.activities[0].topic), TOPICS);

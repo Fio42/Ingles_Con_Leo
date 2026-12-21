@@ -27,5 +27,7 @@ for (const tema of K.temas) {
   const reglas = bs >= 1 ? topics[best].filter(r => GENERAL.test(r)) : [];
   if (reglas.length && !EXCLUIR.includes(tema.id)) out[tema.id] = reglas.slice(0, 3);
 }
+// 21 dic 2026: «used-to» seguía excluido porque data.js no tenía una regla que lo representara. Reglas escritas a mano, iguales al curso USED TO.
+out['used-to'] = ['Usamos used to + verbo para lo que hacíamos antes y ya no: I used to live in Cali.', 'Después de did o didn’t se escribe use, sin d: Did you use to play? I didn’t use to like it.', 'Be used to y get used to (estar acostumbrado, acostumbrarse) van con algo o con un verbo en -ing: I’m used to working late.'];
 fs.writeFileSync(path.join(raiz, 'riso', 'tutor', 'reglas.js'), '/* Generado por tools/tutor/generar_reglas.js desde data.js. No editar a mano. */\n(function(r){ r.RISO_REGLAS = ' + JSON.stringify(out) + '; })(typeof window !== "undefined" ? window : globalThis);\n');
 console.log('temas con reglas:', Object.keys(out).length);

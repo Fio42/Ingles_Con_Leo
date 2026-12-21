@@ -1027,7 +1027,9 @@
       // 15 dic 2026: «Me too» solo es error como respuesta a una frase negativa; sola es correcta.
       || (num === 83 && !/\b(not|no|never|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|dont|doesnt|didnt|cant|wont)\b/.test(fr))
       // 16 dic 2026: «If it will rain» solo es error con if; «I cut me» solo con un verbo que se hace a uno mismo y me/him/her de objeto.
-      || (num === 80 && !/\bif\b/.test(fr)) || (num === 50 && !/\b(cut|hurt|burn|burned|burnt|introduce|enjoy|look at|see|saw|blame|teach|taught|dress|wash|dry)\b/.test(fr));
+      || (num === 80 && !/\bif\b/.test(fr))
+      // 21 dic 2026: «I live here since 2020» solo es error con since o for; «Do you live here?» y «Did you use to live here?» son correctas.
+      || (num === 71 && !/\b(since|for)\b/.test(fr)) || (num === 50 && !/\b(cut|hurt|burn|burned|burnt|introduce|enjoy|look at|see|saw|blame|teach|taught|dress|wash|dry)\b/.test(fr));
   }
   function errorLibroBase(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
