@@ -16,7 +16,7 @@ const preguntas = { 'to-be': 'tienen curso del verbo to be', pronombres: 'hay cu
   'there-is-are': 'curso de there is', can: 'tienen curso de can', 'presente-simple': 'quiero aprender el presente simple', 'do-does': 'curso de do y does',
   'in-on-at': 'curso de in on at', wh: 'curso de wh questions', 'presente-continuo': 'curso de presente continuo', 'pasado-simple': 'quiero estudiar el pasado simple',
   'much-many': 'curso de much y many', comparativos: 'tienen curso de comparativos', futuro: 'quiero aprender el futuro', 'should-must': 'curso de should y must',
-  'pasado-continuo': 'quiero aprender el pasado continuo', 'presente-perfecto': 'tienen curso de presente perfecto' };
+  'pasado-continuo': 'quiero aprender el pasado continuo', 'presente-perfecto': 'tienen curso de presente perfecto', condicionales: 'tienen curso de condicionales', 'used-to': 'quiero aprender used to' };
 const temaCurso = {}; K.temas.filter(t => t.c).forEach(t => { temaCurso[t.id] = t.c[0]; });
 abiertos.forEach(id => { const q = preguntas[id]; assert(q, 'falta una pregunta de prueba para el curso ' + id); const t = S.cursoPedido(q); assert.strictEqual(temaCurso[t], id, q + ' -> ' + t); ok++; });
 ['diferencia entre will y going to', 'quiero aprender ingles', 'como se dice curso', 'que es el presente perfecto'].forEach(q => { assert.strictEqual(S.cursoPedido(q), null, q); ok++; });
@@ -30,7 +30,7 @@ console.log('riso-cursos: ' + ok + ' ok (' + abiertos.length + ' cursos publicad
   ['comparativo de cat', 'comparativo de run', 'superlativo de table', 'comparativo de information'].forEach(q => { assert.strictEqual(S.comparativos(q), null, q); ok2++; });
   [['comparativo de big', /bigger/], ['superlativo de happy', /happiest/], ['comparativo de beautiful', /more beautiful/], ['superlativo de good', /the best/]]
     .forEach(([q, re]) => { assert(re.test((S.comparativos(q) || {}).texto || ''), q); ok2++; });
-  ['tienen curso de futuro perfecto', 'curso de pasado perfecto', 'quiero aprender el presente perfecto continuo', 'curso de condicionales', 'curso de voz pasiva']
+  ['tienen curso de futuro perfecto', 'curso de pasado perfecto', 'quiero aprender el presente perfecto continuo', 'curso de voz pasiva']
     .forEach(q => { assert.strictEqual(S.cursoPedido(q), null, q); ok2++; });
 }
 console.log('riso-cursos (siglas, adjetivos, tiempos sin curso): ' + ok2 + ' ok');

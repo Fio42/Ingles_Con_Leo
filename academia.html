@@ -162,10 +162,10 @@
   window.addEventListener('resize', function(){ if(window.innerWidth >= 900) setOpen(false); });
 })();
 </script>
-<script src="academia-boot.js?v=20261221rb"></script>
+<script src="academia-boot.js?v=20261221rd"></script>
 <script src="academia-audio.js?v=20261202p"></script>
-<script src="temas.js?v=20261219na"></script>
-<script src="academia-data.js?v=20261221rc"></script>
+<script src="temas.js?v=20261221rd"></script>
+<script src="academia-data.js?v=20261221rd"></script>
 <script src="leo-visual.js?v=20261210b"></script>
 <script src="academia.js?v=20261221ra"></script>
 <!-- Ingles con Leo 2.0 (scripts) -->
@@ -190,13 +190,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261221ra';
+    s.src = 'chatbot.js?v=20261221rd';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261221ra&r=1';
+        r.src = 'chatbot.js?v=20261221rd&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

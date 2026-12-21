@@ -43,8 +43,8 @@ const COURSES = {
   'pasado-continuo': { tema: 'pasado-continuo', engineTopic: 'Pasado continuo (was / were + -ing)', level: 'medio', open: true },
   'presente-perfecto': { tema: 'present-perfect-vs-past', engineTopic: 'Present Perfect vs Past Simple', level: 'medio', open: true },
   // Etapa 7 (21 dic 2026): cursos 19 y 20 preparados y APAGADOS (open:false) hasta que Leo los apruebe.
-  'condicionales': { tema: 'condicionales', engineTopic: 'Conditionals (tipo 1 y 2)', level: 'medio', open: false },
-  'used-to': { tema: 'used-to', engineTopic: '"Used to"', level: 'medio', open: false }
+  'condicionales': { tema: 'condicionales', engineTopic: 'Conditionals (tipo 1 y 2)', level: 'medio', open: true },
+  'used-to': { tema: 'used-to', engineTopic: '"Used to"', level: 'medio', open: true }
 };
 
 // Encendido: lo manda ACADEMIA_MOTOR_ENABLED (1/0) si existe; si no, sigue a PUBLIC de academia-lanzamiento.js, asi regenerar sin variable no apaga la academia publicada.

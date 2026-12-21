@@ -3126,7 +3126,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "condicionales",
   "engineTopic": "Conditionals (tipo 1 y 2)",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "zero": "Condicional cero",
    "first": "Condicional 1: algo posible",
@@ -3299,7 +3299,7 @@ var ACADEMIA_MOTOR = (function(){
   "tema": "used-to",
   "engineTopic": "\"Used to\"",
   "level": "medio",
-  "open": false,
+  "open": true,
   "topics": {
    "form": "Used to + verbo",
    "neg": "Negativo y preguntas",

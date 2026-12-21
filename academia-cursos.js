@@ -91,6 +91,16 @@ var ACADEMIA_CURSOS = {
    "title": "PRESENTE PERFECTO: experiencias y cambios",
    "open": true,
    "lessons": 5
+  },
+  "condicionales": {
+   "title": "CONDICIONALES 0, 1 y 2: si pasa, si pasara",
+   "open": true,
+   "lessons": 5
+  },
+  "used-to": {
+   "title": "USED TO: lo que hacías antes",
+   "open": true,
+   "lessons": 5
   }
  }
 };

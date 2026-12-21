@@ -71,10 +71,10 @@ var ACADEMIA = {
       { id: 'pasado-continuo', title: 'PASADO CONTINUO', blurb: 'Was y were + -ing: lo que estaba pasando.' },
       /* Etapa 5: lanzado el 2026-12-16 con autorización de Leo. Solo miembros. */
       { id: 'presente-perfecto', title: 'PRESENTE PERFECTO', blurb: 'Have y has + participio: experiencias y cambios.' },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'condicionales', title: 'CONDICIONALES', blurb: 'If: lo que siempre pasa, lo posible y lo imaginario.', soon: true, oculto: true },
-      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
-      { id: 'used-to', title: 'USED TO', blurb: 'Lo que hacías antes y ya no.', soon: true, oculto: true }
+      /* Etapa 5: lanzado el 2026-12-21 con autorización de Leo. Solo miembros. */
+      { id: 'condicionales', title: 'CONDICIONALES', blurb: 'If: lo que siempre pasa, lo posible y lo imaginario.' },
+      /* Etapa 5: lanzado el 2026-12-21 con autorización de Leo. Solo miembros. */
+      { id: 'used-to', title: 'USED TO', blurb: 'Lo que hacías antes y ya no.' }
     ]
   },
 
@@ -4905,7 +4905,7 @@ var ACADEMIA = {
       "tagline": "Cuenta lo que hacías antes y ya no, y di a qué ya estás acostumbrado.",
       "goal": "Al terminar podrás contar costumbres y situaciones del pasado con used to, negar y preguntar con use to, distinguirlo del pasado simple y no confundirlo con be used to y get used to.",
       "protected": true,
-      "vocesLeo": 5,
+      "vocesLeo": 4,
       "topics": {
         "form": "Used to + verbo",
         "neg": "Negativo y preguntas",

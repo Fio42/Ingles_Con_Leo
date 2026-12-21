@@ -330,7 +330,7 @@ function sentenceOK(filled, es){
     // Desde el lanzamiento de los 12 cursos, academia-de-ingles.html (catálogo público) enlaza el curso a propósito.
     assert.ok(/academia\.html#\/curso\/can\b/.test(fs.readFileSync(path.join(root, 'academia-de-ingles.html'), 'utf8')), 'el catálogo público enlaza el curso');
     ['sitemap.xml', 'index.html', 'practicar.html'].filter(f => fs.existsSync(path.join(root, f))).forEach(f => assert.ok(!/curso\/can\b/.test(fs.readFileSync(path.join(root, f), 'utf8')), f));
-    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,comparativos,do-does,futuro,in-on-at,much-many,pasado-continuo,pasado-simple,posesivos,presente-continuo,presente-perfecto,presente-simple,pronombres,should-must,there-is-are,to-be,wh', 'los 18 cursos estan visibles (Etapas 4, 5 y 6 lanzadas el 16 dic 2026)');
+    assert.strictEqual(A.route.courses.filter(c => !c.soon).map(c => c.id).sort().join(), 'articulos,can,comparativos,condicionales,do-does,futuro,in-on-at,much-many,pasado-continuo,pasado-simple,posesivos,presente-continuo,presente-perfecto,presente-simple,pronombres,should-must,there-is-are,to-be,used-to,wh', 'los 20 cursos estan visibles (Etapa 7 lanzada el 21 dic 2026)');
     assert.strictEqual(A.route.courses.filter(c => c.soon && !c.oculto).length, 0);   // ningun curso anunciado como proximo (Etapa 4: much-many y comparativos estan ocultos hasta su lanzamiento)
     const js = fs.readFileSync(path.join(root, 'academia.js'), 'utf8');
     assert.ok(/\['to-be', 'pronombres', 'articulos', 'posesivos', 'there-is-are', 'can'(, '[a-z-]+')*\]\.forEach/.test(js)); assert.ok(/launched\(\)[\s\S]{0,200}!ENTRY\.soon|!ENTRY\.soon/.test(js), 'la puerta de lanzamiento sigue');

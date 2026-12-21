@@ -710,6 +710,8 @@
     ['in-on-at', /\b(in on at|in,? on y at|preposiciones)\b/],
     ['question-words', /\b(wh|what where|preguntas con what|palabras de pregunta|wh questions)\b/],
     ['presente-continuo', /\b(presente continuo|presente progresivo|el ing)\b/],
+    ['condicionales', /\b(condicional(es)?|conditionals?|if clauses?|oraciones con if)\b/],   // 21 dic 2026 (curso 19)
+    ['used-to', /\b(used to|use to|be used to|get used to|solia|solias|solian)\b/],   // 21 dic 2026 (curso 20)
     ['pasado-continuo', /\b(pasado continuo|pasado progresivo|was doing|were doing|was ing)\b/],
     ['pasado-regulares', /\b(pasado simple|pasado|verbos en pasado|past simple)\b/],
     ['much-many', /\b(much|many|cuanto y cuantos)\b/],
@@ -718,7 +720,7 @@
     ['modales-obligacion', /\b(should|must|have to|obligacion|consejos?)\b/],
     ['present-perfect-vs-past', /\b(presente perfecto|present perfect|have been|have done|has been)\b/]
   ];
-  var SIN_CURSO = /\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|condicional(es)?|conditionals?|voz pasiva|passive|estilo indirecto|reported speech)\b/;
+  var SIN_CURSO = /\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|voz pasiva|passive|estilo indirecto|reported speech)\b/;   // 21 dic 2026: condicionales y used to ya tienen curso
   function sinCurso(q) { return SIN_CURSO.test(norm(q)); }
   function cursoPedido(q) {
     var n = norm(q).replace(/\?/g, '');
@@ -726,7 +728,7 @@
     if (!pide || n.split(' ').length > 12) return null;
     if (/\b(despues de|luego de|que sigue|siguiente|termine|ya hice|ya acabe)\b/.test(n)) return null;   // «¿qué curso hago después de TO BE?» no pide TO BE
     // Tiempos y temas SIN curso propio (16 dic 2026): nunca se manda al curso de otro tiempo que comparte una palabra.
-    if (/\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|condicional(es)?|conditionals?|voz pasiva|passive|estilo indirecto|reported speech|used to|would)\b/.test(n)) return null;
+    if (/\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|voz pasiva|passive|estilo indirecto|reported speech|would)\b/.test(n)) return null;
     if (/\b(diferencia|cuando (uso|se usa)|como se (forma|usa|hace)|que es|por que|ejemplo|significa|traduce|como se dice|corrige|esta bien|mean|means|meaning|what does)\b/.test(n)) return null;
     for (var i = 0; i < CURSO_ALIAS.length; i++) if (CURSO_ALIAS[i][1].test(n)) return CURSO_ALIAS[i][0];
     return null;

@@ -441,7 +441,9 @@ const ACADEMIA_COURSE_BY_TEMA = {
   'will-going-to': { course:'futuro', title:'FUTURO: will y going to' },
   'modales-obligacion': { course:'should-must', title:'SHOULD, MUST y HAVE TO: consejos y obligaciones' },
   'pasado-continuo': { course:'pasado-continuo', title:'PASADO CONTINUO: lo que estaba pasando' },
-  'present-perfect-vs-past': { course:'presente-perfecto', title:'PRESENTE PERFECTO: experiencias y cambios' }
+  'present-perfect-vs-past': { course:'presente-perfecto', title:'PRESENTE PERFECTO: experiencias y cambios' },
+  'condicionales': { course:'condicionales', title:'CONDICIONALES 0, 1 y 2: si pasa, si pasara' },
+  'used-to': { course:'used-to', title:'USED TO: lo que hacías antes' }
 };
 /* ARTICLE_QUIZ_CATALOG:BEGIN (generado por tools/gen-article-quiz-catalog.js, no editar a mano) */
 const ARTICLE_QUIZ_CATALOG = {

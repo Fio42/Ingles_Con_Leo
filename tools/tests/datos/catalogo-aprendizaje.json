@@ -1,5 +1,5 @@
 {
- "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 21 dic 2026. Actualizar si cambia el catálogo.",
+ "_nota": "Copia de learning_temas y learning_free_practice (Supabase) del 21 dic 2026 (actualizada al lanzar condicionales y used-to). Actualizar si cambia el catálogo.",
  "temas": [
   {
    "tema": "a-an",
@@ -75,7 +75,7 @@
   },
   {
    "tema": "condicionales",
-   "course": null,
+   "course": "condicionales",
    "free": false,
    "article": null
   },
@@ -387,7 +387,7 @@
   },
   {
    "tema": "used-to",
-   "course": null,
+   "course": "used-to",
    "free": false,
    "article": null
   },
