@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261231s';
+  var d = document, V = '20261222ra';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -629,6 +629,34 @@
         if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, rd.texto);
       }).catch(function () {}).then(function () { P.ocupado = false; ajustar(); });
     }
+    // El cerebro completo sin IA (chatbot.js, LeoBotAPI.resolver; 22 dic 2026): libro de errores, cursos, tiempos, vocabulario,
+    // práctica y seguimientos, el mismo que usa el chat gratis. Si no está seguro devuelve null y sigue el camino de siempre
+    // hasta la IA. Con un ejercicio en pantalla, solo las preguntas que se entienden solas.
+    if (!reintento && R0 && !R0.tienePII(t) && (!P.ejercicio || SOLA.test(R0.norm(t)))) {
+      var convL = P.conv, tL = Date.now(), enEj = !!P.ejercicio;
+      return resolverSinIA(t, enEj).then(function (r) {
+        if (convL !== P.conv) { clearTimeout(timer); pensando.remove(); return; }
+        if (!r || r.ia) {
+          if (root.LeoBotAPI && root.LeoBotAPI.olvidar) root.LeoBotAPI.olvidar();
+          if (!r || enEj) return resto();
+          P.tiempoCtx = null; P.saberCtx = null; directo = true; return seguir();
+        }
+        clearTimeout(timer); pensando.remove(); reposo();
+        P.tiempoCtx = null; P.saberCtx = null;
+        if (r.nodo) { if (root.LeoBotAPI.dispositivo) root.LeoBotAPI.dispositivo(r.dispositivo); mostrarNodo(r.nodo); }
+        else {
+          var tm0 = String((r.tema && r.tema.id) || r.intencion || '').toLowerCase().replace(/[^a-z0-9:-]/g, '-').slice(0, 60);
+          var m = msgRiso({ capa: 2, texto: r.texto, ej: r.ej, ref: r.ref, refTexto: r.refTexto, opciones: r.nodos.length ? r.nodos : null, pasos: r.links.length ? { intro: '', links: r.links, note: '' } : null, metrica: { c: 'codigo', i: 'explicacion', t: tm0 } });
+          if (r.html && m) { var mp = el('div', 'riso-mapa'); mp.innerHTML = r.html; m.appendChild(mp); bajar(); }
+          P.lote.push({ c: 'codigo', i: 'explicacion', t: tm0, ms: Date.now() - tL });
+          if (P.tutor && P.tutor.anotar) P.tutor.anotar(t, r.texto + (r.ej && r.ej[0] ? ' Ejemplo mostrado: ' + r.ej[0][0] : ''));
+        }
+        P.ocupado = false; ajustar();
+      });
+    }
+    var directo = false;   // true: el cerebro sin IA ya la vio y no estaba seguro, así que va a la IA sin pasar por capas menos exigentes
+    return resto();
+    function resto() {
     // Tiempos verbales (riso/riso-tiempos.js, 15 dic 2026): reglas revisadas, sin IA. Lo que aún no está aprobado no se
     // responde aquí: sigue a las capas de siempre (con IA si la cuenta la tiene).
     var TT = (!P.ejercicio && !reintento && root.RisoTiempos && R0 && !R0.tienePII(t)) ? root.RisoTiempos : null;
@@ -678,10 +706,13 @@
       });
     }
     return seguir();
+    }
     function seguir() {
     var porque = P.insistir ? null : explicarPorQue(t);
     // Si la explicación de Leo AI falló por algo pasajero, la misma pregunta la responde Riso (recuperación).
-    var tarea = porque || conRiso(conc.texto, conc.sinContexto);
+    var tarea = directo ? P.tutor.preguntar(conc.texto, {}).then(function (x) {   // {}: contexto vacío, salta las capas fijas
+      return x && x.capa === 0 && /^(cuota|limite_servidor|frecuencia|presupuesto)$/.test(x.tipo || '') ? conRiso(conc.texto, true) : x;   // sin cupo: mejor una respuesta revisada que ninguna
+    }) : porque || conRiso(conc.texto, conc.sinContexto);
     var conv = P.conv;
     return Promise.resolve(tarea).then(function (r) {
       clearTimeout(timer); pensando.remove(); reposo();
@@ -696,6 +727,15 @@
     }).catch(function () { clearTimeout(timer); pensando.remove(); reposo(); if (conv === P.conv) msgRiso({ capa: 0, tipo: 'error', reintentar: true, texto: 'No pude responder ahora. Toca «Reintentar» en unos segundos.' }); })
       .then(function () { if (conv === P.conv) { P.ocupado = false; P.insistir = false; ajustar(); } });
     }
+  }
+  // Con un ejercicio en pantalla, solo estas se entienden sin él: una frase entre comillas, un curso, una forma de una palabra.
+  var SOLA = /^(?:(?:hay|tienen|donde esta|llevame a|quiero (?:el|un)) .*\bcursos?\b|(?:cual es )?(?:el )?(?:comparativo|superlativo|plural|pasado|participio|gerundio|tercera persona) de |conjuga |que significa |como se dice )/;
+  function resolverSinIA(t, solo) {
+    return Promise.race([cargarAyuda().then(function (ok) {
+      if (!ok || !root.LeoBotAPI.resolver) return null;
+      if (solo) root.LeoBotAPI.olvidar();
+      return root.LeoBotAPI.resolver(t);
+    }).catch(function () { return null; }), new Promise(function (ok) { setTimeout(function () { ok(null); }, 6000); })]);
   }
   // ¿La respondería el motor sin IA? Se prueba con un motor local SIN modelo (cupo 0): si contesta (herramientas, glosario,
   // fichas) o la frena un filtro, va por el camino de siempre. Solo lo que iría a la IA se busca en el sitio. Nunca con
@@ -732,6 +772,7 @@
     }
     var g = P.convs[k]; delete P.convs[k];
     P.clave = k;
+    if (root.LeoBotAPI && root.LeoBotAPI.olvidar) root.LeoBotAPI.olvidar();
     if (g) {
       var usadas = P.tutor ? P.tutor.metricas().usadasHoy : 0;
       P.conv++; P.ocupado = false; P.insistir = false;   // una respuesta pendiente de otra conversación ya no se mostrará

@@ -3506,6 +3506,7 @@ function leoAiAttachFree(host, ctx){
   try{
     if(!ctx || !LEO_AI_ENABLED || !LEO_AI_TRIAL_KINDS[ctx.kind] || ctx.isCorrect !== false) return null;
     const who = leoAiFreeContext();
+    if(who && !LEO_AI_TRIAL_PUBLIC) return risoAyudaErrorSinIA(host, ctx);
     if(who === 'free'){
       if(typeof LeoBackend === 'undefined' || typeof LeoBackend.askLeoAI !== 'function') return null;
       return leoAiAttachTrial(host, ctx);
@@ -3703,6 +3704,49 @@ function leoVolverActual(){
   if(!/^[a-z0-9-]+\.html$/.test(page)) page = 'practica.html';
   return leoSafeVolver(page + (window.location.search || '')) || page;
 }
+/* Botón «Pregúntale a Riso por esta pregunta»: abre a Riso con el ejercicio exacto. Funciona SIN IA para cualquier cuenta. */
+function risoBotonError(host, ctx){
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'ux19-riso-ask';
+  r.innerHTML = '<img src="riso/img/riso-neutro.webp" alt="" width="26" height="31"><span>Pregúntale a Riso por esta pregunta</span>';
+  r.addEventListener('click', ()=>{
+    // 9 dic: Riso recibe el ejercicio EXACTO (pregunta, lo que eligió, la respuesta correcta y la explicación del Profe Leo),
+    // los mismos datos que ya se muestran en la corrección; nunca se usa en evaluaciones (este botón solo sale en la práctica).
+    let pl = null; try{ pl = buildLeoAiPayload(ctx); }catch(e){}
+    if(pl && pl.question && pl.correctAnswer){
+      const it = (ctx && ctx.item) || {};
+      const datos = it.type === 'error'
+        ? { pregunta: pl.question, elegida: String(ctx.userAnswer || ''), correcta: it.wrongWord || '', fraseCorrecta: it.right || '', error: true, explicacion: pl.baseExplanation || '', tema: pl.topic || '' }
+        : { pregunta: pl.question, elegida: pl.studentAnswer || '', correcta: pl.correctAnswer, explicacion: pl.baseExplanation || '', tema: pl.topic || '', tipo: pl.exerciseType || '' };
+      let m = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.explicarEjercicio) return window.LeoBotAPI.explicarEjercicio(datos); if(++m < 40) setTimeout(intentar, 100); })();
+      if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1, exacto: 1 });
+      return;
+    }
+    // El ejercicio que está en pantalla: la frase y la respuesta correcta que la corrección ya marcó en verde.
+    let raiz = host; while(raiz && raiz !== document.body && !raiz.querySelector('.practice-prompt, #sentenceRow')) raiz = raiz.parentElement;
+    raiz = raiz || document;
+    const frase = ((raiz.querySelector('.practice-prompt') || raiz.querySelector('#sentenceRow') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    const ok = ((raiz.querySelector('.option.correct') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    // Lo que mejor responde Riso es el TEMA del ejercicio (el mismo de «Ver la clase: …» en la corrección); si no hay, la palabra correcta.
+    const enlaceTema = [...raiz.querySelectorAll('a')].map(x => x.textContent.trim()).find(t => /^Ver (la clase|explicación rápida):/i.test(t));
+    const tema = enlaceTema ? enlaceTema.replace(/^Ver (la clase|explicación rápida):\s*/i, '').replace(/[↗→]/g, '').trim() : '';
+    const temaLimpio = tema.replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*más práctica$/i, '').trim();
+    const comparacion = /\bvs\.?\b|,|\s(y|o)\s/i.test(temaLimpio);   // «Then vs Than», «There, their y they're»: Riso responde mejor como diferencia
+    const texto = temaLimpio ? (comparacion ? 'Diferencia entre ' + temaLimpio.replace(/\s*(\bvs\.?|,)\s*/gi, ' y ').replace(/\s+/g, ' ') : 'Explícame ' + temaLimpio) : ok ? ('¿Cuándo se usa «' + ok + '»?') : frase ? ('¿Me explicas «' + frase.slice(0, 120) + '»?') : '¿Me explicas este ejercicio?';
+    let n = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.preguntar) return window.LeoBotAPI.preguntar(texto); if(++n < 40) setTimeout(intentar, 100); })();
+    if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1 });
+  });
+  return r;
+}
+/* Invitados y cuentas gratis, después de un error: solo ese botón, debajo de la corrección. Desde el 16 dic (sin IA para cuentas
+   gratis) no veían a Riso en el momento de la duda; así vuelve, sin ventanas y sin llamar a la IA (22 dic 2026). */
+function risoAyudaErrorSinIA(host, ctx){
+  let pl = null; try{ pl = buildLeoAiPayload(ctx); }catch(e){}
+  if(!pl || !pl.question || !pl.correctAnswer) return null;
+  const box = document.createElement('div'); box.className = 'leo-ai is-riso-gratis';
+  box.appendChild(risoBotonError(host, ctx)); host.appendChild(box);
+  if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_ayuda_error_mostrada', { cuenta: leoAiFreeContext() });
+  return box;
+}
 function leoAiAttachGuestTeaser(host, ctx){
   if(!LEO_AI_TRIAL_PUBLIC) return null;
   if(_leoTeaserShownThisPage) return null;
@@ -3724,35 +3768,7 @@ function leoAiAttachGuestTeaser(host, ctx){
   box.appendChild(a);
   if(leoUx19()){   // prototipo: «Siguiente» queda como única acción principal; crear cuenta pasa a secundaria y se suma Riso
     a.className = 'btn btn-ghost leo-ai-upsell-cta ux19-cta-sec';
-    const r = document.createElement('button'); r.type = 'button'; r.className = 'ux19-riso-ask';
-    r.innerHTML = '<img src="riso/img/riso-neutro.webp" alt="" width="26" height="31"><span>Pregúntale a Riso por esta pregunta</span>';
-    r.addEventListener('click', ()=>{
-      // 9 dic: Riso recibe el ejercicio EXACTO (pregunta, lo que eligió, la respuesta correcta y la explicación del Profe Leo),
-      // los mismos datos que ya se muestran en la corrección; nunca se usa en evaluaciones (este botón solo sale en la práctica).
-      let pl = null; try{ pl = buildLeoAiPayload(ctx); }catch(e){}
-      if(pl && pl.question && pl.correctAnswer){
-        const it = (ctx && ctx.item) || {};
-        const datos = it.type === 'error'
-          ? { pregunta: pl.question, elegida: String(ctx.userAnswer || ''), correcta: it.wrongWord || '', fraseCorrecta: it.right || '', error: true, explicacion: pl.baseExplanation || '', tema: pl.topic || '' }
-          : { pregunta: pl.question, elegida: pl.studentAnswer || '', correcta: pl.correctAnswer, explicacion: pl.baseExplanation || '', tema: pl.topic || '', tipo: pl.exerciseType || '' };
-        let m = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.explicarEjercicio) return window.LeoBotAPI.explicarEjercicio(datos); if(++m < 40) setTimeout(intentar, 100); })();
-        if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1, exacto: 1 });
-        return;
-      }
-      // El ejercicio que está en pantalla: la frase y la respuesta correcta que la corrección ya marcó en verde.
-      let raiz = host; while(raiz && raiz !== document.body && !raiz.querySelector('.practice-prompt, #sentenceRow')) raiz = raiz.parentElement;
-      raiz = raiz || document;
-      const frase = ((raiz.querySelector('.practice-prompt') || raiz.querySelector('#sentenceRow') || {}).textContent || '').replace(/\s+/g, ' ').trim();
-      const ok = ((raiz.querySelector('.option.correct') || {}).textContent || '').replace(/\s+/g, ' ').trim();
-      // Lo que mejor responde Riso es el TEMA del ejercicio (el mismo de «Ver la clase: …» en la corrección); si no hay, la palabra correcta.
-      const enlaceTema = [...raiz.querySelectorAll('a')].map(x => x.textContent.trim()).find(t => /^Ver (la clase|explicación rápida):/i.test(t));
-      const tema = enlaceTema ? enlaceTema.replace(/^Ver (la clase|explicación rápida):\s*/i, '').replace(/[↗→]/g, '').trim() : '';
-      const temaLimpio = tema.replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*más práctica$/i, '').trim();
-      const comparacion = /\bvs\.?\b|,|\s(y|o)\s/i.test(temaLimpio);   // «Then vs Than», «There, their y they're»: Riso responde mejor como diferencia
-      const texto = temaLimpio ? (comparacion ? 'Diferencia entre ' + temaLimpio.replace(/\s*(\bvs\.?|,)\s*/gi, ' y ').replace(/\s+/g, ' ') : 'Explícame ' + temaLimpio) : ok ? ('¿Cuándo se usa «' + ok + '»?') : frase ? ('¿Me explicas «' + frase.slice(0, 120) + '»?') : '¿Me explicas este ejercicio?';
-      let n = 0; (function intentar(){ if(window.LeoBotAPI && window.LeoBotAPI.preguntar) return window.LeoBotAPI.preguntar(texto); if(++n < 40) setTimeout(intentar, 100); })();
-      if(typeof trackLeoEvent === 'function') trackLeoEvent('riso_desde_error', { proto: 1 });
-    });
+    const r = risoBotonError(host, ctx);
     box.insertBefore(r, a);
   }
   host.appendChild(box);

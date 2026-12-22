@@ -194,7 +194,7 @@
     if (PAISES[w2] && !det) return { en: PAISES[w2], n: k - i + 1, pais: true };
     var s = sustantivo(w2); if (!s) return null;
     var en = s.en, n = k - i + 1;
-    if (ts[k + 1] && ADJ[ts[k + 1]]) { en = ADJ[ts[k + 1]] + ' ' + en; n++; }
+    var aj = ts[k + 1] && (ADJ[ts[k + 1]] || (s.pl && ADJ[ts[k + 1].replace(/s$/, '')]) || (s.pl && ADJ[ts[k + 1].replace(/es$/, '')])); if (aj) { en = aj + ' ' + en; n++; }
     if (det === 'the' && opts.general && s.pl) det = null;   // «me gustan los perros» = I like dogs
     if (det === 'a' && /^[aeiou]/.test(en) && !/^(uni|use|eu|one)/.test(en)) det = 'an';
     if (!det && !s.pl && !opts.sinArt && SIN_ART.indexOf(s.en.toLowerCase()) < 0) return null;   // «como manzana»: el inglés pide artículo; no se adivina
@@ -233,6 +233,7 @@
         if (ts[i + 1] === 'mi' && ts[i + 2] === 'familia') { out.push((w === 'con' ? 'with' : 'for') + ' my family'); i += 3; continue; }
         var nc = nominal(ts, i + 1); if (!nc) return null; out.push((w === 'con' ? 'with ' : 'for ') + nc.en); i += 1 + nc.n; continue;
       }
+      if (w === 'desde' && ts[i + 1] === 'casa') { out.push('from home'); i += 2; continue; }
       if (w === 'de' && PAISES[ts[i + 1]] && opts.desde) { out.push('from ' + PAISES[ts[i + 1]]); i += 2; continue; }
       if (IDIOMAS[w]) { out.push(IDIOMAS[w]); i++; continue; }
       if (inf === 'jugar' && DEPORTES[w]) { out.push(DEPORTES[w]); i++; continue; }   // «jugar tenis»: el deporte (tenis también son zapatillas)
@@ -242,8 +243,19 @@
     return out;
   }
 
+  // Un infinitivo español → su verbo inglés, decidido por el complemento cuando tiene dos sentidos.
+  function verboEn(inf, resto) {
+    var o = /^(el|la|un|una|mi)$/.test(resto[0]) ? resto[1] : resto[0];
+    if (inf === 'tomar') return BEBIDAS.indexOf(o) >= 0 ? 'drink' : 'take';
+    if (inf === 'tocar') return INSTRUMENTOS.indexOf(o) >= 0 ? 'play' : null;
+    if (inf === 'hacer') return DO_OBJ.indexOf(o) >= 0 ? 'do' : MAKE_OBJ.indexOf(o) >= 0 ? 'make' : null;
+    if (inf === 'hablar') return IDIOMAS[o] ? 'speak' : resto[0] === 'con' ? 'talk' : null;
+    if (inf === 'ver') return /^(tele|television|pelicula|peliculas|series|serie|partido|futbol)$/.test(o) ? 'watch' : null;
+    return PREF_V[inf] || sentido(idx()[inf]);
+  }
+
   // ---------- Español → inglés ----------
-  var PIDE_ES = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:se\s+dice|digo|le\s+digo|puedo\s+decir|diria|se\s+traduce|traduzco|se\s+escribe)|traduce(?:me)?|traducir|traduccion\s+de|how\s+do\s+you\s+say)\s+(?:al\s+ingles\s+)?(?:que\s+)?(.+?)(?:\s+(?:en|al)\s+ingles)?$/;
+  var PIDE_ES = /^(?:(?:oye|hola|riso)\s+)*(?:como\s+(?:se\s+dice|digo|le\s+digo|puedo\s+decir|diria|se\s+traduce|traduzco|se\s+escribe)|traduce(?:me)?|traducir|traduccion\s+de|how\s+do\s+you\s+say)\s*:?\s+(?:al\s+ingles\s*:?\s+)?(?:que\s+)?(.+?)(?:\s+(?:en|al)\s+ingles)?$/;
   var WH = { donde: 'Where', cuando: 'When', 'por que': 'Why', 'a que hora': 'What time', que: 'What', como: 'How' };
   function esAEn(frase) {
     var pregunta = /[¿?]/.test(frase);
@@ -335,6 +347,22 @@
       if (HABITO_T.test(cuando) && !/^(pres|pret|perf)$/.test(tiempo)) return null;
     }
     if (porTiempo && !/^(perf|perfprog)$/.test(tiempo)) { if (tiempo === 'pres') tiempo = 'perfprog-pres'; else return null; }
+    // «quiero dormir», «puedo ayudar», «tengo que trabajar», «me gusta leer»: verbo + infinitivo (22 dic 2026)
+    var esInf = function (w) { return !!w && /(ar|er|ir)$/.test(w) && idx()[w] && idx()[w][4]; }, dosV = null;
+    if (inf === 'tener' && resto[0] === 'que' && esInf(resto[1])) dosV = { r: resto.slice(1), t: 'have to' };
+    else if (/^(querer|necesitar|preferir|poder|deber|gustar)$/.test(inf) && esInf(resto[0])) dosV = { r: resto, t: { querer: 'want to', necesitar: 'need to', preferir: 'prefer to', poder: 'can', deber: 'should', gustar: 'like' }[inf] };
+    if (dosV) {
+      if (porTiempo || !/^(pres|pret)$/.test(tiempo) || /^(can|should)$/.test(dosV.t) && tiempo !== 'pres') return null;
+      var i2 = dosV.r[0], r2v = dosV.r.slice(1), b2 = i2 === 'ser' || i2 === 'estar' ? null : verboEn(i2, r2v); if (!b2) return null;
+      var V2 = enVerbo(b2), c2 = complemento(i2 === 'hablar' && r2v[0] === 'con' ? ['__to__'].concat(r2v.slice(1)) : r2v, i2, { sinArt: /^(ir|venir|vivir|trabajar|estudiar)$/.test(i2) }); if (!V2 || c2 === null) return null;
+      var ter2 = tercera(p, sujEn) && suj !== null || (suj === 'nombre' && p === 2), mod = /^(can|should)$/.test(dosV.t), w1 = dosV.t.split(' ')[0], F1 = mod ? null : TT().formasDe(w1); if (!mod && !F1) return null;
+      var tras = (dosV.t === 'like' ? V2.g : dosV.t.indexOf(' to') > 0 ? 'to ' + V2.b : V2.b) + (c2.length ? ' ' + c2.join(' ') : ''), nom = pregunta && sujEn !== 'I' ? sujEn.charAt(0).toLowerCase() + sujEn.slice(1) : sujEn, frz;
+      if (frec || (neg && pregunta)) return null;
+      if (mod) frz = pregunta ? (wh ? wh + ' ' : '') + dosV.t + ' ' + nom + ' ' + tras : sujEn + ' ' + (neg ? (dosV.t === 'can' ? "can't" : "shouldn't") : dosV.t) + ' ' + tras;
+      else { var au2 = tiempo === 'pret' ? 'did' : ter2 ? 'does' : 'do'; frz = pregunta ? (wh ? wh + ' ' : '') + au2 + ' ' + nom + ' ' + F1.b + ' ' + tras : neg ? sujEn + ' ' + au2 + "n't " + F1.b + ' ' + tras : sujEn + ' ' + (tiempo === 'pret' ? F1.p : ter2 ? F1.s : F1.b) + ' ' + tras; }
+      frz = (frz + (cuando ? ' ' + cuando : '')).replace(/\s+/g, ' ').trim();
+      return { en: frz.charAt(0).toUpperCase() + frz.slice(1) + (pregunta ? '?' : '.'), tiempo: mod ? 'verbo modal' : tiempo === 'pret' ? 'pasado simple' : 'presente simple', inf: inf, base: w1 };
+    }
     // Verbo en inglés (uno solo y sin ambigüedad; algunos se deciden por el complemento)
     var d = idx()[inf], base = null, obj0 = resto[0] === 'el' || resto[0] === 'la' || resto[0] === 'un' || resto[0] === 'una' || resto[0] === 'mi' || resto[0] === 'una' ? resto[1] : resto[0];
     if (inf === 'tomar') base = BEBIDAS.indexOf(obj0) >= 0 ? 'drink' : 'take';
@@ -420,6 +448,7 @@
   function plEs(es) { return /[aeiou]$/.test(es) ? es + 's' : /z$/.test(es) ? es.slice(0, -1) + 'ces' : /cion$/.test(es) ? es.replace(/cion$/, 'ciones') : es + 'es'; }
   function nounEs(w) {   // un sustantivo inglés → español (una sola opción en el diccionario)
     var sing = w, pl = false, irr = null;
+    if (PREF_NES[w]) { var pn = PREF_NES[w], sg = pn.replace(/s$/, ''); return { es: pn, g: genero(sinTildes(sg)) || 'm', pl: /s$/.test(pn) }; }
     for (var k in PLURALES_IRR) if (PLURALES_IRR[k] === w) irr = k;
     if (irr) { sing = irr; pl = true; }
     var cand = inverso()[sing];
@@ -429,13 +458,19 @@
     var uniq = {}; cand.forEach(function (c) { uniq[c.replace(/a$/, 'o')] = c; });
     if (Object.keys(uniq).length !== 1) return null;
     var es = cand.filter(function (c) { return /o$/.test(c); })[0] || cand[0];
-    var g = genero(es); return g ? { es: pl ? plEs(es) : es, g: g, pl: pl } : null;
+    var g = genero(es); es = conAcento(es); return g ? { es: pl ? plEs(es) : es, g: g, pl: pl } : null;
   }
+  // Palabras con varias traducciones regionales: la más general, solo donde en una frase sencilla no hay duda.
+  var PREF_VES = { want: 'querer', work: 'trabajar', watch: 'ver', cook: 'cocinar', drink: 'beber', make: 'hacer', send: 'enviar', start: 'empezar', finish: 'terminar', drive: 'manejar' };
+  var PREF_NES = { car: 'carro', cars: 'carros', parents: 'padres', bank: 'banco', school: 'escuela', job: 'trabajo', money: 'dinero', coffee: 'café', phone: 'teléfono', key: 'llave', keys: 'llaves' };
+  function conAcento(k) { var d = idx()[k], v = d && String(d[2] || '').toLowerCase(); return v && sinTildes(v).replace(/ñ/g, 'n') === sinTildes(k).replace(/ñ/g, 'n') ? v : k; }
   function verbEs(base) {   // un verbo inglés (base) → un solo infinitivo español
+    if (PREF_VES[base]) return PREF_VES[base];
     var cand = (inverso()[base] || []).filter(function (c) { var d = idx()[c]; return d && d[4] && /(ar|er|ir)$/.test(c); });
     var u = {}; cand.forEach(function (c) { u[c] = 1; }); var k = Object.keys(u);
-    return k.length === 1 ? k[0] : null;
+    return k.length === 1 ? conAcento(k[0]) : null;
   }
+  function adjEs(w) { var c = Object.keys(ADJ).filter(function (k) { return ADJ[k] === w; }); c = c.filter(function (k) { return !/a$/.test(k) || c.indexOf(k.replace(/a$/, 'o')) < 0; }); return c.length === 1 ? conAcento(c[0]) : null; }
   function baseIngles(w) {   // forma inglesa → { base, tipo }
     var b = TT() && TT().baseDe(w); return b ? { base: b.v, como: b.como } : null;
   }
@@ -444,7 +479,14 @@
     s = s.replace(/\b(i)'m\b/g, 'i am').replace(/\b(you|we|they)'re\b/g, '$1 are').replace(/\b(he|she|it)'s\b/g, '$1 is').replace(/\b(i|you|we|they)'ve\b/g, '$1 have').replace(/\b(\w+)'ll\b/g, '$1 will')
       .replace(/\bdon'?t\b/g, 'do not').replace(/\bdoesn'?t\b/g, 'does not').replace(/\bdidn'?t\b/g, 'did not').replace(/\bwon'?t\b/g, 'will not').replace(/\bisn'?t\b/g, 'is not').replace(/\baren'?t\b/g, 'are not')
       .replace(/\bhaven'?t\b/g, 'have not').replace(/\bhasn'?t\b/g, 'has not').replace(/\bwasn'?t\b/g, 'was not').replace(/\bweren'?t\b/g, 'were not');
-    if (pregunta) return null;   // preguntas en inglés → español: aún no (el orden y los signos cambian mucho)
+    // Pregunta de sí o no: se pone en orden de afirmación, se traduce y se le ponen los signos.
+    var pq = /^(do|does|did|will|am|is|are|was|were|have|has) (i|you|he|she|we|they) (.+)$/.exec(s);
+    if (pq) {
+      var res = pq[3].split(' '), f0 = TT() && TT().formasDe(res[0]), orden = /^(do|does|did)$/.test(pq[1]) ? (f0 ? pq[2] + ' ' + (pq[1] === 'did' ? f0.p : pq[1] === 'does' ? f0.s : f0.b) + ' ' + res.slice(1).join(' ') : null) : pq[2] + ' ' + pq[1] + ' ' + pq[3];
+      var tr = orden && !/\bnot\b/.test(s) && enAEs(orden.trim()); if (!tr) return null;
+      var q1 = tr.es.replace(/\.$/, ''); return { es: '¿' + q1.charAt(0).toUpperCase() + q1.slice(1) + '?', tiempo: tr.tiempo, tu: tr.tu };
+    }
+    if (pregunta) return null;   // las demás preguntas (what, where...): el orden cambia mucho
     var ws = s.split(/\s+/); if (ws.length < 2 || ws.length > 12) return null;
     // cuándo al final
     var cuando = '', i;
@@ -453,28 +495,35 @@
     var p = sj[1], k = 1, neg = false, tiempo = null, base = null;
     var w1 = ws[1], w2 = ws[2], w3 = ws[3];
     function b(w) { var x = baseIngles(w); return x; }
-    if ((w1 === 'do' || w1 === 'does' || w1 === 'did') && w2 === 'not') { neg = true; tiempo = w1 === 'did' ? 'pret' : 'pres'; var x1 = b(w3); if (!x1 || x1.como !== 'base') return null; base = x1.base; k = 4; if ((w1 === 'does') !== (p === 2)) return null; }
+    if ((w1 === 'do' || w1 === 'does' || w1 === 'did') && w2 === 'not') { neg = true; tiempo = w1 === 'did' ? 'pret' : 'pres'; var x1 = b(w3); if (!x1 || x1.como !== 'base') return null; base = x1.base; k = 4; if (w1 !== 'did' && (w1 === 'does') !== (p === 2)) return null; }
     else if (w1 === 'will') { var o = 2; if (w2 === 'not') { neg = true; o = 3; } var x2 = b(ws[o]); if (!x2 || x2.como !== 'base') return null; tiempo = 'fut'; base = x2.base; k = o + 1; }
-    else if (/^(am|is|are)$/.test(w1) && (w2 === 'going' || (w2 === 'not' && w3 === 'going'))) { var o2 = w2 === 'not' ? 4 : 3; if (w2 === 'not') neg = true; if (ws[o2 - 1] !== 'to') return null; var x3 = b(ws[o2]); if (!x3 || x3.como !== 'base') return null; tiempo = 'goingto'; base = x3.base; k = o2 + 1; }
+    else if (/^(am|is|are)$/.test(w1) && (w2 === 'going' || (w2 === 'not' && w3 === 'going'))) { var o2 = w2 === 'not' ? 5 : 4; if (w2 === 'not') neg = true; if (ws[o2 - 1] !== 'to') return null; var x3 = b(ws[o2]); if (!x3 || x3.como !== 'base') return null; tiempo = 'goingto'; base = x3.base; k = o2 + 1; }
     else if (/^(am|is|are|was|were)$/.test(w1)) { var o3 = 2; if (w2 === 'not') { neg = true; o3 = 3; } var x4 = b(ws[o3]); if (!x4 || x4.como !== 'gerundio') return null; tiempo = /^(was|were)$/.test(w1) ? 'prog-pas' : 'prog'; base = x4.base; k = o3 + 1; }
-    else if (/^(have|has)$/.test(w1)) { var o4 = 2; if (w2 === 'not') { neg = true; o4 = 3; } var x5 = b(ws[o4]); if (!x5 || !/^(participio|ambos)$/.test(x5.como)) return null; tiempo = 'perf'; base = x5.base; k = o4 + 1; }
+    else if (/^(have|has)$/.test(w1) && (w2 === 'not' || (b(w2) && /^(participio|ambos|pasado)$/.test(b(w2).como)))) { var o4 = 2; if (w2 === 'not') { neg = true; o4 = 3; } var x5 = b(ws[o4]); if (!x5 || !/^(participio|ambos)$/.test(x5.como)) return null; tiempo = 'perf'; base = x5.base; k = o4 + 1; }
     else { var x6 = b(w1); if (!x6) return null; tiempo = x6.como === 'pasado' || x6.como === 'ambos' ? 'pret' : x6.como === 'base' || x6.como === 'tercera' ? 'pres' : null; if (!tiempo) return null;
       if (tiempo === 'pres' && ((x6.como === 'tercera') !== (p === 2))) return null; base = x6.base; k = 2; }
     if (base === 'be' || base === 'have' && tiempo !== 'perf' && false) return null;
-    var inf = verbEs(base); if (!inf) return null;
+    // Verbo + partícula con un solo sentido claro: look for, wait for, listen to...
+    var PART = { 'look for': 'buscar', 'wait for': 'esperar', 'listen to': 'escuchar', 'come back': 'regresar', 'go out': 'salir', 'pay for': 'pagar', 'ask for': 'pedir' }[base + ' ' + ws[k]]; if (PART) k++;
+    var inf = PART || verbEs(base); if (!inf) return null;
     var cj = conjugar(inf); if (!cj) return null;
     // complemento: [a/an/the/my/your] sustantivo | idioma | to the/to + lugar
-    var resto = ws.slice(k), comp = [];
-    var ART = function (det, n) { if (det === 'the') return n.pl ? (n.g === 'm' ? 'los' : 'las') : (n.g === 'm' ? 'el' : 'la'); if (det === 'a' || det === 'an') return n.pl ? null : (n.g === 'm' ? 'un' : 'una'); if (det === 'my') return n.pl ? 'mis' : 'mi'; if (det === 'your') return n.pl ? 'tus' : 'tu'; return null; };
+    var resto = ws.slice(k), comp = [], pro = '';
+    var ART = function (det, n) { if (det === 'the') return n.pl ? (n.g === 'm' ? 'los' : 'las') : (n.g === 'm' ? 'el' : 'la'); if (det === 'a' || det === 'an') return n.pl ? null : (n.g === 'm' ? 'un' : 'una'); if (/^(his|her|their)$/.test(det)) return n.pl ? 'sus' : 'su'; if (det === 'our') return (n.g === 'm' ? 'nuestro' : 'nuestra') + (n.pl ? 's' : ''); if (det === 'my') return n.pl ? 'mis' : 'mi'; if (det === 'your') return n.pl ? 'tus' : 'tu'; return null; };
     var IDI = {}; for (var id in IDIOMAS) IDI[IDIOMAS[id].toLowerCase()] = { ingles: 'inglés', espanol: 'español', frances: 'francés', aleman: 'alemán', italiano: 'italiano', portugues: 'portugués' }[id];
     for (i = 0; i < resto.length;) {
       var w = resto[i];
       if (IDI[w]) { comp.push(IDI[w]); i++; continue; }
+      if (/^(me|us)$/.test(w) && i === 0 && resto.length === 1) { pro = w === 'me' ? 'me ' : 'nos '; i++; continue; }
+      if (w === 'at' && resto[i + 1] === 'home' || w === 'from' && resto[i + 1] === 'home') { comp.push(w === 'at' ? 'en casa' : 'desde casa'); i += 2; continue; }
+      if (/^(with|for)$/.test(w) && /^(a|an|the|my|your|his|her|our|their)$/.test(resto[i + 1]) && resto[i + 2]) { var nw = nounEs(resto[i + 2]), aw = nw && ART(resto[i + 1], nw); if (!aw) return null; comp.push((w === 'with' ? 'con ' : 'para ') + aw + ' ' + nw.es); i += 3; continue; }
       if (w === 'home' && /^(go|come)$/.test(base)) { comp.push('a casa'); i++; continue; }
       if (w === 'to' && /^(school|work|church)$/.test(resto[i + 1]) && /^(go|come)$/.test(base)) { comp.push({ school: 'a la escuela', work: 'al trabajo', church: 'a la iglesia' }[resto[i + 1]]); i += 2; continue; }
       if (w === 'in' && /^(a|an|the)$/.test(resto[i + 1]) && /^(work|live|study)$/.test(base)) { var ni = nounEs(resto[i + 2]); if (!ni || ni.pl) return null; comp.push('en ' + (resto[i + 1] === 'the' ? (ni.g === 'm' ? 'el' : 'la') : (ni.g === 'm' ? 'un' : 'una')) + ' ' + ni.es); i += 3; continue; }
-      if (/^(a|an|the|my|your)$/.test(w) && resto[i + 1]) { var n = nounEs(resto[i + 1]); if (!n) return null; var ar = ART(w, n); if (!ar) return null; comp.push(ar + ' ' + n.es); i += 2; continue; }
-      var n2 = nounEs(w); if (n2 && n2.pl) { comp.push(n2.es); i++; continue; }
+      var ajEs = /^(a|an|the|my|your|his|her|our|their)$/.test(w) && resto[i + 2] ? adjEs(resto[i + 1]) : null;
+      if (ajEs) { var na = nounEs(resto[i + 2]), ra = na && ART(w, na); if (!ra) return null; comp.push(ra + ' ' + na.es + ' ' + (na.g === 'f' ? ajEs.replace(/o$/, 'a') : ajEs).replace(/$/, na.pl ? (/[aeo]$/.test(ajEs) ? 's' : 'es') : '')); i += 3; continue; }
+      if (/^(a|an|the|my|your|his|her|our|their)$/.test(w) && resto[i + 1]) { var n = nounEs(resto[i + 1]); if (!n) return null; var ar = ART(w, n); if (!ar) return null; comp.push(ar + ' ' + n.es); i += 2; continue; }
+      var n2 = nounEs(w); if (n2 && (n2.pl || SIN_ART.indexOf(w) >= 0)) { comp.push(n2.es); i++; continue; }
       return null;
     }
     if (/^(want|like|need)$/.test(base) && comp.length && /^(un|una|el|la)\b/.test(comp[0]) === false && base === 'like') return null;
@@ -491,14 +540,21 @@
       default: return null;
     }
     if (cj.refl) return null;   // pronombres reflexivos (me levanto): se deja para más adelante
-    var suj = sj[0], es = (p === 1 ? '' : suj + ' ') + (neg ? 'no ' : '') + forma + (comp.length ? ' ' + comp.join(' ') : '') + (cuando ? ' ' + cuando : '');
+    var suj = sj[0], es = (p === 1 ? '' : suj + ' ') + (neg ? 'no ' : '') + pro + forma + (comp.length ? ' ' + comp.join(' ') : '') + (cuando ? ' ' + cuando : '');
     es = es.trim(); es = es.charAt(0).toUpperCase() + es.slice(1) + '.';
     return { es: es, tiempo: tN, tu: p === 1 };
   }
 
   // ---------- Entrada ----------
   var PIDE_EN = /^(?:(?:oye|hola|riso)\s+)*(?:que\s+significa|que\s+quiere\s+decir|como\s+se\s+traduce|traduce(?:me)?|traduccion\s+de|como\s+se\s+dice\s+en\s+espanol|que\s+es\s+en\s+espanol)\s+(.+?)(?:\s+en\s+espanol)?$/;
-  function responder(q) {
+  // «los sábados» → on Saturdays, «el lunes» → on Monday, «en enero» → in January: nunca «the saturdays» (22 dic 2026).
+  function dias(r) {
+    if (!r || r.noSe) return r;
+    var f = function (t) { return typeof t !== 'string' ? t : t.replace(/\b(?:(?:on|in|at) )?the ((?:mon|tues|wednes|thurs|fri|satur|sun)days?)\b(?! (?:after|before|of|when|that))/gi, function (m, d) { return 'on ' + d; }).replace(/\b(mon|tues|wednes|thurs|fri|satur|sun)(days?)\b/g, function (m, a, b) { return a.charAt(0).toUpperCase() + a.slice(1) + b; }); };
+    r.texto = f(r.texto); if (r.ej) r.ej = r.ej.map(function (e) { return e && e[0] ? [f(e[0])].concat(e.slice(1)) : e; }); return r;
+  }
+  function responder(q) { return dias(responder0(q)); }
+  function responder0(q) {
     if (!root.RISO_DICCIONARIO || !TT()) return null;
     var crudo = String(q || '').trim(), n = sinTildes(crudo.toLowerCase()).replace(/[¿¡]/g, '').trim();
     var mq = /["“«']([^"”»']{3,140})["”»']/.exec(crudo);
@@ -506,11 +562,11 @@
     var me = PIDE_EN.exec(n.replace(/[?!]+$/, ''));
     if (me) {
       var fr = (mq ? mq[1] : me[1]).trim();
-      if (/^(i|you|he|she|we|they)\s+\w+/i.test(fr) && fr.split(' ').length >= 3) {
+      if (/^(?:(?:do|does|did|will|am|is|are|was|were|have|has)\s+)?(i|you|he|she|we|they)\s+\w+/i.test(fr) && fr.split(' ').length >= 3) {
         var r = enAEs(fr); if (!r) return { noSe: true };
         return { tipo: 'traduccion', texto: 'En español: «' + r.es + '»' + (r.tu ? ' (con «tú»; con «usted» cambia la forma del verbo).' : ''), ej: [[fr, r.es]], tiempo: r.tiempo, direccion: 'en-es' };
       }
-      return null;
+      if (!PIDE_ES.test(n) || !(mq || /^traduce/.test(n)) || !tieneVerbo(fr) && !/^(yo|tu|el|ella|nosotros|ellos|ellas|mi|mis|los|las)\s/.test(sinTildes(fr.toLowerCase()))) return null;
     }
     // Español → inglés: «¿cómo se dice "ayer comí pizza"?», «cómo digo que mi hermano trabaja en un hospital»
     var m = PIDE_ES.exec(n.replace(/[?!]+$/, ''));
@@ -523,7 +579,7 @@
     var temaId = { 'presente simple': 'presente-simple', 'pasado simple': 'pasado-regulares', 'presente continuo': 'presente-continuo', 'pasado continuo': 'pasado-continuo', 'presente perfecto': 'present-perfect-vs-past', 'futuro con will': 'will-going-to', 'futuro con going to': 'will-going-to', 'pasado perfecto': 'past-perfect' }[r2.tiempo] || null;
     return { tipo: 'traduccion', texto: 'Se dice: «' + r2.en + '» (' + r2.tiempo + ').', ej: [[r2.en, frase.replace(/^[¿¡]/, '').replace(/^./, function (c) { return c.toUpperCase(); })]], tiempo: r2.tiempo, tema: temaId, direccion: 'es-en', palabra: { en: r2.en.replace(/[.?]$/, '') } };
   }
-  var PIDE_ES_TILDES = /^(?:(?:oye|hola|riso)\s+)*(?:c[oó]mo\s+(?:se\s+dice|digo|le\s+digo|puedo\s+decir|dir[ií]a|se\s+traduce|traduzco|se\s+escribe)|trad[uú]ce(?:me)?|traducir|traducci[oó]n\s+de|how\s+do\s+you\s+say)\s+(?:al\s+ingl[eé]s\s+)?(?:que\s+)?/i;
+  var PIDE_ES_TILDES = /^(?:(?:oye|hola|riso)\s+)*(?:c[oó]mo\s+(?:se\s+dice|digo|le\s+digo|puedo\s+decir|dir[ií]a|se\s+traduce|traduzco|se\s+escribe)|trad[uú]ce(?:me)?|traducir|traducci[oó]n\s+de|how\s+do\s+you\s+say)\s*:?\s+(?:al\s+ingl[eé]s\s*:?\s+)?(?:que\s+)?/i;
   // Recupera del texto original (con tildes) el trozo que corresponde a la frase normalizada.
   function reTilde(crudo, frN) {
     var ws = crudo.replace(/[¿¡?!"“”«»]/g, ' ').split(/\s+/).filter(Boolean), target = frN.split(' ');
@@ -543,6 +599,7 @@
     });
   }
   var api = { responder: responder, tieneVerbo: tieneVerbo, esAEn: esAEn, enAEs: enAEs, conjugar: conjugar, _int: { analizar: analizar, nominal: nominal, complemento: complemento, sustantivo: sustantivo } };
+  api.dias = dias;
   root.RisoTraductor = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

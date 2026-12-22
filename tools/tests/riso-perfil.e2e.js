@@ -108,7 +108,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     const { ctx, page, errores } = await abrir('gratis');
     await preguntar(page, 'explicame do y does');
     let r = await preguntar(page, '¿y en negativo?'); assert.ok(/don't/.test(r.texto) && /doesn't/.test(r.texto), r.texto);
-    r = await preguntar(page, '¿y para preguntar?'); assert.ok(/do o does al inicio/.test(r.texto), r.texto);
+    r = await preguntar(page, '¿y para preguntar?'); assert.ok(/do o does (?:al inicio|\+ sujeto)/i.test(r.texto), r.texto);
     r = await preguntar(page, 'dame otro ejemplo'); assert.ok(/otro ejemplo/i.test(r.texto) && /(Do|Does) /.test(r.texto), r.texto);
     r = await preguntar(page, 'el verbo to be'); r = await preguntar(page, 'y en pasado?'); assert.ok(/\bwas\b/.test(r.texto) && /\bwere\b/.test(r.texto), r.texto);
     r = await preguntar(page, 'pasado de go'); assert.ok(/went/.test(r.texto), r.texto);

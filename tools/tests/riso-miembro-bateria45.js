@@ -1,0 +1,81 @@
+/* Batería 45 DEV (22 dic 2026): MIEMBRO con Riso AI activo, toda la Academia (20 cursos). Escrita antes de cambiar el motor.
+   Caso: [pregunta o conversación, comprobación de la respuesta SIN IA, destino]. Destino: 'local' (el sitio ya lo sabe: no debe
+   gastar IA) o 'ia' (abierta o personal: lo correcto es la IA; una respuesta fija solo vale si cumple la comprobación).
+   La corre tools/tests/riso-miembro.e2e.js. */
+const NO = /^$/;   // ninguna respuesta fija vale
+module.exports = [
+  // ===== 20 cursos: duda de concepto =====
+  ['cuando uso he, she o it', /\bhe\b[\s\S]*\bshe\b[\s\S]*\bit\b/i, 'local'],
+  ['cuando se usa am, is y are', /\bam\b[\s\S]*\bis\b[\s\S]*\bare\b/i, 'local'],
+  ['cuando uso a y cuando an', /\ban\b[\s\S]*(vocal|sonido)|(vocal|sonido)[\s\S]*\ban\b/i, 'local'],
+  ['diferencia entre this y that', /cerca[\s\S]*lejos/i, 'local'],
+  ['diferencia entre these y those', /cerca[\s\S]*lejos/i, 'local'],
+  ['cuando uso there is y there are', /(singular|uno|una cosa|una sola|una cosa)[\s\S]*(plural|varios|varias|más de un)/i, 'local'],
+  ['para que sirve can', /poder|habilidad|permiso|puedo/i, 'local'],
+  ['cuando uso el presente simple', /rutina|h[aá]bito/i, 'local'],
+  ['cuando se usa do y does', /does[\s\S]*(he|she|it)|(he|she|it)[\s\S]*does/i, 'local'],
+  ['cuando uso in, on y at', /\bin\b[\s\S]*\bon\b[\s\S]*\bat\b|\bat\b[\s\S]*\bon\b[\s\S]*\bin\b/i, 'local'],
+  ['cual es la diferencia entre who y which', /(persona|qui[eé]n)[\s\S]*(cu[aá]l|cosa|opci)/i, 'local'],
+  ['como se forma el presente continuo', /-?ing/i, 'local'],
+  ['como se hace una pregunta en pasado simple', /\bdid\b/i, 'local'],
+  ['cuando uso much y cuando many', /(contar|contable)/i, 'local'],
+  ['como se forma el comparativo', /-er|more/i, 'local'],
+  ['cuando uso will y cuando going to', /plan|decid|decisi/i, 'local'],
+  ['diferencia entre must y have to', /obligaci|regla|necesi/i, 'local'],
+  ['para que sirve should', /consejo|recomend/i, 'local'],
+  ['cuando uso el pasado continuo', /was|were/i, 'local'],
+  ['cuando uso el presente perfecto', /have|has/i, 'local'],
+  ['como se forma el primer condicional', /\bif\b[\s\S]*will|will[\s\S]*\bif\b/i, 'local'],
+  ['que es el segundo condicional', /would/i, 'local'],
+  ['para que sirve used to', /antes|sol[ií]a|pasado/i, 'local'],
+  // ===== Correcciones de frases de cada curso =====
+  ['esta bien "she have a car"', /\bhas\b/i, 'local'],
+  ['corrige "he don\'t like coffee"', /doesn'?t/i, 'local'],
+  ['es correcto "I have 25 years"', /\bI am 25|I'?m 25|\bam\b/i, 'local'],
+  ['corrige: she can to swim', /can swim/i, 'local'],
+  ['esta bien dicho "there is two dogs"', /there are/i, 'local'],
+  ['corrige "I am agree"', /I agree/i, 'local'],
+  ['es correcto "did you went to the party"', /did you go/i, 'local'],
+  ['esta bien "more big than"', /bigger/i, 'local'],
+  ['corrige "I didn\'t saw him"', /didn'?t see/i, 'local'],
+  ['esta bien "yesterday I go to work"', /went/i, 'local'],
+  ['corrige "I must to study"', /must study/i, 'local'],
+  ['es correcto "people is nice"', /people are/i, 'local'],
+  ['corrige "she is teacher"', /a teacher/i, 'local'],
+  ['es correcto "I like read books"', /reading|to read/i, 'local'],
+  ['esta bien "a hour"', /an hour/i, 'local'],
+  // ===== Cálculo: verbos, plurales, comparativos, números, horas =====
+  ['pasado de buy', /bought/i, 'local'], ['participio de write', /written/i, 'local'], ['comparativo de happy', /happier/i, 'local'],
+  ['superlativo de good', /best/i, 'local'], ['plural de woman', /women/i, 'local'], ['a o an university', /\ba university/i, 'local'],
+  ['como se dice 3:30', /half past three|three thirty/i, 'local'], ['como se dice 1500', /one thousand five hundred|fifteen hundred/i, 'local'],
+  ['tercera persona de study', /studies/i, 'local'], ['gerundio de swim', /swimming/i, 'local'],
+  // ===== Vocabulario y traducción =====
+  ['como se dice cuchara', /spoon/i, 'local'], ['que significa although', /aunque/i, 'local'], ['como se dice tengo hambre', /hungry/i, 'local'],
+  ['que significa actually', /en realidad|de hecho/i, 'local'], ['como se dice mi hermana vive en Peru', /my sister lives in peru/i, 'local'],
+  ['como se pronuncia although', /ol|ɔː|o[uw]/i, 'local'], ['que significa eventually', /al final|finalmente|con el tiempo|tarde o temprano/i, 'local'],
+  // ===== La Academia por dentro =====
+  ['hay curso de condicionales', /condicional/i, 'local'], ['tienen curso de used to', /used to/i, 'local'],
+  ['cuantas preguntas tiene la evaluacion', /15|quince/i, 'local'], ['cuanto necesito para aprobar', /80/i, 'local'],
+  ['que pasa si no apruebo el examen', /intent|repet|vuelve|pierdes/i, 'local'], ['como descargo mi constancia', /constancia|pdf/i, 'local'],
+  ['que curso sigue despues de can', /presente simple/i, 'local'], ['termine el curso de comparativos que sigue', /futuro/i, 'local'],
+  ['donde esta el curso de presente perfecto', /presente perfecto/i, 'local'], ['cuantos cursos hay', /curso/i, 'local'],
+  ['quiero practicar los condicionales', /condicional/i, 'local'], ['donde veo mis insignias', /insignia/i, 'local'],
+  ['quiero practicar listening', /listening/i, 'local'], ['donde veo mi progreso', /progreso/i, 'local'],
+  ['quiero repasar mis errores', /error|repas/i, 'local'], ['en que orden hago los cursos', /orden|ruta|empie|siguiente/i, 'local'],
+  // ===== Seguimientos =====
+  [['cuando uso can', 'y en negativo?'], /can'?t|cannot/i, 'local'],
+  [['pasado de go', 'y el participio?'], /gone/i, 'local'],
+  [['comparativo de big', 'y el superlativo?'], /biggest/i, 'local'],
+  [['corrige "she have a dog"', 'por que?'], /tercera|she|has/i, 'local'],
+  [['como se forma el presente continuo', 'otro ejemplo'], /ing\b/i, 'local'],
+  [['como se dice perro', 'y gato?'], /\bcat\b/i, 'local'],
+  // ===== Deben ir a la IA =====
+  ['revisa este parrafo: My name is Ana and I live with my parents. Every day I wake up early because my job start at six and it is far.', NO, 'ia'],
+  ['por que en ingles se dice "I look forward to seeing you" y no "to see you"', /looking|seeing|-ing/i, 'ia'],
+  ['dame tres formas mas naturales de decir "I am very tired" con un amigo', NO, 'ia'],
+  ['que diferencia de tono hay entre "could you" y "would you mind" en un correo a mi jefe', NO, 'ia'],
+  ['explicame con una historia corta la diferencia entre I stopped to smoke y I stopped smoking', /stopped smoking/i, 'ia'],
+  ['mi jefe me dijo "let us circle back on that", que me quiso decir', /retomar|volver/i, 'ia'],
+  ['suena natural si digo "I am boring of this work"?', /bored/i, 'ia'],
+  ['ayudame a responder este mensaje: hey are you free on friday to go over the slides?', NO, 'ia']
+];

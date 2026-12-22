@@ -33,7 +33,7 @@ t('«Seguir conversando» siembra la explicación ya dada, sin pedirla otra vez'
 });
 t('sin reintentos encadenados: si Leo AI falla, el alumno decide reintentar (no se cae al chat por su cuenta)', () => {
   assert.ok(!/recuperar/.test(ra));
-  assert.ok(/var tarea = porque \|\| conRiso\(/.test(ra));
+  assert.ok(/: porque \|\| conRiso\(conc\.texto, conc\.sinContexto\);/.test(ra));   // 22 dic 2026: antes va el caso «directo» (solo sin ejercicio en pantalla)
 });
 t('una respuesta del chat de otra conversación se descarta', () => {
   assert.ok(/if \(conv !== P\.conv\) return;/.test(ra));

@@ -1,0 +1,20 @@
+/* Batería 50 DEV (22 dic 2026): MENSAJES MAL ESCRITOS: sin tildes, letras cambiadas, abreviaturas, dictado por voz, palabras
+   pegadas, inglés y español mezclados. Miembro. Formato de la 45. */
+const L = 'local';
+module.exports = [
+  ['cuadno uso do i does', /does/i, L], ['cm se dise perro', /\bdog\b/i, L], ['komo se dice gasias', /thank/i, L], ['q signfica although', /aunque/i, L], ['ke kiere desir breakfast', /desayuno/i, L],
+  ['comosedice agua', /water/i, L], ['como se dise ola', /hello|hi\b/i, L], ['cual s el pasado d go', /went/i, L], ['pasao de eat', /ate/i, L], ['partisipio de see', /seen/i, L],
+  ['pretente simple', /presente simple|rutina|h[aá]bito/i, L], ['presnte continuo', /ing/i, L], ['pasdo simple', /-?ed|pasado/i, L], ['preterito perfecto en ingles', /have|has|did|pasado/i, L], ['condisionales', /\bif\b|condicional/i, L],
+  ['q es el berbo to be', /am[\s\S]*is[\s\S]*are/i, L], ['cuand uso am is o are', /am[\s\S]*is[\s\S]*are/i, L], ['nose cuando va in on at', /\bin\b[\s\S]*\bon\b[\s\S]*\bat\b|\bat\b[\s\S]*\bon\b[\s\S]*\bin\b/i, L], ['diferensia entre much y many', /contable|contar/i, L], ['diferecia de make i do', /make[\s\S]*do|do[\s\S]*make/i, L],
+  ['mush y many', /contable|contar|cuentan/i, L], ['cuando shuld', /consejo|recomend/i, L], ['q es going tu', /going to/i, L], ['gonna que es', /going to/i, L], ['wanna q significa', /want to/i, L], ['que es gotta', /got to|have to|tener que/i, L],
+  ['comparativo d bueno', /better/i, L], ['superlativo de grande', /biggest|largest/i, L], ['plural d niño en ingles', /children|kids/i, L], ['plurar de foot', /feet/i, L],
+  ['corrije "she dont like"', /doesn'?t/i, L], ['ta bien asi "he have a car"', /has/i, L], ['esta vien escrito "i am agree"', /I agree/i, L], ['se dise "i have 30 years" ?', /I am 30|I'?m 30|\bam\b/i, L], ['esta correta la frase "she can sings"', /can sing/i, L],
+  ['kiero practikar gramatika', /gram[aá]tica/i, L], ['kiero aser ejersisios de escuchar', /listening/i, L], ['dond beo mi progreso', /progreso/i, L], ['donde encuetro la academia', /academia|curso/i, L], ['q curso sige despues del to be', /art[ií]culos/i, L],
+  ['kiero el curso d condicionales', /condicional/i, L], ['ay curso de presente perfeto', /presente perfecto/i, L], ['acave el curso de can', /presente simple/i, L], ['cuantas pregntas tiene el examn', /15|quince/i, L], ['no pase la evaluasion', /intent|repet|vuelve|pierdes/i, L],
+  ['la insinia donde esta', /insignia/i, L], ['sertificado', /constancia|certificad/i, L], ['no se escuxa el audio', /audio|sonido|volumen/i, L], ['no me avre la leccion', /carg|leccion|lecci[oó]n|recarg/i, L], ['me ekivoco mucho en do does', /does/i, L],
+  ['oye riso como le digo a alguien que tengo hambre', /hungry/i, L], ['hola buenas una pregunta como se dice cuchillo en ingles porfa gracias', /knife/i, L], ['disculpa es que no se cual es la diferencia entre this y that', /cerca[\s\S]*lejos/i, L], ['bueno mira tengo una duda con el verbo have cuando es has', /\bhas\b/i, L],
+  ['profe leo me puede explicar otra vez el presente continuo por favor', /ing/i, L], ['me explicas eso de for y since que nunca entiendo', /since/i, L], ['como hago pa decir que ayer fui al medico', /went to the doctor/i, L], ['yo quiero saber como se dice me gusta el cafe', /I like coffee/i, L],
+  ['how do i say zapato', /shoe/i, L], ['whats the past of buy', /bought/i, L], ['what is the difference between do and does', /does/i, L], ['when do i use an', /vocal|vowel|sonido|singular/i, L], ['is it correct she go to school', /goes/i, L],
+  ['como se dice estoy aburrido no se si boring o bored', /bored/i, L], ['going to o will??', /plan|decid|decisi/i, L], ['IN ON AT', /\bin\b[\s\S]*\bon\b|\bon\b[\s\S]*\bin\b/i, L], ['¡¡¡PASADO DE THINK!!!', /thought/i, L], ['verbos iregulares', /irregular/i, L],
+  ['numeros del 1 al 10', /one[\s\S]*two|n[uú]meros/i, L], ['los dias de la semana en ingles', /monday/i, L], ['meses del año', /january/i, L], ['colores en ingles', /red[\s\S]*blue|blue[\s\S]*red|colores/i, L], ['el abesedario', /abecedario|alfabeto/i, L]
+];

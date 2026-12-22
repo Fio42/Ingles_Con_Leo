@@ -108,7 +108,7 @@
     nivel: { w: 'nivel niveles test a1 a2 b1 b2 c1 c2 principiante principiantes intermedio avanzado', f: ['test de nivel', 'examen de nivel', 'prueba de nivel', 'que nivel', 'mi nivel'] },
     examenes: { w: 'toefl ielts toeic cambridge examenes exams simulacro simulacros', f: ['hay examenes', 'tienen examenes', 'examenes de ingles', 'practice tests', 'examen internacional', 'examenes internacionales', 'first certificate', 'b2 first'] },
     particular: { w: 'particular particulares privada privadas privado individual personalizada personalizadas videollamada zoom tutor tutoria tutorias', f: ['clases con profesor', 'clase con profesor', 'con un profesor', 'profesor particular', 'clases en vivo', 'clase en vivo', 'en vivo', 'uno a uno', '1 a 1', 'profesor personal', 'clase con leo', 'clases con leo', 'clases con el profe'] },
-    riso: { w: 'riso ia inteligencia artificial chatbot bot robot asistente gpt chatgpt', f: ['inteligencia artificial', 'eres humano', 'eres una persona', 'eres real', 'eres persona'] },
+    riso: { w: 'riso ia inteligencia artificial chatbot bot robot asistente gpt chatgpt', f: ['inteligencia artificial', 'eres humano', 'eres una persona', 'eres real', 'eres persona', 'eres profesor', 'eres un profesor', 'eres el profesor', 'eres mi profesor', 'eres tutor', 'eres leo', 'eres el profe'] },
     leo: { w: 'leo profe profesor maestro creador', f: ['profe leo', 'quien es leo', 'sobre leo'] },
     metodo: { w: 'metodo', f: ['metodo leo', 'ingles sin miedo'] },
     sitio: { w: 'web', f: ['ingles con leo', 'inglesconleo', 'esta pagina', 'esta web', 'este sitio', 'esta app', 'esta aplicacion', 'esta academia', 'la academia', 'la pagina', 'el sitio', 'este lugar'] },
@@ -608,7 +608,7 @@
     return null;
   }
   function aAn(q) {
-    var n = norm(q).replace(/\?/g, ''), m = /\b(?:a|an)\s+([a-z0-9]+)(?:\s+[a-z]+)?\s+(?:o|or|u)\s+(?:a|an)\s+([a-z0-9]+)\b/.exec(n) || /\b(?:a|an)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n)
+    var n = norm(q).replace(/\?/g, ''), m = /\b(?:a|an)\s+([a-z0-9]+)(?:\s+[a-z]+){0,2}\s+(?:o|or|u)\s+(?:a|an)\s+([a-z0-9]+)\b/.exec(n) || /\b(?:a|an)\s+(?:o|or|u)\s+(?:a|an)\s+([a-z]+)\b/.exec(n)
       || /^(?:se dice|es|va|lleva|uso|pongo|como se dice)\s+(?:a|an)\s+([a-z]+)\s*(?:o|or)\s*(?:a|an)?$/.exec(n) || /^(?:lleva|va con|se usa|uso|pongo)\s+(?:a|an)\s+(?:o|u)\s+(?:a|an)\s+(?:con|en|para|antes de)\s+([a-z]+)$/.exec(n);
     if (!m) return null;
     var w = m[1]; if (m[2] && m[2] !== m[1]) return null;
@@ -1066,7 +1066,7 @@
       // 9 dic 2026: concordancia del verbo to be con el sujeto («they was», «we is», «he were», «I are»). Regla general, no
       // una frase aprendida. Se salta el subjuntivo («if it were», «I wish he were»).
       var r6 = /\b(they|we|you|i|he|she|it)\s+(was|is|are|am|were)\b/.exec(fr);
-      if (r6 && r6[1] === 'i' && r6[2] === 'were' && /\band\s+$/.test(fr.slice(0, r6.index))) r6 = null;   // «My brother and I were»: sujeto plural (16 dic 2026)
+      if (r6 && r6[1] === 'i' && /^(were|are)$/.test(r6[2]) && /\band\s+$/.test(fr.slice(0, r6.index))) r6 = null;   // «My brother and I were»: sujeto plural (16 dic 2026)
       if (r6 && !/\b(if|wish|as if|as though)\s+\w*\s*$/.test(fr.slice(0, r6.index)) && !/\b(as well as|along with|together with|rather than|but not|than)\s+$/.test(fr.slice(0, r6.index))) {   // «He as well as I is ready» (16 dic 2026)
         var sj = r6[1], vbe = r6[2], pas = vbe === 'was' || vbe === 'were';
         var bien6 = sj === 'i' ? (pas ? 'was' : 'am') : /^(he|she|it)$/.test(sj) ? (pas ? 'was' : 'is') : (pas ? 'were' : 'are');
@@ -1861,6 +1861,8 @@
         var pt = tokL(p), s = 0; if (!pt.length) return;
         if (pt.length >= 2 && qn.indexOf(' ' + norm(p) + ' ') >= 0 && qt.length <= pt.length + 1) s = 3 + pt.length / 100;   // 15 dic 2026: entre dos frases exactas gana la más específica (la más larga)   // la frase de Leo casi sola, no dentro de otra pregunta   // la frase de Leo, tal cual, dentro de la pregunta
         else {
+          // Una comparación («during y for») solo vale si el alumno nombró las DOS palabras: con una sola es otra pregunta (22 dic 2026).
+          var par = /(?:entre|uso|usa|^) ?([a-z']+) (?:y|o) (?:cuando )?(?:uso |usa )?([a-z']+)$/.exec(norm(p)); if (par && (qn.indexOf(' ' + par[1] + ' ') < 0 || qn.indexOf(' ' + par[2] + ' ') < 0)) return;
           var hit = pt.filter(function (t) { return qt.some(function (x) { return igualL(x, t); }); }).length;
           var cubre = hit / pt.length, sobra = qt.filter(function (x) { return pt.some(function (t) { return igualL(x, t); }); }).length / qt.length;
           if (cubre >= 0.8 && sobra >= 0.6) s = cubre + sobra;   // está casi toda la pregunta de Leo y la del alumno no habla de otra cosa
