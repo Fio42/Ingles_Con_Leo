@@ -135,7 +135,7 @@
     if (!intento) return null;   // habla de otra cosa: la práctica se deja
     m.practica = null; if (bien) m.hechas++;
     var fin = m.hechas >= 3 ? ' Ya van ' + m.hechas + ' bien. Para seguir en serio, la práctica del sitio guarda tu avance.' : ' ¿Otro?';
-    return { r: R(bien ? pick(['¡Bien! ', '¡Eso es! ', '¡Correcto! '], m.hechas) + '«' + it.frase + '» ' + it.por + fin : 'Casi. Va «' + it.ok[0] + '»: ' + it.frase + ' ' + it.por + ' ¿Probamos otro?', { ej: bien ? [] : [[it.frase, it.es]], otro: it.que, sitio: m.hechas >= 3 }), est: { frase: it.frase, porque: it.por, verbo: it.verbo, tiempo: it.que.t || null } };
+    return { r: R(bien ? pick(['¡Bien! ', '¡Eso es! ', '¡Correcto! '], m.hechas) + '«' + it.frase + '» ' + it.por + fin : 'Casi. Va «' + it.ok[0] + '»: ' + it.frase + ' ' + it.por + ' ¿Probamos otro?', { otro: it.que, sitio: m.hechas >= 3 }), est: { frase: it.frase, porque: it.por, verbo: it.verbo, tiempo: it.que.t || null } };
   }
   function pidePractica(n, m, est) {
     if (!/\b(ejercicios?|practi\w*|pregunta(?:me)?|pon(?:me|er)? a prueba|quiz|examiname|hazme una|reto)\b/.test(n) || /\b(gratis|cuantos|cuantas|limite|donde|curso|errores|test de|toefl|ielts|toeic|listening|speaking|writing|reading|vocabulario|lectura|escritura|pagina|al dia|por dia|diarios|como (?:hago|se hace)|seguir practicando|mas ejercicios|there|ese verbo|este verbo|negativ\w*|interrogativ\w*|con \w+ en)\b/.test(n)) return null;
@@ -308,6 +308,7 @@
       if (/\bplural\b/.test(n) && /\b(pasa\w*|pon\w*|convi\w*|cambia\w*|transform\w*|haz\w*)\b/.test(n)) { x = aPlural(f); if (x) return x; }
       var sw = /\bcambia\w* (?:el sujeto )?(?:i|you|he|she|it|we|they|el sujeto) (?:por|a) (i|you|he|she|it|we|they)\b/.exec(n); if (sw) { x = CP().transformarFrase(f, { s: sw[1] === 'i' ? 'I' : sw[1] }); if (x) return x; }
       if (/^(?:haz\w*|pon\w*|pasa\w*|convi\w*|cambia\w*|deja\w*) (?:esta |esa )?(?:frase |oracion )?(?:en |a |la )?(?:negativ|pregunta|interrog|afirm)/.test(n)) { x = CP()._int.opsDe(low(q.replace(f.replace(/[.?!]$/, ''), ''))); x = x && CP().transformarFrase(f, x); if (x) return x; }
+      if (/^(?:y |ahora )*(?:como (?:es|seria|queda) |cual es |dame |dime )?(?:el |la |en |una )?(?:negativ\w*|forma negativa|pregunta|interrogativ\w*|pasado|futuro|afirmativ\w*)(?: simple)? de /.test(n)) { x = CP()._int.opsDe('en ' + n.slice(0, n.search(/ de /)).replace(/^.*?(negativ|pregunta|interrog|pasado|futuro|afirmativ)/, '$1')); x = x && CP().transformarFrase(f, x); if (x) return x; }
     } else if (est && est.frase) {
       if ((x = /^(?:y )?(?:cual|quien|que) (?:es|seria) (?:el |su |la )?(sujeto|verbo|auxiliar|tiempo)(?: (?:de|en) (?:esa|la|esta) (?:frase|oracion))?$/.exec(n))) { x = describe(est.frase, x[1] === 'auxiliar' ? 'verbo' : x[1]); if (x) return x; }
       if ((x = /^(?:y )?(?:que pasa )?(?:si )?(?:cambio|cambias|cambiamos|cambia|pongo|uso) (?:el sujeto |(?:i|you|he|she|it|we|they) )?(?:por|a) (i|you|he|she|it|we|they)$/.exec(n))) { x = CP().transformarFrase(est.frase, { s: x[1] === 'i' ? 'I' : x[1] }); if (x) return x; }
