@@ -309,6 +309,8 @@
               <span class="plan-note">Pagas 10, usas 12</span>
             </button>
           </div>
+          <!-- 22 dic 2026 (aprobado por Leo): aviso de renovación automática y aceptación de los términos, antes de pagar. Solo texto. -->
+          <p class="pay-renewal-note" id="payRenewalNote" style="margin:-6px 0 14px;font-size:0.85rem;line-height:1.45;color:var(--ink-soft);text-align:center;">Se renueva automáticamente cada <span id="payRenewalPeriod">mes</span> hasta que canceles. Al pagar, aceptas los <a href="terminos.html" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Términos y condiciones</a>.</p>
           <!-- 2026-10-26: el formulario de tarjeta (Stripe Embedded Checkout: tarjeta,
                Apple Pay, Google Pay, Link) se muestra directo aquí, sin el clic previo
                en "Pagar con tarjeta". Es la misma integración de siempre. -->
@@ -1227,6 +1229,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
       o.classList.toggle('is-selected', on);
       o.setAttribute('aria-checked', on ? 'true' : 'false');
     });
+    try{ const rp = document.getElementById('payRenewalPeriod'); if(rp) rp.textContent = annual ? 'año' : 'mes'; }catch(e){}
     if(payStripeHint) payStripeHint.textContent = annual
       ? 'Visa, Mastercard y otras tarjetas · Un solo cobro al año'
       : 'Visa, Mastercard y otras tarjetas · Cobro automático mensual';
