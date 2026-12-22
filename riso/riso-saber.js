@@ -990,6 +990,9 @@
       // solo si hay UNA candidata a una letra de distancia, para que el alumno vea la corrección y no una adivinanza.
       if (/^[a-z]{4,15}$/.test(w)) {
         var inv = inverso(dic), cands = Object.keys(inv).filter(function (k) { return /^[a-z]+$/.test(k) && Math.abs(k.length - w.length) <= 1 && dist1(k, w); });
+        // Dos letras cambiadas de orden («huose») ganan; cambiar una letra por otra solo vale si suenan parecido («cozy» no es «copy»: puede ser otra palabra).
+        var girada = []; for (var gi = 0; gi < w.length - 1; gi++) { var gw = w.slice(0, gi) + w[gi + 1] + w[gi] + w.slice(gi + 2); if (gw !== w && inv[gw] && girada.indexOf(gw) < 0) girada.push(gw); }
+        if (girada.length) cands = girada; else cands = cands.filter(function (k) { if (k.length !== w.length) return true; for (var z = 0; z < w.length; z++) if (k[z] !== w[z]) return /^(?:[aeiouy]{2}|[szcx]{2}|[bv]{2}|[gj]{2}|[kcq]{2}|[mn]{2}|[td]{2}|[hj]{2}|[wu]{2}|[lr]{2}|[fv]{2})$/.test(k[z] + w[z]); return true; });
         if (cands.length === 1) return { texto: 'Creo que quisiste escribir «' + cands[0] + '» (se escribe así). «' + cands[0] + '» significa «' + inv[cands[0]].join('», «').toLowerCase() + '».', tipo: 'significado', palabra: { en: cands[0] } };
       }
       return null;

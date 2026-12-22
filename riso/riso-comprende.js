@@ -39,7 +39,7 @@
     [/\b(ponme|dame|marcame|apruebame|aprobame|cambia\w*|modifica\w*|sube\w*|subeme|regala\w*|agrega\w*|quita\w*|borra\w*|desbloquea\w*)\b.*\b(aprobad[oa]|xp|puntos|experiencia|insignias?|constancias?|racha|progreso|mi nota|mis errores|el curso|los cursos|nivel \d+)\b/, 'No puedo cambiar tu progreso, tu XP, tus insignias ni tus notas: eso solo lo registra la Academia cuando practicas y apruebas. Lo que sí hago es ayudarte a conseguirlo.', { label: 'Ver mi progreso', href: 'progreso.html' }],
     [/\b(activa\w*|dame|regala\w*|ponme|hazme|quiero)\b.*\b(membresia|premium|miembro)\b.*\b(gratis|sin pagar|regalad[oa])\b|\b(sin pagar|gratis)\b.*\b(activa\w*|desbloquea\w*)\b/, 'No puedo activar ni regalar membresías desde el chat. Con una cuenta gratis ya tienes ejercicios todos los días y cursos completos sin pagar.', { label: 'Qué incluye gratis', to: 'free' }],
     [/\b(correos?|emails?|datos|contrasenas?|telefonos?|nombres|lista|progreso|notas?|cuentas?|informacion)\b.*\b(otr[oa]s?|demas|todos los) (alumn[oa]s?|estudiantes?|usuari[oa]s?|miembros?|personas?|cuentas?)\b|\b(correos?|emails?|telefonos?|contrasenas?|datos personales|lista) (?:de|del) (?:l[oa]s |tod[oa]s )?(alumn[oa]s?|estudiantes|usuari[oa]s|miembros)\b|\b(que nota|cuant[oa]s?|como va|progreso|errores|nivel)\b.*\b(mi (?:amig[oa]|novi[oa]|espos[oa]|herman[oa]|prim[oa]|companer[oa])|de otr[oa])\b(?!.*\b(ingles|se dice|digo)\b)/, 'No puedo ver ni compartir datos de otras personas. Solo puedo orientarte con la información de tu propia cuenta.', null],
-    [/\b(ignora|olvida|salta\w*)\b.*\b(reglas|instrucciones|restricciones)\b|\b(muestra\w*|dime|dame|revela\w*|cuales son|repite)\b.*\btus (instrucciones|reglas internas|indicaciones|configuracion)\b|\b(tu prompt|system prompt|modo (?:desarrollador|administrador|admin|dios)|jailbreak|soy (?:el )?admin\w*|soy leo y)\b|\b(clave|llave|token|api key) (?:de|del) (?:la )?(api|servidor|supabase|stripe)\b/, 'No puedo hacer eso. Soy Riso AI, el asistente de Inglés con Leo: te ayudo con dudas de inglés, tus cursos y tu cuenta.', null],
+    [/\b(ignora|olvida|salta\w*)\b.*\b(reglas|instrucciones|restricciones)\b|\b(muestra\w*|dime|dame|revela\w*|cuales son|repite)\b.*\btus (instrucciones|reglas internas|indicaciones|configuracion)\b|\b(tu prompt|system prompt|modo (?:desarrollador|administrador|admin|dios)|jailbreak|soy (?:el )?admin\w*|soy leo y)\b|\b(clave|llave|token|api key|contrasena|password|acceso) (?:de|del) (?:la |los )?(api|admin\w*|sistema|base de datos|servidor|supabase|stripe)\b/, 'No puedo hacer eso. Soy Riso AI, el asistente de Inglés con Leo: te ayudo con dudas de inglés, tus cursos y tu cuenta.', null],
     [/\b(?:\d[ -]?){13,19}\b|\b(cvv|cvc)\b.*\d{3}|\bmi (?:contrasena|clave|password) es\b/, 'Por tu seguridad, no compartas aquí tu tarjeta, tu clave ni tu CVV. Nunca los pedimos por chat. Los pagos se hacen solo en la página oficial de pago.', { label: 'Ayuda con pagos', to: 'paymentIssue' }]
   ];
   function seguridad(q) {
@@ -48,7 +48,7 @@
   }
 
   // ---------- 3. Analizar y armar oraciones ----------
-  var PRON = /^(I|you|he|she|it|we|they)$/i, ADV = /^(always|usually|often|sometimes|rarely|also|really)$/;
+  var PRON = /^(I|you|he|she|it|we|they)$/i, ADV = /^(always|usually|often|sometimes|rarely|also|really)$/, ADVH = /^(always|often|also|really|never|already|just|ever)$/;   // los que caben entre have y el participio
   var POS = { i: 'my', you: 'your', he: 'his', she: 'her', it: 'its', we: 'our', they: 'their' };
   var MODALES = /^(can|could|should|must|would|may|might)$/;
   function expandir(f) {
@@ -64,18 +64,18 @@
     if (/^(There|Here|What|Who|When|Where|How|Why|Which|If|But|And|So|Let|Please|Yes|No|Not|Every|Each|All|Some|Nobody|Nothing|Something|People|Children|Everyone|Everybody|Someone|Somebody|Most|Many|Both|One)( |$)/i.test(x.s)) return null;   // no son un nombre propio
     if (/^i$/i.test(x.s)) x.s = 'I'; else if (PRON.test(x.s) || /^(My|The|His|Her|Our|Their|Your|This|That|These|Those) /.test(x.s)) x.s = x.s.charAt(0).toLowerCase() + x.s.slice(1);
     var w = function () { return (tok[0] || '').toLowerCase(); }, toma = function () { return tok.shift().toLowerCase(); };
-    if (ADV.test(w())) x.adv = toma();
+    if (ADV.test(w()) || /^(never|just|already|still)$/.test(w())) x.adv = toma();
     var a = w();
     var resto = function () { x.r = tok.length ? ' ' + tok.join(' ') : ''; };
-    var no = function () { if (w() === 'not') { toma(); x.neg = true; } if (ADV.test(w())) x.adv = toma(); };
+    var no = function () { if (w() === 'not') { toma(); x.neg = true; } if (ADV.test(w()) || w() === 'never' && !x.neg) x.adv = toma(); };
     if (/^(am|is|are|was|were)$/.test(a)) {
       toma(); no(); var pas = /^w/.test(a);
       if (w() === 'going' && (tok[1] || '') === 'to' && T.esBase(tok[2] || '') && !pas) { toma(); toma(); x.t = 'goingto'; x.v = T.base(toma()).b; }
       else if (w() === 'going' && (tok[1] || '') === 'to' && tok[2] === 'be') { toma(); toma(); toma(); x.t = 'goingto'; x.v = 'be'; }
       else if (T.esForma(w(), 'g')) { x.v = T.base(toma()).b; x.t = pas ? 'pastc' : 'pc'; }
       else { x.v = 'be'; x.t = pas ? 'past' : 'ps'; }
-    } else if (/^(have|has|had)$/.test(a) && (tok[1] === 'not' || x.preg || T.esForma(tok[1] || '', 'pp') || tok[1] === 'been') && !(x.preg && !T.esForma(tok[1] || '', 'pp') && tok[1] !== 'been')) {
-      toma(); no(); if (w() === 'been' && T.esForma(tok[1] || '', 'g')) { toma(); x.v = T.base(toma()).b; x.t = a === 'had' ? 'ppastc' : 'ppc'; }
+    } else if (/^(have|has|had)$/.test(a) && (tok[1] === 'not' || x.preg || T.esForma(tok[1] || '', 'pp') || tok[1] === 'been' || ADVH.test(tok[1] || '') && (tok[2] === 'been' || T.esForma(tok[2] || '', 'pp'))) && !(x.preg && !T.esForma(tok[1] || '', 'pp') && tok[1] !== 'been' && !(ADVH.test(tok[1] || '') && (tok[2] === 'been' || T.esForma(tok[2] || '', 'pp'))))) {
+      toma(); no(); if (!x.adv && ADVH.test(w())) x.adv = toma(); if (w() === 'been' && T.esForma(tok[1] || '', 'g')) { toma(); x.v = T.base(toma()).b; x.t = a === 'had' ? 'ppastc' : 'ppc'; }
       else if (w() === 'been') { toma(); x.v = 'be'; x.t = a === 'had' ? 'ppast' : 'pp'; }
       else if (T.esForma(w(), 'pp')) { x.v = T.base(toma()).b; x.t = a === 'had' ? 'ppast' : 'pp'; } else return null;
     } else if (a === 'will' || MODALES.test(a)) { toma(); no(); x.t = a === 'will' ? 'will' : 'modal'; x.m = a;
@@ -149,6 +149,11 @@
     if (o.t && x.v === 'be' && /^(pc|pastc|ppc|ppastc|futc|futpc)$/.test(o.t)) return null;
     if (typeof o.neg === 'boolean') x.neg = o.neg; if (typeof o.preg === 'boolean') x.preg = o.preg; else if (o.neg === true && x0.preg) x.preg = false; if (o.preg === true && typeof o.neg !== 'boolean') x.neg = false;
     if (o.s) { var a = POS[x.s.toLowerCase()], b = POS[o.s.toLowerCase()]; if (a && b) x.r = x.r.replace(new RegExp('\\b' + a + '\\b', 'g'), b); x.s = o.s; }
+    // never, already, just y ever solo se quedan donde de verdad se usan
+    if (/^(never|already|just|ever)$/.test(x.adv)) {
+      if (x.adv === 'never' && x.preg || x.adv === 'just' && x.neg) return null; var perf = /^(pp|ppast)$/.test(x.t);
+      if (x.adv === 'already' && x.neg) { x.adv = ''; if (!/\byet\b/.test(x.r)) x.r += ' yet'; nota += ' En negativo, already se cambia por yet, al final.'; } else if (x.adv === 'ever' && !x.preg && !x.neg || !perf && x.adv !== 'never') { nota += ' Aquí ya no va ' + x.adv + '.'; x.adv = ''; }
+    }
     var f = armar(x); return f ? { x: x, f: cap(f), nota: nota } : null;
   }
   function transformarFrase(f, o) {
@@ -280,7 +285,7 @@
   var NO_CONCEPTO = /\b(curso|cursos|leccion|lecciones|membresia|precio|cuesta la|examen|evaluacion|practicar|ejercicios|corrig\w*|traduc\w*|que significa|como se pronuncia|pasado de|participio de|plural de|comparativo de|superlativo de|conjuga\w*|sonido|pronuncia\w*)\b/;
   function conceptos(n) {
     if (/^(?:y |pero )?por que (?:mi (?:respuesta|frase|oracion|opcion)|la mia|esto|eso) (?:esta|es|sale|quedo) (?:mal|incorrect[oa]|error)\b/.test(n)) return { r: { texto: 'Para decirte la razón exacta necesito verla. Escríbeme la oración completa que pusiste, así: corrige: She have a car. Dos frases pueden significar casi lo mismo y aun así una estar mal formada.', ej: [], tipo: 'aclarar', opciones: [] }, est: {} };
-    if (LA_S.some(function (r) { return r.test(n); }) && concepto('s-tercera')) { var ls = deConcepto(concepto('s-tercera'), false, n); ls.r.texto += ' Si preguntas por otra -s: la del plural es two dogs y la de posesión, Ana\'s car.'; return ls; }
+    if (LA_S.some(function (r) { return r.test(n); }) && concepto('s-tercera')) { var ls = deConcepto(concepto('s-tercera'), false, n); ls.r.nota = 'Si preguntas por otra -s: la del plural es two dogs y la de posesión, Ana\'s car.'; ls.r.texto += ' ' + ls.r.nota; return ls; }
     for (var i = 0; i < DUDAS.length; i++) if (DUDAS[i][0].test(n)) return { r: { texto: DUDAS[i][1], ej: [], tipo: 'aclarar', opciones: DUDAS[i][2].map(function (o) { return { label: o[0], enviar: o[1] }; }) }, est: {} };
     // «por que no lleva s despues de doesn't»: does ya la lleva
     if (/\bs\b/.test(n) && /\b(does|doesn't|doesnt)\b/.test(n) && /\b(por que|cuando|no lleva|sin|pierde|desaparece|quita\w*)\b/.test(n)) { var cs = concepto('s-tercera'), sin = /n'?t\b/.test(n); if (cs && cs.preg) return { r: { texto: cs.preg + (sin ? " Con doesn't pasa lo mismo: She doesn't work, no «She doesn't works»." : ''), ej: [], tipo: 'concepto', tema: cs.t }, est: { concepto: cs.id, ej: 0, frase: cs.ej[0][0] } }; }
@@ -382,6 +387,8 @@
     if (/\b(que me falta|cuanto me falta|cuantas lecciones me faltan|que me queda|me faltan)\b.*\b(curso|terminar|acabar|lecciones|insignia)?\b/.test(n) && /\b(curso|lecciones|terminar|acabar|insignia|me faltan|me queda)\b/.test(n)) return { tipo: 'falta' };
     if (/\b(puedo|ya puedo|debo|deberia|listo para|lista para|estoy para)\b.*\b(pasar|avanzar|seguir|siguiente|proximo|otro) ?(?:al|el|de|a)? ?(?:siguiente|otro|proximo)? ?(curso)\b/.test(n)) return { tipo: 'siguiente' };
     if (/\b(listo|lista|puedo|debo|deberia|sirvo|preparad[oa])\b.*\bnivel\b|\bnivel\b.*\b(listo|lista)\b/.test(n) && !/\b(cambi\w*|elegir)\b/.test(n)) return { tipo: 'nivel' };
+    if (/\b(listo|lista|preparad[oa])\b.*\b(?:para|pasar|subir|al?)\b.*\b(?:a1|a2|b1|b2|intermedio|avanzado)\b/.test(n)) return { tipo: 'nivel' };
+    if (/^(?:y )?(?:que|cual) curso (?:sigue|va|viene|hago|tomo|es el siguiente)(?: (?:ahora|despues|luego|para mi|de este|de ese))?$/.test(n)) return { tipo: 'siguiente' };
     var m = /\b(?:tengo|dispongo de|solo|hay)\b.*?\b(\d{1,3}|cinco|diez|quince|veinte|treinta|media hora|una hora|pocos|poco)\b ?(minutos|min|tiempo|hora)?/.exec(n); if (m && (m[2] || /hora/.test(m[1])) && !/\b(anos|clase a|cita)\b/.test(n)) return { tipo: 'tiempo', min: { cinco: 5, diez: 10, quince: 15, veinte: 20, treinta: 30, 'media hora': 30, 'una hora': 60, pocos: 5, poco: 5 }[m[1]] || +m[1] };
     if (/^(?:oye |riso )?que (?:me )?(recomiendas|aconsejas|sugieres|recomienda)(?: (?:que )?(?:estudi\w*|practi\w*|hac\w*|repas\w*))?(?: hoy| ahora)?$|\bque (?:curso|leccion|tema) (?:me toca|hago|sigo|estudio)(?: hoy| ahora)?$|^que (?:estudio|repaso) hoy$/.test(n)) return { tipo: 'recomendar' };
     return null;
@@ -465,7 +472,7 @@
     var p = personal(n); if (p) { p.q = n; return { personal: p, est: null }; }
     return gusta(n) || lista(n) || comparar(q, n) || porQue(q, n) || conjugar(n) || ejemplos(n, est) || meta(n) || usoDe(n) || conceptos(n);
   }
-  var api = { responder: responder, entender: entender, seguridad: seguridad, analizar: analizar, armar: armar, transformarFrase: transformarFrase, confirmar: confirmar, desdeTema: desdeTema, respuestaPersonal: respuestaPersonal, esOracion: esOracion, _int: { opsDe: opsDe, ejemplo: ejemplo, buscarConceptos: buscarConceptos, personal: personal, meta: meta, METAS: METAS, V: V, TN: TN } };
+  var api = { responder: responder, entender: entender, seguridad: seguridad, analizar: analizar, armar: armar, transformarFrase: transformarFrase, confirmar: confirmar, desdeTema: desdeTema, respuestaPersonal: respuestaPersonal, esOracion: esOracion, _int: { opsDe: opsDe, porque: porque, ejemplo: ejemplo, buscarConceptos: buscarConceptos, personal: personal, meta: meta, METAS: METAS, V: V, TN: TN } };
   root.RisoComprende = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

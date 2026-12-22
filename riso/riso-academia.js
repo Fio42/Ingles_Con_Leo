@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261222ra';
+  var d = document, V = '20261222ta';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -251,8 +251,8 @@
   function msgAlumno(t) { P.msgs.appendChild(el('div', 'rsa-m rsa-m--al', t)); bajar(); }
   function msgRiso(r) {
     var m = el('div', 'rsa-m rsa-m--ri' + (r.tipo === 'error' ? ' is-error' : ''));
-    m.appendChild(el('div', null, r.texto));
-    (r.ej || []).slice(0, 2).forEach(function (e) { if (!e || !e[0]) return; var b = el('div', 'rsa-ej'); b.appendChild(el('div', 'example-en', e[0])); if (e[1]) b.appendChild(el('div', 'example-es', e[1])); m.appendChild(b); });
+    m.appendChild(el('div', /\n/.test(r.texto || '') ? 'rsa-lineas' : null, r.texto));
+    (r.ej || []).slice(0, (r.ej || []).length > 2 && r.metrica && r.metrica.c === 'codigo' ? 5 : 2).forEach(function (e) { if (!e || !e[0]) return; var b = el('div', 'rsa-ej'); b.appendChild(el('div', 'example-en', e[0])); if (e[1]) b.appendChild(el('div', 'example-es', e[1])); m.appendChild(b); });
     if (r.ref) { var a = el('a', 'rsa-ref', r.refTexto || ('Lee la guía' + (r.refTitulo ? ': ' + r.refTitulo.split('(')[0].split(':')[0].trim() : ''))); a.href = r.ref; m.appendChild(a); }
     if (r.soporte) {
       // Ayuda oficial de la academia (el árbol de respuestas de siempre, sin IA): Riso la muestra aquí mismo, en la conversación.

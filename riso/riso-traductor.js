@@ -575,6 +575,8 @@
     if (!mq) { var mm = PIDE_ES.exec(n.replace(/[?!]+$/, '')); frase = mm ? reTilde(crudo, mm[1]) : frase; }
     if (frase.split(/\s+/).length < 2) return null;   // una palabra: la responde el diccionario de siempre
     var r2 = esAEn(frase + (/\?\s*["”»]?\s*$/.test(crudo) && mq ? '?' : ''));
+    // Una ciudad o un nombre que también es palabra (Lima, La Paz) se traduce igual: se aparta y se vuelve a poner tal cual.
+    if (!r2) { var np = /\b(en|a|de|con) ((?:La |El |San |Santa |Buenos |Nueva )?[A-ZÁÉÍÓÚ][a-záéíóúñ]+|lima|santiago|la paz|leon|merida|puebla|cordoba|cali|cuenca)(?=[\s?!.,]|$)/.exec(frase); if (np && np.index > 0) { r2 = esAEn(frase.replace(np[0], np[1] + ' Peru')); if (r2 && /\bPeru\b/.test(r2.en)) r2.en = r2.en.replace(/\bPeru\b/, np[2].replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })); else r2 = null; } }
     if (!r2) return { noSe: true, frase: true };
     var temaId = { 'presente simple': 'presente-simple', 'pasado simple': 'pasado-regulares', 'presente continuo': 'presente-continuo', 'pasado continuo': 'pasado-continuo', 'presente perfecto': 'present-perfect-vs-past', 'futuro con will': 'will-going-to', 'futuro con going to': 'will-going-to', 'pasado perfecto': 'past-perfect' }[r2.tiempo] || null;
     return { tipo: 'traduccion', texto: 'Se dice: «' + r2.en + '» (' + r2.tiempo + ').', ej: [[r2.en, frase.replace(/^[¿¡]/, '').replace(/^./, function (c) { return c.toUpperCase(); })]], tiempo: r2.tiempo, tema: temaId, direccion: 'es-en', palabra: { en: r2.en.replace(/[.?]$/, '') } };
@@ -598,7 +600,7 @@
       return !(d && !d[4]) || !!ADV[sig] || sig === 'muy' || (i === 0 && /^(no|nunca|siempre|ya)$/.test(sinTildes(ws[i - 1] || '')));
     });
   }
-  var api = { responder: responder, tieneVerbo: tieneVerbo, esAEn: esAEn, enAEs: enAEs, conjugar: conjugar, _int: { analizar: analizar, nominal: nominal, complemento: complemento, sustantivo: sustantivo } };
+  var api = { esAdjetivo: function (w) { return Object.keys(ADJ).some(function (k) { return ADJ[k] === w; }); }, esSustantivo: function (w) { return !!nounEs(w); }, responder: responder, tieneVerbo: tieneVerbo, esAEn: esAEn, enAEs: enAEs, conjugar: conjugar, _int: { analizar: analizar, nominal: nominal, complemento: complemento, sustantivo: sustantivo } };
   api.dias = dias;
   root.RisoTraductor = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

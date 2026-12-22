@@ -99,3 +99,4 @@ html[data-theme="dark"] .rsa-m--ri.is-error{background:#3A2422}
 .rsa-hola{transition:height .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,min-height .3s;overflow:hidden}
 .rsa-hola.is-fuera{height:0!important;min-height:0;opacity:0;padding:0}
 @media (prefers-reduced-motion:reduce){ .rsa-hola{transition:none} }
+.rsa-lineas { white-space: pre-line; }

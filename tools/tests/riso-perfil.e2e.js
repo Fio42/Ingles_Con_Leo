@@ -210,6 +210,40 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     assert.deepStrictEqual(errores, []);
     await ctx.close();
   });
+  // ---- La conversación (riso/riso-charla.js, 22 dic 2026) ----
+  await test('charla: mini práctica con botones, comprobación y otro ejercicio', async () => {
+    const { ctx, page, errores } = await abrir('visitante');
+    let r = await preguntar(page, 'ponme un ejercicio de was y were'); assert.deepStrictEqual(r.opciones.slice(0, 2), ['was', 'were'], r.opciones.join(' / ')); assert.ok(/___/.test(r.texto), r.texto); sinGuion(r);
+    await page.click('#leobotOptions .leobot-opt-btn >> nth=0'); await page.waitForFunction(() => /¡(Bien|Eso es|Correcto)!|Casi\. Va/.test(document.getElementById('leobotBody').textContent), null, { timeout: 5000 });
+    await page.waitForFunction(() => /Otro ejercicio/.test(document.getElementById('leobotOptions').textContent)); await page.click('#leobotOptions .leobot-opt-btn >> text=Otro ejercicio');
+    await page.waitForFunction(() => (document.getElementById('leobotBody').textContent.match(/___/g) || []).length >= 2, null, { timeout: 5000 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  await test('charla: sin membresía, 3 ejercicios del chat al día; las preguntas siguen sin límite', async () => {
+    const { ctx, page, errores } = await abrir('visitante'); let r;
+    for (let i = 0; i < 3; i++) { r = await preguntar(page, 'ponme un ejercicio de presente simple'); assert.ok(/___/.test(r.texto), i + ' ' + r.texto); }
+    r = await preguntar(page, 'ponme otro ejercicio de presente simple'); assert.ok(/ya hicimos los 3/.test(r.texto) && r.opciones.some(o => /Practicar gratis/.test(o)), r.texto); r = await preguntar(page, 'cuando uso do y does'); assert.ok(/does/i.test(r.texto));
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  await test('charla: ejercicio según los errores reales; sin datos no los inventa', async () => {
+    let { ctx, page, errores } = await abrir('gratis');
+    let r = await preguntar(page, 'hazme un ejercicio de mis errores'); assert.ok(/«Do y does» fallaste 5 de 8/.test(r.texto) && /___/.test(r.texto), r.texto); assert.ok(r.opciones.indexOf('does') >= 0, r.opciones.join(' / ')); assert.deepStrictEqual(errores, []); await ctx.close();
+    ({ ctx, page, errores } = await abrir('sinevidencia')); r = await preguntar(page, 'hazme un ejercicio de mis errores'); assert.ok(!/fallaste/.test(r.texto) && /no veo un tema/.test(r.texto), r.texto); await ctx.close();
+  });
+  await test('charla: breve primero y «dime más»; volver al tema anterior; la memoria se borra al olvidar', async () => {
+    const { ctx, page, errores } = await abrir('visitante');
+    let r = await preguntar(page, 'cuando le pongo ese al verbo'); assert.ok(r.opciones.indexOf('Dime más') >= 0 && r.texto.length < 620, r.texto + r.opciones);
+    r = await preguntar(page, 'dime mas'); assert.ok(/does o doesn't/.test(r.texto), r.texto);
+    await preguntar(page, 'diferencia entre much y many'); r = await preguntar(page, 'volvamos al tema anterior'); assert.ok(/^Volvemos a eso/.test(r.texto) && /tercera persona/.test(r.texto), r.texto);
+    await page.evaluate(() => LeoBotAPI.olvidar()); r = await preguntar(page, 'volvamos al tema anterior'); assert.ok(!/tercera persona/.test(r.texto), r.texto);
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
+  await test('charla: diálogo publicado y su práctica guiada', async () => {
+    const { ctx, page, errores } = await abrir('visitante');
+    const r = await preguntar(page, 'dame un dialogo corto en un hotel'); assert.ok(/A: Good evening/.test(r.texto) && /B: /.test(r.texto), r.texto); assert.strictEqual(r.opciones[0], 'Practicar esta conversación');
+    await page.click('#leobotOptions .leobot-opt-btn >> nth=0'); await page.waitForTimeout(2500); const t = await page.evaluate(() => document.getElementById('leobotBody').textContent); assert.ok(!/no te puedo ayudar|no tengo una respuesta/.test(t), t.slice(-400));
+    assert.deepStrictEqual(errores, []); await ctx.close();
+  });
   await browser.close(); srv.close();
   console.log(ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
