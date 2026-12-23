@@ -74,7 +74,15 @@ var ACADEMIA = {
       /* Etapa 5: lanzado el 2026-12-21 con autorización de Leo. Solo miembros. */
       { id: 'condicionales', title: 'CONDICIONALES', blurb: 'If: lo que siempre pasa, lo posible y lo imaginario.' },
       /* Etapa 5: lanzado el 2026-12-21 con autorización de Leo. Solo miembros. */
-      { id: 'used-to', title: 'USED TO', blurb: 'Lo que hacías antes y ya no.' }
+      { id: 'used-to', title: 'USED TO', blurb: 'Lo que hacías antes y ya no.' },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'voz-pasiva', title: 'VOZ PASIVA', blurb: 'Lo que se hace y lo que se hizo.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'gerundio-infinitivo', title: 'Gerundio e infinitivo', blurb: 'Enjoy doing, want to do.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'phrasal-verbs', title: 'PHRASAL VERBS', blurb: 'Verbos de dos palabras para todos los días.', soon: true, oculto: true },
+      /* Etapa 5: oculto (soon + oculto) hasta que Leo lo apruebe. */
+      { id: 'relativos', title: 'WHO, WHICH Y THAT', blurb: 'Une dos ideas en una sola frase.', soon: true, oculto: true }
     ]
   },
 
@@ -5106,6 +5114,962 @@ var ACADEMIA = {
           {
             "id": "x-b6",
             "topic": "be"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'voz-pasiva': {
+      "id": "voz-pasiva",
+      "title": "VOZ PASIVA: lo que se hace y lo que se hizo",
+      "name": "VOZ PASIVA",
+      "short": "Se hace, se hizo",
+      "nivel": "B1",
+      "tagline": "Di qué se hace o qué se hizo, aunque no sepas quién fue.",
+      "goal": "Al terminar podrás usar la voz pasiva en presente y pasado, negar y preguntar, decidir cuándo decir quién lo hizo con by y reconocerla con will, can y has been.",
+      "protected": true,
+      "topics": {
+        "form": "Be + participio en presente",
+        "past": "Pasiva en pasado",
+        "neg": "Negativo y preguntas",
+        "by": "By, activa o pasiva",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "vp-form",
+          "n": 1,
+          "minutes": 7,
+          "topic": "form",
+          "title": "Be + participio en presente",
+          "summary": "Is made, are sold: lo que se hace siempre.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "vp-past",
+          "n": 2,
+          "minutes": 7,
+          "topic": "past",
+          "title": "La pasiva en pasado",
+          "summary": "Was built, were sold: lo que se hizo.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "vp-neg",
+          "n": 3,
+          "minutes": 7,
+          "topic": "neg",
+          "title": "Negativo y preguntas",
+          "summary": "Isn’t made, wasn’t sent y ¿was it sent?",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "vp-by",
+          "n": 4,
+          "minutes": 8,
+          "topic": "by",
+          "title": "By: ¿activa o pasiva?",
+          "summary": "Cuándo decir quién lo hizo, cuándo no, y cómo decir «se habla español».",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "vp-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Presente, pasado, will be, can be y un vistazo a has been.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "voz-pasiva-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-f1",
+            "topic": "form"
+          },
+          {
+            "id": "x-f2",
+            "topic": "form"
+          },
+          {
+            "id": "x-f3",
+            "topic": "form"
+          },
+          {
+            "id": "x-f4",
+            "topic": "form"
+          },
+          {
+            "id": "x-f5",
+            "topic": "form"
+          },
+          {
+            "id": "x-f6",
+            "topic": "form"
+          },
+          {
+            "id": "x-p1",
+            "topic": "past"
+          },
+          {
+            "id": "x-p2",
+            "topic": "past"
+          },
+          {
+            "id": "x-p3",
+            "topic": "past"
+          },
+          {
+            "id": "x-p4",
+            "topic": "past"
+          },
+          {
+            "id": "x-p5",
+            "topic": "past"
+          },
+          {
+            "id": "x-p6",
+            "topic": "past"
+          },
+          {
+            "id": "x-n1",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n2",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n3",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n4",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n5",
+            "topic": "neg"
+          },
+          {
+            "id": "x-n6",
+            "topic": "neg"
+          },
+          {
+            "id": "x-b1",
+            "topic": "by"
+          },
+          {
+            "id": "x-b2",
+            "topic": "by"
+          },
+          {
+            "id": "x-b3",
+            "topic": "by"
+          },
+          {
+            "id": "x-b4",
+            "topic": "by"
+          },
+          {
+            "id": "x-b5",
+            "topic": "by"
+          },
+          {
+            "id": "x-b6",
+            "topic": "by"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'gerundio-infinitivo': {
+      "id": "gerundio-infinitivo",
+      "title": "Gerundio e infinitivo: -ing o to",
+      "name": "Gerundio e infinitivo",
+      "short": "Enjoy doing, want to do",
+      "nivel": "B1",
+      "tagline": "Elige bien entre -ing y to: enjoy cooking, want to cook, good at cooking.",
+      "goal": "Al terminar podrás elegir entre -ing y to después de los verbos más comunes, usar -ing después de una preposición y como sujeto, decir para qué haces algo y pedir algo a otra persona con want him to call.",
+      "protected": true,
+      "topics": {
+        "ing": "Verbos con -ing",
+        "to": "Verbos con to",
+        "prep": "-ing con preposición y como sujeto",
+        "fin": "To para finalidad, adjetivos y personas",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "ge-ing",
+          "n": 1,
+          "minutes": 7,
+          "topic": "ing",
+          "title": "Verbos con -ing",
+          "summary": "Enjoy, finish, avoid, mind, keep, practice y suggest van con -ing.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "ge-to",
+          "n": 2,
+          "minutes": 7,
+          "topic": "to",
+          "title": "Verbos con to",
+          "summary": "Want, need, decide, hope, plan, learn, promise y would like van con to.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "ge-prep",
+          "n": 3,
+          "minutes": 7,
+          "topic": "prep",
+          "title": "-ing con preposición y como sujeto",
+          "summary": "Good at cooking, before leaving y Swimming is fun.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "ge-fin",
+          "n": 4,
+          "minutes": 8,
+          "topic": "fin",
+          "title": "Para qué, adjetivos y personas",
+          "summary": "I came to help, easy to learn y want him to call.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "ge-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Stop y remember, los verbos que aceptan los dos y tu propia frase.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "gerundio-infinitivo-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-i1",
+            "topic": "ing"
+          },
+          {
+            "id": "x-i2",
+            "topic": "ing"
+          },
+          {
+            "id": "x-i3",
+            "topic": "ing"
+          },
+          {
+            "id": "x-i4",
+            "topic": "ing"
+          },
+          {
+            "id": "x-i5",
+            "topic": "ing"
+          },
+          {
+            "id": "x-i6",
+            "topic": "ing"
+          },
+          {
+            "id": "x-t1",
+            "topic": "to"
+          },
+          {
+            "id": "x-t2",
+            "topic": "to"
+          },
+          {
+            "id": "x-t3",
+            "topic": "to"
+          },
+          {
+            "id": "x-t4",
+            "topic": "to"
+          },
+          {
+            "id": "x-t5",
+            "topic": "to"
+          },
+          {
+            "id": "x-t6",
+            "topic": "to"
+          },
+          {
+            "id": "x-p1",
+            "topic": "prep"
+          },
+          {
+            "id": "x-p2",
+            "topic": "prep"
+          },
+          {
+            "id": "x-p3",
+            "topic": "prep"
+          },
+          {
+            "id": "x-p4",
+            "topic": "prep"
+          },
+          {
+            "id": "x-p5",
+            "topic": "prep"
+          },
+          {
+            "id": "x-p6",
+            "topic": "prep"
+          },
+          {
+            "id": "x-f1",
+            "topic": "fin"
+          },
+          {
+            "id": "x-f2",
+            "topic": "fin"
+          },
+          {
+            "id": "x-f3",
+            "topic": "fin"
+          },
+          {
+            "id": "x-f4",
+            "topic": "fin"
+          },
+          {
+            "id": "x-f5",
+            "topic": "fin"
+          },
+          {
+            "id": "x-f6",
+            "topic": "fin"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'phrasal-verbs': {
+      "id": "phrasal-verbs",
+      "title": "PHRASAL VERBS: verbos de dos palabras",
+      "name": "PHRASAL VERBS",
+      "short": "Verbos de dos palabras",
+      "nivel": "B1",
+      "tagline": "Entiende y usa los verbos de dos palabras que se oyen todos los días.",
+      "goal": "Al terminar podrás usar phrasal verbs de rutina, casa, trabajo y viaje, saber cuáles se separan y poner it, them o me en el lugar correcto.",
+      "protected": true,
+      "topics": {
+        "base": "Rutina, sin objeto",
+        "sep": "Separables",
+        "pron": "El pronombre en medio",
+        "insep": "Inseparables",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "pv-base",
+          "n": 1,
+          "minutes": 7,
+          "topic": "base",
+          "title": "Phrasal verbs de tu rutina",
+          "summary": "Wake up, get up, sit down, go out y otros que no llevan objeto.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "pv-sep",
+          "n": 2,
+          "minutes": 7,
+          "topic": "sep",
+          "title": "Phrasal verbs separables",
+          "summary": "Turn on, turn off, pick up, put on, take off, fill out y throw away.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "pv-pron",
+          "n": 3,
+          "minutes": 7,
+          "topic": "pron",
+          "title": "El pronombre va en medio",
+          "summary": "Turn it off, pick me up, throw them away: nunca al final.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "pv-insep",
+          "n": 4,
+          "minutes": 8,
+          "topic": "insep",
+          "title": "Phrasal verbs inseparables",
+          "summary": "Look for, look after, get on, get off, run into y get over: las dos palabras siempre juntas.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "pv-todo",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Trabajo, viaje y todo junto",
+          "summary": "Call back, find out, check in, check out, look forward to y run out of.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "phrasal-verbs-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-b1",
+            "topic": "base"
+          },
+          {
+            "id": "x-b2",
+            "topic": "base"
+          },
+          {
+            "id": "x-b3",
+            "topic": "base"
+          },
+          {
+            "id": "x-b4",
+            "topic": "base"
+          },
+          {
+            "id": "x-b5",
+            "topic": "base"
+          },
+          {
+            "id": "x-b6",
+            "topic": "base"
+          },
+          {
+            "id": "x-s1",
+            "topic": "sep"
+          },
+          {
+            "id": "x-s2",
+            "topic": "sep"
+          },
+          {
+            "id": "x-s3",
+            "topic": "sep"
+          },
+          {
+            "id": "x-s4",
+            "topic": "sep"
+          },
+          {
+            "id": "x-s5",
+            "topic": "sep"
+          },
+          {
+            "id": "x-s6",
+            "topic": "sep"
+          },
+          {
+            "id": "x-p1",
+            "topic": "pron"
+          },
+          {
+            "id": "x-p2",
+            "topic": "pron"
+          },
+          {
+            "id": "x-p3",
+            "topic": "pron"
+          },
+          {
+            "id": "x-p4",
+            "topic": "pron"
+          },
+          {
+            "id": "x-p5",
+            "topic": "pron"
+          },
+          {
+            "id": "x-p6",
+            "topic": "pron"
+          },
+          {
+            "id": "x-i1",
+            "topic": "insep"
+          },
+          {
+            "id": "x-i2",
+            "topic": "insep"
+          },
+          {
+            "id": "x-i3",
+            "topic": "insep"
+          },
+          {
+            "id": "x-i4",
+            "topic": "insep"
+          },
+          {
+            "id": "x-i5",
+            "topic": "insep"
+          },
+          {
+            "id": "x-i6",
+            "topic": "insep"
+          },
+          {
+            "id": "x-r1",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r2",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r3",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r4",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r5",
+            "topic": "rep"
+          },
+          {
+            "id": "x-r6",
+            "topic": "rep"
+          }
+        ]
+      }
+    },
+    /* Etapa 5: curso de MIEMBROS, APAGADO hasta que Leo lo apruebe (ruta soon + oculto, motor open:false, fila enabled=false).
+       Contenido, audio y evaluacion solo en el servidor (privado). */
+    'relativos': {
+      "id": "relativos",
+      "title": "WHO, WHICH Y THAT: une dos ideas en una frase",
+      "name": "WHO, WHICH Y THAT",
+      "short": "Une dos ideas en una frase",
+      "nivel": "B1",
+      "tagline": "Di de qué persona, cosa o lugar hablas, sin cortar la frase.",
+      "goal": "Al terminar podrás unir ideas con who, which, that, where y whose, saber cuándo se puede omitir that y no repetir el pronombre.",
+      "protected": true,
+      "topics": {
+        "people": "Who para personas",
+        "things": "Which para cosas y animales",
+        "omit": "That y cuándo omitirlo",
+        "where": "Where y whose",
+        "rep": "Todo junto"
+      },
+      "lessons": [
+        {
+          "id": "rl-people",
+          "n": 1,
+          "minutes": 7,
+          "topic": "people",
+          "title": "Who para personas",
+          "summary": "Who une dos ideas cuando hablas de una persona.",
+          "activityIds": [
+            "l1-a1",
+            "l1-a2",
+            "l1-a3",
+            "l1-a4",
+            "l1-a5",
+            "l1-a6",
+            "l1-a7",
+            "l1-a8"
+          ]
+        },
+        {
+          "id": "rl-things",
+          "n": 2,
+          "minutes": 7,
+          "topic": "things",
+          "title": "Which para cosas y animales",
+          "summary": "Which une dos ideas cuando hablas de una cosa o un animal.",
+          "activityIds": [
+            "l2-a1",
+            "l2-a2",
+            "l2-a3",
+            "l2-a4",
+            "l2-a5",
+            "l2-a6",
+            "l2-a7",
+            "l2-a8"
+          ]
+        },
+        {
+          "id": "rl-omit",
+          "n": 3,
+          "minutes": 8,
+          "topic": "omit",
+          "title": "That y cuándo omitirlo",
+          "summary": "That sirve para personas y cosas, y a veces se puede quitar.",
+          "activityIds": [
+            "l3-a1",
+            "l3-a2",
+            "l3-a3",
+            "l3-a4",
+            "l3-a5",
+            "l3-a6",
+            "l3-a7",
+            "l3-a8"
+          ]
+        },
+        {
+          "id": "rl-where",
+          "n": 4,
+          "minutes": 8,
+          "topic": "where",
+          "title": "Where y whose",
+          "summary": "Where para el lugar donde pasa algo y whose para decir de quién es.",
+          "activityIds": [
+            "l4-a1",
+            "l4-a2",
+            "l4-a3",
+            "l4-a4",
+            "l4-a5",
+            "l4-a6",
+            "l4-a7",
+            "l4-a8"
+          ]
+        },
+        {
+          "id": "rl-rep",
+          "n": 5,
+          "minutes": 8,
+          "topic": "rep",
+          "title": "Todo junto",
+          "summary": "Elige la palabra correcta y no repitas el pronombre.",
+          "activityIds": [
+            "l5-a1",
+            "l5-a2",
+            "l5-a3",
+            "l5-a4",
+            "l5-a5",
+            "l5-a6",
+            "l5-a7",
+            "l5-a8"
+          ]
+        }
+      ],
+      "exam": {
+        "id": "relativos-final",
+        "n": 6,
+        "title": "Evaluación final (práctica)",
+        "bank": [],
+        "practiceIds": [
+          {
+            "id": "x-p1",
+            "topic": "people"
+          },
+          {
+            "id": "x-p2",
+            "topic": "people"
+          },
+          {
+            "id": "x-p3",
+            "topic": "people"
+          },
+          {
+            "id": "x-p4",
+            "topic": "people"
+          },
+          {
+            "id": "x-p5",
+            "topic": "people"
+          },
+          {
+            "id": "x-p6",
+            "topic": "people"
+          },
+          {
+            "id": "x-t1",
+            "topic": "things"
+          },
+          {
+            "id": "x-t2",
+            "topic": "things"
+          },
+          {
+            "id": "x-t3",
+            "topic": "things"
+          },
+          {
+            "id": "x-t4",
+            "topic": "things"
+          },
+          {
+            "id": "x-t5",
+            "topic": "things"
+          },
+          {
+            "id": "x-t6",
+            "topic": "things"
+          },
+          {
+            "id": "x-o1",
+            "topic": "omit"
+          },
+          {
+            "id": "x-o2",
+            "topic": "omit"
+          },
+          {
+            "id": "x-o3",
+            "topic": "omit"
+          },
+          {
+            "id": "x-o4",
+            "topic": "omit"
+          },
+          {
+            "id": "x-o5",
+            "topic": "omit"
+          },
+          {
+            "id": "x-o6",
+            "topic": "omit"
+          },
+          {
+            "id": "x-w1",
+            "topic": "where"
+          },
+          {
+            "id": "x-w2",
+            "topic": "where"
+          },
+          {
+            "id": "x-w3",
+            "topic": "where"
+          },
+          {
+            "id": "x-w4",
+            "topic": "where"
+          },
+          {
+            "id": "x-w5",
+            "topic": "where"
+          },
+          {
+            "id": "x-w6",
+            "topic": "where"
           },
           {
             "id": "x-r1",

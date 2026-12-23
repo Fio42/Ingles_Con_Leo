@@ -47,10 +47,10 @@ No leas enteros los archivos de más de 60 KB.
 - `academia-audio.js` 8 KB · Audio de las lecciones
 - `academia-boot.js` 2 KB · Arranque e interruptores de la Academia
 - `academia-cursos.js` 2 KB · Catálogo de cursos (generado)
-- `academia-data.js` 149 KB · Contenido local de respaldo de la Academia (no leer entero)
+- `academia-data.js` 172 KB · Contenido local de respaldo de la Academia (no leer entero)
   Secciones: ACADEMIA INGLES CON LEO: contenido del c · AUDIO: todas las frases en ingles que se
 - `academia-lanzamiento.js` 1 KB · Interruptor público de la Academia
-- `academia-motor.js` 55 KB · Motor de lecciones y exámenes de la Academia
+- `academia-motor.js` 66 KB · Motor de lecciones y exámenes de la Academia
 - `academia-nube.js` 27 KB · Progreso de la Academia en Supabase
 - `academia.js` 166 KB · Pantallas de la Academia
   Secciones: ACADEMIA INGLES CON LEO: una pagina con · Utilidades ---------------- · Sincronizacion de la pagina: una sola co · Nube (opcional) ---------------- · Almacenamiento (con respaldo en memoria) · "Volver a donde estabas" --------------- · Contenido protegido · Audio · Piezas de pantalla de explicación ------ · Actividades ---------------- · Ejecución de una serie de actividades -- · Vistas ---------------- · Cuenta gratis y visitantes: presentacion · Este curso dentro de la pagina --------- · Página principal de la academia (UX 30-n · Router de la pagina ----------------

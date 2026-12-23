@@ -1036,6 +1036,8 @@
       // 16 dic 2026: «If it will rain» solo es error con if; «I cut me» solo con un verbo que se hace a uno mismo y me/him/her de objeto.
       || (num === 80 && !/\bif\b/.test(fr))
       // 21 dic 2026: «I live here since 2020» solo es error con since o for; «Do you live here?» y «Did you use to live here?» son correctas.
+      // 23 dic 2026: «I'm used to wake up early» solo es error con used to; «When do you usually wake up?» es correcta.
+      || (num === 85 && !/\bused to\b/.test(fr))
       || (num === 71 && !/\b(since|for)\b/.test(fr)) || (num === 50 && !/\b(cut|hurt|burn|burned|burnt|introduce|enjoy|look at|see|saw|blame|teach|taught|dress|wash|dry)\b/.test(fr));
   }
   function errorLibroBase(q, E) {

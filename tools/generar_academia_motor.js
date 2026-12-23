@@ -44,7 +44,12 @@ const COURSES = {
   'presente-perfecto': { tema: 'present-perfect-vs-past', engineTopic: 'Present Perfect vs Past Simple', level: 'medio', open: true },
   // Etapa 7 (21 dic 2026): cursos 19 y 20 preparados y APAGADOS (open:false) hasta que Leo los apruebe.
   'condicionales': { tema: 'condicionales', engineTopic: 'Conditionals (tipo 1 y 2)', level: 'medio', open: true },
-  'used-to': { tema: 'used-to', engineTopic: '"Used to"', level: 'medio', open: true }
+  'used-to': { tema: 'used-to', engineTopic: '"Used to"', level: 'medio', open: true },
+  // Etapa 8 (23 dic 2026): preparado y APAGADO (open:false) hasta que Leo lo apruebe.
+  'voz-pasiva': { tema: 'voz-pasiva', engineTopic: 'Voz pasiva (presente y pasado simple)', level: 'medio', open: false },
+  'gerundio-infinitivo': { tema: 'gerundios-infinitivos', engineTopic: 'Gerundios vs infinitivos (like doing / want to do)', level: 'medio', open: false },
+  'phrasal-verbs': { tema: 'phrasal-verbs', engineTopic: 'Phrasal verbs comunes (look for / give up / find out)', level: 'medio', open: false },
+  'relativos': { tema: 'relativas', engineTopic: 'Cláusulas relativas (who / which / that)', level: 'medio', open: false }
 };
 
 // Encendido: lo manda ACADEMIA_MOTOR_ENABLED (1/0) si existe; si no, sigue a PUBLIC de academia-lanzamiento.js, asi regenerar sin variable no apaga la academia publicada.
