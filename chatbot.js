@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261223a';
+  var RISO_V = '20261223b';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1934,7 +1934,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
     // Practicar un tema es ir a sus ejercicios, su clase y su curso en la academia: Riso no crea ejercicios propios.
     function practicaDeTema(t, n, plan, S){
         var miembro = plan === 'miembro', rec = S.recomendar(t, plan); if(!rec) return null;
-        var termino = /\b(termin|acab|complet|aprob)\w*\b/.test(n), sig = termino ? siguienteCurso(t) : null, links = rec.links.slice();
+        var termino = /\b(termin|acab|complet|aprob)\w*\b/.test(n), sig = termino ? siguienteCurso(t) : null, prac = function(l){ return /practica[a-z-]*\.html/.test(l.href || ''); }, links = rec.links.filter(prac).concat(rec.links.filter(function(l){ return !prac(l); }));   // quiere practicar: los ejercicios van primero
         var texto = (termino ? '¡Felicidades por terminar ' + (t.c ? 'el curso de «' + t.c[1] + '»' : '«' + t.l + '»') + '! ' : '') +
           (links.some(function(l){ return /practica\.html/.test(l.href || ''); }) ? 'Para seguir practicando «' + t.l + '», el primer botón te lleva a ejercicios solo de ese tema' + (miembro ? ', sin límite' : '') + '. También tienes la clase para repasar.'
             : 'Para seguir con «' + t.l + '», aquí tienes ' + (links.some(function(l){ return /academia/.test(l.href || ''); }) ? 'el curso y la clase del Profe Leo.' : 'la clase del Profe Leo para repasarlo.'));

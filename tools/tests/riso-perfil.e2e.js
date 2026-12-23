@@ -215,7 +215,7 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     for (const cuenta of ['visitante', 'gratis']) {
       const { ctx, page, errores } = await abrir(cuenta); let r;
       for (let i = 0; i < 5; i++) r = await preguntar(page, 'ponme un ejercicio de was y were');
-      assert.ok(!/___|ya hicimos/.test(r.texto) && /practicando «Was y were»/.test(r.texto) && !/sin límite/.test(r.texto), r.texto); assert.ok(r.opciones.some(o => /Practicar/.test(o)), r.opciones.join(' / '));
+      assert.ok(!/___|ya hicimos/.test(r.texto) && /practicando «Was y were»/.test(r.texto) && !/sin límite/.test(r.texto), r.texto); assert.ok(/Practicar/.test(r.opciones[0]), r.opciones.join(' / '));
       r = await preguntar(page, 'was'); assert.ok(!/^Casi|¡Bien/.test(r.texto), r.texto);
       assert.ok(await page.evaluate(() => !Object.keys(localStorage).some(k => k.indexOf('riso.charla') === 0))); assert.deepStrictEqual(errores, []); await ctx.close();
     }
