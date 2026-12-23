@@ -125,7 +125,9 @@
     var pares = []; for (var i = 0; i + 1 < qt.length; i++) pares.push(' ' + qt[i].w + ' ' + qt[i + 1].w + ' ');
     var fuertes = qt.filter(function (x) { return x.conocida && !x.suave; }).map(function (x) { return x.w; });
     var res = [];
+    var unaLetra = /\bletra [a-z]\b/.test(n);   // «cómo se pronuncia la letra e»: es el abecedario, no las letras mudas
     ix.docs.forEach(function (d) {
+      if (unaLetra && /letras-mudas/.test(d.pag)) return;
       var enK = 0, enB = 0;
       qt.forEach(function (x, j) { if (!x.conocida) return; if (x.fs.some(function (f) { return d.k[f]; })) enK += pesos[j]; else if (x.fs.some(function (f) { return d.b[f]; })) enB += pesos[j]; });
       if (!enK && !enB) return;

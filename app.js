@@ -11585,7 +11585,7 @@ async function initArticleComments(){
       if(c.parent_comment_id) repliesByParent[c.parent_comment_id] = c;
     });
     if(!topLevel.length){
-      listEl.innerHTML = '<p class="comment-empty">Todavia no hay comentarios. Se el primero en escribir.</p>';
+      listEl.innerHTML = '<p class="comment-empty">Todavía no hay comentarios. Sé la primera persona en escribir.</p>';
       return;
     }
     listEl.innerHTML = topLevel.map(function(c){

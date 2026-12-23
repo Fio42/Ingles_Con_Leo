@@ -53,7 +53,7 @@
   gtag('config', 'G-0DRL810MYR');
 </script>
 <!-- Ingles con Leo 2.0 (solo carga para miembros). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261223d"></script>
+<script src="v2/v2-init.js?v=20261223e"></script>
 <!-- /Ingles con Leo 2.0 -->
 <!-- Paso de pago en el celular: el botón de Riso no tapa «Crear cuenta» ni el botón de pagar -->
 <style>@media(max-width:767px){html.icl-pagando .leobot-fab,html.icl-pagando .leobot-greet{display:none!important}}</style>
@@ -272,7 +272,6 @@
           </div>
         </div>
         <button class="btn btn-primary btn-block" id="welcomeActivateBtn">Activar membresía: $2 USD/mes</button>
-        <p class="gate-hint pay-policy-link" style="margin-top:2px;">Para cancelar, escríbenos por correo. <a href="terminos.html#cancelacion-y-reembolsos" class="inline-link">Consulta la política de cancelación y reembolsos</a></p>
         <!-- Salida clara a la practica gratis (antes era un enlace gris al final de una pantalla muy larga que
              llevaba a otra pantalla de pago). El boton principal sigue siendo Activar membresia. -->
         <a href="academia.html" class="btn btn-ghost btn-block ac-live-only" id="welcomeAcademiaBtn" style="margin-top:12px;">Hacer gratis TO BE o Pasado simple</a>
@@ -297,6 +296,8 @@
         </div>
 
         <div id="payChooser">
+          <!-- 23 dic 2026 (aprobado por Leo tras leer el #26): qué incluye y, bajo los planes, la opción gratis. Solo texto. -->
+          <p class="gate-hint ac-live-only" id="payIncluye" style="margin:0 0 12px;text-align:center;">Incluye todos los cursos de la Academia, práctica sin límite, repaso de tus errores y Riso AI.</p>
           <div class="plan-toggle" role="radiogroup" aria-label="Elige tu plan">
             <button type="button" class="plan-option is-selected" data-plan="monthly" role="radio" aria-checked="true">
               <span class="plan-name">Mensual</span>
@@ -311,6 +312,7 @@
           </div>
           <!-- 22 dic 2026 (aprobado por Leo): aviso de renovación automática y aceptación de los términos, antes de pagar. Solo texto. -->
           <p class="pay-renewal-note" id="payRenewalNote" style="margin:-6px 0 14px;font-size:0.85rem;line-height:1.45;color:var(--ink-soft);text-align:center;">Se renueva automáticamente cada <span id="payRenewalPeriod">mes</span> hasta que canceles. Al pagar, aceptas los <a href="terminos.html" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Términos y condiciones</a>.</p>
+          <p class="ac-live-only" style="margin:-4px 0 14px;font-size:0.85rem;text-align:center;"><a href="academia.html" class="inline-link" id="payGratisLink">Hacer gratis TO BE o Pasado simple</a></p>
           <!-- 2026-10-26: el formulario de tarjeta (Stripe Embedded Checkout: tarjeta,
                Apple Pay, Google Pay, Link) se muestra directo aquí, sin el clic previo
                en "Pagar con tarjeta". Es la misma integración de siempre. -->
@@ -338,14 +340,13 @@
           <p class="gate-hint pay-annual-note" id="payAnnualNote" hidden>El plan anual se paga solo con tarjeta. ¿Prefieres PayPal o Mercado Pago? Elige el plan mensual.</p>
           <div id="payOtherMethods">
           <p class="gate-divider" style="margin:24px 0 0;">Otras formas de pago</p>
-          <p class="gate-hint pay-alt-note" style="margin:8px 0 0;">¿Tu tarjeta no pasa? También puedes pagar con PayPal o con Mercado Pago (pensado para México, cobra en pesos mexicanos).</p>
+          <p class="gate-hint pay-alt-note" style="margin:8px 0 0;">¿Tu tarjeta no pasa? También puedes pagar con PayPal o con Mercado Pago (cobra en pesos mexicanos).</p>
           <button class="btn btn-ghost btn-block" id="payBtnMP" style="margin-top:12px;">Mercado Pago</button>
           <button class="btn btn-ghost btn-block" id="payPaypalBtn" style="margin-top:10px;">PayPal</button>
           <div class="gate-error" id="payPaypalError">No pudimos generar el link de pago. Intenta de nuevo en un momento.</div>
           </div>
 
           <p class="gate-hint" style="margin-top:14px;">🔒 Pago seguro procesado por Stripe, PayPal o Mercado Pago.</p>
-          <p class="gate-hint pay-policy-link" style="margin-top:6px;">Para cancelar, escríbenos por correo. <a href="terminos.html#cancelacion-y-reembolsos" class="inline-link">Consulta la política de cancelación y reembolsos</a></p>
         </div>
 
         <div id="mpEmailStep" style="display:none;">
@@ -395,7 +396,7 @@
       <ul class="pricing-features">
         <li class="ac-live-only">Todos los cursos de la Academia con el Profe Leo, con evaluaciones e insignias</li>
         <li class="is-ai"><span><strong>Acceso a Riso AI</strong>: explicaciones personalizadas de tus errores</span></li>
-        <li>Práctica ilimitada en 5 habilidades y Reto diario de 5 ejercicios</li>
+        <li>Práctica ilimitada en todos los niveles (de principiante a avanzado) y 5 habilidades, y Reto diario de 5 ejercicios</li>
         <li>Repaso de tus errores: el sistema te dice qué practicar después</li>
         <li>Preparación para el TOEFL, IELTS y más</li>
       </ul>
@@ -712,7 +713,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
 <script src="siguiente-paso.js?v=20261231a"></script>
 <script src="descubre.js?v=20261207a"></script>
 <script src="sonidos-data.js?v=20261219na"></script>
-<script src="app.js?v=20261222rb"></script>
+<script src="app.js?v=20261223e"></script>
 <script src="backend.js?v=20261209c"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -727,13 +728,13 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261223d';
+    s.src = 'chatbot.js?v=20261223e';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261223d&r=1';
+        r.src = 'chatbot.js?v=20261223e&r=1';
         document.body.appendChild(r);
       }, 2500);
     };
@@ -747,6 +748,18 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   addEventListener('keydown', loadChatbot, true);
   if(document.readyState === 'complete') scheduleChatbot();
   else addEventListener('load', scheduleChatbot);
+})();
+</script>
+<script>
+/* 23 dic 2026: con mala conexión app.js o backend.js podían no llegar (LeoBackend is not defined) y la página quedaba sin
+   responder. Se piden otra vez, en orden, antes de seguir; si tampoco llegan, initGate muestra el aviso con «Reintentar». */
+(function(){
+  function otraVez(nombre){
+    var s = document.querySelector('script[src^="' + nombre + '?"]');
+    if(s) document.write('<script src="' + s.getAttribute('src') + '&r=1"><\/script>');
+  }
+  if(typeof LeoScope === 'undefined') otraVez('app.js');
+  if(typeof LeoBackend === 'undefined') otraVez('backend.js');
 })();
 </script>
 <script>
@@ -1697,7 +1710,7 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   const googleGsiBtn = document.getElementById('googleGsiBtn');
   const useGsi = typeof GOOGLE_CLIENT_ID !== 'undefined' && !!GOOGLE_CLIENT_ID;
   if(googleGsiBtn) googleGsiBtn.style.display = 'none';
-  if(googleLoginWrap && typeof GOOGLE_LOGIN_ENABLED !== 'undefined' && GOOGLE_LOGIN_ENABLED && LeoBackend.isConfigured()){
+  if(googleLoginWrap && typeof GOOGLE_LOGIN_ENABLED !== 'undefined' && GOOGLE_LOGIN_ENABLED && typeof LeoBackend !== 'undefined' && LeoBackend.isConfigured()){
     googleLoginWrap.style.display = 'block';
     if(useGsi) startGoogleGsi();
     googleLoginBtn.addEventListener('click', async ()=>{
@@ -1792,7 +1805,16 @@ if(g){new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['st
   // escribir la contraseña nueva.
   const isPasswordRecoveryLink = /type=recovery/.test(window.location.hash);
 
+  // Sin app.js o backend.js no se puede entrar ni pagar: en vez de un formulario que no responde, un aviso claro para reintentar.
+  function showConnectionError(){
+    gate.style.display = 'none';
+    gateLoading.style.display = 'block';
+    gateLoading.innerHTML = '<div role="alert"><p style="font-weight:700;margin:0 0 6px;">No pudimos cargar la página completa</p><p style="color:var(--ink-faint);margin:0 0 14px;">Revisa tu conexión a internet y vuelve a intentarlo.</p><button type="button" class="btn btn-primary" id="conexionReintentar">Reintentar</button></div>';
+    document.getElementById('conexionReintentar').addEventListener('click', ()=>{ window.location.reload(); });
+  }
+
   (async function initGate(){
+    if(typeof LeoBackend === 'undefined' || typeof LeoScope === 'undefined'){ showConnectionError(); return; }
     if(!LeoBackend.isConfigured()){ showGate(); return; } // backend aún no configurado: se queda el login normal
     LeoBackend.onPasswordRecovery(()=>{ showGate(); showLoginStep(4); });
     if(isPasswordRecoveryLink){
