@@ -2,7 +2,7 @@
    Uso: python3 -m http.server 8765 &  luego  node tools/articulos/movil.js <slug> [<slug>...] */
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(require('fs').existsSync('/usr/bin/google-chrome') ? { executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] } : {});
   const pages = process.argv.slice(2); if(!pages.length){ console.log('Uso: node tools/articulos/movil.js <slug> [<slug>...]  (con un servidor: python3 -m http.server 8765 desde la raiz)'); process.exit(1); }
   for (const w of [320,360,375]) for (const p of pages) {
     const c = await b.newContext({ viewport:{width:w,height:740}, isMobile:true, hasTouch:true });
