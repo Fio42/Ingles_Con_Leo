@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261223c';
+  var d = document, V = '20261223d';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -247,7 +247,16 @@
     return P;
   }
   function ajustar() { var q = P.q; q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 120) + 'px'; P.env.disabled = P.ocupado || !q.value.trim(); if (P.ocupado) P.env.setAttribute('aria-busy', 'true'); else P.env.removeAttribute('aria-busy'); }
-  function bajar() { P.msgs.scrollTop = P.msgs.scrollHeight; }
+  // Si la última respuesta de Riso no cabe entera, se ve desde su comienzo (con la pregunta encima si es corta), no desde el final
+  function bajar() {
+    var c = P.msgs, fin = c.scrollHeight - c.clientHeight, m = c.lastElementChild;
+    while (m && m.classList.contains('rsa-m--ops')) m = m.previousElementSibling;
+    if (m && m.classList.contains('rsa-m--ri') && !m.classList.contains('rsa-m--form')) {
+      var q = m.previousElementSibling; if (q && q.classList.contains('rsa-m--al') && q.offsetHeight < c.clientHeight * .3) m = q;
+      fin = Math.min(fin, c.scrollTop + m.getBoundingClientRect().top - c.getBoundingClientRect().top - 10);
+    }
+    c.scrollTop = Math.max(0, fin);
+  }
   function msgAlumno(t) { P.msgs.appendChild(el('div', 'rsa-m rsa-m--al', t)); bajar(); }
   function msgRiso(r) {
     var m = el('div', 'rsa-m rsa-m--ri' + (r.tipo === 'error' ? ' is-error' : ''));

@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261223c';
+  var RISO_V = '20261223d';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1305,6 +1305,7 @@
           '</div>' +
         '</div>' +
         '<div class="leobot-body" id="leobotBody"></div>' +
+        '<div class="leobot-mas" id="leobotMas" hidden><button type="button" style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;min-height:32px;padding:5px 14px;border:1px solid var(--line,#E4E7F0);border-radius:999px;background:var(--card,#fff);color:var(--ink,#1B2333);font:600 .8rem/1.2 inherit;font-family:inherit;box-shadow:0 3px 10px rgba(8,34,88,.18);cursor:pointer;white-space:nowrap">Sigue leyendo ↓</button></div>' +
         '<div class="leobot-options" id="leobotOptions"></div>' +
         '<form class="leobot-composer" id="leobotComposer" autocomplete="off">' +
           '<textarea class="leobot-composer-input" id="leobotInput" rows="1" maxlength="400" placeholder="Escribe tu pregunta" enterkeyhint="send" aria-label="Escribe tu pregunta para Riso AI"></textarea>' +
@@ -1430,9 +1431,24 @@
       }
     };
 
+    /* Baja la conversación, pero si la última respuesta no cabe entera deja a la vista su COMIENZO (con la pregunta encima si es corta),
+       no su final: antes las respuestas largas parecían cortadas (23 dic 2026). */
     function scrollToBottom(){
-      body.scrollTop = body.scrollHeight;
+      var fin = body.scrollHeight - body.clientHeight, m = body.lastElementChild;
+      while(m && !/leobot-(msg|typing)/.test(m.className)) m = m.previousElementSibling;   // «¿Te ayudó?» va después de la respuesta
+      if(m && m.classList.contains('bot')){
+        var q = m.previousElementSibling, alto = body.clientHeight;
+        if(q && q.classList.contains('user') && q.offsetHeight < alto * .3) m = q;
+        fin = Math.min(fin, body.scrollTop + m.getBoundingClientRect().top - body.getBoundingClientRect().top - 10);
+      }
+      body.scrollTop = Math.max(0, fin);
+      avisarMas();
     }
+    var masEl = document.getElementById('leobotMas');
+    masEl.style.position = 'relative';
+    function avisarMas(){ masEl.hidden = body.scrollHeight - body.clientHeight - body.scrollTop < 24; }
+    body.addEventListener('scroll', avisarMas, { passive:true });
+    masEl.firstChild.addEventListener('click', function(){ body.scrollTop += Math.max(80, body.clientHeight - 60); });
 
     function addBotBubble(html){
       var row = document.createElement('div');
@@ -1494,7 +1510,7 @@
         menuBtn.addEventListener('click', function(){ goTo('root', true); });
         optionsEl.appendChild(menuBtn);
       }
-      if(nodeId === 'chat') scrollToBottom();   // los botones encogen la conversación: que la última respuesta no quede tapada
+      avisarMas(); if(nodeId === 'chat') scrollToBottom();   // los botones encogen la conversación: que la última respuesta no quede tapada
     }
 
     /* Formulario de un solo campo (reportar problema / contactar).
@@ -2825,7 +2841,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
     }
     function ajustarCampo(){
       inputEl.style.height = 'auto';
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+      inputEl.style.height = Math.min(inputEl.scrollHeight + 3, 110) + 'px';   // +3: los bordes, para que no salga la barra con una sola línea
       sendBtn.disabled = busy || !inputEl.value.trim();
     }
     function preguntar(texto){

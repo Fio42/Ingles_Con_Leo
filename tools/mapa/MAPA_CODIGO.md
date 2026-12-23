@@ -56,7 +56,7 @@ No leas enteros los archivos de más de 60 KB.
   Secciones: ACADEMIA INGLES CON LEO: una pagina con · Utilidades ---------------- · Sincronizacion de la pagina: una sola co · Nube (opcional) ---------------- · Almacenamiento (con respaldo en memoria) · "Volver a donde estabas" --------------- · Contenido protegido · Audio · Piezas de pantalla de explicación ------ · Actividades ---------------- · Ejecución de una serie de actividades -- · Vistas ---------------- · Cuenta gratis y visitantes: presentacion · Este curso dentro de la pagina --------- · Página principal de la academia (UX 30-n · Router de la pagina ----------------
 
 ## Riso AI
-- `chatbot.js` 232 KB · Chat de Riso: menú de ayuda, respuestas sin IA, botones y medición
+- `chatbot.js` 234 KB · Chat de Riso: menú de ayuda, respuestas sin IA, botones y medición
   Secciones: LEOBOT — asistente contextual del sitio. · CONTEXTO DE PRÁCTICA — lee SOLO lo que y · CONTEXTO DE PÁGINA — explicación corta y · REPORTES (bug / soporte) — guarda en Sup · REPORTE COMPLETO (2026-11-21): para no t · CONTENIDO — árbol de nodos · Chat abierto (dic 2026): respuestas ofic · Motor del widget · CHAT ABIERTO SIN IA (dic 2026). Cualquie
 - `riso/riso-academia.js` 75 KB · Riso: panel de miembros, con IA
   Secciones: Riso en la academia · la identidad visib · ¿Riso está habilitado para esta cuenta? · La corrección principal es de Profe Leo · Flujo: corrección de Profe Leo → «Explíc · La conversación (un solo panel para toda · Riso AI conoce al alumno (3 dic 2026) · Riso guía al alumno (riso/riso-guia.js, · Ayuda oficial dentro de la conversación · Acceso desde toda la academia: barra sup · Riso presenta las recomendaciones automá

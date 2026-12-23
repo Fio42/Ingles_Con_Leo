@@ -170,6 +170,12 @@ let ok = 0, fail = 0; async function test(n, fn) { try { await fn(); ok++; conso
     assert.strictEqual(await page.$('text=Tengo una duda de inglés'), null);
     await ctx.close();
   });
+  await test('una respuesta que no cabe se ve desde su comienzo, no desde el final', async () => {
+    const { page, ctx } = await abrirPagina('/con.html', true); await page.setViewportSize({ width: 360, height: 430 });
+    await page.click('#v2Help'); await page.waitForTimeout(500); await pregunta(page, '¿Cuánto cuesta la membresía?'); await page.waitForTimeout(700);
+    const g = await page.evaluate(() => { const c = document.querySelector('.rsa__msgs'), m = [...c.querySelectorAll('.rsa-m--ri:not(.rsa-m--ops)')].pop(); return { arriba: m.getBoundingClientRect().top - c.getBoundingClientRect().top, cabe: m.offsetHeight < c.clientHeight, alto: c.clientHeight }; });
+    assert.ok(!g.cabe && g.arriba >= -6 && g.arriba < g.alto, JSON.stringify(g)); await ctx.close();
+  });
   await test('sin errores de JavaScript', async () => { assert.deepStrictEqual(errores, []); });
   await browser.close(); srv.close(); console.log('\n' + ok + ' ok, ' + fail + ' fallos'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
