@@ -36,7 +36,7 @@ Cada capa nueva va dentro de `prueba()`: si falla o no carga, las demás siguen.
 
 Los archivos «Generado por…» no se editan a mano. `riso/riso-guia.js` y `riso/tutor/riso-tutor.js` tienen copia en el servidor: si cambian, correr `tools/riso/verificar-paridad.js` y desplegar `leo-ai`. Los demás no necesitan desplegar nada.
 
-Al cambiar cualquier archivo de Riso, subir `RISO_V` en `chatbot.js` y el `?v=` de `chatbot.js` en las páginas.
+Las versiones (`RISO_V` y los `?v=`) las sube `tools/publicar.js`: no se cambian a mano.
 
 ## Fichas pendientes
 Una explicación nueva no se sube al repositorio hasta que Leo la aprueba. Las pendientes están en la carpeta de Leo: `private/RISO_FICHAS_POR_APROBAR.md` (para leer) y `private/riso-pendiente/` (listas para agregar).
@@ -60,8 +60,11 @@ node tools/tests/riso-pantallas.e2e.js       # celular, computadora, claro, oscu
 ```
 Las baterías 52, 54, 55, 57 y 59 ya se usaron para corregir: sirven para detectar retrocesos, no para medir cuánto sabe Riso. Para medirlo hay que escribir preguntas nuevas y anotar la primera corrida, o usar las preguntas reales sin respuesta.
 
-## Mejora de cada semana
-1. El reporte ejecutivo de los lunes ya trae las cifras de Riso (2b) y las preguntas sin respuesta con una propuesta (2c). `tools/riso/mejora_semanal.sql` (solo lectura) da lo mismo en una consulta, para mirarlo cualquier otro día.
-2. Probar cada pregunta sin respuesta con el motor actual. Las que ya responde bien se marcan `revisada`.
-3. De las que quedan, agregar las que sean de inglés o de la academia, en el archivo de la tabla, y sumarlas (reescritas, nunca el texto literal de un alumno) a una batería.
-4. Los temas con votos negativos o reportes se revisan antes de agregar temas nuevos.
+## Agregar conocimiento, en corto
+1. Qué falta: bloque «5 RISO» de `tools/metricas/consultas.sql` (preguntas sin respuesta y comprobación de 0 IA sin membresía). Votos negativos y reportes: `tools/riso/mejora_semanal.sql`. El reporte del lunes ya trae lo mismo.
+2. Probar cada pregunta con el motor actual. Las que ya responde bien se marcan `revisada`; las de otro tema se dejan.
+3. ¿Ya lo explica una clase o un artículo? Se enlaza en `conceptos.js` (campo `sitio`). ¿Es una explicación nueva? Ficha para Leo y esperar su aprobación.
+4. `node tools/riso/actualizar.js` (índices, novedades y pruebas rápidas). Sumar la pregunta, reescrita y nunca literal, a una batería.
+5. `node tools/tests/riso-rapido.js todas --breve`: debe decir «Llamadas a IA: 0» y no bajar del total anterior (23 dic: 2.224 de 2.291).
+6. `node tools/publicar.js` (simula) y `node tools/publicar.js publicar "qué cambia"`.
+La práctica siempre es la del sitio: Riso no tiene ejercicios propios.

@@ -70,7 +70,7 @@ const BASE = { miembro: true, tipo: 'choice', item: ITEM, mine: 'are', right: 'i
   });
   // 3) Interfaz real en el navegador.
   let chromium; try{ chromium = require('playwright').chromium; }catch(e){ console.log('  (sin playwright: se omite la parte visual)'); return fin(); }
-  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : fs.existsSync('/usr/bin/google-chrome') ? { executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] } : {});
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
   async function montar(respuestas){

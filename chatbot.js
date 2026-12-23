@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261223b';
+  var RISO_V = '20261223c';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1980,7 +1980,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
         var rec = t ? S.recomendar(t, plan) : null, pr = rec && (rec.links || []).filter(function(l){ return /practica|plan-estudio/.test(l.href || ''); })[0];
         var ofrecer = plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
         var ns = S.noSe({ plan:plan, ingles:true, texto:r.texto, practica:pr ? { label:pr.label, href:pr.href } : null, ofrecerMembresia:ofrecer });
-        S.registrarSinRespuesta(q0, plan, 'ingles');
+        anotarNose(q0, plan, 'ingles');
         return { tipo:'nose', texto:ns.texto, links:ns.links, ingles:true, intencion:'tiempo-pendiente' };
       }
       var res = { tipo:'tutor', r:r, intencion:'tiempo', tiempoCtx:{ tiempo:r.tiempo, pide:r.pide || null, verbo:r.verbo || null, usados:r.usados || (r.ej || []).map(function(e){ return e[0]; }) } };
@@ -2216,6 +2216,10 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
       return res;
     }
     function textoDe(res){ return res.tipo === 'nodo' ? window.LeoBotAPI.textoNodo(res.nodo) : ((res.r && res.r.texto) || res.texto || ''); }
+    /* Una pregunta sin respuesta se guarda una sola vez, con las palabras del alumno y solo si al final no hubo respuesta: los
+       intentos internos de otra forma de decirla no se registran (23 dic 2026). */
+    var noseAnotado = null;
+    function anotarNose(q, plan, tipo){ noseAnotado = { q:q, plan:plan, tipo:tipo }; }
     // Primera lectura; si no sale nada útil, la misma pregunta dicha de otra forma. Un trozo de clase que no habla de lo preguntado no se muestra.
     function responderAfinado(q0){
       var CH = window.RisoCharla, mala = function(r, q){ return !r || r.tipo === 'nose' || r.intencion === 'buscar' || /^No tengo «/.test((r.r && r.r.texto) || '') || (r.tipo === 'tutor' && r.r && r.r.tipo !== 'faq' && (r.clase || r.intencion === 'sitio' || /^En la clase/.test(r.r.texto || '')) && !!prueba(function(){ return CH.ajena(q, (r.r && r.r.texto || '') + ' ' + ((r.r && r.r.ej) || []).map(function(e){ return e && e[0]; }).concat([r.r && r.r.titulo, r.r && r.r.ref, r.r && r.r.refTexto, r.temaObj && r.temaObj.l], (r.links || []).map(function(l){ return l.label; })).join(' ').replace(/-/g, ' ')); })) || (r.tipo === 'nodo' && /^practice_/.test(r.nodo || '') && /\b(explica\w*|teoria|que es)\b/.test(q)); };
@@ -2224,11 +2228,13 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
         var L = prueba(function(){ return CH.otraForma(q0); }) || [];
         return L.reduce(function(p, q){ return p.then(function(ya){ return ya || responderMotor(q).then(function(r){ return mala(r, q) || r.tipo === 'texto' || r.tipo === 'nodo' ? null : r; }); }); }, Promise.resolve(null)).then(function(r){
           if(r) return r; if(r0 && (r0.tipo === 'nose' || r0.intencion === 'buscar' || /^No tengo «/.test((r0.r && r0.r.texto) || ''))) return r0;
-          return responderMotor('zzqx').then(function(no){ return no && no.tipo === 'nose' ? no : r0; });   // mejor decir que no lo sabe que mostrar otro tema
+          var pl = accountPlan(), ns = window.RisoSaber.noSe({ plan:pl, ingles:true }); anotarNose(q0, pl, 'ingles');   // mejor decir que no lo sabe que mostrar otro tema
+          return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:true };
         });
       });
     }
     function responderLocal(q0){
+      noseAnotado = null;
       return cargarMotor().then(function(){
         var CH = window.RisoCharla, CPc = window.RisoComprende, m = memoria(), RTc = window.RisoTutor && window.RisoTutor._int;
         if(!CH || !m || !RTc || RTc.tienePII(q0) || (CPc && CPc.seguridad(q0))) return responderMotor(q0);
@@ -2252,7 +2258,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
           var corto = function(t){ return CH._int.breve(t)[0]; }, ra = a.r || {}, rb = b.r || {};
           return { tipo:'tutor', r:{ texto:'1. ' + corto(textoDe(a)) + '\n2. ' + corto(textoDe(b)), ej:(ra.ej || []).slice(0, 1).concat((rb.ej || []).slice(0, 1)), tipo:'charla' }, links:(a.links || []).slice(0, 1).concat((b.links || []).slice(0, 1)), intencion:'charla-dos', comprende:true, comp:b.comp || null, temaObj:b.temaObj || a.temaObj || null };
         }); });
-      }).then(function(res){ if(res && window.RisoCharla && memo) prueba(function(){ window.RisoCharla.despues(memo, window.RisoCharla.revisar(res)); }); if(res && !res.pregunta) res.pregunta = q0; return res; });
+      }).then(function(res){ if(res && window.RisoCharla && memo) prueba(function(){ window.RisoCharla.despues(memo, window.RisoCharla.revisar(res)); }); if(res && (res.tipo === 'nose' || /^No tengo «/.test((res.r && res.r.texto) || '')) && noseAnotado && window.RisoSaber) window.RisoSaber.registrarSinRespuesta(q0, noseAnotado.plan, noseAnotado.tipo); noseAnotado = null; if(res && !res.pregunta) res.pregunta = q0; return res; });
     }
     function responderMotor(q0){
       return cargarMotor().then(function(){
@@ -2326,7 +2332,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
         if(!falta) return res;
         var plan = accountPlan(), ofrecer = plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
         var ns = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofrecer });
-        S.registrarSinRespuesta(q0, plan, 'ingles');
+        anotarNose(q0, plan, 'ingles');
         return { tipo:'nose', texto:ns.texto, links:ns.links, ingles:true, intencion:'sin-certeza' };
       }catch(e){ return res; }
     }
@@ -2545,13 +2551,13 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
           if(fs1) return { tipo:'tutor', r:fs1, palabra:fs1.palabra };
           // Frases sencillas español ↔ inglés con reglas (riso/riso-traductor.js, sin IA): solo si todo es seguro.
           var trd = pii || !window.RisoTraductor ? null : window.RisoTraductor.responder(q0);
-          if(trd && trd.noSe && !trd.frase){ var ofT = plan !== 'miembro' && !membresiaOfrecida; if(ofT) membresiaOfrecida = true; var nsT = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofT }); S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'nose', texto:nsT.texto, links:nsT.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
+          if(trd && trd.noSe && !trd.frase){ var ofT = plan !== 'miembro' && !membresiaOfrecida; if(ofT) membresiaOfrecida = true; var nsT = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofT }); anotarNose(q0, plan, 'ingles'); return { tipo:'nose', texto:nsT.texto, links:nsT.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
           if(trd && !trd.noSe){ var tTr = trd.tema && K.temas ? K.temas.filter(function(x){ return x.id === trd.tema; })[0] : null; var rTr = { tipo:'tutor', r:{ texto:trd.texto, ej:trd.ej, tipo:'traduccion', tema:trd.tema || null }, palabra:trd.palabra || null, intencion:'traduccion' }; return tTr ? conTema(rTr, tTr, plan) : rTr; }
           // Una frase con un verbo conjugado («juega muy bien») no se traduce palabra por palabra: el «por partes» enseñaría algo falso.
           var conVerbo = trd && trd.noSe && trd.frase && window.RisoTraductor.tieneVerbo && (function(){ var mF = /[«"“]([^»"”]+)[»"”]/.exec(q0); return window.RisoTraductor.tieneVerbo(mF ? mF[1] : S._int.norm(q0).replace(/^(como se dice|como digo|traduce|traduceme)\s+/, '')); })();
-          if(conVerbo){ var ofV = plan !== 'miembro' && !membresiaOfrecida; if(ofV) membresiaOfrecida = true; var nsV = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofV }); S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'nose', texto:nsV.texto, links:nsV.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
+          if(conVerbo){ var ofV = plan !== 'miembro' && !membresiaOfrecida; if(ofV) membresiaOfrecida = true; var nsV = S.noSe({ plan:plan, ingles:true, ofrecerMembresia:ofV }); anotarNose(q0, plan, 'ingles'); return { tipo:'nose', texto:nsV.texto, links:nsV.links, ingles:true, intencion:'traduccion-sin-certeza' }; }
           var pp = pii || !S.porPartes ? null : S.porPartes(q);
-          if(pp){ S.registrarSinRespuesta(q0, plan, 'ingles'); return { tipo:'tutor', r:pp }; }   // pista honesta; la frase completa se anota para aprenderla
+          if(pp){ anotarNose(q0, plan, 'ingles'); return { tipo:'tutor', r:pp }; }   // pista honesta; la frase completa se anota para aprenderla
           // Pronunciación y explicaciones: las fichas revisadas de Riso con un umbral más flexible (sin IA).
           var fq = pii || !/^(pronunciacion|explicacion|otra)$/.test(it.tipo) ? null : R.capaFaq(q, K, 0.45);
           if(fq) return conTema({ tipo:'tutor', r:fq }, t, plan);
@@ -2576,12 +2582,12 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
           var guia = null; try{ guia = R.capaBusqueda(q, K); }catch(e){}
           var pg = !ingles && !pii && S.buscarPaginas ? S.buscarPaginas(q, plan, 0.75, 3) : [];
           if(pg.length){
-            S.registrarSinRespuesta(q0, plan, 'academia');
+            anotarNose(q0, plan, 'academia');
             return { tipo:'tema', texto:'No tengo una respuesta exacta para eso, pero esto del sitio te puede servir:', links:pg.map(function(d){ return { label:d.t + (d.nota ? ' (' + d.nota + ')' : ''), href:d.u }; }), intencion:'buscar' };
           }
           var ofrecer = ingles && plan !== 'miembro' && !membresiaOfrecida; if(ofrecer) membresiaOfrecida = true;
           var ns = S.noSe({ plan:plan, ingles:ingles, guia:guia, ofrecerMembresia:ofrecer });
-          S.registrarSinRespuesta(q0, plan, ingles ? 'ingles' : 'academia');
+          anotarNose(q0, plan, ingles ? 'ingles' : 'academia');
           return { tipo:'nose', texto:ns.texto, links:ns.links, soporte:ns.soporte, ingles:ingles };
           }
         });
