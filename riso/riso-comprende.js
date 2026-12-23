@@ -311,6 +311,7 @@
     var U = root.RISO_USOS; if (!U) return null; var out = function (t, en, es, tema) { return { r: { texto: t, ej: [[en, es]], tipo: 'uso', tema: tema || null }, est: { frase: en } }; }, i, x;
     var d = /\b(?:diferencia entre|en vez de)?\s*(.+?) (?:y|o|vs|and) (?:(?:cuando|diferencia entre)(?: usar| uso| digo| va| pongo)? )?(.+?)$/.exec(n.replace(/^(?:no (?:se|entiendo)|dime|explicame) /, '').replace(/^.*?\bdiferencia entre /, '').replace(/^(?:cuando|como) (?:se )?(?:uso|usar|usa|digo|dice|va|pongo) /, '').replace(/ cual es la diferencia$| cuando (?:uso|usar) cada un[oa]$| en ingles$/, ''));
     if (d) for (i = 0; i < U.DIF.length; i++) { x = U.DIF[i]; var a = low(x[0]), b = low(x[1]), p = d[1].trim(), q = d[2].trim(); if ((a === p && b === q) || (a === q && b === p)) return out(x[2], x[3], x[4]); }
+    var solo = /^(either|neither|both)$/.exec(n); if (solo) n = 'cuando uso ' + n;
     var m = PIDE_USO.exec(n), w = m && (m[1] || m[2] || m[3] || '').replace(/\?/g, '').trim(); if (w) { w = w.replace(/^to be /, 'be ').replace(/ (?:y|and) (?:para que|como|cuando).*$/, ''); for (i = 0; i < U.USO.length; i++) if (low(U.USO[i][0]) === w && !(/^(?:que significa|que quiere)/.test(n) && /^(to|of|by|on|at|in|up|off)$/.test(w))) return out(U.USO[i][1], U.USO[i][2], U.USO[i][3]); }
     if (/\b(curso|practicar|ejercicios|como se dice|corrig\w*|articulos? sobre)\b/.test(n)) return null;
     var L = U.TEMA.concat(U.LISTA); for (i = 0; i < L.length; i++) if (L[i][0].test(n)) return out(L[i][1], L[i][2], L[i][3], L[i][4]);

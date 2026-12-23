@@ -6,7 +6,7 @@ Un solo motor para todas las cuentas. Visitantes y cuentas gratis nunca llaman a
 Va encima de todo lo demás y nunca lo reemplaza: si no reconoce la pregunta, sigue el motor.
 - Memoria corta de la pestaña (`memo` en `chatbot.js`): últimos temas, oraciones, ejemplos mostrados, práctica abierta y oficio del alumno. No se guarda ni se envía; se borra al reiniciar o cambiar de cuenta.
 - Analiza una oración, la pasa a pasiva o a plural, dice qué tipo de palabra es, arma ejemplos con el oficio del alumno y parte dos dudas en dos respuestas.
-- Mini práctica con comprobación (`crear`, `comprobar`). Sin membresía son 3 al día (`CHARLA_GRATIS` en `chatbot.js`), para no saltarse el límite de la práctica gratis.
+- Riso no tiene ejercicios propios ni límites aparte (decisión de Leo, 22 dic 2026). Si alguien quiere practicar, `pidePractica` reconoce el tema y `practicarEnElSitio` (`chatbot.js`) lo lleva a los ejercicios, la clase y el curso que ya existen.
 - Respuesta breve primero; el resto sale con «dime más».
 - `otraForma` y `ajena`: si la primera lectura no sirve, prueba la pregunta dicha de otra manera; un trozo de clase que no habla de lo preguntado no se muestra.
 
@@ -47,7 +47,7 @@ En la práctica, invitados y cuentas gratis ven «Pregúntale a Riso por esta pr
 ## Pruebas antes de publicar
 ```
 node tools/tests/riso-comprende.test.js      # estructura, conceptos, usos, perfiles y límites
-node tools/tests/riso-charla.test.js         # ejercicios, pasiva, plural y memoria
+node tools/tests/riso-charla.test.js         # práctica, pasiva, plural, fichas y memoria
 node tools/tests/riso-gramatica.test.js      # 0 errores inventados en las frases correctas del sitio
 node tools/tests/riso-rapido.js todas        # las 60 baterías; también --perfil gratis | miembro
 node tools/tests/riso-rapido.js obligatoria53

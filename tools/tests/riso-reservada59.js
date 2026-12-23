@@ -1,5 +1,6 @@
 /* Batería 59 RESERVADA (22 dic 2026, tarde). Escrita ANTES de la segunda etapa del motor y corrida una sola vez al final (huella SHA-256
    en el informe). [categoría, pregunta o conversación, comprobación, tipo]. tipo 'r' responde bien · 'no' reconoce el límite. */
+// 22 dic, después de medir: Leo decidió que Riso no tenga ejercicios propios. Las de «practica» ahora esperan que lleve a los ejercicios del sitio.
 module.exports = [
   // Lenguaje informal y mal escrito
   ['informal', 'oye y ese do pa que sirve', /auxiliar|pregunt|do se usa|hacer/i, 'r'],
@@ -79,9 +80,9 @@ module.exports = [
   ['traducir', 'como digo buenas noches al despedirme', /good night/i, 'r'],
   ['traducir', 'sinonimo de happy', /glad|cheerful|pleased/i, 'r'],
   // Pedir práctica
-  ['practica', 'hazme una pregunta para practicar el pasado', /\?|___/, 'r'],
-  ['practica', 'ponme un ejercicio de do y does', /___|\?/, 'r'],
-  ['practica', ['ponme un ejercicio de is y are', 'no se'], /is|are/i, 'r'],
+  ['practica', 'hazme una pregunta para practicar el pasado', /practic/i, 'r'],
+  ['practica', 'ponme un ejercicio de do y does', /practic/i, 'r'],
+  ['practica', 'ponme un ejercicio de is y are', /practic/i, 'r'],
   ['practica', 'un dialogo corto en un restaurante', /[A-Z][^.?!]*[.?!]/, 'r'],
   // Conversaciones
   ['memoria', ['conjuga go en pasado simple', 'y con she?'], /went/i, 'r'],

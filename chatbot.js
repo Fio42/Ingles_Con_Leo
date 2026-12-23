@@ -35,7 +35,7 @@
 
   /* Carpeta desde donde se cargó este archivo: el motor de Riso (riso/...) se pide relativo a ella. */
   var SCRIPT_BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/chatbot\.js(\?.*)?$/, '') : ''; }catch(e){ return ''; } })();
-  var RISO_V = '20261222tb';
+  var RISO_V = '20261223a';
 
   var HIDDEN_KEY = 'leobot_hidden_v1';
   /* Usa sessionStorage: se resetea cada vez que se abre una pestaña/sesión
@@ -1931,19 +1931,27 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
       }catch(e){}
       return null;
     }
-    function practicaPedida(q, n, plan, S, K){
-      if(!PIDE_PRACTICA.test(n) || ES_QUEJA.test(n) || /^(?:y )?(como se (dice|escribe|pronuncia)|que significa|traduce|traduccion de|significado de)\b/.test(n)) return null;
-      var t = S.temaDe ? S.temaDe(q, K) : null, miembro = plan === 'miembro';
-      if(!t) t = temaDeCursoNombrado(n, K);
-      if(t){
-        var rec = S.recomendar(t, plan); if(!rec) return null;
+    // Practicar un tema es ir a sus ejercicios, su clase y su curso en la academia: Riso no crea ejercicios propios.
+    function practicaDeTema(t, n, plan, S){
+        var miembro = plan === 'miembro', rec = S.recomendar(t, plan); if(!rec) return null;
         var termino = /\b(termin|acab|complet|aprob)\w*\b/.test(n), sig = termino ? siguienteCurso(t) : null, links = rec.links.slice();
         var texto = (termino ? '¡Felicidades por terminar ' + (t.c ? 'el curso de «' + t.c[1] + '»' : '«' + t.l + '»') + '! ' : '') +
           (links.some(function(l){ return /practica\.html/.test(l.href || ''); }) ? 'Para seguir practicando «' + t.l + '», el primer botón te lleva a ejercicios solo de ese tema' + (miembro ? ', sin límite' : '') + '. También tienes la clase para repasar.'
             : 'Para seguir con «' + t.l + '», aquí tienes ' + (links.some(function(l){ return /academia/.test(l.href || ''); }) ? 'el curso y la clase del Profe Leo.' : 'la clase del Profe Leo para repasarlo.'));
         if(sig){ texto += ' Y cuando quieras avanzar, el siguiente curso de la ruta es «' + sig[1] + '».'; links.push({ label:'Siguiente curso: ' + sig[1], href:'academia.html#/curso/' + sig[0] }); }
         return { tipo:'tema', texto:texto, links:links, temaObj:t, intencion:'practicar-tema' };
-      }
+    }
+    function practicarEnElSitio(id){
+      var K = window.RISO_CONOCIMIENTO || {}, plan = accountPlan(), t = id ? (K.temas || []).filter(function(x){ return x.id === id; })[0] : null, r = t && window.RisoSaber ? prueba(function(){ return practicaDeTema(t, '', plan, window.RisoSaber); }) : null;
+      if(r) return Promise.resolve(r);
+      var gen = { tipo:'tema', texto:'Para practicar, los ejercicios de la academia te corrigen y te explican cada respuesta.' + (plan === 'visitante' ? ' Con una cuenta gratis, además, guardas tu avance.' : '') + ' Si me dices el tema, te llevo directo.', links:[{ label:plan === 'miembro' ? 'Ir a practicar' : 'Practicar gratis', href:'practica.html', practica:true }], intencion:'practicar-tema' };
+      return plan === 'visitante' ? Promise.resolve(gen) : responderMotor('que practico hoy').then(function(x){ return x && x.personal ? x : gen; });
+    }
+    function practicaPedida(q, n, plan, S, K){
+      if(!PIDE_PRACTICA.test(n) || ES_QUEJA.test(n) || /^(?:y )?(como se (dice|escribe|pronuncia)|que significa|traduce|traduccion de|significado de)\b/.test(n)) return null;
+      var t = S.temaDe ? S.temaDe(q, K) : null, miembro = plan === 'miembro';
+      if(!t) t = temaDeCursoNombrado(n, K);
+      if(t) return practicaDeTema(t, n, plan, S);
       if(!/\b(quiero|quisiera|necesito|seguir|sigo|mas|llevame|donde)\b/.test(n)) return null;   // «¿tienen ejercicios de listening?» es una pregunta de cómo funciona, no un pedido
       for(var i = 0; i < SKILL_PEDIDA.length; i++){
         var sp = SKILL_PEDIDA[i]; if(!sp[0].test(n)) continue;
@@ -2197,22 +2205,14 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
       }).catch(function(){ return false; });
     }
     var ultimaQ = '';
-    /* La conversación (riso/riso-charla.js, 22 dic 2026): memoria corta de esta pestaña, análisis de oraciones, mini práctica, volver a un
+    /* La conversación (riso/riso-charla.js, 22 dic 2026): memoria corta de esta pestaña, análisis de oraciones, volver a un
        tema, dos dudas en un mensaje y respuestas breves que se amplían si las piden. Si ese archivo no carga, responde el motor de siempre. */
     var memo = null;
     function memoria(){ var CH = window.RisoCharla; if(!memo && CH){ memo = CH.nueva(); memo.semilla = Math.floor(Date.now() / 1000) % 97; } return memo; }
-    /* La mini práctica del chat es una muestra: 3 al día sin membresía, para no saltarse el límite de la práctica gratis (decisión de Leo). */
-    var CHARLA_GRATIS = 3;
-    function cupoCharla(){
-      if(accountPlan() === 'miembro' || window.LeoBotAPI.pruebaSinCupo) return true;
-      var k = 'riso.charla.' + new Date().toDateString(), u = 0; try{ u = +localStorage.getItem(k) || 0; if(u < CHARLA_GRATIS){ Object.keys(localStorage).forEach(function(y){ if(y.indexOf('riso.charla.') === 0 && y !== k) localStorage.removeItem(y); }); localStorage.setItem(k, u + 1); } }catch(e){ return true; }
-      return u < CHARLA_GRATIS;
-    }
     function deCharla(x){
-      if(x.r.practica && x.nueva && !cupoCharla()){ if(memo){ memo.practica = null; memo.otro = null; } return { tipo:'tutor', r:{ texto:'Por hoy ya hicimos los ' + CHARLA_GRATIS + ' ejercicios del chat. Puedes seguir en la práctica gratis, que además guarda tu avance si tienes cuenta, o preguntarme cualquier duda.', ej:[], tipo:'charla' }, links:[{ label:'Practicar gratis', href:'practica.html', practica:true }], intencion:'charla-limite', comprende:true, mantener:true }; }
-      var r = x.r, res = { tipo:'tutor', r:r, intencion:'charla' + (r.practica || r.otro ? '-practica' : ''), comprende:true, comp:x.est || null, seguimiento:true };
+      var r = x.r, res = { tipo:'tutor', r:r, intencion:'charla', comprende:true, comp:x.est || null, seguimiento:true };
       var t = r.tema ? ((window.RISO_CONOCIMIENTO || {}).temas || []).filter(function(y){ return y.id === r.tema; })[0] : null; if(t) res = conTema(res, t, accountPlan());
-      if(r.sitio) res.links = [{ label:'Practicar gratis', href:'practica.html', practica:true }]; if(r.articulo) res.links = [{ label:'Clase: ' + r.articuloTitulo, href:r.articulo }];
+      if(r.articulo) res.links = [{ label:'Clase: ' + r.articuloTitulo, href:r.articulo }];
       return res;
     }
     function textoDe(res){ return res.tipo === 'nodo' ? window.LeoBotAPI.textoNodo(res.nodo) : ((res.r && res.r.texto) || res.texto || ''); }
@@ -2242,12 +2242,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
         if(x.r) return deCharla(x);
         if(x.dialogo) return cargarGuia().then(function(){ var d = prueba(function(){ return CH.dialogo(x.dialogo); }); return d ? deCharla(d) : responderMotor(q0); });
         if(x.conversacion) return cargarGuia().then(function(ok){ return ok ? { tipo:'conversacion', guion:x.conversacion, intencion:'conversacion' } : responderMotor(q0); });
-        // Ejercicio con lo que de verdad ha fallado (perfil de los últimos 30 días). Sin datos suficientes, lo dice.
-        if(x.misErrores) return cargarGuia().then(function(){ return datosGuia(); }).then(function(d){
-          var difs = (d && d.perfil && d.perfil.difficulties) || [], k = null, D = null; difs.some(function(y){ if(y.fails >= 2){ k = CH.practicaDe({ tema:y.tema }); if(k){ D = y; return true; } } return false; });
-          var ab = k && prueba(function(){ return CH.abrir(m, k, 'De «' + (D.label || D.tema) + '» fallaste ' + D.fails + ' de ' + D.answers + ' respuestas en los últimos 30 días. '); });
-          return ab ? Object.assign(deCharla(ab), { personal:true }) : responderMotor('en que me equivoco mas');
-        });
+        if('practicar' in x) return practicarEnElSitio(x.practicar);   // Riso no tiene ejercicios propios: lleva a los que ya existen
         if(x.rehacer) return responderMotor(x.rehacer).then(function(res){ if(res && res.tipo === 'nose') return x.prefijo ? res : responderMotor(q0); if(res && x.prefijo){ if(res.r) res.r.texto = x.prefijo + res.r.texto; else if(res.texto) res.texto = x.prefijo + res.texto; } if(res) res.pregunta = x.rehacer; return res; });
         var una = function(q){ var y = prueba(function(){ return CH.antes(q, CH.nueva(), null); }); return y && y.r ? Promise.resolve(deCharla(y)) : responderAfinado(y && y.rehacer || q); };
         return una(x.dos[0]).then(function(a){ return una(x.dos[1]).then(function(b){
@@ -2783,28 +2778,25 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
       if(res.tipo === 'repaso'){ correrRepaso(); return; }
       var inv = invitacion(res);
       if(res.tipo === 'tutor'){
-        var burbuja = addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : '')); if(!res.r.practica && !res.r.otro) ofrecerVoto(burbuja, res);
+        var burbuja = addBotBubble(htmlTutor(res.r) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : '')); ofrecerVoto(burbuja, res);
         ofrecerGuardarPalabra(res);
         var op = enlaces(res.links);
         var dicho = res.hablar || (res.palabra && res.palabra.en) || (/se dice «([^»]{1,60})»/.exec(res.r.texto || '') || [])[1] || (res.r.tipo === 'libro' ? res.r.correcta : null);
         if(dicho && /^[A-Za-z0-9 ,.'’?!$%-]+$/.test(dicho) && puedeHablar()) op.unshift({ label:'🔊 Escuchar', hablar:dicho });
         if(dicho && /^[A-Za-z0-9 ,.'’?!-]+$/.test(dicho) && dicho.split(' ').length <= 12 && pronunciarActivo()) op.splice(puedeHablar() ? 1 : 0, 0, { label:'🎤 Dilo tú', pronunciar:dicho });
         if(res.r.ref && !op.some(function(o){ return o.href === res.r.ref; })) op.unshift({ label:(res.r.refTexto || 'Ver la guía') + ' →', href:res.r.ref });
-        if(res.r.opciones) op = res.r.opciones.map(function(o){ return { label:o, enviar:o }; });   // mini práctica: se responde tocando
         if(res.r.acciones && res.r.acciones.length) op = res.r.acciones.slice();
-        if(res.r.otro) op.unshift({ label:'Otro ejercicio', enviar:'otro' });
         if(res.r.hayMas) op.unshift({ label:'Dime más', enviar:'dime más' });
         if(res.mas && res.mas.length) op.push({ label:'Otro ejemplo', enviar:'otro ejemplo' });
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); op.unshift(inv.op); }
         if(res.palabra && (res.r.tipo === 'diccionario' || res.r.tipo === 'significado')) op.push({ label:'Practicar vocabulario gratis →', href:'practica.html?skill=vocabulary' });
         op = primeroPractica(op, res);
-        renderOptions('chat', (res.r.practica || (res.r.tipo === 'charla' && op.length) ? op : op.concat(sugerencias())).slice(0, 4));
+        renderOptions('chat', ((res.r.tipo === 'charla' && op.length) ? op : op.concat(sugerencias())).slice(0, 4));
         return;
       }
       if(res.tipo === 'tema'){
         ofrecerVoto(addBotBubble(escapeHtmlLite(res.texto) + (res.cierre ? '<br><br>' + escapeHtmlLite(res.cierre) : '')), res);
         var opt = primeroPractica(enlaces(res.links), res);
-        if(res.otro) opt.unshift({ label:'Probar con uno parecido', enviar:'otro ejercicio' });
         if(inv){ addBotBubble(escapeHtmlLite(inv.texto)); opt.unshift(inv.op); }
         renderOptions('chat', opt.slice(0, 4));
         return;
@@ -2912,7 +2904,7 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
           var r = res.r || {}, links = (res.links || []).slice(0, 3);
           return { texto:(r.texto || res.texto) + (res.cierre ? ' ' + res.cierre : ''), html:res.html || '', ej:(r.ej || []).slice(0, r.tipo === 'ejemplos' || (r.ej || []).length > 2 ? 5 : 2), ref:r.ref || null, refTexto:r.refTexto || (function(){ var g = /^glosario\/([a-z-]+)\//.exec(r.ref || ''); return g ? 'Lee más: ' + g[1].charAt(0).toUpperCase() + g[1].slice(1).replace(/-/g, ' ') : null; })(),
             links:links.filter(function(l){ return l.href && l.href !== r.ref; }).map(function(l){ return { text:l.label, href:l.href, key:l.practica ? 'practica-tema' : null }; }),
-            nodos:links.filter(function(l){ return l.to; }).map(function(l){ return { label:l.label, nodo:l.to }; }).concat(res.tipo === 'aclarar' ? res.opciones || [] : (r.opciones || []).map(function(o){ return { label:o, enviar:o }; }).concat(r.acciones || [], r.hayMas ? [{ label:'Dime más', enviar:'dime más' }] : [], r.otro ? [{ label:'Otro ejercicio', enviar:'otro' }] : [])), tema:res.temaObj || null, intencion:intencionDe(res) };
+            nodos:links.filter(function(l){ return l.to; }).map(function(l){ return { label:l.label, nodo:l.to }; }).concat(res.tipo === 'aclarar' ? res.opciones || [] : (r.acciones || []).concat(r.hayMas ? [{ label:'Dime más', enviar:'dime más' }] : [])), tema:res.temaObj || null, intencion:intencionDe(res) };
         });
       }).catch(function(){ return null; });
     };
@@ -2951,9 +2943,8 @@ window.RisoComprende ? true : Promise.all(['riso-gramatica.js', 'tutor/conceptos
           // Lo que sigue («¿por qué?», «¿y en negativo?») se refiere a la oración ya completa.
           var entera = c.fraseCorrecta || (/_{2,}/.test(c.pregunta) ? String(c.pregunta).replace(/_{2,}/, c.correcta) : ''), CPe = window.RisoComprende;
           var compE = { frase:CPe && entera && CPe.analizar(entera) ? entera : null, porque:c.explicacion || regla || null, tema:t ? t.id : null, concepto:t && CPe ? (CPe.desdeTema(t.id) || {}).concepto || null : null, ej:0 };
-          var mx = memoria(), queP = mx && window.RisoCharla && t ? prueba(function(){ return window.RisoCharla.practicaDe({ tema:t.id }); }) : null; if(queP) mx.otro = queP;
           if(typing && typing.parentNode) typing.remove();
-          try{ mostrar({ tipo:'tema', texto:texto, otro:queP, links:rec ? rec.links : [], temaObj:t || null, intencion:'explicar-ejercicio', guia:true, comp:compE }); }finally{ busy = false; }
+          try{ mostrar({ tipo:'tema', texto:texto, links:rec ? rec.links : [], temaObj:t || null, intencion:'explicar-ejercicio', guia:true, comp:compE }); }finally{ busy = false; }
         }, function(){ if(typing && typing.parentNode) typing.remove(); busy = false; });
       }catch(e){ busy = false; }
     };

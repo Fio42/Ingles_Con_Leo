@@ -211,23 +211,18 @@ async function test(n, fn) { try { await fn(); ok++; console.log('  ok   ' + n);
     await ctx.close();
   });
   // ---- La conversación (riso/riso-charla.js, 22 dic 2026) ----
-  await test('charla: mini práctica con botones, comprobación y otro ejercicio', async () => {
-    const { ctx, page, errores } = await abrir('visitante');
-    let r = await preguntar(page, 'ponme un ejercicio de was y were'); assert.deepStrictEqual(r.opciones.slice(0, 2), ['was', 'were'], r.opciones.join(' / ')); assert.ok(/___/.test(r.texto), r.texto); sinGuion(r);
-    await page.click('#leobotOptions .leobot-opt-btn >> nth=0'); await page.waitForFunction(() => /¡(Bien|Eso es|Correcto)!|Casi\. Va/.test(document.getElementById('leobotBody').textContent), null, { timeout: 5000 });
-    await page.waitForFunction(() => /Otro ejercicio/.test(document.getElementById('leobotOptions').textContent)); await page.click('#leobotOptions .leobot-opt-btn >> text=Otro ejercicio');
-    await page.waitForFunction(() => (document.getElementById('leobotBody').textContent.match(/___/g) || []).length >= 2, null, { timeout: 5000 });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepStrictEqual(errores, []); await ctx.close();
+  await test('charla: practicar lleva a los ejercicios del sitio, sin ejercicios propios ni cupo', async () => {
+    for (const cuenta of ['visitante', 'gratis']) {
+      const { ctx, page, errores } = await abrir(cuenta); let r;
+      for (let i = 0; i < 5; i++) r = await preguntar(page, 'ponme un ejercicio de was y were');
+      assert.ok(!/___|ya hicimos/.test(r.texto) && /practicando «Was y were»/.test(r.texto) && !/sin límite/.test(r.texto), r.texto); assert.ok(r.opciones.some(o => /Practicar/.test(o)), r.opciones.join(' / '));
+      r = await preguntar(page, 'was'); assert.ok(!/^Casi|¡Bien/.test(r.texto), r.texto);
+      assert.ok(await page.evaluate(() => !Object.keys(localStorage).some(k => k.indexOf('riso.charla') === 0))); assert.deepStrictEqual(errores, []); await ctx.close();
+    }
   });
-  await test('charla: sin membresía, 3 ejercicios del chat al día; las preguntas siguen sin límite', async () => {
-    const { ctx, page, errores } = await abrir('visitante'); let r;
-    for (let i = 0; i < 3; i++) { r = await preguntar(page, 'ponme un ejercicio de presente simple'); assert.ok(/___/.test(r.texto), i + ' ' + r.texto); }
-    r = await preguntar(page, 'ponme otro ejercicio de presente simple'); assert.ok(/ya hicimos los 3/.test(r.texto) && r.opciones.some(o => /Practicar gratis/.test(o)), r.texto); r = await preguntar(page, 'cuando uso do y does'); assert.ok(/does/i.test(r.texto));
-    assert.deepStrictEqual(errores, []); await ctx.close();
-  });
-  await test('charla: ejercicio según los errores reales; sin datos no los inventa', async () => {
+  await test('charla: los errores reales llevan a su práctica; sin datos no los inventa', async () => {
     let { ctx, page, errores } = await abrir('gratis');
-    let r = await preguntar(page, 'hazme un ejercicio de mis errores'); assert.ok(/«Do y does» fallaste 5 de 8/.test(r.texto) && /___/.test(r.texto), r.texto); assert.ok(r.opciones.indexOf('does') >= 0, r.opciones.join(' / ')); assert.deepStrictEqual(errores, []); await ctx.close();
+    let r = await preguntar(page, 'hazme un ejercicio de mis errores'); assert.ok(/Do y does/.test(r.texto) && !/___/.test(r.texto), r.texto); assert.ok(r.opciones.some(o => /Practicar|Repasar|clase/i.test(o)), r.opciones.join(' / ')); assert.deepStrictEqual(errores, []); await ctx.close();
     ({ ctx, page, errores } = await abrir('sinevidencia')); r = await preguntar(page, 'hazme un ejercicio de mis errores'); assert.ok(!/fallaste/.test(r.texto) && /no veo un tema/.test(r.texto), r.texto); await ctx.close();
   });
   await test('charla: breve primero y «dime más»; volver al tema anterior; la memoria se borra al olvidar', async () => {

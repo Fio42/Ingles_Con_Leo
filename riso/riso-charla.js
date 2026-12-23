@@ -4,7 +4,7 @@
    - Memoria corta, solo en esta pestaña: últimos temas, oraciones, ejemplos mostrados, práctica abierta y trabajo del alumno.
      No se guarda en ningún lado y se borra al reiniciar la conversación o al cambiar de cuenta.
    - Analizar una oración, pasarla a pasiva o a plural, decir qué tipo de palabra es.
-   - Mini práctica: crea la pregunta con el mismo generador de ejemplos y comprueba la respuesta.
+   - Si quiere practicar: reconoce el tema y lleva a los ejercicios y cursos que ya existen. Riso no tiene ejercicios propios.
    - Respuestas breves: lo largo se parte y el resto se da si lo piden («dime más»).
    Cómo se mantiene: tools/riso/RISO_MOTOR.md
    ========================================================= */
@@ -17,7 +17,7 @@
   function R(texto, extra) { var o = { texto: texto, ej: [], tipo: 'charla', tema: null }; for (var k in extra || {}) o[k] = extra[k]; return o; }
 
   // ---------- 1. Memoria ----------
-  function nueva() { return { pila: [], ejs: [], frases: [], practica: null, resto: null, trabajo: null, turno: 0, hechas: 0, vueltas: 0 }; }
+  function nueva() { return { pila: [], ejs: [], frases: [], resto: null, trabajo: null, turno: 0, vueltas: 0 }; }
   function anotar(m, q, res) {   // después de cada respuesta
     m.turno++; m.ultima = q; var r = res && res.r; if (!res || res.tipo === 'nose' || res.charla === 'memoria') return;
     if (r && r.lineas) m.ejs = r.lineas; else if (r && r.ej && r.ej.length) m.ejs = r.ej.slice(0, r.tipo === 'ejemplos' || r.ej.length > 2 ? 5 : 2);
@@ -78,20 +78,26 @@
   // ---------- 4. Pasiva, plural y cambio de sujeto ----------
   var OBJ = { me: 'I', him: 'he', her: 'she', us: 'we', them: 'they', it: 'it', you: 'you' }, SUJ = { i: 'me', he: 'him', she: 'her', we: 'us', they: 'them', it: 'it', you: 'you' };
   var SIN_PASIVA = /^(be|have|go|come|arrive|sleep|die|happen|live|fit|lack|cost|become|seem|look|work|run|walk|travel|swim|dance|want|like|need|rain|sit|stand|stay|fall|wait|listen|talk|smile|laugh|cry|get|let|resemble)$/;
+  // Algunos verbos no llevan objeto directo, pero con su preposición sí forman pasiva: They laughed at him, He was laughed at.
+  var CON_PREP = { laugh: 'at', look: 'at|after|for', listen: 'to', talk: 'about|to', speak: 'to|about', deal: 'with', pay: 'for', rely: 'on', think: 'about', care: 'for', ask: 'for' };
+  var DOS_USOS = /^(run|walk|work|stand|smell|sing|dance)$/;   // tienen también un uso con objeto: She runs the company
   function pasiva(f) {
     var x = CP().analizar(f), T = I(); if (!x) return null;
     var no = function (t) { return { r: R(t), est: { frase: f, verbo: x.v } }; };
     if (/ by /.test(' ' + x.r) && T.esForma(x.r.trim().split(' ')[0], 'pp') && x.v === 'be') return no('Esa oración ya está en voz pasiva: be + participio.');
-    if (SIN_PASIVA.test(x.v) || !x.r.trim()) return no('«' + cap(f.replace(/[.?!]+$/, '')) + '» no se pasa a pasiva: ' + (x.v === 'be' ? 'to be' : x.v) + ' no lleva aquí un objeto que reciba la acción.');
+    var cp = CON_PREP[x.v], mp = cp && new RegExp('^ (' + cp + ') (.+)$').exec(x.r), prep = ''; if (mp) { prep = ' ' + mp[1]; x = JSON.parse(JSON.stringify(x)); x.r = ' ' + mp[2]; }
+    var dos = DOS_USOS.test(x.v) && /^ (?:the|my|your|his|her|our|their|this|that|a|an) /.test(x.r) && !/\b(way|distance|miles?|line|hours?|day|night|while|bit|lot|race|marathon)\b/.test(x.r);
+    if (!prep && !dos && SIN_PASIVA.test(x.v) && /^ (?:in|on|at|to|for|with|from|about|into|over|by) /.test(x.r)) return no('Lo normal es no pasar esa oración a pasiva, porque ' + (x.v === 'be' ? 'to be' : x.v) + ' no lleva aquí un objeto directo. Algunos verbos con preposición sí la admiten y la conservan: They laughed at him, He was laughed at.');
+    if ((!prep && !dos && SIN_PASIVA.test(x.v)) || !x.r.trim()) return no('«' + cap(f.replace(/[.?!]+$/, '')) + '» no se pasa a pasiva: ' + (x.v === 'be' ? 'to be' : x.v) + ' no lleva aquí un objeto que reciba la acción.');
     var m = /^ (me|him|her|us|them|it|you|(?:(?:a|an|the|my|your|his|her|our|their|this|that|these|those|some|two|three|many|every) )?(?:[a-z'-]+ )??[a-z'-]+)((?: (?:in|on|at|to|for|with|from|every|yesterday|today|tomorrow|last|next|this|now|after|before|quickly|carefully|well)\b.*)?)$/i.exec(x.r); if (!m || /ly$/.test(m[1])) return null;
     var o = m[1], cola = m[2] || '', pr = OBJ[low(o)], s = pr || cap(o), ult = low(o.split(' ').pop()), pl = pr ? /^(we|they|you)$/.test(pr) : /^(these|those|many|two|three)\b/i.test(o) || /^(people|children|men|women|feet|teeth|mice)$/.test(ult) || (/[^su]s$/.test(ult) && !/^(news|glass|bus|class|dress|boss)$/.test(ult));
-    var pp = T.base(x.v).pp, y = { s: s, v: 'be', t: x.t, m: x.m, neg: x.neg, preg: false, adv: x.adv, r: ' ' + pp }; if (/^(ppc|ppastc|futc|futpc)$/.test(x.t) || x.preg) return null;
+    var pp = T.base(x.v).pp + prep, y = { s: s, v: 'be', t: x.t, m: x.m, neg: x.neg, preg: false, adv: x.adv, r: ' ' + pp }; if (/^(ppc|ppastc|futc|futpc)$/.test(x.t) || x.preg) return null;
     var be = { ps: pl ? 'are' : s === 'I' ? 'am' : 'is', past: pl || s === 'you' ? 'were' : 'was' }, h = pl || s === 'I' || s === 'you' ? 'have' : 'has', nt = x.neg, w;
     if (s === 'you') { be.ps = 'are'; }
     switch (x.t) { case 'ps': w = be.ps + (nt ? ' not' : ''); break; case 'past': w = be.past + (nt ? ' not' : ''); break; case 'pc': w = be.ps + (nt ? ' not' : '') + ' being'; break; case 'pastc': w = be.past + (nt ? ' not' : '') + ' being'; break; case 'pp': w = h + (nt ? ' not' : '') + ' been'; break; case 'ppast': w = 'had' + (nt ? ' not' : '') + ' been'; break; case 'will': w = 'will' + (nt ? ' not' : '') + ' be'; break; case 'goingto': w = be.ps + (nt ? ' not' : '') + ' going to be'; break; case 'modal': w = x.m + (nt ? (x.m === 'can' ? 'not' : ' not') : '') + ' be'; break; default: return null; }
     var ag = SUJ[low(x.s)], por = /^(they|someone|somebody|people)$/i.test(x.s) ? '' : ' by ' + (ag || x.s.replace(/^(The|My|Your|His|Her|Our|Their|A|An|This|That)\b/, function (d) { return d.toLowerCase(); }));
     var out = cap(s) + ' ' + w + (x.adv ? ' ' + x.adv : '') + ' ' + pp + por + cola + '.';
-    return { r: R('En pasiva: «' + out + '» Lo que recibía la acción (' + o + ') pasa a ser el sujeto, y el verbo queda como be + participio: ' + w + ' ' + pp + '.' + (por ? ' El by solo se deja si importa quién lo hizo.' : ''), { correcta: out, tema: 'voz-pasiva' }), est: { frase: out, verbo: x.v } };
+    return { r: R('En pasiva: «' + out + '» Lo que recibía la acción (' + o + ') pasa a ser el sujeto, y el verbo queda como be + participio: ' + w + ' ' + pp + '.' + (prep ? ' El verbo conserva su preposición: ' + pp + '.' : '') + (por ? ' El by solo se deja si importa quién lo hizo.' : ''), { correcta: out, tema: 'voz-pasiva' }), est: { frase: out, verbo: x.v } };
   }
   function plural1(w) { var t = root.RisoTutor && root.RisoTutor._int, IR = { child: 'children', person: 'people', man: 'men', woman: 'women', foot: 'feet', tooth: 'teeth', mouse: 'mice', wife: 'wives', knife: 'knives', life: 'lives', leaf: 'leaves', fish: 'fish', sheep: 'sheep' }; void t; return IR[w] || (/[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|sh|ch|x|z)$/.test(w) || /^(tomato|potato|hero)$/.test(w) ? w + 'es' : w + 's'); }
   function aPlural(f) {
@@ -102,52 +108,24 @@
     return { r: R('En plural: «' + out + '» Cambian el sujeto (' + x.s + ', ' + (/^(We|They|You)$/.test(ns) ? ns.toLowerCase() : low(ns)) + ') y el verbo, que tiene que concordar con él.', { correcta: out }), est: { frase: out, verbo: x.v, tiempo: x.t } };
   }
 
-  // ---------- 5. Mini práctica ----------
-  // Dos fuentes que se pueden comprobar: el generador de ejemplos (tiempos y auxiliares) y frases ya publicadas en el sitio a las que
-  // se les quita una palabra, solo con parejas en las que la otra opción es incorrecta.
-  var PARES = { 'much-many': [/\b(much|many)\b/i, 'much', 'many', 'Many va con lo que se cuenta y much con lo que no.', /\b(farther|further|better|more|less|older|as (?:much|many))\b/i], 'a-an': [/\b(a|an)\b/, 'a', 'an', 'An va antes de un sonido de vocal; a, antes de un sonido de consonante.'], 'is-are': [/\b(is|are)\b/i, 'is', 'are', 'Is va con he, she, it o una sola cosa; are, con you, we, they o varias.', /\b(staff|team|family|police|none|either|neither|number|if|or)\b/i], 'was-were': [/\b(was|were)\b/i, 'was', 'were', 'Was va con I, he, she, it; were, con you, we, they.', /\b(if|wish\w*|unless|whether|it (?:was|were) not|though|team|family|staff|police|none|or)\b/i], 'have-has': [/\b(have|has)\b/i, 'have', 'has', 'Has va con he, she, it; have, con I, you, we, they.', /\b(team|family|staff|police|none|or|let|make|made)\b/i], 'do-does': [/^(Do|Does)\b/, 'Do', 'Does', 'Does va con he, she, it; do, con I, you, we, they.', /[^?]$/], 'say-tell': [/\b(said|told)\b/i, 'said', 'told', 'Tell lleva la persona justo después (told me); say, no.', /\b(being|be|is|are|was|were|have|has|had) (?:said|told)\b/i], 'since-for': [/\b(since|for)\b(?= (?:\d+|two|three|four|five|ten|many|a long|monday|last|january|june|yesterday|20\d\d))/i, 'since', 'for', 'For va con una duración; since, con el momento en que empezó.'], 'this-these': [/\b(this|these)\b/i, 'this', 'these', 'This va con una cosa y these con varias.', /\bthis (?:to|with|for|in|on|at|a|again|now|before)\b|\bthis[.?!]/i] };
-  var TEMA_PAR = { 'much-many': 'much-many', 'a-an': 'a-an', 'to-be-presente': 'is-are', 'verbo-have': 'have-has', 'have-has': 'have-has', 'was-were': 'was-were', 'do-does': 'do-does', 'say-tell': 'say-tell', 'since-for': 'since-for', 'this-that-these-those': 'this-these' };
+  // ---------- 5. Quiere practicar ----------
+  // Riso no tiene ejercicios propios (decisión de Leo, 22 dic 2026): reconoce el tema y lleva a los ejercicios y cursos que ya existen.
+  // Tema del sitio según las palabras que nombra, el concepto o el tiempo verbal del que se venía hablando.
+  var PALABRAS = [['much-many', /\bmuch\b|\bmany\b/], ['a-an', /\ba (?:y|o|and) an\b|\ban\b/], ['was-were', /\bwas\b|\bwere\b/], ['do-does', /\bdo\b|\bdoes\b/], ['verbo-have', /\bhave (?:y|o|and) has\b|\bhas\b/], ['say-vs-tell', /\bsay\b|\btell\b/], ['since-for', /\bsince\b/], ['this-that', /\bthis\b|\bthese\b/], ['to-be-presente', /\bis\b|\bare\b|\bto be\b|\bam\b/], ['pasado-regulares', /\bdid\b/]];
+  var DE_CONCEPTO = { 's-tercera': 'presente-simple', 'es-ies': 'presente-simple', did: 'pasado-regulares', ing: 'presente-continuo', 'pasado-general': 'pasado-regulares', 'ed-regulares': 'pasado-regulares', 'futuro-general': 'will-going-to', participio: 'present-perfect-vs-past' };
+  var DE_TIEMPO = { ps: 'presente-simple', pc: 'presente-continuo', past: 'pasado-regulares', pastc: 'pasado-continuo', pp: 'present-perfect-vs-past', ppast: 'past-perfect', will: 'will-going-to', goingto: 'will-going-to' };
   var VERBOS = ['work', 'study', 'eat', 'go', 'buy', 'cook', 'watch', 'play', 'read', 'write', 'drink', 'take', 'travel', 'open', 'clean', 'visit', 'wash', 'walk'];
   function queTiempo(m, est) { var t = est && est.tiempo; return t && CP()._int.TN[t] && t !== 'modal' ? t : { 'presente-simple': 'ps', 'presente-continuo': 'pc', 'pasado-regulares': 'past', 'pasado-irregulares': 'past', 'pasado-continuo': 'pastc', 'present-perfect-vs-past': 'pp', 'past-perfect': 'ppast', 'will-going-to': 'goingto' }[(est && est.tema) || ''] || { 's-tercera': 'ps', did: 'past', ing: 'pc', 'pasado-general': 'past', 'futuro-general': 'goingto', participio: 'pp', 'es-ies': 'ps' }[(est && est.concepto) || ''] || null; }
-  // Solo oraciones de palabras frecuentes: las que salen al menos cuatro veces en los ejemplos del sitio.
-  var FREC = null;
-  function facil(f) { if (!FREC) { FREC = {}; (root.RISO_EJEMPLOS || []).forEach(function (e) { low(e[0]).split(/[^a-z']+/).forEach(function (w) { FREC[w] = (FREC[w] || 0) + 1; }); }); } return low(f).split(/[^a-z']+/).every(function (w) { return !w || FREC[w] >= 4; }); }
-  function crear(m, que) {   // que: { par } o { t, forma }
-    var k = m.vueltas++ * 7 + (m.semilla || 0), C = CP()._int;
-    if (que.par) {
-      var P = PARES[que.par], quiero = k % 2 ? P[2] : P[1], L = (root.RISO_EJEMPLOS || []).filter(function (e) { var ms = e[0].match(new RegExp(P[0].source, 'gi')); return P[0].test(e[0]) && !/ejemplo\)/.test(e[1]) && !(P[4] && P[4].test(e[0])) && ms && ms.length === 1 && low(ms[0]) === low(quiero) && e[0].length < 60 && facil(e[0]) && (que.par !== 'have-has' || !/\b(to|will|can|should|did|do|does|don't|doesn't|didn't|must|would|could|may|might) (?:\w+ )?have\b/i.test(e[0])) && (que.par !== 'is-are' || !/\bthere\b/i.test(e[0])); });
-      if (!L.length) return null; var e = pick(L, k), hueco = P[0].exec(e[0])[0];
-      return { q: '«' + e[0].replace(P[0], '___') + '» (' + e[1] + ') ¿' + P[1].toLowerCase() + ' o ' + P[2].toLowerCase() + '?', ok: [hueco], frase: e[0], es: e[1], por: P[3], que: que, ops: [P[1].toLowerCase(), P[2].toLowerCase()] };
-    }
-    var v = pick(VERBOS, k), s = pick(['she', 'they', 'I'], k), forma = que.forma || '', ex = C.ejemplo(v, que.t, forma && s === 'I' ? 'she' : s, forma); if (!ex) { ex = C.ejemplo('work', que.t, 'she', forma); v = 'work'; } if (!ex) return null;
-    var p = partes(ex[0]); if (!p || !p.verbo) return null; var fr = ex[0], sj = p.sujeto, ok, qf;
-    if (forma) { ok = [p.aux[0]]; qf = fr.replace(new RegExp('(^|\\s)' + p.aux[0].replace(/'/g, "'") + '(?=\\s)', 'i'), '$1___'); if (/n't$/.test(ok[0])) { ok.push(ok[0] === "won't" ? 'will not' : ok[0].replace(/n't$/, ' not')); if (/^(isn't|aren't)$/.test(ok[0])) ok.push(ok[0] === "isn't" ? "'s not" : "'re not"); } }
-    else { var vp = p.aux.concat([p.verbo]).filter(function (w) { return !/^(i'm|he's|she's|they're|we're|you're)$/i.test(w); }).join(' '); if (fr.indexOf(vp) < 0) return null; ok = [vp]; qf = fr.replace(vp, '___'); if (/^am /.test(vp)) ok.push("'" + vp.slice(1)); }
-    void sj; return { q: 'Completa' + (forma ? '' : ' con ' + v + ' en ' + C.TN[que.t]) + ': «' + qf + '» (' + ex[1] + ')', ok: ok, frase: fr, es: ex[1], por: C.porque ? C.porque(p.x) : '', que: que, verbo: v };
-  }
-  function abrir(m, que, intro) { var it = null; for (var i = 0; i < 4 && !it; i++) it = crear(m, que); if (!it) return null; m.practica = it; return { r: R((intro || 'Vamos con uno corto. ') + it.q, { opciones: it.ops || null, practica: true }), est: { frase: it.frase, verbo: it.verbo || null, tiempo: que.t || null, porque: it.por, tema: null }, nueva: true }; }
-  function comprobar(m, q) {
-    var it = m.practica, n = low(q).replace(/[.?!]+$/, '').trim(); if (!it) return null;
-    if (/^(?:no (?:lo )?se|ni idea|no tengo idea|dime (?:la respuesta|cual es)|cual es|me rindo|paso|la respuesta|pista|una pista|ayuda)$/.test(n)) { if (/pista|ayuda/.test(n)) return { r: R('Una pista: ' + it.por, { practica: true }), est: null, sigue: true }; m.practica = null; return { r: R('Es «' + it.ok[0] + '»: ' + it.frase + ' ' + it.por + ' ¿Hacemos otro?', { ej: [[it.frase, it.es]], otro: it.que }), est: { frase: it.frase, porque: it.por, verbo: it.verbo } }; }
-    if (/^(?:no (?:quiero|gracias)|salir|ya no|despues|basta|otra cosa|dejalo)\b/.test(n)) { m.practica = null; return { r: R('Listo, lo dejamos aquí. ¿Qué más quieres saber?'), est: null }; }
-    var limpio = n.replace(/^(?:es|la respuesta es|creo que (?:es)?|seria|sera|pues|mmm+|va|con) /, '').replace(/["«»“”]/g, '').trim(), sa = function (t) { return low(t).replace(/[.?!']+/g, '').trim(); }, bien = it.ok.concat([it.frase]).some(function (o) { return sa(o) === sa(limpio); });
-    var intento = bien || (it.ops ? it.ops.some(function (o) { return low(o) === limpio; }) : /^[a-z' ]+$/.test(limpio) && limpio.split(' ').length <= Math.max(4, it.frase.split(' ').length) && !/\b(que|como|cual|cuando|por|para|quiero|dame|el|la|los|mi|de|un|una|otro|otra|ejemplo)\b/.test(limpio) && limpio.split(' ').some(function (w) { return I().base(w) || AUX.test(w); }));
-    if (!intento) return null;   // habla de otra cosa: la práctica se deja
-    m.practica = null; if (bien) m.hechas++;
-    var fin = m.hechas >= 3 ? ' Ya van ' + m.hechas + ' bien. Para seguir en serio, la práctica del sitio guarda tu avance.' : ' ¿Otro?';
-    return { r: R(bien ? pick(['¡Bien! ', '¡Eso es! ', '¡Correcto! '], m.hechas) + '«' + it.frase + '» ' + it.por + fin : 'Casi. Va «' + it.ok[0] + '»: ' + it.frase + ' ' + it.por + ' ¿Probamos otro?', { otro: it.que, sitio: m.hechas >= 3 }), est: { frase: it.frase, porque: it.por, verbo: it.verbo, tiempo: it.que.t || null } };
-  }
   function pidePractica(n, m, est) {
-    if (!/\b(ejercicios?|practi\w*|pregunta(?:me)?|pon(?:me|er)? a prueba|quiz|examiname|hazme una|reto)\b/.test(n) || /\b(gratis|cuantos|cuantas|limite|donde|curso|errores|test de|toefl|ielts|toeic|listening|speaking|writing|reading|vocabulario|lectura|escritura|pagina|al dia|por dia|diarios|como (?:hago|se hace)|seguir practicando|mas ejercicios|there|ese verbo|este verbo|negativ\w*|interrogativ\w*|con \w+ en)\b/.test(n)) return null;
+    if (!/\b(ejercicios?|practi\w*|pregunta(?:me)?|pon(?:me|er)? a prueba|quiz|examiname|hazme una|reto)\b/.test(n) || /\b(gratis|cuantos|cuantas|limite|donde|curso|errores|test de|toefl|ielts|toeic|listening|speaking|writing|reading|vocabulario|lectura|escritura|pagina|al dia|por dia|diarios|como (?:hago|se hace)|seguir practicando|mas ejercicios|there|ese verbo|este verbo|con \w+ en)\b/.test(n)) return null;
+    if (/\b(?:negativ|interrogativ)\w*\b/.test(n) && !/\bejercicios?\b/.test(n)) return null;
     if (!/^(?:y |ahora |ok |bueno |entonces )*(?:quiero |me gustaria |puedes |podrias )?(?:hazme|haz|hacer|ponme|poner|pon|dame|darme|preguntame|examiname|otro|un|una|hagamos|ejercicios?)\b/.test(n)) return null;
-    var par = null, t = null, f = '', K = [['much-many', /\bmuch\b|\bmany\b/], ['a-an', /\ba (?:y|o|and) an\b|\ban\b/], ['was-were', /\bwas\b|\bwere\b/], ['is-are', /\bis\b|\bare\b|\bto be\b|\bam\b/], ['do-does', /\bdo\b|\bdoes\b/], ['have-has', /\bhave (?:y|o|and) has\b|\bhas\b/], ['say-tell', /\bsay\b|\btell\b/], ['since-for', /\bsince\b/], ['this-these', /\bthese\b/]];
-    K.some(function (k) { if (k[1].test(n)) { par = k[0]; return true; } return false; }); var o = CP()._int.opsDe(n);
-    if (!par && o && o.t) { t = o.t; f = o.neg ? 'neg' : o.preg && !/\bpregunta para\b|\buna pregunta\b/.test(n) ? 'preg' : ''; } if (!par && !t && /\bdid\b/.test(n)) { t = 'past'; f = 'preg'; }
-    if (!par && !t && est) { par = TEMA_PAR[est.tema || ''] || TEMA_PAR[est.concepto || ''] || null; if (!par) t = queTiempo(m, est); }
-    if (!par && !t && m.pila[0]) K.some(function (k) { var ab = k[0].split('-'); if (new RegExp('\\b' + ab[0] + '\\b').test(low(m.pila[0].q)) && new RegExp('\\b' + ab[1] + '\\b').test(low(m.pila[0].q))) { par = k[0]; return true; } return false; });
-    var nombrado = /\b(de|del|sobre|con) (?!eso|esto|ese|este|lo mismo|practica)[a-z]/.test(n); if (!par && !t && nombrado) return null;
-    if (!par && !t) { if (!/\b(ejercicio|pregunta|quiz|reto|preguntame|examiname|prueba)\b/.test(n)) return null; t = pick(['ps', 'past', 'pc'], m.vueltas); }
-    return abrir(m, par ? { par: par } : { t: t, forma: f });
+    var por = function (txt) { var h = PALABRAS.filter(function (k) { return k[1].test(txt); })[0]; return h ? h[0] : null; }, o = CP()._int.opsDe(n);
+    var t = por(n) || DE_TIEMPO[tiempoDe(n) || ''] || (o && o.t && DE_TIEMPO[o.t]) || null, eso = !/\b(de|del|sobre|con) (?!eso|esto|ese|este|lo mismo|practica)[a-z]/.test(n);
+    if (!t && !eso) return null;   // nombra otro tema: lo busca el motor
+    if (!t && est) t = est.tema || DE_CONCEPTO[est.concepto || ''] || DE_TIEMPO[queTiempo(m, est) || ''] || null;
+    if (!t && m.pila[0]) t = por(low(m.pila[0].q));
+    return { practicar: t };
   }
 
   // ---------- 6. Ejemplos con el trabajo del alumno ----------
@@ -267,8 +245,7 @@
   }
   function antes(q0, m, est, tc) {
     if (!root.RisoComprende || !root.RisoGramatica) return null;
-    var x0, pr = m.practica ? comprobar(m, q0) : null; if (pr) { if (!pr.sigue) m.practica = null; return pr; } if (m.practica && !/^(?:y |por que|no entend)/.test(low(q0))) m.practica = null;
-    if ((x0 = erronea(q0))) return { rehacer: x0, prefijo: '' };
+    var x0; if ((x0 = erronea(q0))) return { rehacer: x0, prefijo: '' };
     var q = G().descifrar(q0), n = low(q).replace(/[¿?¡!.]+/g, ' ').replace(/\s+/g, ' ').trim(), x; if (!n || n.length > 240) return null;
     // Más de lo mismo
     if (/^(?:y )?(?:dime mas|mas detalles?|mas|sigue|continua|cuentame mas|amplia\w*|explicame mas|la explicacion completa|quiero saber mas|algo mas)$/.test(n)) { if (m.resto) { x = m.resto; m.resto = null; return { r: R(x.t, { tema: x.tema || null, completa: true }), est: est || {} }; } }
@@ -321,9 +298,8 @@
     if (/^(?:como|cual)\b.*\bpasado\b.*\bverbos? regulares?$/.test(n)) return { rehacer: 'regla para el pasado con ed', prefijo: '' };
     var tp = /^(?:que (?:tipo|clase) de palabra es|que es gramaticalmente|(?:es )?([a-z']+) es (?:un )?(?:adjetivo o adverbio|verbo o sustantivo|adjetivo o sustantivo|adverbio o adjetivo|sustantivo o verbo)) ?(?:la palabra )?([a-z']+)?$/.exec(n); if (tp && (tp[1] || tp[2])) { x = tipoPalabra(tp[1] || tp[2]); if (x) return x; }
     // Práctica
-    if (m.otro && /^(?:si|dale|otro|otra|va|claro|ok|bueno|sale|venga|yes|si otro|otro mas|uno mas|otro ejercicio|vamos)(?: por favor)?$/.test(n)) return abrir(m, m.otro);
     x = pidePractica(n, m, est); if (x) return x;
-    if (/\b(?:ejercicios?|preguntas?|practica\w*|quiz)\b.*\b(?:mis (?:errores|fallas|fallos)|lo que (?:mas )?(?:me cuesta|fallo)|en lo que fallo)\b/.test(n) && /^(?:quiero |puedes |me )?(?:hazme|haz|dame|ponme|pon|un|ejercicios?|preguntame)\b/.test(n)) return { misErrores: true };
+    if (/\b(?:ejercicios?|preguntas?|practica\w*|quiz)\b.*\b(?:mis (?:errores|fallas|fallos)|lo que (?:mas )?(?:me cuesta|fallo)|en lo que fallo)\b/.test(n) && /^(?:quiero |puedes |me )?(?:hazme|haz|dame|ponme|pon|un|ejercicios?|preguntame)\b/.test(n)) return { rehacer: 'en que me equivoco mas', prefijo: '' };
     x = ayuda(n); if (x) return x;
     if (/^(?:me da|tengo|siento) (?:mucha |mucho |un poco de )?(?:pena|miedo|nervios|oso)\b.*\b(?:hablar|equivocar\w*|pronunciar)\b/.test(n)) return { rehacer: 'me da verguenza hablar en ingles', prefijo: '' };
     if ((x = /^(?:quiero |vamos a |podemos |quisiera )?(?:conversar|conversemos|platicar|platiquemos|simular|simulemos|practicar (?:una |la )?conversacion)\b.*\b(?:en|de|sobre|con) (.+)$/.exec(n)) && (x = SITUACION.filter(function (s) { return s[1].test(x[1]); })[0])) return { conversacion: x[0] };
@@ -339,12 +315,11 @@
     return null;
   }
   function despues(m, res) {   // recorta lo largo y recuerda si quedó una práctica por seguir
-    var r = res && res.r; m.otro = r && r.otro ? r.otro : null;
+    var r = res && res.r; 
     if (r && /^(concepto|tiempo|explicacion|uso)?$/.test(r.tipo || '') && !r.completa && res.intencion !== 'concepto-tiempos-general') { var nt = r.nota && r.texto.slice(-r.nota.length) === r.nota ? r.nota : null, b = breve(nt ? r.texto.slice(0, -nt.length).trim() : r.texto); if (b[1]) { r.texto = b[0] + (nt ? ' ' + nt : ''); m.resto = { t: b[1], tema: r.tema }; r.hayMas = true; } else m.resto = null; } else if (r && !r.completa) m.resto = null;
     return res;
   }
-  function practicaDe(est) { var p = TEMA_PAR[est.tema || ''] || TEMA_PAR[est.concepto || '']; if (p) return { par: p }; var t = queTiempo(null, est); return t ? { t: t, forma: '' } : null; }
-  var api = { abrir: abrir, nueva: nueva, suelta: suelta, otraForma: otraForma, ajena: ajena, frase: frase, enIngles: enIngles, ejemplosDe: ejemplosDe, revisar: revisar, erronea: erronea, practicaDe: practicaDe, antes: antes, despues: despues, anotar: anotar, dialogo: dialogo, _int: { partes: partes, describe: describe, pasiva: pasiva, aPlural: aPlural, tipoPalabra: tipoPalabra, crear: crear, comprobar: comprobar, breve: breve, dosDudas: dosDudas, pideDialogo: pideDialogo, deIngles: deIngles, PARES: PARES, OFICIOS: OFICIOS, conTrabajo: conTrabajo, VERBOS: VERBOS } };
+  var api = { nueva: nueva, suelta: suelta, otraForma: otraForma, ajena: ajena, frase: frase, enIngles: enIngles, ejemplosDe: ejemplosDe, revisar: revisar, erronea: erronea, antes: antes, despues: despues, anotar: anotar, dialogo: dialogo, _int: { partes: partes, describe: describe, pasiva: pasiva, aPlural: aPlural, tipoPalabra: tipoPalabra, pidePractica: pidePractica, breve: breve, dosDudas: dosDudas, pideDialogo: pideDialogo, deIngles: deIngles, OFICIOS: OFICIOS, conTrabajo: conTrabajo, VERBOS: VERBOS } };
   root.RisoCharla = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
