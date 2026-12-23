@@ -47,6 +47,7 @@ const SECCIONES = [
   { u: 'plan-estudio.html', g: 'practicar', t: 'Tu plan de estudio', k: 'plan de estudio plan hoy que hago hoy', s: 'miembro' },
   { u: 'errores.html', g: 'practicar', t: 'Tus errores para repasar', k: 'mis errores repasar fallos', s: 'miembro' },
   { u: 'progreso.html', g: 'practicar', t: 'Tu progreso', k: 'progreso estadisticas avance racha', s: 'miembro' },
+  { u: 'palabras.html', g: 'practicar', t: 'Mis palabras', k: 'mis palabras guardadas tarjetas repaso vocabulario personal', s: 'miembro' },
   { u: 'juego.html', g: 'practicar', t: 'Juego English Rush', k: 'juego jugar english rush divertido' },
   { u: 'ejercicios-ingles-a1.html', g: 'practicar', t: 'Ejercicios de inglés A1 con respuestas', k: 'ejercicios a1 principiantes respuestas' },
   { u: 'ejercicios-presente-simple-ingles.html', g: 'practicar', t: 'Ejercicios de presente simple', k: 'ejercicios presente simple respuestas' },

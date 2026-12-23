@@ -264,6 +264,7 @@
   var ORACION_EN = /(^|\s)(?:(?:i|you|he|she|we|they|it) (?:am|m|are|re|is|s|was|were|do|does|did|dont|doesnt|didnt|can|cant|will|wont|have|has|love|like|want|need)|im|youre|theyre|are you|is (?:he|she|it)|do you|does (?:he|she)|did you|can you)(?=\s|$)/;
   function responder(q) {
     var n = norm(q);
+    var rxO = n ? recurso(q, 'visitante') : null; if (rxO && (/\bno se nada\b/.test(n) || !/^(Empieza por la ruta desde cero|Para el (TOEFL|IELTS|TOEIC) )/.test(rxO.texto))) return null;   // hay una página exacta: la da mapa()
     // «hola riso, soy de Colombia y trabajo en un call center...»: nombrar a Riso al saludar no es preguntar por Riso (9 dic 2026).
     var sinVoc = n.replace(/^(?:(?:hola|oye|hey|buenas|buenos dias|buenas tardes|buenas noches)\s+)?riso\b\s*/, '');
     if (sinVoc !== n && sinVoc.split(' ').length >= 4) n = sinVoc;
@@ -726,6 +727,7 @@
     var n = norm(q).replace(/\?/g, '');
     var pide = /\b(curso|cursos|clase|clases|leccion|lecciones|aprender|aprendo|estudiar|estudio|entender|ensenan|ensenen|tienen algo|hay algo)\b/.test(n);
     if (!pide || n.split(' ').length > 12) return null;
+    if (/^(?:\w+ )?(?:donde (?:esta|encuentro)|quiero|busco|dame|llevame a)(?: el| la| los)? (?:articulo|guia)\b/.test(n)) return null;   // pide la guía, no el curso
     if (/\b(despues de|luego de|que sigue|siguiente|termine|ya hice|ya acabe)\b/.test(n)) return null;   // «¿qué curso hago después de TO BE?» no pide TO BE
     // Tiempos y temas SIN curso propio (16 dic 2026): nunca se manda al curso de otro tiempo que comparte una palabra.
     if (/\b(futuro perfecto|future perfect|pasado perfecto|past perfect|pluscuamperfecto|perfecto continuo|perfecto progresivo|perfect continuous|perfect progressive|voz pasiva|passive|estilo indirecto|reported speech|would)\b/.test(n)) return null;
@@ -1265,6 +1267,8 @@
   }
   function errorLibro(q, E) {
     E = E || root.RISO_ERRORES; if (!E) return null;
+    // 23 dic 2026: frases correctas que se parecen a un error del libro («20 years of experience», «I saw her leave», «How much is left?»)
+    if (/\byears of (experience|work|study|practice|age|school|service)\b|\b(?:saw|see|heard|hear|watched|let|made|make|helped|help) (?:me|you|him|her|it|us|them) (?!goed|went|left)[a-z]+ (?:the|a|an|my|your|his|her|home|to|in|out)\b|\bhow much (?:is|was) (?:left|it|this|that|the)\b/i.test(String(q || ''))) return null;
     var raw = String(q || ''), n = norm(raw), ix = indiceErrores(E);
     var citas = [], rc = /[«"“]([^»"”]{2,140})[»"”]/g, mc;
     while ((mc = rc.exec(raw))) citas.push(mc[1]);
@@ -1507,7 +1511,7 @@
   var esPlural = function (es) { return /s$/.test(es); };
   function compuesta(r) {
     var m, en;
-    if ((m = /^(?:perdi|se me perdio|se me perdieron) (?:mi|mis|el|la|los|las) (.+)$/.exec(r)) && (en = sustEn(m[1]))) return ['I lost my ' + en + '.', 'Si todavía lo estás buscando: «I can\'t find my ' + en + '.»'];
+    if ((m = /^(?:perdi|se me perdio|se me perdieron) (?:mi|mis|el|la|los|las) (?!vuelo|avion|tren|autobus|bus|camion|metro|clase|cita|oportunidad)(.+)$/.exec(r)) && (en = sustEn(m[1]))) return ['I lost my ' + en + '.', 'Si todavía lo estás buscando: «I can\'t find my ' + en + '.»'];
     if ((m = /^no encuentro (?:mi|mis|el|la|los|las) (.+)$/.exec(r)) && (en = sustEn(m[1]))) return ['I can\'t find my ' + en + '.', ''];
     if ((m = /^(?:tengo|tenemos) (?:un|una) (.+?)(?: (?:hoy|manana|el lunes|el martes|el miercoles|el jueves|el viernes))?$/.exec(r)) && (en = sustEn(m[1]))) {
       var cuando = /manana$/.test(r) ? ' tomorrow' : /hoy$/.test(r) ? ' today' : '';
@@ -1873,7 +1877,11 @@
         if (s > ms) { ms = s; mejor = e; }
       });
     });
-    return mejor ? { texto: mejor[1], links: mejor[2] || [] } : null;
+    if (!mejor) return null;
+    // La respuesta de Leo se queda; el recurso exacto, si lo hay, va primero (23 dic 2026).
+    var rx = recurso(q, plan), ls = (mejor[2] || []).slice();
+    if (rx) ls = rx.links.concat(ls.filter(function (l) { return !rx.links.some(function (x) { return x.href === l.href; }); })).slice(0, 4);
+    return { texto: mejor[1], links: ls };
   }
 
   // ---------- 4z. El mapa de Inglés con Leo (riso/riso-mapa.js): todos los enlaces juntos y «llévame a...» ----------
@@ -1883,7 +1891,8 @@
   var PIDE_IR = /^(?:(?:oye|hola|riso|disculpa|por favor|ayudame)\s+)*(?:llevame(?: a| al| hasta)?|quiero ir(?: a| al)|ir a|ir al|abre(?:me)?|abrir|donde (?:esta|estan|encuentro|consigo|veo|hay|queda|puedo ver|puedo encontrar)|en donde (?:esta|estan|encuentro)|(?:dame|pasame|mandame|me das|me pasas|comparteme|enviame|me mandas)(?: el| los)? (?:link|links|enlace|enlaces|url)|(?:link|enlace|url)|busco(?: el| la| los| las)? (?:link|enlace|pagina|seccion|guia|articulo|clase|curso))\s+(?:(?:de|del|para|a|al|sobre)\s+)?(.+)$/;
   var VACIAS_M = ' que como cual cuando donde por para con sin del las los una uno unos unas el la lo le se es son esta estan mi tu su en de y o a al un ingles english hay pagina paginas seccion secciones link links enlace enlaces guia guias articulo articulos clase clases sobre tema temas quiero ver todo toda ';
   function tokM(s) { return norm(s).split(' ').filter(function (t) { return t.length > 1 && VACIAS_M.indexOf(' ' + t + ' ') < 0; }).map(function (t) { return t.length > 4 ? t.replace(/(es|s)$/, '') : t; }); }
-  function igualM(a, b) { return a === b || (a.length >= 6 && b.length >= 6 && (a.slice(0, 6) === b.slice(0, 6) && Math.abs(a.length - b.length) <= 3 || dist(a, b, 1) <= 1)); }
+  function igualM(a, b) { if (/^condicional/.test(a) !== /^condicional/.test(b) && /^condic/.test(a) && /^condic/.test(b)) return false;   // «condicionales» no son los términos y condiciones
+    return a === b || (a.length >= 6 && b.length >= 6 && (a.slice(0, 6) === b.slice(0, 6) && Math.abs(a.length - b.length) <= 3 || dist(a, b, 1) <= 1)); }
   var cacheMapa = {};
   function docsMapa(plan) {
     var M = root.RISO_MAPA; if (!M) return [];
@@ -1942,6 +1951,64 @@
     });
     return h;
   }
+  // ---------- 4y. El recurso exacto (23 dic 2026): preguntas que piden una página concreta del sitio y antes recibían la general ----------
+  // [pregunta, no si..., texto, enlaces para todos, enlaces propios del miembro]. Los enlaces son páginas publicadas (lo comprueba
+  // tools/tests/riso-conecta64.js); las de solo miembros van en la última columna, nunca a quien no lo es.
+  var E_ = function (l, h) { return { label: l, href: h }; };
+  var RECURSOS = [
+    [/\btest rapido\b|\b(test|prueba|examen) (corto|corta|de (5|cinco) preguntas)\b/, null, 'Sí: el test rápido tiene 5 preguntas y te dice por dónde empezar. Si quieres un resultado más completo, está el test de nivel.', [E_('Test rápido de 5 preguntas', 'test-rapido.html'), E_('Test de nivel de inglés', 'test-de-nivel-de-ingles.html')]],
+    [/\b(que (significa|es|quiere decir)( ser| tener| el)?( nivel)?|que nivel es|nivel|niveles) (a1|a2|b1|b2|c1|c2)\b(?!.*\b(examen|practica|practicar|test|ejercicios)\b)/, /\bexamen|test|prueba|practic|ejercicio|curso|soy|tengo\b/, 'A1, A2, B1, B2, C1 y C2 son los niveles del marco europeo, del más básico al más avanzado. En esta guía ves qué puedes hacer en cada uno, y con el test sabes cuál es el tuyo.', [E_('Niveles de inglés A1 a C1', 'articulo-niveles-de-ingles.html'), E_('Test de nivel de inglés', 'test-de-nivel-de-ingles.html')]],
+    [/\b(examen|prueba|test|simulacro)\b.*\bb1\b|\bb1\b.*\b(examen|prueba|test|simulacro)\b|\bb1 preliminary\b/, null, 'Este examen B1 es gratis: 20 preguntas con respuestas explicadas.', [E_('Examen de inglés B1 gratis', 'examen-ingles-b1.html')], [E_('Práctica Cambridge (B1, B2, C1)', 'cambridge.html')]],
+    [/\b(practica|practicar|preparar|prepararme|preparo|preparacion|ejercicios|estudiar|simulacro)\b.*\btoeic\b/, null, 'Para el TOEIC empieza por la guía: cómo es el examen y cómo prepararte. Los miembros tienen además su práctica.', [E_('Guía del examen TOEIC', 'articulo-examen-toeic.html')], [E_('Práctica TOEIC', 'toeic.html')]],
+    [/\b(practica|practicar|preparar|prepararme|preparo|preparacion|ejercicios|estudiar|simulacro)\b.*\btoefl\b/, null, 'Para el TOEFL empieza por la guía: cómo es el examen y cómo prepararte. Los miembros tienen además su práctica.', [E_('Guía del examen TOEFL', 'articulo-examen-toefl.html')], [E_('Práctica TOEFL', 'toefl.html')]],
+    [/\b(practica|practicar|preparar|prepararme|preparo|preparacion|ejercicios|estudiar|simulacro)\b.*\bielts\b/, null, 'Para el IELTS empieza por la guía: cómo es el examen y cómo prepararte. Los miembros tienen además su práctica.', [E_('Guía del examen IELTS', 'articulo-examen-ielts.html')], [E_('Práctica IELTS', 'ielts.html')]],
+    [/\b(simulacro|prueba|examen|test)\b.*\bcall center\b/, /\bentrevista\b/, 'Puedes hacer un simulacro gratis con las tareas de esas pruebas, y en la guía ves cómo son por dentro.', [E_('Simulacro de prueba para call center', 'simulacro-prueba-ingles-call-center.html'), E_('Cómo es el examen de inglés de un call center', 'articulo-examen-ingles-call-center.html')]],
+    [/\b(examen|test|prueba) (de ingles )?(para (el |un )?|de |en el )(trabajo|empleo|oficina)\b|\b(examen|test|prueba) de ingles (laboral|para trabajar)\b/, null, 'Este examen es gratis y sin registro: 20 preguntas de entrevista, correos, llamadas, reuniones y oficina, con las respuestas explicadas.', [E_('Examen de inglés para trabajo', 'examen-ingles-para-trabajo.html')]],
+    [/\bentrevista\b.*\b(programador|programadora|desarrollador|desarrolladora|developer|software|sistemas|it)\b|\b(programador|programadora|desarrollador|desarrolladora|developer)\b.*\bentrevista\b/, null, 'Para una entrevista de programador hay una guía propia, con las preguntas que más se repiten y cómo contestarlas.', [E_('Entrevista de programador en inglés', 'articulo-entrevista-programador-ingles.html')]],
+    [/\bentrevista\b.*\b(ventas|vendedor|vendedora)\b|\b(vendedor|vendedora)\b.*\bentrevista\b/, null, 'Para una entrevista de ventas hay una guía propia, con las preguntas que más se repiten y cómo contestarlas.', [E_('Entrevista de ventas en inglés', 'articulo-entrevista-ventas-ingles.html')]],
+    [/\bentrevista\b.*\b(servicio al cliente|atencion al cliente|customer service)\b/, null, 'Para una entrevista de servicio al cliente hay una guía propia, con las preguntas que más se repiten y cómo contestarlas.', [E_('Entrevista de servicio al cliente', 'articulo-entrevista-servicio-cliente-ingles.html')]],
+    [/\b(crucero|cruceros|cruise)\b/, /\b(de vacaciones|significa)\b/, 'Para trabajar en cruceros hay una guía con el inglés de a bordo.', [E_('Inglés para trabajar en cruceros', 'ingles-para-trabajar-en-cruceros.html')]],
+    [/\b(soy|trabajo|trabajar|empleo|ingles|frases|vocabulario)\b.*\b(cocina|cocinero|cocinera|chef|ayudante de cocina)\b/, null, 'Para trabajar en una cocina hay una guía con lo que se dice y se escucha ahí.', [E_('Inglés para cocina', 'ingles-para-cocina.html')]],
+    [/\b(atiendo|atender|contesto|contestar|respondo|recibo|hago|hacer|tomo)\b.*\b(llamadas|telefono)\b.*\b(trabajo|oficina|empresa|clientes)\b|\bllamadas (de trabajo|telefonicas|laborales)\b/, /\bcall center\b/, 'Para las llamadas del trabajo hay una guía con las frases para contestar, transferir, pedir que repitan y tomar un mensaje.', [E_('Llamadas telefónicas en el trabajo', 'articulo-ingles-llamadas-telefonicas-trabajo.html'), E_('Inglés para atención al cliente', 'articulo-ingles-atencion-cliente.html')]],
+    [/\b(problema|problemas|queja|quejarme|quejo|no sirve|no funciona|no hay|esta sucia|sucio|roto|rota)\b.*\b(hotel|habitacion)\b|\b(hotel|habitacion)\b.*\b(problema|problemas|queja|no sirve|no funciona|no hay|esta sucia|sucio|roto|rota)\b/, /\b(trabajo en|recepcionista)\b/, 'En esta guía están las frases para avisar de un problema en el hotel (aire, ducha, llave, ruido) y pedir que lo resuelvan.', [E_('Problemas en el hotel en inglés', 'articulo-problemas-hotel-ingles.html')]],
+    [/\b(sonido|sonidos|fonetica|fonemas)\b.*\b(ingles|tabla|practic\w*|vocales)\b|\b(tabla|practic\w*|vocales|estudi\w*|aprend\w*)\b.*\b(sonidos|fonetica|fonemas)\b/, /\b(no (se )?(escucha|oye|suena|funciona|carga|hay)|sin sonido|problema|falla)\b/, 'Para los sonidos del inglés empieza por la guía de pronunciación: los que no existen en español y cómo hacerlos.', [E_('Pronunciación en inglés', 'articulo-pronunciacion-ingles.html'), E_('Letras mudas', 'articulo-letras-mudas-ingles.html')]],
+    [/\b(para imprimir|imprimir|imprimible|imprimibles|hojas de (trabajo|ejercicios)|worksheets?|materiales?( gratis| en pdf| pdf)|pdf (gratis|de verbos|de ejercicios))\b/, /\b(libro|constancia|certificado|recibo|factura)\b|\b(como se dice|significa)\b/, 'Sí: hay hojas en PDF para imprimir gratis, con errores comunes, verbos irregulares y la guía de entrevista.', [E_('Material para imprimir (PDF)', 'materiales.html')]],
+    [/\bletras? [a-z]\b.*\b(ingles|pronuncia|suena|deletre\w*|llama|dice|abecedario|alfabeto)\b|\b(pronuncia|pronuncio|pronunciar|suena|llama|dice) la letra [a-z]\b/, /\b(muda|mudas|palabra|escrib\w*|por que|porque|no suena|no se pronuncia)\b/, 'El nombre de cada letra en inglés, con su audio, está en la guía del abecedario. Ojo con la A, la E y la I, que son las que más se confunden.', [E_('El abecedario en inglés', 'articulo-abecedario-ingles.html')]],
+    [/^(?:oye |hola |riso )*(como )?(se )?(dice|digo|decir|doy|dar|leo|leer|lee) (la|las) horas?( en ingles)?$|\baprender (a decir )?(la|las) horas?\b/, null, 'Para decir la hora se usa It\'s: «It\'s three o\'clock» (son las tres). La palabra «hora» sola es hour. En la guía están y media, y cuarto y las demás.', [E_('La hora en inglés', 'articulo-hora-en-ingles.html')]],
+    [/\b(no se nada (de ingles|cero)|(empezar|empiezo|aprender|aprendo|comenzar|arrancar)\b.*\bdesde cero|desde cero)\b/, /\bcuanto\b/, 'Empieza por la ruta desde cero: qué aprender primero y un plan de 30 días. Si ya sabes algo, haz antes el test de nivel. Para probar sin cuenta, está la práctica gratis.', [E_('Cómo aprender inglés desde cero', 'articulo-como-aprender-ingles-desde-cero.html'), E_('Test de nivel de inglés', 'test-de-nivel-de-ingles.html'), E_('Practicar gratis', 'practica.html')]],
+    [/\b(leer|lecturas?|reading)\b.*\b(textos?|ingles|historias|cuentos|practic\w*)\b|\b(textos|lecturas|historias)\b.*\b(leer|ingles)\b/, /\b(como se|precio|fecha|numero|hora|significa|escribe\w*)\b/, 'En Lectura lees un texto corto en inglés y respondes preguntas sobre lo que entendiste.', [E_('Practicar gratis', 'practica.html')], [E_('Practicar lectura', 'lectura.html')], 1],
+    [/\b(practic\w*|ejercicios?|repasar)\b.*\bvocabulario\b.*\b(viajes?|viajar|aeropuerto|hotel)\b/, null, 'Aquí tienes la práctica de vocabulario de viajes.', [E_('Practicar vocabulario: viajes', 'practica.html?skill=vocabulary&tema=vocab-viajes')]],
+    [/\b(practic\w*|ejercicios?|repasar)\b.*\bvocabulario\b.*\b(trabajo|negocios|oficina)\b/, null, 'Aquí tienes la práctica de vocabulario de trabajo.', [E_('Practicar vocabulario: trabajo y negocios', 'practica.html?skill=vocabulary&tema=vocab-trabajo')]],
+    [/\b(practic\w*|ejercicios?|repasar)\b.*\bvocabulario\b.*\b(compras|tienda|pagos)\b/, null, 'Aquí tienes la práctica de vocabulario de compras.', [E_('Practicar vocabulario: compras y pagos', 'practica.html?skill=vocabulary&tema=vocab-compras')]],
+    [/\b(practic\w*|ejercicios?|repasar)\b.*\bvocabulario\b.*\b(casa|vida diaria|cotidiano)\b/, null, 'Aquí tienes la práctica de vocabulario de la vida diaria.', [E_('Practicar vocabulario: vida diaria y casa', 'practica.html?skill=vocabulary&tema=vocab-vida-diaria')]]
+  ];
+  // «¿qué estudio después de to be?», «terminé do y does, ¿qué sigue?»: el curso que sigue en la ruta de la academia.
+  function cursoSiguiente(n, plan) {
+    if (!/\b(despues de|luego de|termine|acabe|complete|ya hice)\b/.test(n) || !/\b(que|cual|ahora|sigue|siguiente)\b/.test(n) || !/\b(estudio|estudiar|sigue|sigo|siguiente|aprendo|aprender|hago|curso|viene|tomo)\b/.test(n)) return null;
+    if (/\b(va|uso|usa|pongo|pone|verbo|escribe|palabra|oracion|frase)\b/.test(n)) return null;   // «¿qué va después de to?» es gramática
+    var C = (root.RISO_MAPA || {}).cursos || [], T = (root.RISO_CONOCIMIENTO || {}).temas || [], m = /\b(?:despues de|luego de|termine|acabe|complete|ya hice)\s+(.*)$/.exec(n), obj = m ? m[1] : n, id = null;
+    for (var i = 0; i < CURSO_ALIAS.length && !id; i++) if (CURSO_ALIAS[i][1].test(obj)) { var t = T.filter(function (x) { return x.id === CURSO_ALIAS[i][0]; })[0]; id = t && t.c ? t.c[0] : null; }
+    if (!id) return null;
+    for (var j = 0; j < C.length; j++) if (C[j][0] === id) {
+      var s = C[j + 1]; if (!s) return { texto: 'Con «' + C[j][1] + '» terminas la ruta. Ahora te conviene repasar con la práctica mixta.', links: [E_('Practicar', plan === 'miembro' ? 'mixto.html' : 'practica.html')] };
+      var abre = plan === 'miembro' || (plan !== 'visitante' && s[3]);
+      return { texto: (/\b(termine|acabe|complete)\b/.test(n) ? '¡Bien hecho! ' : '') + 'Después de «' + C[j][1] + '» sigue «' + s[1] + '»' + (s[2] ? ': ' + s[2].charAt(0).toLowerCase() + s[2].slice(1) : '.') + (abre ? '' : ' Los cursos son parte de la membresía; TO BE y Pasado simple son gratis con una cuenta.'), links: [abre ? E_('Curso: ' + s[1], 'academia.html#/curso/' + s[0]) : E_('Ver la ruta de cursos', 'academia-de-ingles.html')] };
+    }
+    return null;
+  }
+  function recurso(q, plan) {
+    var n = norm(q); if (!n || n.length > 160) return null;
+    var sig = cursoSiguiente(n, plan); if (sig) return sig;
+    if (/\b(que significa (?!([abc][12]|ser|nivel))|traduce|traduceme|como se escribe|corrige)\b/.test(n) || ORACION_EN.test(n) || frase(n)) return null;   // si hay una frase exacta para eso, vale más que un enlace
+    for (var i = 0; i < RECURSOS.length; i++) {
+      var r = RECURSOS[i];
+      if (!r[0].test(n) || (r[1] && r[1].test(n))) continue;
+      var propios = plan === 'miembro' && r[4] || [];
+      return { texto: r[2], links: r[5] && propios.length ? propios.slice() : propios.concat(r[3]) };
+    }
+    return null;
+  }
+
   function mapa(q, plan) {
     if (!root.RISO_MAPA) return null;
     var n = norm(q); if (!n || n.length > 160) return null;
@@ -1950,6 +2017,7 @@
       var nombre = solo ? root.RISO_MAPA.grupos.filter(function (g) { return g[0] === solo; })[0][2] : '';
       return { tipo: 'mapa', grupo: solo, texto: solo ? 'Aquí tienes todo lo de «' + nombre + '» en Inglés con Leo:' : 'Aquí tienes todo Inglés con Leo en un solo lugar. Toca una sección para ver sus enlaces:', html: mapaHtml(plan, solo) };
     }
+    var rx = recurso(q, plan); if (rx) return { tipo: 'ir', texto: rx.texto, links: rx.links };
     var m = PIDE_IR.exec(n);
     if (m && /\b(cursos|guias|articulos|lecciones|clases|todas|todos|recursos)\b/.test(n)) {   // «¿dónde están los cursos / las guías de trabajo?»: la sección completa
       var g2 = null; GRUPO_PAL.forEach(function (g) { if (!g2 && g[1].test(m[1])) g2 = g[0]; });
@@ -2241,7 +2309,7 @@
     return out;
   }
 
-  var api = { sinCurso: sinCurso, aAn: aAn, comparativos: comparativos, gradoAdj: gradoAdj, cursoPedido: cursoPedido, incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
+  var api = { recurso: recurso, RECURSOS: RECURSOS, sinCurso: sinCurso, aAn: aAn, comparativos: comparativos, gradoAdj: gradoAdj, cursoPedido: cursoPedido, incontable: incontable, pronunciacion: pronunciacion, letraMuda: letraMuda, esFrase: function (q) { return !!frase(norm(q)); }, ejemploDe: ejemploDe, temaAlias: temaAlias, pideDificultades: pideDificultades, respuestaDificultades: respuestaDificultades, formaPedida: formaPedida, perfilAlumno: perfilAlumno, dificultadDe: dificultadDe, practicaTema: practicaTema, cierreTema: cierreTema, limiteGratisHoy: limiteGratisHoy, formaTema: formaTema, ejemplosTema: ejemplosTema, nombreTema: nombreTema, nucleo: nucleo, responder: responder, traducir: traducir, numeros: numeros, clases: clases, claseDeTema: claseDeTema, errorLibro: errorLibro, verboEspanol: verboEspanol, significado: significado, continuoEn: function (q) { var nq = norm(q); return continuoEn(nq) || serEn(nq); }, serEn: function (q) { return serEn(norm(q)); }, buscarPalabra: buscarPalabra, temaDe: temaDe, recomendar: recomendar, enlacesTema: enlacesTema, seguimiento: seguimiento, dispositivo: dispositivo, social: social, noSe: noSe, registrarSinRespuesta: registrarSinRespuesta, respuestaLeo: respuestaLeo, mapa: mapa, buscarPaginas: buscarPaginas, mapaHtml: mapaHtml, porPartes: porPartes, fraseSimple: fraseSimple, _int: { norm: norm, dist: dist, conceptos: conceptos, LENGUA: LENGUA, INTENCIONES: I } };
   root.RisoSaber = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

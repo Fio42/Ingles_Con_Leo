@@ -15,7 +15,7 @@
 (function (root) {
   'use strict';
   if (root.RisoAcademia) return;
-  var d = document, V = '20261223e';
+  var d = document, V = '20261223f';
   var BASE = (function () { try { var s = d.currentScript && d.currentScript.src; return s ? s.replace(/riso-academia\.js(\?.*)?$/, '') : 'riso/'; } catch (e) { return 'riso/'; } })();
   var IMG = { neutro: BASE + 'img/riso-neutro.webp', guino: BASE + 'img/riso-guino-cuerpo.webp' };
   var CLAVE = 'riso_estado_v1', VIDA_ON = 30 * 60e3, VIDA_OFF = 6 * 3600e3;
@@ -587,6 +587,7 @@
 
   function enviar(t, reintento) {
     t = String(t || '').trim(); if (!t || P.ocupado) return;
+    t = t.replace(/\d(?:[ .-]?\d){12,18}/g, '[dato oculto]').replace(/\b(cvv2?|cvc2?|c[oó]digo de seguridad)(\s*(?:es|:|=)?\s*)\d{3,4}\b/gi, '$1$2[dato oculto]');   // nunca se muestra ni sale un número de tarjeta
     if (P.guionEscribir && !reintento) { var fg = P.guionEscribir; if (P.guionOps) { P.guionOps.remove(); P.guionOps = null; } P.q.value = ''; ajustar(); fg(t); return; }   // respuesta en la conversación guiada
     seguirEjercicioActual();
     P.ultimo = t; P.ocupado = true; ajustar();

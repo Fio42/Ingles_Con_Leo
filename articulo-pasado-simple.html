@@ -462,7 +462,7 @@
 <script src="backend.js?v=20261209c"></script>
 <script src="data.js?v=20261219na"></script>
 <script src="temas.js?v=20261221rd"></script>
-<script src="app.js?v=20261223e"></script>
+<script src="app.js?v=20261223f"></script>
 <script src="article-quiz.js?v=20261205f5"></script>
 <script>
 /* Carga diferida de LeoBot (mismo patron que Google Analytics/Meta
@@ -477,13 +477,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261223e';
+    s.src = 'chatbot.js?v=20261223f';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261223e&r=1';
+        r.src = 'chatbot.js?v=20261223f&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

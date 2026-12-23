@@ -66,6 +66,17 @@ t('forma de la respuesta: «Lee más: <título>», ejemplos del sitio y fuente',
   const c = RS.buscar('como dejo propina en ingles');
   assert(c && /^articulo-ingles-restaurante\.html/.test(c.ref) && /^En la clase del Profe Leo: /.test(c.texto), JSON.stringify(c));
 });
+t('«la letra e» es una letra, no una palabra vacía: no se confunde con las letras mudas (23 dic 2026)', () => {
+  ['como se pronuncia la letra e en ingles', 'como suena la letra i en ingles', 'como se dice la letra a'].forEach(q => assert.strictEqual(RS.buscar(q), null, q));
+  const r = global.RisoSaber.recurso('como se pronuncia la letra e en ingles', 'visitante');
+  assert(r && r.links[0].href === 'articulo-abecedario-ingles.html', JSON.stringify(r));
+  assert.strictEqual(global.RisoSaber.recurso('por que la letra e no suena en name', 'visitante'), null);
+});
+t('todo enlace que Riso puede dar existe en el repositorio', () => {
+  const C = require('./riso-conecta64.js'), e = C.comprobarEnlaces(); assert(!e.malos.length, e.malos.join('; '));
+  global.RisoSaber.RECURSOS.forEach(r => r[3].concat(r[4] || []).forEach(l => assert(C.existe(l.href), l.href)));
+  const M = /^(toefl|ielts|toeic|cambridge|lectura|mixto|palabras|errores|progreso)\.html/; global.RisoSaber.RECURSOS.forEach(r => r[3].forEach(l => assert(!M.test(l.href), 'página de miembros para todos: ' + l.href)));
+});
 t('no contesta: otros idiomas, el español, pedidos de crear algo, opiniones, traducciones que el sitio no tiene', () => {
   ['que es el gerundio en aleman', 'que es un gerundio en español', 'escribeme un cuento en ingles', 'el ingles britanico o americano cual es mejor',
    'como se dice hipoteca', 'como se dice ornitorrinco', 'receta de pan sin horno', '', 'x'.repeat(200), 'que opinas de los phrasal verbs'].forEach(q => assert.strictEqual(RS.buscar(q), null, q));

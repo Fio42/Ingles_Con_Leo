@@ -58,30 +58,33 @@ No leas enteros los archivos de más de 60 KB.
 ## Riso AI
 - `chatbot.js` 234 KB · Chat de Riso: menú de ayuda, respuestas sin IA, botones y medición
   Secciones: LEOBOT — asistente contextual del sitio. · CONTEXTO DE PRÁCTICA — lee SOLO lo que y · CONTEXTO DE PÁGINA — explicación corta y · REPORTES (bug / soporte) — guarda en Sup · REPORTE COMPLETO (2026-11-21): para no t · CONTENIDO — árbol de nodos · Chat abierto (dic 2026): respuestas ofic · Motor del widget · CHAT ABIERTO SIN IA (dic 2026). Cualquie
-- `riso/riso-academia.js` 75 KB · Riso: panel de miembros, con IA
+- `riso/riso-academia.js` 76 KB · Riso: panel de miembros, con IA
   Secciones: Riso en la academia · la identidad visib · ¿Riso está habilitado para esta cuenta? · La corrección principal es de Profe Leo · Flujo: corrección de Profe Leo → «Explíc · La conversación (un solo panel para toda · Riso AI conoce al alumno (3 dic 2026) · Riso guía al alumno (riso/riso-guia.js, · Ayuda oficial dentro de la conversación · Acceso desde toda la academia: barra sup · Riso presenta las recomendaciones automá
-- `riso/riso-charla.js` 55 KB · Riso: memoria, análisis, «dime más», lleva a practicar
-- `riso/riso-comprende.js` 77 KB · Riso: entiende la pregunta y arma la respuesta
+- `riso/riso-charla.js` 61 KB · Riso: memoria, análisis, «dime más», lleva a practicar
+  Secciones: Riso AI · la conversación (22 dic 2026). · Memoria · Breve primero · La oración por dentro · Pasiva, plural y cambio de sujeto · Quiere practicar · Ejemplos con el trabajo del alumno · Diálogos: los de las conversaciones guia · Dudas de la plataforma que no tenían res · Preguntas en inglés y varias dudas · Entrada
+- `riso/riso-comprende.js` 83 KB · Riso: entiende la pregunta y arma la respuesta
   Secciones: Inglés con Leo · Riso AI · Comprensión S · Entender · Lo que Riso no hace, aunque se lo pidan · Analizar y armar oraciones · Componer: ejemplos, preguntas, comparaci · Conceptos · Conjugar y listar: se calcula, no se gua · Metas y personal · Seguimientos · Entrada única
 - `riso/riso-gl.js` 15 KB · Riso: figura animada
-- `riso/riso-gramatica.js` 54 KB · Riso: corrector
+- `riso/riso-gramatica.js` 72 KB · Riso: corrector
+  Secciones: Inglés con Leo · Riso AI · Descifrar y c · Verbos · Descifrar · Corregir · Contable o incontable («¿advice es conta
 - `riso/riso-guia.js` 90 KB · Riso: qué estudiar y conversaciones guiadas (copia en servidor)
   Secciones: Riso AI · guía del alumno (3 dic 2026). · Normalización tolerante (faltas de ortog · Intenciones · Enlaces según la cuenta · Conversaciones guiadas
 - `riso/riso-leo.js` 48 KB · Respuestas aprobadas por Leo
-- `riso/riso-mapa.js` 27 KB · Páginas y cursos (generado)
-- `riso/riso-memoria.js` 8 KB · Riso: lo que recuerda del alumno
+- `riso/riso-mapa.js` 28 KB · Páginas y cursos (generado)
+- `riso/riso-memoria.js` 9 KB · Riso: lo que recuerda del alumno
 - `riso/riso-repaso.js` 15 KB · Repaso de errores (miembros)
-- `riso/riso-saber.js` 250 KB · Riso: datos del sitio, enlaces y recomendaciones
+- `riso/riso-saber.js` 264 KB · Riso: datos del sitio, enlaces y recomendaciones
   Secciones: Riso · lo que sabe SIN inteligencia arti · Normalización tolerante · Conceptos: palabras sueltas (con toleran · Intenciones (la más específica gana) · «¿Cómo se dice X en inglés?» con el voca · Temas de la academia (temas.js vía conoc · Contexto: preguntas de seguimiento («¿y · Formas coloquiales de saludar y agradece · Gramática que se calcula (16 dic 2026): · Cursos de la academia por nombre (16 dic · Números escritos como los escribe la gen · Verbos en español («pasado de comer», «c · «she is my sister», «we are hungry», «he · Presente continuo («I am waiting for you · El libro del Profe Leo «100 errores comu · Preposiciones de tiempo (9 dic 2026): «a · Las clases del Profe Leo (riso/tutor/cla · Dudas básicas con respuesta exacta (3 di
 - `riso/riso-sitio-indice.js` 613 KB · Índice del buscador (generado)
 - `riso/riso-sitio.js` 15 KB · Riso: buscador del sitio
-- `riso/riso-tiempos.js` 66 KB · Riso: los 12 tiempos
+- `riso/riso-tiempos.js` 70 KB · Riso: los 12 tiempos
   Secciones: Inglés con Leo · Riso AI · Tiempos verba · Formas del verbo (reutiliza riso-tutor.j · Los tiempos · Entender la pregunta · Respuestas · Corrección de errores frecuentes con tie · ¿Qué tiempo es esta frase? (reglas de es · «¿Está bien...?» con una frase en futuro · Should, must y have to en una frase para · Entrada principal · Seguimiento («¿y en negativo?», «otro ej
-- `riso/riso-traductor.js` 59 KB · Riso: traductor
+- `riso/riso-traductor.js` 83 KB · Riso: traductor
+  Secciones: Inglés con Leo · Riso AI · Traductor de · Diccionario (exacto) · Verbos en español: conjugación (regular · Tablas de la frase · Formas inglesas · Análisis de la forma verbal · Complemento (sustantivos, artículos, lug · Español → inglés: frases sin sujeto pers · Español → inglés · Inglés → español · Entrada
 - `riso/tutor/clases.js` 178 KB · Texto de clases (generado)
 - `riso/tutor/conceptos.js` 47 KB · Explicaciones de gramática aprobadas
 - `riso/tutor/conocimiento.js` 168 KB · Verbos, glosario y temas (generado)
-- `riso/tutor/diccionario.js` 195 KB · Diccionario (generado)
+- `riso/tutor/diccionario.js` 363 KB · Diccionario (generado)
 - `riso/tutor/ejemplos.js` 140 KB · Ejemplos (generado)
 - `riso/tutor/errores.js` 17 KB · Errores frecuentes
 - `riso/tutor/pronunciacion.js` 13 KB · Guías de pronunciación

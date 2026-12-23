@@ -32,7 +32,13 @@
   function clave(uid) { uid = uid || cuenta(); return uid ? BASE + SEP + uid : null; }
   function leer(uid) { var k = clave(uid), L = ls(); if (!k || !L) return null; try { var m = JSON.parse(L.getItem(k) || 'null'); return m && m.v === 1 ? m : null; } catch (e) { return null; } }
   function escribir(m, uid) { var k = clave(uid), L = ls(); if (!k || !L) return false; try { m.v = 1; L.setItem(k, JSON.stringify(m)); return true; } catch (e) { return false; } }
-  function borrar(uid) { var k = clave(uid), L = ls(); if (!k || !L) return false; try { L.removeItem(k); return true; } catch (e) { return false; } }
+  // ---------- Objetivo y nivel dichos en esta sesión ----------
+  // Solo en la pestaña (sessionStorage: se va al cerrarla) y por cuenta. Se guardan etiquetas propias («un call center», «cero»), nunca el texto.
+  var SES = 'riso_sesion_v1';
+  function leerSesion() { try { var x = JSON.parse(root.sessionStorage.getItem(SES) || 'null'); return x && x.u === (cuenta() || '') ? x.d || {} : {}; } catch (e) { return {}; } }
+  function anotarSesion(d) { try { root.sessionStorage.setItem(SES, JSON.stringify({ u: cuenta() || '', d: { meta: d.meta || null, nivel: d.nivel || null, trabajo: d.trabajo || null } })); return true; } catch (e) { return false; } }
+  function olvidarSesion() { try { root.sessionStorage.removeItem(SES); } catch (e) {} try { root.RisoCharla._int.olvidarSesion(); } catch (e) {} }
+  function borrar(uid) { olvidarSesion(); var k = clave(uid), L = ls(); if (!k || !L) return false; try { L.removeItem(k); return true; } catch (e) { return false; } }
   function hoyStr(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function diaDe(ms) { return ms ? hoyStr(new Date(ms)) : ''; }
 
@@ -103,7 +109,7 @@
     return n.length <= 70 && /\b(olvida|olvidate|borra|borrar|elimina|eliminar)\b.{0,30}\b(memoria|recuerdas|hablamos|conversaciones|lo que sabes de mi|todo lo que)\b|\bno recuerdes\b/.test(n);
   }
 
-  var api = { cuenta: cuenta, clave: clave, leer: leer, borrar: borrar, anotarTema: anotarTema, anotarRecomendacion: anotarRecomendacion, siguio: siguio, saludo: saludo, pideBorrar: pideBorrar, PRIVACIDAD: PRIVACIDAD, _int: { hoyStr: hoyStr } };
+  var api = { cuenta: cuenta, clave: clave, leer: leer, borrar: borrar, leerSesion: leerSesion, anotarSesion: anotarSesion, anotarTema: anotarTema, anotarRecomendacion: anotarRecomendacion, siguio: siguio, saludo: saludo, pideBorrar: pideBorrar, PRIVACIDAD: PRIVACIDAD, _int: { hoyStr: hoyStr } };
   root.RisoMemoria = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

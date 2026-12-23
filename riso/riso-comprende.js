@@ -382,6 +382,11 @@
   }
   // Preguntas sobre el propio alumno. Devuelve la función que las resuelve con el perfil real (riso-guia.js); nunca inventa datos.
   function personal(n) {
+    if (/^por que me recomiendas eso$/.test(n)) return { tipo: 'porque-rec' };
+    if (/^que hago despues de eso$/.test(n)) return { tipo: 'despues' };
+    if (/^que otro tema me cuesta$/.test(n)) return { tipo: 'segunda' };
+    if (/^(?:y )?(?:en que|que) (?:temas? )?(?:voy (?:mejor|bien)|soy buen[oa]|se me (?:da|dan) (?:mejor|bien)|(?:ya )?domino)$|^(?:y )?(?:cuales son )?mis (?:fortalezas|puntos fuertes)$/.test(n)) return { tipo: 'fortalezas' };
+    if (/^(?:y )?(?:en que|que) (?:temas? )?(?:debo|deberia|tengo que|necesito|puedo) (?:mejorar|reforzar)(?: (?:mas|hoy|ahora))?$/.test(n)) return { tipo: 'fallas' };
     if (/\b(como (?:se dice|digo)|que significa|traduc\w*|corrig\w*)\b/.test(n)) return null;
     if (/\b(que|cual|en que|donde)\b.*\b(mas me cuesta|me cuesta mas|me cuestan mas|peor me va|me va peor|me va mal|fallo mas|mas fallo|me equivoco mas|mas me equivoco|mi punto debil|mis puntos debiles)\b/.test(n)) return { tipo: 'fallas' };
     if (/^(?:y )?(?:por que|porque) (?:siempre |me |sigo |aun |todavia |tanto |se me )*(?:fall\w*|equivoc\w*|cuesta\w*|confund\w*|dificult\w*|va mal)\b/.test(n)) return { tipo: 'porque-fallo' };
@@ -394,10 +399,40 @@
     if (/^(?:oye |riso )?que (?:me )?(recomiendas|aconsejas|sugieres|recomienda)(?: (?:que )?(?:estudi\w*|practi\w*|hac\w*|repas\w*))?(?: hoy| ahora)?$|\bque (?:curso|leccion|tema) (?:me toca|hago|sigo|estudio)(?: hoy| ahora)?$|^que (?:estudio|repaso) hoy$/.test(n)) return { tipo: 'recomendar' };
     return null;
   }
+  // El objetivo y el nivel que la persona dijo en esta conversación (riso-charla.js) completan la recomendación; los datos reales mandan.
+  function conLoDicho(o, pf, plan) {
+    var s = {}; try { s = root.RisoCharla._int.sesion(); } catch (e) {} if (!s.meta && !s.nivel) return o;
+    var sinDatos = plan === 'visitante' || !pf || !((pf.courses || []).some(function (c) { return c && +c.lessons_done > 0; }) || (pf.difficulties || []).length || pf.last_practice_at), L = o.links.slice(), t = o.texto;
+    if (sinDatos && s.nivel === 'cero') { t = 'Como me dijiste que estás empezando, te recomiendo el curso gratis del verbo to be: es la base y va paso a paso.'; L.unshift(A('Empezar con el curso TO BE (gratis)', 'academia.html#/curso/to-be')); }
+    else if (sinDatos && s.nivel) t += ' Como me dijiste tu nivel, elige «' + { basico: 'Fácil', intermedio: 'Medio', avanzado: 'Avanzado' }[s.nivel] + '» al practicar.';
+    var m = s.meta && METAS.filter(function (x) { return x[1] === s.meta; })[0];
+    if (m) { t += ' Y como me dijiste que tu inglés es para ' + m[1] + ', también te sirve «' + m[2][0].label + '».'; L.push(m[2][0]); }
+    return { texto: t, links: L, personal: o.personal };
+  }
+  function claras(pf) { return ((pf && pf.difficulties) || []).filter(function (x) { return x && x.tema && x.label && x.answers > 0 && x.fails >= 2 && x.fails / x.answers >= 0.4; }); }
   function respuestaPersonal(p, d, K) {   // d: { perfil, plan, limite }
     var G = root.RisoGuia, pf = d.perfil, o = { limite: d.limite }; if (!G) return null; var plan = d.plan;
     var bot = function (r) { return { texto: r.texto, links: r.boton ? [r.boton.to ? { label: r.boton.label, to: r.boton.to } : { label: r.boton.label, href: r.boton.href, practica: true }] : [], personal: !!r.personal }; };
-    if (p.tipo === 'fallas') return bot(G.fallas(pf, plan, o)); if (p.tipo === 'recomendar') return bot(G.recomendacion(pf, plan, o));
+    if (p.tipo === 'fallas') {
+      // Sin un tema claro en la práctica, los errores sin corregir de las lecciones de la Academia también son datos reales.
+      if (pf && plan !== 'visitante' && !claras(pf).length && (pf.academia_dificultades || []).length && S().respuestaDificultades) { var ra = S().respuestaDificultades(pf, plan, K); if (ra && ra.personal && ra.temaObj) return { texto: ra.texto, links: ra.link ? [{ label: ra.link.label, href: ra.link.href, practica: true }] : [], personal: true, temaObj: ra.temaObj }; }
+      return bot(G.fallas(pf, plan, o));
+    }
+    if (p.tipo === 'recomendar') return conLoDicho(bot(G.recomendacion(pf, plan, o)), pf, plan);
+    if (p.tipo === 'fortalezas') {
+      if (plan === 'visitante' || !pf) return bot(G.avance(pf, plan, o));
+      var fz = (pf.strengths || []).filter(function (x) { return x && x.label; }).slice(0, 3), b1 = bot(G.recomendacion(pf, plan, o));
+      return { texto: fz.length ? 'Según tus prácticas, vas muy bien en ' + fz.map(function (x) { return '«' + x.label + '»'; }).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.' : 'Todavía no veo un tema con suficientes respuestas tuyas para decírtelo con seguridad, y no te voy a inventar nada. Con unas prácticas más te lo digo aquí.', links: b1.links, personal: fz.length > 0 };
+    }
+    if (p.tipo === 'porque-rec' || p.tipo === 'despues' || p.tipo === 'segunda') {
+      var rg = G.recomendacion(pf, plan, o), bg = bot(rg), cl = claras(pf), sinD = plan === 'visitante' || !pf, ct = !sinD && (pf.courses || []).filter(function (x) { return x && +x.lessons_done > 0; })[0];
+      if (sinD) return p.tipo !== 'porque-rec' ? { texto: 'Primero haz esa práctica. Para decirte el paso siguiente según tus respuestas necesito verlas, y ahora no las tengo.', links: bg.links } : conLoDicho(bg, pf, plan);
+      if (p.tipo === 'porque-rec') { var dr = rg.tema && cl.filter(function (x) { return x.tema === rg.tema; })[0]; return dr ? { texto: 'Porque en tus últimos 30 días «' + dr.label + '» tuvo ' + dr.fails + ' errores en ' + dr.answers + ' respuestas.', links: bg.links, personal: true } : ct && !rg.tema ? { texto: 'Porque ya lo empezaste y cada curso se apoya en el anterior. ' + bg.texto, links: bg.links, personal: true } : bg; }
+      var sg = p.tipo === 'segunda' ? cl[1] : cl.filter(function (x) { return x.tema !== rg.tema; })[0];
+      if (!sg) return { texto: 'Después, repite una práctica corta. Con tus respuestas nuevas te digo qué tema sigue; por ahora no veo otro que te esté costando de forma clara.', links: bg.links };
+      var ts = K && K.temas.filter(function (x) { return x.id === sg.tema; })[0], rs = ts && S().recomendar(ts, plan);
+      return { texto: 'Después sigue con «' + sg.label + '»: ' + sg.fails + ' de tus ' + sg.answers + ' respuestas de los últimos 30 días tuvieron error.', links: (rs && rs.links || []).slice(0, 2), personal: true, temaObj: ts || null };
+    }
     if (p.tipo === 'tiempo') {
       var r0 = bot(G.recomendacion(pf, plan, o)), mi = p.min || 10;
       return { texto: (mi <= 7 ? 'Con ' + mi + ' minutos alcanza para una práctica corta, y hacerla todos los días suma más que una sesión larga de vez en cuando. ' : mi <= 20 ? 'Con ' + mi + ' minutos puedes hacer una lección corta de la Academia, o una práctica y repasar tus errores. ' : 'Con ese tiempo puedes hacer una lección, su práctica y repasar tus errores. ') + r0.texto, links: r0.links, personal: r0.personal };
@@ -412,7 +447,7 @@
       return { texto: q ? 'En «' + corto(act.title) + '» llevas ' + act.done + ' de ' + act.total + ' lecciones: te ' + (q === 1 ? 'falta 1' : 'faltan ' + q) + ' y después la evaluación.' + (p.tipo === 'siguiente' ? ' Te conviene terminarlo antes de pasar al siguiente, porque cada curso se apoya en el anterior.' : '') : 'Ya hiciste las ' + act.total + ' lecciones de «' + corto(act.title) + '». Solo te falta aprobar la evaluación para ganar la insignia' + (p.tipo === 'siguiente' ? ' y pasar tranquilo al siguiente curso.' : '.'), links: link, personal: true };
     }
     if (p.tipo === 'porque-fallo') {
-      var t = S().temaDe(p.q, K), n = low(p.q); if (!t && /\bpasado\b/.test(n)) t = K.temas.filter(function (x) { return x.id === 'pasado-regulares'; })[0]; if (!t) return bot(G.fallas(pf, plan, o));
+      var t = S().temaDe(p.q, K), n = low(p.q); if (!t && /\bpasado\b/.test(n)) t = K.temas.filter(function (x) { return x.id === 'pasado-regulares'; })[0]; if (!t && claras(pf).length) t = K.temas.filter(function (x) { return x.id === claras(pf)[0].tema; })[0]; if (!t) return bot(G.fallas(pf, plan, o));
       var dif = S().dificultadDe ? S().dificultadDe(pf, t.id) : null, CAUSA = { 'pasado-regulares': 'Lo más común son tres cosas: usar el verbo en pasado después de did (did you went), olvidar que el irregular cambia (go, went) y agregar -ed a un irregular.', 'presente-simple': 'Lo más común es olvidar la -s con he, she, it, o ponerla cuando ya está does.', 'do-does': 'Lo más común es usar do con he o she, o dejar la -s en el verbo después de does.', 'present-perfect-vs-past': 'Lo más común es usarlo con una fecha terminada, como yesterday: ahí va el pasado simple.', 'a-an': 'Lo más común es mirar la letra en vez del sonido.', 'in-on-at': 'Lo más común es traducir «en» siempre como in.' }[t.id] || '';
       var c = (root.RISO_CONCEPTOS || []).filter(function (x) { return x.t === t.id; })[0]; if (!CAUSA && !dif && !c) return bot(G.fallas(pf, plan, o));
       var rc = S().recomendar(t, plan), nom = S().nombreTema ? S().nombreTema(t) : t.l;
@@ -425,7 +460,8 @@
   function seguir(n, est, q) {
     if (!est) return null; var c = est.concepto ? concepto(est.concepto) : null, corta = n.replace(/ si (?:significa|quiere decir|es) (?:casi )?lo mismo$/, '').split(' ').length <= 9; if (!corta) return null;
     var facil = /\b(mas (?:facil|simple|sencillo|despacio)|no (?:te |le |lo )?enti?en\w*|no me quedo claro|como (?:a |para )?(?:un )?(?:principiante|nino|ninos)|otra manera|de otra forma|con otras palabras)\b/.test(n);
-    if (facil && c) return est.facil ? { r: { texto: 'Vamos con un ejemplo concreto. ' + c.f + ' ¿Qué parte te confunde: cuándo se usa o cómo se escribe?', ej: c.ej.slice(1, 3), tipo: 'concepto', tema: c.t }, est: est } : deConcepto(c, true);
+    if (facil && c) return est.facil ? { r: { texto: 'Vamos con un ejemplo concreto.' + (c.f ? ' ' + c.f : '') + ' ¿Qué parte te confunde: cuándo se usa o cómo se escribe?', ej: c.ej.slice(1, 3), tipo: 'concepto', tema: c.t }, est: est } : deConcepto(c, true);
+    if (c && c.x && est.facil && /^(?:y )?(?:las dos|ambas|(?:no se )?cuando(?: se usa| usarl[oa])?|(?:no se )?como(?: se (?:escribe|forma|arma|dice))?|(?:como )?escribirl[oa]|(?:el|la) (?:uso|forma|escritura))$/.test(n)) { var fo = /\b(?:como|escrib\w*|forma)\b/.test(n) && [c.neg, c.preg].filter(Boolean).join(' '); return { r: { texto: fo || c.x, ej: c.ej.slice(0, 2), tipo: 'concepto', tema: c.t }, est: est }; }
     if (/\b(otro|otra|mas|un|dame|tres|dos|unos) (?:\w+ )?(ejemplos?|frases?)\b|^(?:y )?otr[oa]s?$|^ejemplos?$/.test(n) && !/\b(con|de|en) (?!eso|esto)\w+/.test(n)) {
       if (c) { var i = est.ej || 0, k = /\b(tres|dos|ejemplos|frases)\b/.test(n) ? 3 : 1, lote = []; for (var j = 0; j < k; j++) lote.push(c.ej[(i + j) % c.ej.length]); if (i >= c.ej.length && k === 1) { var extra = ejemploDeConcepto(c, i); if (extra) lote = [extra]; } return { r: { texto: k > 1 ? 'Aquí tienes más ejemplos:' : 'Aquí tienes otro ejemplo:', ej: lote.filter(function (e, z) { return lote.indexOf(e) === z; }), tipo: 'ejemplos', tema: c.t }, est: Object.assign({}, est, { ej: i + k, frase: lote[0][0] }) }; }
       if (est.pide) { var e2 = ejemplos(est.pide.replace(/\b(tres|dos|cuatro|cinco)\b/g, '').replace(/ejemplos/, 'ejemplo'), est) || (est.verbo ? sitio(est.verbo, 1) : null); if (e2) { e2.r.texto = e2.r.texto.replace('Aquí tienes un ejemplo', 'Aquí tienes otro ejemplo'); return e2; } }

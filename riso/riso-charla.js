@@ -17,9 +17,34 @@
   function R(texto, extra) { var o = { texto: texto, ej: [], tipo: 'charla', tema: null }; for (var k in extra || {}) o[k] = extra[k]; return o; }
 
   // ---------- 1. Memoria ----------
-  function nueva() { return { pila: [], ejs: [], frases: [], resto: null, trabajo: null, turno: 0, vueltas: 0 }; }
+  function nueva() { return { pila: [], ejs: [], frases: [], resto: null, trabajo: null, turno: 0, vueltas: 0, datos: {}, par: null, ult: '' }; }
+  // Objetivo, nivel y trabajo que la persona dijo: se guardan en la pestaña (riso-memoria.js) y se usan en las recomendaciones siguientes.
+  var actual = null;
+  function sesion(m) { m = m || actual; if (!m) return {}; var g = {}; try { g = root.RisoMemoria.leerSesion(); } catch (e) {} var d = m.datos || {}; return { meta: d.meta || g.meta || null, nivel: d.nivel || g.nivel || null, trabajo: d.trabajo || g.trabajo || null }; }
+  function olvidarSesion() { if (actual) { actual.datos = {}; actual.trabajo = null; } }
+  var NIVELES = [['cero', /^(?:hola )?(?:es que )?(?:yo )?(?:soy (?:muy |un |una )?principiante|estoy (?:apenas )?(?:empezando|iniciando|comenzando)|(?:empiezo|parto|estoy|comienzo) (?:de|desde|en) cero|no se (?:nada|casi nada)(?: de)? ingles|mi nivel es (?:cero|principiante|a0)|tengo nivel (?:cero|principiante|a0))\b/], ['basico', /^(?:hola )?(?:yo )?(?:soy|estoy en|tengo|mi (?:nivel|ingles) es|soy de) (?:un |el |de )?(?:nivel )?(?:basico|a1|a2)\b/], ['intermedio', /^(?:hola )?(?:yo )?(?:soy|estoy en|tengo|mi (?:nivel|ingles) es|soy de) (?:un |el |de )?(?:nivel )?(?:intermedio|b1|b2)\b/], ['avanzado', /^(?:hola )?(?:yo )?(?:soy|estoy en|tengo|mi (?:nivel|ingles) es|soy de) (?:un |el |de )?(?:nivel )?(?:avanzado|c1|c2)\b/]];
+  var META_DICHA = /\b(es para|ingles para|trabajo (?:en|de|como)|trabajar (?:en|de|como)|soy|voy a (?:viajar|trabajar)|(?:tengo|tendre) (?:una )?entrevista|viajar|viajo|me mudo|mi (?:meta|objetivo) es|prepararme para)\b/;
+  var NO_META = /^(?:como|que|cual|cuando|cuanto|donde|hay|tienen|dame|hazme|practicar|quiero practicar|i|my)\b|["«“:]|\b(se dice|significa|traduc\w*|corrig\w*|dialogo|ejemplos?|frases?|curso de)\b/;
+  function apuntar(n, m) {
+    var d = m.datos, nv = NIVELES.filter(function (x) { return x[1].test(n); })[0], cambio = false, of;
+    if (nv && d.nivel !== nv[0]) { d.nivel = nv[0]; cambio = true; }
+    if (META_DICHA.test(n) && !NO_META.test(n) && n.split(' ').length <= 20) {
+      var mt = CP()._int.METAS.filter(function (x) { return x[0].test(n); })[0], va = mt && /viaje|entrevista/.test(mt[1]);
+      if (mt && d.meta !== mt[1]) { d.meta = mt[1]; cambio = true; }
+      if (!va && (of = oficio(n)) && (mt || /\b(soy|trabajo (?:en|de|como)|me dedico)\b/.test(n))) { m.trabajo = of; d.trabajo = of[1]; cambio = true; }
+    }
+    if (cambio) { var s = sesion(m); try { root.RisoMemoria.anotarSesion(s); } catch (e) {} }
+    if (!m.trabajo) { var t = sesion(m).trabajo; if (t) m.trabajo = OFICIOS.filter(function (o) { return o[1] === t; })[0] || null; }
+  }
+  var PIDE_REC = /^(?:y |entonces |ok |bueno |oye )*(?:(?:que|cual) (?:curso |cursos |leccion |tema )?(?:me )?(?:recomiendas|aconsejas|sugieres|conviene)(?: (?:hoy|ahora|para mi|hacer|estudiar|practicar|para empezar))?|(?:que|cual) curso (?:hago|tomo|debo (?:hacer|tomar))(?: primero)?|por donde (?:empiezo|comienzo|inicio|debo empezar|debo comenzar)|que (?:hago|estudio|practico|repaso) (?:hoy|ahora|primero))$/;
+  // Otro ejemplo de una pareja (much y many): una oración del sitio que la use. Con auxiliares no, porque no se sabe con qué sentido van.
+  function ejemploPar(m) {
+    var L = root.RISO_EJEMPLOS || [], p = m.par; if (!p || !L.length) return null; var ws = p.w.filter(function (w) { return /^[a-z]{3,}$/.test(w) && !/^(does|did|have|has|had|was|were|are|will|would|can|been|get|the)$/.test(w); }); if (!ws.length) return null;
+    var w = ws[p.k % ws.length], re = new RegExp('\\b' + w + '\\b(?! (?:me|him|her|us|them|you) (?!the |a |an |your |my ))', 'i'), c = L.filter(function (e) { return e && e[1] && !/ejemplo\)/.test(e[1]) && re.test(e[0]) && e[0].split(' ').length <= 9 && p.vistos.indexOf(e[0]) < 0; })[0]; if (!c) return null;
+    p.k++; p.vistos.push(c[0]); return { r: R('Aquí tienes otro ejemplo, con ' + w + ':', { ej: [c], tipo: 'ejemplos' }), est: { frase: c[0] } };
+  }
   function anotar(m, q, res) {   // después de cada respuesta
-    m.turno++; m.ultima = q; var r = res && res.r; if (!res || res.tipo === 'nose' || res.charla === 'memoria') return;
+    m.turno++; m.ultima = q; m.ult = (res && res.intencion) || ''; m.temaUlt = res && res.temaObj ? low(res.temaObj.l || '') : ''; var r = res && res.r; if (!res || res.tipo === 'nose' || res.charla === 'memoria') return;
     if (r && r.lineas) m.ejs = r.lineas; else if (r && r.ej && r.ej.length) m.ejs = r.ej.slice(0, r.tipo === 'ejemplos' || r.ej.length > 2 ? 5 : 2);
     var f = (res.comp && res.comp.frase) || (r && r.correcta); if (f && low(m.frases[0] || '') !== low(f)) { m.frases.unshift(f); m.frases = m.frases.slice(0, 4); }
     var clave = (res.comp && res.comp.concepto) || (res.temaObj && res.temaObj.id) || (res.intencion || '');
@@ -247,6 +272,24 @@
     if (!root.RisoComprende || !root.RisoGramatica) return null;
     var x0; if ((x0 = erronea(q0))) return { rehacer: x0, prefijo: '' };
     var q = G().descifrar(q0), n = low(q).replace(/[¿?¡!.]+/g, ' ').replace(/\s+/g, ' ').trim(), x; if (!n || n.length > 240) return null;
+    if (m.semilla != null) { actual = m; apuntar(n, m); }
+    // La meta dicha como respuesta corta: «es para un call center»
+    if ((x = /^(?:(?:lo (?:necesito|quiero)|es|seria|mi (?:meta|objetivo) es) )(?:para )?(.{3,60})$/.exec(n)) && /\bpara\b|\bmi (?:meta|objetivo)\b/.test(n) && CP()._int.METAS.some(function (y) { return y[0].test(x[1]); }) && !NO_META.test(n)) return { rehacer: 'quiero ingles para ' + x[1], prefijo: '' };
+    var ses = sesion(m); if ((ses.meta || ses.nivel) && PIDE_REC.test(n)) return { rehacer: 'que me recomiendas', prefijo: '' };
+    // Seguimientos de lo que Riso contó con el perfil: «por qué», «y después», «y la otra»
+    if (/^(?:personal-)?(?:fallas|recomendar|avance|siguiente|falta|despues|dificultades|segunda|porque-rec|porque-fallo)$/.test(m.ult)) {
+      if (/^(?:y |pero )?por que(?: (?:eso|ese|esa|ese curso|ese tema|me recomiendas eso))?$/.test(n)) return { rehacer: /segunda|despues/.test(m.ult) && m.temaUlt ? 'por que fallo en ' + m.temaUlt : /fallas|dificultades/.test(m.ult) ? 'por que fallo tanto' : 'por que me recomiendas eso', prefijo: '' };
+      if (/^(?:y |ok |listo )*(?:despues|luego|que mas|y despues que|que sigue|despues que(?: hago)?|que hago despues|(?:la|el|lo) (?:otr[oa]|segund[oa]|siguiente))$/.test(n)) return { rehacer: /fallas|dificultades|porque-fallo/.test(m.ult) ? 'que otro tema me cuesta' : 'que hago despues de eso', prefijo: '' };
+    }
+    // «y la otra» después de comparar dos palabras; «y otro» después de un ejemplo
+    if ((x = /\bdiferencia (?:entre|de) ([a-z' ]+?) y ([a-z' ]+)$/.exec(n))) m.par = { w: [x[1], x[2]], k: 0, t: m.turno, vistos: [] };
+    else if (m.par && m.turno - m.par.t <= 4 && /\b(diferencia|otr[oa]|ejemplos?|entend\w*|entiendo)\b/.test(low(m.ultima || ''))) {
+      if (/^(?:y )?(?:(?:la|el) )?otr[oa]$/.test(n) && !/\bejemplo\b/.test(low(m.ultima || ''))) return { rehacer: 'cuando se usa ' + m.par.w[1], prefijo: '' };
+      if (/^(?:y )?(?:la|el) otr[oa]$/.test(n) && (x = ejemploPar(m))) return x;
+      if (!(est && est.concepto) && /^(?:y )?(?:(?:dame |quiero )?(?:otro|un|mas) ejemplos?(?: mas)?|otro)$/.test(n) && (x = ejemploPar(m))) return x;
+    }
+    if (/^(?:y )?otro(?: mas)?$/.test(n) && /\bejemplo/.test(low(m.ultima || '')) && !(est && (est.concepto || est.pide))) return { rehacer: 'otro ejemplo', prefijo: '' };
+    if (m.trabajo && /^(?:y )?(?:dame |quiero |muestrame )?(?:un |unos )?ejemplos?$/.test(n) && !(est && (est.concepto || est.frase || est.tema || est.pide || est.verbo))) { x = conTrabajo(m.trabajo, 'ps', '', m.vueltas++); if (x.length) return { r: R('Con tu trabajo ' + m.trabajo[1] + ', en ' + CP()._int.TN.ps + ':', { ej: x }), est: { frase: x[0][0], tiempo: 'ps', concepto: null, ej: 0, porque: null } }; }
     // Más de lo mismo
     if (/^(?:y )?(?:dime mas|mas detalles?|mas|sigue|continua|cuentame mas|amplia\w*|explicame mas|la explicacion completa|quiero saber mas|algo mas)$/.test(n)) { if (m.resto) { x = m.resto; m.resto = null; return { r: R(x.t, { tema: x.tema || null, completa: true }), est: est || {} }; } }
     // Otra manera de explicar un tiempo verbal
@@ -256,7 +299,7 @@
     if (/^(?:y )?(?:por que|cuando|para que) (?:lleva|va|se (?:pone|usa)|le pongo|termina en|sirve)(?: con| el| en)? -?ing(?: al verbo)?$/.test(n) && !(est && /ing\b/.test(est.frase || ''))) return { rehacer: 'cuando se usa el ing', prefijo: '' };
     if (/\bfacil|\bsimple(?:mente)?$|\bsencill/.test(n) && /\b(explica\w*|entiendo|ensena\w*)\b/.test(n) && (x = tiempoDe(n)) && !/\b(diferencia|entre|y)\b/.test(n)) { x = masSimple(x, m.vueltas++); if (x) return x; }
     // Volver
-    if (/\b(?:volvamos|volver|regresa\w*|vuelve|volviendo|retomemos)\b.*\b(?:anterior|antes|otro tema|al tema|primero)\b|^(?:el )?tema anterior$/.test(n)) { if (m.pila.length > 1) { x = m.pila[1]; m.pila.splice(0, 1); return { rehacer: x.q, prefijo: 'Volvemos a eso. ' }; } return m.pila.length ? { rehacer: m.pila[0].q, prefijo: 'Seguimos con lo que veíamos. ' } : null; }
+    if (/\b(?:volvamos|volver|regres\w*|vuelve|volviendo|retomemos)\b.*\b(?:anterior|antes|otro tema|al tema|primero)\b|^(?:el )?tema anterior$/.test(n)) { if (m.pila.length > 1) { x = m.pila[1]; m.pila.splice(0, 1); return { rehacer: x.q, prefijo: 'Volvemos a eso. ' }; } return m.pila.length ? { rehacer: m.pila[0].q, prefijo: 'Seguimos con lo que veíamos. ' } : null; }
     // Traducir un ejemplo ya mostrado
     var ord = /\b(?:traduc\w*|que significa|en espanol|que quiere decir)\b/.test(n) && /\b(primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|ultim[oa]|ese|esa|este|esta|el) ?(ejemplo|oracion|frase|primero|segundo|tercero|ultimo)?\b/.exec(n);
     if (ord && m.ejs.length && /\b(ejemplo|oracion|frase|primer[oa]|segund[oa]|tercer[oa]|ultim[oa])\b/.test(n) && !oracionDe(q)) { var i = /primer/.test(ord[0]) ? 0 : /segund/.test(n) ? 1 : /tercer/.test(n) ? 2 : /cuart/.test(n) ? 3 : /ultim/.test(n) ? m.ejs.length - 1 : 0, ej = m.ejs[i]; if (ej && ej[1]) return { r: R('«' + ej[0] + '» significa «' + ej[1].replace(/\.$/, '') + '».'), est: { frase: ej[0], porque: est && est.porque || null, concepto: est && est.concepto || null, ej: est && est.ej || 0 } }; if (!ej) return { r: R('Solo te mostré ' + m.ejs.length + (m.ejs.length === 1 ? ' ejemplo' : ' ejemplos') + ': «' + m.ejs.map(function (e) { return e[0]; }).join('» y «') + '».'), est: est }; }
@@ -319,7 +362,7 @@
     if (r && /^(concepto|tiempo|explicacion|uso)?$/.test(r.tipo || '') && !r.completa && res.intencion !== 'concepto-tiempos-general') { var nt = r.nota && r.texto.slice(-r.nota.length) === r.nota ? r.nota : null, b = breve(nt ? r.texto.slice(0, -nt.length).trim() : r.texto); if (b[1]) { r.texto = b[0] + (nt ? ' ' + nt : ''); m.resto = { t: b[1], tema: r.tema }; r.hayMas = true; } else m.resto = null; } else if (r && !r.completa) m.resto = null;
     return res;
   }
-  var api = { nueva: nueva, suelta: suelta, otraForma: otraForma, ajena: ajena, frase: frase, enIngles: enIngles, ejemplosDe: ejemplosDe, revisar: revisar, erronea: erronea, antes: antes, despues: despues, anotar: anotar, dialogo: dialogo, _int: { partes: partes, describe: describe, pasiva: pasiva, aPlural: aPlural, tipoPalabra: tipoPalabra, pidePractica: pidePractica, breve: breve, dosDudas: dosDudas, pideDialogo: pideDialogo, deIngles: deIngles, OFICIOS: OFICIOS, conTrabajo: conTrabajo, VERBOS: VERBOS } };
+  var api = { nueva: nueva, suelta: suelta, otraForma: otraForma, ajena: ajena, frase: frase, enIngles: enIngles, ejemplosDe: ejemplosDe, revisar: revisar, erronea: erronea, antes: antes, despues: despues, anotar: anotar, dialogo: dialogo, _int: { sesion: sesion, olvidarSesion: olvidarSesion, partes: partes, describe: describe, pasiva: pasiva, aPlural: aPlural, tipoPalabra: tipoPalabra, pidePractica: pidePractica, breve: breve, dosDudas: dosDudas, pideDialogo: pideDialogo, deIngles: deIngles, OFICIOS: OFICIOS, conTrabajo: conTrabajo, VERBOS: VERBOS } };
   root.RisoCharla = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

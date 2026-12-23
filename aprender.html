@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="style.css?v=20261221b">
 <script src="error-monitor.js?v=20261007e"></script>
 <!-- Ingles con Leo 2.0: solo se descarga con sesion iniciada (barra del alumno). Rollback: ICL_V2_ENABLED=false en v2/v2-init.js -->
-<script src="v2/v2-init.js?v=20261223e"></script>
+<script src="v2/v2-init.js?v=20261223f"></script>
 <link rel="stylesheet" href="aprender.css?v=20261021c">
 <link rel="preload" as="style" href="chatbot.css?v=20270101a">
 <link rel="stylesheet" href="chatbot.css?v=20270101a" media="print" onload="this.media='all'">
@@ -195,7 +195,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="data.js?v=20261219na"></script>
 <script src="temas.js?v=20261221rd"></script>
-<script src="app.js?v=20261223e"></script>
+<script src="app.js?v=20261223f"></script>
 <script src="aprender-data.js?v=20261219na"></script>
 <script src="aprender.js?v=20261124b"></script>
 <script src="backend.js?v=20261209c"></script>
@@ -212,13 +212,13 @@
     removeEventListener('pointerdown', loadChatbot, true);
     removeEventListener('keydown', loadChatbot, true);
     var s = document.createElement('script');
-    s.src = 'chatbot.js?v=20261223e';
+    s.src = 'chatbot.js?v=20261223f';
     s.setAttribute('data-retry', '1');
     s.onerror = function(){
       /* Red inestable (navegadores de TikTok/Instagram): un reintento. */
       setTimeout(function(){
         var r = document.createElement('script');
-        r.src = 'chatbot.js?v=20261223e&r=1';
+        r.src = 'chatbot.js?v=20261223f&r=1';
         document.body.appendChild(r);
       }, 2500);
     };

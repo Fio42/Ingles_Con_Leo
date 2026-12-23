@@ -38,7 +38,7 @@ for (const t of require(path.join(root, 'tools', 'glosario', 'terminos.js'))) {
   partes.forEach(p => poner(p.toLowerCase(), t.t, ej));
 }
 // Vocabulario base (tools/tutor/vocabulario-base.js): completa lo que el sitio todavía no enseña. Nunca pisa lo anterior.
-for (const linea of ['vocabulario-base.js', 'vocabulario-ampliado.js', 'vocabulario-ampliado2.js', 'vocabulario-ampliado3.js', 'vocabulario-ampliado4.js', 'vocabulario-frases.js'].filter(f => fs.existsSync(path.join(__dirname, f))).map(f => require('./' + f)).join('\n').split('\n')) {   // base primero; el ampliado (dic 2026) completa
+for (const linea of ['vocabulario-base.js', 'vocabulario-ampliado.js', 'vocabulario-ampliado2.js', 'vocabulario-ampliado3.js', 'vocabulario-ampliado4.js', 'vocabulario-frases.js', 'vocabulario-az.js'].filter(f => fs.existsSync(path.join(__dirname, f))).map(f => require('./' + f)).join('\n').split('\n')) {   // base primero; el ampliado (dic 2026) completa
   const l = linea.trim(); if (!l || l[0] === '#') continue;
   const m = /^(v:\s*)?(.+?)\s*=\s*(.+)$/.exec(l); if (!m) continue;
   const es = m[2].trim(), ens = m[3].split('/').map(x => x.trim()).filter(Boolean).slice(0, 2), k = norm(es);
@@ -46,7 +46,11 @@ for (const linea of ['vocabulario-base.js', 'vocabulario-ampliado.js', 'vocabula
   mapa.set(k, { k, en: ens, es: es.charAt(0).toUpperCase() + es.slice(1), ej: [], v: m[1] ? 1 : 0 });
 }
 const lista = [...mapa.values()].filter(x => !malas.has(x.k)).map(x => { const r = [x.k, x.en.join('|'), x.es, x.ej]; if (x.v) r.push(1); return r; }).sort((a, b) => a[0] < b[0] ? -1 : 1);
-const out = '/* Generado por tools/tutor/generar_diccionario.js desde VOCAB_BANK (data.js) y el glosario. No editar a mano. */\n' +
-  '(function(r){ r.RISO_DICCIONARIO = ' + JSON.stringify(lista) + '; })(typeof window !== \'undefined\' ? window : globalThis);\n';
+// Formato compacto (23 dic 2026): las palabras con ejemplos van completas; las demás, una por línea «Español=inglés|otra» (con «!» si es verbo)
+const conEj = lista.filter(r => r[3].length || norm(r[2]) !== r[0] || /[=\n!]/.test(r[1] + r[2])), sinEj = lista.filter(r => conEj.indexOf(r) < 0);
+const out = '/* Generado por tools/tutor/generar_diccionario.js desde VOCAB_BANK (data.js), el glosario y vocabulario-*.js. No editar a mano. */\n' +
+  '(function(r){ var L = ' + JSON.stringify(conEj) + ';\n' + JSON.stringify(sinEj.map(r => (r[4] ? '!' : '') + r[2] + '=' + r[1]).join('\n')) +
+  ".split('\\n').forEach(function(l){ var v = l[0] === '!', i = l.indexOf('='), e = l.slice(v ? 1 : 0, i), k = e.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z ]/g, ' ').replace(/ +/g, ' ').trim(), x = [k, l.slice(i + 1), e, []]; if (v) x.push(1); L.push(x); });\n" +
+  '  L.sort(function(a, b){ return a[0] < b[0] ? -1 : 1; }); r.RISO_DICCIONARIO = L; })(typeof window !== \'undefined\' ? window : globalThis);\n';
 fs.writeFileSync(path.join(root, 'riso', 'tutor', 'diccionario.js'), out);
 console.log('diccionario.js: ' + lista.length + ' palabras, ' + Math.round(out.length / 1024) + ' KB');

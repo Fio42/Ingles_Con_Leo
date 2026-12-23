@@ -26,11 +26,24 @@
   function K() { return root.RISO_CONOCIMIENTO || { verbos: [], regulares: [] }; }
   function primera(s) { return String(s || '').split(' / ')[0]; }
   function irregular(v) { var vs = K().verbos || []; for (var i = 0; i < vs.length; i++) if (vs[i][0] === v) return vs[i]; return null; }
+  // Verbos frecuentes que las listas del sitio no traen (23 dic 2026, revisados uno por uno). «*»: dobla la consonante final.
+  var MAS_REG = ('abandon accelerate accompany achieve adore advise announce annoy apologize applaud appreciate approach approve argue arrange arrest assemble attach attend avoid bake balance bark boil book borrow bother brake breathe browse brush button bump calculate calm celebrate charge chat* chew chop* clap* click coach collect combine comfort compare compete complete confess confirm confuse congratulate connect consult convert convince copy correct cough crash crawl cross cultivate cure damage dance decorate defend delay delete deliver deny deserve destroy develop direct disappear disconnect discover divide download drag* drain drown dry dye earn edit embarrass empty encourage enter equip* escape exaggerate examine exchange exercise exist expand explore expire export express faint fasten fear fold frighten fry function gain gather grab* graduate greet guard guide handle harvest heal heat hesitate hire hop* hug* hunt hurry ignore impress improve inform injure insist inspect install interrupt introduce invest investigate iron join joke jump kick knock land launch lick lock love manage match measure melt memorize mention mix mop* multiply murmur negotiate nod* notice obey observe obtain organize owe pack park participate paste peel perform persuade pinch plant polish postpone pour praise press print produce promise pronounce protect prune punish push race realize recognize recommend record recover recycle reduce refuse regret* rehearse reject relax release rely remind remove renew rent repair repeat replace replay request rescue research reserve resign resolve respect rest restart retire review rinse risk rob* row rub* sail sail scan* scare schedule scold score scratch scream scrub* search separate serve sew share shave shout shrug* sigh skate ski slice slip* smell smile smoke snack sneeze snore solve sort spell spray squeeze stack step* stir* store stretch struggle subtract succeed suffer supply support surf surprise surround suspend swallow sweat switch tap* taste tease thank tidy touch tow train transfer* transform translate trap* trim* trip* trust type underline unite unlock unpack unplug untie unwrap* update upgrade upload vaccinate vacuum verify vomit vote wave weigh whisper whistle wipe worry wrap* yawn yell').split(' ');
+  var MAS_IRR = { deal: 'dealt', quit: 'quit', knit: 'knitted', fit: 'fit', submit: 'submitted', bind: 'bound', breed: 'bred', cling: 'clung', creep: 'crept', grind: 'ground', overcome: 'overcame|overcome', undo: 'undid|undone', shed: 'shed', withdraw: 'withdrew|withdrawn', swell: 'swelled|swollen', spit: 'spit', mow: 'mowed|mown', bear: 'bore|borne', slay: 'slew|slain', foresee: 'foresaw|foreseen', rebuild: 'rebuilt', rewrite: 'rewrote|rewritten', overhear: 'overheard', mislead: 'misled', broadcast: 'broadcast', kneel: 'knelt' };
+  var MAS = null;
+  function mas() {   // verbo → sus formas; una lista escrita a mano, nunca una adivinanza
+    if (MAS) return MAS; MAS = {};
+    var tercera = function (v) { return /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : v === 'undo' ? 'undoes' : /(s|x|z|ch|sh)$/.test(v) ? v + 'es' : v + 's'; };
+    var ing = function (v, d) { return (d ? v + v.slice(-1) : /[^eoy]e$/.test(v) ? v.slice(0, -1) : /ie$/.test(v) ? v.slice(0, -2) + 'y' : v) + 'ing'; };
+    MAS_REG.forEach(function (x) { var d = /\*$/.test(x), v = x.replace('*', ''), p = d ? v + v.slice(-1) + 'ed' : /e$/.test(v) ? v + 'd' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ied' : v + 'ed'; MAS[v] = { b: v, s: tercera(v), p: p, pp: v === 'sew' ? 'sewn' : p, g: ing(v, d), es: '' }; });
+    for (var k in MAS_IRR) { var f = MAS_IRR[k].split('|'); MAS[k] = { b: k, s: tercera(k), p: f[0], pp: f[1] || f[0], g: ing(k, /^(quit|knit|fit|submit|shed|spit)$/.test(k)), es: '', irr: true }; }
+    return MAS;
+  }
+  function baseMas(w) { var m = mas(); for (var k in m) { var f = m[k]; if (w === k) return { v: k, como: 'base' }; if (w === f.p) return { v: k, como: f.p === f.pp ? 'ambos' : 'pasado' }; if (w === f.pp) return { v: k, como: 'participio' }; if (w === f.s) return { v: k, como: 'tercera' }; if (w === f.g) return { v: k, como: 'gerundio' }; } return null; }
   function formasDe(v) {
     if (v === 'be') return { b: 'be', s: 'is', p: 'was', pp: 'been', g: 'being', es: 'ser, estar' };
     var f = irregular(v), t = T();
     var regular = !f && (K().regulares || []).indexOf(v) >= 0;
-    if (!f && !regular && ESTADO.indexOf(v) < 0) return null;   // verbo que el sitio no tiene: no se inventan sus formas (los de estado son regulares)
+    if (!f && !regular && ESTADO.indexOf(v) < 0) return Object.prototype.hasOwnProperty.call(mas(), v) ? mas()[v] : null;   // verbo que el sitio no tiene: no se inventan sus formas (los de estado son regulares)
     var p = f ? primera(f[1]) : (t.pasadoRegular ? t.pasadoRegular(v, K(), 'us') : v + 'ed');
     return { b: v, s: t.terceraPersona ? t.terceraPersona(v) : v + 's', p: p, pp: f ? primera(f[2]) : p, g: t.gerundio ? t.gerundio(v, K(), 'us') : v + 'ing', es: f ? f[3] : '' };
   }
@@ -575,7 +588,7 @@
     return explicar(t, que, c);
   }
 
-  var api = { responder: responder, seguimiento: seguimiento, correccion: correccion, tiempoDeFrase: tiempoDeFrase, formasDe: formasDe, baseDe: baseDe, tiemposEn: function (q) { return tiemposEn(corregir(norm(q))); },
+  var api = { responder: responder, seguimiento: seguimiento, correccion: correccion, tiempoDeFrase: tiempoDeFrase, formasDe: formasDe, baseDe: baseDe, baseMas: baseMas, masFormas: function (v) { return Object.prototype.hasOwnProperty.call(mas(), v) ? mas()[v] : null; }, tiemposEn: function (q) { return tiemposEn(corregir(norm(q))); },
     TIEMPOS: TIEMPOS, RESUMEN: RESUMEN, APROBADOS: APROBADOS, aprobado: aprobado };
   root.RisoTiempos = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

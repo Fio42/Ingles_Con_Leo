@@ -104,6 +104,7 @@
     if (!n || n.length > 160) return null;
     if (OTRO_IDIOMA.test(n) || (EN_ESPANOL.test(n) && !/\bingles\b/.test(n))) return null;   // «el subjuntivo en alemán», «el gerundio en español»
     if (CREAR.test(n)) return null;
+    if (/\bletras? [a-z]\b/.test(n) && !/\bmudas?\b/.test(n)) return null;   // «la letra e»: la letra no es una palabra vacía aquí; la explica la guía del abecedario (23 dic 2026)
     var ix = preparar(datos), traducir = TRADUCIR.test(n);
     var vistos = {}, qt = [];
     toksPregunta(n).forEach(function (x) {
@@ -125,9 +126,7 @@
     var pares = []; for (var i = 0; i + 1 < qt.length; i++) pares.push(' ' + qt[i].w + ' ' + qt[i + 1].w + ' ');
     var fuertes = qt.filter(function (x) { return x.conocida && !x.suave; }).map(function (x) { return x.w; });
     var res = [];
-    var unaLetra = /\bletra [a-z]\b/.test(n);   // «cómo se pronuncia la letra e»: es el abecedario, no las letras mudas
     ix.docs.forEach(function (d) {
-      if (unaLetra && /letras-mudas/.test(d.pag)) return;
       var enK = 0, enB = 0;
       qt.forEach(function (x, j) { if (!x.conocida) return; if (x.fs.some(function (f) { return d.k[f]; })) enK += pesos[j]; else if (x.fs.some(function (f) { return d.b[f]; })) enB += pesos[j]; });
       if (!enK && !enB) return;
