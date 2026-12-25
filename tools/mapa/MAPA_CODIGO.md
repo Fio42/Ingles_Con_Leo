@@ -75,13 +75,13 @@ No leas enteros los archivos de más de 60 KB.
 - `riso/riso-repaso.js` 15 KB · Repaso de errores (miembros)
 - `riso/riso-saber.js` 264 KB · Riso: datos del sitio, enlaces y recomendaciones
   Secciones: Riso · lo que sabe SIN inteligencia arti · Normalización tolerante · Conceptos: palabras sueltas (con toleran · Intenciones (la más específica gana) · «¿Cómo se dice X en inglés?» con el voca · Temas de la academia (temas.js vía conoc · Contexto: preguntas de seguimiento («¿y · Formas coloquiales de saludar y agradece · Gramática que se calcula (16 dic 2026): · Cursos de la academia por nombre (16 dic · Números escritos como los escribe la gen · Verbos en español («pasado de comer», «c · «she is my sister», «we are hungry», «he · Presente continuo («I am waiting for you · El libro del Profe Leo «100 errores comu · Preposiciones de tiempo (9 dic 2026): «a · Las clases del Profe Leo (riso/tutor/cla · Dudas básicas con respuesta exacta (3 di
-- `riso/riso-sitio-indice.js` 613 KB · Índice del buscador (generado)
+- `riso/riso-sitio-indice.js` 624 KB · Índice del buscador (generado)
 - `riso/riso-sitio.js` 15 KB · Riso: buscador del sitio
 - `riso/riso-tiempos.js` 70 KB · Riso: los 12 tiempos
   Secciones: Inglés con Leo · Riso AI · Tiempos verba · Formas del verbo (reutiliza riso-tutor.j · Los tiempos · Entender la pregunta · Respuestas · Corrección de errores frecuentes con tie · ¿Qué tiempo es esta frase? (reglas de es · «¿Está bien...?» con una frase en futuro · Should, must y have to en una frase para · Entrada principal · Seguimiento («¿y en negativo?», «otro ej
 - `riso/riso-traductor.js` 83 KB · Riso: traductor
   Secciones: Inglés con Leo · Riso AI · Traductor de · Diccionario (exacto) · Verbos en español: conjugación (regular · Tablas de la frase · Formas inglesas · Análisis de la forma verbal · Complemento (sustantivos, artículos, lug · Español → inglés: frases sin sujeto pers · Español → inglés · Inglés → español · Entrada
-- `riso/tutor/clases.js` 178 KB · Texto de clases (generado)
+- `riso/tutor/clases.js` 182 KB · Texto de clases (generado)
 - `riso/tutor/conceptos.js` 47 KB · Explicaciones de gramática aprobadas
 - `riso/tutor/conocimiento.js` 168 KB · Verbos, glosario y temas (generado)
 - `riso/tutor/diccionario.js` 363 KB · Diccionario (generado)

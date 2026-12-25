@@ -9,6 +9,7 @@ Después: node tools/articulos/movil.js <slug>   (celular 320/360/375 y ejercici
 
 La fuente define ARTICULO = dict(slug, title, desc, h1, crumb, badge, min, about, intro, cta_t, cta_p, cta_href, cta_dest,
 rapida, cuerpo, quiz_t, quiz, resumen, cta2_t, cta2_p, faq, rel) y, para --registrar, tarjeta = dict(cat, kw, tag, texto).
+fecha_visible=False quita «Actualizado el ...» de la página (la fecha sigue en los datos estructurados).
 Reglas: no canibalizar (buscar antes en articulos.html y glosario/), sin rayas largas, negritas mínimas, respuesta rápida al inicio.
 """
 import json, re, html, os, sys, importlib.util, datetime, subprocess
@@ -70,10 +71,10 @@ def construir(a):
                % (a['cta2_t'], a['cta2_p'], a['cta_href'], slug.replace('articulo-', ''), a['cta_dest']))
     relacionados = '<h2>Sigue aprendiendo</h2><ul>%s</ul>' % ''.join('<li><a href="%s" class="inline-link">%s</a></li>' % (u, t) for u, t in a['rel'])
     body = ('<main><article class="article-body" style="padding-top:36px"><span class="badge badge-free">%s</span><h1>%s</h1>'
-            '<div class="article-meta">Inglés con <a href="sobre-leo.html" class="inline-link">Leo</a> · %d min de lectura · Actualizado el FECHA_ACT</div>'
+            '<div class="article-meta">Inglés con <a href="sobre-leo.html" class="inline-link">Leo</a> · %d min de lectura%s</div>'
             '%s%s%s%s<h2>%s</h2><p>Responde y lee la explicación de cada respuesta.</p>%s%s%s%s%s'
             '\n<section class="article-comments" id="article-comments"></section></article></main>') % (
-        a['badge'], a['h1'], a['min'], a['intro'], cta_top, rapida, a['cuerpo'], a['quiz_t'], quiz(a['quiz']),
+        a['badge'], a['h1'], a['min'], ' · Actualizado el FECHA_ACT' if a.get('fecha_visible', True) else '', a['intro'], cta_top, rapida, a['cuerpo'], a['quiz_t'], quiz(a['quiz']),
         a['resumen'], cta_fin, faq_html(a['faq']), relacionados)
     i = h.index('<main>'); j = h.index('</main>') + len('</main>')
     h = h[:i] + body + h[j:]

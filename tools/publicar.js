@@ -5,6 +5,7 @@
    node tools/publicar.js revertir <commit>             simula deshacer un commit · añadir «publicar» al final para publicarlo
    node tools/publicar.js estado [commit]               ¿GitHub Pages ya lo desplegó? ¿se ve en el sitio?
    Opciones: --nuevos a.js,b.html   archivos sin seguimiento que sí van (los demás solo se avisan)
+             --misma-version   no sube la versión de Riso en todas las páginas (solo índices de datos: el caché se renueva en unos 10 minutos)
              --pruebas academia,riso   áreas extra · --sin-pruebas NO existe a propósito
              --autorizado seo,borrar,servidor,interruptor --motivo "lo pidió Leo el ..."   solo con autorización escrita de Leo para ese cambio
              --acepto-fallos-previos --motivo "..."   si fallan pruebas que ya fallaban antes (en la nube faltan los bancos privados)
@@ -84,7 +85,7 @@ const usada = v => git('grep', '-lF', v).ok || git('log', '--oneline', '-1', '-S
 const texto = {}, abrir = f => texto[f] === undefined ? (texto[f] = leer(f)) : texto[f], tocados = new Set(), hechos = new Set(), subidas = [];
 const GRUPO = /^(chatbot\.js|riso\/|v2\/)/; let cola = cambios().filter(c => c.t !== 'D' && /\.(js|css)$/.test(c.f) && !/^(tools|supabase)/.test(c.f)).map(c => c.f), vGrupo = (/RISO_V = '(\w+)'/.exec(leer('chatbot.js')) || [])[1];
 while (cola.length) { const f = cola.shift(); if (hechos.has(f)) continue; hechos.add(f); const cambia1 = (g, a, b) => { const x = abrir(g).split(a).join(b); if (x !== texto[g]) { texto[g] = x; if (!tocados.has(g)) { tocados.add(g); if (/\.js$/.test(g)) cola.push(g); } } };
-  if (GRUPO.test(f) && vGrupo && !hechos.has('#grupo')) { if (git('show', base + ':chatbot.js').out.includes("RISO_V = '" + vGrupo + "'")) { cargan.forEach(g => { if (abrir(g).includes(vGrupo)) cambia1(g, vGrupo, nueva); }); subidas.push('Riso y panel ' + vGrupo + ' → ' + nueva); } hechos.add('#grupo'); }
+  if (GRUPO.test(f) && vGrupo && !hechos.has('#grupo') && !A.includes('--misma-version')) { if (git('show', base + ':chatbot.js').out.includes("RISO_V = '" + vGrupo + "'")) { cargan.forEach(g => { if (abrir(g).includes(vGrupo)) cambia1(g, vGrupo, nueva); }); subidas.push('Riso y panel ' + vGrupo + ' → ' + nueva); } hechos.add('#grupo'); }
   const nom = f.replace(/[.\\]/g, '\\$&'), re = new RegExp('(?<![\\w/-])((?:https://inglesconleo\\.com/|\\.\\./|/)?' + nom + '\\?v=)(\\w+)', 'g'), cu = {}; cargan.forEach(g => { let m; while ((m = re.exec(abrir(g)))) cu[m[2]] = (cu[m[2]] || 0) + 1; }); const act = Object.keys(cu).sort((x, y) => cu[y] - cu[x])[0];
   if (act && act !== nueva && git('grep', '-lF', f + '?v=' + act, base).ok) { cargan.forEach(g => { if (abrir(g).includes(f + '?v=' + act)) cambia1(g, f + '?v=' + act, f + '?v=' + nueva); }); subidas.push(f + ' ' + act + ' → ' + nueva); } }
 tocados.forEach(g => fs.writeFileSync(path.join(raiz, g), texto[g])); di(subidas.length ? 'Versiones: ' + subidas.slice(0, 8).join(' · ') + ' (' + tocados.size + ' archivos)' : 'Versiones: ninguna que subir.');
