@@ -360,10 +360,19 @@
 
   // ---------- 6. Metas y personal ----------
   var A = function (l, h) { return { label: l, href: h }; };
+  var SIN_GUIA = 'Todavía no tenemos una guía propia para ese oficio. ';
+  function SIN_GUIA_LINKS() { return [A('Practicar gratis', 'practica.html'), A('Empezar con TO BE (gratis)', 'academia.html#/curso/to-be')]; }
   var METAS = [
     [/\b(call ?center|callcenter|contact center|bpo)\b/, 'un call center', [A('Entrevista para call center', 'articulo-entrevista-call-center-ingles.html'), A('Examen de inglés de call center', 'articulo-examen-ingles-call-center.html')], 'Lo que más pesa es entender a quien llama y responder con frases claras y amables.'],
+    [/\b(limpio|limpieza|housekeeping|camarista|mucama)\b/, 'limpieza y housekeeping', [A('Inglés para limpieza y housekeeping', 'articulo-ingles-limpieza-housekeeping.html')], 'Empieza por avisar que vas a entrar, pedir permiso, pedir suministros y reportar algo dañado.'],
+    [/\b(cocina|cocinero|cocinera)\b/, 'la cocina', [A('Inglés para cocina', 'ingles-para-cocina.html'), A('Inglés en un restaurante', 'articulo-ingles-restaurante.html')], 'Empieza por ingredientes, utensilios e instrucciones cortas.'],
+    [/\b(trabaj\w*|empleo)\b.*\baeropuerto\b/, 'trabajar en un aeropuerto', [A('Inglés en el aeropuerto: sección para trabajar', 'articulo-ingles-aeropuerto.html#trabajar-aeropuerto')], 'Empieza por orientar pasajeros, pedir documentos y explicar cambios.'],
+    // Oficios que todavía no tienen guía publicada: se dice con franqueza y se ofrece solo lo que ya existe (31 dic 2026).
+    [/\b(camioner[oa]s?|trailer[oa]s?|truck driver|chofer de (?:camion|trailer)|conductor de (?:camion|trailer))\b/, 'manejar camiones', SIN_GUIA_LINKS(), SIN_GUIA + 'Mientras tanto, practica escuchar preguntas cortas y decir de dónde vienes y a dónde vas.', true],
+    [/\b(almacen|bodega|warehouse)\b/, 'un almacén', SIN_GUIA_LINKS(), SIN_GUIA + 'Mientras tanto, practica escuchar instrucciones cortas y decir lo que estás haciendo.', true],
+    [/\b(construccion|albanil|en la obra|en una obra)\b/, 'la construcción', SIN_GUIA_LINKS(), SIN_GUIA + 'Mientras tanto, practica escuchar instrucciones cortas y decir lo que estás haciendo.', true],
     [/\b(hotel\w*|recepcion\w*)\b/, 'un hotel', [A('Inglés para recepción de hotel', 'articulo-ingles-recepcionistas-hotel.html'), A('Resolver problemas en un hotel', 'articulo-problemas-hotel-ingles.html')], 'Empieza por lo que dirás todos los días: saludar, registrar a un huésped, dar indicaciones y resolver un problema.'],
-    [/\b(mesero|mesera|camarer[oa]|restaurante|bartender|cocin(?:a|ero|era)|cafeteria)\b/, 'un restaurante', [A('Inglés para meseros', 'articulo-ingles-meseros-camareros.html'), A('Inglés en un restaurante', 'articulo-ingles-restaurante.html')], 'Empieza por recibir al cliente, tomar el pedido, ofrecer algo más y llevar la cuenta.'],
+    [/\b(mesero|mesera|camarer[oa]|restaurante|bartender|cafeteria)\b/, 'un restaurante', [A('Inglés para meseros', 'articulo-ingles-meseros-camareros.html'), A('Inglés en un restaurante', 'articulo-ingles-restaurante.html')], 'Empieza por recibir al cliente, tomar el pedido, ofrecer algo más y llevar la cuenta.'],
     [/\b(programador\w*|desarrollador\w*|software|sistemas|ingenier[oa])\b/, 'el área de tecnología', [A('Entrevista para programadores', 'articulo-entrevista-programador-ingles.html'), A('Reuniones de trabajo', 'articulo-ingles-reuniones-de-trabajo.html')], 'Prepárate para explicar un proyecto tuyo, hablar de un problema que resolviste y participar en reuniones cortas.'],
     [/\b(cajer[oa]|tienda|vendedor\w*|ventas)\b/, 'ventas y tiendas', [A('Inglés para cajeros y tiendas', 'articulo-ingles-cajeros-tiendas.html'), A('Entrevista de ventas', 'articulo-entrevista-ventas-ingles.html')], 'Empieza por precios, tallas, formas de pago y cómo ofrecer ayuda.'],
     [/\b(atencion al cliente|servicio al cliente)\b/, 'servicio al cliente', [A('Inglés para atención al cliente', 'articulo-ingles-atencion-cliente.html'), A('Entrevista de servicio al cliente', 'articulo-entrevista-servicio-cliente-ingles.html')], 'Practica cómo saludar, pedir datos, disculparte y ofrecer una solución.'],
@@ -373,8 +382,8 @@
   ];
   var QUIERE = /\b(quiero|quisiera|necesito|tengo|trabajo|trabajar|soy|voy|viajo|viajar|me voy|me ofrecieron|me llamaron|consegui|busco|mejorar|aprender|prepar\w*|estudio|ingles para|me mudo)\b/;
   function meta(n) {
-    if (!QUIERE.test(n) || /\b(como (?:se dice|digo|puedo decir)|que significa|curso de|traduc\w*|corrig\w*|cual es la diferencia|se dice|guias|articulos|links|todo lo|todas las)\b/.test(n) || n.split(' ').length < 4) return null;
-    if (/\bcomo (?:le |les )?(?:digo|pido|pregunto|respondo)\b/.test(n)) return null; var m = METAS.filter(function (x) { return x[0].test(n); })[0]; if (!m) return null;
+    if (!QUIERE.test(n) || /\b(como (?:se dice|digo|puedo decir)|que significa|curso de|traduc\w*|corrig\w*|cual es la diferencia|se dice|guias|articulos|links|todo lo|todas las)\b/.test(n) ) return null;
+    if (/\bcomo (?:le |les )?(?:digo|pido|pregunto|respondo)\b/.test(n)) return null; var m = METAS.filter(function (x) { return x[0].test(n); })[0]; if (!m || n.split(' ').length < (m[4] ? 2 : 4)) return null;
     var cero = /\b(no (?:se|hablo|entiendo|manejo)(?: nada| mucho| casi nada)?(?: de)? ?(?:ingles|nada)?|desde cero|principiante|empezando)\b/.test(n) && /\b(no|cero|principiante|empezando)\b/.test(n);
     if (!cero && (m[1] === 'una entrevista de trabajo' || m[1] === 'tu viaje' && /\b(viaje|viajar|vacaciones)\b/.test(n))) return null;   // esas metas ya tienen su respuesta en el sitio
     var l = m[2].slice(0, cero ? 1 : 2); if (cero) l.unshift(A('Empezar con el curso TO BE (gratis)', 'academia.html#/curso/to-be'));

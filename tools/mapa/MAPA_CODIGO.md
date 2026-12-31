@@ -62,7 +62,7 @@ No leas enteros los archivos de más de 60 KB.
   Secciones: Riso en la academia · la identidad visib · ¿Riso está habilitado para esta cuenta? · La corrección principal es de Profe Leo · Flujo: corrección de Profe Leo → «Explíc · La conversación (un solo panel para toda · Riso AI conoce al alumno (3 dic 2026) · Riso guía al alumno (riso/riso-guia.js, · Ayuda oficial dentro de la conversación · Acceso desde toda la academia: barra sup · Riso presenta las recomendaciones automá
 - `riso/riso-charla.js` 61 KB · Riso: memoria, análisis, «dime más», lleva a practicar
   Secciones: Riso AI · la conversación (22 dic 2026). · Memoria · Breve primero · La oración por dentro · Pasiva, plural y cambio de sujeto · Quiere practicar · Ejemplos con el trabajo del alumno · Diálogos: los de las conversaciones guia · Dudas de la plataforma que no tenían res · Preguntas en inglés y varias dudas · Entrada
-- `riso/riso-comprende.js` 83 KB · Riso: entiende la pregunta y arma la respuesta
+- `riso/riso-comprende.js` 84 KB · Riso: entiende la pregunta y arma la respuesta
   Secciones: Inglés con Leo · Riso AI · Comprensión S · Entender · Lo que Riso no hace, aunque se lo pidan · Analizar y armar oraciones · Componer: ejemplos, preguntas, comparaci · Conceptos · Conjugar y listar: se calcula, no se gua · Metas y personal · Seguimientos · Entrada única
 - `riso/riso-gl.js` 15 KB · Riso: figura animada
 - `riso/riso-gramatica.js` 72 KB · Riso: corrector

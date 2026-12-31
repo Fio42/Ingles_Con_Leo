@@ -1,0 +1,23 @@
+// Preguntas de trabajo (31 dic 2026): [categoría, pregunta, respuesta o enlace esperado, tipo]. Cada una debe llevar a lo publicado.
+module.exports = [
+ ['cc','quiero trabajar en un call center',/call center/i],
+ ['cc','hay un simulacro para call center?',/simulacro/i],
+ ['cc','como preparo la prueba versant',/versant/i],
+ ['hotel','trabajo en la recepcion de un hotel',/recepci/i],
+ ['mesero','soy mesero y no entiendo a los clientes',/restaurante|meseros/i],
+ ['cajero','trabajo de cajera en una tienda',/cajer/i],
+ ['limpieza','limpio habitaciones en un hotel, que ingles necesito',/housekeeping/i],
+ ['cocina','trabajo en la cocina de un restaurante',/para la cocina/i],
+ ['crucero','quiero trabajar en un crucero',/crucero/i],
+ ['aero','trabajo en el aeropuerto',/trabajar en un aeropuerto/i],
+ ['entrevista','tengo una entrevista de trabajo manana',/entrevista/i],
+ ['telefono','me da miedo contestar el telefono en el trabajo en ingles',/tel[eé]fono|llamadas/i],
+ ['correo','como escribo un correo de seguimiento despues de la entrevista',/correo/i],
+ ['camion','soy camionero en estados unidos y necesito ingles',/no tenemos una gu[ií]a propia/i],
+ ['camion','soy trailero',/no tenemos una gu[ií]a propia/i],
+ ['almacen','trabajo en un almacen',/no tenemos una gu[ií]a propia/i],
+ ['obra','trabajo en construccion',/no tenemos una gu[ií]a propia/i],
+ ['academia','que curso me sirve para mi trabajo',/academia|curso/i],
+ ['precio','cuanto cuesta la membresia',/\$2 USD/i],
+ ['profe','tu eres el profesor?',/Profe Leo es el profesor/i],
+].map(c => [c[0], c[1], c[2], 'si']);

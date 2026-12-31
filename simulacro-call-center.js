@@ -274,7 +274,7 @@
       if(!st.ev){ st.ev = 1; estado[parte.id] = st; guardar(); ev('simulacro_cc_parte', { parte: parte.id, resultado: pct }); }
       return;
     }
-    if(idx === 0 && !st.inicio){ st.inicio = 1; estado[parte.id] = st; guardar(); if(parte.id === 'leer') ev('simulacro_cc_inicio'); }
+    if(idx === 0 && !st.inicio){ st.inicio = 1; estado[parte.id] = st; guardar(); }
     box.appendChild(el('p', 'sim-n', 'Pregunta ' + (idx + 1) + ' de ' + parte.items.length));
     var it = parte.items[idx];
     if(parte.tipo === 'leer') itemLeer(box, parte, it, idx, false);
@@ -322,6 +322,9 @@
     cta.appendChild(a); r.appendChild(cta);
   }
 
+  // Desde el 31 dic 2026 «inicio» es el primer toque dentro del simulador, una vez por navegador. Antes se enviaba al cargar la
+  // página: las cifras de antes y de después no se comparan.
+  root.addEventListener('click', function(e){ if(!estado.empezo && e.target.closest('button')){ estado.empezo = 1; guardar(); ev('simulacro_cc_inicio'); } }, true);
   PARTES.forEach(function(p){
     var sec = el('section', 'sim-parte'); sec.setAttribute('data-parte', p.id); sec.id = 'parte-' + p.id;
     sec.appendChild(el('h2', null, p.titulo)); sec.appendChild(el('p', null, p.intro));
