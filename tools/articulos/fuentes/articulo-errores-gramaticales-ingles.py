@@ -47,7 +47,7 @@ ARTICULO = dict(
             '<li><em>There</em>, <em>their</em> y <em>they\'re</em> (22,4 %)</li>'
             '<li><em>Its</em> y <em>it\'s</em> (21,6 %)</li>'
             '<li><em>This</em>, <em>these</em>, <em>that</em> y <em>those</em> (21,5 %)</li>'
-            '<li>Preguntas con el verbo <em>to be</em> (20,5 %)</li></ol>'
+            '<li>Preguntas con el verbo <em>to be</em> (19,7 %)</li></ol>'
             '<p style="margin:10px 0 0">El porcentaje es la parte de las respuestas que fueron incorrectas en ejercicios de ese tema.</p>'),
     cuerpo=(
         '<h2>Cómo hicimos el estudio</h2>'
@@ -115,7 +115,7 @@ ARTICULO = dict(
               'Estos zapatos son nuevos.',
               pr('practica.html?skill=grammar&amp;tema=dem-elegir-demostrativo', 'this, that, these o those', 9) + ' · ' + a('articulo-this-that-these-those.html', 'guía de this, that, these y those'))
         + err(10, 'Hacer preguntas con <em>to be</em> como en español',
-              '20,5 % de respuestas incorrectas (468 respuestas de 47 personas).',
+              '19,7 % de respuestas incorrectas (416 respuestas de 47 personas).',
               'Your brother is at home?', 'Is your brother at home?',
               'En español basta con la entonación. En inglés, <em>am</em>, <em>is</em> o <em>are</em> pasa delante del sujeto. Con palabras de pregunta va igual: <em>Where are your keys?</em>',
               '¿Tu hermano está en casa?',

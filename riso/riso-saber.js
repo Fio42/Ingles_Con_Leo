@@ -373,8 +373,17 @@
   // Cómo se dice lo mismo en otros países: «parada de bus» = «parada de autobús», «celular» = «móvil» (3 dic 2026).
   var SINON = [['bus', 'autobus'], ['bus', 'camion'], ['celular', 'movil'], ['carro', 'coche'], ['carro', 'auto'], ['computador', 'computadora'], ['nevera', 'refrigerador'], ['plata', 'dinero'], ['lentes', 'gafas'], ['anteojos', 'gafas']];
   function VARIANTES(obj) { var out = []; SINON.forEach(function (p) { [[p[0], p[1]], [p[1], p[0]]].forEach(function (ab) { var re = new RegExp('(^| )' + ab[0] + '( |$)'); if (re.test(obj)) out.push(obj.replace(re, '$1' + ab[1] + '$2')); }); }); return out; }
+  // «Camión» es truck (carga) o bus (pasajeros, como en México). Antes «bus/camion» como sinónimos daban solo «bus».
+  var CAMION = { 'camion de carga': 'truck', 'camion de basura': 'garbage truck', 'camion de bomberos': 'fire truck', 'camion de mudanza': 'moving truck', 'camion de pasajeros': 'bus', 'camion urbano': 'bus', 'camion escolar': 'school bus', 'parada de camion': 'bus stop', 'terminal de camiones': 'bus terminal' };
+  function camion(obj) {
+    var o = String(obj).replace(/^(el|un|los|unos) /, ''), ej = [['The truck is parked outside.', 'El camión está estacionado afuera.']];
+    if (/^camion(es)?$/.test(o)) return { texto: '«Camión» en inglés se dice «truck» cuando es de carga. Si hablas del camión de pasajeros (como se le dice en México), es «bus».', ej: ej, mas: [], tipo: 'diccionario', palabra: { es: 'camión', en: 'truck' } };
+    if (!Object.prototype.hasOwnProperty.call(CAMION, o)) return null;
+    return { texto: '«' + o.replace('camion', 'camión') + '» en inglés se dice «' + CAMION[o] + '».', ej: [], mas: [], tipo: 'diccionario', palabra: { es: o.replace('camion', 'camión'), en: CAMION[o] } };
+  }
   function buscarPalabra(obj, dic) {
     dic = dic || root.RISO_DICCIONARIO; if (!dic) return null;
+    var c = camion(obj); if (c) return c;
     for (var i = 0; i < dic.length; i++) {
       var d = dic[i]; if (d[0] !== obj && d[0] !== obj.replace(/e?s$/, '') && VARIANTES(obj).indexOf(d[0]) < 0) continue;
       var ens = String(d[1]).split('|').map(minus), ejs = Array.isArray(d[3]) ? d[3] : (d[3] ? [[d[3], d[4] || '']] : []);

@@ -2268,44 +2268,231 @@ function speechScoreFeedback(pct){
   if(pct >= 60) return { ok:false, label:'Casi', msg:'Se entendieron varias palabras, pero no todas. Escucha de nuevo e inténtalo otra vez.' };
   return { ok:false, label:'Sigue practicando', msg:'El reconocimiento de voz no logró entender la frase completa. Puede ser el micrófono, el ruido de fondo o la pronunciación: inténtalo de nuevo.' };
 }
-// Arranca el reconocimiento de voz (si el navegador lo soporta) y
-// entrega el texto reconocido a onDone cuando termina. onDone se llama
-// UNA sola vez, con null si no hay soporte o algo falla, para que el
-// resto del flujo de grabación nunca se rompa por esto. Devuelve el
-// objeto de reconocimiento (o null) para poder detenerlo manualmente.
-function startSpeechRecognitionCapture(onDone){
-  const Ctor = getSpeechRecognitionCtor();
-  if(!Ctor){ onDone(null); return null; }
-  let finished = false;
-  const finishOnce = (text)=>{ if(finished) return; finished = true; onDone(text); };
-  let recognition;
-  try{ recognition = new Ctor(); }catch(e){ onDone(null); return null; }
-  recognition.lang = 'en-US';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  let bestTranscript = '';
-  recognition.onresult = (event)=>{
-    let text = '';
-    for(let i=0;i<event.results.length;i++){ text += event.results[i][0].transcript + ' '; }
-    bestTranscript = text.trim();
+/* ---------- Voz: un solo componente para todo el reconocimiento de voz (31 dic 2026) ----------
+   VozICL.escuchar(caja, { grabar, maxMs, alTerminar(r) }) -> { detener(), cancelar() }
+   r = { ok, texto, codigo, blob }. ok=false es un fallo TÉCNICO (r.codigo): quien llama no debe calificarlo
+   ni mostrar respuestas. Lo que se ve es real: el nivel solo aparece si hay una señal medida del micrófono
+   y «te oigo» solo si el navegador avisa que detectó voz. Nada se guarda ni se envía a servidores nuestros
+   (en Chrome el reconocimiento lo procesa Google). */
+var VozICL = (function(){
+  var ERRORES = {
+    'sin-soporte': 'Este navegador no reconoce voz, así que no hay análisis. Usa Chrome o Edge (computadora o Android), o Safari en iPhone con Siri activado.',
+    'inseguro': 'El micrófono solo funciona en una dirección segura (https).',
+    'permiso': 'El permiso del micrófono está bloqueado. Toca el icono junto a la dirección, permite el micrófono y reintenta.',
+    'sin-microfono': 'No encuentro ningún micrófono. Conecta uno o revisa la configuración del equipo.',
+    'ocupado': 'No pude abrir el micrófono. Puede que otra aplicación lo esté usando.',
+    'captura': 'El reconocimiento no pudo tomar el audio del micrófono. Cierra otras aplicaciones que lo usen y reintenta.',
+    'servicio': 'Este navegador no deja usar su servicio de reconocimiento de voz. Prueba en Chrome o Edge.',
+    'red': 'No se pudo conectar con el servicio de reconocimiento de voz del navegador. Revisa tu internet y reintenta.',
+    'idioma': 'Este navegador no tiene disponible el reconocimiento en inglés.',
+    'sin-sonido': 'No llegó sonido de tu micrófono. Revisa que no esté silenciado y que el navegador use el micrófono correcto.',
+    'sin-voz': 'No detecté que hablaras. Acércate al micrófono y empieza cuando diga «habla ahora».',
+    'sin-texto': 'Llegó sonido, pero el navegador no lo convirtió en palabras. Habla más cerca, con menos ruido, y reintenta.',
+    'no-arranca': 'El reconocimiento de voz no arrancó. Recarga la página y reintenta.',
+    'sin-respuesta': 'El reconocimiento de voz no respondió. Reintenta.',
+    'otro': 'El reconocimiento de voz falló. Reintenta.'
   };
-  recognition.onerror = ()=> finishOnce(bestTranscript || null);
-  recognition.onend = ()=> finishOnce(bestTranscript || null);
-  try{ recognition.start(); }catch(e){ onDone(null); return null; }
-  return recognition;
-}
-// Pide el micrófono para una nueva grabación. En el móvil el micrófono
-// puede seguir ocupado un instante por la grabación/reconocimiento
-// anterior, y getUserMedia falla justo en el segundo intento. Se corta el
-// reconocimiento previo y se reintenta una vez tras una breve espera.
-async function acquireMicStream(prevRecognition){
-  if(prevRecognition){ try{ prevRecognition.abort(); }catch(e){} }
-  try{
-    return await navigator.mediaDevices.getUserMedia({ audio:true });
-  }catch(err){
-    await new Promise(r=> setTimeout(r, 500));
-    return await navigator.mediaDevices.getUserMedia({ audio:true });
+  var DE_REC = { 'not-allowed':'permiso', 'service-not-allowed':'servicio', 'audio-capture':'captura', 'network':'red', 'language-not-supported':'idioma' };
+  var DE_MEDIA = { NotAllowedError:'permiso', SecurityError:'permiso', NotFoundError:'sin-microfono', OverconstrainedError:'sin-microfono', NotReadableError:'ocupado', AbortError:'ocupado' };
+  var actual = null;
+  function Ctor(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function movil(){ var u = navigator.userAgent || ''; return /Android|iPhone|iPad|iPod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+  function estilo(){
+    if(document.getElementById('voz-css')) return;
+    var s = document.createElement('style'); s.id = 'voz-css';
+    s.textContent = '.voz{border:1px solid var(--line,#d8d8d8);border-radius:12px;padding:10px 12px;margin:10px 0;max-width:100%;box-sizing:border-box;text-align:left}'
+      + '.voz__fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.voz__estado{margin:0;font-weight:600;flex:1 1 160px}'
+      + '.voz__t{font-variant-numeric:tabular-nums;opacity:.75}.voz__nivel{height:8px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px}'
+      + '.voz__nivel i{display:block;height:100%;width:0;background:#16a34a}.voz__txt{margin:8px 0 0;overflow-wrap:anywhere}.voz__nota{margin:6px 0 0;font-size:.85rem;opacity:.8;overflow-wrap:anywhere}'
+      + '.voz button{min-height:40px}.voz--error{border-color:#d97706}';
+    document.head.appendChild(s);
   }
+  function el(t, c, x){ var n = document.createElement(t); if(c) n.className = c; if(x != null) n.textContent = x; return n; }
+
+  function escuchar(caja, op){
+    op = op || {};
+    if(actual) actual.cancelar();
+    estilo();
+    var R = Ctor(), vivo = true, rec = null, stream = null, ac = null, grabador = null, trozos = [], timers = [], raf = 0;
+    var t0 = 0, final = '', parcial = '', errorRec = '', oyoAudio = false, oyoVoz = false, pico = 0, muestras = 0, mic = '', parando = false;
+    var viejo = caja.querySelector('.voz'); if(viejo) viejo.remove();
+    var ui = el('div', 'voz'), fila = el('div', 'voz__fila'), estado = el('p', 'voz__estado'), reloj = el('span', 'voz__t');
+    estado.setAttribute('role', 'status'); estado.setAttribute('aria-live', 'polite'); reloj.setAttribute('aria-hidden', 'true');
+    var parar = el('button', 'btn btn-ghost btn-sm voz__parar', 'Detener'); parar.type = 'button';
+    var nivel = el('div', 'voz__nivel'), barra = el('i'), txt = el('p', 'voz__txt'), nota = el('p', 'voz__nota');
+    nivel.appendChild(barra); nivel.hidden = true; nivel.setAttribute('aria-hidden', 'true'); txt.hidden = true; nota.hidden = true;
+    fila.appendChild(estado); fila.appendChild(reloj); fila.appendChild(parar);
+    ui.appendChild(fila); ui.appendChild(nivel); ui.appendChild(txt); ui.appendChild(nota); caja.appendChild(ui);
+    estado.textContent = 'Preparando micrófono…';
+
+    function luego(f, ms){ var t = setTimeout(f, ms); timers.push(t); return t; }
+    function soltar(){
+      timers.forEach(clearTimeout); timers = []; if(raf) cancelAnimationFrame(raf); raf = 0;
+      if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); stream = null;
+      if(ac){ try{ ac.close(); }catch(e){} ac = null; }
+    }
+    function conGrabacion(fn){
+      if(!grabador || grabador.state === 'inactive') return fn(null);
+      grabador.onstop = function(){ fn(trozos.length ? new Blob(trozos, { type: grabador.mimeType || trozos[0].type || 'audio/webm' }) : null); };
+      try{ grabador.stop(); }catch(e){ fn(null); }
+    }
+    function cerrar(codigo){
+      if(!vivo) return; vivo = false; if(actual === ctl) actual = null;
+      if(rec){ rec.onresult = rec.onerror = rec.onend = null; try{ rec.abort(); }catch(e){} }
+      var texto = (final || parcial).trim();
+      if(texto) codigo = '';
+      conGrabacion(function(blob){
+        soltar(); parar.remove(); reloj.textContent = ''; nivel.hidden = true;
+        if(texto){
+          estado.textContent = 'Listo.'; txt.hidden = false; txt.textContent = 'Entendí: «' + texto + '»';
+        } else {
+          ui.classList.add('voz--error'); ui.setAttribute('data-codigo', codigo);
+          estado.textContent = ERRORES[codigo] || ERRORES.otro; txt.hidden = true;
+          var det = (mic ? 'Micrófono: ' + mic + '. ' : '') + 'Código: ' + codigo + (errorRec ? ' (' + errorRec + ')' : '') + '.';
+          if(location.protocol === 'file:') det += ' Abriste la página como archivo: así el reconocimiento puede fallar.';
+          nota.hidden = false; nota.textContent = 'No se califica. ' + det;
+          var acc = el('div', 'voz__fila');
+          if(codigo !== 'sin-soporte' && codigo !== 'inseguro'){
+            var otra = el('button', 'btn btn-primary btn-sm voz__otra', 'Reintentar'); otra.type = 'button';
+            otra.addEventListener('click', function(){ ui.remove(); escuchar(caja, op); }); acc.appendChild(otra);
+          }
+          // En algunos celulares grabar y reconocer a la vez compiten por el micrófono.
+          if(op.grabar && movil() && /sin-|captura|ocupado/.test(codigo) && codigo !== 'sin-soporte'){
+            var solo = el('button', 'btn btn-ghost btn-sm', 'Reintentar sin grabar'); solo.type = 'button';
+            solo.addEventListener('click', function(){ ui.remove(); var o = {}; for(var k in op) o[k] = op[k]; o.grabar = false; escuchar(caja, o); }); acc.appendChild(solo);
+          }
+          ui.appendChild(acc);
+        }
+        if(op.alTerminar) op.alTerminar({ ok: !!texto, texto: texto, codigo: codigo, blob: blob });
+      });
+    }
+    function porQueNada(){
+      if(errorRec && DE_REC[errorRec]) return DE_REC[errorRec];
+      if(muestras > 20 && pico < 0.01) return 'sin-sonido';
+      if(!oyoAudio && !oyoVoz) return 'no-arranca';
+      if(oyoVoz) return 'sin-texto';
+      return muestras > 20 && pico >= 0.08 ? 'sin-texto' : 'sin-voz';
+    }
+    function detener(){
+      if(!vivo || parando) return; parando = true; parar.disabled = true; estado.textContent = 'Procesando tu respuesta…';
+      if(!rec){ cerrar(R ? 'sin-voz' : 'sin-soporte'); return; }
+      try{ rec.stop(); }catch(e){}
+      luego(function(){ cerrar(oyoAudio || muestras ? porQueNada() : 'sin-respuesta'); }, 5000);
+    }
+    var ctl = { detener: detener, cancelar: function(){
+      if(!vivo) return; vivo = false; if(actual === ctl) actual = null;
+      if(rec){ rec.onresult = rec.onerror = rec.onend = null; try{ rec.abort(); }catch(e){} }
+      if(grabador && grabador.state !== 'inactive'){ grabador.onstop = null; try{ grabador.stop(); }catch(e){} }
+      soltar(); ui.remove(); if(op.alCancelar) op.alCancelar();   // otro ejercicio empezó a escuchar
+    } };
+    actual = ctl;
+    parar.addEventListener('click', detener);
+
+    function tic(){
+      if(!vivo) return;
+      if(!ui.isConnected){ ctl.cancelar(); return; }
+      if(t0) reloj.textContent = Math.floor((Date.now() - t0) / 1000) + ' s';
+      luego(tic, 250);
+    }
+    function medir(){
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); if(ac.resume) ac.resume();
+        var an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+        var d = new Uint8Array(an.fftSize);
+        (function paso(){
+          if(!vivo) return;
+          if(ac.state === 'running'){
+            an.getByteTimeDomainData(d); var s = 0; for(var i = 0; i < d.length; i++){ var v = (d[i] - 128) / 128; s += v * v; }
+            var rms = Math.sqrt(s / d.length); muestras++; if(rms > pico) pico = rms;
+            nivel.hidden = false; barra.style.width = Math.min(100, Math.round(rms * 400)) + '%';
+          }
+          raf = requestAnimationFrame(paso);
+        })();
+      }catch(e){}
+    }
+    function reconocer(){
+      if(!vivo) return;
+      if(!R){ t0 = Date.now(); estado.textContent = 'Grabando: habla ahora.'; luego(detener, op.maxMs || 30000); return; }
+      try{ rec = new R(); }catch(e){ cerrar('no-arranca'); return; }
+      rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+      function escuchando(){
+        if(!vivo || parando) return;
+        if(!t0) t0 = Date.now();
+        estado.textContent = oyoVoz ? 'Escuchando: te oigo.' : 'Escuchando: habla ahora.';
+      }
+      rec.onaudiostart = function(){ oyoAudio = true; escuchando(); };
+      rec.onspeechstart = function(){ oyoAudio = true; oyoVoz = true; escuchando(); };
+      rec.onspeechend = function(){ if(vivo) estado.textContent = 'Procesando tu respuesta…'; };
+      rec.onresult = function(e){
+        var f = '', p = '';
+        for(var i = 0; i < e.results.length; i++){ if(e.results[i].isFinal === false) p += e.results[i][0].transcript + ' '; else f += e.results[i][0].transcript + ' '; }
+        final = f; parcial = p; oyoVoz = true;
+        txt.hidden = false; txt.textContent = (f + p).trim(); escuchando();
+      };
+      rec.onerror = function(e){ errorRec = (e && e.error) || 'desconocido'; if(DE_REC[errorRec]) cerrar(DE_REC[errorRec]); };
+      rec.onend = function(){ cerrar(porQueNada()); };
+      try{ rec.start(); }catch(e){ cerrar('no-arranca'); return; }
+      luego(function(){ if(vivo && !oyoAudio && !final && !parcial) cerrar(muestras > 20 && pico < 0.01 ? 'sin-sonido' : 'no-arranca'); }, 8000);
+      luego(detener, op.maxMs || 30000);
+    }
+
+    var puedeGrabar = op.grabar && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder;
+    if(!R && !puedeGrabar){ luego(function(){ cerrar('sin-soporte'); }, 0); return ctl; }
+    if(window.isSecureContext === false){ luego(function(){ cerrar('inseguro'); }, 0); return ctl; }
+    tic();
+    var md = navigator.mediaDevices;
+    // En celulares solo se abre el micrófono aparte si hay que grabar: abrirlo dos veces puede dejar mudo al reconocimiento.
+    if(md && md.getUserMedia && (op.grabar || !movil())){
+      luego(function(){ if(vivo && !stream) estado.textContent = 'Preparando micrófono: acepta el permiso si el navegador lo pide.'; }, 1500);
+      md.getUserMedia({ audio: true }).then(function(s){
+        if(!vivo){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
+        stream = s; var pista = s.getAudioTracks && s.getAudioTracks()[0]; mic = (pista && pista.label) || '';
+        medir();
+        if(op.grabar && window.MediaRecorder){ try{ grabador = new MediaRecorder(s); grabador.ondataavailable = function(e){ if(e.data && e.data.size) trozos.push(e.data); }; grabador.start(); }catch(e){ grabador = null; } }
+        reconocer();
+      }, function(err){ if(!vivo) return; errorRec = (err && err.name) || ''; cerrar(DE_MEDIA[errorRec] || 'ocupado'); });
+    } else reconocer();
+    return ctl;
+  }
+  return { escuchar: escuchar, soportado: function(){ return !!Ctor(); }, ERRORES: ERRORES };
+})();
+
+// Botón «Grabar» de speaking (práctica, miembros y sesión mixta): graba y reconoce con VozICL y muestra el
+// resultado. Un fallo técnico no se califica: solo se explica y se puede reintentar.
+function wireSpeakingVoice(o){
+  const idle = `${MIC_ICON} Grabar mi voz`;
+  const host = document.createElement('div');
+  o.compareRow.parentNode.insertBefore(host, o.compareRow);
+  function limpiar(){
+    o.compareRow.innerHTML = ''; o.scoreBlock.innerHTML = '';
+    o.scoreBlock.classList.remove('feedback','show','ok','bad');
+    if(o.retryBtn) o.retryBtn.style.display = 'none';
+  }
+  function mostrar(r){
+    o.recordBtn.hidden = false;
+    limpiar();
+    if(r.blob){
+      o.compareRow.innerHTML = `
+        <div class="compare-col">
+          <div class="compare-label">Pronunciación original</div>
+          <button class="btn btn-ghost btn-sm" data-orig>${PLAY_ICON} Escuchar</button>
+        </div>
+        <div class="compare-col">
+          <div class="compare-label">Tu grabación</div>
+          <audio controls src="${URL.createObjectURL(r.blob)}"></audio>
+        </div>`;
+      o.compareRow.querySelector('[data-orig]').addEventListener('click', o.playOriginal);
+      fixRecordedAudioDuration(o.compareRow.querySelector('audio'), r.blob);
+      o.recordBtn.innerHTML = `${MIC_ICON} Grabar de nuevo`;
+    }
+    if(o.retryBtn) o.retryBtn.style.display = 'inline-flex';
+    if(r.ok) renderSpeechScoreBlock(o.scoreBlock, o.sentence, r.texto);
+  }
+  o.recordBtn.addEventListener('click', ()=>{
+    limpiar(); o.recordBtn.hidden = true;
+    VozICL.escuchar(host, { grabar: !!window.MediaRecorder, alTerminar: mostrar, alCancelar: ()=>{ o.recordBtn.hidden = false; } });
+  });
+  if(o.retryBtn) o.retryBtn.addEventListener('click', ()=>{ limpiar(); host.innerHTML = ''; o.recordBtn.hidden = false; o.recordBtn.innerHTML = idle; });
 }
 // La grabación se arma con el formato que de verdad produjo el navegador
 // (Chrome/Android: webm; Safari/iPhone: mp4). Declararla siempre como webm
@@ -4109,7 +4296,7 @@ function runSpeakingSession({ container, level, onExit }){
       <div class="practice-prompt" style="margin-top:22px;">Ahora tú</div>
       <div class="speak-actions">
         ${canRecord
-          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button><span class="recording-indicator" id="recIndicator" hidden>● Grabando...</span>`
+          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button>`
           : `<p class="audio-missing-note">Tu navegador no permite grabar audio aquí. Puedes practicar en voz alta igual y avanzar.</p>`}
       </div>
       <div id="compareRow" class="compare-row"></div>
@@ -4128,66 +4315,10 @@ function runSpeakingSession({ container, level, onExit }){
     });
 
     if(canRecord){
-      let stream = null, recorder = null, chunks = [], recognition = null;
-      const recordBtn = card.querySelector('#recordBtn');
-      const compareRow = card.querySelector('#compareRow');
-      const retryBtn = card.querySelector('#retryBtn');
-      const scoreBlock = card.querySelector('#speechScoreBlock');
-
-      const recIndicator = card.querySelector('#recIndicator');
-      recordBtn.addEventListener('click', async ()=>{
-        if(recorder && recorder.state === 'recording'){
-          recorder.stop();
-          return;
-        }
-        compareRow.innerHTML = ''; // evitar mensajes/errores previos duplicados
-        scoreBlock.innerHTML = '';
-        scoreBlock.classList.remove('feedback','show','ok','bad');
-        try{
-          stream = await acquireMicStream(recognition);
-        }catch(err){
-          compareRow.innerHTML = `<p class="audio-missing-note">No pudimos acceder al micrófono. Revisa los permisos del navegador.</p>`;
-          return;
-        }
-        chunks = [];
-        recorder = new MediaRecorder(stream);
-        recorder.ondataavailable = e => chunks.push(e.data);
-        recorder.onstop = ()=>{
-          const blob = recordedAudioBlob(chunks, recorder);
-          const url = URL.createObjectURL(blob);
-          compareRow.innerHTML = `
-            <div class="compare-col">
-              <div class="compare-label">Pronunciación original</div>
-              <button class="btn btn-ghost btn-sm" id="origBtn">${PLAY_ICON} Escuchar</button>
-            </div>
-            <div class="compare-col">
-              <div class="compare-label">Tu grabación</div>
-              <audio controls src="${url}"></audio>
-            </div>`;
-          compareRow.querySelector('#origBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
-          fixRecordedAudioDuration(compareRow.querySelector('audio'), blob);
-          retryBtn.style.display = 'inline-flex';
-          stream.getTracks().forEach(t=>t.stop());
-          recordBtn.innerHTML = `${MIC_ICON} Grabar de nuevo`;
-          if(recIndicator) recIndicator.hidden = true;
-          scoreBlock.innerHTML = `<p class="audio-missing-note">Analizando pronunciación...</p>`;
-          if(recognition) recognition.stop();
-          else renderSpeechScoreBlock(scoreBlock, item.sentence, null);
-        };
-        recorder.start();
-        recognition = startSpeechRecognitionCapture((saidText)=>{
-          renderSpeechScoreBlock(scoreBlock, item.sentence, saidText);
-        });
-        recordBtn.textContent = 'Detener grabación';
-        if(recIndicator) recIndicator.hidden = false;
-      });
-      retryBtn.addEventListener('click', ()=>{
-        compareRow.innerHTML = '';
-        scoreBlock.innerHTML = '';
-        scoreBlock.classList.remove('feedback','show','ok','bad');
-        retryBtn.style.display = 'none';
-        recordBtn.innerHTML = `${MIC_ICON} Grabar mi voz`;
-        if(recIndicator) recIndicator.hidden = true;
+      wireSpeakingVoice({
+        recordBtn: card.querySelector('#recordBtn'), compareRow: card.querySelector('#compareRow'),
+        scoreBlock: card.querySelector('#speechScoreBlock'), retryBtn: card.querySelector('#retryBtn'),
+        sentence: item.sentence, playOriginal: ()=> playAudioFile(item.audioFile, card)
       });
     }
   }
@@ -4376,7 +4507,7 @@ function renderMixItemInto(card, entry, onAnswered){
       <div class="practice-prompt" style="margin-top:22px;">Ahora tú</div>
       <div class="speak-actions">
         ${canRecord
-          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button><span class="recording-indicator" id="recIndicator" hidden>● Grabando...</span>`
+          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button>`
           : `<p class="audio-missing-note">Tu navegador no permite grabar audio aquí. Puedes practicar en voz alta igual y avanzar.</p>`}
       </div>
       <div id="compareRow" class="compare-row"></div>
@@ -4385,52 +4516,10 @@ function renderMixItemInto(card, entry, onAnswered){
     card.querySelector('#hearBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
     wireAudioSpeed(card);
     if(canRecord){
-      let stream = null, recorder = null, chunks = [], recognition = null;
-      const recordBtn = card.querySelector('#recordBtn');
-      const compareRow = card.querySelector('#compareRow');
-      const recIndicator = card.querySelector('#recIndicator');
-      const scoreBlock = card.querySelector('#fb');
-      recordBtn.addEventListener('click', async ()=>{
-        if(recorder && recorder.state === 'recording'){ recorder.stop(); return; }
-        compareRow.innerHTML = '';
-        scoreBlock.innerHTML = '';
-        scoreBlock.classList.remove('feedback','show','ok','bad');
-        try{
-          stream = await acquireMicStream(recognition);
-        }catch(err){
-          compareRow.innerHTML = `<p class="audio-missing-note">No pudimos acceder al micrófono. Revisa los permisos del navegador.</p>`;
-          return;
-        }
-        chunks = [];
-        recorder = new MediaRecorder(stream);
-        recorder.ondataavailable = e => chunks.push(e.data);
-        recorder.onstop = ()=>{
-          const blob = recordedAudioBlob(chunks, recorder);
-          const url = URL.createObjectURL(blob);
-          compareRow.innerHTML = `
-            <div class="compare-col">
-              <div class="compare-label">Pronunciación original</div>
-              <button class="btn btn-ghost btn-sm" id="origBtn">${PLAY_ICON} Escuchar</button>
-            </div>
-            <div class="compare-col">
-              <div class="compare-label">Tu grabación</div>
-              <audio controls src="${url}"></audio>
-            </div>`;
-          compareRow.querySelector('#origBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
-          fixRecordedAudioDuration(compareRow.querySelector('audio'), blob);
-          stream.getTracks().forEach(t=>t.stop());
-          recordBtn.innerHTML = `${MIC_ICON} Grabar de nuevo`;
-          if(recIndicator) recIndicator.hidden = true;
-          scoreBlock.innerHTML = `<p class="audio-missing-note">Analizando pronunciación...</p>`;
-          if(recognition) recognition.stop();
-          else renderSpeechScoreBlock(scoreBlock, item.sentence, null);
-        };
-        recorder.start();
-        recognition = startSpeechRecognitionCapture((saidText)=>{
-          renderSpeechScoreBlock(scoreBlock, item.sentence, saidText);
-        });
-        recordBtn.textContent = 'Detener grabación';
-        if(recIndicator) recIndicator.hidden = false;
+      wireSpeakingVoice({
+        recordBtn: card.querySelector('#recordBtn'), compareRow: card.querySelector('#compareRow'),
+        scoreBlock: card.querySelector('#fb'),
+        sentence: item.sentence, playOriginal: ()=> playAudioFile(item.audioFile, card)
       });
     }
     // Speaking no se califica con correcto/incorrecto: se avisa que
@@ -10941,7 +11030,7 @@ function runFreeSpeakingSession({ container, level, onOtherSkill }){
       <div class="practice-prompt" style="margin-top:22px;">Ahora tú</div>
       <div class="speak-actions">
         ${canRecord
-          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button><span class="recording-indicator" id="recIndicator" hidden>● Grabando...</span>`
+          ? `<button class="btn btn-primary btn-sm" id="recordBtn">${MIC_ICON} Grabar mi voz</button>`
           : `<p class="audio-missing-note">Tu navegador no permite grabar audio aquí. Puedes practicar en voz alta igual y avanzar.</p>`}
       </div>
       <div id="compareRow" class="compare-row"></div>
@@ -10962,66 +11051,10 @@ function runFreeSpeakingSession({ container, level, onOtherSkill }){
     });
 
     if(canRecord){
-      let stream = null, recorder = null, chunks = [], recognition = null;
-      const recordBtn = card.querySelector('#recordBtn');
-      const compareRow = card.querySelector('#compareRow');
-      const retryBtn = card.querySelector('#retryBtn');
-      const recIndicator = card.querySelector('#recIndicator');
-      const scoreBlock = card.querySelector('#speechScoreBlock');
-
-      recordBtn.addEventListener('click', async ()=>{
-        if(recorder && recorder.state === 'recording'){
-          recorder.stop();
-          return;
-        }
-        compareRow.innerHTML = '';
-        scoreBlock.innerHTML = '';
-        scoreBlock.classList.remove('feedback','show','ok','bad');
-        try{
-          stream = await acquireMicStream(recognition);
-        }catch(err){
-          compareRow.innerHTML = `<p class="audio-missing-note">No pudimos acceder al micrófono. Revisa los permisos del navegador.</p>`;
-          return;
-        }
-        chunks = [];
-        recorder = new MediaRecorder(stream);
-        recorder.ondataavailable = e => chunks.push(e.data);
-        recorder.onstop = ()=>{
-          const blob = recordedAudioBlob(chunks, recorder);
-          const url = URL.createObjectURL(blob);
-          compareRow.innerHTML = `
-            <div class="compare-col">
-              <div class="compare-label">Pronunciación original</div>
-              <button class="btn btn-ghost btn-sm" id="origBtn">${PLAY_ICON} Escuchar</button>
-            </div>
-            <div class="compare-col">
-              <div class="compare-label">Tu grabación</div>
-              <audio controls src="${url}"></audio>
-            </div>`;
-          compareRow.querySelector('#origBtn').addEventListener('click', ()=> playAudioFile(item.audioFile, card));
-          fixRecordedAudioDuration(compareRow.querySelector('audio'), blob);
-          retryBtn.style.display = 'inline-flex';
-          stream.getTracks().forEach(t=>t.stop());
-          recordBtn.innerHTML = `${MIC_ICON} Grabar de nuevo`;
-          if(recIndicator) recIndicator.hidden = true;
-          scoreBlock.innerHTML = `<p class="audio-missing-note">Analizando pronunciación...</p>`;
-          if(recognition) recognition.stop();
-          else renderSpeechScoreBlock(scoreBlock, item.sentence, null);
-        };
-        recorder.start();
-        recognition = startSpeechRecognitionCapture((saidText)=>{
-          renderSpeechScoreBlock(scoreBlock, item.sentence, saidText);
-        });
-        recordBtn.textContent = 'Detener grabación';
-        if(recIndicator) recIndicator.hidden = false;
-      });
-      retryBtn.addEventListener('click', ()=>{
-        compareRow.innerHTML = '';
-        scoreBlock.innerHTML = '';
-        scoreBlock.classList.remove('feedback','show','ok','bad');
-        retryBtn.style.display = 'none';
-        recordBtn.innerHTML = `${MIC_ICON} Grabar mi voz`;
-        if(recIndicator) recIndicator.hidden = true;
+      wireSpeakingVoice({
+        recordBtn: card.querySelector('#recordBtn'), compareRow: card.querySelector('#compareRow'),
+        scoreBlock: card.querySelector('#speechScoreBlock'), retryBtn: card.querySelector('#retryBtn'),
+        sentence: item.sentence, playOriginal: ()=> playAudioFile(item.audioFile, card)
       });
     }
   }

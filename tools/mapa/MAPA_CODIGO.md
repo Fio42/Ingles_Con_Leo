@@ -5,7 +5,7 @@ No leas enteros los archivos de más de 60 KB.
 
 ## Sitio, práctica y miembros
 - `app-android.js` 8 KB · Ajustes de la app de Android
-- `app.js` 653 KB · Práctica, miembros, sesiones, límites gratis, perfil y pagos en pantalla. Se carga en todo el sitio
+- `app.js` 658 KB · Práctica, miembros, sesiones, límites gratis, perfil y pagos en pantalla. Se carga en todo el sitio
   Secciones: Inglés con Leo — app.js · ALMACÉN LOCAL POR CUENTA (aislamiento en · Bóveda del progreso anterior al aislamie · Perfil / onboarding ---------- · NIVEL Y ONBOARDING EN LA NUBE · Header de miembros: buscador rapido, not · Menú móvil (hamburguesa) · LeoBot: no tapar contenido importante · Acceso de miembros (código + localStorag · PROGRESO — cómo se calcula (todo real, n · REGISTRO DE LA CONFUSIÓN (aditivo, priva · MICROTEMAS: práctica vs comprobación, y · Selección de variante de sesión (evita r · Largo de sesión (corta/media/larga) · Armado de sesión combinando variantes · Mazo barajado por usuario/nivel/habilida · UI: tarjetas de nivel reutilizables ---- · UI: feedback con explicación + ejemplos
 - `aprender-data.js` 17 KB · Contenido de «aprender»
 - `aprender.js` 36 KB · Páginas «aprender»
@@ -69,11 +69,11 @@ No leas enteros los archivos de más de 60 KB.
   Secciones: Inglés con Leo · Riso AI · Descifrar y c · Verbos · Descifrar · Corregir · Contable o incontable («¿advice es conta
 - `riso/riso-guia.js` 90 KB · Riso: qué estudiar y conversaciones guiadas (copia en servidor)
   Secciones: Riso AI · guía del alumno (3 dic 2026). · Normalización tolerante (faltas de ortog · Intenciones · Enlaces según la cuenta · Conversaciones guiadas
-- `riso/riso-leo.js` 48 KB · Respuestas aprobadas por Leo
+- `riso/riso-leo.js` 50 KB · Respuestas aprobadas por Leo
 - `riso/riso-mapa.js` 28 KB · Páginas y cursos (generado)
 - `riso/riso-memoria.js` 9 KB · Riso: lo que recuerda del alumno
 - `riso/riso-repaso.js` 15 KB · Repaso de errores (miembros)
-- `riso/riso-saber.js` 264 KB · Riso: datos del sitio, enlaces y recomendaciones
+- `riso/riso-saber.js` 265 KB · Riso: datos del sitio, enlaces y recomendaciones
   Secciones: Riso · lo que sabe SIN inteligencia arti · Normalización tolerante · Conceptos: palabras sueltas (con toleran · Intenciones (la más específica gana) · «¿Cómo se dice X en inglés?» con el voca · Temas de la academia (temas.js vía conoc · Contexto: preguntas de seguimiento («¿y · Formas coloquiales de saludar y agradece · Gramática que se calcula (16 dic 2026): · Cursos de la academia por nombre (16 dic · Números escritos como los escribe la gen · Verbos en español («pasado de comer», «c · «she is my sister», «we are hungry», «he · Presente continuo («I am waiting for you · El libro del Profe Leo «100 errores comu · Preposiciones de tiempo (9 dic 2026): «a · Las clases del Profe Leo (riso/tutor/cla · Dudas básicas con respuesta exacta (3 di
 - `riso/riso-sitio-indice.js` 624 KB · Índice del buscador (generado)
 - `riso/riso-sitio.js` 15 KB · Riso: buscador del sitio

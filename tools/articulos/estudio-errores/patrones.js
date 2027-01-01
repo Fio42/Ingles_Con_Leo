@@ -26,6 +26,8 @@ const P={
  presente_s:sel(k=>k.startsWith('ac:presente-simple:')),
  tobe_forma:sel(k=>k.startsWith('ac:to-be:')&&idx[k]&&idx[k]._topic==='forma'),
 };
+// Cada ejercicio cuenta en un solo grupo: lo que ya está en plural_they_are sale de los demás (corrección del 31 dic 2026).
+const plural=new Set(P.plural_they_are); for(const k in P) if(k!=='plural_they_are') P[k]=P[k].filter(it=>!plural.has(it));
 const out=[];
 for(const [k,items] of Object.entries(P)){ let n=0,f=0;const us=new Set(); const det=[]; for(const it of items){const s=S[it]; if(!s) continue; n+=s.n; f+=s.fallos; s.us.forEach(u=>us.add(u)); det.push(it+':'+s.fallos+'/'+s.n);} out.push({k,n,f,personas:us.size,pct:n?Math.round(1000*f/n)/10:0,items:det.length,det}); }
 out.sort((a,b)=>b.pct-a.pct); out.forEach(o=>console.log(o.k.padEnd(18),'n',o.n,'personas',o.personas,'error',o.pct+'%','items',o.items));

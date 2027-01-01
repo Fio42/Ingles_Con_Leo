@@ -18,6 +18,9 @@ module.exports = [
  ['almacen','trabajo en un almacen',/no tenemos una gu[ií]a propia/i],
  ['obra','trabajo en construccion',/no tenemos una gu[ií]a propia/i],
  ['academia','que curso me sirve para mi trabajo',/academia|curso/i],
+ ['camion','como se dice camion en ingles',/«truck».*«bus»/],
+ ['camion','como se dice camion de basura en ingles',/garbage truck/],
+ ['camion','como se dice parada de camion en ingles',/bus stop/i],
  ['precio','cuanto cuesta la membresia',/\$2 USD/i],
  ['profe','tu eres el profesor?',/Profe Leo es el profesor/i],
 ].map(c => [c[0], c[1], c[2], 'si']);

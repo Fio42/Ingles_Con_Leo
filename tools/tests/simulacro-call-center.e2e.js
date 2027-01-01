@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('no'); }
   res.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
-const FALSO = `window.__dir = ''; window.SpeechRecognition = function(){ var r = this; r.start = function(){ setTimeout(function(){ if(window.__dir){ r.onresult && r.onresult({ results:[[{ transcript: window.__dir }]] }); } r.onend && r.onend(); }, 30); }; r.stop = function(){}; r.abort = function(){}; };`;
+const FALSO = `window.__dir = ''; navigator.mediaDevices.getUserMedia = function(){ return Promise.resolve({ getTracks:function(){ return []; }, getAudioTracks:function(){ return []; } }); }; window.SpeechRecognition = function(){ var r = this; r.start = function(){ setTimeout(function(){ r.onaudiostart && r.onaudiostart(); if(window.__dir){ r.onresult && r.onresult({ results:[[{ transcript: window.__dir }]] }); } r.onend && r.onend(); }, 30); }; r.stop = function(){}; r.abort = function(){}; };`;
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -61,8 +61,9 @@ const FALSO = `window.__dir = ''; window.SpeechRecognition = function(){ var r =
   ok(/de 19 palabras/.test(await leer.locator('.sim-medida').textContent()), 'lectura parcial: muestra cuántas faltaron');
   await leer.locator('.sim-sig').click();
   await page.evaluate(() => { window.__dir = ''; });
-  await leer.locator('.sim-mic').click(); await leer.locator('.sim-fb').waitFor();
-  ok(/No se escuchó nada/.test(await leer.locator('.sim-fb').textContent()), 'sin voz: aviso de micrófono');
+  await leer.locator('.sim-mic').click(); await leer.locator('.voz--error').waitFor();
+  ok(/No se califica/.test(await leer.locator('.voz').textContent()) && await leer.locator('.sim-fb, .sim-sig, .sim-medida').count() === 0 && await leer.locator('.sim-en:visible').count() === 1, 'fallo técnico: se explica, sin nota ni avance');
+  await leer.locator('.sim-seguir').click(); await leer.locator('button', { hasText: 'Lo dije completo' }).click();
   await leer.locator('.sim-sig').click();
   ok(/Parte terminada/.test(await leer.locator('.sim-hecho').textContent()), 'lectura terminada');
 

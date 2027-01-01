@@ -111,32 +111,30 @@
   }
 
   /* ---------- voz: reconocimiento del navegador, o grabarse y escucharse ---------- */
-  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   function hablar(caja, meta, alTerminar){
     var zona = el('div', 'sim-voz');
-    if(Rec){
-      var b = el('button', 'btn btn-primary sim-mic', '🎤 Habla ahora'); b.type = 'button';
-      var est = el('p', 'sim-estado');
-      b.addEventListener('click', function(){
-        var r; try{ r = new Rec(); }catch(e){ return; }
-        r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 1;
-        var texto = '', fin = false;
-        b.disabled = true; est.textContent = 'Escuchando… habla con claridad.';
-        r.onresult = function(e){ texto = ''; for(var i = 0; i < e.results.length; i++) texto += e.results[i][0].transcript + ' '; };
-        var terminar = function(){ if(fin) return; fin = true; b.disabled = false; b.textContent = '🎤 Intentar otra vez'; est.textContent = ''; alTerminar(texto.trim() || null); };
-        r.onerror = function(e){ if(e && e.error === 'not-allowed') est.textContent = 'El navegador no tiene permiso para usar el micrófono.'; terminar(); };
-        r.onend = terminar;
-        try{ r.start(); }catch(e){ terminar(); }
-        setTimeout(function(){ try{ r.stop(); }catch(e){} }, meta ? 15000 : 40000);
-      });
-      zona.appendChild(b); zona.appendChild(est);
-    } else {
-      zona.appendChild(el('p', 'sim-nota', 'Tu navegador no reconoce voz (funciona en Chrome o Edge). Dilo en voz alta y después marca cómo te fue.'));
+    function manual(){
       var si = el('button', 'btn btn-primary', 'Lo dije completo'); si.type = 'button';
       var no = el('button', 'btn btn-ghost', 'Me trabé o me faltaron palabras'); no.type = 'button';
       si.addEventListener('click', function(){ alTerminar('', true); });
       no.addEventListener('click', function(){ alTerminar('', false); });
       var fila = el('div', 'sim-acciones'); fila.appendChild(si); fila.appendChild(no); zona.appendChild(fila);
+    }
+    if(window.VozICL && VozICL.soportado()){
+      var b = el('button', 'btn btn-primary sim-mic', '🎤 Habla ahora'); b.type = 'button';
+      var host = el('div'), seguir = el('button', 'btn btn-ghost sim-seguir', 'Seguir sin micrófono'); seguir.type = 'button'; seguir.hidden = true;
+      b.addEventListener('click', function(){
+        b.hidden = true; seguir.hidden = true;
+        VozICL.escuchar(host, { maxMs: meta ? 15000 : 40000, alCancelar: function(){ b.hidden = false; }, alTerminar: function(r){
+          b.hidden = false; b.textContent = '🎤 Intentar otra vez';
+          if(r.ok) alTerminar(r.texto); else seguir.hidden = false;   // un fallo técnico no se califica ni muestra la respuesta
+        } });
+      });
+      seguir.addEventListener('click', function(){ seguir.remove(); b.remove(); host.remove(); zona.appendChild(el('p', 'sim-nota', 'Dilo en voz alta y marca cómo te fue.')); manual(); });
+      zona.appendChild(b); zona.appendChild(host); zona.appendChild(seguir);
+    } else {
+      zona.appendChild(el('p', 'sim-nota', 'Tu navegador no reconoce voz (funciona en Chrome o Edge). Dilo en voz alta y después marca cómo te fue.'));
+      manual();
     }
     caja.appendChild(zona);
   }
@@ -161,12 +159,9 @@
         fb.appendChild(el('p', 'sim-dicho', 'Lo que entendió tu navegador: «' + texto + '»'));
         fb.appendChild(el('p', 'sim-medida ' + (res.p >= 0.85 ? 'ok' : 'no'), 'Coincidencia con el texto: ' + c.ok + ' de ' + c.total + ' palabras.'));
         if(res.p < 0.85) fb.appendChild(el('p', 'sim-nota', 'Repite las palabras que faltaron, despacio y separando bien cada una. Con ruido o mala conexión el navegador también se equivoca.'));
-      } else if(auto !== undefined){
+      } else {
         res = { p: auto ? 1 : 0.5, auto:true };
         fb.appendChild(el('p', 'sim-nota', auto ? 'Bien. Compara con el texto y fíjate en las palabras largas.' : 'Vuelve a intentarlo más despacio: primero las palabras difíciles solas, luego la frase completa.'));
-      } else {
-        res = { p: 0 };
-        fb.appendChild(el('p', 'sim-nota', 'No se escuchó nada. Revisa que el micrófono esté permitido y habla un poco más cerca.'));
       }
       cont.appendChild(fb); siguiente(cont, parte, idx, res);
     });

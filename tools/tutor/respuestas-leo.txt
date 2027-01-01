@@ -826,3 +826,21 @@ R: Tranquilo: aquí se empieza desde cero y todo se explica en español. Empieza
 L: ¿Por dónde empiezo? | nodo:start
 L: Practicar gratis | practica.html
 
+
+
+# ---------- 28 dic 2026: respuestas aprobadas por Leo (preguntas reales sin respuesta) ----------
+
+P: como puedo aprender ingles
+P: como aprendo ingles desde cero
+P: por donde empiezo a aprender ingles desde cero
+P: como empezar a aprender ingles
+R: Si empiezas desde cero, aprende frases sencillas, vocabulario cotidiano y gramática básica. Escucha inglés, repite en voz alta y practica un poco cada día. Te recomiendo comenzar con el curso gratuito del verbo TO BE de la Academia.
+L: Curso gratis del verbo TO BE | academia.html?curso=to-be
+L: Artículo: cómo aprender inglés desde cero | articulo-como-aprender-ingles-desde-cero.html
+
+P: what is the subjunctive mood in english
+P: what is the subjunctive in english
+P: que es el subjuntivo en ingles
+P: que es el modo subjuntivo en ingles
+R: El subjuntivo formal se usa en construcciones que expresan recomendaciones, exigencias o necesidad. Va después de essential, vital, important, recommend, suggest o insist + that, con el verbo en forma base y sin -s. Ejemplo: It is essential that she be present. Otro uso muy frecuente es If I were you (Si yo fuera tú), con were incluso para I.
+L: Subjuntivo formal | /glosario/formal-subjunctive/

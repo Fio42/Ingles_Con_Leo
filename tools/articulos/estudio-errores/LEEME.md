@@ -13,3 +13,6 @@ Datos del artículo articulo-errores-gramaticales-ingles.html. Solo totales agre
 Para actualizar el estudio (por ejemplo cada 3 meses): repetir la consulta, correr los scripts, cambiar cifras y fecha en
 tools/articulos/fuentes/articulo-errores-gramaticales-ingles.py y regenerar con nuevo_articulo.py.
 Limitación: se guarda si la respuesta fue correcta, no qué opción equivocada se eligió.
+
+## Corrección del 31 dic 2026
+Dos ejercicios (ac:to-be:l1-a3 y ac:to-be:l4-a6) contaban en dos grupos. Ahora cuentan solo en plurales. Cambian: preguntas con to be, de 20,5 % (468) a 19,7 % (416), corregido en el artículo; formas am/is/are, de 10,4 % (837) a 5,6 % (747), no aparece en el artículo. El orden de los 10 no cambia. Personas: 47 y 112, iguales (recalculadas en la base).
