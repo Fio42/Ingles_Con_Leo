@@ -1,7 +1,8 @@
 {
-  "lastRun": "2026-12-31T19:19:49.159Z",
+  "lastRun": "2027-01-01T19:18:50.605Z",
   "findingKeys": [
     "WARNING|orphan|https://inglesconleo.com/app.html|No se encontró ningún enlace interno hacia esta página durante el rastreo.",
+    "WARNING|orphan|https://inglesconleo.com/ingles-para-camioneros.html|No se encontró ningún enlace interno hacia esta página durante el rastreo.",
     "IMPORTANT|lighthouse-bestPractices|https://inglesconleo.com/miembros.html|Lighthouse Best Practices = #/#.",
     "INFO|lighthouse-meta-pixel|https://inglesconleo.com|Best Practices se calculó sin la cookie de terceros del Meta Pixel (# página(s))."
   ],
@@ -75,6 +76,7 @@
     "https://inglesconleo.com/articulo-entrevista-call-center-ingles.html": 25060,
     "https://inglesconleo.com/articulo-examen-ingles-call-center.html": 29109,
     "https://inglesconleo.com/simulacro-prueba-ingles-call-center.html": 13339,
+    "https://inglesconleo.com/ingles-para-camioneros.html": 17088,
     "https://inglesconleo.com/articulo-prueba-versant-svar.html": 13892,
     "https://inglesconleo.com/ingles-para-trabajar.html": 20144,
     "https://inglesconleo.com/articulo-entrevista-ventas-ingles.html": 19471,
@@ -164,8 +166,7 @@
     "https://inglesconleo.com/glosario/though/": 8891,
     "https://inglesconleo.com/glosario/thought/": 11556,
     "https://inglesconleo.com/glosario/through/": 9430,
-    "https://inglesconleo.com/glosario/throughout/": 9330,
-    "https://inglesconleo.com/glosario/tough/": 9162
+    "https://inglesconleo.com/glosario/throughout/": 9330
   },
   "lighthouse": {
     "https://inglesconleo.com/": {
@@ -175,81 +176,81 @@
       "accessibility": 100,
       "bestPractices": 100,
       "metaPixelIgnored": true,
-      "lcp": 1495.2140000000002,
-      "cls": 0.014742395814745603,
-      "tbt": 82,
+      "lcp": 1427.6914999999997,
+      "cls": 0.008244508489277708,
+      "tbt": 91,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/practica.html": {
       "label": "Práctica (gratis)",
-      "performance": 98,
+      "performance": 89,
       "seo": 100,
       "accessibility": 99,
       "bestPractices": 100,
       "metaPixelIgnored": true,
-      "lcp": 1548.9160000000002,
+      "lcp": 2901.113,
       "cls": 0,
-      "tbt": 138.99999999999955,
+      "tbt": 114.5,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulos.html": {
       "label": "Artículos (índice)",
-      "performance": 99,
+      "performance": 94,
       "seo": 100,
       "accessibility": 96,
       "bestPractices": 100,
       "metaPixelIgnored": true,
-      "lcp": 1280.7190000000003,
-      "cls": 0.0002025481672463685,
-      "tbt": 124.5,
+      "lcp": 2375.6360000000004,
+      "cls": 0.006346534324638123,
+      "tbt": 128.5,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulo-verbo-to-be.html": {
       "label": "Artículo: verbo to be",
-      "performance": 95,
+      "performance": 97,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 95,
       "metaPixelIgnored": true,
-      "lcp": 1116.835,
+      "lcp": 1086.3005,
       "cls": 0.007016976131201932,
-      "tbt": 249.0000000000009,
+      "tbt": 195.5,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/articulo-presente-simple.html": {
       "label": "Artículo: presente simple",
+      "performance": 93,
+      "seo": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "metaPixelIgnored": true,
+      "lcp": 2370.7799999999997,
+      "cls": 0.008559208850739628,
+      "tbt": 172,
+      "consoleErrors": 0
+    },
+    "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html": {
+      "label": "Artículo: cómo aprender desde cero",
       "performance": 98,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "metaPixelIgnored": true,
-      "lcp": 1121.5325,
-      "cls": 0.014703195008131383,
-      "tbt": 177,
-      "consoleErrors": 0
-    },
-    "https://inglesconleo.com/articulo-como-aprender-ingles-desde-cero.html": {
-      "label": "Artículo: cómo aprender desde cero",
-      "performance": 97,
-      "seo": 100,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "metaPixelIgnored": true,
-      "lcp": 1119.8705,
-      "cls": 0.006143986157391755,
-      "tbt": 203,
+      "lcp": 1090.7579999999998,
+      "cls": 0,
+      "tbt": 166.1170000000011,
       "consoleErrors": 0
     },
     "https://inglesconleo.com/miembros.html": {
       "label": "Miembros (landing de pago)",
-      "performance": 87,
+      "performance": 86,
       "seo": 100,
       "accessibility": 100,
       "bestPractices": 77,
       "metaPixelIgnored": false,
-      "lcp": 1500.9714999999999,
-      "cls": 0.17543748356247604,
-      "tbt": 251.5,
+      "lcp": 2073.5874999999996,
+      "cls": 0.16779766347575392,
+      "tbt": 222,
       "consoleErrors": 0
     }
   }
