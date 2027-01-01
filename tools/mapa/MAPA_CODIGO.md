@@ -34,6 +34,7 @@ No leas enteros los archivos de más de 60 KB.
 - `primera-semana.js` 10 KB · «Tu primera semana» (NO tocar sin Leo)
 - `siguiente-paso.js` 18 KB · Decide qué hace el alumno después
 - `simulacro-call-center.js` 24 KB · Simulacro de call center
+- `simulacro-camioneros.js` 28 KB
 - `sonidos.js` 18 KB · Efectos de sonido
 - `temas.js` 47 KB · Lista única de temas y a qué ejercicios, clase y curso llevan
 - `test-rapido.js` 8 KB · Test rápido de nivel
